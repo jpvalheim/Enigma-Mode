@@ -46,13 +46,13 @@ Thank you, <strong>Jere!</strong></p>
 <p align="center">Thank you, <strong>IronGate</strong>, for giving us <em>Valheim</em>.<br>
 It holds a special place in all our hearts.</p>
 
-<p align="center">Thanks, <strong>Krewe</strong>, for designing the Start&nbsp;Temple&nbsp;Gazebo in&#8209;game.</p>
-
 <h4 align="center">Where Enigma began</h4>
 
 <p><strong>Captain&nbsp;Crumbs</strong> and <strong>Splash&nbsp;o&nbsp;Pain</strong> are my adopted Valheim parents. Captain Crumbs offered me a spot in their Discord server, and that’s where Enigma began. Thank you both for making me feel at home.</p>
 
 <h4 align="center">Special thanks</h4>
+
+<p><strong>Krewe</strong> designed the Start&nbsp;Temple&nbsp;Gazebo in&#8209;game.</p>
 
 <p><strong>Raaka</strong> got me started with Expand World Prefabs and patiently answered my questions in Enigma’s early&nbsp;days.</p>
 

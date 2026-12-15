@@ -52,8 +52,6 @@ It holds a special place in all our hearts.</p>
 
 <h4 align="center">Special thanks</h4>
 
-<p><strong>Krewe</strong> designed the Start&nbsp;Temple&nbsp;Gazebo in&#8209;game.</p>
-
 <p><strong>Raaka</strong> got me started with Expand World Prefabs and patiently answered my questions in Enigma’s early&nbsp;days.</p>
 
 <p><strong>DhakhaR</strong> wrote the first autopathing script, which grew into Enigma Paths. He also contributed conveyor belts, The Head of the World Serpent, the tombstone locators, and many other&nbsp;scripts.</p>
@@ -61,6 +59,8 @@ It holds a special place in all our hearts.</p>
 <p><strong>Teenzie</strong> has helped shape Enigma since day&nbsp;one. I’ll always be grateful for her steady&nbsp;support.</p>
 
 <p><strong>Baleog</strong> has played more Enigma than anyone else, with thousands of deaths to show for it! His enthusiasm kept me going when I was writing Enigma’s scripts by&nbsp;hand.</p>
+
+<p><strong>Krewe</strong> designed the Start&nbsp;Temple&nbsp;Gazebo in&#8209;game.</p>
 
 <p><strong>Leftaf</strong> wrote the Fishmonger script and brought patience, thoughtful feedback, and fresh ideas to&nbsp;playtesting.</p>
 

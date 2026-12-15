@@ -34,9 +34,10 @@ Enable crossplay for Xbox, PS5, and Nintendo&nbsp;Switch&nbsp;2.</p>
 
 <p align="center"><img src="./media/launch-v1/enigma-cover.webp" alt="Enigma Mode. Make Valheim feel unknown again. A traveler waves from behind the Deposit Box in the Ashlands." width="760"></p>
 
-<h3 align="center">Credits</h3>
+<h3 align="center"><img src="./media/heading-rule.svg" width="32" height="16" alt=""> Credits <img src="./media/heading-rule.svg" width="32" height="16" alt=""></h3>
 
-<p align="center">Enigma Mode is an open-source project led&nbsp;by&nbsp;<strong>JPValheim</strong>.</p>
+<p align="center">Enigma Mode is an open-source project led&nbsp;by&nbsp;<strong>JPValheim</strong>.<br>
+<a href="https://github.com/jpvalheim/Enigma-Mode">View the project on GitHub</a></p>
 
 <p align="center">None of this would be possible without <strong>Jere</strong>.<br>
 He created Expand&nbsp;World&nbsp;Prefabs and has maintained it for&nbsp;years.<br>
@@ -84,3 +85,15 @@ Rungarr · Vassago · Nausicaa</p>
 
 <p align="center">Over 300 players helped playtest Enigma over the past&nbsp;three&nbsp;years.<br>
 <em>Much love to you all.</em></p>
+
+<br>
+<a name="support-our-work"></a>
+
+<h3 align="center"><img src="./media/heading-rule.svg" width="32" height="16" alt=""> Support our work <img src="./media/heading-rule.svg" width="32" height="16" alt=""></h3>
+
+<p align="center">Enjoying Enigma? Show some love to JPValheim&nbsp;or&nbsp;Jere!<br>
+Any contribution is welcome.</p>
+
+<p align="center"><a href="https://www.patreon.com/c/JPValheim">Support <strong>JPValheim</strong> on Patreon</a></p>
+
+<p align="center"><a href="https://buymeacoffee.com/jerekuusela?utm_source=chatgpt.com">Support <strong>Jere</strong> on Buy&nbsp;Me&nbsp;a&nbsp;Coffee</a></p>

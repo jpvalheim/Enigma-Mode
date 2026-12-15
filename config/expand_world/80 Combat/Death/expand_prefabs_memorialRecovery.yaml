@@ -1,0 +1,3083 @@
+- prefab: Player
+  types:
+  - state, join
+  - state, respawn
+  - poke, enigma•online361•hostJoined
+  bannedKeys: <enigmaWorldId>•<cid>claimedCentralGrave 1
+  condition: (<long_playerID> != 0 AND 'cid•<long_playerID>' = 'cid•<cid>') AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound')
+  poke:
+  - prefab: ashwood_pole_1m
+    filters:
+    - string, longpid, <cid>
+    - int, isGraveDataHolder, 1
+    - int, isVacantGrave, 0
+    maxDistance: 75
+    maxHeight: 55
+    limit: 1
+    pars: enigma•memorial•claimReceipt, <zdo>, <cid>
+    delay: 0.5
+    position: <add_<load_<enigmaWorldId>•enigma•graveyard•x=9496>_0.000>,<add_<load_<enigmaWorldId>•enigma•graveyard•z=-3929>_0.000>,<add_<load_<enigmaWorldId>•enigma•graveyard•y=100>_0.000>
+  keys: <enigmaWorldId>•enigma•graveyard•ready 1
+- prefab: Player
+  types:
+  - state, join
+  - state, respawn
+  - poke, enigma•memorial•verifyClaim
+  bannedKeys: <enigmaWorldId>•<cid>claimedCentralGrave 1,<enigmaWorldId>•enigma•graveyard•ready 1
+  condition: (<long_playerID> != 0 AND 'cid•<long_playerID>' = 'cid•<cid>') AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound')
+  poke:
+  - prefab: ashwood_pole_1m
+    filters:
+    - string, longpid, <cid>
+    - int, isGraveDataHolder, 1
+    - int, isVacantGrave, 0
+    maxDistance: 30000
+    maxHeight: 12000
+    limit: 1
+    pars: enigma•memorial•claimReceipt, <zdo>, <cid>
+    delay: 0.5
+- prefab: Player
+  bannedKeys: <enigmaWorldId>•<cid>claimedCentralGrave 1
+  condition: (<long_playerID> != 0 AND 'cid•<long_playerID>' = 'cid•<cid>') AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound')
+  poke:
+  - prefab: ashwood_pole_1m
+    filters:
+    - string, longpid, <cid>
+    - int, isGraveDataHolder, 1
+    - int, isVacantGrave, 0
+    maxDistance: 75
+    maxHeight: 55
+    limit: 1
+    pars: enigma•memorial•claimReceipt, <zdo>, <cid>
+    delay: 0.5
+    position: <add_<load_<enigmaWorldId>•enigma•graveyard•x=9496>_0.000>,<add_<load_<enigmaWorldId>•enigma•graveyard•z=-3929>_0.000>,<add_<load_<enigmaWorldId>•enigma•graveyard•y=100>_0.000>
+  - self: <eq_<pokecount_1=0>_0>
+    pars: enigma•memorial•verifyClaimLegacy2639
+  keys: <enigmaWorldId>•enigma•graveyard•ready 1
+  type: poke, enigma•memorial•verifyClaim
+- prefab: Player
+  bannedKeys: <enigmaWorldId>•<cid>claimedCentralGrave 1
+  condition: (<long_playerID> != 0 AND 'cid•<long_playerID>' = 'cid•<cid>') AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound')
+  poke:
+  - prefab: ashwood_pole_1m
+    filters:
+    - string, longpid, <cid>
+    - int, isGraveDataHolder, 1
+    - int, isVacantGrave, 0
+    maxDistance: 30000
+    maxHeight: 12000
+    limit: 1
+    pars: enigma•memorial•claimReceipt, <zdo>, <cid>
+    delay: 0.5
+  keys: <enigmaWorldId>•enigma•graveyard•ready 1
+  type: poke, enigma•memorial•verifyClaimLegacy2639
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•claimReceipt
+  filters:
+  - string, longpid, <par2>
+  - int, isGraveDataHolder, 1
+  - int, isVacantGrave, 0
+  poke:
+  - target: <par1>
+    pars: enigma•memorial•claimAccepted, <par2>, <zdo>
+- prefab: Player
+  type: poke, enigma•memorial•claimAccepted
+  condition: "('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND ('cid•<cid>' = 'cid•<par1>' AND 'cid•<long_playerID>' = 'cid•<cid>')) AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>claimedCentralGrave>> != 1 OR <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•memorial•claimPending>> != 0)"
+  exec: <save_<enigmaWorldId>•<cid>claimedCentralGrave_1> <save_<enigmaWorldId>•<cid>enigma•memorial•claimPending_0>
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=physical-claim-acknowledged|cid=<cid>|anchor=<par2>|utc=<realtime>
+- prefab: Player
+  type: say, memorialrepair
+  admin: true
+  cancel: true
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND '<par1>' != '' AND '<par1>' != '0' AND <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<par1>enigma•memorial•claimLease423>> <= <realtime>
+  objectsLimit: 1;1
+  objects:
+  - prefab: ashwood_pole_1m
+    maxDistance: 30000
+    maxHeight: 12000
+    filters:
+    - string, longpid, <par1>
+    - int, isGraveDataHolder, 1
+    - int, isVacantGrave, 0
+  poke:
+  - prefab: ashwood_pole_1m
+    maxDistance: 30000
+    maxHeight: 12000
+    limit: 1
+    pars: enigma•memorial•repairEmpty, <par1>
+    filters:
+    - string, longpid, <par1>
+    - int, isGraveDataHolder, 1
+    - int, isVacantGrave, 0
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filter: string, longpid, <par1>
+  condition: <load_<par1>deathcounter> >= 1 AND <load_<par1>deathcounter> <= 2 AND <int_enigma•memorial•building> = 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Piece
+    filter: gravePieceChecker
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: ArmorStand_Male,ArmorStand_Female
+    maxDistance: 8
+    maxHeight: 20
+  data: int, enigma•memorial•building, 1
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•buildOwned1, <par1>, <string_pname>, 0
+    delay: 0.1
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=empty-plot-repair-armed|cid=<par1>|anchor=<zdo>|rank=1|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•buildOwned1
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 1
+  data: applyClaimGraveData1
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•spawnOwned1, <par1>, <par2>, <par3>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•spawnOwned1
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 1
+  bannedFilter: int, enigma•memorial•spawnIssued, 1
+  data: int, enigma•memorial•spawnIssued, 1
+  injectData: true
+  spawns:
+  - Piece_grausten_floor_2x2,-1,0,0.25,0,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_pillarbase_medium,2,1,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_pillarbase_medium,2,-1,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_pillarbase_medium,-2,1,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_pillarbase_medium,-2,-1,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_pillarbase_tapered,2,1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_pillarbase_tapered,-2,1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - sign,0,1.2,-1.25,0,0,0, memorialSign3•ownedMemorial
+  - sign,-0.012,1.209,-1.017,0,0,0, memorialSign2•ownedMemorial
+  - sign,-0.011,1.193,-0.7,0,0,0, memorialSign1•ownedMemorial
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned1, <par1>
+    delay: 10
+- prefab: ashwood_pole_1m
+  condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+  type: poke, enigma•memorial•verifyOwned1
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 1
+  - int, enigma•memorial•spawnIssued, 1
+  objectsLimit: 10
+  objects:
+  - prefab: Piece
+    filters:
+    - string, enigma•memorial•owner, <par1>
+    - int, enigma•memorial•rank, 1
+    maxDistance: 8
+    maxHeight: 20
+  data: enigma•memorial•verified
+  injectData: true
+  exec: <save_<enigmaWorldId>•<par1>claimedCentralGrave_1> <save_<enigmaWorldId>•<par1>enigma•memorial•claimPending_0>
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=owned-build-count-verified|cid=<par1>|anchor=<zdo>|rank=1|expected=10|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 1
+  - int, enigma•memorial•spawnIssued, 1
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned1, <par1>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filter: string, longpid, <par1>
+  condition: <load_<par1>deathcounter> >= 3 AND <load_<par1>deathcounter> <= 5 AND <int_enigma•memorial•building> = 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Piece
+    filter: gravePieceChecker
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: ArmorStand_Male,ArmorStand_Female
+    maxDistance: 8
+    maxHeight: 20
+  data: int, enigma•memorial•building, 2
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•buildOwned2, <par1>, <string_pname>, 0
+    delay: 0.1
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=empty-plot-repair-armed|cid=<par1>|anchor=<zdo>|rank=2|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•buildOwned2
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 2
+  data: applyClaimGraveData2
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•spawnOwned2, <par1>, <par2>, <par3>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•spawnOwned2
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 2
+  bannedFilter: int, enigma•memorial•spawnIssued, 1
+  data: int, enigma•memorial•spawnIssued, 1
+  injectData: true
+  spawns:
+  - Piece_grausten_floor_2x2,-1,0,0.25,0,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_floor_2x2,-1,0,0.75,0,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_floor_2x2,-1,0,1.25,0,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_pillarbase_medium,2,1,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_pillarbase_medium,2,-1,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_pillarbase_medium,-2,1,-0.5,0,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_pillarbase_medium,-2,-1,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_pillarbase_tapered,2,1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_pillarbase_tapered,2,-1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_pillarbase_tapered,-2,1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_pillarbase_tapered,-2,-1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - sign,0,1.2,-1.25,0,0,0, memorialSign3•ownedMemorial
+  - sign,-0.012,1.209,-1.017,0,0,0, memorialSign2•ownedMemorial
+  - sign,-0.011,1.193,-0.7,0,0,0, memorialSign1•ownedMemorial
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned2, <par1>
+    delay: 10
+- prefab: ashwood_pole_1m
+  condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+  type: poke, enigma•memorial•verifyOwned2
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 2
+  - int, enigma•memorial•spawnIssued, 1
+  objectsLimit: 14
+  objects:
+  - prefab: Piece
+    filters:
+    - string, enigma•memorial•owner, <par1>
+    - int, enigma•memorial•rank, 2
+    maxDistance: 8
+    maxHeight: 20
+  data: enigma•memorial•verified
+  injectData: true
+  exec: <save_<enigmaWorldId>•<par1>claimedCentralGrave_1> <save_<enigmaWorldId>•<par1>enigma•memorial•claimPending_0>
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=owned-build-count-verified|cid=<par1>|anchor=<zdo>|rank=2|expected=14|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 2
+  - int, enigma•memorial•spawnIssued, 1
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned2, <par1>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filter: string, longpid, <par1>
+  condition: <load_<par1>deathcounter> >= 6 AND <load_<par1>deathcounter> <= 9 AND <int_enigma•memorial•building> = 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Piece
+    filter: gravePieceChecker
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: ArmorStand_Male,ArmorStand_Female
+    maxDistance: 8
+    maxHeight: 20
+  data: int, enigma•memorial•building, 3
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•buildOwned3, <par1>, <string_pname>, 0
+    delay: 0.1
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=empty-plot-repair-armed|cid=<par1>|anchor=<zdo>|rank=3|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•buildOwned3
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 3
+  data: applyClaimGraveData3
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•spawnOwned3, <par1>, <par2>, <par3>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•spawnOwned3
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 3
+  bannedFilter: int, enigma•memorial•spawnIssued, 1
+  data: int, enigma•memorial•spawnIssued, 1
+  injectData: true
+  spawns:
+  - Piece_grausten_floor_2x2,1,0,0.25,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_floor_2x2,1,0,0.75,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_floor_2x2,1,0,1.25,0,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_floor_2x2,1,0,1.75,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_floor_2x2,-1,0,0.25,0,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_floor_2x2,-1,0,0.75,0,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_floor_2x2,-1,0,1.25,0,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_floor_2x2,-1,0,1.75,0,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_pillarbase_medium,2,1,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_pillarbase_medium,2,-1,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_pillarbase_medium,-2,1,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_pillarbase_medium,-2,-1,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_pillarbase_small,1,0,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_pillarbase_small,-1,0,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_pillarbase_tapered,2,1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_pillarbase_tapered,2,-1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_pillarbase_tapered,-2,1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - Piece_grausten_pillarbase_tapered,-2,-1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial
+  - sign,0,1.2,-1.25,0,0,0, memorialSign3•ownedMemorial
+  - sign,-0.012,1.209,-1.017,0,0,0, memorialSign2•ownedMemorial
+  - sign,-0.011,1.193,-0.7,0,0,0, memorialSign1•ownedMemorial
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned3, <par1>
+    delay: 10
+- prefab: ashwood_pole_1m
+  condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+  type: poke, enigma•memorial•verifyOwned3
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 3
+  - int, enigma•memorial•spawnIssued, 1
+  objectsLimit: 21
+  objects:
+  - prefab: Piece
+    filters:
+    - string, enigma•memorial•owner, <par1>
+    - int, enigma•memorial•rank, 3
+    maxDistance: 8
+    maxHeight: 20
+  data: enigma•memorial•verified
+  injectData: true
+  exec: <save_<enigmaWorldId>•<par1>claimedCentralGrave_1> <save_<enigmaWorldId>•<par1>enigma•memorial•claimPending_0>
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=owned-build-count-verified|cid=<par1>|anchor=<zdo>|rank=3|expected=21|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 3
+  - int, enigma•memorial•spawnIssued, 1
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned3, <par1>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filter: string, longpid, <par1>
+  condition: <load_<par1>deathcounter> >= 10 AND <load_<par1>deathcounter> <= 21 AND <int_enigma•memorial•building> = 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Piece
+    filter: gravePieceChecker
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: ArmorStand_Male,ArmorStand_Female
+    maxDistance: 8
+    maxHeight: 20
+  data: int, enigma•memorial•building, 4
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•buildOwned4, <par1>, <string_pname>, 0
+    delay: 0.1
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=empty-plot-repair-armed|cid=<par1>|anchor=<zdo>|rank=4|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•buildOwned4
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 4
+  data: applyClaimGraveData4
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•spawnOwned4, <par1>, <par2>, <par3>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•spawnOwned4
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 4
+  bannedFilter: int, enigma•memorial•spawnIssued, 1
+  data: int, enigma•memorial•spawnIssued, 1
+  injectData: true
+  spawns:
+  - ArmorStand_Male,-0.039,1.998,-0.152,0,0,0, playerEquipmentHashes•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,-0.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,0.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,0.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,1.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,1,0,1.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,1,0,2.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,-1,0,-0.25,0,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,-1,0,0.25,0,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,0,0,2.75,180,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,0.75,0,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,1.25,0,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,1.75,0,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_2x2,-1,0,2.25,0,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_pillar_arch_small,1,1,2,0,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_pillar_arch_small,-1,1,2,180,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_pillarbase_medium,2,1,-0.5,0,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillarbase_medium,2,-1,-0.5,0,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillarbase_medium,-2,1,-0.5,0,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillarbase_medium,-2,-1,-0.5,0,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillarbase_small,1,1,1,0,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillarbase_small,1,0,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillarbase_small,1,1,2,0,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillarbase_small,-1,1,1,0,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillarbase_small,-1,0,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillarbase_small,-1,1,2,0,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillarbase_tapered,2,1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillarbase_tapered,2,-1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillarbase_tapered,-2,1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_tapered,-2,-1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbeam_small,2,0.5,2.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbeam_small,1.5,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbeam_small,0.5,1,1,0,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbeam_small,2,-0.5,2.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbeam_small,0.5,1,3,0,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbeam_small,-0.5,1,1,0,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbeam_small,1.5,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbeam_small,-0.5,1,3,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbeam_small,0.5,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbeam_small,-1.5,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbeam_small,-0.5,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbeam_small,-2,0.5,2.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbeam_small,-1.5,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbeam_small,-2,-0.5,2.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_wall_2x2,0,1,1,180,0,0, gravePiece•ownedMemorial, 0.12
+  - sign,0,1.2,-1.25,0,0,0, memorialSign3•ownedMemorial, 0.12
+  - sign,-0.012,1.209,-1.017,0,0,0, memorialSign2•ownedMemorial, 0.12
+  - sign,-0.011,1.193,-0.7,0,0,0, memorialSign1•ownedMemorial, 0.12
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned4, <par1>
+    delay: 10
+- prefab: ashwood_pole_1m
+  condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+  type: poke, enigma•memorial•verifyOwned4
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 4
+  - int, enigma•memorial•spawnIssued, 1
+  objectsLimit: 48
+  objects:
+  - prefab: Piece
+    filters:
+    - string, enigma•memorial•owner, <par1>
+    - int, enigma•memorial•rank, 4
+    maxDistance: 8
+    maxHeight: 20
+  data: enigma•memorial•verified
+  injectData: true
+  exec: <save_<enigmaWorldId>•<par1>claimedCentralGrave_1> <save_<enigmaWorldId>•<par1>enigma•memorial•claimPending_0>
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=owned-build-count-verified|cid=<par1>|anchor=<zdo>|rank=4|expected=48|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 4
+  - int, enigma•memorial•spawnIssued, 1
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned4, <par1>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filter: string, longpid, <par1>
+  condition: <load_<par1>deathcounter> >= 22 AND <load_<par1>deathcounter> <= 34 AND <int_enigma•memorial•building> = 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Piece
+    filter: gravePieceChecker
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: ArmorStand_Male,ArmorStand_Female
+    maxDistance: 8
+    maxHeight: 20
+  data: int, enigma•memorial•building, 5
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•buildOwned5, <par1>, <string_pname>, 0
+    delay: 0.1
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=empty-plot-repair-armed|cid=<par1>|anchor=<zdo>|rank=5|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•buildOwned5
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 5
+  data: applyClaimGraveData5
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•spawnOwned5, <par1>, <par2>, <par3>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•spawnOwned5
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 5
+  bannedFilter: int, enigma•memorial•spawnIssued, 1
+  data: int, enigma•memorial•spawnIssued, 1
+  injectData: true
+  spawns:
+  - ArmorStand_Male,0.052,1.936,-0.15,0,0,0, playerEquipmentHashes•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,0.25,180,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,0.75,0,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,1.25,0,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,1.75,0,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,1,0,2.25,0,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,-1,0,0.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,0,0,2.75,180,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,-1,0,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_pillar_arch_small,2,1,1.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_pillar_arch_small,2,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_pillar_arch_small,1,1,2,0,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_pillar_arch_small,2,-1,1.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_pillar_arch_small,2,-1,1.5,0,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,-1,1,2,180,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,-2,1,1.5,180,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,-2,1,1.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,-2,-1,1.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillar_arch_small,-2,-1,1.5,180,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillarbase_medium,2,1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillarbase_medium,2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillarbase_medium,-2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillarbase_small,1,1,1,0,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillarbase_small,1,0,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillarbase_small,1,1,2,0,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillarbase_small,-1,1,1,0,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_small,-1,0,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_small,-1,1,2,0,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_tapered,2,1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_tapered,2,-1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_tapered,-2,1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_tapered,-2,-1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbeam_small,-0.5,-1,3,0,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbeam_small,1,-0.5,3,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbeam_small,-1,-0.5,3,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbeam_small,-1,0.5,3,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbeam_small,2,0.5,2.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbeam_small,1.5,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbeam_small,1,0.5,3,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbeam_small,0.5,-1,3,0,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbeam_small,0.5,1,1,0,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbeam_small,2,-0.5,2.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbeam_small,0.5,1,3,0,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbeam_small,-0.5,1,1,0,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbeam_small,1.5,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbeam_small,-0.5,1,3,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,0.5,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,-1.5,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,-0.5,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,-2,0.5,2.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,-1.5,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,-2,-0.5,2.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_wall_2x2,0,1,1,180,0,0, gravePiece•ownedMemorial, 0.14
+  - sign,0,1.2,-1.25,0,0,0, memorialSign3•ownedMemorial, 0.15
+  - sign,-0.012,1.209,-1.017,0,0,0, memorialSign2•ownedMemorial, 0.15
+  - sign,-0.011,1.193,-0.7,0,0,0, memorialSign1•ownedMemorial, 0.15
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned5, <par1>
+    delay: 10
+- prefab: ashwood_pole_1m
+  condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+  type: poke, enigma•memorial•verifyOwned5
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 5
+  - int, enigma•memorial•spawnIssued, 1
+  objectsLimit: 59
+  objects:
+  - prefab: Piece
+    filters:
+    - string, enigma•memorial•owner, <par1>
+    - int, enigma•memorial•rank, 5
+    maxDistance: 8
+    maxHeight: 20
+  data: enigma•memorial•verified
+  injectData: true
+  exec: <save_<enigmaWorldId>•<par1>claimedCentralGrave_1> <save_<enigmaWorldId>•<par1>enigma•memorial•claimPending_0>
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=owned-build-count-verified|cid=<par1>|anchor=<zdo>|rank=5|expected=59|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 5
+  - int, enigma•memorial•spawnIssued, 1
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned5, <par1>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filter: string, longpid, <par1>
+  condition: <load_<par1>deathcounter> >= 35 AND <load_<par1>deathcounter> <= 49 AND <int_enigma•memorial•building> = 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Piece
+    filter: gravePieceChecker
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: ArmorStand_Male,ArmorStand_Female
+    maxDistance: 8
+    maxHeight: 20
+  data: int, enigma•memorial•building, 6
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•buildOwned6, <par1>, <string_pname>, 0
+    delay: 0.1
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=empty-plot-repair-armed|cid=<par1>|anchor=<zdo>|rank=6|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•buildOwned6
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 6
+  data: applyClaimGraveData6
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•spawnOwned6, <par1>, <par2>, <par3>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•spawnOwned6
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 6
+  bannedFilter: int, enigma•memorial•spawnIssued, 1
+  data: int, enigma•memorial•spawnIssued, 1
+  injectData: true
+  spawns:
+  - ArmorStand_Male,0.009,1.69,-0.15,0,0,0, playerEquipmentHashes•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,0.25,180,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,0.75,0,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,1.25,0,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,1.75,0,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,1,0,2.25,0,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,-1,0,0.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,-1,0,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,-1,0,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_pillar_arch_small,-2,1,2.5,180,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_pillar_arch_small,1,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_pillar_arch_small,2,-1,1.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_pillar_arch_small,2,-1,1.5,0,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_pillar_arch_small,-1,1,2.5,180,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_pillar_arch_small,-2,1,1.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,-2,1,1.5,180,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,2,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,-2,-1,1.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,-2,-1,1.5,180,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillar_arch_small,2,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillar_arch_small,2,1,1.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillarbase_medium,2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillarbase_medium,-2,1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillarbase_medium,-2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillarbase_medium,2,1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillarbase_small,1,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillarbase_small,1,0,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_small,1,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_small,-1,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_small,-1,0,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_small,-1,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_tapered,2,-1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_tapered,-2,1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_tapered,-2,-1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_tapered,2,1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbeam_small,2,0.5,2.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbeam_small,1.5,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbeam_small,0.5,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbeam_small,2,-0.5,2.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbeam_small,0.5,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbeam_small,-0.5,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbeam_small,1.5,-1,2.5,180,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbeam_small,-0.5,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbeam_small,0.5,-1,2.5,180,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbeam_small,-1.5,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbeam_small,-0.5,-1,2.5,180,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbeam_small,-2,0.5,2.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,-1.5,-1,2.5,180,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,-2,-0.5,2.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_wall_2x2,0,1,1.5,180,0,0, gravePiece•ownedMemorial, 0.13
+  - sign,-0.012,1.209,-0.517,0,0,0, memorialSign2•ownedMemorial, 0.14
+  - sign,-0.011,1.193,-0.2,0,0,0, memorialSign1•ownedMemorial, 0.14
+  - sign,0,1.2,-0.75,0,0,0, memorialSign3•ownedMemorial, 0.14
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned6, <par1>
+    delay: 10
+- prefab: ashwood_pole_1m
+  condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+  type: poke, enigma•memorial•verifyOwned6
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 6
+  - int, enigma•memorial•spawnIssued, 1
+  objectsLimit: 55
+  objects:
+  - prefab: Piece
+    filters:
+    - string, enigma•memorial•owner, <par1>
+    - int, enigma•memorial•rank, 6
+    maxDistance: 8
+    maxHeight: 20
+  data: enigma•memorial•verified
+  injectData: true
+  exec: <save_<enigmaWorldId>•<par1>claimedCentralGrave_1> <save_<enigmaWorldId>•<par1>enigma•memorial•claimPending_0>
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=owned-build-count-verified|cid=<par1>|anchor=<zdo>|rank=6|expected=55|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 6
+  - int, enigma•memorial•spawnIssued, 1
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned6, <par1>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filter: string, longpid, <par1>
+  condition: <load_<par1>deathcounter> >= 50 AND <load_<par1>deathcounter> <= 99 AND <int_enigma•memorial•building> = 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Piece
+    filter: gravePieceChecker
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: ArmorStand_Male,ArmorStand_Female
+    maxDistance: 8
+    maxHeight: 20
+  data: int, enigma•memorial•building, 7
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•buildOwned7, <par1>, <string_pname>, 0
+    delay: 0.1
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=empty-plot-repair-armed|cid=<par1>|anchor=<zdo>|rank=7|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•buildOwned7
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 7
+  data: applyClaimGraveData7
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•spawnOwned7, <par1>, <par2>, <par3>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•spawnOwned7
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 7
+  bannedFilter: int, enigma•memorial•spawnIssued, 1
+  data: int, enigma•memorial•spawnIssued, 1
+  injectData: true
+  spawns:
+  - ArmorStand_Male,0.037,2.126,-0.184,0,0,0, playerEquipmentHashes•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,0.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,0.75,0,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,1.25,0,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,1.75,0,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,1,0,2.25,0,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,1,0,2.75,180,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,-1,0,0.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,-1,0,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,2.75,180,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_pillar_arch_small,2,1,2,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_pillar_arch_small,2,1,3,0,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_pillar_arch_small,1,1,3,0,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_pillar_arch_small,2,-1,2,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,2,-1,2,0,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,-1,1,3,180,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,-2,1,2,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,-2,1,3,180,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillar_arch_small,-2,-1,2,180,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillar_arch_small,-2,-1,2,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillarbase_medium,2,1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillarbase_medium,2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillarbase_medium,-2,1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillarbase_medium,-2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillarbase_small,1.032,1.328,-0.191,180,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillarbase_small,2,1,2,0,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_small,1,0,-0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_small,1,1,2,0,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_small,1,1,3,0,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_small,-0.968,1.328,-0.191,180,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_small,2,-1,2,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_small,-1,0,-0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_small,-1,1,2,0,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_small,-1,1,3,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbase_small,-2,1,2,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbase_small,-2,-1,2,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbase_tapered,2,1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbase_tapered,2,-1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbase_tapered,-2,1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbase_tapered,-2,-1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbeam_small,1.5,1,3,180,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbeam_small,2,0.5,3,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbeam_small,0.5,1,2,0,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbeam_small,2,-0.5,3,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbeam_small,0.5,1,4,0,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbeam_small,-0.5,1,2,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,1.5,-1,3,180,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,-0.5,1,4,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,-1.5,1,3,180,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,0.5,-1,3,180,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,-2,0.5,3,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,-0.5,-1,3,180,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,-2,-0.5,3,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,-1.5,-1,3,180,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_wall_2x2,0.032,1.328,-1.191,180,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_wall_2x2,0,1,2,180,0,0, gravePiece•ownedMemorial, 0.15
+  - sign,0,1.2,-0.25,0,0,0, memorialSign3•ownedMemorial, 0.15
+  - sign,-0.012,1.209,-0.017,0,0,0, memorialSign2•ownedMemorial, 0.16
+  - sign,-0.011,1.194,0.3,0,0,0, memorialSign1•ownedMemorial, 0.16
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned7, <par1>
+    delay: 10
+- prefab: ashwood_pole_1m
+  condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+  type: poke, enigma•memorial•verifyOwned7
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 7
+  - int, enigma•memorial•spawnIssued, 1
+  objectsLimit: 62
+  objects:
+  - prefab: Piece
+    filters:
+    - string, enigma•memorial•owner, <par1>
+    - int, enigma•memorial•rank, 7
+    maxDistance: 8
+    maxHeight: 20
+  data: enigma•memorial•verified
+  injectData: true
+  exec: <save_<enigmaWorldId>•<par1>claimedCentralGrave_1> <save_<enigmaWorldId>•<par1>enigma•memorial•claimPending_0>
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=owned-build-count-verified|cid=<par1>|anchor=<zdo>|rank=7|expected=62|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 7
+  - int, enigma•memorial•spawnIssued, 1
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned7, <par1>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filter: string, longpid, <par1>
+  condition: <load_<par1>deathcounter> >= 100 AND <load_<par1>deathcounter> <= 149 AND <int_enigma•memorial•building> = 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Piece
+    filter: gravePieceChecker
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: ArmorStand_Male,ArmorStand_Female
+    maxDistance: 8
+    maxHeight: 20
+  data: int, enigma•memorial•building, 8
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•buildOwned8, <par1>, <string_pname>, 0
+    delay: 0.1
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=empty-plot-repair-armed|cid=<par1>|anchor=<zdo>|rank=8|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•buildOwned8
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 8
+  data: applyClaimGraveData8
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•spawnOwned8, <par1>, <par2>, <par3>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•spawnOwned8
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 8
+  bannedFilter: int, enigma•memorial•spawnIssued, 1
+  data: int, enigma•memorial•spawnIssued, 1
+  injectData: true
+  spawns:
+  - ArmorStand_Male,-0.015,2.242,-0.216,0,0,0, playerEquipmentHashes•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,0.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,0.75,0,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,1.25,0,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,1.75,0,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,1,0,2.25,0,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,1,0,2.75,180,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,-1,0,0.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,-1,0,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,2.75,180,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_pillar_arch_small,1,2,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_pillar_arch_small,2,1,2,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_pillar_arch_small,2,1,3,0,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_pillar_arch_small,-1,2,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,1,1,3,0,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,2,-1,2,0,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,2,-1,2,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,2,-1,3,0,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillar_arch_small,-1,1,3,180,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillar_arch_small,-2,1,2,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillar_arch_small,-2,1,3,180,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillar_arch_small,-2,-1,2,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillar_arch_small,-2,-1,2,180,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillar_arch_small,-2,-1,3,180,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillarbase_medium,2,1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillarbase_medium,2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_medium,-2,1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_medium,-2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_small,2,1,2,0,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_small,1,1,2,0,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_small,1,1,3,0,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_small,2,-1,2,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_small,-1,1,2,0,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_small,-1,1,3,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbase_small,-2,1,2,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbase_small,-2,-1,2,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbase_tapered,2,1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbase_tapered,2,-1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbase_tapered,-2,1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbase_tapered,-2,-1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbeam_small,0.5,1,0.5,180,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbeam_small,1.5,1,3,0,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbeam_small,2,0.5,3,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbeam_small,0.5,1,2,0,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbeam_small,-0.5,1,0.5,180,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbeam_small,2,-0.5,3,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,0.5,1,4,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,-0.5,1,2,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,1.5,-1,3,180,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,-0.5,1,4,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,-1.5,1,3,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,0.5,-1,3,180,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,0.5,-1,4,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,-2,0.5,3,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbeam_small,-0.5,-1,3,180,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbeam_small,-0.5,-1,4,0,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbeam_small,-2,-0.5,3,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbeam_small,-1.5,-1,3,180,0,0, gravePiece•ownedMemorial, 0.16
+  - piece_grausten_stonestair,0,2,-0.5,0,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_wall_2x2,0,1,2,180,0,0, gravePiece•ownedMemorial, 0.16
+  - sign,0,1.2,-0.25,0,0,0, memorialSign3•ownedMemorial, 0.16
+  - sign,-0.012,1.209,-0.017,0,0,0, memorialSign2•ownedMemorial, 0.17
+  - sign,-0.011,1.194,0.3,0,0,0, memorialSign1•ownedMemorial, 0.17
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned8, <par1>
+    delay: 10
+- prefab: ashwood_pole_1m
+  condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+  type: poke, enigma•memorial•verifyOwned8
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 8
+  - int, enigma•memorial•spawnIssued, 1
+  objectsLimit: 66
+  objects:
+  - prefab: Piece
+    filters:
+    - string, enigma•memorial•owner, <par1>
+    - int, enigma•memorial•rank, 8
+    maxDistance: 8
+    maxHeight: 20
+  data: enigma•memorial•verified
+  injectData: true
+  exec: <save_<enigmaWorldId>•<par1>claimedCentralGrave_1> <save_<enigmaWorldId>•<par1>enigma•memorial•claimPending_0>
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=owned-build-count-verified|cid=<par1>|anchor=<zdo>|rank=8|expected=66|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 8
+  - int, enigma•memorial•spawnIssued, 1
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned8, <par1>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filter: string, longpid, <par1>
+  condition: <load_<par1>deathcounter> >= 150 AND <load_<par1>deathcounter> <= 199 AND <int_enigma•memorial•building> = 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Piece
+    filter: gravePieceChecker
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: ArmorStand_Male,ArmorStand_Female
+    maxDistance: 8
+    maxHeight: 20
+  data: int, enigma•memorial•building, 9
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•buildOwned9, <par1>, <string_pname>, 0
+    delay: 0.1
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=empty-plot-repair-armed|cid=<par1>|anchor=<zdo>|rank=9|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•buildOwned9
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 9
+  data: applyClaimGraveData9
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•spawnOwned9, <par1>, <par2>, <par3>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•spawnOwned9
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 9
+  bannedFilter: int, enigma•memorial•spawnIssued, 1
+  data: int, enigma•memorial•spawnIssued, 1
+  injectData: true
+  spawns:
+  - ArmorStand_Male,-0.003,2.213,-0.202,0,0,0, playerEquipmentHashes•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,0.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,0.75,0,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,1.25,0,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,1.75,0,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,1,0,2.25,0,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,1,0,2.75,180,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,-1,0,0.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,-1,0,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,2.75,180,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_pillar_arch_small,1,2,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_pillar_arch_small,2,1,2,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_pillar_arch_small,2,1,3,0,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_pillar_arch_small,-1,2,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,1,1,3,0,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,2,-1,2,0,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,2,-1,2,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,2,-1,3,0,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillar_arch_small,-1,1,3,180,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillar_arch_small,-2,1,2,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillar_arch_small,-2,1,3,180,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillar_arch_small,-2,-1,2,180,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillar_arch_small,-2,-1,2,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillar_arch_small,-2,-1,3,180,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillarbase_medium,2,1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillarbase_medium,2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_medium,-2,1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_medium,-2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_small,2,1,2,0,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_small,1,1,0.5,180,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_small,1,1,1.5,180,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_small,1,1,2,0,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_small,1,1,3,0,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_small,2,-1,2,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbase_small,-1,1,0.5,180,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbase_small,-1,1,1.5,180,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbase_small,-1,1,2,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbase_small,-1,1,3,0,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbase_small,-2,1,2,0,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbase_small,-2,-1,2,0,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbase_tapered,2,1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbase_tapered,2,-1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbase_tapered,-2,1,0.5,180,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbase_tapered,-2,-1,0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbeam_small,0.5,1,0.5,180,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbeam_small,1.5,1,3,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,2,0.5,3,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,0.5,1,2,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,-0.5,1,0.5,180,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,2,-0.5,3,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,0.5,1,4,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,-0.5,1,2,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,1.5,-1,3,180,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,-0.5,1,4,0,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbeam_small,-1.5,1,3,0,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbeam_small,0.5,-1,3,180,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbeam_small,0.5,-1,4,0,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbeam_small,-2,0.5,3,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillarbeam_small,-0.5,-1,3,180,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillarbeam_small,-0.5,-1,4,0,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillarbeam_small,-2,-0.5,3,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillarbeam_small,-1.5,-1,3,180,0,0, gravePiece•ownedMemorial, 0.17
+  - piece_grausten_stonestair,0,2,-0.5,0,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_wall_2x2,0,1,2,180,0,0, gravePiece•ownedMemorial, 0.17
+  - sign,0,1.2,-0.25,0,0,0, memorialSign3•ownedMemorial, 0.17
+  - sign,-0.012,1.209,-0.017,0,0,0, memorialSign2•ownedMemorial, 0.18
+  - sign,-0.011,1.194,0.3,0,0,0, memorialSign1•ownedMemorial, 0.18
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned9, <par1>
+    delay: 10
+- prefab: ashwood_pole_1m
+  condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+  type: poke, enigma•memorial•verifyOwned9
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 9
+  - int, enigma•memorial•spawnIssued, 1
+  objectsLimit: 70
+  objects:
+  - prefab: Piece
+    filters:
+    - string, enigma•memorial•owner, <par1>
+    - int, enigma•memorial•rank, 9
+    maxDistance: 8
+    maxHeight: 20
+  data: enigma•memorial•verified
+  injectData: true
+  exec: <save_<enigmaWorldId>•<par1>claimedCentralGrave_1> <save_<enigmaWorldId>•<par1>enigma•memorial•claimPending_0>
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=owned-build-count-verified|cid=<par1>|anchor=<zdo>|rank=9|expected=70|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 9
+  - int, enigma•memorial•spawnIssued, 1
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned9, <par1>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filter: string, longpid, <par1>
+  condition: <load_<par1>deathcounter> >= 200 AND <load_<par1>deathcounter> <= 249 AND <int_enigma•memorial•building> = 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Piece
+    filter: gravePieceChecker
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: ArmorStand_Male,ArmorStand_Female
+    maxDistance: 8
+    maxHeight: 20
+  data: int, enigma•memorial•building, 10
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•buildOwned10, <par1>, <string_pname>, 0
+    delay: 0.1
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=empty-plot-repair-armed|cid=<par1>|anchor=<zdo>|rank=10|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•buildOwned10
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 10
+  data: applyClaimGraveData10
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•spawnOwned10, <par1>, <par2>, <par3>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•spawnOwned10
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 10
+  bannedFilter: int, enigma•memorial•spawnIssued, 1
+  data: int, enigma•memorial•spawnIssued, 1
+  injectData: true
+  spawns:
+  - ArmorStand_Male,-0.003,2.213,-0.202,0,0,0, playerEquipmentHashes•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,0.25,0,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,1,0,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,1,0,2.75,180,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,1,0,3.25,180,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,-1,0,0.25,180,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_2x2,-1,0,2.75,180,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_2x2,-1,0,3.25,180,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_pillar_arch_small,1,2,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_pillar_arch_small,2,1,2.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,2,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,-1,2,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,1,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,2,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillar_arch_small,2,-1,2.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillar_arch_small,-1,1,2.5,180,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillar_arch_small,-2,1,2.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillar_arch_small,-2,1,3.5,180,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillar_arch_small,-2,-1,2.5,180,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillar_arch_small,-2,-1,2.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillarbase_medium,2,1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillarbase_medium,2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_medium,-2,1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_medium,-2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_small,2,1,2.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_small,1,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_small,1,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_small,1,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_small,2,-1,2.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_small,-1,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbase_small,-1,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbase_small,-1,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbase_small,-2,1,2.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbase_small,-2,-1,2.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbase_tapered,2,1,0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbase_tapered,2,-1,0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbase_tapered,-2,1,0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbase_tapered,-2,-1,0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbeam_small,2,0.5,3.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbeam_small,1.5,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbeam_small,0.5,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbeam_small,0.5,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,2,-0.5,3.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,-0.5,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,0.5,1,4.5,180,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,-0.5,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,1.5,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,-0.5,1,4.5,180,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,-1.5,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,0.5,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbeam_small,-2,0.5,3.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbeam_small,-0.5,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbeam_small,-2,-0.5,3.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbeam_small,-1.5,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.16
+  - piece_grausten_stonestair,0,2,-0.5,0,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_wall_2x2,0,1,1.5,180,0,0, gravePiece•ownedMemorial, 0.16
+  - sign,0,1.2,-0.75,0,0,0, memorialSign3•ownedMemorial, 0.16
+  - sign,-0.012,1.209,-0.517,0,0,0, memorialSign2•ownedMemorial, 0.17
+  - sign,-0.011,1.194,-0.2,0,0,0, memorialSign1•ownedMemorial, 0.17
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned10, <par1>
+    delay: 10
+- prefab: ashwood_pole_1m
+  condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+  type: poke, enigma•memorial•verifyOwned10
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 10
+  - int, enigma•memorial•spawnIssued, 1
+  objectsLimit: 66
+  objects:
+  - prefab: Piece
+    filters:
+    - string, enigma•memorial•owner, <par1>
+    - int, enigma•memorial•rank, 10
+    maxDistance: 8
+    maxHeight: 20
+  data: enigma•memorial•verified
+  injectData: true
+  exec: <save_<enigmaWorldId>•<par1>claimedCentralGrave_1> <save_<enigmaWorldId>•<par1>enigma•memorial•claimPending_0>
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=owned-build-count-verified|cid=<par1>|anchor=<zdo>|rank=10|expected=66|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 10
+  - int, enigma•memorial•spawnIssued, 1
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned10, <par1>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filter: string, longpid, <par1>
+  condition: <load_<par1>deathcounter> >= 250 AND <load_<par1>deathcounter> <= 299 AND <int_enigma•memorial•building> = 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Piece
+    filter: gravePieceChecker
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: ArmorStand_Male,ArmorStand_Female
+    maxDistance: 8
+    maxHeight: 20
+  data: int, enigma•memorial•building, 11
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•buildOwned11, <par1>, <string_pname>, 0
+    delay: 0.1
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=empty-plot-repair-armed|cid=<par1>|anchor=<zdo>|rank=11|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•buildOwned11
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 11
+  data: applyClaimGraveData11
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•spawnOwned11, <par1>, <par2>, <par3>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•spawnOwned11
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 11
+  bannedFilter: int, enigma•memorial•spawnIssued, 1
+  data: int, enigma•memorial•spawnIssued, 1
+  injectData: true
+  spawns:
+  - ArmorStand_Male,-0.073,2.11,-0.15,0,0,0, playerEquipmentHashes•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,0.25,0,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,1,0,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,1,0,2.75,180,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,1,0,3.25,180,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,1,0,3.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,0.25,180,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_2x2,-1,0,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_2x2,-1,0,2.75,180,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_2x2,-1,0,3.25,180,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_2x2,-1,0,3.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,1,2,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,2,1,2.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,2,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,-1,2,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillar_arch_small,1,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillar_arch_small,2,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillar_arch_small,2,-1,2.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillar_arch_small,0,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillar_arch_small,0,1,3.5,180,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillar_arch_small,-1,1,2.5,180,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillar_arch_small,-2,1,2.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillar_arch_small,-2,1,3.5,180,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillar_arch_small,-2,-1,2.5,180,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillar_arch_small,-2,-1,2.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_medium,2,1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillarbase_medium,2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_medium,-2,1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_medium,-2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_small,2,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_small,1,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbase_small,1,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbase_small,1,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbase_small,2,-1,2.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbase_small,-1,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbase_small,-1,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbase_small,-1,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbase_small,-2,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbase_small,-2,-1,2.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbase_tapered,2,1,0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbase_tapered,2,-1,0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbase_tapered,-2,1,0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbase_tapered,-2,-1,0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,2,0.5,3.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,0.5,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,2,-0.5,3.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbeam_small,0.5,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,-0.5,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,0.5,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,1.5,-1,3.5,180,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,-0.5,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbeam_small,-0.5,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbeam_small,0.5,-1,3.5,180,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbeam_small,-0.5,-1,3.5,180,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbeam_small,-2,0.5,3.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillarbeam_small,-2,-0.5,3.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillarbeam_small,-1.5,-1,3.5,180,0,0, gravePiece•ownedMemorial, 0.16
+  - piece_grausten_stonestair,0,2,-0.5,0,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_wall_2x2,0,1,1.5,180,0,0, gravePiece•ownedMemorial, 0.17
+  - sign,0,1.2,-0.75,0,0,0, memorialSign3•ownedMemorial, 0.17
+  - sign,-0.012,1.209,-0.517,0,0,0, memorialSign2•ownedMemorial, 0.17
+  - sign,-0.011,1.194,-0.2,0,0,0, memorialSign1•ownedMemorial, 0.17
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned11, <par1>
+    delay: 10
+- prefab: ashwood_pole_1m
+  condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+  type: poke, enigma•memorial•verifyOwned11
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 11
+  - int, enigma•memorial•spawnIssued, 1
+  objectsLimit: 68
+  objects:
+  - prefab: Piece
+    filters:
+    - string, enigma•memorial•owner, <par1>
+    - int, enigma•memorial•rank, 11
+    maxDistance: 8
+    maxHeight: 20
+  data: enigma•memorial•verified
+  injectData: true
+  exec: <save_<enigmaWorldId>•<par1>claimedCentralGrave_1> <save_<enigmaWorldId>•<par1>enigma•memorial•claimPending_0>
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=owned-build-count-verified|cid=<par1>|anchor=<zdo>|rank=11|expected=68|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 11
+  - int, enigma•memorial•spawnIssued, 1
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned11, <par1>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filter: string, longpid, <par1>
+  condition: <load_<par1>deathcounter> >= 300 AND <load_<par1>deathcounter> <= 399 AND <int_enigma•memorial•building> = 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Piece
+    filter: gravePieceChecker
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: ArmorStand_Male,ArmorStand_Female
+    maxDistance: 8
+    maxHeight: 20
+  data: int, enigma•memorial•building, 12
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•buildOwned12, <par1>, <string_pname>, 0
+    delay: 0.1
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=empty-plot-repair-armed|cid=<par1>|anchor=<zdo>|rank=12|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•buildOwned12
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 12
+  data: applyClaimGraveData12
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•spawnOwned12, <par1>, <par2>, <par3>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•spawnOwned12
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 12
+  bannedFilter: int, enigma•memorial•spawnIssued, 1
+  data: int, enigma•memorial•spawnIssued, 1
+  injectData: true
+  spawns:
+  - ArmorStand_Male,-0.03,2.121,-0.156,0,0,0, playerEquipmentHashes•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,0.25,0,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_2x2,1,0,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,1,0,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,1,0,2.75,180,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,1,0,3.25,180,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_2x2,1,0,3.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,1,0,4.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,0.25,180,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_2x2,-1,0,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_2x2,-1,0,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_2x2,-1,0,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_2x2,-1,0,2.75,180,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_2x2,-1,0,3.25,180,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_2x2,-1,0,3.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_2x2,-1,0,4.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,1,2,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_pillar_arch_small,2,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillar_arch_small,2,1,3.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillar_arch_small,-1,2,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillar_arch_small,1,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_pillar_arch_small,2,-1,3.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillar_arch_small,2,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillar_arch_small,0,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillar_arch_small,0,1,3.5,180,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_pillar_arch_small,-1,1,2.5,180,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillar_arch_small,-2,1,3.5,180,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillar_arch_small,-2,1,3.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillar_arch_small,-2,-1,3.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_pillar_arch_small,-2,-1,3.5,180,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_medium,2,1,-0.5,0,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_medium,2,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_medium,2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_pillarbase_medium,-2,1,-0.5,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbase_medium,-2,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbase_medium,-2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbase_small,1,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillarbase_small,1,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbase_small,1,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbase_small,2,-1,2.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbase_small,2,-1,3.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillarbase_small,-1,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbase_small,-1,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbase_small,-1,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbase_small,-2,-1,2.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillarbase_small,-2,-1,3.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbase_tapered,2,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbase_tapered,2,-1,0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbase_tapered,-2,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillarbase_tapered,-2,-1,0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,2,0.5,4.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,0.5,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,1.5,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbeam_small,0.5,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbeam_small,2,-0.5,4.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbeam_small,-0.5,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbeam_small,0.5,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbeam_small,-0.5,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillarbeam_small,1.5,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillarbeam_small,-0.5,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillarbeam_small,0.5,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillarbeam_small,-1.5,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillarbeam_small,-0.5,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillarbeam_small,-2,0.5,4.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillarbeam_small,-1.5,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillarbeam_small,-2,-0.5,4.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.18
+  - piece_grausten_stonestair,0,2,-0.5,0,0,0, gravePiece•ownedMemorial, 0.18
+  - Piece_grausten_wall_2x2,0,1,1.5,180,0,0, gravePiece•ownedMemorial, 0.18
+  - sign,0,1.2,-0.75,0,0,0, memorialSign3•ownedMemorial, 0.18
+  - sign,-0.012,1.209,-0.517,0,0,0, memorialSign2•ownedMemorial, 0.19
+  - sign,-0.011,1.194,-0.2,0,0,0, memorialSign1•ownedMemorial, 0.19
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned12, <par1>
+    delay: 10
+- prefab: ashwood_pole_1m
+  condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+  type: poke, enigma•memorial•verifyOwned12
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 12
+  - int, enigma•memorial•spawnIssued, 1
+  objectsLimit: 74
+  objects:
+  - prefab: Piece
+    filters:
+    - string, enigma•memorial•owner, <par1>
+    - int, enigma•memorial•rank, 12
+    maxDistance: 8
+    maxHeight: 20
+  data: enigma•memorial•verified
+  injectData: true
+  exec: <save_<enigmaWorldId>•<par1>claimedCentralGrave_1> <save_<enigmaWorldId>•<par1>enigma•memorial•claimPending_0>
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=owned-build-count-verified|cid=<par1>|anchor=<zdo>|rank=12|expected=74|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 12
+  - int, enigma•memorial•spawnIssued, 1
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned12, <par1>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filter: string, longpid, <par1>
+  condition: <load_<par1>deathcounter> >= 400 AND <load_<par1>deathcounter> <= 499 AND <int_enigma•memorial•building> = 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Piece
+    filter: gravePieceChecker
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: ArmorStand_Male,ArmorStand_Female
+    maxDistance: 8
+    maxHeight: 20
+  data: int, enigma•memorial•building, 13
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•buildOwned13, <par1>, <string_pname>, 0
+    delay: 0.1
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=empty-plot-repair-armed|cid=<par1>|anchor=<zdo>|rank=13|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•buildOwned13
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 13
+  data: applyClaimGraveData13
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•spawnOwned13, <par1>, <par2>, <par3>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•spawnOwned13
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 13
+  bannedFilter: int, enigma•memorial•spawnIssued, 1
+  data: int, enigma•memorial•spawnIssued, 1
+  injectData: true
+  spawns:
+  - ArmorStand_Male,-0.018,0.518,4.907,0,0,0, playerEquipmentHashes•ownedMemorial, 0.01
+  - Piece_grausten_floor_1x1,1.5,0.5,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_1x1,1.5,0.5,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_1x1,1.5,0.5,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_1x1,1.5,0.5,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_1x1,1.5,0.5,2.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_1x1,1.5,0.5,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_1x1,1.5,-0.5,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_1x1,1.5,-0.5,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_1x1,0.937,0.546,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_1x1,1.5,-0.5,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_1x1,1.5,-0.5,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_1x1,1.5,-0.5,2.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_1x1,1.5,-0.5,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_1x1,0.937,-0.454,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_1x1,-1.5,0.5,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_1x1,-1.5,0.5,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_1x1,-1.5,0.5,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_1x1,-0.909,0.537,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_1x1,-1.5,0.5,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_1x1,-1.5,0.5,2.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_floor_1x1,-1.5,0.5,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_floor_1x1,-1.5,-0.5,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_floor_1x1,-1.5,-0.5,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_floor_1x1,-1.5,-0.5,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_floor_1x1,-0.909,-0.463,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_floor_1x1,-1.5,-0.5,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_floor_1x1,-1.5,-0.5,2.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_floor_1x1,-1.5,-0.5,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_floor_2x2,1,0,0.25,0,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_floor_2x2,1,0,3.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_floor_2x2,1,0,4.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_floor_2x2,-1,0,0.25,180,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_floor_2x2,1,0,4.75,0,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_floor_2x2,-1,0,3.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_floor_2x2,-1,0,4.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_floor_2x2,-1,0,4.75,180,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillar_arch_small,0,1,3.5,180,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillar_arch_small,0,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillar_arch_small,1,2,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_pillar_arch_small,-1,2,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillar_arch_small,2,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillar_arch_small,1,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillar_arch_small,-1,1,2.5,180,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillar_arch_small,2,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillar_arch_small,1,-1,1.5,0,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillar_arch_small,1,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillar_arch_small,-2,1,3.5,180,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillar_arch_small,0,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillar_arch_small,0,-1,3.5,180,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillar_arch_small,-1,-1,1.5,180,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillar_arch_small,-1,-1,2.5,180,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillar_arch_small,-2,-1,3.5,180,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbase_medium,2,1,-0.5,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbase_medium,2,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbase_medium,2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillarbase_medium,-2,1,-0.5,0,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbase_medium,-2,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbase_medium,-2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbase_small,1,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbase_small,1,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillarbase_small,1,-1,-1.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillarbase_small,-1,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillarbase_small,1,-1,-0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillarbase_small,-1,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillarbase_small,2,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillarbase_small,1,-1,0.5,0,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillarbase_small,2,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillarbase_small,1,-1,1.5,0,0,0, gravePiece•ownedMemorial, 0.18
+  - Piece_grausten_pillarbase_small,2,-1,4,0,0,0, gravePiece•ownedMemorial, 0.18
+  - Piece_grausten_pillarbase_small,-1,-1,-1.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.18
+  - Piece_grausten_pillarbase_small,-1,-1,-0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.18
+  - Piece_grausten_pillarbase_small,-1,-1,0.5,0,0,0, gravePiece•ownedMemorial, 0.19
+  - Piece_grausten_pillarbase_small,-1,-1,1.5,0,0,0, gravePiece•ownedMemorial, 0.19
+  - Piece_grausten_pillarbase_small,-2,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.19
+  - Piece_grausten_pillarbase_small,-2,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.19
+  - Piece_grausten_pillarbase_small,-2,-1,4,0,0,0, gravePiece•ownedMemorial, 0.20
+  - Piece_grausten_pillarbase_tapered,2,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.20
+  - Piece_grausten_pillarbase_tapered,2,-1,0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.20
+  - Piece_grausten_pillarbase_tapered,-2,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.20
+  - Piece_grausten_pillarbase_tapered,-2,-1,0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.21
+  - Piece_grausten_pillarbeam_small,-0.5,1,5,0,0,0, gravePiece•ownedMemorial, 0.21
+  - Piece_grausten_pillarbeam_small,0.5,1,5,0,0,0, gravePiece•ownedMemorial, 0.21
+  - Piece_grausten_pillarbeam_small,1.5,1,5,0,0,0, gravePiece•ownedMemorial, 0.21
+  - Piece_grausten_pillarbeam_small,2,0.5,5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.22
+  - Piece_grausten_pillarbeam_small,2,-0.5,5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.22
+  - Piece_grausten_pillarbeam_small,0.5,-1,0.5,0,0,0, gravePiece•ownedMemorial, 0.22
+  - Piece_grausten_pillarbeam_small,0.5,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.22
+  - Piece_grausten_pillarbeam_small,1.5,-1,5,180,0,0, gravePiece•ownedMemorial, 0.23
+  - Piece_grausten_pillarbeam_small,-0.5,-1,0.5,0,0,0, gravePiece•ownedMemorial, 0.23
+  - Piece_grausten_pillarbeam_small,-1.5,1,5,0,0,0, gravePiece•ownedMemorial, 0.23
+  - Piece_grausten_pillarbeam_small,-0.5,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.23
+  - Piece_grausten_pillarbeam_small,0.5,-1,5,0,0,0, gravePiece•ownedMemorial, 0.24
+  - Piece_grausten_pillarbeam_small,-2,0.5,5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.24
+  - Piece_grausten_pillarbeam_small,-0.5,-1,5,180,0,0, gravePiece•ownedMemorial, 0.24
+  - Piece_grausten_pillarbeam_small,-2,-0.5,5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.24
+  - Piece_grausten_pillarbeam_small,-1.5,-1,5,180,0,0, gravePiece•ownedMemorial, 0.25
+  - piece_grausten_stonestair,0,2,-0.5,0,0,0, gravePiece•ownedMemorial, 0.25
+  - Piece_grausten_wall_2x2,0,-1,0.5,180,0,0, gravePiece•ownedMemorial, 0.25
+  - piece_Lavalantern,-0.011,0.475,-0.203,0,0,0, gravePiece•ownedMemorial, 0.25
+  - sign,0,-0.8,-1.75,0,0,0, memorialSign3•ownedMemorial, 0.26
+  - sign,-0.012,-0.791,-1.517,0,0,0, memorialSign2•ownedMemorial, 0.26
+  - sign,-0.011,-0.806,-1.2,0,0,0, memorialSign1•ownedMemorial, 0.26
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned13, <par1>
+    delay: 10
+- prefab: ashwood_pole_1m
+  condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+  type: poke, enigma•memorial•verifyOwned13
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 13
+  - int, enigma•memorial•spawnIssued, 1
+  objectsLimit: 103
+  objects:
+  - prefab: Piece
+    filters:
+    - string, enigma•memorial•owner, <par1>
+    - int, enigma•memorial•rank, 13
+    maxDistance: 8
+    maxHeight: 20
+  data: enigma•memorial•verified
+  injectData: true
+  exec: <save_<enigmaWorldId>•<par1>claimedCentralGrave_1> <save_<enigmaWorldId>•<par1>enigma•memorial•claimPending_0>
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=owned-build-count-verified|cid=<par1>|anchor=<zdo>|rank=13|expected=103|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 13
+  - int, enigma•memorial•spawnIssued, 1
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned13, <par1>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filter: string, longpid, <par1>
+  condition: <load_<par1>deathcounter> >= 500 AND <load_<par1>deathcounter> <= 599 AND <int_enigma•memorial•building> = 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Piece
+    filter: gravePieceChecker
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: ArmorStand_Male,ArmorStand_Female
+    maxDistance: 8
+    maxHeight: 20
+  data: int, enigma•memorial•building, 14
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•buildOwned14, <par1>, <string_pname>, 0
+    delay: 0.1
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=empty-plot-repair-armed|cid=<par1>|anchor=<zdo>|rank=14|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•buildOwned14
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 14
+  data: applyClaimGraveData14
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•spawnOwned14, <par1>, <par2>, <par3>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•spawnOwned14
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 14
+  bannedFilter: int, enigma•memorial•spawnIssued, 1
+  data: int, enigma•memorial•spawnIssued, 1
+  injectData: true
+  spawns:
+  - ArmorStand_Male,-0.008,0.688,4.907,0,0,0, playerEquipmentHashes•ownedMemorial, 0.01
+  - Piece_grausten_floor_1x1,1.5,0.5,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_1x1,1.5,0.5,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_1x1,1.5,0.5,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_1x1,1.5,0.5,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_1x1,1.5,0.5,2.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_1x1,1.5,0.5,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_1x1,1.5,-0.5,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_1x1,1.5,-0.5,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_1x1,0.937,0.546,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_1x1,1.5,-0.5,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_1x1,1.5,0.5,5.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_1x1,1.5,-0.5,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_1x1,1.5,-0.5,2.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_1x1,1.5,-0.5,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_1x1,-1.5,0.5,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_1x1,-1.5,0.5,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_1x1,0.937,-0.454,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_1x1,-1.5,0.5,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_1x1,-0.909,0.537,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_1x1,1.5,-0.5,5.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_floor_1x1,-1.5,0.5,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_floor_1x1,-1.5,0.5,2.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_floor_1x1,-1.5,0.5,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_floor_1x1,-1.5,-0.5,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_floor_1x1,-1.5,-0.5,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_floor_1x1,-1.5,-0.5,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_floor_1x1,-1.5,0.5,5.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_floor_1x1,-0.909,-0.463,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_floor_1x1,-1.5,-0.5,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_floor_1x1,-1.5,-0.5,2.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_floor_1x1,-1.5,-0.5,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_floor_1x1,-1.5,-0.5,5.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_floor_2x2,1,0,0.25,0,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_floor_2x2,1,0,3.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_floor_2x2,1,0,4.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_floor_2x2,-1,0,0.25,180,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_floor_2x2,1,0,4.75,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_floor_2x2,-1,0,3.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_floor_2x2,-1,0,4.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_floor_2x2,-1,0,4.75,180,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillar_arch_small,1,2,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillar_arch_small,-1,2,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillar_arch_small,2,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_pillar_arch_small,1,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillar_arch_small,0,1,3.5,180,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillar_arch_small,0,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillar_arch_small,-1,1,2.5,180,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillar_arch_small,2,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillar_arch_small,1,-1,1.5,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillar_arch_small,1,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillar_arch_small,-2,1,3.5,180,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillar_arch_small,0,-1,3.5,180,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillar_arch_small,0,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillar_arch_small,-1,-1,1.5,180,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillar_arch_small,-1,-1,2.5,180,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillar_arch_small,-2,-1,3.5,180,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbase_medium,2,1,-0.5,0,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbase_medium,2,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbase_medium,2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillarbase_medium,-2,1,-0.5,0,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillarbase_medium,-2,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillarbase_medium,1,0,4.5,0,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillarbase_medium,-2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillarbase_medium,-1,0,4.5,0,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillarbase_small,1,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillarbase_small,1,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillarbase_small,1,-1,-1.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillarbase_small,1,1,4.5,180,0,0, gravePiece•ownedMemorial, 0.18
+  - Piece_grausten_pillarbase_small,-1,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.18
+  - Piece_grausten_pillarbase_small,1,-1,-0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.18
+  - Piece_grausten_pillarbase_small,-1,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.18
+  - Piece_grausten_pillarbase_small,2,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.19
+  - Piece_grausten_pillarbase_small,1,-1,0.5,0,0,0, gravePiece•ownedMemorial, 0.19
+  - Piece_grausten_pillarbase_small,2,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.19
+  - Piece_grausten_pillarbase_small,1,-1,1.5,0,0,0, gravePiece•ownedMemorial, 0.19
+  - Piece_grausten_pillarbase_small,-1,-1,-1.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.20
+  - Piece_grausten_pillarbase_small,2,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.20
+  - Piece_grausten_pillarbase_small,-1,1,4.5,180,0,0, gravePiece•ownedMemorial, 0.20
+  - Piece_grausten_pillarbase_small,-1,-1,-0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.20
+  - Piece_grausten_pillarbase_small,1,-1,4.5,180,0,0, gravePiece•ownedMemorial, 0.21
+  - Piece_grausten_pillarbase_small,-1,-1,0.5,0,0,0, gravePiece•ownedMemorial, 0.21
+  - Piece_grausten_pillarbase_small,-1,-1,1.5,0,0,0, gravePiece•ownedMemorial, 0.21
+  - Piece_grausten_pillarbase_small,-1,-1,4.5,180,0,0, gravePiece•ownedMemorial, 0.21
+  - Piece_grausten_pillarbase_small,-2,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.22
+  - Piece_grausten_pillarbase_small,-2,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.22
+  - Piece_grausten_pillarbase_small,-2,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.22
+  - Piece_grausten_pillarbase_tapered,2,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.22
+  - Piece_grausten_pillarbase_tapered,2,-1,0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.23
+  - Piece_grausten_pillarbase_tapered,-2,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.23
+  - Piece_grausten_pillarbase_tapered,-2,-1,0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.23
+  - Piece_grausten_pillarbeam_small,1.5,1,5.5,0,0,0, gravePiece•ownedMemorial, 0.23
+  - Piece_grausten_pillarbeam_small,2,0.5,5.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.24
+  - Piece_grausten_pillarbeam_small,0.5,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.24
+  - Piece_grausten_pillarbeam_small,1,0.5,5.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.24
+  - Piece_grausten_pillarbeam_small,-0.5,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.24
+  - Piece_grausten_pillarbeam_small,0.5,-1,0.5,0,0,0, gravePiece•ownedMemorial, 0.25
+  - Piece_grausten_pillarbeam_small,2,-0.5,5.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.25
+  - Piece_grausten_pillarbeam_small,1.5,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.25
+  - Piece_grausten_pillarbeam_small,-0.5,-1,0.5,0,0,0, gravePiece•ownedMemorial, 0.25
+  - Piece_grausten_pillarbeam_small,0.5,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.26
+  - Piece_grausten_pillarbeam_small,1,-0.5,5.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.26
+  - Piece_grausten_pillarbeam_small,-1.5,1,5.5,0,0,0, gravePiece•ownedMemorial, 0.26
+  - Piece_grausten_pillarbeam_small,1.5,-1,5.5,0,0,0, gravePiece•ownedMemorial, 0.26
+  - Piece_grausten_pillarbeam_small,-1,0.5,5.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.27
+  - Piece_grausten_pillarbeam_small,0.5,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.27
+  - Piece_grausten_pillarbeam_small,-0.5,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.27
+  - Piece_grausten_pillarbeam_small,-2,0.5,5.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.27
+  - Piece_grausten_pillarbeam_small,-0.5,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.28
+  - Piece_grausten_pillarbeam_small,-1,-0.5,5.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.28
+  - Piece_grausten_pillarbeam_small,-1.5,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.28
+  - Piece_grausten_pillarbeam_small,-2,-0.5,5.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.28
+  - Piece_grausten_pillarbeam_small,-1.5,-1,5.5,0,0,0, gravePiece•ownedMemorial, 0.29
+  - piece_grausten_stonestair,0,2,-0.5,0,0,0, gravePiece•ownedMemorial, 0.29
+  - Piece_grausten_wall_2x2,0,-1,0.5,180,0,0, gravePiece•ownedMemorial, 0.29
+  - piece_Lavalantern,-0.008,0.554,-0.203,0,0,0, gravePiece•ownedMemorial, 0.29
+  - sign,0,-0.8,-1.75,0,0,0, memorialSign3•ownedMemorial, 0.30
+  - sign,-0.012,-0.791,-1.517,0,0,0, memorialSign2•ownedMemorial, 0.30
+  - sign,-0.011,-0.806,-1.2,0,0,0, memorialSign1•ownedMemorial, 0.30
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned14, <par1>
+    delay: 10
+- prefab: ashwood_pole_1m
+  condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+  type: poke, enigma•memorial•verifyOwned14
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 14
+  - int, enigma•memorial•spawnIssued, 1
+  objectsLimit: 119
+  objects:
+  - prefab: Piece
+    filters:
+    - string, enigma•memorial•owner, <par1>
+    - int, enigma•memorial•rank, 14
+    maxDistance: 8
+    maxHeight: 20
+  data: enigma•memorial•verified
+  injectData: true
+  exec: <save_<enigmaWorldId>•<par1>claimedCentralGrave_1> <save_<enigmaWorldId>•<par1>enigma•memorial•claimPending_0>
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=owned-build-count-verified|cid=<par1>|anchor=<zdo>|rank=14|expected=119|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 14
+  - int, enigma•memorial•spawnIssued, 1
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned14, <par1>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filter: string, longpid, <par1>
+  condition: <load_<par1>deathcounter> >= 600 AND <load_<par1>deathcounter> <= 699 AND <int_enigma•memorial•building> = 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Piece
+    filter: gravePieceChecker
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: ArmorStand_Male,ArmorStand_Female
+    maxDistance: 8
+    maxHeight: 20
+  data: int, enigma•memorial•building, 15
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•buildOwned15, <par1>, <string_pname>, 0
+    delay: 0.1
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=empty-plot-repair-armed|cid=<par1>|anchor=<zdo>|rank=15|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•buildOwned15
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 15
+  data: applyClaimGraveData15
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•spawnOwned15, <par1>, <par2>, <par3>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•spawnOwned15
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 15
+  bannedFilter: int, enigma•memorial•spawnIssued, 1
+  data: int, enigma•memorial•spawnIssued, 1
+  injectData: true
+  spawns:
+  - ArmorStand_Male,0.009,0.718,4.657,0,0,0, playerEquipmentHashes•ownedMemorial, 0.01
+  - Piece_grausten_floor_1x1,1.5,0.5,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_1x1,1.5,0.5,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_1x1,1.5,0.5,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_1x1,1.5,0.5,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_1x1,1.5,0.5,2.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_1x1,1.5,0.5,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_1x1,1.5,-0.5,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_1x1,0.937,0.546,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_1x1,1.5,-0.5,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_1x1,1.5,0.5,5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_1x1,1.5,-0.5,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_1x1,1.5,0.5,5.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_1x1,1.5,-0.5,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_1x1,1.5,-0.5,2.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_1x1,-1.5,0.5,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_1x1,1.5,-0.5,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_1x1,-1.5,0.5,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_1x1,-1.5,0.5,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_1x1,0.937,-0.454,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_1x1,-0.909,0.537,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_floor_1x1,-1.5,0.5,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_floor_1x1,1.5,-0.5,5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_floor_1x1,-1.5,0.5,2.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_floor_1x1,1.5,-0.5,5.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_floor_1x1,-1.5,0.5,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_floor_1x1,-1.5,-0.5,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_floor_1x1,-1.5,-0.5,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_floor_1x1,-1.5,0.5,5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_floor_1x1,-1.5,-0.5,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_floor_1x1,-1.5,0.5,5.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_floor_1x1,-0.909,-0.463,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_floor_1x1,-1.5,-0.5,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_floor_1x1,-1.5,-0.5,2.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_floor_1x1,-1.5,-0.5,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_floor_1x1,-1.5,-0.5,5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_floor_1x1,-1.5,-0.5,5.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_floor_2x2,1,0,0.25,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_floor_2x2,1,0,3.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_floor_2x2,-1,0,0.25,180,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_floor_2x2,1,0,4.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_floor_2x2,1,0,4.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_floor_2x2,-1,0,3.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_floor_2x2,-1,0,4.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_floor_2x2,-1,0,4.5,180,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillar_arch_small,1,2,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillar_arch_small,-1,2,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillar_arch_small,2,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillar_arch_small,1,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillar_arch_small,0,1,3.5,180,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillar_arch_small,0,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillar_arch_small,-1,1,2.5,180,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillar_arch_small,1,-1,1.5,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillar_arch_small,2,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillar_arch_small,1,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillar_arch_small,-2,1,3.5,180,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillar_arch_small,-1,-1,1.5,180,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillar_arch_small,0,-1,3.5,180,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillar_arch_small,0,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillar_arch_small,-1,-1,2.5,180,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillar_arch_small,-2,-1,3.5,180,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillarbase_medium,2,1,-0.5,0,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillarbase_medium,2,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillarbase_medium,2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillarbase_medium,-2,1,-0.5,0,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillarbase_medium,-2,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillarbase_medium,1,0,4.75,0,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillarbase_medium,-2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillarbase_medium,-1,0,4.75,0,0,0, gravePiece•ownedMemorial, 0.18
+  - Piece_grausten_pillarbase_small,1,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.18
+  - Piece_grausten_pillarbase_small,1,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.18
+  - Piece_grausten_pillarbase_small,-1,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.18
+  - Piece_grausten_pillarbase_small,1,-1,-1.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.19
+  - Piece_grausten_pillarbase_small,1,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.19
+  - Piece_grausten_pillarbase_small,1,1,4.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.19
+  - Piece_grausten_pillarbase_small,-1,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.19
+  - Piece_grausten_pillarbase_small,1,-1,-0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.20
+  - Piece_grausten_pillarbase_small,1,-1,0.5,0,0,0, gravePiece•ownedMemorial, 0.20
+  - Piece_grausten_pillarbase_small,2,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.20
+  - Piece_grausten_pillarbase_small,1,-1,1.5,0,0,0, gravePiece•ownedMemorial, 0.20
+  - Piece_grausten_pillarbase_small,2,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.21
+  - Piece_grausten_pillarbase_small,-1,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.21
+  - Piece_grausten_pillarbase_small,-1,-1,-1.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.21
+  - Piece_grausten_pillarbase_small,2,-1,3.75,0,0,0, gravePiece•ownedMemorial, 0.21
+  - Piece_grausten_pillarbase_small,-1,1,4.75,0,0,0, gravePiece•ownedMemorial, 0.22
+  - Piece_grausten_pillarbase_small,0.5,0,4.5,180,0,0, gravePiece•ownedMemorial, 0.22
+  - Piece_grausten_pillarbase_small,2,-1,4.75,0,0,0, gravePiece•ownedMemorial, 0.22
+  - Piece_grausten_pillarbase_small,-1,-1,-0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.22
+  - Piece_grausten_pillarbase_small,-0.5,0,4.5,180,0,0, gravePiece•ownedMemorial, 0.23
+  - Piece_grausten_pillarbase_small,-1,-1,0.5,0,0,0, gravePiece•ownedMemorial, 0.23
+  - Piece_grausten_pillarbase_small,1,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.23
+  - Piece_grausten_pillarbase_small,1,-1,4.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.23
+  - Piece_grausten_pillarbase_small,-1,-1,1.5,0,0,0, gravePiece•ownedMemorial, 0.24
+  - Piece_grausten_pillarbase_small,-2,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.24
+  - Piece_grausten_pillarbase_small,-1,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.24
+  - Piece_grausten_pillarbase_small,-1,-1,4.75,0,0,0, gravePiece•ownedMemorial, 0.24
+  - Piece_grausten_pillarbase_small,-2,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.25
+  - Piece_grausten_pillarbase_small,-2,-1,3.75,0,0,0, gravePiece•ownedMemorial, 0.25
+  - Piece_grausten_pillarbase_small,-2,-1,4.75,0,0,0, gravePiece•ownedMemorial, 0.25
+  - Piece_grausten_pillarbase_tapered,2,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.25
+  - Piece_grausten_pillarbase_tapered,2,-1,0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.26
+  - Piece_grausten_pillarbase_tapered,-2,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.26
+  - Piece_grausten_pillarbase_tapered,1,0,5.75,0,0,0, gravePiece•ownedMemorial, 0.26
+  - Piece_grausten_pillarbase_tapered,-2,-1,0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.26
+  - Piece_grausten_pillarbase_tapered,-1,0,5.75,0,0,0, gravePiece•ownedMemorial, 0.27
+  - Piece_grausten_pillarbeam_small,1.5,1,5.75,180,0,0, gravePiece•ownedMemorial, 0.27
+  - Piece_grausten_pillarbeam_small,2,0.5,5.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.27
+  - Piece_grausten_pillarbeam_small,0.5,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.27
+  - Piece_grausten_pillarbeam_small,1,0.5,5.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.28
+  - Piece_grausten_pillarbeam_small,-0.5,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.28
+  - Piece_grausten_pillarbeam_small,0.5,-1,0.5,0,0,0, gravePiece•ownedMemorial, 0.28
+  - Piece_grausten_pillarbeam_small,2,-0.5,5.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.28
+  - Piece_grausten_pillarbeam_small,-0.5,-1,0.5,0,0,0, gravePiece•ownedMemorial, 0.29
+  - Piece_grausten_pillarbeam_small,1.5,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.29
+  - Piece_grausten_pillarbeam_small,0.5,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.29
+  - Piece_grausten_pillarbeam_small,-1.5,1,5.75,0,0,0, gravePiece•ownedMemorial, 0.29
+  - Piece_grausten_pillarbeam_small,1,-0.5,5.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.30
+  - Piece_grausten_pillarbeam_small,-1,0.5,5.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.30
+  - Piece_grausten_pillarbeam_small,1.5,-1,5.75,180,0,0, gravePiece•ownedMemorial, 0.30
+  - Piece_grausten_pillarbeam_small,-0.5,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.30
+  - Piece_grausten_pillarbeam_small,0.5,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.31
+  - Piece_grausten_pillarbeam_small,0.5,-1,4.75,0,0,0, gravePiece•ownedMemorial, 0.31
+  - Piece_grausten_pillarbeam_small,-2,0.5,5.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.31
+  - Piece_grausten_pillarbeam_small,-0.5,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.31
+  - Piece_grausten_pillarbeam_small,-0.5,-1,4.75,0,0,0, gravePiece•ownedMemorial, 0.32
+  - Piece_grausten_pillarbeam_small,-1,-0.5,5.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.32
+  - Piece_grausten_pillarbeam_small,-1.5,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.32
+  - Piece_grausten_pillarbeam_small,-2,-0.5,5.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.32
+  - Piece_grausten_pillarbeam_small,-1.5,-1,5.75,0,0,0, gravePiece•ownedMemorial, 0.33
+  - piece_grausten_stonestair,0,2,-0.5,0,0,0, gravePiece•ownedMemorial, 0.33
+  - Piece_grausten_wall_2x2,0,-1,0.5,180,0,0, gravePiece•ownedMemorial, 0.33
+  - piece_Lavalantern,0.008,0.508,-0.203,0,0,0, gravePiece•ownedMemorial, 0.33
+  - piece_mistletoe,1.544,1.084,4.17,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.34
+  - piece_mistletoe,-1.547,1.084,4.203,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.34
+  - sign,0,-0.8,-1.75,0,0,0, memorialSign3•ownedMemorial, 0.34
+  - sign,-0.012,-0.791,-1.517,0,0,0, memorialSign2•ownedMemorial, 0.34
+  - sign,-0.011,-0.806,-1.2,0,0,0, memorialSign1•ownedMemorial, 0.35
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned15, <par1>
+    delay: 10
+- prefab: ashwood_pole_1m
+  condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+  type: poke, enigma•memorial•verifyOwned15
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 15
+  - int, enigma•memorial•spawnIssued, 1
+  objectsLimit: 137
+  objects:
+  - prefab: Piece
+    filters:
+    - string, enigma•memorial•owner, <par1>
+    - int, enigma•memorial•rank, 15
+    maxDistance: 8
+    maxHeight: 20
+  data: enigma•memorial•verified
+  injectData: true
+  exec: <save_<enigmaWorldId>•<par1>claimedCentralGrave_1> <save_<enigmaWorldId>•<par1>enigma•memorial•claimPending_0>
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=owned-build-count-verified|cid=<par1>|anchor=<zdo>|rank=15|expected=137|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 15
+  - int, enigma•memorial•spawnIssued, 1
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned15, <par1>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filter: string, longpid, <par1>
+  condition: <load_<par1>deathcounter> >= 700 AND <load_<par1>deathcounter> <= 799 AND <int_enigma•memorial•building> = 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Piece
+    filter: gravePieceChecker
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: ArmorStand_Male,ArmorStand_Female
+    maxDistance: 8
+    maxHeight: 20
+  data: int, enigma•memorial•building, 16
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•buildOwned16, <par1>, <string_pname>, 0
+    delay: 0.1
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=empty-plot-repair-armed|cid=<par1>|anchor=<zdo>|rank=16|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•buildOwned16
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 16
+  data: applyClaimGraveData16
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•spawnOwned16, <par1>, <par2>, <par3>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•spawnOwned16
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 16
+  bannedFilter: int, enigma•memorial•spawnIssued, 1
+  data: int, enigma•memorial•spawnIssued, 1
+  injectData: true
+  spawns:
+  - ArmorStand_Male,-0.013,0.758,4.657,0,0,0, playerEquipmentHashes•ownedMemorial, 0.01
+  - Piece_grausten_floor_1x1,1.5,0.5,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_1x1,1.5,0.5,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_1x1,1.5,0.5,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_1x1,1.5,0.5,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_1x1,1.5,0.5,2.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_1x1,1.5,0.5,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_1x1,1.5,-0.5,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_1x1,0.937,0.546,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_1x1,1.5,-0.5,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_1x1,1.5,0.5,5,0,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_1x1,1.5,-0.5,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_1x1,1.5,0.5,5.5,0,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_1x1,1.5,-0.5,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_1x1,1.5,-0.5,2.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_1x1,-1.5,0.5,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_1x1,1.5,-0.5,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_1x1,-1.5,0.5,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_1x1,-1.5,0.5,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_1x1,0.937,-0.454,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_1x1,-0.909,0.537,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_floor_1x1,-1.5,0.5,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_floor_1x1,1.5,-0.5,5,0,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_floor_1x1,-1.5,0.5,2.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_floor_1x1,1.5,-0.5,5.5,0,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_floor_1x1,-1.5,0.5,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_floor_1x1,-1.5,-0.5,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_floor_1x1,-1.5,-0.5,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_floor_1x1,-1.5,0.5,5,0,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_floor_1x1,-1.5,-0.5,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_floor_1x1,-1.5,0.5,5.5,0,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_floor_1x1,-0.909,-0.463,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_floor_1x1,-1.5,-0.5,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_floor_1x1,-1.5,-0.5,2.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_floor_1x1,-1.5,-0.5,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_floor_1x1,-1.5,-0.5,5,0,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_floor_1x1,-1.5,-0.5,5.5,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_floor_2x2,1,0,0.25,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_floor_2x2,1,0,3.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_floor_2x2,-1,0,0.25,180,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_floor_2x2,1,0,4.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_floor_2x2,1,0,4.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_floor_2x2,-1,0,3.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_floor_2x2,-1,0,4.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_floor_2x2,-1,0,4.5,180,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillar_arch_small,1,2,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillar_arch_small,-1,2,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillar_arch_small,2,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillar_arch_small,1,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillar_arch_small,2,1,4.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillar_arch_small,0,1,3.5,180,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillar_arch_small,0,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillar_arch_small,-1,1,2.5,180,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillar_arch_small,1,-1,1.5,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillar_arch_small,2,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillar_arch_small,-2,1,3.5,180,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillar_arch_small,1,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillar_arch_small,2,-1,4.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillar_arch_small,-2,1,4.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillar_arch_small,1,0,7.75,0,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillar_arch_small,-1,-1,1.5,180,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillar_arch_small,0,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillar_arch_small,0,-1,3.5,180,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillar_arch_small,-1,-1,2.5,180,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillar_arch_small,-1,0,7.75,180,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillar_arch_small,-2,-1,3.5,180,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillar_arch_small,-2,-1,4.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillarbase_medium,2,1,-0.5,0,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillarbase_medium,2,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.18
+  - Piece_grausten_pillarbase_medium,2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.18
+  - Piece_grausten_pillarbase_medium,-2,1,-0.5,0,0,0, gravePiece•ownedMemorial, 0.18
+  - Piece_grausten_pillarbase_medium,-2,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.18
+  - Piece_grausten_pillarbase_medium,1,0,4.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.19
+  - Piece_grausten_pillarbase_medium,-2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.19
+  - Piece_grausten_pillarbase_medium,-1,0,4.75,180,0,0, gravePiece•ownedMemorial, 0.19
+  - Piece_grausten_pillarbase_small,1,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.19
+  - Piece_grausten_pillarbase_small,2,1,3,0,0,0, gravePiece•ownedMemorial, 0.20
+  - Piece_grausten_pillarbase_small,1,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.20
+  - Piece_grausten_pillarbase_small,2,1,3.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.20
+  - Piece_grausten_pillarbase_small,-1,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.20
+  - Piece_grausten_pillarbase_small,1,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.21
+  - Piece_grausten_pillarbase_small,1,-1,-1.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.21
+  - Piece_grausten_pillarbase_small,1,1,4.75,180,0,0, gravePiece•ownedMemorial, 0.21
+  - Piece_grausten_pillarbase_small,-1,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.21
+  - Piece_grausten_pillarbase_small,1,-1,-0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.22
+  - Piece_grausten_pillarbase_small,1,-1,0.5,0,0,0, gravePiece•ownedMemorial, 0.22
+  - Piece_grausten_pillarbase_small,2,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.22
+  - Piece_grausten_pillarbase_small,1,-1,1.5,0,0,0, gravePiece•ownedMemorial, 0.22
+  - Piece_grausten_pillarbase_small,-1,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.23
+  - Piece_grausten_pillarbase_small,2,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.23
+  - Piece_grausten_pillarbase_small,-1,1,4.75,180,0,0, gravePiece•ownedMemorial, 0.23
+  - Piece_grausten_pillarbase_small,-1,-1,-1.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.23
+  - Piece_grausten_pillarbase_small,2,-1,3.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.24
+  - Piece_grausten_pillarbase_small,-2,1,3,0,0,0, gravePiece•ownedMemorial, 0.24
+  - Piece_grausten_pillarbase_small,0.5,0,4.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.24
+  - Piece_grausten_pillarbase_small,-2,1,3.75,180,0,0, gravePiece•ownedMemorial, 0.24
+  - Piece_grausten_pillarbase_small,-1,-1,-0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.25
+  - Piece_grausten_pillarbase_small,0.5,0,5.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.25
+  - Piece_grausten_pillarbase_small,-0.5,0,4.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.25
+  - Piece_grausten_pillarbase_small,-1,-1,0.5,0,0,0, gravePiece•ownedMemorial, 0.25
+  - Piece_grausten_pillarbase_small,1,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.26
+  - Piece_grausten_pillarbase_small,1,-1,4.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.26
+  - Piece_grausten_pillarbase_small,-0.5,0,5.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.26
+  - Piece_grausten_pillarbase_small,-1,-1,1.5,0,0,0, gravePiece•ownedMemorial, 0.26
+  - Piece_grausten_pillarbase_small,-2,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.27
+  - Piece_grausten_pillarbase_small,-1,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.27
+  - Piece_grausten_pillarbase_small,-1,-1,4.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.27
+  - Piece_grausten_pillarbase_small,-2,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.27
+  - Piece_grausten_pillarbase_small,-2,-1,3.75,180,0,0, gravePiece•ownedMemorial, 0.28
+  - Piece_grausten_pillarbase_tapered,2,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.28
+  - Piece_grausten_pillarbase_tapered,2,-1,0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.28
+  - Piece_grausten_pillarbase_tapered,-2,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.28
+  - Piece_grausten_pillarbase_tapered,1,0,5.75,0,0,0, gravePiece•ownedMemorial, 0.29
+  - Piece_grausten_pillarbase_tapered,-1,0,5.75,0,0,0, gravePiece•ownedMemorial, 0.29
+  - Piece_grausten_pillarbase_tapered,-2,-1,0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.29
+  - Piece_grausten_pillarbeam_small,1.5,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.29
+  - Piece_grausten_pillarbeam_small,1.5,1,5.75,0,0,0, gravePiece•ownedMemorial, 0.30
+  - Piece_grausten_pillarbeam_small,2,0.5,5.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.30
+  - Piece_grausten_pillarbeam_small,0.5,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.30
+  - Piece_grausten_pillarbeam_small,1,0.5,5.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.30
+  - Piece_grausten_pillarbeam_small,-0.5,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.31
+  - Piece_grausten_pillarbeam_small,0.5,-1,0.5,0,0,0, gravePiece•ownedMemorial, 0.31
+  - Piece_grausten_pillarbeam_small,2,-0.5,5.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.31
+  - Piece_grausten_pillarbeam_small,-1.5,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.31
+  - Piece_grausten_pillarbeam_small,-0.5,-1,0.5,0,0,0, gravePiece•ownedMemorial, 0.32
+  - Piece_grausten_pillarbeam_small,1.5,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.32
+  - Piece_grausten_pillarbeam_small,0.5,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.32
+  - Piece_grausten_pillarbeam_small,-1.5,1,5.75,0,0,0, gravePiece•ownedMemorial, 0.32
+  - Piece_grausten_pillarbeam_small,1,-0.5,5.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.33
+  - Piece_grausten_pillarbeam_small,-1,0.5,5.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.33
+  - Piece_grausten_pillarbeam_small,1.5,-1,5.75,180,0,0, gravePiece•ownedMemorial, 0.33
+  - Piece_grausten_pillarbeam_small,0.5,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.33
+  - Piece_grausten_pillarbeam_small,-0.5,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.34
+  - Piece_grausten_pillarbeam_small,0.5,-1,4.75,0,0,0, gravePiece•ownedMemorial, 0.34
+  - Piece_grausten_pillarbeam_small,-2,0.5,5.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.34
+  - Piece_grausten_pillarbeam_small,-0.5,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.34
+  - Piece_grausten_pillarbeam_small,-0.5,-1,4.75,0,0,0, gravePiece•ownedMemorial, 0.35
+  - Piece_grausten_pillarbeam_small,-1,-0.5,5.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.35
+  - Piece_grausten_pillarbeam_small,-1.5,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.35
+  - Piece_grausten_pillarbeam_small,-2,-0.5,5.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.35
+  - Piece_grausten_pillarbeam_small,-1.5,-1,5.75,0,0,0, gravePiece•ownedMemorial, 0.36
+  - piece_grausten_stonestair,0,2,-0.5,0,0,0, gravePiece•ownedMemorial, 0.36
+  - Piece_grausten_wall_2x2,0,-1,0.5,180,0,0, gravePiece•ownedMemorial, 0.36
+  - piece_Lavalantern,0.008,0.517,-0.203,0,0,0, gravePiece•ownedMemorial, 0.36
+  - piece_mistletoe,1.494,1.083,4.194,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.37
+  - piece_mistletoe,-1.568,1.084,4.142,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.37
+  - sign,0,-0.8,-1.75,0,0,0, memorialSign3•ownedMemorial, 0.37
+  - sign,-0.012,-0.791,-1.517,0,0,0, memorialSign2•ownedMemorial, 0.37
+  - sign,-0.011,-0.806,-1.2,0,0,0, memorialSign1•ownedMemorial, 0.38
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned16, <par1>
+    delay: 10
+- prefab: ashwood_pole_1m
+  condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+  type: poke, enigma•memorial•verifyOwned16
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 16
+  - int, enigma•memorial•spawnIssued, 1
+  objectsLimit: 149
+  objects:
+  - prefab: Piece
+    filters:
+    - string, enigma•memorial•owner, <par1>
+    - int, enigma•memorial•rank, 16
+    maxDistance: 8
+    maxHeight: 20
+  data: enigma•memorial•verified
+  injectData: true
+  exec: <save_<enigmaWorldId>•<par1>claimedCentralGrave_1> <save_<enigmaWorldId>•<par1>enigma•memorial•claimPending_0>
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=owned-build-count-verified|cid=<par1>|anchor=<zdo>|rank=16|expected=149|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 16
+  - int, enigma•memorial•spawnIssued, 1
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned16, <par1>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filter: string, longpid, <par1>
+  condition: <load_<par1>deathcounter> >= 800 AND <load_<par1>deathcounter> <= 999 AND <int_enigma•memorial•building> = 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Piece
+    filter: gravePieceChecker
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: ArmorStand_Male,ArmorStand_Female
+    maxDistance: 8
+    maxHeight: 20
+  data: int, enigma•memorial•building, 17
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•buildOwned17, <par1>, <string_pname>, 0
+    delay: 0.1
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=empty-plot-repair-armed|cid=<par1>|anchor=<zdo>|rank=17|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•buildOwned17
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 17
+  data: applyClaimGraveData17
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•spawnOwned17, <par1>, <par2>, <par3>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•spawnOwned17
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 17
+  bannedFilter: int, enigma•memorial•spawnIssued, 1
+  data: int, enigma•memorial•spawnIssued, 1
+  injectData: true
+  spawns:
+  - ArmorStand_Male,0.006,0.708,4.657,0,0,0, playerEquipmentHashes•ownedMemorial, 0.01
+  - fx_ashvine_leaf_puff,-1.97,2.024,11.319,-134.99060890990887,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_1x1,1.5,0.5,5.5,0,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_1x1,1.5,-0.5,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_1x1,1.5,-0.5,2.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_1x1,-1.5,0.5,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_1x1,1.5,-0.5,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_1x1,-1.5,0.5,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_1x1,-1.5,0.5,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_1x1,0.937,-0.454,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_1x1,-0.909,0.537,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_1x1,-1.5,0.5,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_1x1,1.5,-0.5,5,0,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_1x1,-1.5,0.5,2.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_1x1,1.5,-0.5,5.5,0,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_1x1,-1.5,0.5,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_1x1,-1.5,-0.5,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_1x1,-1.5,-0.5,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_1x1,-1.5,0.5,5,180,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_1x1,-1.5,-0.5,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_floor_1x1,-1.5,0.5,5.5,180,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_floor_1x1,-0.909,-0.463,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_floor_1x1,-1.5,-0.5,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_floor_1x1,-1.5,-0.5,2.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_floor_1x1,-1.5,-0.5,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_floor_1x1,-1.5,-0.5,5,180,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_floor_1x1,-1.5,-0.5,5.5,180,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_floor_1x1,1.5,0.5,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_floor_1x1,1.5,0.5,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_floor_1x1,1.5,0.5,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_floor_1x1,1.5,0.5,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_floor_1x1,1.5,0.5,2.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_floor_1x1,1.5,0.5,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_floor_1x1,1.5,-0.5,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_floor_1x1,0.937,0.546,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_floor_1x1,1.5,-0.5,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_floor_1x1,1.5,0.5,5,0,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_floor_1x1,1.5,-0.5,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_floor_2x2,-1,0,0.25,180,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_floor_2x2,1,0,3.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_floor_2x2,1,0,4.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_floor_2x2,1,0,4.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_floor_2x2,-1,0,3.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_floor_2x2,-1,0,4.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_floor_2x2,-1,0,4.5,180,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_floor_2x2,1,0,0.25,0,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillar_arch_small,-1,1,2.5,180,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_pillar_arch_small,1,-1,1.5,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillar_arch_small,2,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillar_arch_small,-2,1,3.5,180,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillar_arch_small,1,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillar_arch_small,2,-1,4.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillar_arch_small,-2,1,4.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillar_arch_small,1,0,8.75,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillar_arch_small,0.5,0,8.5,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillar_arch_small,-1,-1,1.5,180,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillar_arch_small,0,-1,3.5,180,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillar_arch_small,0,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillar_arch_small,-1,-1,2.5,180,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillar_arch_small,-0.5,0,8.5,180,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillar_arch_small,-1,0,8.75,180,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillar_arch_small,-2,-1,3.5,180,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillar_arch_small,-2,-1,4.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillar_arch_small,1,2,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillar_arch_small,-1,2,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillar_arch_small,2,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillar_arch_small,1,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillar_arch_small,2,1,4.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.18
+  - Piece_grausten_pillar_arch_small,0,1,3.5,180,0,0, gravePiece•ownedMemorial, 0.18
+  - Piece_grausten_pillar_arch_small,0,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.18
+  - Piece_grausten_pillarbase_medium,1,0,4.75,0,0,0, gravePiece•ownedMemorial, 0.18
+  - Piece_grausten_pillarbase_medium,1,0,5.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.19
+  - Piece_grausten_pillarbase_medium,-2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.19
+  - Piece_grausten_pillarbase_medium,-1,0,4.75,0,0,0, gravePiece•ownedMemorial, 0.19
+  - Piece_grausten_pillarbase_medium,-1,0,5.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.19
+  - Piece_grausten_pillarbase_medium,2,1,-0.5,0,0,0, gravePiece•ownedMemorial, 0.20
+  - Piece_grausten_pillarbase_medium,2,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.20
+  - Piece_grausten_pillarbase_medium,2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.20
+  - Piece_grausten_pillarbase_medium,-2,1,-0.5,0,0,0, gravePiece•ownedMemorial, 0.20
+  - Piece_grausten_pillarbase_medium,-2,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.21
+  - Piece_grausten_pillarbase_small,1,-1,-0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.21
+  - Piece_grausten_pillarbase_small,1,-1,0.5,0,0,0, gravePiece•ownedMemorial, 0.21
+  - Piece_grausten_pillarbase_small,2,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.21
+  - Piece_grausten_pillarbase_small,-1,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.22
+  - Piece_grausten_pillarbase_small,1,-1,1.5,0,0,0, gravePiece•ownedMemorial, 0.22
+  - Piece_grausten_pillarbase_small,2,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.22
+  - Piece_grausten_pillarbase_small,-1,1,4.75,0,0,0, gravePiece•ownedMemorial, 0.22
+  - Piece_grausten_pillarbase_small,-1,-1,-1.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.23
+  - Piece_grausten_pillarbase_small,-2,1,3,0,0,0, gravePiece•ownedMemorial, 0.23
+  - Piece_grausten_pillarbase_small,2,-1,3.75,0,0,0, gravePiece•ownedMemorial, 0.23
+  - Piece_grausten_pillarbase_small,0.5,0,4.5,0,0,0, gravePiece•ownedMemorial, 0.23
+  - Piece_grausten_pillarbase_small,-2,1,3.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.24
+  - Piece_grausten_pillarbase_small,0.5,0,5.5,0,0,0, gravePiece•ownedMemorial, 0.24
+  - Piece_grausten_pillarbase_small,-1,-1,-0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.24
+  - Piece_grausten_pillarbase_small,0.5,0,6.5,0,0,0, gravePiece•ownedMemorial, 0.24
+  - Piece_grausten_pillarbase_small,-0.5,0,4.5,0,0,0, gravePiece•ownedMemorial, 0.25
+  - Piece_grausten_pillarbase_small,-1,-1,0.5,0,0,0, gravePiece•ownedMemorial, 0.25
+  - Piece_grausten_pillarbase_small,1,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.25
+  - Piece_grausten_pillarbase_small,0.5,0,7.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.25
+  - Piece_grausten_pillarbase_small,1,-1,4.75,0,0,0, gravePiece•ownedMemorial, 0.26
+  - Piece_grausten_pillarbase_small,-0.5,0,5.5,0,0,0, gravePiece•ownedMemorial, 0.26
+  - Piece_grausten_pillarbase_small,-1,-1,1.5,0,0,0, gravePiece•ownedMemorial, 0.26
+  - Piece_grausten_pillarbase_small,-0.5,0,6.5,0,0,0, gravePiece•ownedMemorial, 0.26
+  - Piece_grausten_pillarbase_small,-0.5,0,7.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.27
+  - Piece_grausten_pillarbase_small,-1,-1,4.25,0,0,0, gravePiece•ownedMemorial, 0.27
+  - Piece_grausten_pillarbase_small,-2,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.27
+  - Piece_grausten_pillarbase_small,-1,-1,4.75,0,0,0, gravePiece•ownedMemorial, 0.27
+  - Piece_grausten_pillarbase_small,-2,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.28
+  - Piece_grausten_pillarbase_small,-2,-1,4.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.28
+  - Piece_grausten_pillarbase_small,1,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.28
+  - Piece_grausten_pillarbase_small,2,1,3,0,0,0, gravePiece•ownedMemorial, 0.28
+  - Piece_grausten_pillarbase_small,1,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.29
+  - Piece_grausten_pillarbase_small,2,1,3.75,0,0,0, gravePiece•ownedMemorial, 0.29
+  - Piece_grausten_pillarbase_small,-1,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.29
+  - Piece_grausten_pillarbase_small,1,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.29
+  - Piece_grausten_pillarbase_small,1,-1,-1.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.30
+  - Piece_grausten_pillarbase_small,1,1,4.75,0,0,0, gravePiece•ownedMemorial, 0.30
+  - Piece_grausten_pillarbase_small,-1,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.30
+  - Piece_grausten_pillarbase_tapered,-2,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.30
+  - Piece_grausten_pillarbase_tapered,1,0,6.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.31
+  - Piece_grausten_pillarbase_tapered,-2,-1,0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.31
+  - Piece_grausten_pillarbase_tapered,-1,0,6.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.31
+  - Piece_grausten_pillarbase_tapered,2,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.31
+  - Piece_grausten_pillarbase_tapered,2,-1,0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.32
+  - Piece_grausten_pillarbeam_small,-0.5,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.32
+  - Piece_grausten_pillarbeam_small,1,0.5,5.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.32
+  - Piece_grausten_pillarbeam_small,0.5,-1,0.5,0,0,0, gravePiece•ownedMemorial, 0.32
+  - Piece_grausten_pillarbeam_small,2,-0.5,5.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.33
+  - Piece_grausten_pillarbeam_small,-1.5,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.33
+  - Piece_grausten_pillarbeam_small,-0.5,-1,0.5,0,0,0, gravePiece•ownedMemorial, 0.33
+  - Piece_grausten_pillarbeam_small,-1.5,1,5.75,0,0,0, gravePiece•ownedMemorial, 0.33
+  - Piece_grausten_pillarbeam_small,0.5,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.34
+  - Piece_grausten_pillarbeam_small,1.5,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.34
+  - Piece_grausten_pillarbeam_small,1,-0.5,5.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.34
+  - Piece_grausten_pillarbeam_small,-1,0.5,5.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.34
+  - Piece_grausten_pillarbeam_small,1.5,-1,5.75,0,0,0, gravePiece•ownedMemorial, 0.35
+  - Piece_grausten_pillarbeam_small,-0.5,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.35
+  - Piece_grausten_pillarbeam_small,0.5,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.35
+  - Piece_grausten_pillarbeam_small,0.5,-1,4.75,0,0,0, gravePiece•ownedMemorial, 0.35
+  - Piece_grausten_pillarbeam_small,-2,0.5,5.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.36
+  - Piece_grausten_pillarbeam_small,-0.5,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.36
+  - Piece_grausten_pillarbeam_small,-0.5,-1,4.75,0,0,0, gravePiece•ownedMemorial, 0.36
+  - Piece_grausten_pillarbeam_small,-1,-0.5,5.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.36
+  - Piece_grausten_pillarbeam_small,-1.5,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.37
+  - Piece_grausten_pillarbeam_small,-2,-0.5,5.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.37
+  - Piece_grausten_pillarbeam_small,-1.5,-1,5.75,0,0,0, gravePiece•ownedMemorial, 0.37
+  - Piece_grausten_pillarbeam_small,1.5,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.37
+  - Piece_grausten_pillarbeam_small,1.5,1,5.75,0,0,0, gravePiece•ownedMemorial, 0.38
+  - Piece_grausten_pillarbeam_small,2,0.5,5.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.38
+  - Piece_grausten_pillarbeam_small,0.5,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.38
+  - piece_grausten_stonestair,0,2,-0.5,0,0,0, gravePiece•ownedMemorial, 0.38
+  - Piece_grausten_wall_2x2,0,-1,0.5,180,0,0, gravePiece•ownedMemorial, 0.39
+  - piece_Lavalantern,-0.008,0.557,-0.203,0,0,0, gravePiece•ownedMemorial, 0.39
+  - piece_mistletoe,-1.55,1.083,4.209,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.39
+  - piece_mistletoe,1.527,1.083,4.198,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.39
+  - sign,-0.012,-0.791,-1.517,0,0,0, memorialSign3•ownedMemorial, 0.40
+  - sign,-0.011,-0.806,-1.2,0,0,0, memorialSign2•ownedMemorial, 0.40
+  - sign,0,-0.8,-1.75,0,0,0, memorialSign1•ownedMemorial, 0.40
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned17, <par1>
+    delay: 10
+- prefab: ashwood_pole_1m
+  condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+  type: poke, enigma•memorial•verifyOwned17
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 17
+  - int, enigma•memorial•spawnIssued, 1
+  objectsLimit: 159
+  objects:
+  - prefab: Piece
+    filters:
+    - string, enigma•memorial•owner, <par1>
+    - int, enigma•memorial•rank, 17
+    maxDistance: 8
+    maxHeight: 20
+  data: enigma•memorial•verified
+  injectData: true
+  exec: <save_<enigmaWorldId>•<par1>claimedCentralGrave_1> <save_<enigmaWorldId>•<par1>enigma•memorial•claimPending_0>
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=owned-build-count-verified|cid=<par1>|anchor=<zdo>|rank=17|expected=159|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 17
+  - int, enigma•memorial•spawnIssued, 1
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned17, <par1>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filter: string, longpid, <par1>
+  condition: <load_<par1>deathcounter> >= 1000 AND <load_<par1>deathcounter> <= 2147483647 AND <int_enigma•memorial•building> = 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Piece
+    filter: gravePieceChecker
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: ArmorStand_Male,ArmorStand_Female
+    maxDistance: 8
+    maxHeight: 20
+  data: int, enigma•memorial•building, 18
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•buildOwned18, <par1>, <string_pname>, 0
+    delay: 0.1
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=empty-plot-repair-armed|cid=<par1>|anchor=<zdo>|rank=18|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•buildOwned18
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 18
+  data: applyClaimGraveData18
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•spawnOwned18, <par1>, <par2>, <par3>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•spawnOwned18
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 18
+  bannedFilter: int, enigma•memorial•spawnIssued, 1
+  data: int, enigma•memorial•spawnIssued, 1
+  injectData: true
+  spawns:
+  - ArmorStand_Male,0.001,0.686,4.907,0,0,0, playerEquipmentHashes•ownedMemorial, 0.01
+  - Piece_grausten_floor_1x1,1.5,0.5,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_1x1,1.5,0.5,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_1x1,1.5,0.5,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.01
+  - Piece_grausten_floor_1x1,1.5,0.5,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_1x1,1.5,0.5,2.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_1x1,1.5,0.5,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_1x1,1.5,-0.5,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.02
+  - Piece_grausten_floor_1x1,0.937,0.546,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_1x1,1.5,-0.5,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_1x1,1.5,-0.5,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_1x1,1.5,0.5,5.25,0,0,0, gravePiece•ownedMemorial, 0.03
+  - Piece_grausten_floor_1x1,1.5,-0.5,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_1x1,1.5,0.5,5.75,0,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_1x1,-1.5,0.5,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_1x1,1.5,0.5,6.25,0,0,0, gravePiece•ownedMemorial, 0.04
+  - Piece_grausten_floor_1x1,1.5,-0.5,2.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_1x1,-1.5,0.5,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_1x1,1.5,-0.5,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_1x1,-1.5,0.5,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.05
+  - Piece_grausten_floor_1x1,0.937,-0.454,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_floor_1x1,-0.909,0.537,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_floor_1x1,-1.5,0.5,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_floor_1x1,-1.5,0.5,2.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.06
+  - Piece_grausten_floor_1x1,1.5,-0.5,5.25,0,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_floor_1x1,-1.5,0.5,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_floor_1x1,1.5,-0.5,5.75,0,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_floor_1x1,1.5,-0.5,6.25,0,0,0, gravePiece•ownedMemorial, 0.07
+  - Piece_grausten_floor_1x1,-1.5,-0.5,0.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_floor_1x1,-1.5,-0.5,1.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_floor_1x1,-1.5,-0.5,1.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_floor_1x1,-1.5,0.5,5.25,180,0,0, gravePiece•ownedMemorial, 0.08
+  - Piece_grausten_floor_1x1,-0.909,-0.463,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_floor_1x1,-1.5,0.5,5.75,180,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_floor_1x1,-1.5,-0.5,2.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_floor_1x1,-1.5,0.5,6.25,180,0,0, gravePiece•ownedMemorial, 0.09
+  - Piece_grausten_floor_1x1,-1.5,-0.5,2.75,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_floor_1x1,-1.5,-0.5,3.25,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_floor_1x1,-1.5,-0.5,5.25,180,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_floor_1x1,-1.5,-0.5,5.75,180,0,0, gravePiece•ownedMemorial, 0.10
+  - Piece_grausten_floor_1x1,-1.5,-0.5,6.25,180,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_floor_2x2,1,0,0.25,0,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_floor_2x2,-1,0,0.25,180,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_floor_2x2,1,0,3.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.11
+  - Piece_grausten_floor_2x2,1,0,4.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_floor_2x2,1,0,4.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_floor_2x2,-1,0,3.75,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_floor_2x2,-1,0,4.25,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.12
+  - Piece_grausten_floor_2x2,-1,0,4.75,180,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillar_arch_small,-0.5,0,13.25,180,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillar_arch_small,0.5,0,7.25,0,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillar_arch_small,-0.5,0,9.25,180,0,0, gravePiece•ownedMemorial, 0.13
+  - Piece_grausten_pillar_arch_small,-0.5,0,11.25,180,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillar_arch_small,0.5,0,11.25,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillar_arch_small,-1,0,13.5,180,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillar_arch_small,1,0,13.5,0,0,0, gravePiece•ownedMemorial, 0.14
+  - Piece_grausten_pillar_arch_small,-0.5,0,7.25,180,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillar_arch_small,0.5,0,9.25,0,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillar_arch_small,1,2,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillar_arch_small,-1,2,-0.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.15
+  - Piece_grausten_pillar_arch_small,2,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillar_arch_small,1,1,2.5,0,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillar_arch_small,2,1,5.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillar_arch_small,0,1,3.5,180,0,0, gravePiece•ownedMemorial, 0.16
+  - Piece_grausten_pillar_arch_small,0,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillar_arch_small,-1,1,2.5,180,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillar_arch_small,1,-1,1.5,0,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillar_arch_small,2,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.17
+  - Piece_grausten_pillar_arch_small,-2,1,3.5,180,0,0, gravePiece•ownedMemorial, 0.18
+  - Piece_grausten_pillar_arch_small,1,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.18
+  - Piece_grausten_pillar_arch_small,2,-1,5.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.18
+  - Piece_grausten_pillar_arch_small,-2,1,5.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.18
+  - Piece_grausten_pillar_arch_small,-1,-1,1.5,180,0,0, gravePiece•ownedMemorial, 0.19
+  - Piece_grausten_pillar_arch_small,0,-1,3.5,180,0,0, gravePiece•ownedMemorial, 0.19
+  - Piece_grausten_pillar_arch_small,0,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.19
+  - Piece_grausten_pillar_arch_small,-1,-1,2.5,180,0,0, gravePiece•ownedMemorial, 0.19
+  - Piece_grausten_pillar_arch_small,0.5,0,13.25,0,0,0, gravePiece•ownedMemorial, 0.20
+  - Piece_grausten_pillar_arch_small,-2,-1,3.5,180,0,0, gravePiece•ownedMemorial, 0.20
+  - Piece_grausten_pillar_arch_small,-2,-1,5.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.20
+  - Piece_grausten_pillarbase_medium,1,0,8.5,0,0,0, gravePiece•ownedMemorial, 0.20
+  - Piece_grausten_pillarbase_medium,-1,0,9.5,0,0,0, gravePiece•ownedMemorial, 0.21
+  - Piece_grausten_pillarbase_medium,-1,0,8.5,0,0,0, gravePiece•ownedMemorial, 0.21
+  - Piece_grausten_pillarbase_medium,2,1,-0.5,0,0,0, gravePiece•ownedMemorial, 0.21
+  - Piece_grausten_pillarbase_medium,2,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.21
+  - Piece_grausten_pillarbase_medium,2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.22
+  - Piece_grausten_pillarbase_medium,-2,1,-0.5,0,0,0, gravePiece•ownedMemorial, 0.22
+  - Piece_grausten_pillarbase_medium,-2,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.22
+  - Piece_grausten_pillarbase_medium,1,0,6.5,0,0,0, gravePiece•ownedMemorial, 0.22
+  - Piece_grausten_pillarbase_medium,1,0,7.5,0,0,0, gravePiece•ownedMemorial, 0.23
+  - Piece_grausten_pillarbase_medium,1,0,10.5,0,0,0, gravePiece•ownedMemorial, 0.23
+  - Piece_grausten_pillarbase_medium,-2,-1,-0.5,180,0,0, gravePiece•ownedMemorial, 0.23
+  - Piece_grausten_pillarbase_medium,-1,0,6.5,180,0,0, gravePiece•ownedMemorial, 0.23
+  - Piece_grausten_pillarbase_medium,-1,0,7.5,0,0,0, gravePiece•ownedMemorial, 0.24
+  - Piece_grausten_pillarbase_medium,1,0,9.5,0,0,0, gravePiece•ownedMemorial, 0.24
+  - Piece_grausten_pillarbase_medium,-1,0,10.5,0,0,0, gravePiece•ownedMemorial, 0.24
+  - Piece_grausten_pillarbase_small,0.5,0,11.25,180,0,0, gravePiece•ownedMemorial, 0.24
+  - Piece_grausten_pillarbase_small,0.5,0,10.25,180,0,0, gravePiece•ownedMemorial, 0.25
+  - Piece_grausten_pillarbase_small,-0.5,0,12.25,180,0,0, gravePiece•ownedMemorial, 0.25
+  - Piece_grausten_pillarbase_small,-0.5,0,10.25,180,0,0, gravePiece•ownedMemorial, 0.25
+  - Piece_grausten_pillarbase_small,0.5,0,12.25,180,0,0, gravePiece•ownedMemorial, 0.25
+  - Piece_grausten_pillarbase_small,-0.5,0,11.25,180,0,0, gravePiece•ownedMemorial, 0.26
+  - Piece_grausten_pillarbase_small,1,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.26
+  - Piece_grausten_pillarbase_small,1,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.26
+  - Piece_grausten_pillarbase_small,2,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.26
+  - Piece_grausten_pillarbase_small,2,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.27
+  - Piece_grausten_pillarbase_small,-1,1,0.5,0,0,0, gravePiece•ownedMemorial, 0.27
+  - Piece_grausten_pillarbase_small,1,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.27
+  - Piece_grausten_pillarbase_small,1,-1,-1.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.27
+  - Piece_grausten_pillarbase_small,-1,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.28
+  - Piece_grausten_pillarbase_small,1,1,5.5,0,0,0, gravePiece•ownedMemorial, 0.28
+  - Piece_grausten_pillarbase_small,1,-1,-0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.28
+  - Piece_grausten_pillarbase_small,1,-1,0.5,0,0,0, gravePiece•ownedMemorial, 0.28
+  - Piece_grausten_pillarbase_small,2,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.29
+  - Piece_grausten_pillarbase_small,-1,1,4.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.29
+  - Piece_grausten_pillarbase_small,1,-1,1.5,0,0,0, gravePiece•ownedMemorial, 0.29
+  - Piece_grausten_pillarbase_small,-1,-1,-1.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.29
+  - Piece_grausten_pillarbase_small,2,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.30
+  - Piece_grausten_pillarbase_small,0.5,0,4.25,180,0,0, gravePiece•ownedMemorial, 0.30
+  - Piece_grausten_pillarbase_small,-2,1,3.5,0,0,0, gravePiece•ownedMemorial, 0.30
+  - Piece_grausten_pillarbase_small,-1,1,5.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.30
+  - Piece_grausten_pillarbase_small,2,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.31
+  - Piece_grausten_pillarbase_small,0.5,0,5.25,180,0,0, gravePiece•ownedMemorial, 0.31
+  - Piece_grausten_pillarbase_small,-1,-1,-0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.31
+  - Piece_grausten_pillarbase_small,-2,1,4.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.31
+  - Piece_grausten_pillarbase_small,0.5,0,6.25,180,0,0, gravePiece•ownedMemorial, 0.32
+  - Piece_grausten_pillarbase_small,-0.5,0,4.25,180,0,0, gravePiece•ownedMemorial, 0.32
+  - Piece_grausten_pillarbase_small,-1,-1,0.5,0,0,0, gravePiece•ownedMemorial, 0.32
+  - Piece_grausten_pillarbase_small,0.5,0,7.25,180,0,0, gravePiece•ownedMemorial, 0.32
+  - Piece_grausten_pillarbase_small,1,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.33
+  - Piece_grausten_pillarbase_small,-0.5,0,5.25,180,0,0, gravePiece•ownedMemorial, 0.33
+  - Piece_grausten_pillarbase_small,-1,0,4.5,180,0,0, gravePiece•ownedMemorial, 0.33
+  - Piece_grausten_pillarbase_small,-1,-1,1.5,0,0,0, gravePiece•ownedMemorial, 0.33
+  - Piece_grausten_pillarbase_small,0.5,0,8.25,180,0,0, gravePiece•ownedMemorial, 0.34
+  - Piece_grausten_pillarbase_small,1,-1,5.5,0,0,0, gravePiece•ownedMemorial, 0.34
+  - Piece_grausten_pillarbase_small,-0.5,0,6.25,180,0,0, gravePiece•ownedMemorial, 0.34
+  - Piece_grausten_pillarbase_small,0.5,0,9.25,180,0,0, gravePiece•ownedMemorial, 0.34
+  - Piece_grausten_pillarbase_small,-0.5,0,7.25,180,0,0, gravePiece•ownedMemorial, 0.35
+  - Piece_grausten_pillarbase_small,-0.5,0,8.25,180,0,0, gravePiece•ownedMemorial, 0.35
+  - Piece_grausten_pillarbase_small,-0.5,0,9.25,180,0,0, gravePiece•ownedMemorial, 0.35
+  - Piece_grausten_pillarbase_small,-2,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.35
+  - Piece_grausten_pillarbase_small,-1,-1,4.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.36
+  - Piece_grausten_pillarbase_small,-2,-1,3.5,0,0,0, gravePiece•ownedMemorial, 0.36
+  - Piece_grausten_pillarbase_small,-1,-1,5.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.36
+  - Piece_grausten_pillarbase_small,-2,-1,4.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.36
+  - Piece_grausten_pillarbase_tapered,-1,0,11.5,0,0,0, gravePiece•ownedMemorial, 0.37
+  - Piece_grausten_pillarbase_tapered,1,0,11.5,0,0,0, gravePiece•ownedMemorial, 0.37
+  - Piece_grausten_pillarbase_tapered,2,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.37
+  - Piece_grausten_pillarbase_tapered,2,-1,0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.37
+  - Piece_grausten_pillarbase_tapered,-2,1,1.5,0,0,0, gravePiece•ownedMemorial, 0.38
+  - Piece_grausten_pillarbase_tapered,-2,-1,0.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.38
+  - Piece_grausten_pillarbase_tapered_inverted,1,0,4.5,0,0,0, gravePiece•ownedMemorial, 0.38
+  - Piece_grausten_pillarbase_tapered_inverted,-1,0,4.5,180,0,0, gravePiece•ownedMemorial, 0.38
+  - Piece_grausten_pillarbeam_small,1.5,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.39
+  - Piece_grausten_pillarbeam_small,1.5,1,6.5,0,0,0, gravePiece•ownedMemorial, 0.39
+  - Piece_grausten_pillarbeam_small,0.5,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.39
+  - Piece_grausten_pillarbeam_small,2,0.5,6.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.39
+  - Piece_grausten_pillarbeam_small,-0.5,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.40
+  - Piece_grausten_pillarbeam_small,1,0.5,6.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.40
+  - Piece_grausten_pillarbeam_small,0.5,-1,0.5,0,0,0, gravePiece•ownedMemorial, 0.40
+  - Piece_grausten_pillarbeam_small,-1.5,1,4.5,0,0,0, gravePiece•ownedMemorial, 0.40
+  - Piece_grausten_pillarbeam_small,2,-0.5,6.5,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.41
+  - Piece_grausten_pillarbeam_small,-0.5,-1,0.5,0,0,0, gravePiece•ownedMemorial, 0.41
+  - Piece_grausten_pillarbeam_small,0.5,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.41
+  - Piece_grausten_pillarbeam_small,1.5,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.41
+  - Piece_grausten_pillarbeam_small,-1.5,1,6.5,0,0,0, gravePiece•ownedMemorial, 0.42
+  - Piece_grausten_pillarbeam_small,1,-0.5,6.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.42
+  - Piece_grausten_pillarbeam_small,-1,0.5,6.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.42
+  - Piece_grausten_pillarbeam_small,-0.5,-1,2.5,0,0,0, gravePiece•ownedMemorial, 0.42
+  - Piece_grausten_pillarbeam_small,1.5,-1,6.5,180,0,0, gravePiece•ownedMemorial, 0.43
+  - Piece_grausten_pillarbeam_small,0.5,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.43
+  - Piece_grausten_pillarbeam_small,0.5,-1,5,0,0,0, gravePiece•ownedMemorial, 0.43
+  - Piece_grausten_pillarbeam_small,-2,0.5,6.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.43
+  - Piece_grausten_pillarbeam_small,-0.5,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.44
+  - Piece_grausten_pillarbeam_small,-0.5,-1,5,0,0,0, gravePiece•ownedMemorial, 0.44
+  - Piece_grausten_pillarbeam_small,-1,-0.5,6.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.44
+  - Piece_grausten_pillarbeam_small,-1.5,-1,4.5,0,0,0, gravePiece•ownedMemorial, 0.44
+  - Piece_grausten_pillarbeam_small,-2,-0.5,6.5,-89.9826914476195,0,0, gravePiece•ownedMemorial, 0.45
+  - Piece_grausten_pillarbeam_small,-1.5,-1,6.5,0,0,0, gravePiece•ownedMemorial, 0.45
+  - piece_grausten_stonestair,0,2,-0.5,0,0,0, gravePiece•ownedMemorial, 0.45
+  - Piece_grausten_wall_2x2,0,-1,0.5,180,0,0, gravePiece•ownedMemorial, 0.45
+  - piece_Lavalantern,-0.008,0.541,-0.203,0,0,0, gravePiece•ownedMemorial, 0.46
+  - piece_mistletoe,1.474,1.083,4.562,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.46
+  - piece_mistletoe,-1.521,1.084,4.556,89.9826914476195,0,0, gravePiece•ownedMemorial, 0.46
+  - sign,0,-0.8,-1.75,0,0,0, memorialSign3•ownedMemorial, 0.46
+  - sign,-0.012,-0.791,-1.517,0,0,0, memorialSign2•ownedMemorial, 0.47
+  - sign,-0.011,-0.806,-1.2,0,0,0, memorialSign1•ownedMemorial, 0.47
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned18, <par1>
+    delay: 10
+- prefab: ashwood_pole_1m
+  condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+  type: poke, enigma•memorial•verifyOwned18
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 18
+  - int, enigma•memorial•spawnIssued, 1
+  objectsLimit: 186
+  objects:
+  - prefab: Piece
+    filters:
+    - string, enigma•memorial•owner, <par1>
+    - int, enigma•memorial•rank, 18
+    maxDistance: 8
+    maxHeight: 20
+  data: enigma•memorial•verified
+  injectData: true
+  exec: <save_<enigmaWorldId>•<par1>claimedCentralGrave_1> <save_<enigmaWorldId>•<par1>enigma•memorial•claimPending_0>
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=owned-build-count-verified|cid=<par1>|anchor=<zdo>|rank=18|expected=186|utc=<realtime>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•repairEmpty
+  filters:
+  - string, longpid, <par1>
+  - int, enigma•memorial•building, 18
+  - int, enigma•memorial•spawnIssued, 1
+  poke:
+  - self: true
+    pars: enigma•memorial•verifyOwned18, <par1>
+    delay: 0.1
+- name: enigma•memorial•verified
+  ints:
+  - enigma•memorial•building, 0
+  - enigma•memorial•spawnIssued, 0
+
+# Synchronous Memorial locator miss: actual selected-count result; no shared query bit.
+# Operational list-valued telemetry retained verbatim from the former delayed receiver.
+- prefab: Player
+  type: poke, enigma•memorial•noResult
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''<pchar>'' = ''<cid>'')) AND <par1> = 0'
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <enigmaText.Navigation.MemorialNone>
+    '3': int, 0
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=locator-no-owned-anchor|cid=<cid>|claimed=<load_<enigmaWorldId>•<cid>claimedCentralGrave>|deaths=<load_<cid>deathcounter>|utc=<realtime>
+
+# A fresh claimed successor can afford the same 10-piece build as manual
+# empty rank-1 repair. Existing plot recovery and its occupancy veto stay intact.
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•claimReceipt
+  filters:
+  - string, longpid, <par2>
+  - int, isGraveDataHolder, 1
+  - int, isVacantGrave, 0
+  - int, enigma•meetGrave•member, 1
+  - int, graveLevel, 1
+  condition: "'<par2>' != '' AND '<par2>' != '0' AND '<par1>' != '' AND '<par1>' != '0:0' AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<string_enigma•memorial•freshClaim423•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'cid•<string_enigma•memorial•freshClaim423•cid>' = 'cid•<par2>' AND <int_enigma•memorial•freshClaim423> = 1 AND <int_enigma•memorial•building> = 0 AND <int_enigma•memorial•spawnIssued> = 0"
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Piece
+    filter: gravePieceChecker
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: ArmorStand_Male,ArmorStand_Female
+    maxDistance: 8
+    maxHeight: 20
+  data: enigma•memorial•beginFreshRank1_423
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•buildOwned1, <par2>, <string_pname>, 0
+    delay: 0.1
+- name: enigma•memorial•beginFreshRank1_423
+  ints:
+  - enigma•memorial•freshClaim423, 0
+  - enigma•memorial•building, 1
+
+# Admin: memorialdetachsurplus <cid> <retained-zdo> <surplus-zdo>
+# Run only after verifying both anchors against the actual world save. A detached
+# surplus stays occupied/unavailable; no release into the vacant plot pool.
+- prefab: Player
+  type: say, memorialdetachsurplus
+  admin: true
+  cancel: true
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND '<trim_<par>>' = 'memorialdetachsurplus <par1> <par2> <par3>' AND ('<par1>' != '' AND '<par1>' != '0' AND '<par2>' != '' AND '<par2>' != '0:0' AND '<par3>' != '' AND '<par3>' != '0:0' AND 'plot•<par2>' != 'plot•<par3>') AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<par1>claimedCentralGrave>> = 1 AND <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<par1>enigma•memorial•claimPending>> = 0 AND <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<par1>enigma•memorial•claimLease423>> <= <realtime>) AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND '<pid>' != '' AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'))) AND (<distance_<pos>_<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•x=9496>,<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•z=-3929>,100> <= 115 AND <abs_<sub_<y>_100>> <= 20)
+  objectsLimit: 2;2
+  objects:
+  - prefab: ashwood_pole_1m
+    filters:
+    - string, longpid, <par1>
+    - int, isGraveDataHolder, 1
+    - int, isVacantGrave, 0
+    maxDistance: 30000
+    maxHeight: 12000
+  poke:
+  - target: <par2>
+    pars: enigma•memorial•proveKeepCCL, <par1>, <par2>, <par3>, <globalkey_enigma•world•id=unbound>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•proveKeepCCL
+  filters:
+  - string, longpid, <par1>
+  - int, isGraveDataHolder, 1
+  - int, isVacantGrave, 0
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('world•<par4>' = 'world•<globalkey_enigma•world•id=unbound>') AND ('<par1>' != '' AND '<par1>' != '0' AND '<par2>' != '' AND '<par2>' != '0:0' AND '<par3>' != '' AND '<par3>' != '0:0' AND 'plot•<par2>' != 'plot•<par3>') AND 'plot•<zdo>' = 'plot•<par2>' AND (<distance_<pos>_<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•x=9496>,<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•z=-3929>,100> <= 115 AND <abs_<sub_<y>_100>> <= 20) AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<par1>claimedCentralGrave>> = 1 AND <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<par1>enigma•memorial•claimPending>> = 0 AND <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<par1>enigma•memorial•claimLease423>> <= <realtime>) AND NOT (<int_enigma•memorial•building> != 0 OR <int_enigma•memorial•spawnIssued> != 0)
+  poke:
+  - target: <par3>
+    pars: enigma•memorial•detachCCL, <par1>, <par2>, <par3>, <par4>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•detachCCL
+  filters:
+  - string, longpid, <par1>
+  - int, isGraveDataHolder, 1
+  - int, isVacantGrave, 0
+  - int, graveLevel, 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('world•<par4>' = 'world•<globalkey_enigma•world•id=unbound>') AND ('<par1>' != '' AND '<par1>' != '0' AND '<par2>' != '' AND '<par2>' != '0:0' AND '<par3>' != '' AND '<par3>' != '0:0' AND 'plot•<par2>' != 'plot•<par3>') AND 'plot•<zdo>' = 'plot•<par3>' AND (<distance_<pos>_<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•x=9496>,<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•z=-3929>,100> <= 115 AND <abs_<sub_<y>_100>> <= 20) AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<par1>claimedCentralGrave>> = 1 AND <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<par1>enigma•memorial•claimPending>> = 0 AND <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<par1>enigma•memorial•claimLease423>> <= <realtime>) AND NOT (<int_enigma•memorial•building> != 0 OR <int_enigma•memorial•spawnIssued> != 0) AND <int_enigma•memorial•freshClaim423> = 0 AND <long_enigma•memorial•upgrade> = 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Piece
+    filter: gravePieceChecker
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: ArmorStand_Male,ArmorStand_Female
+    maxDistance: 8
+    maxHeight: 20
+  data: enigma•memorial•detachedCCL
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•memorial•confirmDetachCCL, <par1>, <par2>, <par3>, <par4>
+    delay: 0.1
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•confirmDetachCCL
+  filters:
+  - string, longpid, enigma•heldSurplusCCL
+  - int, isGraveDataHolder, 0
+  - int, isVacantGrave, 0
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('world•<par4>' = 'world•<globalkey_enigma•world•id=unbound>') AND 'plot•<zdo>' = 'plot•<par3>'
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|ENIGMA_MEMORIAL|stage=verified-surplus-detached|cid=<par1>|keeper=<par2>|surplus=<zdo>|utc=<realtime>
+- name: enigma•memorial•detachedCCL
+  strings:
+  - longpid, enigma•heldSurplusCCL
+  ints:
+  - isGraveDataHolder, 0

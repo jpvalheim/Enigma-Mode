@@ -1,0 +1,78 @@
+# Visible prisoners wake once; native factions remain after release.
+# The partner validates the full 3D healing distance before healing either sister.
+- prefab: Player
+  type: state, resetcloth
+  condition: >-
+    (((<y> < 4000 OR <y> > 6000) OR ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_enigma•privateTest•enabled•<globalkey_enigma•world•id=unbound>=0> = 1)) AND <owner> != 0 AND <int_dead> = 0) AND (NOT (<long_playerID=0> != 0 AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound') OR <rank_<sublong_<load_enigma•fortXIV•wakeSurveyAt4724•<globalkey_enigma•world•id=unbound>•<long_playerID=0>=0>_<ticks>>_1_5000001> != 1) AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0
+  exec:
+  - condition: (<long_playerID=0> != 0 AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound')
+    function: <save_enigma•fortXIV•wakeSurveyAt4724•<globalkey_enigma•world•id=unbound>•<long_playerID=0>_<addlong_<ticks>_5000000>>
+  poke:
+  - prefab: FallenValkyrie,StoneGolem,JotunWarrior,Charred_Melee_Dyrnwyn,JotunWitch,Morgen,Barka
+    maxDistance: 35
+    maxHeight: 20
+    filters:
+    - int, enigma•fortXIV•dormant, 1
+    - int, enigma•fort29•boss, 1
+    bannedFilters:
+    - int, e21•reset•condemned, 1
+    - int, enigma•nonKillDeparture, 1
+    - int, dead, 1
+    pars: enigma•fortXIV•awaken, <owner>
+- prefab: FallenValkyrie,StoneGolem,JotunWarrior,Charred_Melee_Dyrnwyn,JotunWitch,Morgen,Barka
+  type: poke, enigma•fortXIV•awaken
+  filters:
+  - int, enigma•fortXIV•dormant, 1
+  - int, enigma•fort29•boss, 1
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  condition: <par1> != 0 AND <int_dead> != 1 AND <load_enigma•fort29•corePaid•<string_enigma•blackIce•run>=0> = 0
+  data: int, enigma•fortXIV•dormant, 0
+  injectData: true
+  owner: <par1>
+  spawn:
+  - prefab: vfx_spawn
+    triggerRules: false
+- prefab: FallenValkyrie,Barka
+  type: state, action attack*
+  filters: &id001
+  - int, enigma•fortXIV•sister, 1
+  - int, enigma•fortXIV•dormant, 0
+  condition: <float_health> > 0 AND '<par>' != 'action attack_abort'
+  poke:
+  - prefab: FallenValkyrie,Barka
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•fortXIV•sister, 1
+    - int, enigma•fortXIV•dormant, 0
+    - string, enigma•skyStarter•run, <string_enigma•skyStarter•run>
+    - float, health, 0.001;1E30
+    pars: enigma•fortXIV•sisterPair, <zdo>, <x>, <z>, <y>, <string_enigma•skyStarter•run>
+    limit: 1
+- prefab: FallenValkyrie,Barka
+  type: poke, enigma•fortXIV•sisterPair
+  filters: *id001
+  condition: <float_health> > 0 AND '<par5>' = '<string_enigma•skyStarter•run>' AND <distance_<x>,<z>,<y>_<par2>,<par3>,<par4>> <= 10
+  objectRpc:
+  - name: RPC_Heal
+    1: float, 50
+    2: bool, true
+  spawn:
+  - prefab: vfx_Potion_health_medium
+    triggerRules: false
+  poke:
+  - target: <par1>
+    parameter: enigma•fortXIV•sisterHeal
+- prefab: FallenValkyrie,Barka
+  type: poke, enigma•fortXIV•sisterHeal
+  filters: *id001
+  condition: <float_health> > 0
+  objectRpc:
+  - name: RPC_Heal
+    1: float, 50
+    2: bool, true
+  spawn:
+  - prefab: vfx_Potion_health_medium
+    triggerRules: false

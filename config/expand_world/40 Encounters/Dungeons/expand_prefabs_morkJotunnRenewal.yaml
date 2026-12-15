@@ -1,0 +1,941 @@
+- prefab: Spawner_GoblinDeepNorth,Spawner_JotunWarrior,Spawner_JotunWitch
+  type: create
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  spawn:
+  - prefab: LocationProxy
+    data: enigma•mork20Renew•site
+    triggerRules: false
+  remove: true
+  triggerRules: false
+- prefab: Spawner_GoblinDeepNorth,Spawner_JotunWarrior,Spawner_JotunWitch
+  type: poke, enigma•mork20Renew•capture
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  condition: <i> = <par_2> AND <j> = <par_3>
+  spawn:
+  - prefab: LocationProxy
+    data: enigma•mork20Renew•site
+    triggerRules: false
+  remove: true
+  triggerRules: false
+- name: enigma•mork20Renew•site
+  persistent: true
+  ints:
+  - ewp_mork20•site, 1
+  strings:
+  - ewp_mork20•siteToken, site•<zdo>•<ticks>
+- prefab: Player
+  type: poke, enigma•mork•maintenance2521•renew * * *
+  poke:
+  - prefab: BlackIce_Start
+    maxDistance: 96
+    maxHeight: 1000
+    limit: 1
+    filters:
+    - int, ewp_mork20•active, 1
+    - int, ewp_mork20•kills, -2147483648;99
+    pars: enigma•mork20Renew•wake, <par1>
+    position: <par1>
+  - self: <gt_<pokecount_1=0>_0>
+    pars: enigma•mork20Renew•activityNear3535, <par1>
+- prefab: BlackIce_Start
+  type: poke, enigma•mork20Renew•wake
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  condition: <int_ewp_mork20•active> = 1 AND <int_ewp_mork20•kills> < 100 AND '<string_ewp_mork20•generation>' != '' AND <ticks> >= <long_ewp_mork20•renewNext> AND <sub_<vecx_<par_1>>_<mul_<i>_64>>
+    >= -32 AND <sub_<vecx_<par_1>>_<mul_<i>_64>> < 32 AND <sub_<vecz_<par_1>>_<mul_<j>_64>> >= -32 AND <sub_<vecz_<par_1>>_<mul_<j>_64>> < 32
+  data: enigma•mork20Renew•deadline4687
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•mork20Renew•pass
+    delay: 0.1
+- prefab: BlackIce_Start
+  type: poke, enigma•mork20Renew•run
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  condition: <int_ewp_mork20•active> = 1 AND <int_ewp_mork20•kills> < 100 AND '<string_ewp_mork20•generation>' != ''
+  objects:
+  - prefab: Player
+    maxDistance: 96
+    maxHeight: 1000
+  poke:
+  - prefab: LocationProxy
+    filter: enigma•nativePair4417•3
+    position: <x>,<z>,0
+    maxDistance: 96
+    maxHeight: 1000
+    limit: 1
+    pars: enigma•mork20Renew•midpoint, <zdo>, <pos>, <i>, <j>, <string_ewp_mork20•generation>
+  - self: true
+    pars: enigma•mork20Renew•phase1, <string_ewp_mork20•generation>, <long_ewp_mork20•passGate>
+    delay: 0.1
+  - self: true
+    pars: enigma•mork20Renew•resume
+    delay: 30
+- prefab: BlackIce_Start
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  condition: <int_ewp_mork20•active> = 1 AND <int_ewp_mork20•kills> < 100 AND '<string_ewp_mork20•generation>' != '' AND 'generation•<par1>' = 'generation•<string_ewp_mork20•generation>'
+    AND <sublong_<par2>_<long_ewp_mork20•passGate>> = 0
+  type: poke, enigma•mork20Renew•phase1
+  poke:
+  - prefab: Spawner_GoblinDeepNorth,Spawner_JotunWarrior,Spawner_JotunWitch
+    maxDistance: 96
+    maxHeight: 1000
+    limit: 16
+    pars: enigma•mork20Renew•capture, <string_ewp_mork20•generation>, <i>, <j>
+  - self: true
+    pars: enigma•mork20Renew•phase2, <par1>, <par2>
+    delay: 0.1
+
+- prefab: BlackIce_Start
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  condition: <int_ewp_mork20•active> = 1 AND <int_ewp_mork20•kills> < 100 AND '<string_ewp_mork20•generation>' != '' AND 'generation•<par1>' = 'generation•<string_ewp_mork20•generation>'
+    AND <sublong_<par2>_<long_ewp_mork20•passGate>> = 0
+  type: poke, enigma•mork20Renew•phase2
+  poke:
+  - prefab: GoblinDeepNorth
+    maxDistance: 96
+    maxHeight: 1000
+    limit: 16
+    pars: enigma•mork20Renew•retire, <string_ewp_mork20•generation>, <i>, <j>
+  - self: true
+    pars: enigma•mork20Renew•phase3, <par1>, <par2>
+    delay: 0.1
+
+- prefab: BlackIce_Start
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  condition: <int_ewp_mork20•active> = 1 AND <int_ewp_mork20•kills> < 100 AND '<string_ewp_mork20•generation>' != '' AND 'generation•<par1>' = 'generation•<string_ewp_mork20•generation>'
+    AND <sublong_<par2>_<long_ewp_mork20•passGate>> = 0
+  type: poke, enigma•mork20Renew•phase3
+  poke:
+  - prefab: LocationProxy
+    filter: enigma•mork20Renew•unboundSite4200
+    maxDistance: 60
+    maxHeight: 10
+    limit: 8
+    random: true
+    pars: enigma•mork20Renew•bind, <string_ewp_mork20•generation>, <i>, <j>
+  - self: true
+    pars: enigma•mork20Renew•phase4, <par1>, <par2>
+    delay: 0.1
+
+- prefab: BlackIce_Start
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  condition: <int_ewp_mork20•active> = 1 AND <int_ewp_mork20•kills> < 100 AND '<string_ewp_mork20•generation>' != '' AND 'generation•<par1>' = 'generation•<string_ewp_mork20•generation>'
+    AND <sublong_<par2>_<long_ewp_mork20•passGate>> = 0
+  type: poke, enigma•mork20Renew•phase4
+  poke:
+  - prefab: LocationProxy
+    filter: enigma•mork20Renew•unboundSite4200
+    maxDistance: 96
+    maxHeight: 1000
+    limit: 8
+    random: true
+    pars: enigma•mork20Renew•bind, <string_ewp_mork20•generation>, <i>, <j>
+  - self: true
+    pars: enigma•mork20Renew•phase5, <par1>, <par2>
+    delay: 0.1
+
+- prefab: BlackIce_Start
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  condition: <int_ewp_mork20•active> = 1 AND <int_ewp_mork20•kills> < 100 AND '<string_ewp_mork20•generation>' != '' AND 'generation•<par1>' = 'generation•<string_ewp_mork20•generation>'
+    AND <sublong_<par2>_<long_ewp_mork20•passGate>> = 0
+  type: poke, enigma•mork20Renew•phase5
+  poke:
+  - self: true
+    pars: enigma•mork20Renew•plan
+  - prefab: DvergerDeepNorth,Dverger,DvergerMage,DvergerAshlands,DvergerMageFire,DvergerMageIce,DvergerMageSupport
+    maxDistance: 96
+    maxHeight: 1000
+    limit: 16
+    random: true
+    bannedFilter: string, ewp_mork20•homeGeneration, <string_ewp_mork20•generation>
+    pars: enigma•mork20Home•offer, <string_ewp_mork20•generation>, <pos>, <i>, <j>
+
+- prefab: BlackIce_Start
+  type: poke, enigma•mork20Renew•resume
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  condition: <int_ewp_mork20•active> = 1 AND <int_ewp_mork20•kills> < 100 AND '<string_ewp_mork20•generation>' != '' AND <ticks> >= <long_ewp_mork20•renewNext>
+  objects:
+  - prefab: Player
+    maxDistance: 96
+    maxHeight: 1000
+  data: enigma•mork20Renew•deadline4687
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•mork20Renew•pass
+    delay: 0.1
+- prefab: LocationProxy
+  type: poke, enigma•mork20Renew•midpoint
+  filter: enigma•nativePair4417•3
+  maxY: 1000
+  condition: <i> = <par_3> AND <j> = <par_4> AND <vecy_<par_2>> > 4000 AND <vecy_<par_2>> < <add_<y>_5000>
+  poke:
+  - target: <par_1>
+    pars: enigma•mork20Renew•midpointReply, <par_5>, <div_<add_<vecy_<par_2>>_<add_<y>_5000>>_2>
+  - self: <le_<float_ewp_mork•midpoint=0>_4000>
+    pars: enigma•mork•setMidpoint, <par_2>
+- prefab: BlackIce_Start
+  type: poke, enigma•mork20Renew•midpointReply
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  condition: "'<par_1>' = '<string_ewp_mork20•generation>' AND <par_2> > <y> AND <par_2> < 7000 AND 'mid•<par_2>' != 'mid•<float_ewp_mork20•midpoint=-99999>'"
+  data: enigma•mork20Renew4793•midpoint
+  injectData: true
+- prefab: LocationProxy
+  type: poke, enigma•mork20Renew•bind
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  filter: int, ewp_mork20•site, 1
+  condition: <i> = <par_2> AND <j> = <par_3> AND '<string_ewp_mork20•generation>' = ''
+  data: enigma•mork20Renew4793•generation
+  injectData: true
+- prefab: GoblinDeepNorth
+  type: poke, enigma•mork20Renew•retire
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  condition: <i> = <par_2> AND <j> = <par_3>
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 10
+    maxHeight: 500
+  bannedFilters:
+  - int, tamed, 1
+  - int, EventCreature, 1
+  - int, arena•entity, 1
+  remove: true
+  triggerRules: false
+- prefab: LocationProxy
+  type: poke, enigma•mork20Renew•probe
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  filter: int, ewp_mork20•site, 1
+  condition: <i> = <par_2> AND <j> = <par_3> AND '<par_1>' = '<string_ewp_mork20•generation>' AND <par_4> > 4000 AND <par_4> < 7000 AND <y> > <par_4> AND <int_ewp_mork20•pending> = 0
+    AND <ticks> >= <long_ewp_mork20•siteNext> AND <par_5> >= 2 AND <par_5> <= 3 AND <par_6> >= 3 AND <par_6> <= 8
+  objects:
+  - prefab: BlackIce_Start
+    maxDistance: 96
+    maxHeight: 1000
+    filters:
+    - string, ewp_mork20•generation, <par_1>
+    - int, ewp_mork20•active, 1
+    - int, ewp_mork20•kills, 0;99
+  - prefab: Player
+    minDistance: 10
+    maxDistance: 45
+    maxHeight: 15
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 10
+    maxHeight: 500
+  poke:
+  - self: true
+    pars: enigma•mork20Renew•admit, <par_1>, <par_2>, <par_3>, <par_5>, JotunWarrior
+- prefab: LocationProxy
+  type: poke, enigma•mork49•renewCheckedAfterCap5383
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  filter: int, ewp_mork20•site, 1
+  condition: <i> = <par_2> AND <j> = <par_3> AND '<par_1>' = '<string_ewp_mork20•generation>' AND <int_ewp_mork20•pending> = 0
+  data: enigma•mork20Renew•reserve
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•mork20Renew•dispatch, <par_1>, <par_2>, <par_3>, <par_4>, <par_5>, <add_<int_ewp_mork20•serial>_1>
+    delay: 0.1
+- name: enigma•mork20Renew•reserve
+  ints:
+  - ewp_mork20•pending, 1
+  - ewp_mork20•serial, <add_<int_ewp_mork20•serial>_1>
+  longs:
+  - ewp_mork20•siteNext, <addlong_<ticks>_200000000>
+- prefab: LocationProxy
+  type: poke, enigma•mork20Renew•dispatch
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  filter: int, ewp_mork20•site, 1
+  condition: <i> = <par_2> AND <j> = <par_3> AND '<par_1>' = '<string_ewp_mork20•generation>' AND <int_ewp_mork20•pending> = 1 AND <par_6> = <int_ewp_mork20•serial>
+  objects:
+  - prefab: BlackIce_Start
+    maxDistance: 96
+    maxHeight: 1000
+    filters:
+    - string, ewp_mork20•generation, <par_1>
+    - int, ewp_mork20•active, 1
+    - int, ewp_mork20•kills, 0;99
+  - prefab: Player
+    minDistance: 10
+    maxDistance: 45
+    maxHeight: 15
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 10
+    maxHeight: 500
+  poke:
+  - self: true
+    pars: enigma•mork20Renew•speciesGate, <par_1>, <par_2>, <par_3>, <par_4>, <par_5>, <par_6>
+- prefab: LocationProxy
+  type: poke, enigma•mork20Renew•issue
+  minY: 4000
+  condition: <i> = <par_2> AND <j> = <par_3> AND <int_ewp_mork20•pending> = 1 AND <par_6> = <int_ewp_mork20•serial> AND '<par_1>' = '<string_ewp_mork20•generation>'
+  bannedObjects:
+  - prefab: JotunWarrior,JotunWarriorDualWield,JotunWitch
+    maxDistance: 90
+    maxHeight: 10
+  - prefab: Flies
+    maxDistance: 90
+    maxHeight: 10
+    filter: int, enigma•packXIV•packed, 1
+  bannedObjectsLimit: <par_4>;0
+  spawn:
+  - prefab: fx_icefloor_destruction
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•mork20Renew•commit
+  - self: true
+    pars: enigma•mork20Renew•publish, <par_1>, <par_2>, <par_3>, <par_5>, <par_6>
+    delay: 0.2
+- prefab: LocationProxy
+  type: poke, enigma•mork20Renew•commit
+  filter: int, ewp_mork20•site, 1
+  data: int, ewp_mork20•pending, 2
+  injectData: true
+- prefab: LocationProxy
+  type: poke, enigma•mork20Renew•publish
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  filter: int, ewp_mork20•site, 1
+  condition: (<i> = <par_2> AND <j> = <par_3> AND <int_ewp_mork20•pending> = 2 AND <par_5> = <int_ewp_mork20•serial> AND '<par_1>' = '<string_ewp_mork20•generation>') AND '<string_e6•reset•clearOperation>'
+    = '' AND <int_e21•reset•condemned> != 1
+  fallback: true
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  spawn:
+  - prefab: <par_4>
+    data: e27•mork20Renew•<par_4>
+    triggerRules: false
+  poke:
+  - prefab: JotunWarrior,JotunWarriorDualWield,JotunWitch
+    maxDistance: 0.1
+    maxHeight: 0.1
+    filters:
+    - string, ewp_mork20•birthToken, <string_ewp_mork20•generation>•<string_ewp_mork20•siteToken>•<int_ewp_mork20•serial>
+    - int, ewp_mork20•renewed, 1
+    limit: 1
+    pars: enigma•mork20Renew•receipt, <zdo>
+  objects:
+  - prefab: BlackIce_Start
+    maxDistance: 96
+    maxHeight: 1000
+    filters:
+    - int, ewp_mork20•active, 1
+    - string, ewp_mork20•generation, <par_1>
+    - float, health, 0.001001;1000000000
+    - int, ewp_mork20•kills, 0;99
+    - int, ewp_mork20•terminal, 0
+    filterLimit: 5
+- name: enigma•mork20Renew•unit
+  persistent: true
+  ints:
+  - ewp_mork20•member, 1
+  - ewp_mork20•renewed, 1
+  - enigma•deepnorth•mork•spiced, 1
+  - level, 1
+  - huntplayer, 0
+  strings:
+  - ewp_mork20•generation, <string_ewp_mork20•generation>
+  - ewp_mork20•birthToken, <string_ewp_mork20•generation>•<string_ewp_mork20•siteToken>•<int_ewp_mork20•serial>
+- prefab: JotunWarrior,JotunWarriorDualWield,JotunWitch
+  type: poke, enigma•mork20Renew•receipt
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  filter: int, ewp_mork20•renewed, 1
+  poke:
+  - target: <par_1>
+    pars: enigma•mork20Renew•settle, <string_ewp_mork20•birthToken>
+- prefab: LocationProxy
+  type: poke, enigma•mork20Renew•settle
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  filter: int, ewp_mork20•site, 1
+  condition: '''<par_1>'' = ''<string_ewp_mork20•generation>•<string_ewp_mork20•siteToken>•<int_ewp_mork20•serial>'' AND <int_ewp_mork20•pending> = 2'
+  data: int, ewp_mork20•pending, 0
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•mork20Cache•attempt, <par_1>
+- prefab: LocationProxy
+  types:
+  - poke, enigma•mork20Renew•probe
+  - poke, enigma•mork20Renew•bottomProbe
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  filter: int, ewp_mork20•site, 1
+  condition: <i> = <par_2> AND <j> = <par_3> AND <int_ewp_mork20•pending> = 1 AND <ticks> >= <long_ewp_mork20•siteNext>
+  data: int, ewp_mork20•pending, 0
+  injectData: true
+- prefab: BlackIce_Start
+  type: destroy
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  poke:
+  - prefab: LocationProxy
+    filters:
+    - string, ewp_mork20•generation, <string_ewp_mork20•generation>
+    - int, ewp_mork20•site, 1
+    maxDistance: 96
+    maxHeight: 1000
+    pars: enigma•mork20Renew•close, <string_ewp_mork20•generation>
+  separate: true
+- prefab: LocationProxy
+  type: poke, enigma•mork20Renew•close
+  minY: 4000
+  filter: int, ewp_mork20•site, 1
+  condition: '''<par_1>'' = ''<string_ewp_mork20•generation>'''
+  remove: true
+  triggerRules: false
+- prefab: Player
+  type: poke, enigma•mork•maintenance2521•orphans * * *
+  poke:
+  - prefab: LocationProxy
+    filter: int, ewp_mork20•site, 1
+    maxDistance: 96
+    maxHeight: 1000
+    limit: 16
+    random: true
+    pars: enigma•mork20Renew•orphan
+    position: <par1>
+- prefab: LocationProxy
+  type: poke, enigma•mork20Renew•orphan
+  minY: 4000
+  filter: int, ewp_mork20•site, 1
+  condition: '''<string_ewp_mork20•generation>'' != '''''
+  bannedObjects:
+  - prefab: BlackIce_Start
+    maxDistance: 96
+    maxHeight: 1000
+    filter: string, ewp_mork20•generation, <string_ewp_mork20•generation>
+  remove: true
+  triggerRules: false
+- prefab: BlackIce_Start
+  type: poke, enigma•mork20Renew•pass
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  condition: <int_ewp_mork20•active> = 1 AND <int_ewp_mork20•kills> < 100 AND '<string_ewp_mork20•generation>' != ''
+  poke:
+  - prefab: Player
+    maxDistance: 46
+    maxHeight: 1000
+    limit: 64
+    pars: enigma•mork20Renew•present, <zdo>, <i>, <j>
+    position: <mul_<i>_64>,<mul_<j>_64>,<y>
+- prefab: Player
+  type: poke, enigma•mork20Renew•present
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  condition: <i> = <par_2> AND <j> = <par_3>
+  poke:
+  - target: <par_1>
+    pars: enigma•mork20Renew•confirmed
+- prefab: BlackIce_Start
+  type: poke, enigma•mork20Renew•confirmed
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  condition: <int_ewp_mork20•active> = 1 AND <int_ewp_mork20•kills> < 100 AND '<string_ewp_mork20•generation>' != '' AND <ticks> >= <long_ewp_mork20•passGate>
+  poke:
+  - self: true
+    pars: enigma•mork20Renew•passCommit
+  - self: true
+    pars: enigma•mork20Renew•run
+- prefab: BlackIce_Start
+  type: poke, enigma•mork20Renew•passCommit
+  minY: 4000
+  data: enigma•mork20Renew•passDeadline4687
+  injectData: true
+- prefab: BlobMorkBig
+  type: create
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  spawn:
+  - prefab: LocationProxy
+    data: enigma•mork20Renew•site
+    triggerRules: false
+- valueGroup: enigma•mork20Renew•deepKinds
+  values:
+  - JotunWarrior
+  - JotunWarriorDualWield
+  - JotunWarriorDualWield
+  - JotunWitch
+- prefab: LocationProxy
+  type: poke, enigma•mork20Renew•probe
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  filter: int, ewp_mork20•site, 1
+  condition: <i> = <par_2> AND <j> = <par_3> AND '<par_1>' = '<string_ewp_mork20•generation>' AND <par_4> > 4000 AND <par_4> < 7000 AND <y> <= <par_4> AND <int_ewp_mork20•pending> =
+    0 AND <ticks> >= <long_ewp_mork20•siteNext> AND <par_5> >= 2 AND <par_5> <= 3 AND <par_6> >= 3 AND <par_6> <= 8 AND '<par_7>' = 'line'
+  objects:
+  - prefab: BlackIce_Start
+    maxDistance: 96
+    maxHeight: 1000
+    filters:
+    - string, ewp_mork20•generation, <par_1>
+    - int, ewp_mork20•active, 1
+    - int, ewp_mork20•kills, 0;99
+  - prefab: Player
+    minDistance: 10
+    maxDistance: 45
+    maxHeight: 15
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 10
+    maxHeight: 500
+  poke:
+  - self: true
+    pars: enigma•mork20Renew•admit, <par_1>, <par_2>, <par_3>, <par_6>, JotunWarrior
+- prefab: LocationProxy
+  type: poke, enigma•mork20Renew•probe
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  filter: int, ewp_mork20•site, 1
+  condition: <i> = <par_2> AND <j> = <par_3> AND '<par_1>' = '<string_ewp_mork20•generation>' AND <par_4> > 4000 AND <par_4> < 7000 AND <y> <= <par_4> AND <int_ewp_mork20•pending> =
+    0 AND <ticks> >= <long_ewp_mork20•siteNext> AND <par_5> >= 2 AND <par_5> <= 3 AND <par_6> >= 3 AND <par_6> <= 8 AND '<par_7>' = 'melee'
+  objects:
+  - prefab: BlackIce_Start
+    maxDistance: 96
+    maxHeight: 1000
+    filters:
+    - string, ewp_mork20•generation, <par_1>
+    - int, ewp_mork20•active, 1
+    - int, ewp_mork20•kills, 0;99
+  - prefab: Player
+    minDistance: 10
+    maxDistance: 45
+    maxHeight: 15
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 10
+    maxHeight: 500
+  poke:
+  - self: true
+    pars: enigma•mork20Renew•admit, <par_1>, <par_2>, <par_3>, <par_6>, <enigma•mork20Renew•meleeKinds>
+- prefab: LocationProxy
+  type: poke, enigma•mork20Renew•probe
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  filter: int, ewp_mork20•site, 1
+  condition: <i> = <par_2> AND <j> = <par_3> AND '<par_1>' = '<string_ewp_mork20•generation>' AND <par_4> > 4000 AND <par_4> < 7000 AND <y> <= <par_4> AND <int_ewp_mork20•pending> =
+    0 AND <ticks> >= <long_ewp_mork20•siteNext> AND <par_5> >= 2 AND <par_5> <= 3 AND <par_6> >= 3 AND <par_6> <= 8 AND '<par_7>' = 'arcane'
+  objects:
+  - prefab: BlackIce_Start
+    maxDistance: 96
+    maxHeight: 1000
+    filters:
+    - string, ewp_mork20•generation, <par_1>
+    - int, ewp_mork20•active, 1
+    - int, ewp_mork20•kills, 0;99
+  - prefab: Player
+    minDistance: 10
+    maxDistance: 45
+    maxHeight: 15
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 10
+    maxHeight: 500
+  poke:
+  - self: true
+    pars: enigma•mork20Renew•admit, <par_1>, <par_2>, <par_3>, <par_6>, <enigma•mork20Renew•deepKinds>
+- prefab: LocationProxy
+  type: poke, enigma•mork20Renew•speciesGate
+  minY: 4000
+  filter: int, ewp_mork20•site, 1
+  condition: '''<par_5>'' != ''JotunWitch'''
+  poke:
+  - self: true
+    pars: enigma•mork20Renew•issue, <par_1>, <par_2>, <par_3>, <par_4>, <par_5>, <par_6>
+- prefab: LocationProxy
+  type: poke, enigma•mork20Renew•speciesGate
+  minY: 4000
+  filter: int, ewp_mork20•site, 1
+  condition: '''<par_5>'' = ''JotunWitch'''
+  poke:
+  - self: true
+    pars: enigma•mork20Renew•issue, <par_1>, <par_2>, <par_3>, <par_4>, <par_5>, <par_6>
+  bannedObjects:
+  - prefab: JotunWitch
+    maxDistance: 90
+    maxHeight: 10
+- prefab: BlackIce_Start
+  type: poke, enigma•mork20Renew•planAway
+  minY: 4000
+  condition: <int_ewp_mork20•rest> > 0
+  data: int, ewp_mork20•rest, <sub_<int_ewp_mork20•rest>_1>
+  injectData: true
+- prefab: BlackIce_Start
+  type: poke, enigma•mork20Renew•planAway
+  minY: 4000
+  condition: <int_ewp_mork20•rest> = 0 AND <int_ewp_mork20•active> = 1 AND <int_ewp_mork20•kills> < 100
+  weight: 0.25
+  data: int, ewp_mork20•rest, 1
+  injectData: true
+- prefab: BlackIce_Start
+  type: poke, enigma•mork20Renew•planAway
+  minY: 4000
+  condition: <int_ewp_mork20•rest> = 0 AND <int_ewp_mork20•active> = 1 AND <int_ewp_mork20•kills> < 100
+  weight: 0.35
+  poke:
+  - prefab: LocationProxy
+    filters:
+    - int, ewp_mork20•site, 1
+    - string, ewp_mork20•generation, <string_ewp_mork20•generation>
+    - int, ewp_mork20•pending, 0
+    - long, ewp_mork20•siteNext, -9223372036854775808;<ticks>
+    maxDistance: 96
+    maxHeight: 1000
+    limit: 8
+    random: true
+    pars: enigma•mork20Renew•probe, <string_ewp_mork20•generation>, <i>, <j>, <float_ewp_mork20•midpoint>, 2, 3, line
+- prefab: BlackIce_Start
+  type: poke, enigma•mork20Renew•planAway
+  minY: 4000
+  condition: <int_ewp_mork20•rest> = 0 AND <int_ewp_mork20•active> = 1 AND <int_ewp_mork20•kills> < 100
+  weight: 0.25
+  poke:
+  - prefab: LocationProxy
+    filters:
+    - int, ewp_mork20•site, 1
+    - string, ewp_mork20•generation, <string_ewp_mork20•generation>
+    - int, ewp_mork20•pending, 0
+    - long, ewp_mork20•siteNext, -9223372036854775808;<ticks>
+    maxDistance: 96
+    maxHeight: 1000
+    limit: 8
+    random: true
+    pars: enigma•mork20Renew•probe, <string_ewp_mork20•generation>, <i>, <j>, <float_ewp_mork20•midpoint>, 3, 4, melee
+- prefab: BlackIce_Start
+  type: poke, enigma•mork20Renew•planAway
+  minY: 4000
+  condition: <int_ewp_mork20•rest> = 0 AND <int_ewp_mork20•active> = 1 AND <int_ewp_mork20•kills> < 100
+  weight: 0.1
+  poke:
+  - prefab: LocationProxy
+    filters:
+    - int, ewp_mork20•site, 1
+    - string, ewp_mork20•generation, <string_ewp_mork20•generation>
+    - int, ewp_mork20•pending, 0
+    - long, ewp_mork20•siteNext, -9223372036854775808;<ticks>
+    maxDistance: 96
+    maxHeight: 1000
+    limit: 8
+    random: true
+    pars: enigma•mork20Renew•probe, <string_ewp_mork20•generation>, <i>, <j>, <float_ewp_mork20•midpoint>, 3, 5, arcane
+- prefab: BlackIce_Start
+  type: poke, enigma•mork20Renew•planAway
+  minY: 4000
+  condition: <int_ewp_mork20•rest> = 0 AND <int_ewp_mork20•active> = 1 AND <int_ewp_mork20•kills> < 100
+  weight: 0.05
+  data: int, ewp_mork20•rest, 3
+  injectData: true
+  poke:
+  - prefab: LocationProxy
+    filters:
+    - int, ewp_mork20•site, 1
+    - string, ewp_mork20•generation, <string_ewp_mork20•generation>
+    - int, ewp_mork20•pending, 0
+    - long, ewp_mork20•siteNext, -9223372036854775808;<ticks>
+    maxDistance: 96
+    maxHeight: 1000
+    limit: 8
+    random: true
+    pars: enigma•mork20Renew•probe, <string_ewp_mork20•generation>, <i>, <j>, <float_ewp_mork20•midpoint>, 3, <enigma•mork20Renew•peakCaps>, arcane
+- valueGroup: enigma•mork20Renew•meleeKinds
+  values:
+  - JotunWarrior
+  - JotunWarriorDualWield
+- valueGroup: enigma•mork20Renew•peakCaps
+  values:
+  - '7'
+  - '8'
+- prefab: LocationProxy
+  type: poke, enigma•mork20Cache•attempt
+  minY: 4000
+  filter: int, ewp_mork20•site, 1
+  condition: '''<par_1>'' = ''<string_ewp_mork20•generation>•<string_ewp_mork20•siteToken>•<int_ewp_mork20•serial>'' AND <int_ewp_mork20•cacheTried> = 0 AND <int_ewp_mork20•pending>
+    = 2'
+  poke:
+  - self: true
+    pars: enigma•mork20Cache•claim
+  - self: true
+    pars: enigma•mork20Cache•roll
+- prefab: LocationProxy
+  type: poke, enigma•mork20Cache•claim
+  filter: int, ewp_mork20•site, 1
+  data: int, ewp_mork20•cacheTried, 1
+  injectData: true
+- prefab: LocationProxy
+  type: poke, enigma•mork20Cache•roll
+  filter: int, ewp_mork20•site, 1
+  condition: <int_ewp_mork20•cacheTried> = 1
+  chance: 0.12
+  spawn:
+  - prefab: fx_ShieldCharge_5
+    pos: 1.5,0,0
+    triggerRules: false
+  - prefab: TreasureChest_morkhalla
+    pos: 1.5,0,0
+    data: enigma•mork20Cache•store
+    triggerRules: false
+- prefab: BlackIce_Start
+  type: poke, enigma•mork20Renew•activity
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  condition: <int_ewp_mork20•active> = 1 AND <int_ewp_mork20•kills> < 100 AND <int_ewp_mork20•terminal> != 1 AND '<string_ewp_mork20•generation>' != '' AND <ticks> >= <long_ewp_mork20•activityNext>
+    AND '<string_e6•reset•clearOperation>' = '' AND <int_e21•reset•condemned> != 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  objects:
+  - prefab: Player
+    maxDistance: 60
+    maxHeight: 9
+    position: <x>,<z>,<add_<y>_6>
+  data: enigma•mork20Renew•activityDeadline4687
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•mork20Renew•bottom, <string_ewp_mork20•generation>
+    delay: 0.2
+- prefab: BlackIce_Start
+  type: poke, enigma•mork20Renew•plan
+  minY: 4000
+  condition: (<int_ewp_mork20•active> = 1 AND <int_ewp_mork20•kills> < 100) OR <int_ewp_mork20•rest> > 0
+  objects:
+  - prefab: Player
+    maxDistance: 60
+    maxHeight: 9
+    position: <x>,<z>,<add_<y>_6>
+  poke:
+  - self: <eq_<eq_<int_ewp_mork20•active>_1>•<lt_<int_ewp_mork20•kills>_100>_true•true>
+    pars: enigma•mork20Renew•activity
+- prefab: BlackIce_Start
+  type: poke, enigma•mork20Renew•bottom
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  condition: <int_ewp_mork20•active> = 1 AND <int_ewp_mork20•kills> < 100 AND <int_ewp_mork20•terminal> != 1 AND '<par1>' = '<string_ewp_mork20•generation>' AND '<par1>' != '' AND '<string_e6•reset•clearOperation>'
+    = '' AND <int_e21•reset•condemned> != 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  objects:
+  - prefab: Player
+    maxDistance: 60
+    maxHeight: 9
+    position: <x>,<z>,<add_<y>_6>
+  poke:
+  - prefab: LocationProxy
+    filter: enigma•mork20Renew•unboundSite4200
+    maxDistance: 60
+    maxHeight: 9
+    limit: 8
+    random: true
+    pars: enigma•mork20Renew•bind, <string_ewp_mork20•generation>, <i>, <j>
+    position: <x>,<z>,<add_<y>_6>
+  - prefab: LocationProxy
+    filters:
+    - int, ewp_mork20•site, 1
+    - string, ewp_mork20•generation, <string_ewp_mork20•generation>
+    - int, ewp_mork20•pending, 0
+    - long, ewp_mork20•siteNext, -9223372036854775808;<ticks>
+    maxDistance: 60
+    maxHeight: 9
+    limit: 8
+    random: true
+    pars: enigma•mork20Renew•bottomProbe, <string_ewp_mork20•generation>, <i>, <j>, <y>
+    position: <x>,<z>,<add_<y>_6>
+- prefab: LocationProxy
+  type: poke, enigma•mork20Renew•bottomProbe
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  filter: int, ewp_mork20•site, 1
+  condition: <par4=0> > 4000 AND <y> >= <sub_<par4=0>_3> AND <y> <= <add_<par4=0>_15> AND (<i> = <par2> AND <j> = <par3> AND '<par1>' = '<string_ewp_mork20•generation>' AND <int_ewp_mork20•pending>
+    = 0 AND <ticks> >= <long_ewp_mork20•siteNext>)
+  objects:
+  - prefab: BlackIce_Start
+    maxDistance: 60
+    maxHeight: 15
+    filters:
+    - string, ewp_mork20•generation, <par1>
+    - int, ewp_mork20•active, 1
+    - int, ewp_mork20•kills, 0;99
+  - prefab: Player
+    minDistance: 10
+    maxDistance: 45
+    maxHeight: 9
+    position: <x>,<z>,<add_<par4=0>_6>
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 10
+    maxHeight: 500
+  poke:
+  - self: true
+    pars: enigma•mork20Renew•admit, <par1>, <par2>, <par3>, 4, <enigma•mork20Renew•deepKinds>
+- prefab: Morkhalla_Rubble1,Morkhalla_Rubble2,Morkhalla_Rubble3,Morkhalla_Rubble4,Morkhalla_rubble_trashpile,Morkhalla_Bench,Morkhalla_Stool,Morkhalla_Table,Morkhalla_Trainingdummy1,Morkhalla_Trainingdummy2,Morkhalla_WeaponStand
+  type: destroy
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  condition: '''<string_e6•reset•clearOperation>'' = '''''
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, nonKillDeparture, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, e21•reset•condemned, 1
+  - int, arena•entity, 1
+  - int, enigma•behavior•test, 1
+  poke:
+  - prefab: BlackIce_Start
+    maxDistance: 60
+    maxHeight: 10
+    filters:
+    - int, ewp_mork20•active, 1
+    - int, ewp_mork20•kills, -2147483648;99
+    bannedFilter: int, ewp_mork20•terminal, 1
+    limit: 1
+    pars: enigma•mork20Renew•activity
+- name: e27•mork20Renew•JotunWarrior
+  persistent: true
+  ints:
+  - ewp_mork20•member, 1
+  - ewp_mork20•renewed, 1
+  - enigma•deepnorth•mork•spiced, 1
+  - e27•mork•stars, 1
+  - level, <int_enigma•mork49•birthLevel=<e27•mork•warriorLevels>>
+  - huntplayer, 0
+  strings:
+  - ewp_mork20•generation, <string_ewp_mork20•generation>
+  - ewp_mork20•birthToken, <string_ewp_mork20•generation>•<string_ewp_mork20•siteToken>•<int_ewp_mork20•serial>
+- name: e27•mork20Renew•JotunWarriorDualWield
+  persistent: true
+  ints:
+  - ewp_mork20•member, 1
+  - ewp_mork20•renewed, 1
+  - enigma•deepnorth•mork•spiced, 1
+  - e27•mork•stars, 1
+  - level, <int_enigma•mork49•birthLevel=<e27•mork•warriorLevels>>
+  - huntplayer, 0
+  strings:
+  - ewp_mork20•generation, <string_ewp_mork20•generation>
+  - ewp_mork20•birthToken, <string_ewp_mork20•generation>•<string_ewp_mork20•siteToken>•<int_ewp_mork20•serial>
+- name: e27•mork20Renew•JotunWitch
+  persistent: true
+  ints:
+  - ewp_mork20•member, 1
+  - ewp_mork20•renewed, 1
+  - enigma•deepnorth•mork•spiced, 1
+  - e27•mork•stars, 1
+  - level, <int_enigma•mork49•birthLevel=<e27•mork•hexenLevels>>
+  - huntplayer, 0
+  strings:
+  - ewp_mork20•generation, <string_ewp_mork20•generation>
+  - ewp_mork20•birthToken, <string_ewp_mork20•generation>•<string_ewp_mork20•siteToken>•<int_ewp_mork20•serial>
+- prefab: LocationProxy
+  type: poke, enigma•mork20Renew•publish
+  minY: 4000
+  filter: int, ewp_mork20•site, 1
+  condition: <int_ewp_mork20•pending> = 2 AND <par5> = <int_ewp_mork20•serial>
+  objects:
+  - prefab: JotunWarrior,JotunWarriorDualWield,JotunWitch
+    maxDistance: 90
+    maxHeight: 8
+  - prefab: Flies
+    maxDistance: 90
+    maxHeight: 8
+    filter: int, enigma•packXIV•packed, 1
+  objectsLimit: 4
+  data: int, ewp_mork20•pending, 0
+  injectData: true
+- prefab: BlackIce_Start
+  type: poke, enigma•mork20Renew•plan
+  minY: 4000
+  condition: <int_ewp_mork20•rest> > 0 OR (<int_ewp_mork20•rest> = 0 AND <int_ewp_mork20•active> = 1 AND <int_ewp_mork20•kills> < 100)
+  poke:
+  - self: true
+    pars: enigma•mork20Renew•planAway
+  fallback: true
+
+# Run the narrower synchronous search only after the wider one sees a candidate.
+- prefab: Player
+  type: poke, enigma•mork20Renew•activityNear3535 *
+  poke:
+  - prefab: BlackIce_Start
+    maxDistance: 60
+    maxHeight: 15
+    limit: 1
+    filters:
+    - int, ewp_mork20•active, 1
+    - int, ewp_mork20•kills, -2147483648;99
+    bannedFilter: int, ewp_mork20•terminal, 1
+    pars: enigma•mork20Renew•activity
+    position: <par1>
+
+# Claim empty generation only, before the randomized limit. The bind rule still validates the site and sector.
+- name: enigma•mork20Renew•unboundSite4200
+  ints:
+  - ewp_mork20•site, 1
+  strings:
+  - 'ewp_mork20•generation, '
+
+- name: enigma•mork20Renew•deadline4687
+  longs:
+  - ewp_mork20•renewNext, <addlong_<ticks>_300000000>
+
+- name: enigma•mork20Renew•passDeadline4687
+  longs:
+  - ewp_mork20•passGate, <addlong_<ticks>_10000000>
+
+- name: enigma•mork20Renew•activityDeadline4687
+  longs:
+  - ewp_mork20•activityNext, <addlong_<ticks>_80000000>
+
+- name: enigma•mork20Renew4793•midpoint
+  floats:
+  - ewp_mork20•midpoint, <par_2>
+
+- name: enigma•mork20Renew4793•generation
+  strings:
+  - ewp_mork20•generation, <par_1>

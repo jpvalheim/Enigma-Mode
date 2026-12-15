@@ -1,0 +1,1475 @@
+# Townfall 338: manual release and durable, scoped attrition.
+# Explicit selector mappings: compatible with the legacy EWP object pre-parser.
+- prefab: Skull1
+  type: poke, tf336•launchCommit
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 60;75
+  data: townfall•controller•generation
+  injectData: true
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Player
+  type: say, nextwave
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, townfall•controller, 1
+    - int, townfall•terminal, 0
+    - int, townfall•state, 60;75
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+    maxDistance: 12
+    maxHeight: 15
+  objectsLimit: 1;1
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, townfall•controller, 1
+    - int, townfall•terminal, 0
+    - int, townfall•state, 60;75
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+    maxDistance: 12
+    maxHeight: 15
+    limit: 1
+    pars: tf336•requestWave, <zdo>, <cid>
+  condition: '''<trim_<par>>'' = ''nextwave'' AND ((''k•<globalkey_enigma•townfall•enabled=1>'' != ''k•0''))'
+- prefab: Skull1
+  type: poke, tf336•requestWave
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 60;75
+  poke:
+  - prefab: Player
+    maxDistance: 200
+    maxHeight: 80
+    parameter: tf336•waveReleased
+    filters:
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+  - self: true
+    pars: townfall•startWar, <int_townfall•preparationCount>
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Player
+  type: poke, tf336•waveReleased
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <tf336Text.waveReleased>
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•prepStatus
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 60;75
+  poke:
+  - prefab: Player
+    maxDistance: 200
+    maxHeight: 80
+    pars: tf336•prep, <sub_100_<int_tf336•attrition>>, <int_townfall•failedWaves>
+    filters:
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•prepReadyNotice
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 60;75
+  poke:
+  - prefab: Player
+    maxDistance: 200
+    maxHeight: 80
+    pars: tf336•prep, <sub_100_<int_tf336•attrition>>, <int_townfall•failedWaves>
+    filters:
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•preparationCount> AND <realtime> >= <long_tf336•prepReady>)"
+- prefab: Player
+  type: poke, tf336•prep
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <tf336Text.prep>
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Player
+  type: poke, tf336•failure
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <tf336Text.failure>
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Player
+  type: poke, tf336•terminal
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <tf336Text.terminal>
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, townfall•resolveBreach
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 100
+  - int, tf336•failureCommitted, 0
+  poke:
+  - self: true
+    parameter: tf336•failureCommit
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.05
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•failureCommit
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 100
+  - int, tf336•failureCommitted, 0
+  data: tf336•failureCommit
+  injectData: true
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•snapshot
+  filters:
+  - int, townfall•terminal, 0
+  condition: <int_townfall•controller> = 1 AND <int_townfall•state> = 105 AND <int_tf336•planSlot> >= 1 AND <int_tf336•planSlot> <= 12 AND (('k•<globalkey_enigma•townfall•enabled=1>'
+    != 'k•0'))
+  poke:
+  - prefab: woodwall,wood_wall_half,wood_wall_roof,wood_wall_roof_45,wood_wall_roof_top,wood_wall_roof_top_45,wood_floor,wood_floor_1x1,wood_roof,wood_roof_45,wood_roof_top,wood_roof_top_45,wood_roof_ocorner,wood_roof_icorner,wood_pole,wood_pole2,wood_beam,wood_beam_1,wood_beam_26,wood_beam_45,wood_door,wood_gate,wood_stair,wood_stepladder,stake_wall,stone_wall_1x1,stone_wall_2x1,stone_wall_4x2,stone_floor_2x2,stone_pillar,stone_arch,stone_stair
+    filters:
+    - string, tf336•blowTown, <string_townfall•controllerZdo>
+    - int, tf336•blowSerial, <int_townfall•failedWaves>
+    - int, tf336•blowSlot, <int_tf336•planSlot>
+    - long, creator, <string_townfall•ownerCid>
+    maxDistance: 100
+    maxHeight: 80
+    limit: 1
+    pars: tf336•reserveAck, <zdo>, <string_townfall•controllerZdo>, <int_townfall•failedWaves>, <int_tf336•planSlot>
+  - &id001
+    self: <eq_<pokecount_1=0>_1>
+    pars: tf336•slotTimeout, <int_townfall•failedWaves>, <int_tf336•planSlot>
+    delay: 1
+  - self: <eq_<pokecount_1=0>_0>
+    pars: tf336•snapshotFresh4224, <int_tf336•planSlot>, <int_townfall•failedWaves>
+- prefab: Skull1
+  type: poke, tf336•snapshotFresh4224 * *
+  filters:
+  - int, townfall•terminal, 0
+  condition: <int_townfall•controller> = 1 AND <int_townfall•state> = 105 AND <int_tf336•planSlot> >= 1 AND <int_tf336•planSlot> <= 12 AND (('k•<globalkey_enigma•townfall•enabled=1>'
+    != 'k•0')) AND <int_tf336•planSlot> = <par1> AND <int_townfall•failedWaves> = <par2>
+  poke:
+  - prefab: woodwall,wood_wall_half,wood_wall_roof,wood_wall_roof_45,wood_wall_roof_top,wood_wall_roof_top_45,wood_floor,wood_floor_1x1,wood_roof,wood_roof_45,wood_roof_top,wood_roof_top_45,wood_roof_ocorner,wood_roof_icorner,wood_pole,wood_pole2,wood_beam,wood_beam_1,wood_beam_26,wood_beam_45,wood_door,wood_gate,wood_stair,wood_stepladder,stake_wall,stone_wall_1x1,stone_wall_2x1,stone_wall_4x2,stone_floor_2x2,stone_pillar,stone_arch,stone_stair
+    filters:
+    - long, creator, <string_townfall•ownerCid>
+    bannedFilters:
+    - int, townfall•systemPiece, 1
+    - int, townfall•protected, 1
+    - string, tf336•blowTown, <string_townfall•controllerZdo>
+    maxDistance: 100
+    maxHeight: 80
+    limit: 1
+    pars: tf336•reserve, <zdo>, <string_townfall•controllerZdo>, <int_townfall•failedWaves>, <int_tf336•planSlot>
+  - *id001
+  - self: <eq_<pokecount_1=0>_0>
+    pars: tf336•saveSlot<int_tf336•planSlot>, none
+
+- prefab: Skull1
+  type: poke, tf336•ackSlot1
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 1
+  poke:
+  - self: true
+    pars: tf336•saveSlot1, <par3>
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND ('t•<par1>' = 't•<string_townfall•controllerZdo>' AND <par2> = <int_townfall•failedWaves>)"
+- prefab: Skull1
+  type: poke, tf336•saveSlot1
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 1
+  data: string, tf336•victim1, <par1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•advanceSlot1
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•advanceSlot1
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 1
+  data: tf336•advance1
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•ackSlot2
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 2
+  poke:
+  - self: true
+    pars: tf336•saveSlot2, <par3>
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND ('t•<par1>' = 't•<string_townfall•controllerZdo>' AND <par2> = <int_townfall•failedWaves>)"
+- prefab: Skull1
+  type: poke, tf336•saveSlot2
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 2
+  data: string, tf336•victim2, <par1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•advanceSlot2
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•advanceSlot2
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 2
+  data: tf336•advance2
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•ackSlot3
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 3
+  poke:
+  - self: true
+    pars: tf336•saveSlot3, <par3>
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND ('t•<par1>' = 't•<string_townfall•controllerZdo>' AND <par2> = <int_townfall•failedWaves>)"
+- prefab: Skull1
+  type: poke, tf336•saveSlot3
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 3
+  data: string, tf336•victim3, <par1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•advanceSlot3
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•advanceSlot3
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 3
+  data: tf336•advance3
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•ackSlot4
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 4
+  poke:
+  - self: true
+    pars: tf336•saveSlot4, <par3>
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND ('t•<par1>' = 't•<string_townfall•controllerZdo>' AND <par2> = <int_townfall•failedWaves>)"
+- prefab: Skull1
+  type: poke, tf336•saveSlot4
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 4
+  data: string, tf336•victim4, <par1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•advanceSlot4
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•advanceSlot4
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 4
+  data: tf336•advance4
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•ackSlot5
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 5
+  poke:
+  - self: true
+    pars: tf336•saveSlot5, <par3>
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND ('t•<par1>' = 't•<string_townfall•controllerZdo>' AND <par2> = <int_townfall•failedWaves>)"
+- prefab: Skull1
+  type: poke, tf336•saveSlot5
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 5
+  data: string, tf336•victim5, <par1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•advanceSlot5
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•advanceSlot5
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 5
+  data: tf336•advance5
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•ackSlot6
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 6
+  poke:
+  - self: true
+    pars: tf336•saveSlot6, <par3>
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND ('t•<par1>' = 't•<string_townfall•controllerZdo>' AND <par2> = <int_townfall•failedWaves>)"
+- prefab: Skull1
+  type: poke, tf336•saveSlot6
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 6
+  data: string, tf336•victim6, <par1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•advanceSlot6
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•advanceSlot6
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 6
+  data: tf336•advance6
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•ackSlot7
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 7
+  poke:
+  - self: true
+    pars: tf336•saveSlot7, <par3>
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND ('t•<par1>' = 't•<string_townfall•controllerZdo>' AND <par2> = <int_townfall•failedWaves>)"
+- prefab: Skull1
+  type: poke, tf336•saveSlot7
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 7
+  data: string, tf336•victim7, <par1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•advanceSlot7
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•advanceSlot7
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 7
+  data: tf336•advance7
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•ackSlot8
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 8
+  poke:
+  - self: true
+    pars: tf336•saveSlot8, <par3>
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND ('t•<par1>' = 't•<string_townfall•controllerZdo>' AND <par2> = <int_townfall•failedWaves>)"
+- prefab: Skull1
+  type: poke, tf336•saveSlot8
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 8
+  data: string, tf336•victim8, <par1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•advanceSlot8
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•advanceSlot8
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 8
+  data: tf336•advance8
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•ackSlot9
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 9
+  poke:
+  - self: true
+    pars: tf336•saveSlot9, <par3>
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND ('t•<par1>' = 't•<string_townfall•controllerZdo>' AND <par2> = <int_townfall•failedWaves>)"
+- prefab: Skull1
+  type: poke, tf336•saveSlot9
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 9
+  data: string, tf336•victim9, <par1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•advanceSlot9
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•advanceSlot9
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 9
+  data: tf336•advance9
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•ackSlot10
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 10
+  poke:
+  - self: true
+    pars: tf336•saveSlot10, <par3>
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND ('t•<par1>' = 't•<string_townfall•controllerZdo>' AND <par2> = <int_townfall•failedWaves>)"
+- prefab: Skull1
+  type: poke, tf336•saveSlot10
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 10
+  data: string, tf336•victim10, <par1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•advanceSlot10
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•advanceSlot10
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 10
+  data: tf336•advance10
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•ackSlot11
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 11
+  poke:
+  - self: true
+    pars: tf336•saveSlot11, <par3>
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND ('t•<par1>' = 't•<string_townfall•controllerZdo>' AND <par2> = <int_townfall•failedWaves>)"
+- prefab: Skull1
+  type: poke, tf336•saveSlot11
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 11
+  data: string, tf336•victim11, <par1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•advanceSlot11
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•advanceSlot11
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 11
+  data: tf336•advance11
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•ackSlot12
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 12
+  poke:
+  - self: true
+    pars: tf336•saveSlot12, <par3>
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND ('t•<par1>' = 't•<string_townfall•controllerZdo>' AND <par2> = <int_townfall•failedWaves>)"
+- prefab: Skull1
+  type: poke, tf336•saveSlot12
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 12
+  data: string, tf336•victim12, <par1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•advanceSlot12
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•advanceSlot12
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 12
+  data: tf336•advance12
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: woodwall,wood_wall_half,wood_wall_roof,wood_wall_roof_45,wood_wall_roof_top,wood_wall_roof_top_45,wood_floor,wood_floor_1x1,wood_roof,wood_roof_45,wood_roof_top,wood_roof_top_45,wood_roof_ocorner,wood_roof_icorner,wood_pole,wood_pole2,wood_beam,wood_beam_1,wood_beam_26,wood_beam_45,wood_door,wood_gate,wood_stair,wood_stepladder,stake_wall,stone_wall_1x1,stone_wall_2x1,stone_wall_4x2,stone_floor_2x2,stone_pillar,stone_arch,stone_stair
+  type: poke, tf336•reserve
+  data: tf336•pieceReservation
+  injectData: true
+  poke:
+  - self: true
+    pars: tf336•reserveAck, <par1>, <par2>, <par3>, <par4>
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: woodwall,wood_wall_half,wood_wall_roof,wood_wall_roof_45,wood_wall_roof_top,wood_wall_roof_top_45,wood_floor,wood_floor_1x1,wood_roof,wood_roof_45,wood_roof_top,wood_roof_top_45,wood_roof_ocorner,wood_roof_icorner,wood_pole,wood_pole2,wood_beam,wood_beam_1,wood_beam_26,wood_beam_45,wood_door,wood_gate,wood_stair,wood_stepladder,stake_wall,stone_wall_1x1,stone_wall_2x1,stone_wall_4x2,stone_floor_2x2,stone_pillar,stone_arch,stone_stair
+  type: poke, tf336•reserveAck
+  filters:
+  - string, tf336•blowTown, <par2>
+  - int, tf336•blowSerial, <par3>
+  - int, tf336•blowSlot, <par4>
+  poke:
+  - target: <par1>
+    pars: tf336•ackSlot<par4>, <par2>, <par3>, <zdo>
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•snapshot
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 13
+  poke:
+  - self: true
+    parameter: tf336•snapshotCommit
+  - self: true
+    parameter: tf336•deliverBlow
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•snapshotCommit
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 13
+  data: int, townfall•state, 106
+  injectData: true
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•deliverBlow
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 106
+  poke:
+  - prefab: Player
+    maxDistance: 200
+    maxHeight: 80
+    pars: tf336•failure, <sub_100_<int_tf336•attrition>>, <int_townfall•failedWaves>
+    filters:
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+  - target: <string_tf336•victim1>
+    pars: tf336•shatter, <string_townfall•controllerZdo>, <int_townfall•failedWaves>, 1
+  - target: <string_tf336•victim2>
+    pars: tf336•shatter, <string_townfall•controllerZdo>, <int_townfall•failedWaves>, 2
+  - target: <string_tf336•victim3>
+    pars: tf336•shatter, <string_townfall•controllerZdo>, <int_townfall•failedWaves>, 3
+  - target: <string_tf336•victim4>
+    pars: tf336•shatter, <string_townfall•controllerZdo>, <int_townfall•failedWaves>, 4
+  - target: <string_tf336•victim5>
+    pars: tf336•shatter, <string_townfall•controllerZdo>, <int_townfall•failedWaves>, 5
+  - target: <string_tf336•victim6>
+    pars: tf336•shatter, <string_townfall•controllerZdo>, <int_townfall•failedWaves>, 6
+  - target: <string_tf336•victim7>
+    pars: tf336•shatter, <string_townfall•controllerZdo>, <int_townfall•failedWaves>, 7
+  - target: <string_tf336•victim8>
+    pars: tf336•shatter, <string_townfall•controllerZdo>, <int_townfall•failedWaves>, 8
+  - target: <string_tf336•victim9>
+    pars: tf336•shatter, <string_townfall•controllerZdo>, <int_townfall•failedWaves>, 9
+  - target: <string_tf336•victim10>
+    pars: tf336•shatter, <string_townfall•controllerZdo>, <int_townfall•failedWaves>, 10
+  - target: <string_tf336•victim11>
+    pars: tf336•shatter, <string_townfall•controllerZdo>, <int_townfall•failedWaves>, 11
+  - target: <string_tf336•victim12>
+    pars: tf336•shatter, <string_townfall•controllerZdo>, <int_townfall•failedWaves>, 12
+  - self: true
+    parameter: tf336•afterBlow
+    delay: 0.1
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: woodwall,wood_wall_half,wood_wall_roof,wood_wall_roof_45,wood_wall_roof_top,wood_wall_roof_top_45,wood_floor,wood_floor_1x1,wood_roof,wood_roof_45,wood_roof_top,wood_roof_top_45,wood_roof_ocorner,wood_roof_icorner,wood_pole,wood_pole2,wood_beam,wood_beam_1,wood_beam_26,wood_beam_45,wood_door,wood_gate,wood_stair,wood_stepladder,stake_wall,stone_wall_1x1,stone_wall_2x1,stone_wall_4x2,stone_floor_2x2,stone_pillar,stone_arch,stone_stair
+  type: poke, tf336•shatter
+  filters:
+  - string, tf336•blowTown, <par1>
+  - int, tf336•blowSerial, <par2>
+  - int, tf336•blowSlot, <par3>
+  spawn:
+  - prefab: vfx_Place_charcoalkiln
+    triggerRules: false
+  remove: true
+  triggerRules: false
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•afterBlow
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 106
+  poke:
+  - self: true
+    parameter: tf336•survivedCommit
+  - self: true
+    parameter: townfall•cleanupTick
+    delay: 120
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<int_tf336•attrition> < 100)"
+- prefab: Skull1
+  type: poke, tf336•survivedCommit
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 106
+  data: tf336•survivedBlow
+  injectData: true
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<int_tf336•attrition> < 100)"
+- prefab: Skull1
+  type: poke, tf336•afterBlow
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 106
+  poke:
+  - self: true
+    parameter: tf336•terminalCommit
+  - prefab: Player
+    maxDistance: 200
+    maxHeight: 80
+    parameter: tf336•terminal
+    filters:
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+  - self: true
+    parameter: townfall•catastropheStep 1
+    delay: 0.01
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<int_tf336•attrition> >= 100)"
+- prefab: Skull1
+  type: poke, tf336•terminalCommit
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  data: townfall•controller•catastrophe
+  injectData: true
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, townfall•recover
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  poke:
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.1
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, townfall•recover
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 106
+  poke:
+  - self: true
+    parameter: tf336•deliverBlow
+    delay: 0.1
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Charred_altar_bellfragment
+  type: destroy
+  filters:
+  - int, townfall•heart, 1
+  poke:
+  - self: true
+    pars: townfall•routeController0, <string_townfall•controllerZdo>, tf336•heartDestroyed, 0
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<float_health=1> <= 0)"
+- prefab: Skull1
+  type: poke, tf336•heartDestroyed
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  poke:
+  - self: true
+    parameter: tf336•terminalCommit
+  - prefab: Player
+    maxDistance: 200
+    maxHeight: 80
+    parameter: tf336•terminal
+    filters:
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+  - self: true
+    parameter: townfall•catastropheStep 1
+    delay: 0.01
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<int_townfall•state> < 120)"
+- prefab: Skull1
+  type: poke, townfall•storm•clearCheck
+  filters:
+  - int, townfall•starterStarted, 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: MonsterAI,AnimalAI
+    filters:
+    - int, townfall•stormHostile, 1
+    - int, dead, 0
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+    - string, townfall•controllerZdo, <string_townfall•controllerZdo>
+    maxDistance: 220
+    maxHeight: 120
+  poke:
+  - self: true
+    parameter: townfall•setupVerify
+    delay: 0.01
+  condition: '<int_townfall•controller> = 1 AND <int_townfall•originModer> = 1 AND <int_townfall•state> = 50 AND <int_townfall•stormState> = 2 AND ((''k•<globalkey_enigma•townfall•enabled=1>'' != ''k•0''))'
+- prefab: Bed
+  type: poke, tf336•bedNominate
+  bannedFilter: long, owner, 0
+  poke:
+  - prefab: Player
+    filters:
+    - long, playerID, <long_owner>
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+    bannedFilters:
+    - int, ewp_townfall•owned, 1
+    - int, ewp_townfall•ownershipValidationPending, 1
+    limit: 1
+    maxDistance: 100
+    maxHeight: 100
+    pars: townfall•moder•selected, <par1>, <par2>
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Dragon
+  type: poke, tf336•foundingAccepted
+  bannedFilters:
+  - int, townfall•hostile, 1
+  - int, townfall•moder, 1
+  - int, bossNemesis, 1
+  - int, karlIntro, 1
+  - int, bossRaidEntity, 1
+  - int, bf132•owned, 1
+  remove: true
+  triggerRules: false
+  spawn:
+  - prefab: Dragon
+    data: townfallModer
+    delay: 0.05
+    triggerRules: false
+  - prefab: FireFlies
+    data: tfAFK•inheritedSpawn•15
+    delay: 0.2
+    triggerRules: true
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Player
+  type: poke, tf336•status
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <tf336Text.status>
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•heartDestroyed
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 120;130
+  data: int, tf336•heartLost, 1
+  injectData: true
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, townfall•startPrep1
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 120;130
+  - int, tf336•heartLost, 1
+  - int, townfall•normalRewards, 0
+  - int, townfall•bonusRewards, 0
+  poke:
+  - self: true
+    parameter: tf336•terminalCommit
+  - prefab: Player
+    maxDistance: 200
+    maxHeight: 80
+    parameter: tf336•terminal
+    filters:
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+  - self: true
+    parameter: townfall•catastropheStep 1
+    delay: 0.01
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: LocationProxy
+  type: poke, townfall•moder•selectPlayer
+  filters:
+  - int, location, 1225607547
+  bannedObjects:
+  - prefab: Bed
+    bannedFilter: long, owner, 0
+    maxDistance: 12
+    maxHeight: 8
+  bannedObjectsLimit: 1
+  poke:
+  - prefab: Player
+    maxDistance: 200
+    maxHeight: 80
+    parameter: tf336•foundingBlocked
+    filters:
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: LocationProxy
+  type: poke, townfall•moder•selectPlayer
+  filters:
+  - int, location, 1225607547
+  objects:
+  - prefab: Bed
+    bannedFilter: long, owner, 0
+    maxDistance: 12
+    maxHeight: 8
+  objectsLimit: 2
+  poke:
+  - prefab: Player
+    maxDistance: 200
+    maxHeight: 80
+    parameter: tf336•foundingBlocked
+    filters:
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Player
+  type: poke, tf336•foundingBlocked
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <tf336Text.foundingBlocked>
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, townfall•rosterArmedCheck
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 80
+  - int, townfall•queued, 0
+  - int, townfall•launchRetries, 3
+  data: string, townfall•recovery, army assembly held; say nextwave beside the Heart to retry
+  injectData: true
+  poke:
+  - prefab: Player
+    maxDistance: 200
+    maxHeight: 80
+    parameter: tf336•rosterHeld
+    filters:
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Player
+  type: poke, tf336•rosterHeld
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <tf336Text.rosterHeld>
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Player
+  type: say, nextwave
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, townfall•controller, 1
+    - int, townfall•terminal, 0
+    - int, townfall•state, 80
+    - int, townfall•queued, 0
+    - int, townfall•launchRetries, 3
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+    maxDistance: 12
+    maxHeight: 15
+  objectsLimit: 1;1
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, townfall•controller, 1
+    - int, townfall•terminal, 0
+    - int, townfall•state, 80
+    - int, townfall•queued, 0
+    - int, townfall•launchRetries, 3
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+    maxDistance: 12
+    maxHeight: 15
+    limit: 1
+    parameter: townfall•generateWave
+  condition: '''<trim_<par>>'' = ''nextwave'' AND ((''k•<globalkey_enigma•townfall•enabled=1>'' != ''k•0''))'
+- prefab: Skull1
+  type: poke, townfall•recover
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 90
+  - long, tf336•combatDeadline, 0
+  data: long, tf336•combatDeadline, <addlong_<realtime>_1200>
+  injectData: true
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, tf336•slotTimeout
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 1
+  - int, tf336•snapshotRetries, 0;2
+  data: int, tf336•snapshotRetries, <add_<int_tf336•snapshotRetries>_1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.01
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•failedWaves> AND <par2> = 1)"
+- prefab: Skull1
+  type: poke, tf336•slotTimeout
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 1
+  - int, tf336•snapshotRetries, 3
+  poke:
+  - self: true
+    pars: tf336•saveSlot1, none
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•failedWaves> AND <par2> = 1)"
+- prefab: Skull1
+  type: poke, tf336•slotTimeout
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 2
+  - int, tf336•snapshotRetries, 0;2
+  data: int, tf336•snapshotRetries, <add_<int_tf336•snapshotRetries>_1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.01
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•failedWaves> AND <par2> = 2)"
+- prefab: Skull1
+  type: poke, tf336•slotTimeout
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 2
+  - int, tf336•snapshotRetries, 3
+  poke:
+  - self: true
+    pars: tf336•saveSlot2, none
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•failedWaves> AND <par2> = 2)"
+- prefab: Skull1
+  type: poke, tf336•slotTimeout
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 3
+  - int, tf336•snapshotRetries, 0;2
+  data: int, tf336•snapshotRetries, <add_<int_tf336•snapshotRetries>_1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.01
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•failedWaves> AND <par2> = 3)"
+- prefab: Skull1
+  type: poke, tf336•slotTimeout
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 3
+  - int, tf336•snapshotRetries, 3
+  poke:
+  - self: true
+    pars: tf336•saveSlot3, none
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•failedWaves> AND <par2> = 3)"
+- prefab: Skull1
+  type: poke, tf336•slotTimeout
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 4
+  - int, tf336•snapshotRetries, 0;2
+  data: int, tf336•snapshotRetries, <add_<int_tf336•snapshotRetries>_1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.01
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•failedWaves> AND <par2> = 4)"
+- prefab: Skull1
+  type: poke, tf336•slotTimeout
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 4
+  - int, tf336•snapshotRetries, 3
+  poke:
+  - self: true
+    pars: tf336•saveSlot4, none
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•failedWaves> AND <par2> = 4)"
+- prefab: Skull1
+  type: poke, tf336•slotTimeout
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 5
+  - int, tf336•snapshotRetries, 0;2
+  data: int, tf336•snapshotRetries, <add_<int_tf336•snapshotRetries>_1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.01
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•failedWaves> AND <par2> = 5)"
+- prefab: Skull1
+  type: poke, tf336•slotTimeout
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 5
+  - int, tf336•snapshotRetries, 3
+  poke:
+  - self: true
+    pars: tf336•saveSlot5, none
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•failedWaves> AND <par2> = 5)"
+- prefab: Skull1
+  type: poke, tf336•slotTimeout
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 6
+  - int, tf336•snapshotRetries, 0;2
+  data: int, tf336•snapshotRetries, <add_<int_tf336•snapshotRetries>_1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.01
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•failedWaves> AND <par2> = 6)"
+- prefab: Skull1
+  type: poke, tf336•slotTimeout
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 6
+  - int, tf336•snapshotRetries, 3
+  poke:
+  - self: true
+    pars: tf336•saveSlot6, none
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•failedWaves> AND <par2> = 6)"
+- prefab: Skull1
+  type: poke, tf336•slotTimeout
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 7
+  - int, tf336•snapshotRetries, 0;2
+  data: int, tf336•snapshotRetries, <add_<int_tf336•snapshotRetries>_1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.01
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•failedWaves> AND <par2> = 7)"
+- prefab: Skull1
+  type: poke, tf336•slotTimeout
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 7
+  - int, tf336•snapshotRetries, 3
+  poke:
+  - self: true
+    pars: tf336•saveSlot7, none
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•failedWaves> AND <par2> = 7)"
+- prefab: Skull1
+  type: poke, tf336•slotTimeout
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 8
+  - int, tf336•snapshotRetries, 0;2
+  data: int, tf336•snapshotRetries, <add_<int_tf336•snapshotRetries>_1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.01
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•failedWaves> AND <par2> = 8)"
+- prefab: Skull1
+  type: poke, tf336•slotTimeout
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 8
+  - int, tf336•snapshotRetries, 3
+  poke:
+  - self: true
+    pars: tf336•saveSlot8, none
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•failedWaves> AND <par2> = 8)"
+- prefab: Skull1
+  type: poke, tf336•slotTimeout
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 9
+  - int, tf336•snapshotRetries, 0;2
+  data: int, tf336•snapshotRetries, <add_<int_tf336•snapshotRetries>_1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.01
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•failedWaves> AND <par2> = 9)"
+- prefab: Skull1
+  type: poke, tf336•slotTimeout
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 9
+  - int, tf336•snapshotRetries, 3
+  poke:
+  - self: true
+    pars: tf336•saveSlot9, none
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•failedWaves> AND <par2> = 9)"
+- prefab: Skull1
+  type: poke, tf336•slotTimeout
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 10
+  - int, tf336•snapshotRetries, 0;2
+  data: int, tf336•snapshotRetries, <add_<int_tf336•snapshotRetries>_1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.01
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•failedWaves> AND <par2> = 10)"
+- prefab: Skull1
+  type: poke, tf336•slotTimeout
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 10
+  - int, tf336•snapshotRetries, 3
+  poke:
+  - self: true
+    pars: tf336•saveSlot10, none
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•failedWaves> AND <par2> = 10)"
+- prefab: Skull1
+  type: poke, tf336•slotTimeout
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 11
+  - int, tf336•snapshotRetries, 0;2
+  data: int, tf336•snapshotRetries, <add_<int_tf336•snapshotRetries>_1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.01
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•failedWaves> AND <par2> = 11)"
+- prefab: Skull1
+  type: poke, tf336•slotTimeout
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 11
+  - int, tf336•snapshotRetries, 3
+  poke:
+  - self: true
+    pars: tf336•saveSlot11, none
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•failedWaves> AND <par2> = 11)"
+- prefab: Skull1
+  type: poke, tf336•slotTimeout
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 12
+  - int, tf336•snapshotRetries, 0;2
+  data: int, tf336•snapshotRetries, <add_<int_tf336•snapshotRetries>_1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: tf336•snapshot
+    delay: 0.01
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•failedWaves> AND <par2> = 12)"
+- prefab: Skull1
+  type: poke, tf336•slotTimeout
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•terminal, 0
+  - int, townfall•state, 105
+  - int, tf336•planSlot, 12
+  - int, tf336•snapshotRetries, 3
+  poke:
+  - self: true
+    pars: tf336•saveSlot12, none
+  condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•failedWaves> AND <par2> = 12)"
+- prefab: Player
+  type: say, nextwave
+  bannedObjects:
+  - prefab: Skull1
+    filters:
+    - int, townfall•controller, 1
+    - int, townfall•terminal, 0
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+    maxDistance: 12
+    maxHeight: 15
+  bannedObjectsLimit: 1
+  poke:
+  - self: true
+    parameter: tf336•notReady
+  condition: '''<trim_<par>>'' = ''nextwave'' AND ((''k•<globalkey_enigma•townfall•enabled=1>'' != ''k•0''))'
+- prefab: Player
+  type: poke, tf336•notReady
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <tf336Text.notReady>
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"

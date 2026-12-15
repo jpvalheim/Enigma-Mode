@@ -1,0 +1,48 @@
+# Rolls and kicks select the complete ground/house fire and cinder family.
+# EWP uses stored ZDO positions in the existing 10 m horizontal/vertical bounds.
+- prefab: Player
+  types:
+  - state, action unarmed_kick
+  - state, action dodge
+  poke:
+  - prefab: Fire,HouseFire,Cinder,Cinder_campfire,CinderSky,CinderStorm
+    maxDistance: 10
+    maxHeight: 10
+    parameter: fireDestroyer
+- prefab: Fire,HouseFire,Cinder,Cinder_campfire,CinderSky,CinderStorm
+  type: poke, fireDestroyer
+  remove: true
+- prefab: vfx_Burning
+  type: create
+  poke:
+  - self: true
+    parameter: enigma•burning•resolvePlayer
+  - self: <ne_<int_ewp_enigmaBurnDispatched=0>_1>
+    parameter: enigma•burning•resolvePlayer
+    delay: 0.1
+    repeat: 2
+    repeatInterval: 0.1
+- prefab: vfx_Burning
+  type: poke, enigma•burning•resolvePlayer
+  condition: '''<connected>'' != ''0:0'''
+  bannedFilter: int, ewp_enigmaBurnDispatched, 1
+  data: int, ewp_enigmaBurnDispatched, 1
+  injectData: true
+  poke:
+  - target: <connected>
+    parameter: enigma•burning•fromEffect <zdo>
+    delay: 0.01
+- prefab: Player
+  type: poke, enigma•burning•fromEffect
+  condition: '''<cid>'' != '''''
+  poke:
+  - self: true
+    parameter: enigma•burning•cinder
+    delay: 2
+- prefab: Player
+  type: poke, enigma•burning•cinder
+  condition: "'<cid>' != '' AND ('<config_Enigma_fireHazards>' = 'true' OR '<biome>' = 'AshLands')"
+  spawn:
+  - prefab: Cinder
+    pos: 0,0,0.8
+    triggerRules: false

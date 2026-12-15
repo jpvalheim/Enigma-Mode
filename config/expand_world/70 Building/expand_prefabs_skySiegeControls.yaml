@@ -1,0 +1,1108 @@
+# SKY20/21 control compatibility. No native movement, inventory bypass, or new Player watcher.
+# Unweighted handlers run alongside existing handlers; state commits precede delayed successors.
+- prefab: caverock_ice_stalagmite
+  type: destroy
+  filters:
+  - int, enigma•skyStarter•owned, 1
+  - string, enigma•skyStarter•role, gate_control
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: '''<string_enigma•skyStarter•run>'' != '''' AND <float_health=1> <= 0'
+  objects:
+  - prefab: LocationProxy
+    maxDistance: 150
+    maxHeight: 300
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 20;21
+    - int, enigma•skyStarter•state, 2
+    - string, enigma•skyStarter•run, <string_enigma•skyStarter•run>
+    bannedFilter: int, e21•reset•condemned, 1
+  objectsLimit: 1;1
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 150
+    maxHeight: 300
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 20;21
+    - int, enigma•skyStarter•state, 2
+    - string, enigma•skyStarter•run, <string_enigma•skyStarter•run>
+    bannedFilter: int, e21•reset•condemned, 1
+    limit: 1
+    pars: enigma•skyGate21•request, <string_enigma•skyStarter•run>
+- prefab: LocationProxy
+  type: poke, enigma•skyGate21•request
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 20;21
+  - int, enigma•skyStarter•state, 2
+  bannedFilter: int, e21•reset•condemned, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_enigma•skyStarter•run>'' AND <int_enigma•skyGate21•requested> = 0'
+  data: int, enigma•skyGate21•requested, 1
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•skyGate21•dispatch, <string_enigma•skyStarter•run>
+    delay: 0.05
+- prefab: LocationProxy
+  type: poke, enigma•skyAuto•recover
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•state, 2
+  - int, enigma•skyGate21•requested, 1
+  - int, enigma•skyGate21•settled, 0
+  bannedFilter: int, e21•reset•condemned, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: ("‖layout•<int_enigma•skyStarter•layout=0>‖" IN "‖layout•20‖,‖layout•21‖,‖layout•26‖,‖layout•29‖,‖layout•30‖") AND ('<string_enigma•skyStarter•run>'
+    != '' AND <ticks> >= <long_enigma•skyGate21•retryAfter>)
+  data: long, enigma•skyGate21•retryAfter, <addlong_<ticks>_100000000>
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•skyGate21•dispatch, <string_enigma•skyStarter•run>
+    delay: 0.05
+- prefab: LocationProxy
+  type: poke, enigma•skyGate21•dispatch
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 20;21
+  - int, enigma•skyStarter•state, 2
+  - int, enigma•skyGate21•requested, 1
+  - int, enigma•skyGate21•settled, 0
+  bannedFilter: int, e21•reset•condemned, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_enigma•skyStarter•run>'''
+  poke:
+  - prefab: Ashlands_Fortress_Gate_Door
+    maxDistance: 180
+    maxHeight: 300
+    filters:
+    - int, enigma•skyStarter•owned, 1
+    - string, enigma•skyStarter•run, <string_enigma•skyStarter•run>
+    limit: 24
+    pars: enigma•skyStarter•releaseGate19, <string_enigma•skyStarter•run>
+  - self: true
+    pars: enigma•skyGate21•receipt, <string_enigma•skyStarter•run>
+    delay: 0.2
+- prefab: LocationProxy
+  type: poke, enigma•skyGate21•receipt
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•state, 2
+  - int, enigma•skyGate21•requested, 1
+  - int, enigma•skyGate21•settled, 0
+  bannedFilter: int, e21•reset•condemned, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: ("‖l•<int_enigma•skyStarter•layout=0>‖" IN "‖l•20‖,‖l•21‖,‖l•26‖,‖l•29‖,‖l•30‖") AND ('<par1>' != '' AND '<par1>' = '<string_enigma•skyStarter•run>')
+  bannedObjects:
+  - prefab: Ashlands_Fortress_Gate_Door
+    maxDistance: 180
+    maxHeight: 300
+    filters:
+    - int, enigma•skyStarter•owned, 1
+    - string, enigma•skyStarter•run, <string_enigma•skyStarter•run>
+  bannedObjectsLimit: 1
+  data: int, enigma•skyGate21•settled, 1
+  injectData: true
+  poke:
+  - prefab: sign
+    maxDistance: 30
+    maxHeight: 100
+    filters:
+    - int, enigma•skyStarter•owned, 1
+    - string, enigma•skyStarter•role, gate_control_label
+    - string, enigma•skyStarter•run, <string_enigma•skyStarter•run>
+    limit: 1
+    pars: enigma•skyGate21•labelOpen, <string_enigma•skyStarter•run>
+- prefab: sign
+  type: poke, enigma•skyGate21•labelOpen
+  filters:
+  - int, enigma•skyStarter•owned, 1
+  - string, enigma•skyStarter•role, gate_control_label
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_enigma•skyStarter•run>'''
+  data: string, text, GATES OPEN - Defeat Jotun or ram the heart to weaken it.
+  injectData: true
+- prefab: BatteringRam
+  bannedFilter: int, enigma•ram•rejectRequested, 1
+  filters:
+  - bool, attachJoint, true
+  - int, queued, 1;2147483647
+  type: poke, enigmaRamShieldSkyProbe3728
+  condition: '''owner•<owner>'' = ''owner•<par1>'' AND <sub_<y>_<snap>> > 8'
+  poke:
+  - prefab: BlackIce_Core
+    maxDistance: 150
+    maxHeight: 300
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - int, enigma•skyAuto•enabled, 1
+    - int, enigma•skyStarter•lifted, 1
+    - float, health, 0.001;1000000000
+    bannedFilters:
+    - int, e21•reset•condemned, 1
+    - int, enigma•publicShip•original, 1
+    - int, enigma•publicShip•bound, 1
+    - int, enigma•publicShip•slotLedger, 1
+    limit: 2
+    pars: enigma•skyRam21•core, <zdo>, <par1>, <pokecount_1>
+- prefab: BlackIce_Core
+  type: poke, enigma•skyRam21•core
+  filters:
+  - int, enigma•blackIce•heart, 1
+  - int, enigma•skyAuto•enabled, 1
+  - int, enigma•skyStarter•lifted, 1
+  - float, health, 0.001;1000000000
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•publicShip•original, 1
+  - int, enigma•publicShip•bound, 1
+  - int, enigma•publicShip•slotLedger, 1
+  condition: <par3=1> = 1 AND ('<string_enigma•blackIce•run>' != '' AND '<string_enigma•skyStarter•liftRun>' != '' AND <float_health> > 0)
+  objects:
+  - prefab: LocationProxy
+    maxDistance: 150
+    maxHeight: 300
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 20;21
+    - int, enigma•skyStarter•state, 2
+    - string, enigma•skyStarter•run, <string_enigma•skyStarter•liftRun>
+    - string, enigma•skyStarter•coreRun, <string_enigma•blackIce•run>
+    bannedFilter: int, e21•reset•condemned, 1
+  objectsLimit: 1;1
+  poke:
+  - target: <par1>
+    pars: enigma•skyRam21•qualified, <string_enigma•blackIce•run>, <string_enigma•skyStarter•liftRun>, <par2>
+- prefab: BatteringRam
+  bannedFilter: int, enigma•ram•rejectRequested, 1
+  filters:
+  - bool, attachJoint, true
+  - int, queued, 1;2147483647
+  type: poke, enigma•skyRam21•qualified
+  condition: '''owner•<owner>'' = ''owner•<par3>'' AND ''<par1>'' != '''' AND ''<par2>'' != '''' AND <sub_<y>_<snap>> > 8 AND <realtime> >= <long_enigma•ram•nextCap>'
+  objects:
+  - prefab: BlackIce_Core
+    maxDistance: 150
+    maxHeight: 300
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - int, enigma•skyAuto•enabled, 1
+    - int, enigma•skyStarter•lifted, 1
+    - float, health, 0.001;1000000000
+    - string, enigma•blackIce•run, <par1>
+    - string, enigma•skyStarter•liftRun, <par2>
+    bannedFilters:
+    - int, e21•reset•condemned, 1
+    - int, enigma•publicShip•original, 1
+    - int, enigma•publicShip•bound, 1
+    - int, enigma•publicShip•slotLedger, 1
+  - prefab: Ice_floor
+    maxDistance: 50
+    maxHeight: 300
+    filters:
+    - int, enigma•skyStarter•owned, 1
+    - int, enigma•ram•skyDeck21, 1
+    - string, enigma•skyStarter•run, <par2>
+    - float, enigma•ram•skyDeckY21, <sub_<y>_4>;<add_<y>_4>
+    bannedFilter: int, e21•reset•condemned, 1
+  bannedObjects:
+  - prefab: piece_shieldgenerator
+    maxDistance: 18
+    maxHeight: 16
+    filters:
+    - int, enigma•ram•cap, 1
+    - int, enigma•ram•skyCap21, 1
+    - string, enigma•blackIce•run, <par1>
+    - string, enigma•skyStarter•run, <par2>
+    - long, enigma•ram•skyReplaceAfter21, <addlong_<ticks>_1>;9223372036854775807
+  bannedObjectsLimit: 1
+  data: enigmaRamCapSpacing
+  injectData: true
+  poke:
+  - prefab: Ice_floor
+    maxDistance: 50
+    maxHeight: 300
+    filters:
+    - int, enigma•skyStarter•owned, 1
+    - int, enigma•ram•skyDeck21, 1
+    - string, enigma•skyStarter•run, <par2>
+    - float, enigma•ram•skyDeckY21, <sub_<y>_4>;<add_<y>_4>
+    bannedFilter: int, e21•reset•condemned, 1
+    limit: 8
+    random: false
+    pars: enigma•skyRam21•publish, <par1>, <par2>, <zdo>, <x>, <z>, <y>
+  - prefab: Ice_floor
+    maxDistance: 50
+    maxHeight: 300
+    filters:
+    - int, enigma•skyStarter•owned, 1
+    - int, enigma•ram•skyDeck21, 1
+    - string, enigma•skyStarter•run, <par2>
+    - float, enigma•ram•skyDeckY21, <sub_<y>_4>;<add_<y>_4>
+    - string, enigma•skyStarter•role, ascent_bridge
+    bannedFilter: int, e21•reset•condemned, 1
+    limit: 2
+    random: false
+    pars: enigma•skyRam21•publish, <par1>, <par2>, <zdo>, <x>, <z>, <y>
+- prefab: Ice_floor
+  type: poke, enigma•skyRam21•publish
+  filters:
+  - int, enigma•skyStarter•owned, 1
+  - int, enigma•ram•skyDeck21, 1
+  bannedFilter: int, e21•reset•condemned, 1
+  condition: '''<par1>'' != '''' AND ''<par2>'' != '''' AND ''<par2>'' = ''<string_enigma•skyStarter•run>'' AND <float_enigma•ram•skyDeckY21> >= <sub_<par6>_4>
+    AND <float_enigma•ram•skyDeckY21> <= <add_<par6>_4> AND <vecz_<rot>> = 0 AND <vecy_<rot>> = 0 AND ((<vecy_<vec_scale>> >= 1.426993 AND <vecy_<vec_scale>>
+    <= 1.427013 AND <float_enigma•ram•skyDeckY21> >= <sub_<add_<y>_1.501498>_0.02> AND <float_enigma•ram•skyDeckY21> <= <add_<add_<y>_1.501498>_0.02>) OR
+    (<vecy_<vec_scale>> >= 0.713492 AND <vecy_<vec_scale>> <= 0.713512 AND <float_enigma•ram•skyDeckY21> >= <sub_<add_<y>_0.750749>_0.02> AND <float_enigma•ram•skyDeckY21>
+    <= <add_<add_<y>_0.750749>_0.02>)) AND <sub_<mul_<sub_<par4>_<x>>_<cos_<rad>>>_<mul_<sub_<par5>_<z>>_<sin_<rad>>>> >= <mul_<vecx_<vec_scale>>_-2.1845426297>
+    AND <sub_<mul_<sub_<par4>_<x>>_<cos_<rad>>>_<mul_<sub_<par5>_<z>>_<sin_<rad>>>> <= <mul_<vecx_<vec_scale>>_2.2362606264> AND <add_<mul_<sub_<par4>_<x>>_<sin_<rad>>>_<mul_<sub_<par5>_<z>>_<cos_<rad>>>>
+    >= <mul_<vecz_<vec_scale>>_-2.1544081211> AND <add_<mul_<sub_<par4>_<x>>_<sin_<rad>>>_<mul_<sub_<par5>_<z>>_<cos_<rad>>>> <= <mul_<vecz_<vec_scale>>_2.2301880361>'
+  objects:
+  - prefab: BlackIce_Core
+    maxDistance: 150
+    maxHeight: 300
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - int, enigma•skyAuto•enabled, 1
+    - int, enigma•skyStarter•lifted, 1
+    - float, health, 0.001;1000000000
+    - string, enigma•blackIce•run, <par1>
+    - string, enigma•skyStarter•liftRun, <par2>
+    bannedFilters:
+    - int, e21•reset•condemned, 1
+    - int, enigma•publicShip•original, 1
+    - int, enigma•publicShip•bound, 1
+    - int, enigma•publicShip•slotLedger, 1
+  - prefab: LocationProxy
+    maxDistance: 150
+    maxHeight: 300
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 20;21
+    - int, enigma•skyStarter•state, 2
+    - string, enigma•skyStarter•run, <par2>
+    - string, enigma•skyStarter•coreRun, <par1>
+    bannedFilter: int, e21•reset•condemned, 1
+  bannedObjects:
+  - prefab: piece_shieldgenerator
+    maxDistance: 18
+    maxHeight: 16
+    filters:
+    - int, enigma•ram•cap, 1
+    - int, enigma•ram•skyCap21, 1
+    - string, enigma•blackIce•run, <par1>
+    - string, enigma•skyStarter•run, <par2>
+    - long, enigma•ram•skyReplaceAfter21, <addlong_<ticks>_1>;9223372036854775807
+    position: <par4>,<par5>,<par6>
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: piece_shieldgenerator
+    data: enigma•skyRam21•capData
+    owner: server
+    triggerRules: false
+  poke:
+  - prefab: piece_shieldgenerator
+    maxDistance: 1
+    maxHeight: 20
+    position: <par4>,<par5>,<par6>
+    filters:
+    - int, enigma•ram•skyCap21, 1
+    - int, enigma•ram•skyArmed21, 0
+    - string, enigma•blackIce•run, <par1>
+    - string, enigma•skyStarter•run, <par2>
+    - string, enigma•ram•source, <par3>
+    limit: 1
+    pars: enigma•skyRam21•arm, <par2>
+- name: enigma•skyRam21•capData
+  persistent: true
+  position: <par4>,<par5>,<sub_<float_enigma•ram•skyDeckY21>_10>
+  rotation: 0,0,0
+  ints:
+  - HasFields, 1
+  - enigma•ram•cap, 1
+  - Piece.m_canBeRemoved, 0
+  - Piece.m_targetNonPlayerBuilt, 0
+  - Piece.m_primaryTarget, 0
+  - Piece.m_randomTarget, 0
+  - WearNTear.m_triggerPrivateArea, 0
+  - WearNTear.m_noSupportWear, 0
+  - WearNTear.m_noRoofWear, 0
+  - enigma•ram•skyCap21, 1
+  strings:
+  - enigma•blackIce•run, <par1>
+  - enigma•skyStarter•run, <par2>
+  - enigma•ram•source, <par3>
+  - enigma•ram•heightSource, sky-authored-flat-deck21
+  longs:
+  - creator, 0
+  - enigma•ram•expires, <addlong_<realtime>_60>
+  - enigma•ram•skyReplaceAfter21, <addlong_<ticks>_550000000>
+  - enigma•ram•skyExpires21, <addlong_<ticks>_600000000>
+  floats:
+  - fuel, 5
+  - ShieldGenerator.m_fuelPerDamage, 0.0000000001
+- prefab: piece_shieldgenerator
+  type: poke, enigma•skyRam21•arm
+  filters:
+  - int, enigma•ram•skyCap21, 1
+  - int, enigma•ram•skyArmed21, 0
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_enigma•skyStarter•run>'''
+  data: int, enigma•ram•skyArmed21, 1
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•skyRam21•expire, <string_enigma•skyStarter•run>
+    delay: 60.1
+- prefab: piece_shieldgenerator
+  type: poke, enigma•skyRam21•expire
+  filter: int, enigma•ram•skyCap21, 1
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_enigma•skyStarter•run>'' AND <ticks> >= <long_enigma•ram•skyExpires21>'
+  remove: true
+  triggerRules: false
+- prefab: LocationProxy
+  type: poke, enigma•skyAuto•recover
+  filters:
+  - int, enigma•skyStarter•root, 1
+  condition: ("‖layout•<int_enigma•skyStarter•layout=0>‖" IN "‖layout•20‖,‖layout•21‖,‖layout•26‖,‖layout•29‖,‖layout•30‖") AND ('<string_enigma•skyStarter•run>'
+    != '' AND <ticks> >= <long_enigma•skyRam21•expireScanAfter>)
+  data: long, enigma•skyRam21•expireScanAfter, <addlong_<ticks>_100000000>
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•skyRam21•expireScan, <string_enigma•skyStarter•run>
+    delay: 0.01
+- prefab: LocationProxy
+  type: poke, enigma•skyRam21•expireScan
+  filters:
+  - int, enigma•skyStarter•root, 1
+  condition: ("‖l•<int_enigma•skyStarter•layout=0>‖" IN "‖l•20‖,‖l•21‖,‖l•26‖,‖l•29‖,‖l•30‖") AND ('<par1>' != '' AND '<par1>' = '<string_enigma•skyStarter•run>')
+  poke:
+  - prefab: piece_shieldgenerator
+    maxDistance: 180
+    maxHeight: 300
+    filters:
+    - int, enigma•ram•skyCap21, 1
+    - string, enigma•skyStarter•run, <par1>
+    - long, enigma•ram•skyExpires21, 1;<ticks>
+    limit: 32
+    pars: enigma•skyRam21•expire, <par1>
+- name: enigma•skyRam21•knownFlat•foundation
+  strings:
+  - enigma•skyStarter•id, SKY20-0001, SKY20-0002, SKY20-0003, SKY20-0004, SKY20-0005, SKY20-0006, SKY20-0007, SKY20-0008, SKY20-0009, SKY20-0010, SKY20-0011,
+    SKY20-0012, SKY20-0013, SKY20-0014, SKY20-0015, SKY20-0016, SKY20-0017, SKY20-0018, SKY20-0019, SKY20-0020, SKY20-0021, SKY20-0022, SKY20-0023, SKY20-0024,
+    SKY20-0025, SKY20-0026, SKY20-0027, SKY20-0028, SKY20-0029, SKY20-0030, SKY20-0031, SKY20-0032, SKY20-0033, SKY20-0034, SKY20-0035, SKY20-0036, SKY20-0037,
+    SKY20-0038, SKY20-0039, SKY20-0040, SKY20-0041, SKY20-0042, SKY20-0043, SKY20-0044, SKY20-0045, SKY20-0046, SKY20-0047, SKY20-0048, SKY20-0049, SKY20-0050,
+    SKY20-0051, SKY20-0052, SKY20-0053, SKY20-0054, SKY20-0055, SKY20-0056, SKY20-0057, SKY20-0058, SKY20-0059, SKY20-0060, SKY20-0061, SKY20-0062, SKY20-0063,
+    SKY20-0064, SKY20-0065, SKY20-0066, SKY20-0067, SKY20-0068, SKY20-0069, SKY20-0070, SKY20-0071, SKY20-0072, SKY20-0073, SKY20-0074, SKY20-0075, SKY20-0076,
+    SKY20-0077, SKY20-0078, SKY20-0079, SKY20-0080, SKY20-0081, SKY20-0082, SKY20-0083, SKY20-0084, SKY20-0085, SKY20-0086, SKY20-0087, SKY20-0088, SKY20-0089,
+    SKY20-0090, SKY20-0091, SKY20-0092, SKY20-0093, SKY20-0094, SKY20-0095, SKY20-0096, SKY20-0097, SKY20-0098, SKY20-0099, SKY20-0100, SKY20-0101, SKY20-0102,
+    SKY20-0103, SKY20-0104, SKY20-0105, SKY20-0106, SKY20-0107, SKY20-0108, SKY20-0109, SKY20-0110, SKY20-0111, SKY20-0112, SKY20-0113, SKY20-0114, SKY20-0115,
+    SKY20-0116, SKY20-0117, SKY20-0118, SKY20-0119, SKY20-0120, SKY20-0121, SKY20-0122, SKY20-0123, SKY20-0124, SKY20-0125, SKY20-0126, SKY20-0127, SKY20-0128,
+    SKY20-0129, SKY20-0130, SKY20-0131, SKY20-0132, SKY20-0133, SKY20-0134, SKY20-0135, SKY20-0136, SKY20-0137, SKY20-0138, SKY20-0139, SKY20-0140, SKY20-0141,
+    SKY20-0142, SKY20-0143, SKY20-0144, SKY20-0145, SKY20-0146, SKY20-0147, SKY20-0148, SKY20-0149, SKY20-0150, SKY20-0151, SKY20-0152, SKY20-0153, SKY20-0154,
+    SKY20-0155, SKY20-0156, SKY20-0157, SKY20-0158, SKY20-0159, SKY20-0160, SKY20-0161, SKY20-0162, SKY20-0163, SKY20-0164, SKY20-0165, SKY20-0166, SKY20-0167,
+    SKY20-0168, SKY20-0169, SKY20-0170, SKY20-0171, SKY20-0172, SKY20-0173, SKY20-0174, SKY20-0175, SKY20-0176, SKY20-0177, SKY20-0178, SKY20-0179, SKY20-0180,
+    SKY20-0181, SKY20-0182, SKY20-0183, SKY20-0184, SKY20-0185, SKY20-0186, SKY20-0187, SKY20-0188, SKY20-0189, SKY20-0190, SKY20-0191, SKY20-0192, SKY20-0193,
+    SKY20-0194, SKY20-0195, SKY20-0196, SKY20-0197, SKY20-0198, SKY20-0199, SKY20-0200, SKY20-0201, SKY20-0202, SKY20-0203, SKY20-0204, SKY20-0205, SKY20-0206,
+    SKY20-0207, SKY20-0208
+- name: enigma•skyRam21•knownFlat•thin
+  strings:
+  - enigma•skyStarter•id, SKY20-0209, SKY20-0210, SKY20-0211, SKY20-0212, SKY20-0213, SKY20-0214, SKY20-0215, SKY20-0216, SKY20-0217, SKY20-0218, SKY20-0219,
+    SKY20-0220, SKY20-0221, SKY20-0222, SKY20-0223, SKY20-0224, SKY20-0225, SKY20-0226, SKY20-0227, SKY20-0228, SKY20-0229, SKY20-0230, SKY20-0231, SKY20-0232,
+    SKY20-0233, SKY20-0234, SKY20-0235, SKY20-0236, SKY20-0237, SKY20-0238, SKY20-0239, SKY20-0240, SKY20-0241, SKY20-0242, SKY20-0243, SKY20-0244, SKY20-0245,
+    SKY20-0246, SKY20-0247, SKY20-0248, SKY20-0249, SKY20-0250, SKY20-0251, SKY20-0252, SKY20-0253, SKY20-0254, SKY20-0255, SKY20-0256, SKY20-0257, SKY20-0258,
+    SKY20-0259, SKY20-0260, SKY20-0261, SKY20-0262, SKY20-0263, SKY20-0264, SKY20-0265, SKY20-0266, SKY20-0267, SKY20-0268, SKY20-0269, SKY20-0270, SKY20-0271,
+    SKY20-0272, SKY20-0273, SKY20-0274, SKY20-0275, SKY20-0276, SKY20-0277, SKY20-0278, SKY20-0279, SKY20-0280, SKY20-0281, SKY20-0282, SKY20-0283, SKY20-0284,
+    SKY20-0285, SKY20-0286, SKY20-0287, SKY20-0288, SKY20-0289, SKY20-0290, SKY20-0291, SKY20-0292, SKY20-0293, SKY20-0294, SKY20-0295, SKY20-0296, SKY20-0297,
+    SKY20-0298, SKY20-0299, SKY20-0300, SKY20-0301, SKY20-0302, SKY20-0303, SKY20-0304, SKY20-0305, SKY20-0306, SKY20-0307, SKY20-0308, SKY20-0309, SKY20-0310,
+    SKY20-0311, SKY20-0312, SKY20-0313, SKY20-0314, SKY20-0315, SKY20-0316, SKY20-0317, SKY20-0318, SKY20-0319, SKY20-0320, SKY20-0321, SKY20-0322, SKY20-0323,
+    SKY20-0324, SKY20-0325, SKY20-0326, SKY20-0327, SKY20-0328, SKY20-0329, SKY20-0330, SKY20-0331, SKY20-0332, SKY20-0333, SKY20-0334, SKY20-0335, SKY20-0336,
+    SKY20-0337, SKY20-0338, SKY20-0339, SKY20-0340, SKY20-0341, SKY20-0343, SKY20-0344, SKY20-0345, SKY20-0346, SKY20-0347, SKY20-0348, SKY20-0349, SKY20-0350,
+    SKY20-0351, SKY20-0352, SKY20-0353, SKY20-0354, SKY20-0355, SKY20-0356, SKY20-0357, SKY20-0358, SKY20-0359, SKY20-0360, SKY20-0361, SKY20-0362, SKY20-0363,
+    SKY20-0364, SKY20-0365, SKY20-0366, SKY20-0367, SKY20-0368, SKY20-0369, SKY20-0370, SKY20-0371, SKY20-0372, SKY20-0373, SKY20-0374, SKY20-0375, SKY20-0376,
+    SKY20-0377, SKY20-0378, SKY20-0379, SKY20-0380, SKY20-0381, SKY20-0382, SKY20-0383, SKY20-0384, SKY20-0385, SKY20-0386, SKY20-0387, SKY20-0388, SKY20-0389,
+    SKY20-0390, SKY20-0391, SKY20-0392, SKY20-0393, SKY20-0394, SKY20-0395, SKY20-0396, SKY20-0397, SKY20-0398, SKY20-0399, SKY20-0400, SKY20-0401, SKY20-0402,
+    SKY20-0403, SKY20-0404, SKY20-0405, SKY20-0406, SKY20-0407, SKY20-0408, SKY20-0409, SKY20-0410, SKY20-0411, SKY20-0412, SKY20-0413, SKY20-0414, SKY20-0415,
+    SKY20-0416, SKY20-0417, SKY20-0418, SKY20-0419, SKY20-0420, SKY20-0421, SKY20-0422, SKY20-0423, SKY20-0424, SKY20-0425, SKY20-0426, SKY20-0427, SKY20-0428,
+    SKY20-0429, SKY20-0430, SKY20-0431, SKY20-0432, SKY20-0433, SKY20-0434, SKY20-0435, SKY20-0436, SKY20-0437, SKY20-0438, SKY20-0439, SKY20-0440, SKY20-0441,
+    SKY20-0442, SKY20-0443, SKY20-0444, SKY20-0445, SKY20-0446, SKY20-0447, SKY20-0448, SKY20-0449, SKY20-0450, SKY20-0451, SKY20-0452, SKY20-0453, SKY20-0454,
+    SKY20-0455, SKY20-0456, SKY20-0457, SKY20-0458, SKY20-0459, SKY20-0460, SKY20-0461, SKY20-0462, SKY20-0463, SKY20-0464, SKY20-0465, SKY20-0466, SKY20-0467,
+    SKY20-0468, SKY20-0469, SKY20-0470, SKY20-0471, SKY20-0472, SKY20-0473, SKY20-0474, SKY20-0475, SKY20-0476, SKY20-0477, SKY20-0479, SKY20-0480, SKY20-0481,
+    SKY20-0482, SKY20-0483, SKY20-0484, SKY20-0485, SKY20-0486, SKY20-0487, SKY20-0488, SKY20-0489, SKY20-0490, SKY20-0491, SKY20-0492, SKY20-0493, SKY20-0494,
+    SKY20-0495, SKY20-0496, SKY20-0497, SKY20-0498, SKY20-0499, SKY20-0500, SKY20-0501, SKY20-0502, SKY20-0503, SKY20-0504, SKY20-0505, SKY20-0506, SKY20-0507,
+    SKY20-0508, SKY20-0509, SKY20-0510, SKY20-0511, SKY20-0512, SKY20-0513, SKY20-0514, SKY20-0515, SKY20-0516, SKY20-0517, SKY20-0518, SKY20-0519, SKY20-0520,
+    SKY20-0521, SKY20-0522, SKY20-0523, SKY20-0524, SKY20-0525, SKY20-0526, SKY20-0527, SKY20-0528, SKY20-0529, SKY20-0530, SKY20-0531, SKY20-0532, SKY20-0533,
+    SKY20-0534, SKY20-0535, SKY20-0536, SKY20-0537, SKY20-0538, SKY20-0539, SKY20-0540, SKY20-0541, SKY20-0542, SKY20-0543, SKY20-0544, SKY20-0545, SKY20-0546,
+    SKY20-0547, SKY20-0548, SKY20-0549, SKY20-0550, SKY20-0551, SKY20-0552, SKY20-0553, SKY20-0554, SKY20-0555, SKY20-0556, SKY20-0557, SKY20-0558, SKY20-0559,
+    SKY20-0560, SKY20-0561, SKY20-0562, SKY20-0563, SKY20-0564, SKY20-0565, SKY20-0566, SKY20-0567, SKY20-0568, SKY20-0569, SKY20-0570, SKY20-0571, SKY20-0572,
+    SKY20-0573, SKY20-0574, SKY20-0575, SKY20-0576, SKY20-0577, SKY20-0578, SKY20-0579, SKY20-0580, SKY20-0581, SKY20-0582, SKY20-0583, SKY20-0584, SKY20-0585,
+    SKY20-0586, SKY20-0587, SKY20-0588, SKY20-0589, SKY20-0590, SKY20-0591, SKY20-0592, SKY20-0593, SKY20-0595, SKY20-0596, SKY20-0597, SKY20-0598, SKY20-0599,
+    SKY20-0600, SKY20-0601, SKY20-0602, SKY20-0603, SKY20-0604, SKY20-0605, SKY20-0606, SKY20-0607, SKY20-0608, SKY20-0609, SKY20-0610, SKY20-0611, SKY20-0612,
+    SKY20-0613, SKY20-0614, SKY20-0615, SKY20-0616, SKY20-0617, SKY20-0618, SKY20-0619, SKY20-0620, SKY20-0621, SKY20-0622, SKY20-0623, SKY20-0624, SKY20-0625,
+    SKY20-0626, SKY20-0627, SKY20-0628, SKY20-0629, SKY20-0630, SKY20-0631, SKY20-0632, SKY20-0633, SKY20-0634, SKY20-0635, SKY20-0636, SKY20-0637, SKY20-0638,
+    SKY20-0639, SKY20-0640, SKY20-0641, SKY20-0642, SKY20-0643, SKY20-0644, SKY20-0645, SKY20-0646, SKY20-0647, SKY20-0648, SKY20-0649, SKY20-0650, SKY20-0651,
+    SKY20-0652, SKY20-0653, SKY20-0654, SKY20-0655, SKY20-0656, SKY20-0657, SKY20-0658, SKY20-0659, SKY20-0660, SKY20-0661, SKY20-0662, SKY20-0663, SKY20-0664,
+    SKY20-0665, SKY20-0666, SKY20-0667, SKY20-0668, SKY20-0669, SKY20-0670, SKY20-0671, SKY20-0672, SKY20-0673, SKY20-0674, SKY20-0675, SKY20-0676, SKY20-0677,
+    SKY20-0678, SKY20-0679, SKY20-0680, SKY20-0681, SKY20-0682, SKY20-0683, SKY20-0684, SKY20-0685, SKY20-0686, SKY20-0687, SKY20-0688, SKY20-0689, SKY20-0690,
+    SKY20-0691, SKY20-0692, SKY20-0693, SKY20-0694, SKY20-0695, SKY20-0696, SKY20-0697, SKY20-0698, SKY20-0699, SKY20-0700, SKY20-0701, SKY20-0702, SKY20-0703,
+    SKY20-0704, SKY20-0705, SKY20-0706, SKY20-0707, SKY20-0708, SKY20-0709, SKY20-0711, SKY20-0712, SKY20-0713, SKY20-0714, SKY20-0715, SKY20-0716, SKY20-0717,
+    SKY20-0718, SKY20-0719, SKY20-0720, SKY20-0721, SKY20-0722, SKY20-0723, SKY20-0724, SKY20-0725, SKY20-0726, SKY20-0727, SKY20-0728, SKY20-0729, SKY20-0730,
+    SKY20-0731, SKY20-0732, SKY20-0733, SKY20-0734, SKY20-0735, SKY20-0736, SKY20-0737, SKY20-0738, SKY20-0739, SKY20-0740, SKY20-0741, SKY20-0742, SKY20-0743,
+    SKY20-0744, SKY20-0745, SKY20-0746, SKY20-0747, SKY20-0748, SKY20-0749, SKY20-0750, SKY20-0751, SKY20-0752, SKY20-0753, SKY20-0754, SKY20-0755, SKY20-0756,
+    SKY20-0757, SKY20-0758, SKY20-0759, SKY20-0760, SKY20-0761, SKY20-0762, SKY20-0763, SKY20-0764, SKY20-0765, SKY20-0766, SKY20-0767, SKY20-0768, SKY20-0769,
+    SKY20-0770, SKY20-0771, SKY20-0772, SKY20-0773, SKY20-0774, SKY20-0775, SKY20-0776, SKY20-0777, SKY20-0778, SKY20-0779, SKY20-0780, SKY20-0781, SKY20-0782,
+    SKY20-0783, SKY20-0784, SKY20-0785, SKY20-0786, SKY20-0787, SKY20-0788, SKY20-0789, SKY20-0790, SKY20-0791, SKY20-0792, SKY20-0793, SKY20-0794, SKY20-0795,
+    SKY20-0796, SKY20-0797, SKY20-0798, SKY20-0799, SKY20-0800, SKY20-0801, SKY20-0802, SKY20-0803, SKY20-0804, SKY20-0805, SKY20-0806, SKY20-0807, SKY20-0808,
+    SKY20-0809, SKY20-0810, SKY20-0811, SKY20-0812, SKY20-0813, SKY20-0814, SKY20-0815, SKY20-0816, SKY20-0817, SKY20-0818, SKY20-0819, SKY20-0820, SKY20-0821,
+    SKY20-0822, SKY20-0823, SKY20-0824, SKY20-0825, SKY20-0827, SKY20-0828, SKY20-0829, SKY20-0830, SKY20-0831, SKY20-0832, SKY20-0833, SKY20-0834, SKY20-0835,
+    SKY20-0836, SKY20-0837, SKY20-0838, SKY20-0839, SKY20-0840, SKY20-0841, SKY20-0842, SKY20-0843, SKY20-0844, SKY20-0845, SKY20-0846, SKY20-0847, SKY20-0848,
+    SKY20-0849, SKY20-0850, SKY20-0851, SKY20-0852, SKY20-0853, SKY20-0854, SKY20-0855, SKY20-0856, SKY20-0857, SKY20-0858, SKY20-0859, SKY20-0860, SKY20-0861,
+    SKY20-0862, SKY20-0863, SKY20-0864, SKY20-0865, SKY20-0866, SKY20-0867, SKY20-0868, SKY20-0869, SKY20-0870, SKY20-0871, SKY20-0872, SKY20-0873, SKY20-0874,
+    SKY20-0875, SKY20-0876, SKY20-0877, SKY20-0878, SKY20-0879, SKY20-0880, SKY20-0881, SKY20-0882, SKY20-0883, SKY20-0884, SKY20-0885, SKY20-0886, SKY20-0887,
+    SKY20-0888, SKY20-0889, SKY20-0890, SKY20-0891, SKY20-0892, SKY20-0893, SKY20-0894, SKY20-0895, SKY20-0896, SKY20-0897, SKY20-0898, SKY20-0899, SKY20-0900,
+    SKY20-0901, SKY20-0902, SKY20-0903, SKY20-0904, SKY20-0905, SKY20-0906, SKY20-0907, SKY20-0908, SKY20-0909, SKY20-0910, SKY20-0911, SKY20-0912, SKY20-0913,
+    SKY20-0914, SKY20-0915, SKY20-0916, SKY20-0917, SKY20-0918, SKY20-0919, SKY20-0920, SKY20-0921, SKY20-0922, SKY20-0923, SKY20-0924, SKY20-0925, SKY20-0926,
+    SKY20-0927, SKY20-0928, SKY20-0929, SKY20-0930, SKY20-0931, SKY20-0932, SKY20-0933, SKY20-0934, SKY20-0935, SKY20-0936, SKY20-0937, SKY20-0938, SKY20-0939,
+    SKY20-0940, SKY20-0941, SKY20-0943, SKY20-0944, SKY20-1146, SKY20-1147, SKY20-1149, SKY20-1151, SKY20-1152, SKY20-1154, SKY20-1156, SKY20-1158, SKY20-1159,
+    SKY20-1160
+- prefab: BatteringRam
+  bannedFilter: int, enigma•ram•rejectRequested, 1
+  filters:
+  - bool, attachJoint, true
+  - int, queued, 1;2147483647
+  type: poke, enigma•skyRam21•qualified
+  condition: '''owner•<owner>'' = ''owner•<par3>'' AND ''<par1>'' != '''' AND ''<par2>'' != '''' AND <sub_<y>_<snap>> > 8 AND <realtime> >= <long_enigma•ram•nextCap>
+    AND <ticks> >= <long_enigma•skyRam21•bindAfter>'
+  objects:
+  - prefab: BlackIce_Core
+    maxDistance: 150
+    maxHeight: 300
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - int, enigma•skyAuto•enabled, 1
+    - int, enigma•skyStarter•lifted, 1
+    - float, health, 0.001;1000000000
+    - string, enigma•blackIce•run, <par1>
+    - string, enigma•skyStarter•liftRun, <par2>
+    bannedFilters:
+    - int, e21•reset•condemned, 1
+    - int, enigma•publicShip•original, 1
+    - int, enigma•publicShip•bound, 1
+    - int, enigma•publicShip•slotLedger, 1
+  - prefab: LocationProxy
+    maxDistance: 150
+    maxHeight: 300
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 20;21
+    - int, enigma•skyStarter•state, 2
+    - string, enigma•skyStarter•run, <par2>
+    - string, enigma•skyStarter•coreRun, <par1>
+    bannedFilter: int, e21•reset•condemned, 1
+  bannedObjects:
+  - prefab: piece_shieldgenerator
+    maxDistance: 18
+    maxHeight: 16
+    filters:
+    - int, enigma•ram•cap, 1
+    - int, enigma•ram•skyCap21, 1
+    - string, enigma•blackIce•run, <par1>
+    - string, enigma•skyStarter•run, <par2>
+    - long, enigma•ram•skyReplaceAfter21, <addlong_<ticks>_1>;9223372036854775807
+  bannedObjectsLimit: 1
+  data: long, enigma•skyRam21•bindAfter, <addlong_<ticks>_50000000>
+  injectData: true
+  poke:
+  - prefab: Ice_floor
+    maxDistance: 50
+    maxHeight: 6
+    filters:
+    - int, enigma•skyStarter•owned, 1
+    - int, enigma•ram•skyDeck21, 0
+    - string, enigma•skyStarter•run, <par2>
+    - enigma•skyRam21•knownFlat•foundation
+    bannedFilter: int, e21•reset•condemned, 1
+    limit: 3
+    random: false
+    pars: enigma•skyRam21•bindFlat, <par1>, <par2>
+  - prefab: Ice_floor
+    maxDistance: 50
+    maxHeight: 6
+    filters:
+    - int, enigma•skyStarter•owned, 1
+    - int, enigma•ram•skyDeck21, 0
+    - string, enigma•skyStarter•run, <par2>
+    - enigma•skyRam21•knownFlat•thin
+    bannedFilter: int, e21•reset•condemned, 1
+    limit: 3
+    random: false
+    pars: enigma•skyRam21•bindFlat, <par1>, <par2>
+- prefab: Ice_floor
+  type: poke, enigma•skyRam21•bindFlat
+  filters:
+  - int, enigma•skyStarter•owned, 1
+  - int, enigma•ram•skyDeck21, 0
+  - enigma•skyRam21•knownFlat•foundation
+  bannedFilter: int, e21•reset•condemned, 1
+  condition: '''<par1>'' != '''' AND ''<par2>'' != '''' AND ''<par2>'' = ''<string_enigma•skyStarter•run>'' AND <vecz_<rot>> = 0 AND <vecy_<rot>> = 0 AND
+    <vecy_<vec_scale>> >= 1.426993 AND <vecy_<vec_scale>> <= 1.427013'
+  objects:
+  - prefab: BlackIce_Core
+    maxDistance: 150
+    maxHeight: 300
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - int, enigma•skyAuto•enabled, 1
+    - int, enigma•skyStarter•lifted, 1
+    - float, health, 0.001;1000000000
+    - string, enigma•blackIce•run, <par1>
+    - string, enigma•skyStarter•liftRun, <par2>
+    bannedFilters:
+    - int, e21•reset•condemned, 1
+    - int, enigma•publicShip•original, 1
+    - int, enigma•publicShip•bound, 1
+    - int, enigma•publicShip•slotLedger, 1
+  - prefab: LocationProxy
+    maxDistance: 150
+    maxHeight: 300
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 20;21
+    - int, enigma•skyStarter•state, 2
+    - string, enigma•skyStarter•run, <par2>
+    - string, enigma•skyStarter•coreRun, <par1>
+    bannedFilter: int, e21•reset•condemned, 1
+  data: enigma•skyRam21•bindData•foundation
+  injectData: true
+- name: enigma•skyRam21•bindData•foundation
+  ints:
+  - enigma•ram•skyDeck21, 1
+  floats:
+  - enigma•ram•skyDeckY21, <add_<y>_1.5015>
+- prefab: Ice_floor
+  type: poke, enigma•skyRam21•bindFlat
+  filters:
+  - int, enigma•skyStarter•owned, 1
+  - int, enigma•ram•skyDeck21, 0
+  - enigma•skyRam21•knownFlat•thin
+  bannedFilter: int, e21•reset•condemned, 1
+  condition: '''<par1>'' != '''' AND ''<par2>'' != '''' AND ''<par2>'' = ''<string_enigma•skyStarter•run>'' AND <vecz_<rot>> = 0 AND <vecy_<rot>> = 0 AND
+    <vecy_<vec_scale>> >= 0.713492 AND <vecy_<vec_scale>> <= 0.713512'
+  objects:
+  - prefab: BlackIce_Core
+    maxDistance: 150
+    maxHeight: 300
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - int, enigma•skyAuto•enabled, 1
+    - int, enigma•skyStarter•lifted, 1
+    - float, health, 0.001;1000000000
+    - string, enigma•blackIce•run, <par1>
+    - string, enigma•skyStarter•liftRun, <par2>
+    bannedFilters:
+    - int, e21•reset•condemned, 1
+    - int, enigma•publicShip•original, 1
+    - int, enigma•publicShip•bound, 1
+    - int, enigma•publicShip•slotLedger, 1
+  - prefab: LocationProxy
+    maxDistance: 150
+    maxHeight: 300
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 20;21
+    - int, enigma•skyStarter•state, 2
+    - string, enigma•skyStarter•run, <par2>
+    - string, enigma•skyStarter•coreRun, <par1>
+    bannedFilter: int, e21•reset•condemned, 1
+  data: enigma•skyRam21•bindData•thin
+  injectData: true
+- name: enigma•skyRam21•bindData•thin
+  ints:
+  - enigma•ram•skyDeck21, 1
+  floats:
+  - enigma•ram•skyDeckY21, <add_<y>_0.750749>
+- prefab: BlackIce_Core
+  type: poke, enigma•fort29•legacyRamFeedback
+  filters:
+  - int, enigma•blackIce•heart, 1
+  - int, enigma•skyAuto•enabled, 1
+  - int, enigma•skyStarter•lifted, 1
+  - int, enigma•blackIce•ramHits, 1;1000
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•publicShip•original, 1
+  - int, enigma•publicShip•bound, 1
+  - int, enigma•publicShip•slotLedger, 1
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_enigma•blackIce•run>'' AND <float_health> > 0 AND <int_enigma•blackIce•ramHits> > <int_enigma•skyRam21•strikeShown>'
+  data: int, enigma•skyRam21•strikeShown, <int_enigma•blackIce•ramHits>
+  injectData: true
+  poke:
+  - prefab: Player
+    position: <x>,<z>,<add_<y>_3>
+    maxDistance: 300
+    maxHeight: 300
+    pars: enigma•positionedChat•deliver, <x>,<z>,<add_<y>_3>, private, The ram weakens the Jotun Heart. <br3054•heartProtectionLeft5711>% protection left.
+- prefab: caverock_ice_stalagmite
+  type: destroy
+  filters:
+  - int, enigma•skyStarter•owned, 1
+  - string, enigma•skyStarter•role, gate_control
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: '''<string_enigma•skyStarter•run>'' != '''' AND <float_health=1> <= 0'
+  objects:
+  - prefab: LocationProxy
+    maxDistance: 150
+    maxHeight: 300
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 26
+    - int, enigma•skyStarter•state, 2
+    - string, enigma•skyStarter•run, <string_enigma•skyStarter•run>
+    bannedFilter: int, e21•reset•condemned, 1
+  objectsLimit: 1;1
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 150
+    maxHeight: 300
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 26
+    - int, enigma•skyStarter•state, 2
+    - string, enigma•skyStarter•run, <string_enigma•skyStarter•run>
+    bannedFilter: int, e21•reset•condemned, 1
+    limit: 1
+    pars: enigma•skyGate21•request, <string_enigma•skyStarter•run>
+- prefab: LocationProxy
+  type: poke, enigma•skyGate21•request
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 26
+  - int, enigma•skyStarter•state, 2
+  bannedFilter: int, e21•reset•condemned, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_enigma•skyStarter•run>'' AND <int_enigma•skyGate21•requested> = 0'
+  data: int, enigma•skyGate21•requested, 1
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•skyGate21•dispatch, <string_enigma•skyStarter•run>
+    delay: 0.05
+- prefab: LocationProxy
+  type: poke, enigma•skyGate21•dispatch
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 26
+  - int, enigma•skyStarter•state, 2
+  - int, enigma•skyGate21•requested, 1
+  - int, enigma•skyGate21•settled, 0
+  bannedFilter: int, e21•reset•condemned, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_enigma•skyStarter•run>'''
+  poke:
+  - prefab: Ashlands_Fortress_Gate_Door
+    maxDistance: 180
+    maxHeight: 300
+    filters:
+    - int, enigma•skyStarter•owned, 1
+    - string, enigma•skyStarter•run, <string_enigma•skyStarter•run>
+    limit: 24
+    pars: enigma•skyStarter•releaseGate19, <string_enigma•skyStarter•run>
+  - self: true
+    pars: enigma•skyGate21•receipt, <string_enigma•skyStarter•run>
+    delay: 0.2
+- prefab: BlackIce_Core
+  type: poke, enigma•skyRam21•core
+  filters:
+  - int, enigma•blackIce•heart, 1
+  - int, enigma•skyAuto•enabled, 1
+  - int, enigma•skyStarter•lifted, 1
+  - float, health, 0.001;1000000000
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•publicShip•original, 1
+  - int, enigma•publicShip•bound, 1
+  - int, enigma•publicShip•slotLedger, 1
+  condition: <par3=1> = 1 AND ('<string_enigma•blackIce•run>' != '' AND '<string_enigma•skyStarter•liftRun>' != '' AND <float_health> > 0)
+  objects:
+  - prefab: LocationProxy
+    maxDistance: 150
+    maxHeight: 300
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 26
+    - int, enigma•skyStarter•state, 2
+    - string, enigma•skyStarter•run, <string_enigma•skyStarter•liftRun>
+    - string, enigma•skyStarter•coreRun, <string_enigma•blackIce•run>
+    bannedFilter: int, e21•reset•condemned, 1
+  objectsLimit: 1;1
+  poke:
+  - target: <par1>
+    pars: enigma•skyRam21•qualified, <string_enigma•blackIce•run>, <string_enigma•skyStarter•liftRun>, <par2>
+- prefab: Ice_floor
+  type: poke, enigma•skyRam21•publish
+  filters:
+  - int, enigma•skyStarter•owned, 1
+  - int, enigma•ram•skyDeck21, 1
+  bannedFilter: int, e21•reset•condemned, 1
+  condition: '''<par1>'' != '''' AND ''<par2>'' != '''' AND ''<par2>'' = ''<string_enigma•skyStarter•run>'' AND <float_enigma•ram•skyDeckY21> >= <sub_<par6>_4>
+    AND <float_enigma•ram•skyDeckY21> <= <add_<par6>_4> AND <vecz_<rot>> = 0 AND <vecy_<rot>> = 0 AND ((<vecy_<vec_scale>> >= 1.426993060 AND <vecy_<vec_scale>>
+    <= 1.427013060 AND <float_enigma•ram•skyDeckY21> >= <sub_<add_<y>_1.501498347>_0.02> AND <float_enigma•ram•skyDeckY21> <= <add_<add_<y>_1.501498347>_0.02>)
+    OR (<vecy_<vec_scale>> >= 0.523224456 AND <vecy_<vec_scale>> <= 0.523244456 AND <float_enigma•ram•skyDeckY21> >= <sub_<add_<y>_0.550549394>_0.02> AND
+    <float_enigma•ram•skyDeckY21> <= <add_<add_<y>_0.550549394>_0.02>) OR (<vecy_<vec_scale>> >= 0.475657687 AND <vecy_<vec_scale>> <= 0.475677687 AND <float_enigma•ram•skyDeckY21>
+    >= <sub_<add_<y>_0.500499449>_0.02> AND <float_enigma•ram•skyDeckY21> <= <add_<add_<y>_0.500499449>_0.02>)) AND <sub_<mul_<sub_<par4>_<x>>_<cos_<rad>>>_<mul_<sub_<par5>_<z>>_<sin_<rad>>>>
+    >= <mul_<vecx_<vec_scale>>_-2.1845426297> AND <sub_<mul_<sub_<par4>_<x>>_<cos_<rad>>>_<mul_<sub_<par5>_<z>>_<sin_<rad>>>> <= <mul_<vecx_<vec_scale>>_2.2362606264>
+    AND <add_<mul_<sub_<par4>_<x>>_<sin_<rad>>>_<mul_<sub_<par5>_<z>>_<cos_<rad>>>> >= <mul_<vecz_<vec_scale>>_-2.1544081211> AND <add_<mul_<sub_<par4>_<x>>_<sin_<rad>>>_<mul_<sub_<par5>_<z>>_<cos_<rad>>>>
+    <= <mul_<vecz_<vec_scale>>_2.2301880361>'
+  objects:
+  - prefab: BlackIce_Core
+    maxDistance: 150
+    maxHeight: 300
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - int, enigma•skyAuto•enabled, 1
+    - int, enigma•skyStarter•lifted, 1
+    - float, health, 0.001;1000000000
+    - string, enigma•blackIce•run, <par1>
+    - string, enigma•skyStarter•liftRun, <par2>
+    bannedFilters:
+    - int, e21•reset•condemned, 1
+    - int, enigma•publicShip•original, 1
+    - int, enigma•publicShip•bound, 1
+    - int, enigma•publicShip•slotLedger, 1
+  - prefab: LocationProxy
+    maxDistance: 150
+    maxHeight: 300
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 26
+    - int, enigma•skyStarter•state, 2
+    - string, enigma•skyStarter•run, <par2>
+    - string, enigma•skyStarter•coreRun, <par1>
+    bannedFilter: int, e21•reset•condemned, 1
+  bannedObjects:
+  - prefab: piece_shieldgenerator
+    maxDistance: 18
+    maxHeight: 16
+    filters:
+    - int, enigma•ram•cap, 1
+    - int, enigma•ram•skyCap21, 1
+    - string, enigma•blackIce•run, <par1>
+    - string, enigma•skyStarter•run, <par2>
+    - long, enigma•ram•skyReplaceAfter21, <addlong_<ticks>_1>;9223372036854775807
+    position: <par4>,<par5>,<par6>
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: piece_shieldgenerator
+    data: enigma•skyRam21•capData
+    owner: server
+    triggerRules: false
+  poke:
+  - prefab: piece_shieldgenerator
+    maxDistance: 1
+    maxHeight: 20
+    position: <par4>,<par5>,<par6>
+    filters:
+    - int, enigma•ram•skyCap21, 1
+    - int, enigma•ram•skyArmed21, 0
+    - string, enigma•blackIce•run, <par1>
+    - string, enigma•skyStarter•run, <par2>
+    - string, enigma•ram•source, <par3>
+    limit: 1
+    pars: enigma•skyRam21•arm, <par2>
+- prefab: LocationProxy
+  type: poke, enigma•skyGate21•request
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 29
+  - int, enigma•skyStarter•state, 2
+  bannedFilter: int, e21•reset•condemned, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_enigma•skyStarter•run>'' AND <int_enigma•skyGate21•requested> = 0 AND <int_enigma•fort29•crystal1>
+    = 1 AND <int_enigma•fort29•crystal2> = 1 AND <int_enigma•fort29•crystal3> = 1'
+  data: int, enigma•skyGate21•requested, 1
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•skyGate21•dispatch, <string_enigma•skyStarter•run>
+    delay: 0.05
+- prefab: LocationProxy
+  type: poke, enigma•skyGate21•dispatch
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 29
+  - int, enigma•skyStarter•state, 2
+  - int, enigma•skyGate21•requested, 1
+  - int, enigma•skyGate21•settled, 0
+  bannedFilter: int, e21•reset•condemned, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_enigma•skyStarter•run>'''
+  poke:
+  - prefab: Ashlands_Fortress_Gate_Door
+    maxDistance: 180
+    maxHeight: 300
+    filters:
+    - int, enigma•skyStarter•owned, 1
+    - string, enigma•skyStarter•run, <string_enigma•skyStarter•run>
+    limit: 24
+    pars: enigma•skyStarter•releaseGate19, <string_enigma•skyStarter•run>
+  - self: true
+    pars: enigma•skyGate21•receipt, <string_enigma•skyStarter•run>
+    delay: 0.2
+- prefab: BlackIce_Core
+  type: poke, enigma•skyRam21•core
+  filters:
+  - int, enigma•blackIce•heart, 1
+  - int, enigma•skyAuto•enabled, 1
+  - int, enigma•skyStarter•lifted, 1
+  - float, health, 0.001;1000000000
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•publicShip•original, 1
+  - int, enigma•publicShip•bound, 1
+  - int, enigma•publicShip•slotLedger, 1
+  condition: <par3=1> = 1 AND ('<string_enigma•blackIce•run>' != '' AND '<string_enigma•skyStarter•liftRun>' != '' AND <float_health> > 0)
+  objects:
+  - prefab: LocationProxy
+    maxDistance: 150
+    maxHeight: 300
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 29
+    - int, enigma•skyStarter•state, 2
+    - string, enigma•skyStarter•run, <string_enigma•skyStarter•liftRun>
+    - string, enigma•skyStarter•coreRun, <string_enigma•blackIce•run>
+    bannedFilter: int, e21•reset•condemned, 1
+  objectsLimit: 1;1
+  poke:
+  - target: <par1>
+    pars: enigma•skyRam21•qualified, <string_enigma•blackIce•run>, <string_enigma•skyStarter•liftRun>, <par2>
+- prefab: Ice_floor
+  type: poke, enigma•skyRam21•publish
+  filters:
+  - int, enigma•skyStarter•owned, 1
+  - int, enigma•ram•skyDeck21, 1
+  bannedFilter: int, e21•reset•condemned, 1
+  condition: '''<par1>'' != '''' AND ''<par2>'' != '''' AND ''<par2>'' = ''<string_enigma•skyStarter•run>'' AND <float_enigma•ram•skyDeckY21> >= <sub_<par6>_4>
+    AND <float_enigma•ram•skyDeckY21> <= <add_<par6>_4> AND <vecz_<rot>> = 0 AND <vecy_<rot>> = 0 AND ((<vecy_<vec_scale>> >= 1.426993060 AND <vecy_<vec_scale>>
+    <= 1.427013060 AND <float_enigma•ram•skyDeckY21> >= <sub_<add_<y>_1.501498347>_0.02> AND <float_enigma•ram•skyDeckY21> <= <add_<add_<y>_1.501498347>_0.02>)
+    OR (<vecy_<vec_scale>> >= 0.523224456 AND <vecy_<vec_scale>> <= 0.523244456 AND <float_enigma•ram•skyDeckY21> >= <sub_<add_<y>_0.550549394>_0.02> AND
+    <float_enigma•ram•skyDeckY21> <= <add_<add_<y>_0.550549394>_0.02>) OR (<vecy_<vec_scale>> >= 0.475657687 AND <vecy_<vec_scale>> <= 0.475677687 AND <float_enigma•ram•skyDeckY21>
+    >= <sub_<add_<y>_0.500499449>_0.02> AND <float_enigma•ram•skyDeckY21> <= <add_<add_<y>_0.500499449>_0.02>)) AND <sub_<mul_<sub_<par4>_<x>>_<cos_<rad>>>_<mul_<sub_<par5>_<z>>_<sin_<rad>>>>
+    >= <mul_<vecx_<vec_scale>>_-2.1845426297> AND <sub_<mul_<sub_<par4>_<x>>_<cos_<rad>>>_<mul_<sub_<par5>_<z>>_<sin_<rad>>>> <= <mul_<vecx_<vec_scale>>_2.2362606264>
+    AND <add_<mul_<sub_<par4>_<x>>_<sin_<rad>>>_<mul_<sub_<par5>_<z>>_<cos_<rad>>>> >= <mul_<vecz_<vec_scale>>_-2.1544081211> AND <add_<mul_<sub_<par4>_<x>>_<sin_<rad>>>_<mul_<sub_<par5>_<z>>_<cos_<rad>>>>
+    <= <mul_<vecz_<vec_scale>>_2.2301880361>'
+  objects:
+  - prefab: BlackIce_Core
+    maxDistance: 150
+    maxHeight: 300
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - int, enigma•skyAuto•enabled, 1
+    - int, enigma•skyStarter•lifted, 1
+    - float, health, 0.001;1000000000
+    - string, enigma•blackIce•run, <par1>
+    - string, enigma•skyStarter•liftRun, <par2>
+    bannedFilters:
+    - int, e21•reset•condemned, 1
+    - int, enigma•publicShip•original, 1
+    - int, enigma•publicShip•bound, 1
+    - int, enigma•publicShip•slotLedger, 1
+  - prefab: LocationProxy
+    maxDistance: 150
+    maxHeight: 300
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 29
+    - int, enigma•skyStarter•state, 2
+    - string, enigma•skyStarter•run, <par2>
+    - string, enigma•skyStarter•coreRun, <par1>
+    bannedFilter: int, e21•reset•condemned, 1
+  bannedObjects:
+  - prefab: piece_shieldgenerator
+    maxDistance: 18
+    maxHeight: 16
+    filters:
+    - int, enigma•ram•cap, 1
+    - int, enigma•ram•skyCap21, 1
+    - string, enigma•blackIce•run, <par1>
+    - string, enigma•skyStarter•run, <par2>
+    - long, enigma•ram•skyReplaceAfter21, <addlong_<ticks>_1>;9223372036854775807
+    position: <par4>,<par5>,<par6>
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: piece_shieldgenerator
+    data: enigma•skyRam21•capData
+    owner: server
+    triggerRules: false
+  poke:
+  - prefab: piece_shieldgenerator
+    maxDistance: 1
+    maxHeight: 20
+    position: <par4>,<par5>,<par6>
+    filters:
+    - int, enigma•ram•skyCap21, 1
+    - int, enigma•ram•skyArmed21, 0
+    - string, enigma•blackIce•run, <par1>
+    - string, enigma•skyStarter•run, <par2>
+    - string, enigma•ram•source, <par3>
+    limit: 1
+    pars: enigma•skyRam21•arm, <par2>
+- prefab: LocationProxy
+  type: poke, enigma•skyGate21•request
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 30
+  - int, enigma•skyStarter•state, 2
+  bannedFilter: int, e21•reset•condemned, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_enigma•skyStarter•run>'' AND <int_enigma•skyGate21•requested> = 0 AND <int_enigma•fort29•crystal1>
+    = 1 AND <int_enigma•fort29•crystal2> = 1 AND <int_enigma•fort29•crystal3> = 1 AND (<int_enigma•fort3065•gateCount=3> = 3 OR <int_enigma•fort29•crystal4=0> = 1)'
+  data: int, enigma•skyGate21•requested, 1
+  injectData: true
+  command: s            <enigmaText.FortressVI.GatesOpen>
+  poke:
+  - self: true
+    pars: enigma•skyGate21•dispatch, <string_enigma•skyStarter•run>
+    delay: 0.05
+- prefab: LocationProxy
+  type: poke, enigma•skyGate21•dispatch
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 30
+  - int, enigma•skyStarter•state, 2
+  - int, enigma•skyGate21•requested, 1
+  - int, enigma•skyGate21•settled, 0
+  bannedFilter: int, e21•reset•condemned, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_enigma•skyStarter•run>'''
+  poke:
+  - prefab: Ashlands_Fortress_Gate_Door
+    maxDistance: 180
+    maxHeight: 300
+    filters:
+    - int, enigma•skyStarter•owned, 1
+    - string, enigma•skyStarter•run, <string_enigma•skyStarter•run>
+    limit: 64
+    pars: enigma•skyGateVI•burst, <string_enigma•skyStarter•run>
+  - self: true
+    pars: enigma•skyGate21•receipt, <string_enigma•skyStarter•run>
+    delay: 0.5
+- prefab: BlackIce_Core
+  type: poke, enigma•skyRam21•core
+  filters:
+  - int, enigma•blackIce•heart, 1
+  - int, enigma•skyAuto•enabled, 1
+  - int, enigma•skyStarter•lifted, 1
+  - float, health, 0.001;1000000000
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•publicShip•original, 1
+  - int, enigma•publicShip•bound, 1
+  - int, enigma•publicShip•slotLedger, 1
+  condition: <par3=1> = 1 AND ('<string_enigma•blackIce•run>' != '' AND '<string_enigma•skyStarter•liftRun>' != '' AND <float_health> > 0)
+  objects:
+  - prefab: LocationProxy
+    maxDistance: 150
+    maxHeight: 300
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 30
+    - int, enigma•skyStarter•state, 2
+    - string, enigma•skyStarter•run, <string_enigma•skyStarter•liftRun>
+    - string, enigma•skyStarter•coreRun, <string_enigma•blackIce•run>
+    bannedFilter: int, e21•reset•condemned, 1
+  objectsLimit: 1;1
+  poke:
+  - target: <par1>
+    pars: enigma•skyRam21•qualified, <string_enigma•blackIce•run>, <string_enigma•skyStarter•liftRun>, <par2>
+- prefab: Ice_floor
+  type: poke, enigma•skyRam21•publish
+  filters:
+  - int, enigma•skyStarter•owned, 1
+  - int, enigma•ram•skyDeck21, 1
+  bannedFilter: int, e21•reset•condemned, 1
+  condition: '''<par1>'' != '''' AND ''<par2>'' != '''' AND ''<par2>'' = ''<string_enigma•skyStarter•run>'' AND <float_enigma•ram•skyDeckY21> >= <sub_<par6>_4>
+    AND <float_enigma•ram•skyDeckY21> <= <add_<par6>_4> AND <vecz_<rot>> = 0 AND <vecy_<rot>> = 0 AND ((<vecy_<vec_scale>> >= 1.426993060 AND <vecy_<vec_scale>>
+    <= 1.427013060 AND <float_enigma•ram•skyDeckY21> >= <sub_<add_<y>_1.501498347>_0.02> AND <float_enigma•ram•skyDeckY21> <= <add_<add_<y>_1.501498347>_0.02>)
+    OR (<vecy_<vec_scale>> >= 0.523224456 AND <vecy_<vec_scale>> <= 0.523244456 AND <float_enigma•ram•skyDeckY21> >= <sub_<add_<y>_0.550549394>_0.02> AND
+    <float_enigma•ram•skyDeckY21> <= <add_<add_<y>_0.550549394>_0.02>) OR (<vecy_<vec_scale>> >= 0.475657687 AND <vecy_<vec_scale>> <= 0.475677687 AND <float_enigma•ram•skyDeckY21>
+    >= <sub_<add_<y>_0.500499449>_0.02> AND <float_enigma•ram•skyDeckY21> <= <add_<add_<y>_0.500499449>_0.02>)) AND <sub_<mul_<sub_<par4>_<x>>_<cos_<rad>>>_<mul_<sub_<par5>_<z>>_<sin_<rad>>>>
+    >= <mul_<vecx_<vec_scale>>_-1.94> AND <sub_<mul_<sub_<par4>_<x>>_<cos_<rad>>>_<mul_<sub_<par5>_<z>>_<sin_<rad>>>> <= <mul_<vecx_<vec_scale>>_1.94> AND
+    <add_<mul_<sub_<par4>_<x>>_<sin_<rad>>>_<mul_<sub_<par5>_<z>>_<cos_<rad>>>> >= <mul_<vecz_<vec_scale>>_-1.94> AND <add_<mul_<sub_<par4>_<x>>_<sin_<rad>>>_<mul_<sub_<par5>_<z>>_<cos_<rad>>>>
+    <= <mul_<vecz_<vec_scale>>_1.94>'
+  objects:
+  - prefab: BlackIce_Core
+    maxDistance: 150
+    maxHeight: 300
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - int, enigma•skyAuto•enabled, 1
+    - int, enigma•skyStarter•lifted, 1
+    - float, health, 0.001;1000000000
+    - string, enigma•blackIce•run, <par1>
+    - string, enigma•skyStarter•liftRun, <par2>
+    bannedFilters:
+    - int, e21•reset•condemned, 1
+    - int, enigma•publicShip•original, 1
+    - int, enigma•publicShip•bound, 1
+    - int, enigma•publicShip•slotLedger, 1
+  - prefab: LocationProxy
+    maxDistance: 150
+    maxHeight: 300
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 30
+    - int, enigma•skyStarter•state, 2
+    - string, enigma•skyStarter•run, <par2>
+    - string, enigma•skyStarter•coreRun, <par1>
+    bannedFilter: int, e21•reset•condemned, 1
+  bannedObjects:
+  - prefab: piece_shieldgenerator
+    maxDistance: 18
+    maxHeight: 16
+    filters:
+    - int, enigma•ram•cap, 1
+    - int, enigma•ram•skyCap21, 1
+    - string, enigma•blackIce•run, <par1>
+    - string, enigma•skyStarter•run, <par2>
+    - long, enigma•ram•skyReplaceAfter21, <addlong_<ticks>_1>;9223372036854775807
+    position: <par4>,<par5>,<par6>
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: piece_shieldgenerator
+    data: enigma•skyRam21•capData
+    owner: server
+    triggerRules: false
+  poke:
+  - prefab: piece_shieldgenerator
+    maxDistance: 1
+    maxHeight: 20
+    position: <par4>,<par5>,<par6>
+    filters:
+    - int, enigma•ram•skyCap21, 1
+    - int, enigma•ram•skyArmed21, 0
+    - string, enigma•blackIce•run, <par1>
+    - string, enigma•skyStarter•run, <par2>
+    - string, enigma•ram•source, <par3>
+    limit: 1
+    pars: enigma•skyRam21•arm, <par2>
+
+# One brief flash per gate makes the release visible without dealing damage.
+- prefab: Ashlands_Fortress_Gate_Door
+  type: poke, enigma•skyGateVI•burst
+  filter: int, enigma•skyStarter•owned, 1
+  condition: "'<par1>' != '' AND '<par1>' = '<string_enigma•skyStarter•run>'"
+  spawn:
+  - prefab: vfx_GodExplosion
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•skyStarter•releaseGate19, <par1>
+    delay: 0.2

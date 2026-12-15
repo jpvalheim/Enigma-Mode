@@ -1,0 +1,44 @@
+# Occasional single seeds replace the retired seed-box reward.
+# Every ordinary shared loot event gets one 0.5% opportunity, in every biome.
+# Existing biome seed rules remain separate and now also spawn stack1.
+# The nearest living Player within30m supplies the EXISTING resident visit count:
+# visits1-2: carrot/beech;3-5: add turnip/birch/acorn/fir/pine;
+# visits6-9: add onion;visit10+: every supported plantable seed, including the North.
+# Visits are existing world+character state; two-hour-separated returns advance them.
+# No new visit counter, timer, global scan, save-key ledger, inventory rewrite, or
+# client-owned Player write. One source-local attempt flag expires with its source.
+# Public EWP applies this flag after synchronous children; children do not depend on
+# that flag, do not recurse into the source event, and have no delayed continuation.
+# One chance gate, one nearest Player, one mutually exclusive pool, one stack1 item.
+# The seed lands at the source location. No box, burst effect, or tutorial message.
+# Existing saved seedboxes and pending paid rewards are intentionally not rewritten.
+
+- prefab: Ragdoll, MonsterAI, Flies
+  type: poke, enigma•loot152•resolvedRoll
+  condition: "('<prefab>' != 'Flies' OR <int_enigma•lootRoll•marker> = 1) AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+  bannedFilter: int, enigma•seed14•attempted, 1
+  data: int, enigma•seed14•attempted, 1
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•seed14•roll
+- prefab: Ragdoll, MonsterAI, Flies
+  type: poke, enigma•seed14•roll
+  chance: 0.005
+  poke:
+  - prefab: Player
+    maxDistance: 30
+    maxHeight: 30
+    limit: 1
+    filters:
+    - int, dead, 0
+    bannedFilter: long, playerID, 0
+    pars: enigma•seed14•award, <globalkey_enigma•world•id=unbound>, <x>, <z>, <y>
+- prefab: Player
+  type: poke, enigma•seed14•award
+  condition: >-
+    'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound' AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND 'str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>' = 'str•<zdo>' AND 'world•<par1>' = 'world•<globalkey_enigma•world•id=unbound>' AND <distance_<x>,<z>,<y>_<par2>,<par3>,<par4>> <= 30 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 1
+  spawn:
+  - prefab: <enigma•seed14•pool<add_<enigmaPublic282Bool•<ge_<addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>>_3>>_<enigmaPublic282Bool•<ge_<addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>>_6>>_<enigmaPublic282Bool•<ge_<addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>>_10>>>>
+    data: enigma•seed14•singleAtSource
+    triggerRules: true

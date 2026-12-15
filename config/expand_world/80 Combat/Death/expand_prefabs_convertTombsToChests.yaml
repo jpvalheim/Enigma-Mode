@@ -1,0 +1,90 @@
+# Seven real days; Meet must be physically initialized before belongings move.
+- prefab: Player_tombstone
+  type: create
+  bannedFilter: int, enigma•graveyard•clockSchema, 2
+  data: enigma•graveyard•ageStart
+  injectData: true
+- type: realtime, minute 0 *
+  poke:
+  - prefab: Player_tombstone
+    # Legacy clocks must initialize; schema2 graves need both due expiry and no user.
+    # score = due + unused - 2*schema2; threshold0 admits legacy OR (due AND unused).
+    filters:
+    - long, enigma•graveyard•expiryUtc, 1;<realtime>
+    - int, InUse, 0
+    bannedFilters:
+    - int, enigma•graveyard•clockSchema, 2, 2
+    filterLimit: 0
+    limit: 1000
+    position: 0,0,5000
+    maxDistance: 20000
+    maxHeight: 10000
+    parameter: enigma•graveyard•dayTick
+- prefab: Player_tombstone
+  type: poke, enigma•graveyard•dayTick
+  bannedFilter: int, enigma•graveyard•clockSchema, 2
+  data: enigma•graveyard•ageStart
+  injectData: true
+- prefab: Player_tombstone
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''site•<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•x>'' != ''site•'' AND ''site•<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•z>'' != ''site•'' AND ''site•<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•y>'' !=
+  ''site•'''
+  type: poke, enigma•graveyard•dayTick
+  keys: <enigmaWorldId>•enigma•meetGrave•ready 1
+  filters:
+  - int, enigma•graveyard•clockSchema, 2
+  - long, enigma•graveyard•expiryUtc, 1;<realtime>
+  - int, InUse, 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 10
+    maxHeight: 20
+  objects:
+  - prefab: ashwood_pole_1m
+    position: <load_<enigmaWorldId>•enigma•graveyard•x>,<load_<enigmaWorldId>•enigma•graveyard•z>,<load_<enigmaWorldId>•enigma•graveyard•y>
+    maxDistance: 45
+    maxHeight: 30
+    filter: int, enigma•meetGrave•member, 1
+  removeDelay: 0
+  swap:
+  - prefab: Chest
+    delay: 0
+    data: enigma•graveyard•relocatedChest
+    triggerRules: false
+- prefab: Player
+  condition: ('<trim_<par>>' = 'graveyardretry')
+  type: say, graveyardretry
+  admin: true
+  cancel: true
+  poke:
+  - prefab: Player_tombstone
+    filters:
+    - int, enigma•graveyard•clockSchema, 2
+    - long, enigma•graveyard•expiryUtc, 1;<realtime>
+    - int, InUse, 0
+    limit: 1
+    maxDistance: 10
+    maxHeight: 20
+    parameter: enigma•graveyard•retryEligible
+    delay: 0.2
+- prefab: Player_tombstone
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''site•<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•x>'' != ''site•'' AND ''site•<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•z>'' != ''site•'' AND ''site•<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•y>'' !=
+  ''site•'''
+  type: poke, enigma•graveyard•retryEligible
+  keys: <enigmaWorldId>•enigma•meetGrave•ready 1
+  filters:
+  - int, enigma•graveyard•clockSchema, 2
+  - long, enigma•graveyard•expiryUtc, 1;<realtime>
+  - int, InUse, 0
+  objects:
+  - prefab: ashwood_pole_1m
+    position: <load_<enigmaWorldId>•enigma•graveyard•x>,<load_<enigmaWorldId>•enigma•graveyard•z>,<load_<enigmaWorldId>•enigma•graveyard•y>
+    maxDistance: 45
+    maxHeight: 30
+    filter: int, enigma•meetGrave•member, 1
+  removeDelay: 0
+  swap:
+  - prefab: Chest
+    delay: 0
+    data: enigma•graveyard•relocatedChest
+    triggerRules: false

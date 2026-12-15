@@ -1,0 +1,456 @@
+- type: realtime, minute 30 0,6,12,18
+  condition: "'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND <realtime> < <load_enigma•online361•audienceUntil•<globalkey_enigma•world•id=unbound>=0> AND <load_enigma•online361•audienceUntil•<globalkey_enigma•world•id=unbound>=0> <= <addlong_<realtime>_90>"
+  commands:
+  - removekey rundeathleaderboard
+- type: realtime, minute 0 0,7,14,21
+  commands:
+  - setkey regrowth
+- type: realtime, minute 15 12
+  condition: (<modlong_<divlong_<realtime>_86400>_7> = 4) AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>'
+    != 'unbound')
+  commands:
+  - removekey resetdeathleaderboards
+- type: realtime, minute
+  condition: <addlong_0_<load_enigma•giftedKarve•sharedCycle>> < <divlong_<realtime>_21600>
+  commands:
+  - removekey rungotfirstboatremover
+- type: realtime, minute 11 10
+  commands:
+  - removekey defeated_fader
+- type: realtime, minute 20 6
+  commands:
+  - objects_remove Seagal,Crow,AshCrow force start
+- prefab: Player
+  type: poke, enigma•maintenance•dailySweep
+  condition: ('str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•') AND (<realtime_HHmm_-6> >= 300 AND <realtime_yyyyMMdd_-6> > <addlong_0_<load_enigma•treeLogSweep•date•<globalkey_enigma•world•id>>>)
+  objects:
+  - prefab: LocationProxy
+    filter: hash, location, StartTemple:Red,StartTemple:Main,StartTemple
+    maxDistance: 30000
+    maxHeight: 11000
+  objectsLimit: 1;100
+  exec: <save_enigma•treeLogSweep•date•<globalkey_enigma•world•id>_<realtime_yyyyMMdd_-6>>
+  commands:
+  - objects_remove beech_log,beech_log_half,Birch_log,Birch_log_half,FirTree_log,FirTree_log_half,Oak_log,Oak_log_half,PineTree_log,PineTree_log_half,SwampTree1_log,yggashoot_log,yggashoot_log_half,AshlandsTreeLog2,AshlandsTreeLog1,AshlandsTreeLogHalf1,AshlandsTreeLogHalf2 force start
+- type: realtime, minute 10 11
+  condition: (<modlong_<divlong_<realtime>_86400>_7> = 0 OR <modlong_<divlong_<realtime>_86400>_7> = 2 OR <modlong_<divlong_<realtime>_86400>_7>
+    = 5) AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound')
+  bannedGlobalKeys: enigma•maintenance•cleanup
+  exec: <save_enigma•maintenance•dailyCullUntil•<globalkey_enigma•world•id>_<addlong_<realtime>_40>>
+  commands:
+  - setkey enigma•maintenance•creatureCull
+  - objects_remove Deer filter=tamed,0,true force start
+  - wait 10000; objects_remove Hare filter=tamed,0,true force start
+  - wait 20000; objects_remove Hatchling,Wraith filter=tamed,0,true force start
+  - wait 30000; objects_remove BonemawSerpent,Gjall filter=tamed,0,true force start
+- type: realtime, minute 20 11
+  condition: (<modlong_<divlong_<realtime>_86400>_7> = 0) AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>'
+    != 'unbound')
+  poke:
+  - prefab: MistArea,MistArea_edge
+    maxDistance: 100000
+    filters:
+    - int, p10env•naturalMistArea, 1
+    - int, p10env•naturalMistEdge, 1
+    filterLimit: 1
+    bannedFilters:
+    - int, enigma•entranceMist•protected, 1
+    - int, odin344•temporary, 1
+    parameter: enigma•maintenance•clearStrayNaturalMist
+- prefab: MistArea,MistArea_edge
+  type: poke, enigma•maintenance•clearStrayNaturalMist
+  biomes: Ocean,BlackForest,Plains,Swamp,Mountain,AshLands
+  remove: true
+  drops: false
+  triggerRules: false
+- type: time, minute 0 23
+  condition: <addlong_1_<modlong_<sublong_<day>_1>_365>> = 362
+  commands:
+  - removekey newyearin3day
+- type: time, minute 0 23
+  condition: <addlong_1_<modlong_<sublong_<day>_1>_365>> = 363
+  commands:
+  - removekey newyearin2day
+- type: time, minute 0 23
+  condition: <addlong_1_<modlong_<sublong_<day>_1>_365>> = 364
+  commands:
+  - removekey newyearin1day
+- type: time, minute 0 23
+  condition: (<addlong_1_<modlong_<sublong_<day>_1>_365>> = 365) AND <addlong_0_<globalkey_yearspassed>> > 0
+  commands:
+  - setkey enigma•calendar•pendingYear <addlong_<enigma•calendar•year>_1>
+  - setkey enigma•calendar•timerResetPendingYear <addlong_<enigma•calendar•year>_1>
+  - removekey yearspassedtrigger
+- type: globalkey, enigma•host•weeklyMaintenance
+  remove: true
+  exec: <clear_weeklymaintenanceuntil>
+  commands:
+  - removekey enigma•maintenance•cleanup
+  - removekey enigma•maintenance•creatureCull
+  - removekey enigma•maintenance144•resetPause
+  - removekey enigma•maintenance144•joinBlock
+  - setkey enigma•maintenance•stage 40
+  - setkey enigma•maintenance144•status cancelled-host-optin-removed-manual-keys-preserved
+- prefab: Player
+  types:
+  - create
+  - state, join
+  bannedObjects:
+  - prefab: Skull1
+    position: 7360,7420,5100
+    maxDistance: 2
+    maxHeight: 2
+    filter: int, enigma•maintenance•controller, 1
+  spawn:
+  - prefab: Skull1
+    data: enigma•maintenance•controller
+    triggerRules: false
+- name: enigma•maintenance•controller
+  persistent: true
+  ints:
+  - enigma•maintenance•controller, 1
+  - pickedUp, 1
+  - notDepositable, 1
+  position: 7360,7420,5100
+- type: realtime, minute
+  globalKeys: enigma•host•weeklyMaintenance
+  condition: (<modlong_<divlong_<realtime>_86400>_7> = 1 AND <realtime> >= <addlong_<mullong_<divlong_<realtime>_86400>_86400>_5400> AND <modlong_<realtime>_86400> < 56160 AND <addlong_0_<globalkey_enigma•maintenance•run>> < <addlong_<mullong_<divlong_<realtime>_86400>_86400>_5400>) AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+  commands:
+  - setkey enigma•maintenance•run <addlong_<mullong_<divlong_<realtime>_86400>_86400>_5400>
+  - setkey enigma•maintenance•stage 0
+  - save
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 1
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 0 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_3600>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 2
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 1 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_5400>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 3
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 2 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_6900>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 4
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 3 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_7020>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 5
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 4 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_7140>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 6
+  - s            <enigmaText.MaintenanceJoin.Closed>
+  - setkey enigma•maintenance144•status active-weekly-maintenance-owned-join-block
+  - setkey enigma•maintenance144•joinBlock
+  - save
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 5 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_7200>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+  exec: <save_weeklymaintenanceuntil_<addlong_<globalkey_enigma•maintenance•run>_50760>>
+  poke:
+  - prefab: Player
+    limit: 200
+    maxDistance: 30000
+    maxHeight: 11000
+    parameter: kick0
+  clientRpc:
+  - name: ShowMessage
+    target: all
+    '1': enum_message, Center
+    '2': "string, <color=white><enigmaHudIII.enigmaText.MaintenanceJoin.Closed></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 7
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 6 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_7260>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 8
+  - stop
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 7 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_9060>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 9
+  - setkey enigma•maintenance•cleanup
+  - setkey enigma•maintenance•creatureCull
+  - setkey enigma•maintenance144•resetPause
+  - setkey regrowth
+  - removekey blockenigmahealing
+  - removekey blockenigmapathing
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 8 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_9420>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+  poke:
+  - prefab: LocationProxy
+    position: 0,0,0
+    maxDistance: 30000
+    maxHeight: 30000
+    filters:
+    - int, e6•reset•controller, 1
+    - int, e6•reset•maintenance, 1
+    parameter: enigma•reset•retireMaintenance
+  # Wake settled obligations once after the scheduled pause lifts, not in the movement frame.
+  - prefab: stone_floor_2x2
+    position: 0,0,0
+    maxDistance: 11000
+    maxHeight: 10000
+    limit: 12
+    filters:
+    - tributeReceiverChecker
+    - int, enigma•seq53•main, 1
+    - int, enigma•privateTest•active, 0
+    - int, enigma•public6•paymentAccepted, 1
+    - int, wantsTribute, 1
+    bannedFilter: int, enigma•tribute•completionStarted, 1
+    parameter: ep6•mainReconcile
+    delay: 2
+  - prefab: LocationProxy
+    position: 0,0,0
+    maxDistance: 11000
+    maxHeight: 10000
+    limit: 12
+    filters:
+    - int, enigma•public6•releaseWitness, 1
+    - string, enigma•public6•world, <globalkey_enigma•world•id=unbound>
+    bannedFilter: int, enigma•public6•releasePhase, 3
+    parameter: ep6•releaseReconcile
+    delay: 3
+
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 10
+  - objects_remove Skeleton,Draugr,Draugr_Ranged,Draugr_Elite,Abomination,Bat,Blob,BlobElite,BlobLava,BlobTar,BonemawSerpent,Charred_Melee,Charred_Archer,Charred_Mage,Charred_Twitcher,Deathsquito,Deer,FallenValkyrie,Fenring,Fenring_Cultist,Ghost,Gjall,Goblin,GoblinArcher,GoblinBrute,Greydwarf,Greydwarf_Elite,Greydwarf_Shaman,Greyling,Hare,Hatchling,Leech,Mistile,Morgen,Morgen_NonSleeping,Neck,Seeker,SeekerBrood,SeekerBrute,Serpent,Skeleton_NoArcher,Skeleton_Poison,StoneGolem,Surtling,Tick,Troll,Troll_Summoned,Ulv,Volture,Wraith filter=tamed,0,true force start
+  - save
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 9 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_9600>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 11
+  - setkey enigma•maintenance144•resetPause
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 10 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_10800>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 12
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 11 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_10860>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 13
+  - locations_reset CharredTowerRuins2,CharredTowerRuins3,FortressRuins,AshlandRuins,CharredRuins2,CharredRuins3,CharredRuins1,CharredRuins4,VoltureNest,CharredStone_Spawner,WoodFarm1,StoneHenge1,StoneHenge2,StoneHenge3,StoneHenge4,StoneHenge5,StoneHenge6,InfestedTree01,Ruin3,WoodHouse1,WoodHouse2,WoodHouse3,WoodHouse4,WoodHouse5,WoodHouse6,WoodHouse7,WoodHouse8,WoodHouse9,WoodHouse10,WoodHouse11,WoodHouse12,WoodHouse13,StoneTowerRuins03,StoneTowerRuins07,StoneTowerRuins08,StoneTowerRuins09,StoneTowerRuins10,ShipSetting01,MountainGrave01,Dolmen01,Dolmen02,Dolmen03,ShipWreck01,ShipWreck02,ShipWreck03,ShipWreck04,LumberCamp,NorthVillage,NorthVillage:Swamp,NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman,LumberCamp:Mountain,CharredStone_Spawner:Extras,VoltureNest:Extras,VoltureNest:Mountain,Ruin3:Extras,CharredTowerRuins2:Mountain,CharredTowerRuins3:Mountain,CharredRuins1:Mountain,CharredRuins1:BlackForest,CharredRuins1:Swamp,CharredRuins2:Mountain,CharredRuins3:Mountain,CharredRuins4:Mountain,AshlandRuins:Mountain,FortressRuins:Mountain,ShipSetting01:Lowlands34602,ShipSetting01:Lowlands34603 start
+  - save
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 12 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_10980>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 14
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 13 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_14460>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 15
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 14 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_18060>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 16
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 15 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_21660>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 17
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 16 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_22020>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 18
+  - locations_reset LeviathanLava,PlaceofMystery1,PlaceofMystery2,PlaceofMystery3,TarPit1,TarPit2,TarPit3,Grave1,StoneTower1,StoneTower3,Greydwarf_camp1,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2:ExtrasSwamp,PlaceofMystery3:ExtrasSwamp,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery3:ExtrasBlackForest,PlaceofMystery1:ExtrasMistlands,PlaceofMystery2:ExtrasMistlands,PlaceofMystery3:ExtrasMistlands,StoneTower1:Extras,StoneTower3:Extras,TarPit1_1,TarPit2_1,TarPit3_1 start force safeZones=0
+  - save
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 17 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_22500>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 19
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 18 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_25260>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 20
+  - locations_reset Crypt2,Crypt3,Crypt4,Crypt4:BlackForest,SunkenCrypt4,MountainCave02,GoblinCamp2,GoblinCamp2:BlackForest,GoblinCamp2_1,GoblinCamp2_1:BlackForest,TrollCave02,Hildir_cave,Hildir_crypt,Hildir_plainsfortress start force safeZones=0
+  - save
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 19 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_27900>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 21
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 20 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_28860>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 22
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 21 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_32460>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 23
+  - locations_reset Mistlands_Giant2,Mistlands_Giant1,Mistlands_RoadPost1,Mistlands_GuardTower1_ruined_new2,Mistlands_GuardTower3_new,Mistlands_GuardTower3_ruined_new,Mistlands_GuardTower1_new,Mistlands_GuardTower2_new,Mistlands_GuardTower1_ruined_new,Mistlands_Lighthouse1_new,Mistlands_Excavation1,Mistlands_Excavation2,Mistlands_Excavation3,Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:DeepNorth,Mistlands_Harbour1:AshLands,Mistlands_DvergrTownEntrance1,Mistlands_DvergrTownEntrance2,Mistlands_GuardTower2_new:Extras,Mistlands_GuardTower1_new:Extras,Mistlands_GuardTower3_new:Extras,Mistlands_Lighthouse1_new:Extras,Mistlands_Lighthouse1_new:DeepNorth,Mistlands_GuardTower1_new:DeepNorth,Mistlands_RoadPost1:Extras,Mistlands_Giant1:BlackForest,Mistlands_Harbour1:Meadows,Mistlands_Giant2:Swamp start force safeZones=0
+  - save
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 22 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_33300>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 24
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 23 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_36060>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 25
+  - locations_reset CharredTowerRuins1_dvergr,CharredFortress,CharredFortress:Plains,CharredFortress:Mountains,OceanCharredFortress,MorgenHole1,MorgenHole1:Extras,MorgenHole2,MorgenHole2:Extras,MorgenHole3,MorgenHole3:Extras,TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium,MorkBorg,MorkBorg:MountainHeights,FrozenShip01_DN,FrozenShip02_DN,FrozenShip03_DN start force safeZones=0
+  - save
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 24 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_38700>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 26
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 25 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_39660>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 27
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 26 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_43260>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 28
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 27 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_45300>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 29
+  - setkey regrowth
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 28 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_45600>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 30
+  - world_clean start
+  - save
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 29 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_45900>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 31
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 30 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_47160> AND <realtime> > <addlong_<globalkey_enigma•maintenance•run>_47280>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 31
+  - s            <enigmaText.EwpScheduleMaster.IslandsOfMagicOpensIn1Hour>
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 30 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_47160> AND <realtime> <= <addlong_<globalkey_enigma•maintenance•run>_47280>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 32
+  poke:
+  - prefab: ItemDrop
+    position: 0,0,3002.5
+    maxDistance: 20000
+    # One selector for both height bands. The receivers enforce the exact cutoffs.
+    minHeight: 2997.5
+    limit: 10000
+    parameter: enigma•maintenance•removeSkyDrop
+    bannedFilters:
+    - int, enigma•cart•pickupReserved, 1
+    - int, enigma•itemOperation•accepted, 1
+    - int, enigma•tribute•paymentPending, 1
+    - int, enigma•itemOperation•restoredHold68, 1
+    - int, enigma•itemOperation•uncertain, 1
+    - int, enigma•transaction•state, 1;3
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 31 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_47700>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 33
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 32 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_48960> AND <realtime> > <addlong_<globalkey_enigma•maintenance•run>_49080>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 33
+  - s            <enigmaText.EwpScheduleMaster.IslandsOfMagicOpensIn30Minutes>
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 32 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_48960> AND <realtime> <= <addlong_<globalkey_enigma•maintenance•run>_49080>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 34
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 33 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_49560>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 35
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 34 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_50160> AND <realtime> > <addlong_<globalkey_enigma•maintenance•run>_50280>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 35
+  - s            <enigmaText.EwpScheduleMaster.IslandsOfMagicOpensIn10Minutes>
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> = 34 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_50160> AND <realtime> <= <addlong_<globalkey_enigma•maintenance•run>_50280>) AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•maintenance•stage 40
+  - removekey enigma•maintenance144•joinBlock
+  - removekey enigma•maintenance144•resetPause
+  - setkey regrowth
+  - s            <enigmaText.EwpScheduleMaster.IslandsOfMagicIsNowOpen>
+  - setkey enigma•maintenance144•status scheduled-window-ended
+  - setkey enigma•maintenance144•epoch <addlong_<globalkey_enigma•maintenance144•epoch=0>_1>
+  - removekey enigma•maintenance•cleanup
+  - removekey enigma•maintenance•creatureCull
+  - save
+  exec: <clear_weeklymaintenanceuntil>
+  type: realtime, minute
+  condition: (<addlong_0_<globalkey_enigma•maintenance•run>> > 0 AND <addlong_0_<globalkey_enigma•maintenance•stage>> < 40 AND <realtime> >= <addlong_<globalkey_enigma•maintenance•run>_50760>) AND ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true')
+- type: realtime, minute
+  condition: <addlong_0_<globalkey_enigma•maintenance•run>> = 0 AND <addlong_0_<load_weeklymaintenanceuntil>> > 0 AND <load_weeklymaintenanceuntil> < <realtime>
+  exec: <clear_weeklymaintenanceuntil>
+  commands:
+  - removekey enigma•maintenance144•joinBlock
+# Daily cull attribution expires independently; weekly cleanup owns it during maintenance.
+- type: realtime, second
+  globalKeys: enigma•maintenance•creatureCull
+  bannedGlobalKeys: enigma•maintenance•cleanup
+  condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <realtime> >= <load_enigma•maintenance•dailyCullUntil•<globalkey_enigma•world•id>=0>"
+  exec: <clear_enigma•maintenance•dailyCullUntil•<globalkey_enigma•world•id>>
+  commands:
+  - removekey enigma•maintenance•creatureCull
+- prefab: ItemDrop
+  type: poke, enigma•maintenance•removeSkyDrop
+  minY: 6000
+  remove: true
+  bannedFilters:
+  - int, enigma•cart•pickupReserved, 1
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•tribute•paymentPending, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  - int, enigma•transaction•state, 1;3
+  bannedKeys: enigma•cartPacked68•<zdo>
+- prefab: ItemDrop
+  type: poke, enigma•maintenance•removeSkyDrop
+  maxY: 5
+  remove: true
+  bannedFilters:
+  - int, enigma•cart•pickupReserved, 1
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•tribute•paymentPending, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  - int, enigma•transaction•state, 1;3
+  bannedKeys: enigma•cartPacked68•<zdo>

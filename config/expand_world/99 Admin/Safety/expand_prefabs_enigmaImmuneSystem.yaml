@@ -1,0 +1,1054 @@
+- prefab: Player
+  type: create
+  objects:
+  - prefab: Skull1
+    position: <immuneMirrorAX>,<immuneMirrorAZ>,<immuneMirrorAY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, immuneLedgerSnapshot, 1
+    - int, immuneMirrorIndex, 1
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filter: int, immuneLedgerAuthority, 1
+  poke:
+  - prefab: Skull1
+    position: <immuneMirrorAX>,<immuneMirrorAZ>,<immuneMirrorAY>
+    maxDistance: 4
+    maxHeight: 4
+    filter: int, immuneMirrorIndex, 1
+    parameter: immuneRecoverPrimary
+- prefab: Player
+  type: create
+  objects:
+  - prefab: Skull1
+    position: <immuneMirrorBX>,<immuneMirrorBZ>,<immuneMirrorBY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, immuneLedgerSnapshot, 1
+    - int, immuneMirrorIndex, 2
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filter: int, immuneLedgerAuthority, 1
+  - prefab: Skull1
+    position: <immuneMirrorAX>,<immuneMirrorAZ>,<immuneMirrorAY>
+    maxDistance: 4
+    maxHeight: 4
+    filter: int, immuneLedgerSnapshot, 1
+  poke:
+  - prefab: Skull1
+    position: <immuneMirrorBX>,<immuneMirrorBZ>,<immuneMirrorBY>
+    maxDistance: 4
+    maxHeight: 4
+    filter: int, immuneMirrorIndex, 2
+    parameter: immuneRecoverPrimary
+- prefab: Player
+  type: create
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filter: int, immuneLedgerAuthority, 1
+  - prefab: Skull1
+    position: <immuneMirrorAX>,<immuneMirrorAZ>,<immuneMirrorAY>
+    maxDistance: 4
+    maxHeight: 4
+    filter: int, immuneLedgerSnapshot, 1
+  - prefab: Skull1
+    position: <immuneMirrorBX>,<immuneMirrorBZ>,<immuneMirrorBY>
+    maxDistance: 4
+    maxHeight: 4
+    filter: int, immuneLedgerSnapshot, 1
+  spawn:
+  - prefab: Skull1
+    data: enigmaImmuneLedgerInit
+    triggerRules: true
+  - prefab: Skull1
+    data: enigmaImmuneMirrorAInit
+    triggerRules: false
+  - prefab: Skull1
+    data: enigmaImmuneMirrorBInit
+    triggerRules: false
+- types:
+  - realtime, hour
+  poke:
+  - prefab: Skull1
+    position: <immuneMirrorAX>,<immuneMirrorAZ>,<immuneMirrorAY>
+    maxDistance: 4
+    maxHeight: 4
+    filter: int, immuneMirrorIndex, 1
+    parameter: immuneRecoverPrimary
+- prefab: Skull1
+  type: poke, immuneRecoverPrimary
+  filter: int, immuneLedgerSnapshot, 1
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filter: int, immuneLedgerAuthority, 1
+  spawn:
+  - prefab: Skull1
+    data: immunePrimaryRecoveredFromMirror
+    triggerRules: true
+- types:
+  - realtime, hour
+  poke:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filter: int, immuneLedgerAuthority, 1
+    parameter: immunePublishSnapshots
+- prefab: Skull1
+  type: poke, immunePublishSnapshots
+  poke:
+  - prefab: Skull1
+    position: <immuneMirrorAX>,<immuneMirrorAZ>,<immuneMirrorAY>
+    maxDistance: 4
+    maxHeight: 4
+    filter: int, immuneMirrorIndex, 1
+    parameter: immuneSyncSnapshot <int_immuneBackupTestsPassed> <int_immuneStage> <int_immuneSuspicion> <int_immunePermanentMemory> <int_immuneAuthorityRevision> <int_immuneDecayDay> <int_immuneEmpoweredIssued> <int_immuneUniqueIssued> <long_immuneCutoverTicks>
+  - prefab: Skull1
+    position: <immuneMirrorBX>,<immuneMirrorBZ>,<immuneMirrorBY>
+    maxDistance: 4
+    maxHeight: 4
+    filter: int, immuneMirrorIndex, 2
+    parameter: immuneSyncSnapshot <int_immuneBackupTestsPassed> <int_immuneStage> <int_immuneSuspicion> <int_immunePermanentMemory> <int_immuneAuthorityRevision> <int_immuneDecayDay> <int_immuneEmpoweredIssued> <int_immuneUniqueIssued> <long_immuneCutoverTicks>
+  filters:
+  - int, immuneLedgerAuthority, 1
+  - int, immuneAuthorityHealthy, 1
+- prefab: Skull1
+  type: poke, immuneSyncSnapshot
+  filter: int, immuneLedgerSnapshot, 1
+  data: immuneSnapshotSync
+  injectData: true
+- prefab: Player
+  condition: ('<trim_<par>>' = 'immune observe')
+  type: say, immune observe
+  admin: true
+  cancel: true
+  poke:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filter: int, immuneLedgerAuthority, 1
+    parameter: immuneSetObserve
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.EnigmaImmuneSystem.EnigmaObservationModeIsActive></color>"
+    3: int, 0
+    overwrite: true
+    repeat: 10
+    repeatInterval: 0.3
+- prefab: Skull1
+  type: poke, immuneSetObserve
+  filter: int, immuneLedgerAuthority, 1
+  data: immuneAuthorityObserveMode
+  injectData: true
+- prefab: Player
+  condition: ('<trim_<par>>' = 'immune backup pass')
+  type: say, immune backup pass
+  admin: true
+  cancel: true
+  poke:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filter: int, immuneLedgerAuthority, 1
+    parameter: immuneSetBackupPass
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.EnigmaImmuneSystem.EnigmaBackupTestsAreMarkedPassed></color>"
+    3: int, 0
+    overwrite: true
+    repeat: 10
+    repeatInterval: 0.3
+- prefab: Skull1
+  type: poke, immuneSetBackupPass
+  filters:
+  - int, immuneLedgerAuthority, 1
+  - int, immuneRecoveryAmbiguous, 0
+  data: immuneAuthorityBackupTestsPass
+  injectData: true
+- prefab: Player
+  condition: ('<trim_<par>>' = 'immune arm')
+  type: say, immune arm
+  admin: true
+  cancel: true
+  objects:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, immuneLedgerAuthority, 1
+    - int, immuneAuthorityHealthy, 1
+    - int, immuneRecoveryAmbiguous, 0
+    - int, immuneBackupTestsPassed, 1
+  poke:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, immuneLedgerAuthority, 1
+    - int, immuneAuthorityHealthy, 1
+    - int, immuneRecoveryAmbiguous, 0
+    - int, immuneBackupTestsPassed, 1
+    parameter: immuneSetArm
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.EnigmaImmuneSystem.EnigmaEnforcementIsArmed></color>"
+    3: int, 0
+    overwrite: true
+    repeat: 10
+    repeatInterval: 0.3
+- prefab: Skull1
+  type: poke, immuneSetArm
+  filters:
+  - int, immuneLedgerAuthority, 1
+  - int, immuneAuthorityHealthy, 1
+  - int, immuneRecoveryAmbiguous, 0
+  - int, immuneBackupTestsPassed, 1
+  data: immuneAuthorityArmMode
+  injectData: true
+- prefab: Player
+  condition: ('<trim_<par>>' = 'immune status')
+  type: say, immune status
+  admin: true
+  cancel: true
+  poke:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filter: int, immuneLedgerAuthority, 1
+    parameter: immuneStatusRequest <zdo>
+- prefab: Skull1
+  type: poke, immuneStatusRequest
+  filter: int, immuneLedgerAuthority, 1
+  poke:
+  - target: <par1>
+    parameter: immuneStatusReply <int_immuneStage> <int_immuneSuspicion> <int_immunePermanentMemory> <int_immuneDestructiveArmed> <int_immuneBackupTestsPassed> <int_immuneRecoveryAmbiguous> <int_immuneUniqueIssued> <int_immuneEmpoweredIssued>
+- prefab: Player
+  type: poke, immuneStatusReply
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.EnigmaImmuneSystem.StageSuspicionMemoryArmedBackupRecoveryUnique></color>"
+    3: int, 0
+    overwrite: true
+    repeat: 10
+    repeatInterval: 0.3
+- prefab: Player
+  condition: ('<trim_<par>>' = 'immune surrender status')
+  type: say, immune surrender status
+  admin: true
+  cancel: true
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.EnigmaImmuneSystem.SurrenderArmedPendingIncidentIncidentZDORoot></color>"
+    3: int, 0
+    overwrite: true
+    repeat: 10
+    repeatInterval: 0.3
+- prefab: Player
+  type: say, immune restore *
+  admin: true
+  cancel: true
+  poke:
+  - prefab: Skull1
+    maxDistance: 30000
+    maxHeight: 10000
+    limit: 1
+    filters:
+    - int, immuneIncidentRecord, 1
+    - string, immuneIncidentId, <par2>
+    parameter: immuneRestoreIncident
+- prefab: Skull1
+  type: poke, immuneRestoreIncident
+  filters:
+  - int, immuneIncidentRecord, 1
+  - int, immuneContainerBackup, 1
+  spawn:
+  - prefab: <string_immuneIncidentPrefab>
+    data: immuneRestoreContainer
+    triggerRules: false
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, immune•player•targetedEvidence
+  data: p293•immune•player•addTargetedEvidence
+  injectData: true
+  exec: <save_<cid>immuneimplicated_1>
+  poke:
+  - self: true
+    parameter: immuneEvidenceWarning
+    delay: 4
+  - self: true
+    parameter: immuneEvaluateAudit
+    delay: 5
+- prefab: Skull1
+  type: poke, immuneRecomputeStage
+  filters:
+  - int, immuneLedgerAuthority, 1
+  - int, immuneSuspicion, 0
+  data: immuneAuthoritySetStageClear
+  injectData: true
+- prefab: Skull1
+  type: poke, immuneRecomputeStage
+  filters:
+  - int, immuneLedgerAuthority, 1
+  - int, immuneSuspicion, 1;7
+  - int, immunePermanentMemory, 0;49
+  data: immuneAuthoritySetStagePeripheral
+  injectData: true
+- prefab: Skull1
+  type: poke, immuneRecomputeStage
+  filters:
+  - int, immuneLedgerAuthority, 1
+  - int, immuneSuspicion, 8;14
+  - int, immunePermanentMemory, 0;49
+  data: immuneAuthoritySetStageRecognition
+  injectData: true
+- prefab: Skull1
+  type: poke, immuneRecomputeStage
+  filters:
+  - int, immuneLedgerAuthority, 1
+  - int, immuneSuspicion, 15;24
+  - int, immunePermanentMemory, 0;49
+  data: immuneAuthoritySetStageMemory
+  injectData: true
+- prefab: Skull1
+  type: poke, immuneRecomputeStage
+  filters:
+  - int, immuneLedgerAuthority, 1
+  - int, immuneSuspicion, 25;34
+  - int, immunePermanentMemory, 0;49
+  data: immuneAuthoritySetStageWarning
+  injectData: true
+- prefab: Skull1
+  type: poke, immuneRecomputeStage
+  filters:
+  - int, immuneLedgerAuthority, 1
+  - int, immuneSuspicion, 35;49
+  - int, immunePermanentMemory, 0;49
+  data: immuneAuthoritySetStageInterference
+  injectData: true
+- prefab: Skull1
+  type: poke, immuneRecomputeStage
+  filters:
+  - int, immuneLedgerAuthority, 1
+  - int, immuneSuspicion, 50;74
+  - int, immunePermanentMemory, 0;49
+  data: immuneAuthoritySetStageContainment
+  injectData: true
+- prefab: Skull1
+  type: poke, immuneRecomputeStage
+  filters:
+  - int, immuneLedgerAuthority, 1
+  - int, immuneSuspicion, 75;99
+  - int, immunePermanentMemory, 0;49
+  data: immuneAuthoritySetStageAggression
+  injectData: true
+- prefab: Skull1
+  type: poke, immuneRecomputeStage
+  filters:
+  - int, immuneLedgerAuthority, 1
+  - int, immuneSuspicion, 100;2147483647
+  data: immuneAuthoritySetStageRelentless
+  injectData: true
+- prefab: Skull1
+  type: poke, immuneRecomputeStage
+  filters:
+  - int, immuneLedgerAuthority, 1
+  - int, immuneSuspicion, 1;7
+  - int, immunePermanentMemory, 50;2147483647
+  data: immuneAuthoritySetStageRecognition
+  injectData: true
+- prefab: Skull1
+  type: poke, immuneRecomputeStage
+  filters:
+  - int, immuneLedgerAuthority, 1
+  - int, immuneSuspicion, 8;14
+  - int, immunePermanentMemory, 50;2147483647
+  data: immuneAuthoritySetStageMemory
+  injectData: true
+- prefab: Skull1
+  type: poke, immuneRecomputeStage
+  filters:
+  - int, immuneLedgerAuthority, 1
+  - int, immuneSuspicion, 15;24
+  - int, immunePermanentMemory, 50;2147483647
+  data: immuneAuthoritySetStageWarning
+  injectData: true
+- prefab: Skull1
+  type: poke, immuneRecomputeStage
+  filters:
+  - int, immuneLedgerAuthority, 1
+  - int, immuneSuspicion, 25;34
+  - int, immunePermanentMemory, 50;2147483647
+  data: immuneAuthoritySetStageInterference
+  injectData: true
+- prefab: Skull1
+  type: poke, immuneRecomputeStage
+  filters:
+  - int, immuneLedgerAuthority, 1
+  - int, immuneSuspicion, 35;49
+  - int, immunePermanentMemory, 50;2147483647
+  data: immuneAuthoritySetStageContainment
+  injectData: true
+- prefab: Skull1
+  type: poke, immuneRecomputeStage
+  filters:
+  - int, immuneLedgerAuthority, 1
+  - int, immuneSuspicion, 50;74
+  - int, immunePermanentMemory, 50;2147483647
+  data: immuneAuthoritySetStageAggression
+  injectData: true
+- prefab: Skull1
+  type: poke, immuneRecomputeStage
+  filters:
+  - int, immuneLedgerAuthority, 1
+  - int, immuneSuspicion, 75;99
+  - int, immunePermanentMemory, 50;2147483647
+  data: immuneAuthoritySetStageRelentless
+  injectData: true
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, immuneEvidenceWarning
+  bannedKeys: <cid>immune•presentation•stage2 1
+  objects:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, immuneLedgerAuthority, 1
+    - int, immuneStage, 2
+  exec: <save_<cid>immune•presentation•stage2_1>
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.EnigmaImmuneSystem.SomethingIsInconsistent></color>"
+    3: int, 0
+    overwrite: true
+    repeat: 12
+    repeatInterval: 0.3
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, immuneEvidenceWarning
+  bannedKeys: <cid>immune•presentation•stage3 1
+  objects:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, immuneLedgerAuthority, 1
+    - int, immuneStage, 3
+  exec: <save_<cid>immune•presentation•stage3_1>
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.EnigmaImmuneSystem.ThisContradictionHasBeenSeenBefore></color>"
+    3: int, 0
+    overwrite: true
+    repeat: 12
+    repeatInterval: 0.3
+- prefab: Player
+  type: poke, immuneEvidenceWarning
+  objects:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, immuneLedgerAuthority, 1
+    - int, immuneStage, 4
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.EnigmaImmuneSystem.ItsHistoryDoesNotAgreeWithIts></color>"
+    3: int, 0
+    overwrite: true
+    repeat: 12
+    repeatInterval: 0.3
+- prefab: Player
+  type: poke, immuneEvidenceWarning
+  objects:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, immuneLedgerAuthority, 1
+    - int, immuneStage, 5
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.EnigmaImmuneSystem.TheImplicatedItemIsNowSubjectTo></color>"
+    3: int, 0
+    overwrite: true
+    repeat: 12
+    repeatInterval: 0.3
+- prefab: Player
+  type: poke, immuneEvidenceWarning
+  objects:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, immuneLedgerAuthority, 1
+    - int, immuneStage, 6
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.EnigmaImmuneSystem.TheItemPathIsNoLongerTreated></color>"
+    3: int, 0
+    overwrite: true
+    repeat: 12
+    repeatInterval: 0.3
+- prefab: Player
+  type: poke, immuneEvidenceWarning
+  objects:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, immuneLedgerAuthority, 1
+    - int, immuneStage, 7
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.EnigmaImmuneSystem.ThisContradictionIsNowBeingTreatedAs></color>"
+    3: int, 0
+    overwrite: true
+    repeat: 12
+    repeatInterval: 0.3
+- prefab: Player
+  type: poke, immuneEvidenceWarning
+  objects:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, immuneLedgerAuthority, 1
+    - int, immuneStage, 8
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.EnigmaImmuneSystem.TheWorldIsLosingPatienceWithThis></color>"
+    3: int, 0
+    overwrite: true
+    repeat: 12
+    repeatInterval: 0.3
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, immuneConfirmedActorEvidence
+  data: p293•immunePlayerAddConfirmedActorEvidence
+  injectData: true
+  exec: <save_<cid>immuneimplicated_1> <save_<cid>immuneconfirmedactor_1>
+  poke:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filter: int, immuneLedgerAuthority, 1
+    parameter: immuneImmediateActorEscalation
+  - self: true
+    parameter: immuneConfirmedActorWarning
+    delay: 0.5
+  - self: true
+    parameter: immuneEvaluateAudit
+    delay: 1
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, immuneFlightEvidence
+  data: p293•immunePlayerAddConfirmedActorEvidence
+  injectData: true
+  exec: <save_<cid>immuneimplicated_1>
+  poke:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filter: int, immuneLedgerAuthority, 1
+    parameter: immuneAddFlightEvidence
+  - self: true
+    parameter: immuneFlightPromote
+    delay: 0.5
+- prefab: Skull1
+  type: poke, immuneAddFlightEvidence
+  filter: int, immuneLedgerAuthority, 1
+  data: immuneAuthorityAddFlight
+  injectData: true
+  poke:
+  - self: true
+    parameter: immuneRecomputeStage
+    delay: 0.05
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, immuneFlightPromote
+  filters:
+  - int, ewp_immunePlayerSessionSuspicion, 100;2147483647
+  - int, ewp_immunePlayerActorConfidence, 100;2147483647
+  exec: <save_<cid>immuneconfirmedactor_1>
+  poke:
+  - self: true
+    parameter: immuneEvaluateAudit
+    delay: 0.2
+- prefab: Skull1
+  type: poke, immuneImmediateActorEscalation
+  filter: int, immuneLedgerAuthority, 1
+  data: immuneAuthorityImmediateStageEight
+  injectData: true
+- prefab: Player
+  type: poke, immuneConfirmedActorWarning
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.EnigmaImmuneSystem.TheWorldIsLosingPatienceWithYou></color>"
+    3: int, 0
+    overwrite: true
+    repeat: 10
+    repeatInterval: 0.3
+- prefab: Player
+  type: create
+  keys: <cid>immuneconfirmedactor 1
+  data: p293•immunePlayerRestoreConfirmedActorEvidence
+  injectData: true
+  poke:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filter: int, immuneLedgerAuthority, 1
+    parameter: immuneImmediateActorEscalation
+  - self: true
+    parameter: immuneConfirmedActorWarning
+    delay: 3
+  - self: true
+    parameter: immuneEvaluateAudit
+    delay: 4
+- prefab: Player
+  type: poke, immuneContainerWarning
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.EnigmaImmuneSystem.TheWorldIsWatchingAPowerfulItem></color>"
+    3: int, 0
+    overwrite: true
+    repeat: 10
+    repeatInterval: 0.3
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, immuneCleanAudit
+  data: p293•immunePlayerClearEvidence
+  injectData: true
+  exec: <clear_<cid>immuneimplicated> <clear_<cid>immuneaudit> <clear_<cid>immuneconfirmedactor>
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.EnigmaImmuneSystem.NoPowerfulItemFoundTheWorldWithdraws></color>"
+    3: int, 0
+    overwrite: true
+    repeat: 10
+    repeatInterval: 0.3
+- prefab: ItemDrop
+  excludePrefab: Torch
+  type: poke, enigma•immune•inspectItem
+  filter: int, quality, 51;2147483647
+  poke:
+  - prefab: Player
+    maxDistance: 8
+    maxHeight: 8
+    limit: 1
+    filters:
+    - int, ewp_immunePlayerSessionSuspicion, 1;2147483647
+    - int, ewp_immune•surrender•armed, 1
+    - int, ewp_immune•surrender•pending, 0
+    - int, ewp_immune•surrender•quality, <int_quality>
+    - long, ewp_immune•surrender•root, <long_crafterID>
+    - string, ewp_immune•surrender•prefab, <prefab>
+    parameter: immune•surrender•start <zdo>
+- prefab: Player
+  type: poke, immune•surrender•start
+  filter: int, ewp_immune•surrender•armed, 1
+  bannedFilter: int, ewp_immune•surrender•pending, 1
+  condition: "'<par1>' != '' AND '<string_<imSurrender•key3921•incidentZdo•<eq_m•imSurrenderMissing3921_m•<string_ewp_immune•surrender•incidentZdo=imSurrenderMissing3921>>>>' != ''"
+  data: p293•immune•player•surrenderPending
+  injectData: true
+  poke:
+  - target: <string_<imSurrender•key3921•incidentZdo•<eq_m•imSurrenderMissing3921_m•<string_ewp_immune•surrender•incidentZdo=imSurrenderMissing3921>>>>
+    parameter: immune•incident•resolveTargeted <par1> <zdo> <int_ewp_immunePlayerSessionSuspicion=<int_immunePlayerSessionSuspicion>>
+  - self: true
+    parameter: immune•surrender•retry <par1> <string_<imSurrender•key3921•incidentZdo•<eq_m•imSurrenderMissing3921_m•<string_ewp_immune•surrender•incidentZdo=imSurrenderMissing3921>>>>
+    delay: 1
+- prefab: Player
+  type: poke, immune•surrender•retry
+  filters:
+  - int, ewp_immune•surrender•armed, 1
+  - int, ewp_immune•surrender•pending, 1
+  - int, ewp_immune•surrender•retryCount, 0;4
+  condition: "'<par1>' != '' AND '<par2>' != '' AND 'item•<string_<imSurrender•key3921•itemZdo•<eq_m•imSurrenderMissing3921_m•<string_ewp_immune•surrender•itemZdo=imSurrenderMissing3921>>>>' = 'item•<par1>' AND 'incident•<string_<imSurrender•key3921•incidentZdo•<eq_m•imSurrenderMissing3921_m•<string_ewp_immune•surrender•incidentZdo=imSurrenderMissing3921>>>>' = 'incident•<par2>'"
+  data: p293•immune•player•surrenderRetryAdvance
+  injectData: true
+  poke:
+  - target: <string_<imSurrender•key3921•incidentZdo•<eq_m•imSurrenderMissing3921_m•<string_ewp_immune•surrender•incidentZdo=imSurrenderMissing3921>>>>
+    parameter: immune•incident•resolveTargeted <string_<imSurrender•key3921•itemZdo•<eq_m•imSurrenderMissing3921_m•<string_ewp_immune•surrender•itemZdo=imSurrenderMissing3921>>>> <zdo> <int_ewp_immunePlayerSessionSuspicion=<int_immunePlayerSessionSuspicion>>
+  - self: true
+    parameter: immune•surrender•retry <par1> <par2>
+    delay: 2
+- prefab: Player
+  type: poke, immune•surrender•retry
+  filters:
+  - int, ewp_immune•surrender•armed, 1
+  - int, ewp_immune•surrender•pending, 1
+  - int, ewp_immune•surrender•retryCount, 5;2147483647
+  condition: "'<par1>' != '' AND '<par2>' != '' AND 'item•<string_<imSurrender•key3921•itemZdo•<eq_m•imSurrenderMissing3921_m•<string_ewp_immune•surrender•itemZdo=imSurrenderMissing3921>>>>' = 'item•<par1>' AND 'incident•<string_<imSurrender•key3921•incidentZdo•<eq_m•imSurrenderMissing3921_m•<string_ewp_immune•surrender•incidentZdo=imSurrenderMissing3921>>>>' = 'incident•<par2>'"
+  data: p293•immune•player•surrenderRetryCancel
+  injectData: true
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.EnigmaImmuneSystem.SurrenderCouldNotBeCompletedPickUp></color>"
+    3: int, 0
+    overwrite: true
+    repeat: 10
+    repeatInterval: 0.3
+- prefab: Skull1
+  type: poke, immune•incident•resolveTargeted
+  filter: int, immuneIncidentRecord, 1
+  bannedFilter: int, immuneIncidentResolved, 1
+  data: immuneIncidentResolve
+  injectData: true
+  poke:
+  - target: <par1>
+    parameter: immune•surrender•accepted <par2> <par3> <zdo>
+- prefab: Skull1
+  type: poke, immune•incident•resolveTargeted
+  filters:
+  - int, immuneIncidentRecord, 1
+  - int, immuneIncidentResolved, 1
+  poke:
+  - target: <par1>
+    parameter: immune•surrender•accepted <par2> 0 <zdo>
+- prefab: ItemDrop
+  type: poke, immune•surrender•accepted
+  poke:
+  - target: <par1>
+    parameter: immuneSurrenderAccepted <par2> <zdo> <par3>
+  spawns:
+  - fx_BonusYield
+  - vfx_Place_chest
+  remove: true
+  removeDelay: 0.5
+- prefab: Player
+  type: poke, immuneSurrenderAccepted
+  condition: "'<par2>' != '' AND '<par3>' != '' AND 'incident•<string_<imSurrender•key3921•incidentZdo•<eq_m•imSurrenderMissing3921_m•<string_ewp_immune•surrender•incidentZdo=imSurrenderMissing3921>>>>' = 'incident•<par3>'"
+  poke:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filter: int, immuneLedgerAuthority, 1
+    parameter: immuneResolveContribution <par1>
+  - self: true
+    parameter: immuneFinalizeSurrender <par2> <par3>
+    delay: 0.2
+- prefab: Player
+  type: poke, immuneFinalizeSurrender
+  filters:
+  - int, ewp_immune•surrender•armed, 1
+  - int, ewp_immune•surrender•pending, 1
+  condition: "'<par1>' != '' AND '<par2>' != '' AND 'item•<string_<imSurrender•key3921•itemZdo•<eq_m•imSurrenderMissing3921_m•<string_ewp_immune•surrender•itemZdo=imSurrenderMissing3921>>>>' = 'item•<par1>' AND 'incident•<string_<imSurrender•key3921•incidentZdo•<eq_m•imSurrenderMissing3921_m•<string_ewp_immune•surrender•incidentZdo=imSurrenderMissing3921>>>>' = 'incident•<par2>'"
+  data: p293•immune•player•clearTargetedEvidence
+  injectData: true
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.EnigmaImmuneSystem.TheOfferedItemIsGoneAndThe></color>"
+    3: int, 0
+    overwrite: true
+    repeat: 10
+    repeatInterval: 0.3
+- prefab: Skull1
+  type: poke, immuneResolveContribution
+  filter: int, immuneLedgerAuthority, 1
+  data: immuneAuthorityResolveContribution
+  injectData: true
+  poke:
+  - self: true
+    parameter: immuneRecomputeStage
+    delay: 0.05
+- prefab: ItemDrop
+  type: poke, immuneEvaluateEnforcement
+  objects:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, immuneLedgerAuthority, 1
+    - int, immuneAuthorityHealthy, 1
+    - int, immuneRecoveryAmbiguous, 0
+    - int, immuneDestructiveArmed, 1
+    - int, immuneBackupTestsPassed, 1
+    - int, immuneStage, 5;8
+  spawns:
+  - fx_BonusYield
+  - vfx_Place_chest
+  remove: true
+  removeDelay: 1
+- prefab: Skull1
+  type: create
+  filter: int, immuneAuditController, 1
+  spawn:
+  - prefab: Charred_Twitcher
+    data: immunePunitiveCharred
+    pos: 4,0,0
+    triggerRules: false
+  - prefab: Charred_Archer
+    data: immunePunitiveCharred
+    pos: -4,0,0
+    triggerRules: false
+  - prefab: Charred_Melee
+    data: immunePunitiveCharred
+    pos: 0,0,4
+    triggerRules: false
+  # Actor-owned expiry survives loss/reload of the nonpersistent controller.
+  # Spawn writes precede target selection; capture only this wave's three births now.
+  poke:
+  - prefab: Charred_Twitcher,Charred_Archer,Charred_Melee
+    filters:
+    - int, immunePunitiveAttacker, 1
+    - string, immunePunitiveController, <zdo>
+    maxDistance: 8
+    maxHeight: 8
+    limit: 3
+    parameter: immuneRemovePunitive <zdo>
+    delay: 180
+  - self: true
+    parameter: immuneEndPunitiveWave
+    delay: 180
+- prefab: Skull1
+  type: poke, immuneEndPunitiveWave
+  filter: int, immuneAuditController, 1
+  poke:
+  - prefab: Charred_Twitcher,Charred_Archer,Charred_Melee
+    maxDistance: 80
+    maxHeight: 80
+    limit: 20
+    filters:
+    - int, immunePunitiveAttacker, 1
+    - string, immunePunitiveController, <zdo>
+    parameter: immuneRemovePunitive <zdo>
+  remove: true
+  removeDelay: 1
+- prefab: Charred_Twitcher,Charred_Archer,Charred_Melee
+  type: poke, immuneRemovePunitive
+  filter: int, immunePunitiveAttacker, 1
+  condition: "'<par1>' != '' AND 'controller•<string_immunePunitiveController>' = 'controller•<par1>'"
+  remove: true
+  triggerRules: false
+- prefab: ItemDrop
+  excludePrefab: Torch
+  type: poke, enigma•immune•inspectItem
+  objects:
+  - prefab: Charred_Twitcher,Charred_Archer,Charred_Melee
+    maxDistance: 15
+    maxHeight: 15
+    filter: int, immunePunitiveAttacker, 1
+  remove: true
+  removeDelay: 0.1
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, immuneEvaluateAudit
+  keys: <cid>immuneconfirmedactor 1
+  filters:
+  - int, ewp_immunePlayerSessionSuspicion, 100;2147483647
+  - int, ewp_immunePlayerActorConfidence, 100;2147483647
+  objects:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, immuneLedgerAuthority, 1
+    - int, immuneAuthorityHealthy, 1
+    - int, immuneRecoveryAmbiguous, 0
+    - int, immuneDestructiveArmed, 1
+    - int, immuneBackupTestsPassed, 1
+    - int, immuneStage, 8
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: vfx_LightFoot
+    maxDistance: 30
+    maxHeight: 100
+    filter: int, immuneAuditCooldownMarker, 1
+  - prefab: Skull1
+    maxDistance: 80
+    maxHeight: 80
+    filter: int, immuneAuditController, 1
+  data: int, ewp_immune•lethalProbeCount, <add_<int_ewp_immune•lethalProbeCount=<int_immune•lethalProbeCount>>_1>
+  injectData: true
+  exec: <save_<cid>immuneaudit_1>
+  spawn:
+  - prefab: vfx_LightFoot
+    data: int, immuneAuditCooldownMarker, 1
+    pos: 0,0,-15
+    triggerRules: true
+  - prefab: BlobLava_explosion
+    data: visualfx
+    triggerRules: false
+  - prefab: Skull1
+    data: immuneAuditController
+    triggerRules: true
+  objectRpc:
+  - name: RPC_Damage
+    1: hit, poison=999
+    2: bool, true
+    delay: 0.5
+  poke:
+  - self: true
+    parameter: immune•godmodeProbeStart
+    delay: 3
+- prefab: vfx_LightFoot
+  type: create
+  filter: int, immuneAuditCooldownMarker, 1
+  remove: true
+  removeDelay: 120
+- prefab: Player
+  type: poke, immune•godmodeProbeStart
+  keys: <cid>immuneconfirmedactor 1
+  filters:
+  - int, ewp_immune•lethalProbeCount, 3;2147483647
+  - int, dead, 0
+  bannedFilter: int, ewp_immune•godmodePunished, 1
+  objects:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, immuneLedgerAuthority, 1
+    - int, immuneAuthorityHealthy, 1
+    - int, immuneRecoveryAmbiguous, 0
+    - int, immuneDestructiveArmed, 1
+    - int, immuneBackupTestsPassed, 1
+    - int, immuneStage, 8
+  objectRpc:
+  - name: RPC_Damage
+    1: hit, blunt=1000000 pierce=1000000 fire=1000000 poison=1000000 lightning=1000000 block=false dodge=false
+    2: bool, true
+  - name: RPC_Damage
+    1: hit, blunt=1000000 pierce=1000000 fire=1000000 poison=1000000 lightning=1000000 block=false dodge=false
+    2: bool, true
+    delay: 0.6
+  - name: RPC_Damage
+    1: hit, blunt=1000000 pierce=1000000 fire=1000000 poison=1000000 lightning=1000000 block=false dodge=false
+    2: bool, true
+    delay: 1.2
+  poke:
+  - self: true
+    parameter: immune•godmodeProbeResult
+    delay: 2.5
+- prefab: Player
+  type: poke, immune•godmodeProbeResult
+  keys: <cid>immuneconfirmedactor 1
+  filters:
+  - int, dead, 0
+  - float, health, 0.1;1000000000
+  bannedFilter: int, ewp_immune•godmodePunished, 1
+  objects:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, immuneLedgerAuthority, 1
+    - int, immuneAuthorityHealthy, 1
+    - int, immuneRecoveryAmbiguous, 0
+    - int, immuneDestructiveArmed, 1
+    - int, immuneBackupTestsPassed, 1
+    - int, immuneStage, 8
+  data: p293•immuneGodmodePunished
+  injectData: true
+  commands:
+  - s            <enigmaText.EnigmaImmuneSystem.SurvivedEnigmaSRepeatedLethalProofAnd>
+
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.EnigmaImmuneSystem.THEWORLDCANNOLONGERREACHYOU></color>"
+    3: int, 0
+    overwrite: true
+  poke:
+  - self: true
+    pars: enigma•kickNext•commit, immune-godmode, <pid>, <cid>, <zdo>
+    delay: 3
+
+  log: ENIGMA_KICK|event=scheduled|reason=immune-godmode|utc=<realtime>|world=<globalkey_enigma•world•id>|name=<pname>|cid=<cid>|pid=<pid>|health=<float_health>|delay=3
+  logFile: player_log
+
+- type: realtime, day
+  poke:
+  - prefab: Skull1
+    position: <immuneLedgerX>,<immuneLedgerZ>,<immuneLedgerY>
+    maxDistance: 4
+    maxHeight: 4
+    filter: int, immuneLedgerAuthority, 1
+    parameter: immuneDecayTick
+- prefab: Skull1
+  type: poke, immuneDecayTick
+  filters:
+  - int, immuneLedgerAuthority, 1
+  - int, immuneSuspicion, 1;2147483647
+  data: immuneAuthorityDecayCleanDay
+  injectData: true
+  poke:
+  - self: true
+    parameter: immuneRecomputeStage
+    delay: 0.05
+- type: realtime, hour
+  poke:
+  - prefab: Skull1
+    position: <immuneMirrorBX>,<immuneMirrorBZ>,<immuneMirrorBY>
+    maxDistance: 4
+    maxHeight: 4
+    filter: int, immuneMirrorIndex, 2
+    parameter: immuneRecoverPrimary
+- prefab: Player
+  type: poke, enigma•audit•nearbyMaintenance1
+  poke:
+  - prefab: TrollFrost
+    bannedFilter: int, enigma•fort29•boss, 1
+    parameter: enigma•deepnorth•gameltroll•evaluateExpiry
+    maxDistance: 100
+    maxHeight: 100
+- name: immuneGodmodePunished
+  ints:
+  - immune•godmodePunished, 1
+  - rejectPlayer, 1

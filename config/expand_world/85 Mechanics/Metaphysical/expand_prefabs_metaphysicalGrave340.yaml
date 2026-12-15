@@ -1,0 +1,521 @@
+# Grave Reclaim v2: Roar-arm after respawn, then /say reclaim at your chosen spot.
+# Move the same existing tombstone ZDO; never regenerate, remove, clone, or write its inventory.
+# Custody ends within 3 seconds, using durable target-local one-shot pokes. No recurring work.
+- prefab: Player
+  type: say, reclaim
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<cid>'' != ''v•'' AND ''v•<cid>'' != ''v•0'' AND ''v•<cid>'' = ''v•<long_playerID>'' AND <owner> !=
+    0 AND ''v•<pid>'' != ''v•'' AND (''v•<pchar>'' = ''v•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''v•<load_<cid>enigma•online•actor=none>'' = ''v•<zdo>'' AND ''v•<load_<cid>enigma•death•liveActor=none>''
+    = ''v•<zdo>'' AND ''v•<load_<cid>enigma•journey•connection=none>'' != ''v•none'' AND ''v•<load_<cid>enigma•death•liveId=none>'' != ''v•none'' AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND
+    ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armed=off>'' = ''v•<load_<cid>enigma•journey•connection=none>|<load_<cid>enigma•death•liveId=none>|<owner>'' AND ''v•<par>'' = ''v•reclaim'' AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•balance•grave-reclaim=0>
+    > 0 AND (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>'' = ''v•idle'' OR ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>'' = ''v•done'' OR (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>''
+    = ''v•probe'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•arm•grave-reclaim=0>'' != ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armSequence=0>'') OR (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>''
+    != ''v•native'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>'' != ''v•held'' AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•until•grave-reclaim=0> < <realtime>)) AND
+    ''v•<load_<cid>enigma•death•latestId=none>'' != ''v•none'' AND <load_enigma•death•record•<cid>•<load_<cid>enigma•death•latestId=none>•graveTicks=0> > 0 AND <load_enigma•death•record•<cid>•<load_<cid>enigma•death•latestId=none>•counted=0>
+    = 1 AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2ChatAt=-1> < <realtime>'
+  exec: <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2ChatAt_<realtime>>
+  poke:
+  - target: <load_enigma•death•record•<cid>•<load_<cid>enigma•death•latestId=none>•grave=0:0>
+    pars: enigma•magic•graveProbeMDCCCLXXIV, start, <cid>, <zdo>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2ChatAt=-2>, <load_enigma•death•record•<cid>•<load_<cid>enigma•death•latestId=none>•graveTicks=0>, <load_<cid>enigma•death•latestId=none>
+  - self: <ne_<sublong_<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2RoutedMDCCCLXXIV=-1>_<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2ChatAt=-2>>_0>
+    delay: 0.02
+    pars: enigma•magic•graveStartLegacyMDCCCLXXIV, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2ChatAt=-2>
+- prefab: Player
+  type: poke, enigma•magic•graveStartKnownMDCCCLXXIV
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<cid>'' != ''v•'' AND ''v•<cid>'' != ''v•0'' AND ''v•<cid>'' = ''v•<long_playerID>'' AND <owner> !=
+    0 AND ''v•<pid>'' != ''v•'' AND (''v•<pchar>'' = ''v•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''v•<load_<cid>enigma•online•actor=none>'' = ''v•<zdo>'' AND ''v•<load_<cid>enigma•death•liveActor=none>''
+    = ''v•<zdo>'' AND ''v•<load_<cid>enigma•journey•connection=none>'' != ''v•none'' AND ''v•<load_<cid>enigma•death•liveId=none>'' != ''v•none'' AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND
+    ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armed=off>'' = ''v•<load_<cid>enigma•journey•connection=none>|<load_<cid>enigma•death•liveId=none>|<owner>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2ChatAt=-1>''
+    = ''v•<par_1>'' AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•balance•grave-reclaim=0> > 0 AND (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>'' = ''v•idle'' OR ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>''
+    = ''v•done'' OR (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>'' = ''v•probe'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•arm•grave-reclaim=0>'' != ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armSequence=0>'')
+    OR (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>'' != ''v•native'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>'' != ''v•held'' AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•until•grave-reclaim=0>
+    < <realtime>)) AND ''v•<load_<cid>enigma•death•latestId=none>'' != ''v•none'' AND <load_enigma•death•record•<cid>•<load_<cid>enigma•death•latestId=none>•graveTicks=0> > 0 AND <load_enigma•death•record•<cid>•<load_<cid>enigma•death•latestId=none>•counted=0>
+    = 1 AND NOT (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2RoutedMDCCCLXXIV=-1>'' = ''v•<par_1>'')'
+  exec: <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2RoutedMDCCCLXXIV_<par_1>> <save++_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•sequence> <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•op•grave-reclaim_<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•sequence=0>>
+    <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•actor•grave-reclaim_<zdo>> <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•life•grave-reclaim_<load_<cid>enigma•journey•connection=none>|<load_<cid>enigma•death•liveId=none>|<owner>>
+    <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•arm•grave-reclaim_<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armSequence=0>> <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•source•grave-reclaim_<load_<cid>enigma•death•latestId=none>>
+    <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•target•grave-reclaim_none> <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•pulse•grave-reclaim_-1> <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim_probe>
+    <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•until•grave-reclaim_<addlong_<realtime>_8>> <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•destinationX•grave-reclaim_<add_<x>_<mul_0.5_<sin_<rad>>>>> <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•destinationZ•grave-reclaim_<add_<z>_<mul_0.5_<cos_<rad>>>>>
+    <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•destinationY•grave-reclaim_<add_<y>_0.3>> <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveTicks•grave-reclaim_<load_enigma•death•record•<cid>•<load_<cid>enigma•death•latestId=none>•graveTicks=0>>
+  poke:
+  - target: <par_2>
+    pars: enigma•magic•graveV2Acquire, <cid>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•op•grave-reclaim=0>, <zdo>, <load_<cid>enigma•death•latestId=none>, <load_enigma•death•record•<cid>•<load_<cid>enigma•death•latestId=none>•graveTicks=0>
+  - self: true
+    delay: 0.3
+    pars: enigma•magic•graveV2Unaccepted, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•op•grave-reclaim=0>
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 2
+    '2': string, <color=white>Calling your latest grave.</color><enigma•commandHud•upper>
+    '3': int, 0
+  spawn:
+  - prefab: vfx_Place_bed
+  - prefab: sfx_haldor_yea
+- prefab: Player
+  type: poke, enigma•magic•graveStartLegacyMDCCCLXXIV
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<cid>'' != ''v•'' AND
+    ''v•<cid>'' != ''v•0'' AND ''v•<cid>'' = ''v•<long_playerID>'' AND <owner> != 0 AND ''v•<pid>'' != ''v•'' AND (''v•<pchar>'' = ''v•<zdo>'' OR (''<pid>''
+    = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''v•<load_<cid>enigma•online•actor=none>'' = ''v•<zdo>'' AND ''v•<load_<cid>enigma•death•liveActor=none>''
+    = ''v•<zdo>'' AND ''v•<load_<cid>enigma•journey•connection=none>'' != ''v•none'' AND ''v•<load_<cid>enigma•death•liveId=none>'' != ''v•none'' AND <int_dead>
+    = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armed=off>''
+    = ''v•<load_<cid>enigma•journey•connection=none>|<load_<cid>enigma•death•liveId=none>|<owner>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2ChatAt=-1>''
+    = ''v•<par_1>'' AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•balance•grave-reclaim=0> > 0 AND (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>''
+    = ''v•idle'' OR ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>'' = ''v•done'' OR (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>''
+    = ''v•probe'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•arm•grave-reclaim=0>'' != ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armSequence=0>'')
+    OR (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>'' != ''v•native'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>''
+    != ''v•held'' AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•until•grave-reclaim=0> < <realtime>)) AND ''v•<load_<cid>enigma•death•latestId=none>''
+    != ''v•none'' AND <load_enigma•death•record•<cid>•<load_<cid>enigma•death•latestId=none>•graveTicks=0> > 0 AND <load_enigma•death•record•<cid>•<load_<cid>enigma•death•latestId=none>•counted=0>
+    = 1 AND NOT (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2RoutedMDCCCLXXIV=-1>'' = ''v•<par_1>'')'
+  poke:
+  - prefab: Player_tombstone
+    maxDistance: 30000
+    maxHeight: 30000
+    filters:
+    - long, owner, <cid>
+    - long, timeOfDeath, <load_enigma•death•record•<cid>•<load_<cid>enigma•death•latestId=none>•graveTicks=0>
+    limit: 2
+    random: false
+    pars: enigma•magic•graveLegacyFound3711, start, <zdo>, <par1>, <pokecount_1>
+  - self: <ne_<pokecount_1=0>_1>
+    pars: enigma•magic•graveStartLegacyMiss3711, <par1>
+- prefab: Player
+  type: poke, enigma•magic•graveStartLegacyMiss3711
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<cid>'' != ''v•'' AND
+    ''v•<cid>'' != ''v•0'' AND ''v•<cid>'' = ''v•<long_playerID>'' AND <owner> != 0 AND ''v•<pid>'' != ''v•'' AND (''v•<pchar>'' = ''v•<zdo>'' OR (''<pid>''
+    = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''v•<load_<cid>enigma•online•actor=none>'' = ''v•<zdo>'' AND ''v•<load_<cid>enigma•death•liveActor=none>''
+    = ''v•<zdo>'' AND ''v•<load_<cid>enigma•journey•connection=none>'' != ''v•none'' AND ''v•<load_<cid>enigma•death•liveId=none>'' != ''v•none'' AND <int_dead>
+    = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armed=off>''
+    = ''v•<load_<cid>enigma•journey•connection=none>|<load_<cid>enigma•death•liveId=none>|<owner>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2ChatAt=-1>''
+    = ''v•<par_1>'' AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•balance•grave-reclaim=0> > 0 AND (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>''
+    = ''v•idle'' OR ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>'' = ''v•done'' OR (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>''
+    = ''v•probe'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•arm•grave-reclaim=0>'' != ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armSequence=0>'')
+    OR (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>'' != ''v•native'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>''
+    != ''v•held'' AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•until•grave-reclaim=0> < <realtime>)) AND ''v•<load_<cid>enigma•death•latestId=none>''
+    != ''v•none'' AND <load_enigma•death•record•<cid>•<load_<cid>enigma•death•latestId=none>•graveTicks=0> > 0 AND <load_enigma•death•record•<cid>•<load_<cid>enigma•death•latestId=none>•counted=0>
+    = 1 AND NOT (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2RoutedMDCCCLXXIV=-1>'' = ''v•<par_1>'')'
+  fallback: true
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, No matching grave found.
+    '3': int, 0
+- prefab: Player_tombstone
+  type: poke, enigma•magic•graveProbeMDCCCLXXIV
+  condition: '''v•<par_1>'' = ''v•start'' AND ''v•<long_owner>'' = ''v•<par_2>'' AND <long_owner> != 0 AND <long_timeOfDeath> > 0 AND ''v•<par_5>'' = ''v•<long_timeOfDeath>'' AND ''v•<load_<par_2>enigma•death•latestId=none>'' = ''v•<par_6>''
+    AND ''v•<load_enigma•death•record•<par_2>•<par_6>•graveTicks=0>'' = ''v•<par_5>'''
+  poke:
+  - target: <par_3>
+    pars: enigma•magic•graveStartKnownMDCCCLXXIV, <par_4>, <zdo>
+- prefab: Player
+  type: say, reclaim
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<cid>'' != ''v•'' AND ''v•<cid>'' != ''v•0'' AND ''v•<cid>'' = ''v•<long_playerID>'' AND <owner> !=
+    0 AND ''v•<pid>'' != ''v•'' AND (''v•<pchar>'' = ''v•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''v•<load_<cid>enigma•online•actor=none>'' = ''v•<zdo>'' AND ''v•<load_<cid>enigma•death•liveActor=none>''
+    = ''v•<zdo>'' AND ''v•<load_<cid>enigma•journey•connection=none>'' != ''v•none'' AND ''v•<load_<cid>enigma•death•liveId=none>'' != ''v•none'' AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND
+    ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armed=off>'' = ''v•<load_<cid>enigma•journey•connection=none>|<load_<cid>enigma•death•liveId=none>|<owner>'' AND ''v•<par>'' = ''v•reclaim'' AND (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=0>''
+    = ''v•native'' OR ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=0>'' = ''v•held'') AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2ChatAt=-1> < <realtime>'
+  exec: <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2ChatAt_<realtime>>
+  poke:
+  - target: <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•target•grave-reclaim=0:0>
+    pars: enigma•magic•graveProbeMDCCCLXXIV, resume, <cid>, <zdo>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2ChatAt=-2>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveTicks•grave-reclaim=0>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•op•grave-reclaim=0>
+  - self: <ne_<sublong_<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2RoutedMDCCCLXXIV=-1>_<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2ChatAt=-2>>_0>
+    delay: 0.02
+    pars: enigma•magic•graveResumeLegacyMDCCCLXXIV, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2ChatAt=-2>
+- prefab: Player
+  type: poke, enigma•magic•graveResumeKnownMDCCCLXXIV
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<cid>'' != ''v•'' AND ''v•<cid>'' != ''v•0'' AND ''v•<cid>'' = ''v•<long_playerID>'' AND <owner> !=
+    0 AND ''v•<pid>'' != ''v•'' AND (''v•<pchar>'' = ''v•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''v•<load_<cid>enigma•online•actor=none>'' = ''v•<zdo>'' AND ''v•<load_<cid>enigma•death•liveActor=none>''
+    = ''v•<zdo>'' AND ''v•<load_<cid>enigma•journey•connection=none>'' != ''v•none'' AND ''v•<load_<cid>enigma•death•liveId=none>'' != ''v•none'' AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND
+    ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armed=off>'' = ''v•<load_<cid>enigma•journey•connection=none>|<load_<cid>enigma•death•liveId=none>|<owner>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2ChatAt=-1>''
+    = ''v•<par_1>'' AND (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=0>'' = ''v•native'' OR ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=0>'' = ''v•held'')
+    AND NOT (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2RoutedMDCCCLXXIV=-1>'' = ''v•<par_1>'')'
+  exec: <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2RoutedMDCCCLXXIV_<par_1>>
+  poke:
+  - target: <par_2>
+    pars: enigma•magic•graveV2Resume, <cid>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•op•grave-reclaim=0>
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, Your grave transfer is still being checked.
+    '3': int, 0
+- prefab: Player
+  type: poke, enigma•magic•graveResumeLegacyMDCCCLXXIV
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<cid>'' != ''v•'' AND
+    ''v•<cid>'' != ''v•0'' AND ''v•<cid>'' = ''v•<long_playerID>'' AND <owner> != 0 AND ''v•<pid>'' != ''v•'' AND (''v•<pchar>'' = ''v•<zdo>'' OR (''<pid>''
+    = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''v•<load_<cid>enigma•online•actor=none>'' = ''v•<zdo>'' AND ''v•<load_<cid>enigma•death•liveActor=none>''
+    = ''v•<zdo>'' AND ''v•<load_<cid>enigma•journey•connection=none>'' != ''v•none'' AND ''v•<load_<cid>enigma•death•liveId=none>'' != ''v•none'' AND <int_dead>
+    = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armed=off>''
+    = ''v•<load_<cid>enigma•journey•connection=none>|<load_<cid>enigma•death•liveId=none>|<owner>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2ChatAt=-1>''
+    = ''v•<par_1>'' AND (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=0>'' = ''v•native'' OR ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=0>''
+    = ''v•held'') AND NOT (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2RoutedMDCCCLXXIV=-1>'' = ''v•<par_1>'')'
+  poke:
+  - prefab: Player_tombstone
+    maxDistance: 30000
+    maxHeight: 30000
+    filters:
+    - long, owner, <cid>
+    - long, enigma•magic•graveV2Cid, <cid>
+    - long, enigma•magic•graveV2Nonce, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•op•grave-reclaim=0>
+    - long, timeOfDeath, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveTicks•grave-reclaim=0>
+    limit: 2
+    random: false
+    pars: enigma•magic•graveLegacyFound3711, resume, <zdo>, <par1>, <pokecount_1>
+  - self: <ne_<pokecount_1=0>_1>
+    pars: enigma•magic•graveResumeLegacyMiss3711, <par1>
+- prefab: Player
+  type: poke, enigma•magic•graveResumeLegacyMiss3711
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<cid>'' != ''v•'' AND
+    ''v•<cid>'' != ''v•0'' AND ''v•<cid>'' = ''v•<long_playerID>'' AND <owner> != 0 AND ''v•<pid>'' != ''v•'' AND (''v•<pchar>'' = ''v•<zdo>'' OR (''<pid>''
+    = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''v•<load_<cid>enigma•online•actor=none>'' = ''v•<zdo>'' AND ''v•<load_<cid>enigma•death•liveActor=none>''
+    = ''v•<zdo>'' AND ''v•<load_<cid>enigma•journey•connection=none>'' != ''v•none'' AND ''v•<load_<cid>enigma•death•liveId=none>'' != ''v•none'' AND <int_dead>
+    = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armed=off>''
+    = ''v•<load_<cid>enigma•journey•connection=none>|<load_<cid>enigma•death•liveId=none>|<owner>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2ChatAt=-1>''
+    = ''v•<par_1>'' AND (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=0>'' = ''v•native'' OR ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=0>''
+    = ''v•held'') AND NOT (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2RoutedMDCCCLXXIV=-1>'' = ''v•<par_1>'')'
+  fallback: true
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, No matching grave found.
+    '3': int, 0
+- prefab: Player_tombstone
+  type: poke, enigma•magic•graveProbeMDCCCLXXIV
+  condition: '''v•<par_1>'' = ''v•resume'' AND ''v•<long_owner>'' = ''v•<par_2>'' AND <long_owner> != 0 AND <long_timeOfDeath> > 0 AND ''v•<par_5>'' = ''v•<long_timeOfDeath>'' AND ''v•<long_enigma•magic•graveV2Cid>'' = ''v•<par_2>'' AND
+    ''v•<long_enigma•magic•graveV2Nonce>'' = ''v•<par_6>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•op•grave-reclaim=0>'' = ''v•<par_6>'''
+  poke:
+  - target: <par_3>
+    pars: enigma•magic•graveResumeKnownMDCCCLXXIV, <par_4>, <zdo>
+- prefab: Player_tombstone
+  type: poke, enigma•magic•graveV2Acquire
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND <par_2> > 0 AND <par_2> = <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•op•grave-reclaim=0>
+    AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•actor•grave-reclaim=none>'' = ''v•<par_3>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•source•grave-reclaim=0>''
+    = ''v•<par_4>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•phase•grave-reclaim=0>'' = ''v•probe'' AND ''v•<par_1>'' = ''v•<long_owner>'' AND ''v•<par_5>''
+    = ''v•<long_timeOfDeath>'' AND ''v•<par_5>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•graveTicks•grave-reclaim=0>'' AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•balance•grave-reclaim=0>
+    > 0 AND ''v•<load_<par_1>enigma•death•latestId=none>'' = ''v•<par_4>'' AND <int_InUse> = 0 AND <int_enigma•graveWarden•movePending> = 0 AND <int_enigma•magic•graveV2Lock> = 0 AND
+    <len_<byte_items>> >= 8'
+  bannedFilter: isEmptyChest
+  exec: <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•phase•grave-reclaim_native> <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•target•grave-reclaim_<zdo>>
+    <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•originalTarget•grave-reclaim_<zdo>>
+  data: enigma•magic•graveV2Acquire
+  injectData: true
+  triggerRules: false
+  owner: server
+  poke:
+  - self: true
+    delay: 0.1
+    pars: enigma•magic•graveV2Move, <par_1>, <par_2>
+  - self: true
+    delay: 0.5
+    pars: enigma•magic•graveV2Verify, <par_1>, <par_2>
+  - self: true
+    delay: 1.0
+    pars: enigma•magic•graveV2Verify, <par_1>, <par_2>
+  - self: true
+    delay: 3.0
+    pars: enigma•magic•graveV2Deadline, <par_1>, <par_2>
+- name: enigma•magic•graveV2Acquire
+  ints:
+  - enigma•magic•graveV2Lock, 1
+  - enigma•magic•graveV2Stage, 1
+  - enigma•graveWarden•movePending, 0
+  - enigma•recall•routingPending, 0
+  - enigma•recall•routeFailed, <max_<int_enigma•recall•routingPending>_<int_enigma•recall•routeFailed>>
+  longs:
+  - enigma•magic•graveV2Cid, <par_1>
+  - enigma•magic•graveV2Nonce, <par_2>
+  - enigma•graveWarden•moveEpoch, <addlong_<long_enigma•graveWarden•moveEpoch>_1>
+  strings:
+  - enigma•magic•graveV2OriginalId, <zdo>
+  bytes:
+  - ewp_enigma•magic•graveV2Snapshot, <byte_items>
+- prefab: Player_tombstone
+  type: poke, enigma•magic•graveV2Resume
+  condition: '''v•<par_1>'' = ''v•<long_enigma•magic•graveV2Cid>'' AND ''v•<par_2>'' = ''v•<long_enigma•magic•graveV2Nonce>'' AND ''v•<par_2>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•op•grave-reclaim=0>''
+    AND ''v•<par_1>'' = ''v•<long_owner>'' AND ''v•<long_timeOfDeath>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•graveTicks•grave-reclaim=0>'' AND (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•phase•grave-reclaim=0>''
+    = ''v•native'' OR ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•phase•grave-reclaim=0>'' = ''v•held'') AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•balance•grave-reclaim=0>
+    > 0'
+  exec: <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•target•grave-reclaim_<zdo>>
+  poke:
+  - self: true
+    pars: enigma•magic•graveV2Move, <par_1>, <par_2>
+  - self: true
+    delay: 0.5
+    pars: enigma•magic•graveV2Verify, <par_1>, <par_2>
+  - self: true
+    delay: 1.0
+    pars: enigma•magic•graveV2Verify, <par_1>, <par_2>
+  - self: true
+    delay: 3
+    pars: enigma•magic•graveV2Deadline, <par_1>, <par_2>
+  - target: <load_<par_1>enigma•online•actor=none>
+    delay: 0.2
+    pars: enigma•magic•graveV2Uncertain, <par_1>, <par_2>
+- prefab: Player_tombstone
+  type: poke, enigma•magic•graveV2Move
+  condition: '''v•<par_1>'' = ''v•<long_enigma•magic•graveV2Cid>'' AND ''v•<par_2>'' = ''v•<long_enigma•magic•graveV2Nonce>'' AND ''v•<par_2>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•op•grave-reclaim=0>''
+    AND ''v•<par_1>'' = ''v•<long_owner>'' AND ''v•<long_timeOfDeath>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•graveTicks•grave-reclaim=0>'' AND (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•phase•grave-reclaim=0>''
+    = ''v•native'' OR ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•phase•grave-reclaim=0>'' = ''v•held'') AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•balance•grave-reclaim=0>
+    > 0 AND <int_enigma•magic•graveV2Lock> = 1 AND <int_ewp_server_owned> = 1 AND <owner> != 0 AND <int_enigma•magic•graveV2Stage> = 1 AND <int_InUse> = 0 AND ''v•<load_<par_1>enigma•online•actor=none>''
+    = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•actor•grave-reclaim=0>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•armed=off>''
+    = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•life•grave-reclaim=0>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•armSequence=0>''
+    = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•arm•grave-reclaim=0>'''
+  filters:
+  - bytes, items, <byte_ewp_enigma•magic•graveV2Snapshot>
+  bannedFilter: isEmptyChest
+  exec: <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•target•grave-reclaim_<zdo>>
+  data: enigma•magic•graveV2Moved
+  injectData: true
+  triggerRules: false
+  owner: '0'
+- name: enigma•magic•graveV2Moved
+  position: <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•destinationX•grave-reclaim=0>,<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•destinationZ•grave-reclaim=0>,<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•destinationY•grave-reclaim=0>
+  ints:
+  - enigma•magic•graveV2Stage, 2
+  vecs:
+  - vel, 0,0,0
+  - spawnpoint, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•destinationX•grave-reclaim=0>,<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•destinationZ•grave-reclaim=0>,<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•destinationY•grave-reclaim=0>
+- prefab: Player_tombstone
+  type: poke, enigma•magic•graveV2Verify
+  condition: '''v•<par_1>'' = ''v•<long_enigma•magic•graveV2Cid>'' AND ''v•<par_2>'' = ''v•<long_enigma•magic•graveV2Nonce>'' AND ''v•<par_2>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•op•grave-reclaim=0>''
+    AND ''v•<par_1>'' = ''v•<long_owner>'' AND ''v•<long_timeOfDeath>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•graveTicks•grave-reclaim=0>'' AND
+    (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•phase•grave-reclaim=0>'' = ''v•native'' OR ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•phase•grave-reclaim=0>''
+    = ''v•held'') AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•balance•grave-reclaim=0> > 0 AND <int_enigma•magic•graveV2Stage> = 2 AND <abs_<sub_<x>_<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•destinationX•grave-reclaim=0>>>
+    <= 1.5 AND <abs_<sub_<z>_<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•destinationZ•grave-reclaim=0>>> <= 1.5 AND <abs_<sub_<y>_<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•destinationY•grave-reclaim=0>>>
+    <= 2'
+  filters:
+  - bytes, items, <byte_ewp_enigma•magic•graveV2Snapshot>
+  - vec, spawnpoint, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•destinationX•grave-reclaim=0>,<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•destinationZ•grave-reclaim=0>,<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•destinationY•grave-reclaim=0>
+  bannedFilter: isEmptyChest
+  data: int, enigma•magic•graveV2Stage, 4
+  injectData: true
+  triggerRules: false
+- prefab: Player_tombstone
+  type: poke, enigma•magic•graveV2Verify
+  condition: '''v•<par_1>'' = ''v•<long_enigma•magic•graveV2Cid>'' AND ''v•<par_2>'' = ''v•<long_enigma•magic•graveV2Nonce>'' AND ''v•<par_2>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•op•grave-reclaim=0>'' AND
+    ''v•<par_1>'' = ''v•<long_owner>'' AND ''v•<long_timeOfDeath>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•graveTicks•grave-reclaim=0>'' AND (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•phase•grave-reclaim=0>''
+    = ''v•native'' OR ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•phase•grave-reclaim=0>'' = ''v•held'') AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•balance•grave-reclaim=0> > 0 AND <int_enigma•magic•graveV2Stage>
+    = 4 AND (''v•<string_enigma•magic•graveV2OriginalId>'' = ''v•<zdo>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•originalTarget•grave-reclaim=0:0>'' = ''v•<zdo>'')'
+  exec: <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•target•grave-reclaim_<zdo>> <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•arrived•grave-reclaim_<zdo>> <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•phase•grave-reclaim_done>
+    <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•balance•grave-reclaim_<sublong_<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•balance•grave-reclaim=0>_1>>
+  data: enigma•magic•graveV2Delivered
+  injectData: true
+  triggerRules: false
+  owner: '0'
+  poke:
+  - target: <load_<par_1>enigma•online•actor=none>
+    pars: enigma•magic•graveV2Notice, <par_1>, <par_2>
+  spawn:
+  - prefab: vfx_Potion_health_medium
+    triggerRules: false
+- prefab: Player_tombstone
+  type: poke, enigma•magic•graveV2Verify
+  condition: '''v•<par_1>'' = ''v•<long_enigma•magic•graveV2Cid>'' AND ''v•<par_2>'' = ''v•<long_enigma•magic•graveV2Nonce>'' AND ''v•<par_2>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•op•grave-reclaim=0>'' AND
+    ''v•<par_1>'' = ''v•<long_owner>'' AND ''v•<long_timeOfDeath>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•graveTicks•grave-reclaim=0>'' AND (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•phase•grave-reclaim=0>''
+    = ''v•native'' OR ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•phase•grave-reclaim=0>'' = ''v•held'') AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•balance•grave-reclaim=0> > 0 AND <int_enigma•magic•graveV2Stage>
+    = 4 AND <abs_<sub_<x>_<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•destinationX•grave-reclaim=0>>> <= 1.5 AND <abs_<sub_<z>_<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•destinationZ•grave-reclaim=0>>>
+    <= 1.5 AND <abs_<sub_<y>_<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•destinationY•grave-reclaim=0>>> <= 2 AND NOT (''v•<string_enigma•magic•graveV2OriginalId>'' = ''v•<zdo>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•originalTarget•grave-reclaim=0:0>''
+    = ''v•<zdo>'')'
+  filters:
+  - bytes, items, <byte_ewp_enigma•magic•graveV2Snapshot>
+  - vec, spawnpoint, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•destinationX•grave-reclaim=0>,<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•destinationZ•grave-reclaim=0>,<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•destinationY•grave-reclaim=0>
+  bannedFilter: isEmptyChest
+  exec: <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•target•grave-reclaim_<zdo>> <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•arrived•grave-reclaim_<zdo>> <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•phase•grave-reclaim_done>
+    <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•balance•grave-reclaim_<sublong_<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•balance•grave-reclaim=0>_1>>
+  data: enigma•magic•graveV2Delivered
+  injectData: true
+  triggerRules: false
+  owner: '0'
+  poke:
+  - target: <load_<par_1>enigma•online•actor=none>
+    pars: enigma•magic•graveV2Notice, <par_1>, <par_2>
+  spawn:
+  - prefab: vfx_Potion_health_medium
+    triggerRules: false
+- name: enigma•magic•graveV2Delivered
+  ints:
+  - enigma•magic•graveV2Lock, 0
+  - enigma•magic•graveV2Stage, 3
+  - enigma•magic•graveV2Handled, 1
+  - enigma•graveWarden•movePending, 0
+  - enigma•recall•routingPending, 0
+- prefab: Player_tombstone
+  type: poke, enigma•magic•graveV2Deadline
+  condition: <par_1> = <long_enigma•magic•graveV2Cid> AND <par_2> = <long_enigma•magic•graveV2Nonce> AND <int_enigma•magic•graveV2Lock> = 1 AND <int_enigma•magic•graveV2Stage> = 1
+  exec:
+  - function: <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•phase•grave-reclaim_done>
+    condition: <par_2> = <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•op•grave-reclaim=0>
+  data: enigma•magic•graveV2Abort
+  injectData: true
+  triggerRules: false
+  owner: '0'
+  poke:
+  - self: true
+    parameter: enigma•recall•indexFailedExterior
+    delay: 0.05
+  - target: <load_<par_1>enigma•online•actor=none>
+    pars: enigma•magic•graveV2NoMove, <par_1>, <par_2>
+- name: enigma•magic•graveV2Abort
+  ints:
+  - enigma•magic•graveV2Lock, 0
+  - enigma•magic•graveV2Stage, 0
+- prefab: Player_tombstone
+  type: poke, enigma•magic•graveV2Deadline
+  condition: <par_1> = <long_enigma•magic•graveV2Cid> AND <par_2> = <long_enigma•magic•graveV2Nonce> AND <int_enigma•magic•graveV2Lock> = 1 AND (<int_enigma•magic•graveV2Stage> = 2 OR
+    <int_enigma•magic•graveV2Stage> = 4)
+  exec:
+  - function: <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•phase•grave-reclaim_held>
+    condition: <par_2> = <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•op•grave-reclaim=0>
+  data: enigma•magic•graveV2Uncertain
+  injectData: true
+  triggerRules: false
+  owner: '0'
+  poke:
+  - target: <load_<par_1>enigma•online•actor=none>
+    pars: enigma•magic•graveV2Uncertain, <par_1>, <par_2>
+- name: enigma•magic•graveV2Uncertain
+  ints:
+  - enigma•magic•graveV2Lock, 0
+  - enigma•magic•graveV2Handled, 1
+- prefab: Player
+  type: poke, enigma•magic•graveV2Notice
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<cid>'' != ''v•'' AND ''v•<cid>'' != ''v•0''
+    AND ''v•<cid>'' = ''v•<long_playerID>'' AND <owner> != 0 AND ''v•<pid>'' != ''v•'' AND (''v•<pchar>'' = ''v•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''v•<load_<cid>enigma•online•actor=none>'' = ''v•<zdo>'' AND
+    ''v•<load_<cid>enigma•death•liveActor=none>'' = ''v•<zdo>'' AND ''v•<load_<cid>enigma•journey•connection=none>'' != ''v•none'' AND ''v•<load_<cid>enigma•death•liveId=none>'' != ''v•none''
+    AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''v•<par_1>'' = ''v•<cid>'' AND <par_2> = <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•op•grave-reclaim=0> AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=0>''
+    = ''v•done'''
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 2
+    '2': string, <color=white>Your grave arrived for one charge.</color><enigma•commandHud•upper>
+    '3': int, 0
+- prefab: Player
+  type: poke, enigma•magic•graveV2NoMove
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<cid>'' != ''v•'' AND ''v•<cid>'' != ''v•0''
+    AND ''v•<cid>'' = ''v•<long_playerID>'' AND <owner> != 0 AND ''v•<pid>'' != ''v•'' AND (''v•<pchar>'' = ''v•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''v•<load_<cid>enigma•online•actor=none>'' = ''v•<zdo>'' AND
+    ''v•<load_<cid>enigma•death•liveActor=none>'' = ''v•<zdo>'' AND ''v•<load_<cid>enigma•journey•connection=none>'' != ''v•none'' AND ''v•<load_<cid>enigma•death•liveId=none>'' != ''v•none''
+    AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''v•<par_1>'' = ''v•<cid>'' AND <par_2> = <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•op•grave-reclaim=0> AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=0>''
+    = ''v•done'''
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, Close your grave and retry without spending a charge.
+    '3': int, 0
+- prefab: Player
+  type: poke, enigma•magic•graveV2Uncertain
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<cid>'' != ''v•'' AND ''v•<cid>'' != ''v•0''
+    AND ''v•<cid>'' = ''v•<long_playerID>'' AND <owner> != 0 AND ''v•<pid>'' != ''v•'' AND (''v•<pchar>'' = ''v•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''v•<load_<cid>enigma•online•actor=none>'' = ''v•<zdo>'' AND
+    ''v•<load_<cid>enigma•death•liveActor=none>'' = ''v•<zdo>'' AND ''v•<load_<cid>enigma•journey•connection=none>'' != ''v•none'' AND ''v•<load_<cid>enigma•death•liveId=none>'' != ''v•none''
+    AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''v•<par_1>'' = ''v•<cid>'' AND <par_2> = <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•op•grave-reclaim=0> AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=0>''
+    = ''v•held'''
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, One charge is on hold until you check with /say reclaim.
+    '3': int, 0
+- prefab: Player
+  type: poke, enigma•magic•graveV2Unaccepted
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<cid>'' != ''v•'' AND ''v•<cid>'' != ''v•0''
+    AND ''v•<cid>'' = ''v•<long_playerID>'' AND <owner> != 0 AND ''v•<pid>'' != ''v•'' AND (''v•<pchar>'' = ''v•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''v•<load_<cid>enigma•online•actor=none>'' = ''v•<zdo>'' AND
+    ''v•<load_<cid>enigma•death•liveActor=none>'' = ''v•<zdo>'' AND ''v•<load_<cid>enigma•journey•connection=none>'' != ''v•none'' AND ''v•<load_<cid>enigma•death•liveId=none>'' != ''v•none''
+    AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=0>'' = ''v•probe'' AND <par_1> = <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•op•grave-reclaim=0>'
+  exec: <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim_done>
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, No charge used; check that your grave is closed and still holds items.
+    '3': int, 0
+- prefab: Player
+  type: say, reclaim
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<cid>'' != ''v•'' AND ''v•<cid>'' != ''v•0'' AND ''v•<cid>'' = ''v•<long_playerID>''
+    AND <owner> != 0 AND ''v•<pid>'' != ''v•'' AND (''v•<pchar>'' = ''v•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''v•<load_<cid>enigma•online•actor=none>'' = ''v•<zdo>'' AND ''v•<load_<cid>enigma•death•liveActor=none>''
+    = ''v•<zdo>'' AND ''v•<load_<cid>enigma•journey•connection=none>'' != ''v•none'' AND ''v•<load_<cid>enigma•death•liveId=none>'' != ''v•none'' AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>>
+    > 0 AND ''v•<par>'' = ''v•reclaim'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armed=off>'' != ''v•<load_<cid>enigma•journey•connection=none>|<load_<cid>enigma•death•liveId=none>|<owner>'''
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, Roar to arm magic first.
+    '3': int, 0
+  fallback: true
+- prefab: Player
+  type: say, reclaim
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<cid>'' != ''v•'' AND ''v•<cid>'' != ''v•0'' AND ''v•<cid>'' = ''v•<long_playerID>''
+    AND <owner> != 0 AND ''v•<pid>'' != ''v•'' AND (''v•<pchar>'' = ''v•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''v•<load_<cid>enigma•online•actor=none>'' = ''v•<zdo>'' AND ''v•<load_<cid>enigma•death•liveActor=none>''
+    = ''v•<zdo>'' AND ''v•<load_<cid>enigma•journey•connection=none>'' != ''v•none'' AND ''v•<load_<cid>enigma•death•liveId=none>'' != ''v•none'' AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>>
+    > 0 AND ''v•<par>'' = ''v•reclaim'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armed=off>'' = ''v•<load_<cid>enigma•journey•connection=none>|<load_<cid>enigma•death•liveId=none>|<owner>''
+    AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2ChatAt=-1> >= <realtime>'
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, Try Reclaim again in <addlong_<sublong_<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2ChatAt=-1>_<realtime>>_1> s.
+    '3': int, 0
+  fallback: true
+- prefab: Player
+  type: say, reclaim
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<cid>'' != ''v•'' AND ''v•<cid>'' != ''v•0'' AND ''v•<cid>'' = ''v•<long_playerID>''
+    AND <owner> != 0 AND ''v•<pid>'' != ''v•'' AND (''v•<pchar>'' = ''v•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''v•<load_<cid>enigma•online•actor=none>'' = ''v•<zdo>'' AND ''v•<load_<cid>enigma•death•liveActor=none>''
+    = ''v•<zdo>'' AND ''v•<load_<cid>enigma•journey•connection=none>'' != ''v•none'' AND ''v•<load_<cid>enigma•death•liveId=none>'' != ''v•none'' AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>>
+    > 0 AND ''v•<par>'' = ''v•reclaim'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armed=off>'' = ''v•<load_<cid>enigma•journey•connection=none>|<load_<cid>enigma•death•liveId=none>|<owner>''
+    AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2ChatAt=-1> < <realtime> AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•balance•grave-reclaim=0> <= 0'
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, No Grave Reclaim charges saved.
+    '3': int, 0
+  fallback: true
+- prefab: Player
+  type: say, reclaim
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<cid>'' != ''v•'' AND ''v•<cid>'' != ''v•0'' AND ''v•<cid>'' = ''v•<long_playerID>''
+    AND <owner> != 0 AND ''v•<pid>'' != ''v•'' AND (''v•<pchar>'' = ''v•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''v•<load_<cid>enigma•online•actor=none>'' = ''v•<zdo>'' AND ''v•<load_<cid>enigma•death•liveActor=none>''
+    = ''v•<zdo>'' AND ''v•<load_<cid>enigma•journey•connection=none>'' != ''v•none'' AND ''v•<load_<cid>enigma•death•liveId=none>'' != ''v•none'' AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>>
+    > 0 AND ''v•<par>'' = ''v•reclaim'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armed=off>'' = ''v•<load_<cid>enigma•journey•connection=none>|<load_<cid>enigma•death•liveId=none>|<owner>''
+    AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2ChatAt=-1> < <realtime> AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•balance•grave-reclaim=0> > 0 AND NOT (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>''
+    = ''v•idle'' OR ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>'' = ''v•done'' OR (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>''
+    = ''v•probe'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•arm•grave-reclaim=0>'' != ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armSequence=0>'') OR (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>''
+    != ''v•native'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>'' != ''v•held'' AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•until•grave-reclaim=0>
+    < <realtime>))'
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, Your earlier Reclaim is still pending.
+    '3': int, 0
+  fallback: true
+- prefab: Player
+  type: say, reclaim
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<cid>'' != ''v•'' AND ''v•<cid>'' != ''v•0'' AND ''v•<cid>'' = ''v•<long_playerID>''
+    AND <owner> != 0 AND ''v•<pid>'' != ''v•'' AND (''v•<pchar>'' = ''v•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''v•<load_<cid>enigma•online•actor=none>'' = ''v•<zdo>'' AND ''v•<load_<cid>enigma•death•liveActor=none>''
+    = ''v•<zdo>'' AND ''v•<load_<cid>enigma•journey•connection=none>'' != ''v•none'' AND ''v•<load_<cid>enigma•death•liveId=none>'' != ''v•none'' AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>>
+    > 0 AND ''v•<par>'' = ''v•reclaim'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armed=off>'' = ''v•<load_<cid>enigma•journey•connection=none>|<load_<cid>enigma•death•liveId=none>|<owner>''
+    AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•graveV2ChatAt=-1> < <realtime> AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•balance•grave-reclaim=0> > 0 AND (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>''
+    = ''v•idle'' OR ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>'' = ''v•done'' OR (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>''
+    = ''v•probe'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•arm•grave-reclaim=0>'' != ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armSequence=0>'') OR (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>''
+    != ''v•native'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•grave-reclaim=idle>'' != ''v•held'' AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•until•grave-reclaim=0>
+    < <realtime>))'
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, No grave is available for Reclaim.
+    '3': int, 0
+  fallback: true
+
+# Legacy ID recovery searches once, then uses the same exact-target custody path.
+- prefab: Player_tombstone
+  type: poke, enigma•magic•graveLegacyFound3711 start * * 1
+  poke:
+  - target: <par2>
+    pars: enigma•magic•graveStartKnownMDCCCLXXIV, <par3>, <zdo>
+- prefab: Player_tombstone
+  type: poke, enigma•magic•graveLegacyFound3711 resume * * 1
+  poke:
+  - target: <par2>
+    pars: enigma•magic•graveResumeKnownMDCCCLXXIV, <par3>, <zdo>

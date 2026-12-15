@@ -1,0 +1,305 @@
+- prefab: VikingShip,VikingShip_Ashlands
+  type: poke, enigma•swapTrade•uprightShip
+  filter: int, isDvergrTradership, 1
+  data: enigma•swapTrade•upright
+  injectData: false
+  bannedFilter: int, enigma•tradeShipRed2•identityStable, 1
+- prefab: NpcTalk
+  condition: (('v•<string_enigma•boat21•ship>' = 'v•') AND <int_enigma•boat•master> = 0)
+  type: change, $inWater 1
+  filter: int, $inWater, 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•dvergr•boatForcedOff, 1
+  - int, landmark•bank•fixedTeller, 1
+  poke:
+  - prefab: VikingShip,Karve,Raft,VikingShip_Ashlands
+    random: false
+    limit: 1
+    parameter: returnToShip <zdo>
+    maxDistance: 20
+    maxHeight: 30
+    bannedFilters:
+    - int, e21boatPhase, 1
+    - int, e21raftPhase, 1
+    - int, boat339b•custody, 1
+    - int, ewp_boat339b•stage, 1;3
+    - int, ewp_boat339b•stage, 10;11
+- prefab: NpcTalk
+  condition: (('v•<string_enigma•boat21•ship>' != 'v•') AND <int_enigma•boat•master> = 0)
+  type: change, $inWater 1
+  filter: int, $inWater, 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•dvergr•boatForcedOff, 1
+  - int, landmark•bank•fixedTeller, 1
+  poke:
+  - prefab: VikingShip,Karve,Raft,VikingShip_Ashlands
+    filter: string, enigma•boat21•ship, <string_enigma•boat21•ship>
+    random: false
+    limit: 1
+    parameter: returnToShip <zdo>
+    maxDistance: 20
+    maxHeight: 30
+    bannedFilters:
+    - int, e21boatPhase, 1
+    - int, e21raftPhase, 1
+    - int, boat339b•custody, 1
+    - int, ewp_boat339b•stage, 1;3
+    - int, ewp_boat339b•stage, 10;11
+- prefab: VikingShip,Karve,Raft,VikingShip_Ashlands
+  type: poke, returnToShip
+  data: enigma•boat21•shipIdentity
+  injectData: true
+  poke:
+  - target: <par_1>
+    parameter: giveReturnPOSSwapTrader <vecx_<pos_0.6,0.6,0.3>> <vecz_<pos_0.6,0.6,0.3>> <vecy_<pos_0.6,0.6,0.3>> <string_enigma•boat21•ship=ship•<zdo>>
+  bannedFilters:
+  - int, e21boatPhase, 1
+  - int, e21raftPhase, 1
+  - int, boat339b•custody, 1
+  - int, ewp_boat339b•stage, 1;3
+  - int, ewp_boat339b•stage, 10;11
+- prefab: NpcTalk
+  condition: ('v•<par4>' != 'v•' AND ('v•<string_enigma•boat21•ship>' = 'v•' OR 'v•<par4>' = 'v•<string_enigma•boat21•ship>')) AND <int_enigma•boat•master> = 0
+  type: poke, giveReturnPOSSwapTrader
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, $inWater, 0
+  - int, enigma•dvergr•boatForcedOff, 1
+  - int, landmark•bank•fixedTeller, 1
+  data: enigma•boat21•automaticReturn
+  injectData: false
+- prefab: vfx_MeadSwimmer
+  type: create
+  filter: int, blockBoardingAttempt, 1
+  remove: true
+  removeDelay: 3
+- prefab: Player
+  condition: (('v•<trim_<par>>' = 'v•off')) AND ('v•<cid>' != 'v•' AND 'v•<cid>' != 'v•0' AND 'v•<cid>' = 'v•<long_playerID>' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND 'v•<connected>'
+    = 'v•0:0' AND <snap> > 30.5 AND <abs_<sub_<y>_<snap>>> <= 3)
+  type: say, off
+  cancel: true
+  weight: 1e+30
+  poke:
+  - prefab: NpcTalk
+    filter: int, enigma•boat•master, 0
+    bannedFilters:
+    - int, enigma•summer•ally, 1
+    - int, landmark•bank•fixedTeller, 1
+    random: false
+    maxDistance: 5
+    maxHeight: 6
+    limit: 1
+    pars: enigma•dvergr•boatOff, <zdo>, <x>, <z>, <add_0.5_<y>>, <cid>, <owner>, <pokecount_1=0>
+  - self: <eq_<pokecount_1=0>_0>
+    pars: enigma•boat21•noDvergr, <cid>, <owner>
+- prefab: NpcTalk
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, landmark•bank•fixedTeller, 1
+  condition: ('v•<par5>' != 'v•' AND 'v•<par5>' != 'v•0' AND 'v•<par6>' != 'v•0') AND <int_enigma•boat•master> = 0
+  type: poke, enigma•dvergr•boatOff
+  objectsLimit: 1;1
+  objects:
+  - prefab: Player
+    position: <par2>,<par3>,<sub_<par4>_0.5>
+    filters:
+    - long, playerID, <par5>
+    maxDistance: 0.2
+    maxHeight: 0.2
+  data: enigma•boat21•offPosition
+  injectData: false
+  poke:
+  - target: <par_1>
+    pars: enigma•dvergr•boatOffCommitted, <string_Humanoid.m_name>, <par5>, <par6>
+- prefab: Player
+  condition: '''v•<cid>'' != ''v•'' AND ''v•<cid>'' != ''v•0'' AND ''v•<cid>'' = ''v•<long_playerID>'' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND ''v•<cid>'' = ''v•<par2>'' AND ''v•<owner>'' = ''v•<par3>'''
+  type: poke, enigma•dvergr•boatOffCommitted
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.DvergrLikeBoats.DisembarkingRequested></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+- prefab: Player
+  condition: (('v•<trim_<par>>' = 'v•get on')) AND ('v•<cid>' != 'v•' AND 'v•<cid>' != 'v•0' AND 'v•<cid>' = 'v•<long_playerID>' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>>
+    > 0 AND <int_dead> = 0)
+  type: say, get on
+  cancel: true
+  weight: 1e+30
+  poke:
+  - prefab: NpcTalk
+    filter: int, enigma•boat•master, 0
+    bannedFilters:
+    - int, enigma•summer•ally, 1
+    - int, landmark•bank•fixedTeller, 1
+    random: false
+    maxDistance: 5
+    maxHeight: 6
+    limit: 1
+    pars: enigma•dvergr•boatOn, <zdo>, <cid>, <owner>
+  - self: <eq_<pokecount_1=0>_0>
+    pars: enigma•boat21•noDvergr, <cid>, <owner>
+- prefab: NpcTalk
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, landmark•bank•fixedTeller, 1
+  condition: ('v•<par2>' != 'v•' AND 'v•<par2>' != 'v•0' AND 'v•<par3>' != 'v•0') AND <int_enigma•boat•master> = 0
+  type: poke, enigma•dvergr•boatOn
+  poke:
+  - prefab: VikingShip,Karve,Raft,VikingShip_Ashlands
+    random: false
+    maxDistance: 20
+    maxHeight: 30
+    limit: 1
+    pars: enigma•dvergr•manualBoard, <zdo>, <par1>, <par2>, <par3>
+    bannedFilters:
+    - int, e21boatPhase, 1
+    - int, e21raftPhase, 1
+    - int, boat339b•custody, 1
+    - int, ewp_boat339b•stage, 1;3
+    - int, ewp_boat339b•stage, 10;11
+  - self: <eq_<pokecount_1=0>_0>
+    pars: enigma•boat21•replyNoShip, <par1>, <par2>, <par3>
+- prefab: VikingShip,Karve,Raft,VikingShip_Ashlands
+  type: poke, enigma•dvergr•manualBoard
+  data: enigma•boat21•shipIdentity
+  injectData: true
+  poke:
+  - target: <par_1>
+    parameter: enigma•dvergr•manualBoardPosition <vecx_<pos_0.6,0.6,0.3>> <vecz_<pos_0.6,0.6,0.3>> <vecy_<pos_0.6,0.6,0.3>> <par2> <string_enigma•boat21•ship=ship•<zdo>> <par3>
+      <par4>
+  bannedFilters:
+  - int, e21boatPhase, 1
+  - int, e21raftPhase, 1
+  - int, boat339b•custody, 1
+  - int, ewp_boat339b•stage, 1;3
+  - int, ewp_boat339b•stage, 10;11
+- prefab: NpcTalk
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, landmark•bank•fixedTeller, 1
+  condition: ('v•<par5>' != 'v•' AND <distance_<x>,<z>,0_<par1>,<par2>,0> <= 21 AND <abs_<sub_<y>_<par3>>> <= 31) AND <int_enigma•boat•master> = 0
+  type: poke, enigma•dvergr•manualBoardPosition
+  data: enigma•boat21•boardPosition
+  injectData: false
+  poke:
+  - target: <par_4>
+    pars: enigma•dvergr•boatOnCommitted, <string_Humanoid.m_name>, <par6>, <par7>
+- prefab: Player
+  condition: '''v•<cid>'' != ''v•'' AND ''v•<cid>'' != ''v•0'' AND ''v•<cid>'' = ''v•<long_playerID>'' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND ''v•<cid>'' = ''v•<par2>'' AND ''v•<owner>'' = ''v•<par3>'''
+  type: poke, enigma•dvergr•boatOnCommitted
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.DvergrLikeBoats.BoardingRequested></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+- name: enigma•dvergr•boatForcedOff
+  persistent: true
+  ints:
+  - enigma•dvergr•boatForcedOff, 1
+- name: enigma•dvergr•boatAllowed
+  persistent: true
+  ints:
+  - enigma•dvergr•boatForcedOff, 0
+- prefab: Player
+  type: say, off
+  condition: (('v•<trim_<par>>' = 'v•off')) AND ('v•<cid>' != 'v•' AND 'v•<cid>' != 'v•0' AND 'v•<cid>' = 'v•<long_playerID>' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0) AND ('v•<connected>'
+    != 'v•0:0' OR <snap> <= 30.5 OR <abs_<sub_<y>_<snap>>> > 3)
+  weight: 1e+31
+  cancel: true
+  poke:
+  - prefab: NpcTalk
+    filter: int, enigma•boat•master, 0
+    bannedFilters:
+    - int, enigma•summer•ally, 1
+    - int, landmark•bank•fixedTeller, 1
+    maxDistance: 5
+    maxHeight: 6
+    limit: 1
+    pars: enigma•boat21•nearShoreWitness
+  - self: <gt_<pokecount_1=0>_0>
+    parameter: enigma•boat21•stepAshore
+  - self: <eq_<pokecount_1=0>_0>
+    pars: enigma•boat21•noDvergr, <cid>, <owner>
+- prefab: Player
+  type: poke, enigma•boat21•stepAshore
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Step ashore first.
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•boat21•noDvergr
+  condition: ('v•<cid>' != 'v•' AND 'v•<cid>' != 'v•0' AND 'v•<cid>' = 'v•<long_playerID>' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0) AND 'v•<cid>' = 'v•<par1>' AND 'v•<owner>'
+    = 'v•<par2>'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, No traveling Dvergr within 5 m.
+    3: int, 0
+- prefab: NpcTalk
+  type: poke, enigma•boat21•replyNoShip
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: ('v•<par2>' != 'v•' AND 'v•<par2>' != 'v•0' AND 'v•<par3>' != 'v•0') AND <int_enigma•boat•master> = 0
+  poke:
+  - target: <par1>
+    pars: enigma•boat21•noShip, <par2>, <par3>
+- prefab: Player
+  type: poke, enigma•boat21•noShip
+  condition: '''v•<cid>'' = ''v•<par1>'' AND ''v•<owner>'' = ''v•<par2>'' AND <owner> != 0'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Bring a boat within 20 m of the Dvergr.
+    3: int, 0
+- name: enigma•boat21•shipIdentity
+  strings:
+  - enigma•boat21•ship, <string_enigma•boat21•ship=ship•<zdo>>
+- name: enigma•boat21•offPosition
+  position: <par2>,<par3>,<par4>
+  rotation: <a>,0,0
+  connection: None, 0:0
+  ints:
+  - enigma•dvergr•boatForcedOff, 1
+  - ewp_attached, 0
+  strings:
+  - attachJoint,
+  vecs:
+  - spawnpoint, <par2>,<par3>,<par4>
+  - vel, 0,0,0
+  - velRel, 0,0,0
+- name: enigma•boat21•boardPosition
+  position: <par1>,<par2>,<par3>
+  rotation: <a>,0,0
+  connection: None, 0:0
+  ints:
+  - enigma•dvergr•boatForcedOff, 0
+  - ewp_attached, 0
+  strings:
+  - enigma•boat21•ship, <par5>
+  - attachJoint,
+  vecs:
+  - spawnpoint, <par1>,<par2>,<par3>
+  - vel, 0,0,0
+  - velRel, 0,0,0
+- name: enigma•boat21•automaticReturn
+  position: <par1>,<par2>,<par3>
+  rotation: <a>,0,0
+  connection: None, 0:0
+  ints:
+  - ewp_attached, 0
+  strings:
+  - enigma•boat21•ship, <par4>
+  - attachJoint,
+  vecs:
+  - spawnpoint, <par1>,<par2>,<par3>
+  - vel, 0,0,0
+  - velRel, 0,0,0
+
+

@@ -1,0 +1,4077 @@
+- prefab: MonsterAI
+  type: create
+  filter: volatileCheck
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  spawn:
+  - prefab: vfx_troll_summoned_prespawn
+- prefab: MonsterAI
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  filter: volatileCheck
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  - int, riftBorn, 1
+  - int, sapper, 1
+  - int, immortal, 1
+  - int, sporeBearer, 1
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: bed,piece_workbench,ashwood_bed,piece_bed02,forge,blackforge,piece_magetable,windmill,piece_oven
+    maxDistance: 100
+  spawn:
+  - prefab: shieldgenerator_attack
+    data: volatileExplosionAoe
+  - prefab: vfx_spawn_large
+  condition: <int_volatile=0> = 1 AND (<int_enigma•summer•ally> != 1 AND <int_tamed> != 1 AND <bool_MonsterAI.m_aggravatable> != true AND <int_riftBorn> != 1 AND <int_sapper> != 1 AND <int_immortal> != 1 AND <int_sporeBearer> != 1 AND (((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)))
+  biomes: Meadows
+- prefab: MonsterAI
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  filter: volatileCheck
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  objectsLimit: 1
+  objects:
+  - prefab: bed,piece_workbench,ashwood_bed,piece_bed02,forge,blackforge,piece_magetable,windmill,piece_oven
+    maxDistance: 100
+  spawn:
+  - prefab: shieldgenerator_attack
+    data: volatileVisualOnlyAoe
+  - prefab: vfx_spawn_large
+  condition: <int_volatile=0> = 1 AND (<int_enigma•summer•ally> != 1 AND <int_tamed> != 1 AND <bool_MonsterAI.m_aggravatable> != true AND (((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)))
+  biomes: Meadows
+- prefab: MonsterAI
+  type: state, freezeframe
+  filter: alarmistCheck
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  - int, alarmistTriggered, 1
+  poke:
+  - self: true
+    parameter: triggerAlarmist
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, triggerAlarmist
+  filter: alarmistCheck
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, alarmistTriggered, 1
+  data: enigma•alarmist•armedExpiry
+  injectData: true
+  objectRpc:
+  - name: RPC_AddNoise
+    1: float, 100
+  spawn:
+  - prefab: sfx_hatchling_idle
+  - prefab: vfx_spawn
+  poke:
+  - prefab: MonsterAI
+    limit: 10
+    minDistance: 2
+    maxDistance: 40
+    maxHeight: 20
+    bannedFilters:
+    - int, tamed, 1
+    - bool, MonsterAI.m_aggravatable, true
+    parameter: wakeForAlarmist
+    delay: <veryShortRandomizedDelays>
+  - self: true
+    parameter: applyAlarmistFlee
+    delay: 0.2
+- prefab: MonsterAI
+  type: poke, wakeForAlarmist
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  objectRpc:
+  - name: Alert
+  spawn:
+  - prefab: vfx_spawn
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, applyAlarmistFlee
+  filter: alarmistCheck
+  data: alarmistFleeAfterFirstHit
+  injectData: false
+  bannedFilters:
+  - int, enigma•alarmist•fleeConfigured, 1
+  - int, enigma•nemesis•identity, 1
+  - int, enigma•summer•ally, 1
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  condition: (<bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false AND <int_alarmistTriggered> = 1 AND <int_dead> = 0 AND <float_health=1> > 0)
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: (<float_enigma•alarmist•expiresAt> > 0 AND <time> >= <float_enigma•alarmist•expiresAt>)
+  type: state, action *
+  filters:
+  - alarmistCheck
+  - int, alarmistTriggered, 1
+  remove: true
+  triggerRules: false
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: (<float_enigma•alarmist•expiresAt> > 0 AND <time> >= <float_enigma•alarmist•expiresAt>)
+  type: poke, removeSpentAlarmist
+  filters:
+  - alarmistCheck
+  - int, alarmistTriggered, 1
+  remove: true
+  triggerRules: false
+  poke:
+  - self: true
+    parameter: enigma•alarmist•expiryReaction
+- prefab: Volture
+  type: create
+  weight: 2
+  data: speedReductionVolture
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•creatureBirth24•arm
+- prefab: vfx_Smoked
+  type: create
+  filter: int, behaviorCommandTestSmoke, 1
+  remove: true
+  removeDelay: 6
+- prefab: vfx_Smoked
+  type: create
+  filter: int, isMagicBehaviorSmoke, 1
+  bannedFilters:
+  - int, behaviorCommandTestSmoke, 1
+  - int, trinketChaosSmoke, 1
+  biomes: Meadows
+  chance: 0.3
+  poke:
+  - prefab: MonsterAI
+    limit: 1
+    maxDistance: 50
+    maxHeight: 50
+    minDistance: 5
+    parameter: initiateBehaviorAdjustmentProcess
+- prefab: vfx_Smoked
+  type: create
+  filter: int, isMagicBehaviorSmoke, 1
+  bannedFilters:
+  - int, behaviorCommandTestSmoke, 1
+  - int, trinketChaosSmoke, 1
+  biomes: BlackForest
+  chance: 0.2
+  poke:
+  - prefab: MonsterAI
+    limit: 1
+    maxDistance: 50
+    maxHeight: 50
+    minDistance: 5
+    parameter: initiateBehaviorAdjustmentProcess
+- prefab: vfx_Smoked
+  type: create
+  filter: int, isMagicBehaviorSmoke, 1
+  bannedFilters:
+  - int, behaviorCommandTestSmoke, 1
+  - int, trinketChaosSmoke, 1
+  biomes: Swamp,Mountain,Ocean
+  chance: 0.4
+  poke:
+  - prefab: MonsterAI
+    limit: 1
+    maxDistance: 50
+    maxHeight: 50
+    minDistance: 5
+    parameter: initiateBehaviorAdjustmentProcess
+- prefab: vfx_Smoked
+  type: create
+  filter: int, isMagicBehaviorSmoke, 1
+  bannedFilters:
+  - int, behaviorCommandTestSmoke, 1
+  - int, trinketChaosSmoke, 1
+  biomes: Plains,Mistlands,AshLands,DeepNorth
+  chance: 0.6
+  poke:
+  - prefab: MonsterAI
+    limit: 1
+    maxDistance: 50
+    maxHeight: 50
+    minDistance: 5
+    parameter: initiateBehaviorAdjustmentProcess
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: create
+  filter: isSlayerLord
+  spawn:
+  - prefab: vfx_Smoked
+    data: magicBehaviorVariationSmoke
+    triggerRules: true
+    delay: <randi_1_3>
+    pos: <randi_-20_20>,<randi_-20_20>,-10
+  - prefab: vfx_Smoked
+    data: magicBehaviorVariationSmoke
+    triggerRules: true
+    delay: <randi_1_3>
+    pos: <randi_-20_20>,<randi_-20_20>,-10
+  - prefab: vfx_Smoked
+    data: magicBehaviorVariationSmoke
+    triggerRules: true
+    delay: <randi_1_3>
+    pos: <randi_-20_20>,<randi_-20_20>,-10
+  condition: (('<biome>' != 'AshLands' OR <add_<mul_<x>_<x>>_<mul_<z>_<z>>> <= 96040000))
+- prefab: Goblin,GoblinArcher,GoblinBrute,GoblinShaman
+  type: poke, initiateBehaviorAdjustmentProcess
+  weight: 1e+30
+  bannedFilters:
+  - int, tamed, 1
+  - int, questMonster, 1
+  - int, enigma•fulingName•schema, 1
+  - int, enigma•ruintaker•guard, 1
+  data: enigma•identity•behaviorPending
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•fulingClan•begin
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  type: poke, initiateBehaviorAdjustmentProcess
+  weight: 1e+30
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•dvergr•clanSchema, 2
+  data: enigma•identity•behaviorPending
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•dvergrClan•begin
+- prefab: Goblin,GoblinArcher,GoblinBrute,GoblinShaman,Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•identity•behaviorResume
+  filter: int, enigma•identity•behaviorPending, 1
+  data: enigma•identity•behaviorResumed
+  injectData: true
+  poke:
+  - self: true
+    parameter: initiateBehaviorAdjustmentProcess
+    delay: 0.1
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  type: poke, initiateBehaviorAdjustmentProcess
+  weight: 1e+30
+  filter: int, enigma•dvergr•nameSchema, 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•identity•baseSchema, 1
+  data: enigma•identity•repairDvergrBase
+  injectData: true
+  poke:
+  - self: true
+    parameter: initiateBehaviorAdjustmentProcess
+    delay: 0.2
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  type: poke, initiateBehaviorAdjustmentProcess
+  weight: 1e+30
+  filters:
+  - int, enigma•dvergr•nameExempt, 1
+  - int, enigma•dvergr•clanSchema, 2
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•identity•baseSchema, 1
+  data: enigma•identity•repairCurrentBase
+  injectData: true
+  poke:
+  - self: true
+    parameter: initiateBehaviorAdjustmentProcess
+    delay: 0.2
+- prefab: Goblin
+  type: poke, initiateBehaviorAdjustmentProcess
+  weight: 1e+30
+  filter: int, enigma•fulingName•schema, 1
+  bannedFilter: int, enigma•identity•baseSchema, 1
+  data: enigma•identity•repairFulingGoblinBase
+  injectData: true
+  poke:
+  - self: true
+    parameter: initiateBehaviorAdjustmentProcess
+    delay: 0.2
+- prefab: GoblinArcher
+  type: poke, initiateBehaviorAdjustmentProcess
+  weight: 1e+30
+  filter: int, enigma•fulingName•schema, 1
+  bannedFilter: int, enigma•identity•baseSchema, 1
+  data: enigma•identity•repairFulingArcherBase
+  injectData: true
+  poke:
+  - self: true
+    parameter: initiateBehaviorAdjustmentProcess
+    delay: 0.2
+- prefab: GoblinBrute
+  type: poke, initiateBehaviorAdjustmentProcess
+  weight: 1e+30
+  filter: int, enigma•fulingName•schema, 1
+  bannedFilter: int, enigma•identity•baseSchema, 1
+  data: enigma•identity•repairFulingBerserkerBase
+  injectData: true
+  poke:
+  - self: true
+    parameter: initiateBehaviorAdjustmentProcess
+    delay: 0.2
+- prefab: GoblinShaman
+  type: poke, initiateBehaviorAdjustmentProcess
+  weight: 1e+30
+  filter: int, enigma•fulingName•schema, 1
+  bannedFilter: int, enigma•identity•baseSchema, 1
+  data: enigma•identity•repairFulingShamanBase
+  injectData: true
+  poke:
+  - self: true
+    parameter: initiateBehaviorAdjustmentProcess
+    delay: 0.2
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, initiateBehaviorAdjustmentProcess
+  weight: 1e+25
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•identity•baseSchema, 1
+  data: enigma•identity•repairCurrentBase
+  injectData: true
+  poke:
+  - self: true
+    parameter: initiateBehaviorAdjustmentProcess
+    delay: 0.2
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, initiateBehaviorAdjustmentProcess
+  condition: (<ticks> < <long_trinketChaosUnionUntil>)
+  excludePrefab: Eikthyr,gd_king,Bonemass,Dragon,GoblinKing,SeekerQueen,Fader,FrozenKing,FrozenKing_p2,FrozenKing_p3,Mistile,Mistile_kamikaze
+  fallback: true
+  weight: 1e+20
+  filter: int, trinketChaosUnionRoute, 1
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 8
+    maxHeight: 4
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <masterBehaviorVariantList>
+  maxY: 3000
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, initiateBehaviorAdjustmentProcess
+  condition: (<ticks> < <long_trinketChaosUnionUntil>)
+  excludePrefab: Eikthyr,gd_king,Bonemass,Dragon,GoblinKing,SeekerQueen,Fader,FrozenKing,FrozenKing_p2,FrozenKing_p3,Mistile,Mistile_kamikaze
+  weight: 1e+20
+  filters:
+  - int, trinketChaosUnionRoute, 1
+  - hasFirstVariantCheck
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 8
+    maxHeight: 4
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <masterBehaviorVariantListSecond>
+  maxY: 3000
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, initiateBehaviorAdjustmentProcess
+  excludePrefab: Eikthyr,gd_king,Bonemass,Dragon,GoblinKing,SeekerQueen,Fader,FrozenKing,FrozenKing_p2,FrozenKing_p3,Mistile,Mistile_kamikaze
+  fallback: true
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 8
+    maxHeight: 4
+  poke:
+  - self: true
+    parameter: firstVariantBiomeBehaviorPass
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, initiateBehaviorAdjustmentProcess
+  excludePrefab: Eikthyr,gd_king,Bonemass,Dragon,GoblinKing,SeekerQueen,Fader,FrozenKing,FrozenKing_p2,FrozenKing_p3,Mistile,Mistile_kamikaze
+  weight: 1
+  filter: hasFirstVariantCheck
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 8
+    maxHeight: 4
+  poke:
+  - self: true
+    parameter: secondVariantBiomeBehaviorPass
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, initiateBehaviorAdjustmentProcess
+  excludePrefab: Eikthyr,gd_king,Bonemass,Dragon,GoblinKing,SeekerQueen,Fader,FrozenKing,FrozenKing_p2,FrozenKing_p3,Mistile,Mistile_kamikaze
+  weight: 1.0e+30
+  filter: hasSecondVariantCheck
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 8
+    maxHeight: 4
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, initiateBehaviorAdjustmentProcess
+  excludePrefab: Eikthyr,gd_king,Bonemass,Dragon,GoblinKing,SeekerQueen,Fader,FrozenKing,FrozenKing_p2,FrozenKing_p3,Mistile,Mistile_kamikaze
+  weight: 1e+30
+  filter: hasMaximumVariants
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  weight: 1e+30
+  type: poke, initiateBehaviorAdjustmentProcess
+  excludePrefab: Eikthyr,gd_king,Bonemass,Dragon,GoblinKing,SeekerQueen,Fader,FrozenKing,FrozenKing_p2,FrozenKing_p3,Mistile,Mistile_kamikaze
+  filter: int, tamed, 1
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  weight: 1e+30
+  type: poke, initiateBehaviorAdjustmentProcess
+  excludePrefab: Eikthyr,gd_king,Bonemass,Dragon,GoblinKing,SeekerQueen,Fader,FrozenKing,FrozenKing_p2,FrozenKing_p3,Mistile,Mistile_kamikaze
+  filter: int, isFloorTrader, 1
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  bannedFilter: int, enigma•summer•ally, 1
+  weight: 1e+30
+  type: poke, initiateBehaviorAdjustmentProcess
+  filter: string, enigma•dvergr•clanSource, specialist
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  weight: 1e+30
+  type: poke, initiateBehaviorAdjustmentProcess
+  excludePrefab: Eikthyr,gd_king,Bonemass,Dragon,GoblinKing,SeekerQueen,Fader,FrozenKing,FrozenKing_p2,FrozenKing_p3,Mistile,Mistile_kamikaze
+  filter: int, townfall•variantLocked, 1
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  weight: 1e+30
+  type: poke, initiateBehaviorAdjustmentProcess
+  filter: checkFishMonger
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  weight: 1e+30
+  type: poke, initiateBehaviorAdjustmentProcess
+  filter: checkDvergrSmith
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  weight: 1e+30
+  type: poke, initiateBehaviorAdjustmentProcess
+  filter: checkDvergrChef
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  weight: 1e+30
+  type: poke, initiateBehaviorAdjustmentProcess
+  filter: checkDvergrGemologist
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  weight: 1e+30
+  type: poke, initiateBehaviorAdjustmentProcess
+  filter: dvergrForemanCheck
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  weight: 1e+30
+  type: poke, initiateBehaviorAdjustmentProcess
+  filter: checkTuneMaster
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  weight: 1e+30
+  type: poke, initiateBehaviorAdjustmentProcess
+  filter: checkKnarrMaster
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  weight: 1e+30
+  type: poke, initiateBehaviorAdjustmentProcess
+  filter: isCoinTrader
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  weight: 1e+30
+  type: poke, initiateBehaviorAdjustmentProcess
+  filter: isWanderingDvergr
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  weight: 1e+30
+  type: poke, initiateBehaviorAdjustmentProcess
+  filter: isDvergrScrapper
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  weight: 1e+30
+  type: poke, initiateBehaviorAdjustmentProcess
+  filter: isKonar
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  weight: 1e+30
+  type: poke, initiateBehaviorAdjustmentProcess
+  filter: isBankTeller
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  weight: 1e+30
+  type: poke, initiateBehaviorAdjustmentProcess
+  filter: int, isUberMonster, 1
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  weight: 1e+30
+  type: poke, initiateBehaviorAdjustmentProcess
+  filter: int, isSlayerLord, 1
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  weight: 1e+30
+  type: poke, initiateBehaviorAdjustmentProcess
+  filter: int, isSuperSlayerLord, 1
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  weight: 1e+30
+  type: poke, initiateBehaviorAdjustmentProcess
+  filter: int, isSwapTrader, 1
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, firstVariantBiomeBehaviorPass
+  biomes: Meadows
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <meadowsTeachingBehaviorVariantList>
+  maxY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, firstVariantBiomeBehaviorPass
+  biomes: BlackForest
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <blackForestBehaviorVariantList>
+  maxY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, firstVariantBiomeBehaviorPass
+  biomes: Swamp
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <swampBehaviorVariantList>
+  maxY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, firstVariantBiomeBehaviorPass
+  biomes: Mountain
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <mountainsBehaviorVariantList>
+  maxY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, firstVariantBiomeBehaviorPass
+  biomes: Plains
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <plainsBehaviorVariantList>
+  maxY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, firstVariantBiomeBehaviorPass
+  biomes: Mistlands
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <mistlandsBehaviorVariantList>
+  maxY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, firstVariantBiomeBehaviorPass
+  biomes: AshLands
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <ashlandsBehaviorVariantList>
+  maxY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, firstVariantBiomeBehaviorPass
+  biomes: DeepNorth
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <deepnorthBehaviorVariantList>
+  maxY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, secondVariantBiomeBehaviorPass
+  biomes: Meadows
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <meadowsTeachingBehaviorVariantListSecond>
+  maxY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, secondVariantBiomeBehaviorPass
+  biomes: BlackForest
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <blackForestBehaviorVariantListSecond>
+  maxY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, secondVariantBiomeBehaviorPass
+  biomes: Swamp
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <swampBehaviorVariantListSecond>
+  maxY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, secondVariantBiomeBehaviorPass
+  biomes: Mountain
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <mountainsBehaviorVariantListSecond>
+  maxY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, secondVariantBiomeBehaviorPass
+  biomes: Plains
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <plainsBehaviorVariantListSecond>
+  maxY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, secondVariantBiomeBehaviorPass
+  biomes: Mistlands
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <mistlandsBehaviorVariantListSecond>
+  maxY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, secondVariantBiomeBehaviorPass
+  biomes: AshLands
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <ashlandsBehaviorVariantListSecond>
+  maxY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, secondVariantBiomeBehaviorPass
+  biomes: DeepNorth
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <deepnorthBehaviorVariantListSecond>
+  maxY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  type: create
+  maxY: 1000
+  filter: int, level, 2
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, isFloorTrader, 1
+  chance: 0.3
+  spawn:
+  - prefab: vfx_Smoked
+    data: magicBehaviorVariationSmoke
+    pos: 0,0,-10
+    triggerRules: true
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND ((('<biome>' != 'AshLands' OR <add_<mul_<x>_<x>>_<mul_<z>_<z>>>
+    <= 96040000)))
+- prefab: MonsterAI
+  type: create
+  maxY: 1000
+  filter: int, level, 3
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, isFloorTrader, 1
+  chance: 0.5
+  spawn:
+  - prefab: vfx_Smoked
+    data: magicBehaviorVariationSmoke
+    pos: 0,0,-10
+    triggerRules: true
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND ((('<biome>' != 'AshLands' OR <add_<mul_<x>_<x>>_<mul_<z>_<z>>>
+    <= 96040000)))
+- prefab: MonsterAI
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, bossRaidRoster183, 1
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (((<int_enigma•bosstest33•owned> != 1)) AND
+    (<int_bf132•owned> != 1))
+  type: state, action *
+  maxY: 1000
+  chance: 0.03
+  spawn:
+  - prefab: vfx_Smoked
+    data: magicBehaviorVariationSmoke
+    triggerRules: true
+    pos: <randi_-30_30>,<randi_-30_30>,-10
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: create
+  minY: 1000
+  chance: 0.1
+  biomes: BlackForest
+  spawn:
+  - prefab: vfx_Smoked
+    data: magicBehaviorVariationSmoke
+    triggerRules: true
+    pos: <randi_-30_30>,<randi_-30_30>,-10
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '')
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: create
+  minY: 1000
+  chance: 0.15
+  biomes: Swamp
+  spawn:
+  - prefab: vfx_Smoked
+    data: magicBehaviorVariationSmoke
+    triggerRules: true
+    pos: <randi_-30_30>,<randi_-30_30>,-10
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '')
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: create
+  minY: 1000
+  chance: 0.2
+  biomes: Mountain
+  spawn:
+  - prefab: vfx_Smoked
+    data: magicBehaviorVariationSmoke
+    triggerRules: true
+    pos: <randi_-30_30>,<randi_-30_30>,-10
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '')
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: create
+  minY: 1000
+  chance: 0.25
+  biomes: Mistlands
+  spawn:
+  - prefab: vfx_Smoked
+    data: magicBehaviorVariationSmoke
+    triggerRules: true
+    pos: <randi_-30_30>,<randi_-30_30>,-10
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '')
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: create
+  minY: 1000
+  chance: 0.5
+  biomes: AshLands
+  spawn:
+  - prefab: vfx_Smoked
+    data: magicBehaviorVariationSmoke
+    triggerRules: true
+    pos: <randi_-30_30>,<randi_-30_30>,-10
+  maxDistance: 9800
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '')
+- prefab: MonsterAI
+  filter: sapperCheck
+  bannedFilters:
+  - bool, MonsterAI.m_aggravatable, true
+  objects:
+  - prefab: Player
+    maxDistance: 20
+    maxHeight: 20
+  poke:
+  - self: true
+    parameter: enigma•sapper•detonate
+  # The action list already includes attack_dodgeR (case-insensitive).
+  types:
+  - "state, action AttackBlowUp,aoe,attack,attack0,attack1,attack2,attack3,attack_ClawL,attack_ClawR,attack_Fissure,attack_Spin,attack_WallOfFire,attack_back_slam,attack_bite,attack_bolt,attack_bow,attack_breath,attack_call,attack_cast,attack_chain_flurry,attack_chain_slamL,attack_chain_slamL_double,attack_chain_slamR,attack_chain_slamR_double,attack_chain_sweepL,attack_chain_sweepR,attack_chain_whirl,attack_charge,attack_claw,attack_claw0,attack_claw1,attack_claw_double,attack_claw_left,attack_claw_right,attack_claws,attack_claws0,attack_claws2,attack_cleave,attack_dodge,attack_dodgeDown,attack_dodgeL,attack_dodgeR,attack_dodgeUp,attack_double_sweep,attack_eggs,attack_explode_test,attack_fire,attack_fireaoe,attack_fireshower,attack_flamebreath,attack_flames,attack_flegs,attack_flyingslam,attack_headbutt,attack_heal,attack_heavy,attack_heavy_swings,attack_hooves,attack_horn,attack_horn_sweep,attack_iceball,attack_icicle,attack_jump,attack_land,attack_light,attack_lightningbolt,attack_mace,attack_magicblast,attack_medium,attack_nova,attack_pierce,attack_pincers,attack_poisonbreath,attack_poke,attack_poke0,attack_pounce,attack_protect,attack_punch_aoe,attack_ram,attack_roar,attack_rush,attack_sandcloud,attack_scratch_l,attack_scratch_r,attack_screech,attack_shake,attack_shoot,attack_slam,attack_slam_drive,attack_slash,attack_slash0,attack_slash1,attack_slash2,attack_slash3,attack_slashdw,attack_spike_rain,attack_spit,attack_stomp,attack_summon,attack_swing,attack_swingfeint,attack_swipe_1,attack_swipe_2,attack_swipe_3,attack_swipe_4,attack_swipe_5,attack_swipe_combo,attack_swipe_l,attack_swipe_r,attack_swoop,attack_takeoff,attack_talons,attack_taunt,attack_teleport,attack_throw,attack_thrust,attack_thrustfeint,attack_volley,attack_whip_flurry,attack_whip_slam,attack_wingspin,axe_secondary,base_attack0,base_attack1,base_attack2,base_attack3,battleaxe_attack0,battleaxe_attack1,battleaxe_attack2,battleaxe_secondary,beam,bow_fire,cast1,doublesmash,dual_knives0,dual_knives1,dual_knives2,dual_knives_secondary,knife_secondary,knife_stab0,knife_stab1,knife_stab2,nova,punch,punch0,punch1,rageattack,ranged,scream,shoot,sonicboom,spear_throw,spray,staff_fireball0,staff_fireball1,staff_lightningshot,stomp0,stomp1,stomp_l,stomp_r,swing_axe0,swing_axe1,swing_axe2,swing_l,swing_logh0,swing_logv0,swing_longsword0,swing_longsword1,swing_longsword2,swing_r,sword_secondary,throw"
+  condition: <int_sapper=0> = 1 AND (<int_enigma•summer•ally> != 1 AND <int_tamed> != 1 AND <bool_MonsterAI.m_aggravatable> != true)
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•sapper•detonate
+  filters:
+  - sapperCheck
+  - int, enigma•sapper•detonated, 0
+  data: int, enigma•sapper•detonated, 1
+  injectData: true
+  spawn:
+  - prefab: bilebomb_explosion
+    pos: 0,0,1
+    triggerRules: true
+  remove: true
+  removeDelay: 1
+  poke:
+  - self: true
+    pars: enigma•terminal•commit•d8ae930b255a, <par1>
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•behavior•action•assassinCheck stagger
+  excludePrefab: Dverger,DvergerMageFire,DvergerMageSupport,DvergerMageIce,DvergerAshlands
+  filter: assassinCheck
+  weight: 1e+30
+  maxY: 3000
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•behavior•action•assassinCheck step
+  excludePrefab: Dverger,DvergerMageFire,DvergerMageSupport,DvergerMageIce,DvergerAshlands
+  filter: assassinCheck
+  weight: 1e+30
+  maxY: 3000
+- prefab: MonsterAI
+  type: poke, enigma•behavior•action•assassinCheck *
+  weight: 1
+  excludePrefab: Dverger,DvergerMageFire,DvergerMageSupport,DvergerMageIce,DvergerAshlands,Mistile,Mistile_kamikaze
+  filter: assassinCheck
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  poke:
+  - self: true
+    delay: 2
+    parameter: holdassassinationattack
+  condition: (<realtime> >= <long_enigma•behavior•assassinNext>)
+  data: enigma•behavior•assassinAttack
+  injectData: true
+  spawn:
+  - prefab: vfx_Burning
+    pos: 0,0,1
+    removeDelay: 2
+    triggerRules: false
+  maxY: 3000
+- prefab: MonsterAI
+  type: poke, holdassassinationattack
+  spawn:
+  - prefab: vfx_BombBlob_explode_poisonelite
+    pos: 0,0,2
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 4
+    maxHeight: 6
+    filters:
+    - int, dead, 0
+    parameter: assassinatePlayer <zdo> assassin:<ticks>
+    random: false
+  filter: assassinCheck
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  condition: <float_health=1> > 0
+  maxY: 3000
+- prefab: Player
+  type: poke, assassinatePlayer
+  condition: >-
+    <int_dead=0> = 0
+  spawn:
+  - prefab: vfx_BombBlob_explode_poisonelite
+    pos: 0,0,2
+    delay: 0.1
+  objectRpc:
+  - name: RPC_Damage
+    1: hit, damage=9999999
+  objects:
+  - prefab: MonsterAI
+    filter: string, enigma•behavior•actor, <par1>
+    maxDistance: 4
+    maxHeight: 6
+  poke:
+  - target: <par1>
+    pars: enigma•visualLink•powerSource, <zdo>, <par2>
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  filter: vampiricCheck
+  objectRpc:
+  - name: RPC_Heal
+    1: float, 200
+    2: bool, 1
+  # Keep the extra dodge registration: these clip names match case-insensitively.
+  types:
+  - "state, action AttackBlowUp,aoe,attack,attack0,attack1,attack2,attack3,attack_ClawL,attack_ClawR,attack_Fissure,attack_Spin,attack_WallOfFire,attack_back_slam,attack_bite,attack_bolt,attack_bow,attack_breath,attack_call,attack_cast,attack_chain_flurry,attack_chain_slamL,attack_chain_slamL_double,attack_chain_slamR,attack_chain_slamR_double,attack_chain_sweepL,attack_chain_sweepR,attack_chain_whirl,attack_charge,attack_claw,attack_claw0,attack_claw1,attack_claw_double,attack_claw_left,attack_claw_right,attack_claws,attack_claws2,attack_cleave,attack_dodge,attack_dodgeDown,attack_dodgeL,attack_dodgeR,attack_dodgeUp,attack_double_sweep,attack_eggs,attack_explode_test,attack_fire,attack_fireaoe,attack_fireshower,attack_flamebreath,attack_flames,attack_flegs,attack_flyingslam,attack_headbutt,attack_heal,attack_heavy,attack_heavy_swings,attack_hooves,attack_horn,attack_horn_sweep,attack_iceball,attack_icicle,attack_jump,attack_land,attack_light,attack_lightningbolt,attack_mace,attack_magicblast,attack_medium,attack_nova,attack_pierce,attack_pincers,attack_poisonbreath,attack_poke,attack_pounce,attack_protect,attack_punch_aoe,attack_ram,attack_roar,attack_rush,attack_sandcloud,attack_scratch_l,attack_scratch_r,attack_screech,attack_shake,attack_shoot,attack_slam,attack_slam_drive,attack_slash,attack_slash0,attack_slash1,attack_slash2,attack_slash3,attack_slashdw,attack_spike_rain,attack_spit,attack_stomp,attack_summon,attack_swing,attack_swingfeint,attack_swipe_1,attack_swipe_2,attack_swipe_3,attack_swipe_4,attack_swipe_5,attack_swipe_combo,attack_swipe_l,attack_swipe_r,attack_swoop,attack_takeoff,attack_talons,attack_taunt,attack_teleport,attack_throw,attack_thrust,attack_thrustfeint,attack_volley,attack_whip_flurry,attack_whip_slam,attack_wingspin,axe_secondary,base_attack0,base_attack1,base_attack2,base_attack3,battleaxe_attack0,battleaxe_attack1,battleaxe_attack2,battleaxe_secondary,beam,bow_fire,cast1,doublesmash,dual_knives0,dual_knives1,dual_knives2,dual_knives_secondary,knife_secondary,knife_stab0,knife_stab1,knife_stab2,nova,punch,punch0,punch1,rageattack,ranged,scream,shoot,sonicboom,spear_throw,spray,staff_fireball0,staff_fireball1,staff_lightningshot,stomp0,stomp1,stomp_l,stomp_r,swing_axe0,swing_axe1,swing_axe2,swing_l,swing_logh,swing_logv,swing_longsword,swing_longsword0,swing_longsword1,swing_longsword2,swing_r,sword_secondary,throw"
+  - state, action attack_dodgeR
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: state, action *
+  chance: 0.05
+  filter: tameBetrayer
+  poke:
+  - self: true
+    parameter: swapSidesBetrayer
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: state, action *
+  chance: 0.3
+  filter: angerBetrayer
+  poke:
+  - self: true
+    parameter: swapSidesBetrayer
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, swapSidesBetrayer
+  filter: angerBetrayer
+  weight: 1
+  data: tameBetrayer
+  injectData: false
+  spawn:
+  - prefab: fx_guardstone_permitted_add
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  condition: (<bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false)
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, swapSidesBetrayer
+  filter: tameBetrayer
+  weight: 1
+  data: angerBetrayer
+  injectData: false
+  spawn:
+  - prefab: fx_guardstone_permitted_removed
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  condition: (<bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false)
+- prefab: MonsterAI
+  type: state, freezeframe
+  filter: manipulatorCheck
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  poke:
+  - self: true
+    parameter: enigma•manipulator•identify
+  - prefab: MonsterAI
+    limit: 4
+    maxDistance: 30
+    maxHeight: 20
+    pars: manipulateMonsters, <string_enigma•manipulator•identity>
+    bannedFilters:
+    - int, manipulator, 1
+    - int, townfall•hostile, 1
+    - int, questMonster, 1
+    - int, arena•entity, 1
+    - int, bossRaidEntity, 1
+    - int, isUberMonster, 1
+    - int, isSlayerLord, 1
+    - int, isSuperSlayerLord, 1
+    - string, enigma•dvergr•clanSource, specialist
+    - int, isFloorTrader, 1
+    - int, isSwapTrader, 1
+    - int, tamed, 1
+    - bool, MonsterAI.m_aggravatable, true
+    - int, manipulated, 1
+- prefab: MonsterAI
+  type: poke, manipulateMonsters
+  weight: 1
+  poke:
+  - self: true
+    delay: 0.3
+    pars: applyManipulatedData, <par1>
+  bannedFilters:
+  - int, manipulator, 1
+  - int, enigma•summer•ally, 1
+  - hasFirstVariantCheck
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  condition: (<bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false) AND (<len_<par1>> > 0)
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, applyManipulatedData
+  data: manipulatedData
+  injectData: false
+  bannedFilters:
+  - int, manipulator, 1
+  - hasFirstVariantCheck
+  - int, enigma•nemesis•identity, 1
+  - int, enigma•summer•ally, 1
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  - int, manipulated, 1
+  - int, tamed, 1
+  condition: (<bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false AND <len_<par1>> > 0 AND <int_dead> = 0 AND <float_health=1> > 0)
+- prefab: MonsterAI
+  type: poke, manipulateMonsters
+  weight: 1
+  filter: hasFirstVariantCheck
+  poke:
+  - self: true
+    pars: applyManipulatedDataSecond, <par1>
+  bannedFilters:
+  - int, manipulator, 1
+  - int, enigma•summer•ally, 1
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  condition: (<bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false) AND (<len_<par1>> > 0)
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  filter: hasFirstVariantCheck
+  type: poke, applyManipulatedDataSecond
+  data: manipulatedDataSecond
+  injectData: false
+  bannedFilters:
+  - int, manipulator, 1
+  - hasSecondVariantCheck
+  - int, enigma•nemesis•identity, 1
+  - int, enigma•summer•ally, 1
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  - int, manipulated, 1
+  - int, tamed, 1
+  condition: (<bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false AND <len_<par1>> > 0 AND <int_dead> = 0 AND <float_health=1> > 0)
+- prefab: MonsterAI
+  type: poke, manipulateMonsters
+  weight: 1e+30
+  filter: hasSecondVariantCheck
+  bannedFilters:
+  - int, manipulator, 1
+  - int, enigma•summer•ally, 1
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  condition: (<bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false) AND (<len_<par1>> > 0)
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: state, freezeframe
+  chance: 0.1
+  filter: manipulatorCheck
+  poke:
+  - prefab: <prefab>
+    limit: 1
+    minDistance: 30
+    maxDistance: 120
+    maxHeight: 200
+    parameter: getManipulatorFollowerPoS
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, getManipulatorFollowerPoS
+  poke:
+  - prefab: <prefab>
+    filter: manipulatorCheck
+    limit: 1
+    maxDistance: 120
+    maxHeight: 200
+    parameter: giveManipulatorPoS <pos>
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, giveManipulatorPoS
+  poke:
+  - self: true
+    parameter: giveManipulatorPoSFinal <par1>
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  filter: manipulatorCheck
+  type: poke, giveManipulatorPoSFinal
+  data: resetManipulatorSpawnpoint
+  injectData: false
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  condition: (<bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false AND <int_dead> = 0 AND <float_health=1> > 0 AND <distance_<vec_spawnpoint=<pos>>_<par1>=0>
+    > 0)
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  filter: hauntedCheckFriendly
+  spawn:
+  - prefab: vfx_spawn_large
+  - prefab: <rollUndeadEqualChances>
+    data: hauntedSoulSpawnerFriendly
+    delay: 0.4
+  condition: ((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)
+- prefab: MonsterAI
+  maxY: 4000
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  filter: hauntedCheck
+  triggerRules: true
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  spawn:
+  - prefab: vfx_spawn_large
+  - prefab: <rollUndeadEqualChances>
+    data: hauntedSoulSpawner
+    delay: 0.4
+    triggerRules: true
+  condition: ((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)
+- prefab: MonsterAI
+  minY: 4000
+  bannedLocations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 100
+  bannedLocationDistance: 100
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  filter: hauntedCheck
+  triggerRules: true
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  spawn:
+  - prefab: vfx_spawn_large
+  - prefab: <rollUndeadEqualChances>
+    data: hauntedSoulSpawner
+    delay: 0.4
+    triggerRules: true
+  condition: <int_haunted=0> = 1 AND (((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1))
+- prefab: MonsterAI
+  type: state, action *
+  filter: nurseCheck
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  poke:
+  - prefab: MonsterAI
+    excludePrefab: Mistile,Mistile_kamikaze
+    limit: 10
+    self: true
+    maxDistance: 20
+    maxHeight: 20
+    bannedFilters:
+    - int, enigma•summer•ally, 1
+    - int, tamed, 1
+    pars: healMonster
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, healMonster
+  condition: NOT (<float_max_health=0> > 0 AND <float_health=-1> >= <float_max_health=0>)
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  objectRpc:
+  - name: RPC_Heal
+    1: float, 100
+    2: bool, 1
+    delay: 0.3
+  spawn:
+  - prefab: vfx_MeadTamer
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: state, action *
+  filter: nurseCheckFriendly
+  poke:
+  - prefab: MonsterAI
+    excludePrefab: Mistile,Mistile_kamikaze
+    limit: 10
+    self: true
+    maxDistance: 20
+    maxHeight: 20
+    filters:
+    - int, tamed, 1
+    - bool, MonsterAI.m_aggravatable, true
+    bannedFilter: int, enigma•summer•ally, 1
+    filterLimit: 1
+    pars: healMonsterFriend
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, healMonsterFriend
+  filters:
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  filterLimit: 1
+  objectRpc:
+  - name: RPC_Heal
+    1: float, 500
+    2: bool, 1
+    delay: 0.3
+  spawn:
+  - prefab: vfx_MeadTamer
+- prefab: MonsterAI
+  type: state, action *
+  filter: warlockCheck
+  condition: "(<int_warlock> = 1) AND <int_enigma•summer•ally> != 1 AND <int_tamed> != 1 AND <bool_MonsterAI.m_aggravatable> != true"
+  bannedFilters:
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: bed,piece_workbench,ashwood_bed,piece_bed02,forge,blackforge,piece_magetable,windmill,piece_oven
+    maxDistance: 50
+  chance: 0.5
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 30
+    maxHeight: 30
+    filters:
+    - int, dead, 0
+    parameter: mistileAttackSpell <zdo> warlock:<ticks>
+- prefab: MonsterAI,Player
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, mistileAttackSpell
+  condition: >-
+    ('<prefab>' != 'Player' OR <int_dead=0> = 0)
+  chance: 0.8
+  spawn:
+  - prefab: Mistile
+    pos: <randi_-5_5>,<randi_-5_5>,<randi_10_20>
+    data: angryMistile
+  - prefab: Mistile
+    pos: <randi_-5_5>,<randi_-5_5>,<randi_10_20>
+    data: angryMistile
+  poke:
+  - self: true
+    pars: enigma•visualLink•triggerRequest, <par1>, <par2>
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  filter: broodmotherCheck
+  spawn:
+  - prefab: <prefab>
+    data: broodBorn
+    pos: <randi_-2_2>,<randi_-2_2>,0
+    delay: <veryShortRandomizedDelays>
+    condition: '''<prefab>'' != ''Gjall'''
+  - prefab: <prefab>
+    data: broodBorn
+    pos: <randi_-2_2>,<randi_-2_2>,0
+    delay: <veryShortRandomizedDelays>
+    condition: '''<prefab>'' = ''Gjall'''
+    chance: 0.5
+  - prefab: <prefab>
+    data: broodBorn
+    pos: <randi_-2_2>,<randi_-2_2>,0
+    delay: <veryShortRandomizedDelays>
+    condition: '''<prefab>'' != ''Gjall'''
+  - prefab: <prefab>
+    data: broodBorn
+    pos: <randi_-2_2>,<randi_-2_2>,0
+    delay: <veryShortRandomizedDelays>
+    condition: '''<prefab>'' = ''Gjall'''
+    chance: 0.5
+  - prefab: <prefab>
+    data: broodBorn
+    pos: <randi_-2_2>,<randi_-2_2>,0
+    delay: <veryShortRandomizedDelays>
+    condition: '''<prefab>'' != ''Gjall'''
+  - prefab: <prefab>
+    data: broodBorn
+    pos: <randi_-2_2>,<randi_-2_2>,0
+    delay: <veryShortRandomizedDelays>
+    condition: '''<prefab>'' = ''Gjall'''
+    chance: 0.5
+  condition: ((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)
+- prefab: MonsterAI
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  types:
+  - poke, enigma•behavior•action•parasiticCheck stagger
+  - poke, enigma•behavior•action•parasiticCheck step
+  filter: parasiticCheck
+  weight: 1e+30
+- prefab: MonsterAI
+  type: poke, enigma•behavior•action•parasiticCheck *
+  chance: 0.3
+  filter: parasiticCheck
+  weight: 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    parameter: infectPlayerParasites <zdo> parasite:<ticks>
+- prefab: MonsterAI
+  type: state, action *
+  filter: idolatorCheck
+  condition: "((<int_idolator> = 1) AND <int_enigma•summer•ally> != 1 AND <int_tamed> != 1 AND <bool_MonsterAI.m_aggravatable> != true) AND NOT ('<prefab>' = 'TrollFrost' AND <int_enigma•fort29•boss=0> = 1)"
+  bannedFilters:
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  chance: 0.2
+  spawn:
+  - prefab: fx_Fader_Roar
+  poke:
+  - self: true
+    pars: enigma•idolatorCV•birth, <prefab>, <pos_<enigma•idolatorCV•offset>>, <rot>, <add_<int_hasVariants>_1>, <string_enigma•identity•displayBase>, <owner>
+    delay: 0.3
+  bannedObjectsLimit: 2
+  bannedObjects:
+  - prefab: MonsterAI
+    filter: idolatorCheck
+    maxDistance: 100
+- prefab: MonsterAI
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  filter: idolatorCheck
+  spawn:
+  - prefab: vfx_ghost_death
+    triggerRules: false
+  condition: ((<int_bf132•owned> != 1)) AND (<int_e21•reset•condemned> != 1 AND <int_enigma•nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1)
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•idolatorCV•clone, 1
+- prefab: MonsterAI
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  filter: idolatorCheck
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•idolatorCV•clone, 1
+  - int, enigma•idolatorCV•ending, 1
+  poke:
+  - prefab: MonsterAI
+    filters:
+    - idolatorCheck
+    - int, enigma•idolatorCV•clone, 1
+    - string, enigma•idolatorCV•origin, <string_enigma•idolatorCV•origin>
+    bannedFilters:
+    - int, townfall•hostile, 1
+    - int, enigma•idolatorCV•ending, 1
+    limit: 99
+    maxDistance: 200
+    maxHeight: 100
+    pars: destroyIdolators, <string_enigma•idolatorCV•origin>
+  - self: <gt_<pokecount_1=0>_0>
+    pars: enigma•positionedChat•relay, 0, 0, 1.2, nearby, <enigmaWorldId>, Its copies fade.
+  condition: ((<int_bf132•owned> != 1)) AND (<int_e21•reset•condemned> != 1 AND <int_enigma•nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1) AND 'i•<string_enigma•idolatorCV•origin>'
+    != 'i•'
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, townfall•hostile, 1
+  type: poke, destroyIdolators
+  filters:
+  - idolatorCheck
+  - int, enigma•idolatorCV•clone, 1
+  - string, enigma•idolatorCV•origin, <par1>
+  data: int, enigma•idolatorCV•ending, 1
+  injectData: true
+  objectRpc:
+  - name: RPC_Damage
+    1: hit, damage=999999
+    delay: 1
+  condition: (('i•<par1>' != 'i•') AND (<int_e21•reset•condemned> != 1 AND <int_enigma•nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_enigma•idolatorCV•ending> != 1))
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  filter: apparitionCheck
+  spawn:
+  - prefab: fx_himminafl_hit
+  - prefab: vfx_ghost_death
+    delay: 0.3
+  - prefab: <prefab>
+    data: fadingApparitionData
+    delay: 0.5
+  condition: ((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND
+    <int_e21•reset•condemned> != 1)
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  filter: fadingApparitionCheck
+  spawn:
+  - prefab: fx_himminafl_hit
+  - prefab: vfx_ghost_death
+    delay: 0.3
+  - prefab: <prefab>
+    data: weakApparitionData
+    delay: 0.5
+  condition: ((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND
+    <int_e21•reset•condemned> != 1)
+- prefab: Player
+  type: state, action *
+  chance: 0.2
+  poke:
+  - prefab: MonsterAI
+    filter: bargainerCheck
+    maxDistance: 5
+    maxHeight: 10
+    parameter: bargainerRollerStarter
+    delay: 2
+- prefab: MonsterAI
+  type: poke, bargainerRollerStarter
+  excludePrefab: Mistile,Mistile_kamikaze
+  spawn:
+  - prefab: fx_Fader_Roar
+  poke:
+  - self: true
+    parameter: bargainerRoller
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  condition: <int_dead=0> = 0 AND <float_health=<float_max_health=0>> > 0 AND (<bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false)
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, bargainerRoller
+  data: int, tamed, 1
+  injectData: false
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  condition: <int_dead=0> = 0 AND <float_health=<float_max_health=0>> > 0 AND ((<bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false))
+- prefab: MonsterAI
+  spawn:
+  - prefab: vfx_Potion_health_medium
+    pos: 0,0,0.5
+    triggerRules: false
+  - prefab: sfx_dverger_heal_start
+    triggerRules: false
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  filter: martyrCheck
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  poke:
+  - prefab: MonsterAI
+    excludePrefab: Mistile,Mistile_kamikaze
+    limit: 30
+    maxDistance: 100
+    maxHeight: 30
+    parameter: avengeMartyrDeath
+    delay: <veryShortRandomizedDelays>
+  condition: ((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, avengeMartyrDeath
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  poke:
+  - self: true
+    pars: enigma•martyr348•heal•hostile
+    delay: 0.3
+- prefab: MonsterAI
+  spawn:
+  - prefab: vfx_Potion_health_medium
+    pos: 0,0,0.5
+    triggerRules: false
+  - prefab: sfx_dverger_heal_start
+    triggerRules: false
+  bannedFilter: int, enigma•summer•ally, 1
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  filter: martyrCheckFriendly
+  poke:
+  - prefab: MonsterAI,Player
+    excludePrefab: Mistile,Mistile_kamikaze
+    limit: 30
+    maxDistance: 100
+    maxHeight: 30
+    parameter: avengeMartyrDeathFriendly
+    delay: <veryShortRandomizedDelays>
+  condition: ((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, avengeMartyrDeathFriendly
+  filter: bool, MonsterAI.m_aggravatable, true
+  poke:
+  - self: true
+    pars: enigma•martyr348•heal•service
+    delay: 0.3
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, avengeMartyrDeathFriendly
+  filter: int, tamed, 1
+  poke:
+  - self: true
+    pars: enigma•martyr348•heal•tamed
+    delay: 0.3
+- prefab: Player
+  type: poke, avengeMartyrDeathFriendly
+  poke:
+  - self: true
+    pars: enigma•martyr348•heal•player
+    delay: 0.3
+- prefab: MonsterAI
+  type: state, action *
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  filter: burningCheck
+  spawn:
+  - prefab: Cinder
+    delay: <veryShortRandomizedDelays>
+    pos: 0,0,5
+  - prefab: Cinder
+  - prefab: Cinder
+    delay: <veryShortRandomizedDelays>
+    pos: <randi_-5_5>,<randi_-5_5>,<randi_1_3>
+  - prefab: Cinder
+    delay: <veryShortRandomizedDelays>
+    pos: <randi_-5_5>,<randi_-5_5>,<randi_1_3>
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  filter: sporeBearerCheck
+  spawn:
+  - prefab: fx_writhan_explosion
+    data: enigma•poisonArrow•quietWrithanFx
+    removeDelay: 3.2
+    triggerRules: false
+  - prefab: FireFlies
+    data: enigma•behavior•sporeDelay
+    triggerRules: true
+    removeDelay: 5
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: bed,piece_workbench,ashwood_bed,piece_bed02,forge,blackforge,piece_magetable
+    maxDistance: 40
+    maxHeight: 40
+  condition: <int_sporeBearer=0> = 1 AND (((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned>
+    != 1))
+- prefab: MonsterAI,Player
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, sporeBearerpoisonboom *
+  objectRpc:
+  - name: RPC_Damage
+    1: hit, poison=1000
+  condition: '''<par1>'' != '''' AND <distance_<pos>_<par1>=999999> <= 5'
+- prefab: ItemDrop
+  type: create
+  chance: 0.5
+  excludePrefab: Spear*,Upgrader*,HildirKey_*,chest_hildir1,chest_hildir2,chest_hildir3
+  bannedFilters:
+  - isEnigmaUnique
+  - int, pickedUp, 1
+  - int, notDepositable, 1
+  poke:
+  - self: true
+    parameter: enigma•glutton•offer
+    delay: 0.25;0.45
+- prefab: MonsterAI
+  type: poke, gluttonClaimRequest
+  filters:
+  - gluttonCheck
+  - int, eatenCount, 0;29
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - checkFishMonger
+  - checkDvergrSmith
+  - checkDvergrChef
+  - checkDvergrGemologist
+  - dvergrForemanCheck
+  - checkTuneMaster
+  - checkKnarrMaster
+  - isCoinTrader
+  - isWanderingDvergr
+  - isDvergrScrapper
+  - isKonar
+  - isBankTeller
+  - int, isSwapTrader, 1
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - int, isFloorTrader, 1
+  - int, dead, 1
+  poke:
+  - self: true
+    parameter: enigma•glutton•identify
+  - target: <par1>
+    pars: gluttonClaimAccepted, <zdo>, <string_enigma•glutton•identity>
+  condition: <par2=true> = true AND <float_health=1> > 0 AND <bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false
+- prefab: ItemDrop
+  type: poke, gluttonClaimAccepted
+  excludePrefab: Spear*,Upgrader*,HildirKey_*,chest_hildir1,chest_hildir2,chest_hildir3
+  bannedFilters:
+  - int, enigma•load340•pending, 1;2
+  - int, enigma•conveyor21•moving, 1
+  - isEnigmaUnique
+  - int, pickedUp, 1
+  - int, notDepositable, 1
+  - int, enigma•cart•pickupReserved, 1
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•tribute•paymentPending, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  - int, enigma•transaction•state, 1;3
+  - int, enigma•scrapper•pending, 1
+  - int, enigma•gem•phase, 1;2
+  poke:
+  - self: true
+    pars: enigma•glutton•forward, <par1>, <par2>
+    delay: 0.05
+  condition: "(<int_stack=1> > 0 AND <len_<par2>> > 0 AND <realtime> >= <long_enigma•glutton•claimUntil>) AND <int_enigma•pack348•claim=0> = 0 AND <int_enigma•pack348•outputHold=0> = 0 AND <len_<byte_itemData>> > 0"
+  data: enigma•glutton•itemClaim
+  injectData: true
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, gluttonCommit
+  filters:
+  - gluttonCheck
+  - int, eatenCount, 0;28
+  - string, enigma•glutton•identity, <par4>
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - checkFishMonger
+  - checkDvergrSmith
+  - checkDvergrChef
+  - checkDvergrGemologist
+  - dvergrForemanCheck
+  - checkTuneMaster
+  - checkKnarrMaster
+  - isCoinTrader
+  - isWanderingDvergr
+  - isDvergrScrapper
+  - isKonar
+  - isBankTeller
+  - int, isSwapTrader, 1
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - int, isFloorTrader, 1
+  - int, dead, 1
+  data: gluttonConsumeCommit
+  injectData: true
+  poke:
+  - self: true
+    parameter: gluttonHealConfirmed
+    delay: <gluttonizedDelays>
+  condition: (<float_health=1> > 0 AND <len_<par3>> > 0 AND <len_<par4>> > 0 AND <bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false)
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, gluttonCommit
+  filters:
+  - gluttonCheck
+  - int, eatenCount, 29
+  - string, enigma•glutton•identity, <par4>
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - checkFishMonger
+  - checkDvergrSmith
+  - checkDvergrChef
+  - checkDvergrGemologist
+  - dvergrForemanCheck
+  - checkTuneMaster
+  - checkKnarrMaster
+  - isCoinTrader
+  - isWanderingDvergr
+  - isDvergrScrapper
+  - isKonar
+  - isBankTeller
+  - int, isSwapTrader, 1
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - int, isFloorTrader, 1
+  - int, dead, 1
+  data: gluttonConsumeCommit
+  injectData: true
+  poke:
+  - self: true
+    parameter: gluttonRuptureNow
+    delay: 0.05
+  condition: (<float_health=1> > 0 AND <len_<par3>> > 0 AND <len_<par4>> > 0 AND <bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false)
+- prefab: ItemDrop
+  type: poke, gluttonConsumeRemove
+  remove: true
+  poke:
+  - target: <par1>
+    pars: gluttonCommit, <zdo>, <prefab>, <par2>, <par3>
+  excludePrefab: Spear*,Upgrader*,HildirKey_*,chest_hildir1,chest_hildir2,chest_hildir3
+  filters:
+  - string, enigma•glutton•claimOwner, <par3>
+  - bytes, itemData, <par2>
+  bannedFilters:
+  - int, enigma•load340•pending, 1;2
+  - int, enigma•conveyor21•moving, 1
+  - isEnigmaUnique
+  - int, pickedUp, 1
+  - int, notDepositable, 1
+  - int, enigma•cart•pickupReserved, 1
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•tribute•paymentPending, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  - int, enigma•transaction•state, 1;3
+  - int, enigma•scrapper•pending, 1
+  - int, enigma•gem•phase, 1;2
+  condition: (<realtime> < <long_enigma•glutton•claimUntil>) AND <len_<par2>> > 0 AND <int_stack=1> > 0 AND <int_enigma•pack348•claim=0> = 0 AND <int_enigma•pack348•outputHold=0> = 0 AND '<byte_itemData>' = '<par2>'
+  objects:
+  - prefab: MonsterAI
+    filters:
+    - gluttonCheck
+    - int, eatenCount, 0;29
+    - string, enigma•glutton•identity, <par3>
+    bannedFilters:
+    - int, townfall•hostile, 1
+    - int, questMonster, 1
+    - int, arena•entity, 1
+    - int, bossRaidEntity, 1
+    - int, isUberMonster, 1
+    - int, isSlayerLord, 1
+    - int, isSuperSlayerLord, 1
+    - string, enigma•dvergr•clanSource, specialist
+    - int, isFloorTrader, 1
+    - int, isSwapTrader, 1
+    - int, tamed, 1
+    - checkDvergrChef
+    - int, enigma•summer•ally, 1
+    - checkFishMonger
+    - checkDvergrSmith
+    - checkDvergrGemologist
+    - dvergrForemanCheck
+    - checkTuneMaster
+    - checkKnarrMaster
+    - isCoinTrader
+    - isWanderingDvergr
+    - isDvergrScrapper
+    - isKonar
+    - isBankTeller
+    - int, dead, 1
+    - bool, Humanoid.m_boss, true
+    - bool, MonsterAI.m_aggravatable, true
+    maxDistance: 20
+    maxHeight: 30
+  objectsLimit: 1
+  triggerRules: false
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, gluttonHealConfirmed
+  filter: gluttonCheck
+  chance: 0.4
+  objectRpc:
+  - name: RPC_Heal
+    1: float, 100
+    2: bool, 1
+    delay: 0.3
+- prefab: MonsterAI
+  type: poke, gluttonRuptureNow
+  filters:
+  - gluttonCheck
+  - int, eatenCount, 30
+  spawn:
+  - prefab: bilebomb_explosion
+    triggerRules: true
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, ewp_enigma•glutton4987•ruptured, 1
+  swap:
+  - prefab: FireFlies
+    data: gluttonSpitHelperCheck
+    pos: 0,0,0.5
+    triggerRules: true
+  data: int, ewp_enigma•glutton4987•ruptured, 1
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    parameter: gluttonFinishRupture4987
+    delay: 0.1
+- prefab: MonsterAI
+  type: poke, gluttonFinishRupture4987
+  filters:
+  - gluttonCheck
+  - int, eatenCount, 30
+  - int, ewp_enigma•glutton4987•ruptured, 1
+  remove: true
+  triggerRules: false
+- prefab: MonsterAI
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  filters:
+  - gluttonCheck
+  - int, eatenCount, 1;30
+  swap:
+  - prefab: FireFlies
+    data: gluttonSpitHelperCheck
+    pos: 0,0,0.5
+    triggerRules: true
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND ((<int_bf132•owned> != 1))
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, ewp_enigma•glutton4987•ruptured, 1
+
+- prefab: FireFlies
+  type: create
+  filter: gluttonSpitHelperCheck
+  poke:
+  - self: true
+    parameter: gluttonSpit <trim_<string_ewp_glutton4984•eatenItems=<string_eatenItems=>>> <trim_<string_ewp_glutton4984•eatenPayloads=<string_eatenPayloads=>>>
+    evaluate: false
+  remove: true
+  removeDelay: 20
+- prefab: FireFlies
+  type: poke, gluttonSpit
+  filter: gluttonSpitHelperCheck
+  spawn:
+  - prefab: <par_1>
+    condition: <ge_<int_eatenCount>_1> AND <len_<par_<add_<int_eatenCount>_1>>> > 0
+    pos: 0.75,0.0,0.35
+    triggerRules: false
+    data: enigma•glutton•restoredSlot1
+  - prefab: <par_2>
+    condition: <ge_<int_eatenCount>_2> AND <len_<par_<add_<int_eatenCount>_2>>> > 0
+    pos: -0.594,0.544,0.38
+    triggerRules: false
+    data: enigma•glutton•restoredSlot2
+  - prefab: <par_3>
+    condition: <ge_<int_eatenCount>_3> AND <len_<par_<add_<int_eatenCount>_3>>> > 0
+    pos: 0.075,-0.857,0.41
+    triggerRules: false
+    data: enigma•glutton•restoredSlot3
+  - prefab: <par_4>
+    condition: <ge_<int_eatenCount>_4> AND <len_<par_<add_<int_eatenCount>_4>>> > 0
+    pos: 0.557,0.726,0.44
+    triggerRules: false
+    data: enigma•glutton•restoredSlot4
+  - prefab: <par_5>
+    condition: <ge_<int_eatenCount>_5> AND <len_<par_<add_<int_eatenCount>_5>>> > 0
+    pos: -0.955,-0.169,0.35
+    triggerRules: false
+    data: enigma•glutton•restoredSlot5
+  - prefab: <par_6>
+    condition: <ge_<int_eatenCount>_6> AND <len_<par_<add_<int_eatenCount>_6>>> > 0
+    pos: 0.865,-0.55,0.38
+    triggerRules: false
+    data: enigma•glutton•restoredSlot6
+  - prefab: <par_7>
+    condition: <ge_<int_eatenCount>_7> AND <len_<par_<add_<int_eatenCount>_7>>> > 0
+    pos: -0.28,1.043,0.41
+    triggerRules: false
+    data: enigma•glutton•restoredSlot7
+  - prefab: <par_8>
+    condition: <ge_<int_eatenCount>_8> AND <len_<par_<add_<int_eatenCount>_8>>> > 0
+    pos: -0.523,-1.007,0.44
+    triggerRules: false
+    data: enigma•glutton•restoredSlot8
+  - prefab: <par_9>
+    condition: <ge_<int_eatenCount>_9> AND <len_<par_<add_<int_eatenCount>_9>>> > 0
+    pos: 1.118,0.408,0.35
+    triggerRules: false
+    data: enigma•glutton•restoredSlot9
+  - prefab: <par_10>
+    condition: <ge_<int_eatenCount>_10> AND <len_<par_<add_<int_eatenCount>_10>>> > 0
+    pos: -1.151,0.475,0.38
+    triggerRules: false
+    data: enigma•glutton•restoredSlot10
+  - prefab: <par_11>
+    condition: <ge_<int_eatenCount>_11> AND <len_<par_<add_<int_eatenCount>_11>>> > 0
+    pos: 0.551,-1.177,0.41
+    triggerRules: false
+    data: enigma•glutton•restoredSlot11
+  - prefab: <par_12>
+    condition: <ge_<int_eatenCount>_12> AND <len_<par_<add_<int_eatenCount>_12>>> > 0
+    pos: 0.406,1.293,0.44
+    triggerRules: false
+    data: enigma•glutton•restoredSlot12
+  - prefab: <par_13>
+    condition: <ge_<int_eatenCount>_13> AND <len_<par_<add_<int_eatenCount>_13>>> > 0
+    pos: -1.22,-0.707,0.35
+    triggerRules: false
+    data: enigma•glutton•restoredSlot13
+  - prefab: <par_14>
+    condition: <ge_<int_eatenCount>_14> AND <len_<par_<add_<int_eatenCount>_14>>> > 0
+    pos: 1.431,-0.315,0.38
+    triggerRules: false
+    data: enigma•glutton•restoredSlot14
+  - prefab: <par_15>
+    condition: <ge_<int_eatenCount>_15> AND <len_<par_<add_<int_eatenCount>_15>>> > 0
+    pos: -0.874,1.243,0.41
+    triggerRules: false
+    data: enigma•glutton•restoredSlot15
+  - prefab: <par_16>
+    condition: <ge_<int_eatenCount>_16> AND <len_<par_<add_<int_eatenCount>_16>>> > 0
+    pos: -0.202,-1.562,0.44
+    triggerRules: false
+    data: enigma•glutton•restoredSlot16
+  - prefab: <par_17>
+    condition: <ge_<int_eatenCount>_17> AND <len_<par_<add_<int_eatenCount>_17>>> > 0
+    pos: 1.246,1.05,0.35
+    triggerRules: false
+    data: enigma•glutton•restoredSlot17
+  - prefab: <par_18>
+    condition: <ge_<int_eatenCount>_18> AND <len_<par_<add_<int_eatenCount>_18>>> > 0
+    pos: -1.684,0.07,0.38
+    triggerRules: false
+    data: enigma•glutton•restoredSlot18
+  - prefab: <par_19>
+    condition: <ge_<int_eatenCount>_19> AND <len_<par_<add_<int_eatenCount>_19>>> > 0
+    pos: 1.233,-1.227,0.41
+    triggerRules: false
+    data: enigma•glutton•restoredSlot19
+  - prefab: <par_20>
+    condition: <ge_<int_eatenCount>_20> AND <len_<par_<add_<int_eatenCount>_20>>> > 0
+    pos: -0.083,1.793,0.44
+    triggerRules: false
+    data: enigma•glutton•restoredSlot20
+  - prefab: <par_21>
+    condition: <ge_<int_eatenCount>_21> AND <len_<par_<add_<int_eatenCount>_21>>> > 0
+    pos: -1.185,-1.42,0.35
+    triggerRules: false
+    data: enigma•glutton•restoredSlot21
+  - prefab: <par_22>
+    condition: <ge_<int_eatenCount>_22> AND <len_<par_<add_<int_eatenCount>_22>>> > 0
+    pos: 1.888,0.254,0.38
+    triggerRules: false
+    data: enigma•glutton•restoredSlot22
+  - prefab: <par_23>
+    condition: <ge_<int_eatenCount>_23> AND <len_<par_<add_<int_eatenCount>_23>>> > 0
+    pos: -1.609,1.119,0.41
+    triggerRules: false
+    data: enigma•glutton•restoredSlot23
+  - prefab: <par_24>
+    condition: <ge_<int_eatenCount>_24> AND <len_<par_<add_<int_eatenCount>_24>>> > 0
+    pos: 0.442,-1.966,0.44
+    triggerRules: false
+    data: enigma•glutton•restoredSlot24
+  - prefab: <par_25>
+    condition: <ge_<int_eatenCount>_25> AND <len_<par_<add_<int_eatenCount>_25>>> > 0
+    pos: 1.029,1.796,0.35
+    triggerRules: false
+    data: enigma•glutton•restoredSlot25
+  - prefab: <par_26>
+    condition: <ge_<int_eatenCount>_26> AND <len_<par_<add_<int_eatenCount>_26>>> > 0
+    pos: -2.024,-0.646,0.38
+    triggerRules: false
+    data: enigma•glutton•restoredSlot26
+  - prefab: <par_27>
+    condition: <ge_<int_eatenCount>_27> AND <len_<par_<add_<int_eatenCount>_27>>> > 0
+    pos: 1.979,-0.914,0.41
+    triggerRules: false
+    data: enigma•glutton•restoredSlot27
+  - prefab: <par_28>
+    condition: <ge_<int_eatenCount>_28> AND <len_<par_<add_<int_eatenCount>_28>>> > 0
+    pos: -0.863,2.062,0.44
+    triggerRules: false
+    data: enigma•glutton•restoredSlot28
+  - prefab: <par_29>
+    condition: <ge_<int_eatenCount>_29> AND <len_<par_<add_<int_eatenCount>_29>>> > 0
+    pos: -0.775,-2.155,0.35
+    triggerRules: false
+    data: enigma•glutton•restoredSlot29
+  - prefab: <par_30>
+    condition: <ge_<int_eatenCount>_30> AND <len_<par_<add_<int_eatenCount>_30>>> > 0
+    pos: 2.053,1.079,0.38
+    triggerRules: false
+    data: enigma•glutton•restoredSlot30
+  remove: true
+  removeDelay: 0.2
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: state, action *
+  filter: taunterCheck
+  chance: 0.1
+  condition: ((<realtime> >= <long_enigma•behavior•speechAfter>))
+  data: long, enigma•behavior•speechAfter, <addlong_<realtime>_90>
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•positionedChat•relay, 0, 0, 2.6, nearby, <enigmaWorldId>, <possibleTauntsRoller>
+    delay: '2'
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: state, action *
+  filter: int, immortal, 1
+  poke:
+  - self: true
+    parameter: enigma•immortal•expire
+    delay: 120
+  condition: ((<long_enigma•immortal•expiresAt> = 0))
+  data: long, enigma•immortal•expiresAt, <addlong_<realtime>_120>
+  injectData: true
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, removeVfxImmortal
+  spawn:
+  - prefab: vfx_dragon_death
+    triggerRules: false
+- prefab: MonsterAI
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  filter: riftBornCheck
+  bannedFilters:
+  - bool, MonsterAI.m_aggravatable, true
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: bed,piece_workbench,ashwood_bed,piece_bed02,forge,blackforge,piece_magetable,windmill,piece_oven
+    maxDistance: 100
+  spawn:
+  - prefab: shieldgenerator_attack
+    data: riftBornExplosion
+  - prefab: lightningAOE
+    data: riftBornExplosion
+    pos: <randi_-15_15>,<randi_-15_15>,<randi_-9_9>
+    delay: 1
+    repeat: 13
+    repeatInterval: 0.6
+  condition: <int_riftBorn=0> = 1 AND (<int_enigma•summer•ally> != 1 AND <int_tamed> != 1 AND <bool_MonsterAI.m_aggravatable> != true AND (((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)))
+- prefab: MonsterAI
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  filter: riftBornCheck
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  objectsLimit: 1
+  objects:
+  - prefab: bed,piece_workbench,ashwood_bed,piece_bed02,forge,blackforge,piece_magetable,windmill,piece_oven
+    maxDistance: 100
+  spawn:
+  - prefab: shieldgenerator_attack
+    data: visualfx
+  - prefab: lightningAOE
+    data: visualfx
+    pos: <randi_-15_15>,<randi_-15_15>,<randi_-9_9>
+    delay: 1
+    repeat: 13
+    repeatInterval: 0.6
+  condition: <int_riftBorn=0> = 1 AND (<int_enigma•summer•ally> != 1 AND <int_tamed> != 1 AND <bool_MonsterAI.m_aggravatable> != true AND (((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)))
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: state, action *
+  maxY: 34
+  filter: tidebornCheck
+  chance: 0.6
+  spawn:
+  - prefab: fx_float_hitwater
+    pos: 0,0,0.75
+  objectRpc:
+  - name: RPC_Heal
+    1: float, 200
+    2: bool, 1
+    delay: 0.3
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: state, action *
+  filter: reviewerCheck
+  chance: 0.3
+  condition: ((<realtime> >= <long_enigma•behavior•speechAfter>))
+  data: long, enigma•behavior•speechAfter, <addlong_<realtime>_90>
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•positionedChat•relay, 0, 0, 1.2, nearby, <enigmaWorldId>, <possibleReviewsRoller>
+    delay: '4'
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: state, action *
+  filter: vanillaPuristCheck
+  chance: 0.4
+- prefab: MonsterAI
+  type: state, action *
+  chance: 0.1
+  filter: shapeShifterCheck
+  bannedFilters:
+  - int, enigma•paws344•member, 1
+  - int, enigma•summer•ally, 1
+  - bool, MonsterAI.m_aggravatable, true
+  poke:
+  - self: true
+    parameter: enigma•behavior•resolveShapeshift
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, enigma•behavior•resolveShapeshift
+  weight: 79.8
+  filter: shapeShifterCheck
+  spawn:
+  - prefab: vfx_spawn
+  poke:
+  - self: true
+    pars: enigma•gjall145•shapeSelected, <shapeShifterRoller>
+  bannedFilters:
+  - int, enigma•magic•fearActive, 1
+  - int, enigma•armorSapper29•active, 1
+  - int, enigma•paws344•member, 1
+  - int, enigma•summer•ally, 1
+  - bool, MonsterAI.m_aggravatable, true
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  condition: <bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false
+  maxY: 3000
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, enigma•behavior•resolveShapeshift
+  weight: 0.2
+  filter: shapeShifterCheck
+  spawn:
+  - prefab: vfx_spawn
+  swap:
+  - prefab: Bat
+    delay: 0.3
+    data: enigma•behavior•shapeForm
+    triggerRules: false
+  bannedFilters:
+  - int, enigma•magic•fearActive, 1
+  - int, enigma•armorSapper29•active, 1
+  - int, enigma•paws344•member, 1
+  - int, enigma•summer•ally, 1
+  - bool, MonsterAI.m_aggravatable, true
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  condition: <bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false
+  maxY: 3000
+- prefab: Eikthyr,gd_king,Bonemass,Dragon,GoblinKing,SeekerQueen,Fader
+  condition: (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)
+  type: destroy
+  filter: int, enigma•wildShape•role, 1
+  bannedFilter: int, bossRaidEntity, 1
+  spawn:
+  - prefab: HildirKey_mountaincave
+    data: SlayerKey
+    delay: 3.2
+  - prefab: fx_himminafl_hit
+    delay: 3
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: state, action *
+  filter: meteorerCheck
+  condition: <int_meteorer> = 1
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: bed,piece_workbench,ashwood_bed,piece_bed02,forge,blackforge,piece_magetable
+    maxDistance: 40
+    maxHeight: 40
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 30
+    maxHeight: 50
+    filters:
+    - int, dead, 0
+    parameter: triggerMeteor <zdo> meteor:<ticks>
+- prefab: Player
+  type: poke, triggerMeteor
+  condition: >-
+    <int_dead=0> = 0
+  weight: 1
+  spawn:
+  - prefab: projectile_ashlandmeteor
+    pos: <randi_-15_15>,<randi_-15_15>,<randi_30_90>
+  poke:
+  - target: <par1>
+    pars: enigma•visualLink•triggerSource, <zdo>, <par2>
+- prefab: Player
+  type: poke, triggerMeteor
+  condition: >-
+    <int_dead=0> = 0
+  weight: 1
+  spawn:
+  - prefab: projectile_ashlandmeteor2
+    pos: <randi_-20_20>,<randi_-20_20>,<randi_30_90>
+  poke:
+  - target: <par1>
+    pars: enigma•visualLink•triggerSource, <zdo>, <par2>
+- prefab: Player
+  type: poke, triggerMeteor
+  condition: >-
+    <int_dead=0> = 0
+  weight: 1
+  spawn:
+  - prefab: projectile_ashlandmeteor
+    pos: 0,0,<randi_30_90>
+  poke:
+  - target: <par1>
+    pars: enigma•visualLink•triggerSource, <zdo>, <par2>
+- prefab: Player
+  type: poke, triggerMeteor
+  condition: >-
+    <int_dead=0> = 0
+  weight: 1
+  spawn:
+  - prefab: projectile_ashlandmeteor2
+    pos: 0,0,<randi_30_90>
+  poke:
+  - target: <par1>
+    pars: enigma•visualLink•triggerSource, <zdo>, <par2>
+- prefab: Player
+  type: poke, triggerMeteor
+  condition: >-
+    <int_dead=0> = 0
+  weight: 1
+  spawn:
+  - prefab: projectile_ashlandmeteor
+    pos: <randi_-15_15>,<randi_-15_15>,<randi_30_90>
+    delay: <shortRandomizedDelays>
+  - prefab: projectile_ashlandmeteor
+    pos: <randi_-15_15>,<randi_-15_15>,<randi_30_90>
+    delay: <shortRandomizedDelays>
+  - prefab: projectile_ashlandmeteor
+    pos: <randi_-15_15>,<randi_-15_15>,<randi_30_90>
+    delay: <shortRandomizedDelays>
+  poke:
+  - target: <par1>
+    pars: enigma•visualLink•triggerSource, <zdo>, <par2>
+- prefab: Player
+  type: poke, triggerMeteor
+  condition: >-
+    <int_dead=0> = 0
+  weight: 1
+  spawn:
+  - prefab: projectile_ashlandmeteor
+    pos: <randi_-20_20>,<randi_-20_20>,<randi_30_90>
+    delay: <veryShortRandomizedDelays>
+  - prefab: projectile_ashlandmeteor2
+    pos: <randi_-20_20>,<randi_-20_20>,<randi_30_90>
+  poke:
+  - target: <par1>
+    pars: enigma•visualLink•triggerSource, <zdo>, <par2>
+- prefab: MonsterAI
+  type: state, action *
+  filter: shacklerCheck
+  bannedFilters:
+  - bool, MonsterAI.m_aggravatable, true
+  chance: 0.3
+  bannedObjects:
+  - prefab: fx_greenroots_projectile_hit
+    maxDistance: 10
+    maxHeight: 10
+  spawn:
+  - prefab: fx_greenroots_projectile_hit
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 5
+    maxHeight: 12
+    filters:
+    - int, dead, 0
+    parameter: triggerShackle <zdo> shackle:<ticks>
+    delay: 5
+  condition: "(<int_shackler> = 1) AND <int_enigma•summer•ally> != 1 AND <int_tamed> != 1 AND <bool_MonsterAI.m_aggravatable> != true AND (('<prefab>' != 'Gjall' OR <int_level=1> >= 3))"
+- prefab: Player
+  type: poke, triggerShackle
+  condition: >-
+    <int_dead=0> = 0
+  spawn:
+  - prefab: fx_greenroots_projectile_hit
+  objectRpc:
+  - name: RPC_Damage
+    1: hit, status=ImmobilizedAshlands
+    delay: 0.3
+  poke:
+  - target: <par1>
+    pars: enigma•visualLink•blueSource, <zdo>, <par2>
+    delay: 0.3
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: state, action *
+  filter: hiderCheck
+  chance: 0.2
+  poke:
+  - self: true
+    pars: enigma•hider•disguiseRoute5240, 0
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: create
+  filter: hiderCheck
+  poke:
+  - self: true
+    pars: enigma•hider•disguiseRoute5240, 10
+- prefab: MonsterAI
+  type: poke, enigma•hider•disguiseRoute5240 *
+  filter: hiderCheck
+  biomes: Mountain,DeepNorth
+  poke:
+  - self: true
+    pars: enigma•hider•hideIce5240
+    delay: <par1>
+- prefab: MonsterAI
+  type: poke, enigma•hider•disguiseRoute5240 *
+  filter: hiderCheck
+  bannedBiomes: Mountain,DeepNorth
+  objects:
+  - prefab: LocationProxy
+    maxDistance: 115
+    maxHeight: 260
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 30
+    - int, enigma•skyStarter•state, 2
+    - int, enigma•skyAuto•enabled, 1
+    bannedFilters:
+    - int, e21•reset•condemned, 1
+    - int, enigma•nonKillDeparture, 1
+  poke:
+  - self: true
+    pars: enigma•hider•hideIce5240
+    delay: <par1>
+- prefab: MonsterAI
+  type: poke, enigma•hider•disguiseRoute5240 *
+  filter: hiderCheck
+  fallback: true
+  poke:
+  - prefab: TreeBase
+    limit: 1
+    maxDistance: 100
+    maxHeight: 100
+    parameter: findTreePrefabType <zdo>
+    delay: <par1>
+- prefab: TreeBase
+  type: poke, findTreePrefabType
+  poke:
+  - target: <par1>
+    parameter: returnTreePrefabType <prefab>
+- prefab: MonsterAI
+  type: poke, returnTreePrefabType
+  filter: hiderCheck
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  condition: >-
+    <int_dead=0> = 0 AND <int_tamed=0> = 0 AND '<string_monsterType>' != '' AND <bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false AND '<rest_1>' != '' AND NOT (<sublong_<long_ewp_enigma•hider5321•hideLease=0>_<ticks>> > 0 AND <sublong_<long_ewp_enigma•hider5321•hideLease=0>_<ticks>> <= 10000000)
+  data: long, ewp_enigma•hider5321•hideLease, <addlong_<ticks>_10000000>
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•hider5321•finishHide, <addlong_<ticks>_10000000>, <rest_1>
+    delay: 0.3
+- prefab: MonsterAI
+  type: poke, enigma•hider•hideIce5240
+  filter: hiderCheck
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  condition: >-
+    <int_dead=0> = 0 AND <int_tamed=0> = 0 AND '<string_monsterType>' != '' AND <bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false AND 'IceShard_04' != '' AND NOT (<sublong_<long_ewp_enigma•hider5321•hideLease=0>_<ticks>> > 0 AND <sublong_<long_ewp_enigma•hider5321•hideLease=0>_<ticks>> <= 10000000)
+  data: long, ewp_enigma•hider5321•hideLease, <addlong_<ticks>_10000000>
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•hider5321•finishHide, <addlong_<ticks>_10000000>, IceShard_04
+    delay: 0.3
+- prefab: MonsterAI
+  type: poke, enigma•hider5321•finishHide * *
+  filter: hiderCheck
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  condition: >-
+    <par1=0> > 0 AND <par1=0> = <long_ewp_enigma•hider5321•hideLease=0> AND '<par2>' != '' AND <int_dead=0> = 0 AND <int_tamed=0> = 0 AND '<string_monsterType>' != '' AND <bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false
+  swap:
+  - prefab: <par2>
+    data: long, ewp_enigma•hider5321•hideLease, 0
+- prefab: Player
+  type: state, resetcloth
+  chance: 0.1
+  poke:
+  - prefab: TreeBase,IceShard_04
+    filter: hiderCheck
+    limit: 1
+    maxDistance: 10
+    maxHeight: 20
+    parameter: returnToMonsterType
+- prefab: TreeBase,IceShard_04
+  type: poke, returnToMonsterType
+  filter: hiderCheck
+  condition: >-
+    '<string_monsterType>' != '' AND NOT (<sublong_<long_ewp_enigma•hider5320•revealLease=0>_<ticks>> > 0 AND <sublong_<long_ewp_enigma•hider5320•revealLease=0>_<ticks>> <= 40000000)
+  data: long, ewp_enigma•hider5320•revealLease, <addlong_<ticks>_40000000>
+  injectData: true
+  spawn:
+  - prefab: fx_Fader_CorpseExplosion
+  poke:
+  - self: true
+    pars: enigma•hider5320•finishReveal, <addlong_<ticks>_40000000>
+    delay: 2.3
+- prefab: TreeBase,IceShard_04
+  type: poke, enigma•hider5320•finishReveal *
+  filter: hiderCheck
+  condition: >-
+    <par1=0> > 0 AND <par1=0> = <long_ewp_enigma•hider5320•revealLease=0> AND '<string_monsterType>' != ''
+  swap:
+  - prefab: <string_monsterType>
+    data: long, ewp_enigma•hider5320•revealLease, 0
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: state, freezeframe
+  filter: conductorCheck
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  - int, conductorCooling, 1
+  chance: 0.7
+  data: int, conductorCooling, 1
+  injectData: true
+  spawn:
+  - prefab: fx_himminafl_hit
+  poke:
+  - prefab: MonsterAI
+    limit: 1
+    minDistance: 2
+    maxDistance: 15
+    maxHeight: 12
+    bannedFilters:
+    - int, tamed, 1
+    - bool, MonsterAI.m_aggravatable, true
+    - int, conductor, 1
+    parameter: receiveConductorEnemyDischarge
+  - prefab: Player
+    limit: 5
+    maxDistance: 3.5
+    maxHeight: 6
+    parameter: receiveConductorPlayerShock <zdo> conductor:<ticks>
+  - self: true
+    parameter: clearConductorCooling
+    delay: 1.5
+- prefab: MonsterAI
+  type: poke, receiveConductorEnemyDischarge
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  - int, conductor, 1
+  objectRpc:
+  - name: RPC_Damage
+    1: hit, lightning=70 force=20 stagger=1 block=true dodge=true
+  spawn:
+  - prefab: fx_himminafl_hit
+- prefab: Player
+  type: poke, receiveConductorPlayerShock
+  objectRpc:
+  - name: RPC_Damage
+    1: hit, lightning=35 force=10 block=true dodge=true
+  spawn:
+  - prefab: fx_himminafl_hit
+  poke:
+  - target: <par1>
+    pars: enigma•visualLink•triggerSource, <zdo>, <par2>
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, clearConductorCooling
+  data: int, conductorCooling, 0
+  injectData: true
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•behavior•action•dreadbellCheck stagger
+  filter: dreadbellCheck
+  weight: 1e+30
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•behavior•action•dreadbellCheck step
+  filter: dreadbellCheck
+  weight: 1e+30
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, enigma•behavior•action•dreadbellCheck *
+  filter: dreadbellCheck
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  - int, dreadbellRingCooldown, 1
+  chance: 0.25
+  weight: 1
+  data: int, dreadbellRingCooldown, 1
+  injectData: true
+  objectRpc:
+  - name: RPC_AddNoise
+    1: float, 80
+  spawn:
+  - prefab: sfx_hatchling_idle
+  - prefab: fx_guardstone_permitted_add
+  poke:
+  - prefab: MonsterAI
+    limit: 8
+    minDistance: 2
+    maxDistance: 35
+    maxHeight: 20
+    bannedFilters:
+    - int, tamed, 1
+    - bool, MonsterAI.m_aggravatable, true
+    parameter: receiveDreadbellAlert
+    delay: <veryShortRandomizedDelays>
+  - self: true
+    parameter: clearDreadbellRingCooldown
+    delay: 8
+- prefab: MonsterAI
+  type: poke, receiveDreadbellAlert
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  objectRpc:
+  - name: Alert
+  spawn:
+  - prefab: vfx_spawn
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, clearDreadbellRingCooldown
+  data: int, dreadbellRingCooldown, 0
+  injectData: true
+- prefab: MonsterAI
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  filter: dreadbellCheck
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  spawn:
+  - prefab: vfx_Place_charcoalkiln
+  - prefab: fx_guardstone_permitted_removed
+  poke:
+  - prefab: MonsterAI
+    limit: 12
+    maxDistance: 30
+    maxHeight: 20
+    bannedFilters:
+    - int, tamed, 1
+    - bool, MonsterAI.m_aggravatable, true
+    - bool, boss, true
+    - int, dreadbell, 1
+    - int, dreadbellPanicked, 1
+    - int, isUberMonster, 1
+    - int, isSlayerLord, 1
+    - int, isSuperSlayerLord, 1
+    - int, isSwapTrader, 1
+    parameter: receiveDreadbellPanic
+    delay: <veryShortRandomizedDelays>
+  condition: ((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND
+    <int_e21•reset•condemned> != 1)
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, receiveDreadbellPanic
+  bannedFilters:
+  - bool, boss, true
+  - int, dreadbell, 1
+  - int, enigma•nemesis•identity, 1
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  - int, dreadbellPanicked, 1
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  data: dreadbellPanicData
+  injectData: false
+  spawn:
+  - prefab: fx_guardstone_permitted_removed
+  - prefab: vfx_spawn
+  condition: (<bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false AND <int_dead> = 0 AND <float_health=1> > 0)
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  injectData: true
+  data: float, enigma•teletroller•nextSearch, <add_<time>_30>
+  condition: ((<time> >= <float_enigma•teletroller•nextSearch>))
+  types:
+  - create
+  - state, action *
+  filter: teletrollerCheck
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•teletroller•destinationReady, 1
+  poke:
+  - prefab: LocationProxy
+    filter: hash, location, StoneCircle
+    limit: 1
+    maxDistance: 600
+    maxHeight: 5000
+    parameter: enigma•teletroller•cacheRequest <zdo>
+- prefab: LocationProxy
+  type: poke, enigma•teletroller•cacheRequest
+  filter: hash, location, StoneCircle
+  poke:
+  - target: <par1>
+    parameter: enigma•teletroller•cacheDestination <x> <z> <add_2_<y>>
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•teletroller•cacheDestination
+  filter: teletrollerCheck
+  data: enigma•teletroller•cacheDestination
+  injectData: true
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•behavior•action•teletrollerCheck stagger
+  excludePrefab: Dverger,DvergerMageFire,DvergerMageSupport,DvergerMageIce,DvergerAshlands
+  filter: teletrollerCheck
+  weight: 1e+30
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•behavior•action•teletrollerCheck step
+  excludePrefab: Dverger,DvergerMageFire,DvergerMageSupport,DvergerMageIce,DvergerAshlands
+  filter: teletrollerCheck
+  weight: 1e+30
+- prefab: MonsterAI
+  type: poke, enigma•behavior•action•teletrollerCheck *
+  weight: 1
+  excludePrefab: Dverger,DvergerMageFire,DvergerMageSupport,DvergerMageIce,DvergerAshlands
+  filters:
+  - int, teletroller, 1
+  - int, enigma•teletroller•destinationReady, 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  poke:
+  - prefab: MonsterAI
+    limit: 1
+    minDistance: 0.25
+    maxDistance: 10
+    maxHeight: 40
+    bannedFilters:
+    - int, teletroller, 1
+    - int, tamed, 1
+    parameter: riftTeleportEventMonstersStarter <float_enigma•teletroller•destX> <float_enigma•teletroller•destZ> <float_enigma•teletroller•destY>
+    delay: 1.4
+  - prefab: Player
+    limit: 1
+    minDistance: 0.25
+    maxDistance: 6
+    maxHeight: 40
+    parameter: teleTrollerTeleportEvent <float_enigma•teletroller•destX> <float_enigma•teletroller•destZ> <float_enigma•teletroller•destY> <prefab> <zdo> teletroller:<ticks>
+    delay: 1.4
+- prefab: MonsterAI
+  type: poke, riftTeleportEventMonstersStarter
+  spawn:
+  - prefab: fx_Fader_CorpseExplosion
+  poke:
+  - self: true
+    parameter: riftTeleportEventMonsters <add_<par_1>_<randi_-7_7>> <add_<par_2>_<randi_-7_7>> <par_3>
+    delay: 0.2
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  condition: <bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false
+- prefab: Player
+  type: poke, teleTrollerTeleportEvent
+  spawn:
+  - prefab: fx_Fader_CorpseExplosion
+  poke:
+  - self: true
+    parameter: finalizeTeleTrollerTeleportEvent <par_1> <par_2> <par_3>
+    delay: 1
+  - target: <par5>
+    pars: enigma•visualLink•blueSource, <zdo>, <par6>
+- prefab: Player
+  type: poke, finalizeTeleTrollerTeleportEvent
+  clientRpc:
+  - name: RPC_TeleportPlayer
+    target: owner
+    1: vec, <add_<par_1>_<randi_-7_7>>,<add_<par_2>_<randi_-7_7>>,<par_3>
+    2: quat, 1
+    3: bool, <gt_<distance_<pos>_<par_1>,<par_2>,<par_3>>_180>
+- prefab: Player
+  type: create
+  poke:
+  - self: true
+    parameter: enigma•alarmist•resumeNearby
+    delay: 2
+- prefab: Player
+  type: poke, enigma•alarmist•resumeNearby
+  poke:
+  - prefab: MonsterAI
+    filters:
+    - alarmistCheck
+    - int, alarmistTriggered, 1
+    - enigma•alarmist•expiryCandidate
+    bannedFilter: int, enigma•summer•ally, 1
+    maxDistance: 200
+    maxHeight: 100
+    limit: 16
+    parameter: removeSpentAlarmist
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•terminal•commit•d8ae930b255a
+  data: int, enigma•sapper•detonated, 1
+  injectData: true
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: state, action *
+  filter: assassinCheck
+  poke:
+  - self: true
+    parameter: enigma•behavior•action•assassinCheck <par1>
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: state, action *
+  filter: dreadbellCheck
+  poke:
+  - self: true
+    parameter: enigma•behavior•action•dreadbellCheck <par1>
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: state, action *
+  filter: parasiticCheck
+  poke:
+  - self: true
+    parameter: enigma•behavior•action•parasiticCheck <par1>
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: state, action *
+  filter: teletrollerCheck
+  poke:
+  - self: true
+    parameter: enigma•behavior•action•teletrollerCheck <par1>
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilters: &id001
+  - int, enigma•summer•ally, 1
+  - int, enigma•nemesis•identity, 1
+  - seaBat
+  type: poke, enigma•behavior•apply
+  poke:
+  - self: <ne_<int_enigma•behavior•baseCaptured=0>_1>
+    parameter: enigma•behavior•capture
+  - self: true
+    parameter: enigma•behavior•commit <par1>
+  condition: NOT (<int_enigma•behavior•baseCaptured=0> = 1 AND "<eq_<enigma•behavior5273•direct•<par1>>_1>" = "true" AND "arg•<par>" = "arg•enigma•behavior•apply <par1>") AND ((<int_dead=0> !=
+    1 AND <float_health=1> > 0) AND ((<int_hasMonsterVariantName=0> != 1 OR (NOT ("‖affix•<enigma•behavior•marker•<par1>>‖" IN "‖affix•apparition‖,‖affix•fadingApparition‖,‖affix•weakApparition‖")
+    OR (<int_apparition=0> != 1 AND <int_fadingApparition=0> != 1 AND <int_weakApparition=0> != 1)))))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilters: *id001
+  type: poke, enigma•behavior•apply
+  condition: "((<int_enigma•behavior•baseCaptured=0> = 1 AND \"<eq_<enigma•behavior5273•direct•<par1>>_1>\" = \"true\" AND \"arg•<par>\" = \"arg•enigma•behavior•apply <par1>\") AND ((<int_dead=0> != 1 AND <float_health=1> > 0) AND (((<int_hasMonsterVariantName=0> != 1 OR (NOT (\"‖affix•<enigma•behavior•marker•<par1>>‖\" IN \"‖affix•apparition‖,‖affix•fadingApparition‖,‖affix•weakApparition‖\") OR (<int_apparition=0> != 1 AND <int_fadingApparition=0> != 1 AND <int_weakApparition=0> != 1))) AND ((((((((((((((((<int_hasVariants> < 3 AND (<int_stuck> = 0 OR '<par1>' = 'parasiticDataSecond' OR '<par1>' = 'tankDataSecond')) AND (<int_<enigma•behavior•marker•<par1>>> = 0 AND (('<par1>' != 'assassinData' AND '<par1>' != 'assassinDataSecond') OR <y> <= 3000)))) AND (\"‖affix•<enigma•behavior•marker•<par1>>‖\" NOT IN \"‖affix•immortal‖,‖affix•riftBorn‖,‖affix•sapper‖,‖affix•sporeBearer‖\" OR (<int_volatile> = 0))))))))))) AND ('<enigma•behavior•marker•<par1>>' != 'volatile' OR (<int_immortal> = 0 AND <int_riftBorn> = 0 AND <int_sapper> = 0 AND <int_sporeBearer> = 0))) AND (<y> <= 3000 OR (NOT (\"‖affix•<enigma•behavior•marker•<par1>>‖\" IN \"‖affix•assassin‖,‖affix•hider‖,‖affix•immortal‖,‖affix•meteorer‖,‖affix•riftBorn‖,‖affix•teletroller‖,‖affix•tideborn‖,‖affix•volatile‖,‖affix•warlock‖\")))) AND NOT ((<int_isSlayerLord> = 1 OR <int_isSuperSlayerLord> = 1 OR <int_isUberMonster> = 1 OR '<prefab>' = 'Volture') AND ('<par1>' = 'crazedData' OR '<par1>' = 'crazedDataSecond' OR '<par1>' = 'enigma•plainsCrypt•crazedData')) AND ((NOT (\"‖affix•<enigma•behavior•marker•<par1>>‖\" IN \"‖affix•bowstriker‖,‖affix•arroweater‖,‖affix•spelleater‖,‖affix•echostriker‖,‖affix•magebait‖\") OR (<int_enigma•counter•role> = 0 AND <int_parasitic> = 0)) AND (<int_enigma•counter•role> = 0 OR NOT ('<enigma•behavior•marker•<par1>>' = 'parasitic'))))))))) AND NOT (('<prefab>' = 'TrollFrost' AND <int_enigma•fort29•boss=0> = 1) AND ('<par1>' = 'idolatorData' OR '<par1>' = 'idolatorDataSecond' OR '<par1>' = 'enigma•plainsCrypt•idolatorData'))"
+  data: <par1>
+  injectData: false
+  poke:
+  - self: <ge_<search_|<par1>|_|volatileData|volatileDataSecond|enigma•plainsCrypt•volatileData|_0=-1>_0>
+    parameter: enigma•behavior358•volatileWarning <par1>
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilters: *id001
+  type: poke, enigma•behavior•apply
+  condition: (<int_enigma•behavior•baseCaptured=0> = 1 AND "<eq_<enigma•behavior5273•direct•<par1>>_1>" = "true" AND "arg•<par>" = "arg•enigma•behavior•apply <par1>") AND ((<int_dead=0> != 1 AND
+    <float_health=1> > 0) AND ((<int_hasMonsterVariantName=0> != 1 OR (NOT ("‖affix•<enigma•behavior•marker•<par1>>‖" IN "‖affix•apparition‖,‖affix•fadingApparition‖,‖affix•weakApparition‖") OR
+    (<int_apparition=0> != 1 AND <int_fadingApparition=0> != 1 AND <int_weakApparition=0> != 1))) AND ((((((((((((((((<int_hasVariants> < 3 AND (<int_stuck> = 0 OR '<par1>' = 'parasiticDataSecond'
+    OR '<par1>' = 'tankDataSecond')) AND (<int_<enigma•behavior•marker•<par1>>> = 0 AND (('<par1>' != 'assassinData' AND '<par1>' != 'assassinDataSecond') OR <y> <= 3000)))) AND ("‖affix•<enigma•behavior•marker•<par1>>‖"
+    NOT IN "‖affix•immortal‖,‖affix•riftBorn‖,‖affix•sapper‖,‖affix•sporeBearer‖" OR (<int_volatile> = 0))))))))))) AND ('<enigma•behavior•marker•<par1>>' != 'volatile' OR (<int_immortal> = 0
+    AND <int_riftBorn> = 0 AND <int_sapper> = 0 AND <int_sporeBearer> = 0))) AND (<y> <= 3000 OR (NOT ("‖affix•<enigma•behavior•marker•<par1>>‖" IN "‖affix•assassin‖,‖affix•hider‖,‖affix•immortal‖,‖affix•meteorer‖,‖affix•riftBorn‖,‖affix•teletroller‖,‖affix•tideborn‖,‖affix•volatile‖,‖affix•warlock‖"))))
+    AND ((<int_isSlayerLord> = 1 OR <int_isSuperSlayerLord> = 1 OR <int_isUberMonster> = 1 OR '<prefab>' = 'Volture') AND ('<par1>' = 'crazedData' OR '<par1>' = 'crazedDataSecond' OR '<par1>'
+    = 'enigma•plainsCrypt•crazedData')) AND ((NOT ("‖affix•<enigma•behavior•marker•<par1>>‖" IN "‖affix•bowstriker‖,‖affix•arroweater‖,‖affix•spelleater‖,‖affix•echostriker‖,‖affix•magebait‖")
+    OR (<int_enigma•counter•role> = 0 AND <int_parasitic> = 0)) AND (<int_enigma•counter•role> = 0 OR NOT ('<enigma•behavior•marker•<par1>>' = 'parasitic')))))))
+  data: <par1>Exempt192
+  injectData: false
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, enigma•behavior•capture
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•behavior•baseCaptured, 1
+  data: enigma•behavior•base
+  injectData: true
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•nemesis•identity, 1
+  type: poke, enigma•behavior•commit
+  condition: "((<int_dead=0> != 1 AND <float_health=1> > 0) AND (((<int_hasMonsterVariantName=0> != 1 OR (NOT (\"‖affix•<enigma•behavior•marker•<par1>>‖\" IN \"‖affix•apparition‖,‖affix•fadingApparition‖,‖affix•weakApparition‖\") OR (<int_apparition=0> != 1 AND <int_fadingApparition=0> != 1 AND <int_weakApparition=0> != 1))) AND ((((((((((((((((<int_hasVariants> < 3 AND (<int_stuck> = 0 OR '<par1>' = 'parasiticDataSecond' OR '<par1>' = 'tankDataSecond')) AND (<int_<enigma•behavior•marker•<par1>>> = 0 AND (('<par1>' != 'assassinData' AND '<par1>' != 'assassinDataSecond') OR <y> <= 3000)))) AND (\"‖affix•<enigma•behavior•marker•<par1>>‖\" NOT IN \"‖affix•immortal‖,‖affix•riftBorn‖,‖affix•sapper‖,‖affix•sporeBearer‖\" OR (<int_volatile> = 0))))))))))) AND ('<enigma•behavior•marker•<par1>>' != 'volatile' OR (<int_immortal> = 0 AND <int_riftBorn> = 0 AND <int_sapper> = 0 AND <int_sporeBearer> = 0))) AND (<y> <= 3000 OR (NOT (\"‖affix•<enigma•behavior•marker•<par1>>‖\" IN \"‖affix•assassin‖,‖affix•hider‖,‖affix•immortal‖,‖affix•meteorer‖,‖affix•riftBorn‖,‖affix•teletroller‖,‖affix•tideborn‖,‖affix•volatile‖,‖affix•warlock‖\")))) AND NOT ((<int_isSlayerLord> = 1 OR <int_isSuperSlayerLord> = 1 OR <int_isUberMonster> = 1 OR '<prefab>' = 'Volture') AND ('<par1>' = 'crazedData' OR '<par1>' = 'crazedDataSecond' OR '<par1>' = 'enigma•plainsCrypt•crazedData')) AND ((NOT (\"‖affix•<enigma•behavior•marker•<par1>>‖\" IN \"‖affix•bowstriker‖,‖affix•arroweater‖,‖affix•spelleater‖,‖affix•echostriker‖,‖affix•magebait‖\") OR (<int_enigma•counter•role> = 0 AND <int_parasitic> = 0)) AND (<int_enigma•counter•role> = 0 OR NOT ('<enigma•behavior•marker•<par1>>' = 'parasitic')))))))) AND NOT (('<prefab>' = 'TrollFrost' AND <int_enigma•fort29•boss=0> = 1) AND ('<par1>' = 'idolatorData' OR '<par1>' = 'idolatorDataSecond' OR '<par1>' = 'enigma•plainsCrypt•idolatorData'))"
+  data: <par1>
+  injectData: false
+  poke:
+  - self: <ge_<search_|<par1>|_|volatileData|volatileDataSecond|enigma•plainsCrypt•volatileData|_0=-1>_0>
+    parameter: enigma•behavior358•volatileWarning <par1>
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•nemesis•identity, 1
+  type: poke, enigma•behavior•commit
+  condition: (<int_dead=0> != 1 AND <float_health=1> > 0) AND ((<int_hasMonsterVariantName=0> != 1 OR (NOT ("‖affix•<enigma•behavior•marker•<par1>>‖" IN "‖affix•apparition‖,‖affix•fadingApparition‖,‖affix•weakApparition‖") OR (<int_apparition=0> != 1 AND <int_fadingApparition=0> != 1 AND <int_weakApparition=0> != 1))) AND ((((((((((((((((<int_hasVariants> < 3 AND (<int_stuck> = 0 OR '<par1>' = 'parasiticDataSecond' OR '<par1>' = 'tankDataSecond')) AND (<int_<enigma•behavior•marker•<par1>>> = 0 AND (('<par1>' != 'assassinData' AND '<par1>' != 'assassinDataSecond') OR <y> <= 3000)))) AND ("‖affix•<enigma•behavior•marker•<par1>>‖" NOT IN "‖affix•immortal‖,‖affix•riftBorn‖,‖affix•sapper‖,‖affix•sporeBearer‖" OR (<int_volatile> = 0))))))))))) AND ('<enigma•behavior•marker•<par1>>' != 'volatile' OR (<int_immortal> = 0 AND <int_riftBorn> = 0 AND <int_sapper> = 0 AND <int_sporeBearer> = 0))) AND (<y> <= 3000 OR (NOT ("‖affix•<enigma•behavior•marker•<par1>>‖" IN "‖affix•assassin‖,‖affix•hider‖,‖affix•immortal‖,‖affix•meteorer‖,‖affix•riftBorn‖,‖affix•teletroller‖,‖affix•tideborn‖,‖affix•volatile‖,‖affix•warlock‖")))) AND ((<int_isSlayerLord> = 1 OR <int_isSuperSlayerLord> = 1 OR <int_isUberMonster> = 1 OR '<prefab>' = 'Volture') AND ('<par1>' = 'crazedData' OR '<par1>' = 'crazedDataSecond' OR '<par1>' = 'enigma•plainsCrypt•crazedData')) AND ((NOT ("‖affix•<enigma•behavior•marker•<par1>>‖" IN "‖affix•bowstriker‖,‖affix•arroweater‖,‖affix•spelleater‖,‖affix•echostriker‖,‖affix•magebait‖") OR (<int_enigma•counter•role> = 0 AND <int_parasitic> = 0)) AND (<int_enigma•counter•role> = 0 OR NOT ('<enigma•behavior•marker•<par1>>' = 'parasitic'))))))
+  data: <par1>Exempt192
+  injectData: false
+- prefab: FireFlies
+  type: create
+  filter: int, enigma•behavior•sporeDelay, 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•sporeImpact
+    delay: 3
+- prefab: FireFlies
+  type: poke, enigma•behavior•sporeImpact
+  filter: int, enigma•behavior•sporeDelay, 1
+  poke:
+  - prefab: Player,MonsterAI
+    limit: 0
+    maxDistance: 5
+    maxHeight: 5
+    pars: sporeBearerpoisonboom, <pos>
+  spawn:
+  - prefab: fx_Fader_CorpseExplosion
+    triggerRules: false
+- name: enigma•alarmist•armedExpiry
+  ints:
+  - alarmistTriggered, 1
+  floats:
+  - enigma•alarmist•expiresAt, <add_<time>_90>
+- name: enigma•behavior•sporeDelay
+  ints:
+  - enigma•behavior•sporeDelay, 1
+  floats:
+  - TimedDestruction.m_timeout, 5
+  - scaleScalar, 0.01
+- name: enigma•behavior•base
+  ints:
+  - enigma•behavior•baseCaptured, 1
+  floats:
+  - enigma•behavior•baseScale, <add_<mul_<float_scaleScalar=1>_<sub_1_<min_1_<int_crazed>>>>_<min_1_<int_crazed>>>
+  - enigma•behavior•basespeed, <float_Humanoid.m_speed>
+  - enigma•behavior•basewalkSpeed, <float_Humanoid.m_walkSpeed>
+  - enigma•behavior•basecrouchSpeed, <float_Humanoid.m_crouchSpeed>
+  - enigma•behavior•baserunSpeed, <float_Humanoid.m_runSpeed>
+  - enigma•behavior•baseswimSpeed, <float_Humanoid.m_swimSpeed>
+  - enigma•behavior•baseflySlowSpeed, <float_Humanoid.m_flySlowSpeed>
+  - enigma•behavior•baseflyFastSpeed, <float_Humanoid.m_flyFastSpeed>
+- name: enigma•behavior•assassinAttack
+  strings:
+  - enigma•behavior•actor, <zdo>
+  longs:
+  - enigma•behavior•assassinNext, <addlong_<realtime>_8>
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•manipulator•identify
+  condition: (<sub_<len_•<string_enigma•manipulator•identity>>_1> = 0)
+  data: string, enigma•manipulator•identity, m:<zdo>:<realtime>
+  injectData: true
+- prefab: MonsterAI
+  type: destroy
+  filter: manipulatorCheck
+  condition: ((<len_<string_enigma•manipulator•identity>> > 0)) AND (<int_bf132•owned> != 1)
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•behavior•test, 1
+  poke:
+  - prefab: MonsterAI
+    filter: string, enigma•manipulator•owner, <string_enigma•manipulator•identity>
+    maxDistance: 120
+    maxHeight: 100
+    limit: 32
+    pars: enigma•manipulator•release, <string_enigma•manipulator•identity>
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: state, action *
+  filters:
+  - manipulatedCheck
+  condition: ((<int_manipulated> = 1 AND <int_enigma•manipulator•released> = 0 AND <int_enigma•summer•ally> != 1) AND ((NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND ((<len_<string_enigma•manipulator•owner>> > 0 AND <realtime> >= <long_enigma•manipulator•checkAfter>))))) AND (<sublong_<long_ewp_enigma•manipulator28•presentAfter>_<realtime>> != 1)
+  data: long, enigma•manipulator•checkAfter, <addlong_<realtime>_10>
+  injectData: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filter: string, enigma•manipulator•identity, <string_enigma•manipulator•owner>
+    maxDistance: 120
+    maxHeight: 100
+  poke:
+  - self: true
+    pars: enigma•manipulator•lostCheck, <string_enigma•manipulator•owner>
+    delay: 3
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: state, action *
+  filters:
+  - manipulatedCheck
+  condition: ((<int_manipulated> = 1 AND <int_enigma•manipulator•released> = 0 AND <int_enigma•summer•ally> != 1) AND ((NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND ((<len_<string_enigma•manipulator•owner>> > 0 AND <realtime> >= <long_enigma•manipulator•checkAfter>))))) AND (<sublong_<long_ewp_enigma•manipulator28•presentAfter>_<realtime>> != 1)
+  data: long, ewp_enigma•manipulator28•presentAfter, <addlong_<realtime>_1>
+  injectData: true
+  triggerRules: false
+- prefab: MonsterAI
+  condition: <int_manipulated> = 1 AND <int_enigma•manipulator•released> = 0 AND <int_enigma•summer•ally> != 1
+  type: poke, enigma•manipulator•lostCheck
+  filters:
+  - manipulatedCheck
+  - string, enigma•manipulator•owner, <par1>
+  bannedObjects:
+  - prefab: MonsterAI
+    filter: string, enigma•manipulator•identity, <par1>
+    maxDistance: 120
+    maxHeight: 100
+  poke:
+  - self: true
+    pars: enigma•manipulator•release, <par1>
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, enigma•manipulator•release
+  filters:
+  - manipulatedCheck
+  - int, enigma•manipulator•released, 0
+  - string, enigma•manipulator•owner, <par1>
+  bannedFilters:
+  - int, enigma•nemesis•identity, 1
+  - int, enigma•summer•ally, 1
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  condition: (<len_<par1>> > 0 AND <bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false)
+  data: enigma•manipulator•releasedData
+  injectData: false
+  spawn:
+  - prefab: fx_guardstone_permitted_removed
+    triggerRules: false
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  types:
+  - state, action *
+  - poke, enigma•immortal•expire
+  filter: int, immortal, 1
+  condition: (<long_enigma•immortal•expiresAt> > 0 AND <realtime> >= <long_enigma•immortal•expiresAt>)
+  spawn:
+  - prefab: vfx_dragon_death
+    triggerRules: false
+  remove: true
+  triggerRules: false
+  poke:
+  - prefab: vfx_GoblinShield,vfx_Smoked,vfx_Potion_health_medium
+    filter: string, enigma•phaseAura•host, <zdo>
+    maxDistance: 30
+    maxHeight: 40
+    parameter: enigma•phaseAura•remove
+- prefab: Player
+  type: state, join
+  poke:
+  - prefab: MonsterAI
+    filter: int, immortal, 1
+    maxDistance: 200
+    maxHeight: 100
+    limit: 16
+    parameter: enigma•immortal•expire
+    delay: 2
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: state, action *
+  filter: regeneratingCheck
+  data: long, enigma•regenerating•quietAfter, <addlong_<realtime>_8>
+  injectData: true
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: state, action *
+  filter: regeneratingCheck
+  condition: (<realtime> >= <long_enigma•regenerating•workerUntil>)
+  poke:
+  - self: true
+    pars: enigma•regenerating•startWorker, <addlong_<realtime>_120>
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•regenerating•startWorker
+  filter: regeneratingCheck
+  condition: (<realtime> >= <long_enigma•regenerating•workerUntil> AND <par1> > <realtime>)
+  data: long, enigma•regenerating•workerUntil, <par1>
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•regenerating•tick, <par1>
+    delay: 4
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•regenerating•tick
+  filter: regeneratingCheck
+  condition: <float_health=1> > 0 AND <realtime> < <long_enigma•regenerating•workerUntil> AND <addlong_0_<par1>> = <long_enigma•regenerating•workerUntil>
+  poke:
+  - self: true
+    parameter: enigma•regenerating•heal
+  - self: true
+    pars: enigma•regenerating•tick, <par1>
+    delay: 4
+- prefab: MonsterAI
+  type: poke, enigma•regenerating•heal
+  filter: regeneratingCheck
+  condition: <int_enigma•summer•ally> != 1 AND <int_tamed> != 1 AND ((<float_health=1> > 0 AND <realtime> >= <long_enigma•regenerating•quietAfter>) AND (<bool_MonsterAI.m_aggravatable>
+    = false))
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 12
+    maxHeight: 10
+  objectRpc:
+  - name: RPC_Heal
+    1: float, <max_10_<mul_<float_max_health=100>_0.08>>
+    2: bool, 1
+  poke:
+  - self: true
+    parameter: enigma•phaseAura•show regenerating
+- prefab: Player
+  type: state, action *
+  poke:
+  - prefab: MonsterAI
+    filter: pretenderCheck
+    excludePrefab: Mistile,Mistile_kamikaze
+    bannedFilters:
+    - int, enigma•summer•ally, 1
+    - int, enigma•pretender•revealed, 1
+    maxDistance: 6
+    maxHeight: 6
+    limit: 1
+    parameter: enigma•pretender•reveal
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, enigma•pretender•reveal
+  filter: pretenderCheck
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•pretender•revealed, 1
+  data: int, enigma•pretender•revealed, 1
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•phaseAura•show pretender
+  - self: true
+    parameter: enigma•pretender•recover
+    delay: 0.8
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pretender•recover
+  filters:
+  - pretenderCheck
+  - int, enigma•pretender•revealed, 1
+  condition: <float_health=1> > 0
+  objectRpc:
+  - name: RPC_Stagger
+    1: vec, 0,0,1
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: change, health
+  filter: regeneratingCheck
+  condition: ((<par1> < <par2>))
+  data: long, enigma•regenerating•quietAfter, <addlong_<realtime>_8>
+  injectData: true
+  poke:
+  - self: <gt_<min_<par1>_<float_health=0>>_0>
+    pars: enigma•regenerating•startWorker, <addlong_<realtime>_120>
+- prefab: MonsterAI
+  type: change, health
+  filter: pretenderCheck
+  condition: (<par1> < <par2>)
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•pretender•revealed, 1
+  poke:
+  - self: true
+    parameter: enigma•pretender•reveal
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•regenerating•heal
+  condition: <float_health=1> > 0 AND <realtime> >= <long_enigma•regenerating•quietAfter>
+  objectRpc:
+  - name: RPC_Heal
+    1: float, <max_10_<mul_<float_max_health=100>_0.08>>
+    2: bool, 1
+  filters:
+  - regeneratingCheck
+  - int, tamed, 1
+  filterLimit: 2
+  poke:
+  - self: true
+    parameter: enigma•phaseAura•show regenerating
+- prefab: MonsterAI
+  type: poke, enigma•regenerating•heal
+  condition: (<float_health=1> > 0 AND <realtime> >= <long_enigma•regenerating•quietAfter>) AND (<bool_MonsterAI.m_aggravatable> = true)
+  objectRpc:
+  - name: RPC_Heal
+    1: float, <max_10_<mul_<float_max_health=100>_0.08>>
+    2: bool, 1
+  filters:
+  - regeneratingCheck
+  filterLimit: 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  poke:
+  - self: true
+    parameter: enigma•phaseAura•show regenerating
+- prefab: ItemDrop
+  type: poke, enigma•glutton•offer
+  excludePrefab: Spear*,Upgrader*,HildirKey_*,chest_hildir1,chest_hildir2,chest_hildir3
+  bannedFilters:
+  - int, enigma•load340•pending, 1;2
+  - int, enigma•conveyor21•moving, 1
+  - isEnigmaUnique
+  - int, pickedUp, 1
+  - int, notDepositable, 1
+  - int, enigma•cart•pickupReserved, 1
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•tribute•paymentPending, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  - int, enigma•transaction•state, 1;3
+  - int, enigma•scrapper•pending, 1
+  - int, enigma•gem•phase, 1;2
+  - enigma•glutton•missingItemData5630
+  condition: (<int_stack=1> > 0) AND <int_enigma•pack348•claim=0> = 0 AND <int_enigma•pack348•outputHold=0> = 0
+  poke:
+  - prefab: MonsterAI
+    filters:
+    - gluttonCheck
+    - int, eatenCount, 0;29
+    bannedFilters:
+    - int, dead, 1
+    - int, enigma•summer•ally, 1
+    - int, townfall•hostile, 1
+    - int, questMonster, 1
+    - int, arena•entity, 1
+    - int, bossRaidEntity, 1
+    - int, isUberMonster, 1
+    - int, isSlayerLord, 1
+    - int, isSuperSlayerLord, 1
+    - string, enigma•dvergr•clanSource, specialist
+    - int, isFloorTrader, 1
+    - int, isSwapTrader, 1
+    - int, tamed, 1
+    - checkFishMonger
+    - checkDvergrSmith
+    - checkDvergrChef
+    - checkDvergrGemologist
+    - dvergrForemanCheck
+    - checkTuneMaster
+    - checkKnarrMaster
+    - isCoinTrader
+    - isWanderingDvergr
+    - isDvergrScrapper
+    - isKonar
+    - isBankTeller
+    - bool, Humanoid.m_boss, true
+    - bool, MonsterAI.m_aggravatable, true
+    limit: 1
+    maxDistance: 20
+    maxHeight: 30
+    pars: gluttonClaimRequest, <zdo>, <gt_<len_<byte_itemData>>_0>
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•glutton•identify
+  condition: (<sub_<len_•<string_enigma•glutton•identity>>_1> = 0)
+  data: string, enigma•glutton•identity, g:<zdo>:<realtime>
+  injectData: true
+- prefab: ItemDrop
+  type: poke, enigma•glutton•forward
+  excludePrefab: Spear*,Upgrader*,HildirKey_*,chest_hildir1,chest_hildir2,chest_hildir3
+  filter: string, enigma•glutton•claimOwner, <par2>
+  bannedFilters:
+  - int, enigma•load340•pending, 1;2
+  - int, enigma•conveyor21•moving, 1
+  - isEnigmaUnique
+  - int, pickedUp, 1
+  - int, notDepositable, 1
+  - int, enigma•cart•pickupReserved, 1
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•tribute•paymentPending, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  - int, enigma•transaction•state, 1;3
+  - int, enigma•scrapper•pending, 1
+  - int, enigma•gem•phase, 1;2
+  condition: "(<realtime> < <long_enigma•glutton•claimUntil> AND <int_stack=1> > 0) AND <int_enigma•pack348•claim=0> = 0 AND <int_enigma•pack348•outputHold=0> = 0 AND <len_<byte_itemData>> > 0"
+  poke:
+  - target: <par1>
+    pars: enigma•glutton•executeRequest, <zdo>, <byte_itemData>, <par2>
+- prefab: MonsterAI
+  type: poke, enigma•glutton•executeRequest
+  filters:
+  - gluttonCheck
+  - int, eatenCount, 0;29
+  - string, enigma•glutton•identity, <par3>
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  - int, tamed, 1
+  - checkFishMonger
+  - checkDvergrSmith
+  - checkDvergrChef
+  - checkDvergrGemologist
+  - dvergrForemanCheck
+  - checkTuneMaster
+  - checkKnarrMaster
+  - isCoinTrader
+  - isWanderingDvergr
+  - isDvergrScrapper
+  - isKonar
+  - isBankTeller
+  - int, dead, 1
+  condition: <float_health=1> > 0 AND <len_<par2>> > 0 AND <len_<par3>> > 0 AND <bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false
+  poke:
+  - target: <par1>
+    pars: gluttonConsumeRemove, <zdo>, <par2>, <par3>
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, initiateBehaviorAdjustmentProcess
+  condition: (<ticks> < <long_trinketChaosUnionUntil>)
+  excludePrefab: Eikthyr,gd_king,Bonemass,Dragon,GoblinKing,SeekerQueen,Fader,FrozenKing,FrozenKing_p2,FrozenKing_p3,Mistile,Mistile_kamikaze
+  fallback: true
+  weight: 1e+20
+  filter: int, trinketChaosUnionRoute, 1
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 8
+    maxHeight: 4
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <enigma•distribution•indoor•masterBehaviorVariantList>
+  minY: 3000
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, initiateBehaviorAdjustmentProcess
+  condition: (<ticks> < <long_trinketChaosUnionUntil>)
+  excludePrefab: Eikthyr,gd_king,Bonemass,Dragon,GoblinKing,SeekerQueen,Fader,FrozenKing,FrozenKing_p2,FrozenKing_p3,Mistile,Mistile_kamikaze
+  weight: 1e+20
+  filters:
+  - int, trinketChaosUnionRoute, 1
+  - hasFirstVariantCheck
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 8
+    maxHeight: 4
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <enigma•distribution•indoor•masterBehaviorVariantListSecond>
+  minY: 3000
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, firstVariantBiomeBehaviorPass
+  biomes: Meadows
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <enigma•distribution•indoor•meadowsTeachingBehaviorVariantList>
+  minY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, firstVariantBiomeBehaviorPass
+  biomes: BlackForest
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <enigma•distribution•indoor•blackForestBehaviorVariantList>
+  minY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, firstVariantBiomeBehaviorPass
+  biomes: Swamp
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <enigma•distribution•indoor•swampBehaviorVariantList>
+  minY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, firstVariantBiomeBehaviorPass
+  biomes: Mountain
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <enigma•distribution•indoor•mountainsBehaviorVariantList>
+  minY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, firstVariantBiomeBehaviorPass
+  biomes: Plains
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <enigma•distribution•indoor•plainsBehaviorVariantList>
+  minY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, firstVariantBiomeBehaviorPass
+  biomes: Mistlands
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <enigma•distribution•indoor•mistlandsBehaviorVariantList>
+  minY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, firstVariantBiomeBehaviorPass
+  biomes: AshLands
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <enigma•distribution•indoor•ashlandsBehaviorVariantList>
+  minY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, firstVariantBiomeBehaviorPass
+  biomes: DeepNorth
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <enigma•distribution•indoor•deepnorthBehaviorVariantList>
+  minY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, secondVariantBiomeBehaviorPass
+  biomes: Meadows
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <enigma•distribution•indoor•meadowsTeachingBehaviorVariantListSecond>
+  minY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, secondVariantBiomeBehaviorPass
+  biomes: BlackForest
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <enigma•distribution•indoor•blackForestBehaviorVariantListSecond>
+  minY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, secondVariantBiomeBehaviorPass
+  biomes: Swamp
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <enigma•distribution•indoor•swampBehaviorVariantListSecond>
+  minY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, secondVariantBiomeBehaviorPass
+  biomes: Mountain
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <enigma•distribution•indoor•mountainsBehaviorVariantListSecond>
+  minY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, secondVariantBiomeBehaviorPass
+  biomes: Plains
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <enigma•distribution•indoor•plainsBehaviorVariantListSecond>
+  minY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, secondVariantBiomeBehaviorPass
+  biomes: Mistlands
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <enigma•distribution•indoor•mistlandsBehaviorVariantListSecond>
+  minY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, secondVariantBiomeBehaviorPass
+  biomes: AshLands
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <enigma•distribution•indoor•ashlandsBehaviorVariantListSecond>
+  minY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, secondVariantBiomeBehaviorPass
+  biomes: DeepNorth
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <enigma•distribution•indoor•deepnorthBehaviorVariantListSecond>
+  minY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_enigma•blackIce•invasion> = 1
+    AND '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, enigma•behavior•resolveShapeshift
+  weight: 1
+  filter: shapeShifterCheck
+  spawn:
+  - prefab: vfx_spawn
+  swap:
+  - prefab: <enigma•distribution•shapeIndoor>
+    delay: 0.3
+    data: enigma•behavior•shapeForm
+    triggerRules: false
+  bannedFilters:
+  - int, enigma•magic•fearActive, 1
+  - int, enigma•armorSapper29•active, 1
+  - int, enigma•paws344•member, 1
+  - int, enigma•summer•ally, 1
+  - bool, MonsterAI.m_aggravatable, true
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  condition: <bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false
+  minY: 3000
+- prefab: vfx_Smoked
+  type: create
+  separate: true
+  filter: int, isMagicBehaviorSmoke, 1
+  bannedFilters:
+  - int, behaviorCommandTestSmoke, 1
+  - int, trinketChaosSmoke, 1
+  poke:
+  - self: true
+    parameter: enigma•behavior21•expireExposureSmoke
+    delay: 3
+- prefab: vfx_Smoked
+  type: poke, enigma•behavior21•expireExposureSmoke
+  filter: int, isMagicBehaviorSmoke, 1
+  bannedFilters:
+  - int, behaviorCommandTestSmoke, 1
+  - int, trinketChaosSmoke, 1
+  remove: true
+  triggerRules: false
+- prefab: MonsterAI
+  type: poke, enigma•idolatorCV•birth
+  filter: idolatorCheck
+  bannedFilters:
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  condition: "(<int_enigma•summer•ally> != 1 AND <int_tamed> != 1 AND <bool_MonsterAI.m_aggravatable> != true AND <int_enigma•idolatorCV•ending> != 1 AND <int_e21•reset•condemned> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND (<float_health=1> > 0 AND <int_dead> = 0)) AND NOT ('<prefab>' = 'TrollFrost' AND <int_enigma•fort29•boss=0> = 1)"
+  bannedObjectsLimit: 2
+  bannedObjects:
+  - prefab: MonsterAI
+    filter: idolatorCheck
+    maxDistance: 100
+  spawn:
+  - prefab: <par1>
+    data: enigma•idolatorCV•child
+    owner: <par6>
+    triggerRules: false
+    condition: '''<par1>'' != ''Gjall'''
+  - prefab: <par1>
+    data: enigma•idolatorCV•child
+    owner: <par6>
+    triggerRules: false
+    condition: '''<par1>'' = ''Gjall'''
+    chance: 0.5
+- value: enigma•idolatorCV•offset, <randi_-2_2>,<randi_-2_2>,0
+- name: enigma•idolatorCV•child
+  position: <par2>
+  rotation: <par3>
+  ints:
+  - townfall•variantAux, <max_<int_townfall•variantAux>_<int_townfall•hostile>>
+  - idolator, 1
+  - enigma•idolatorCV•clone, 1
+  - hasMonsterVariantName, 1
+  - hasVariants, <par4>
+  - thisBlocksEmpowerSystem, 1
+  - level, 3
+  floats:
+  - MonsterAI.m_viewAngle, 360
+  strings:
+  - enigma•idolatorCV•origin, <string_enigma•idolatorCV•origin>
+  - Humanoid.m_name, <enigmaText.Display281.Idolator.dea28a65c395>
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, enigma•gjall145•shapeSelected
+  filter: shapeShifterCheck
+  bannedFilters:
+  - int, enigma•magic•fearActive, 1
+  - int, enigma•armorSapper29•active, 1
+  - int, enigma•paws344•member, 1
+  - int, enigma•summer•ally, 1
+  - bool, MonsterAI.m_aggravatable, true
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  condition: <bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false AND '<par1>' != 'Gjall'
+  maxY: 3000
+  swap:
+  - prefab: <par1>
+    delay: 0.3
+    data: enigma•behavior•shapeForm
+    triggerRules: false
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, enigma•gjall145•shapeSelected
+  filter: shapeShifterCheck
+  chance: 0.5
+  bannedFilters:
+  - int, enigma•magic•fearActive, 1
+  - int, enigma•armorSapper29•active, 1
+  - int, enigma•paws344•member, 1
+  - int, enigma•summer•ally, 1
+  - bool, MonsterAI.m_aggravatable, true
+  - int, townfall•hostile, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, isUberMonster, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - string, enigma•dvergr•clanSource, specialist
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  condition: <bool_Humanoid.m_boss> = false AND <bool_MonsterAI.m_aggravatable> = false AND '<par1>' = 'Gjall'
+  maxY: 3000
+  swap:
+  - prefab: <par1>
+    delay: 0.3
+    data: enigma•behavior•shapeForm
+    triggerRules: false
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, firstVariantBiomeBehaviorPass
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <deepnorthBehaviorVariantList>
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND ((<int_enigma•blackIce•invasion> = 1 AND
+    '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, secondVariantBiomeBehaviorPass
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <deepnorthBehaviorVariantListSecond>
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND ((<int_enigma•blackIce•invasion> = 1 AND
+    '<string_enigma•blackIce•run>' != '' AND '<string_enigma•blackIce•run>' != '0:0'))
+- prefab: MonsterAI
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  filter: volatileCheck
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  - int, riftBorn, 1
+  - int, sapper, 1
+  - int, immortal, 1
+  - int, sporeBearer, 1
+  spawn:
+  - prefab: shieldgenerator_attack
+    data: volatileExplosionAoe
+  - prefab: vfx_spawn_large
+  condition: ((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)
+  bannedBiomes: Meadows
+- prefab: MonsterAI
+  spawn:
+  - prefab: vfx_Potion_health_medium
+    pos: 0,0,0.5
+    triggerRules: false
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, enigma•martyr348•heal•hostile
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  - int, bf132•owned, 1
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  objectRpc:
+  - name: RPC_Heal
+    1: float, 10000
+    2: bool, 1
+  condition: <float_health=1> > 0 AND <bool_MonsterAI.m_aggravatable> = false
+- prefab: MonsterAI
+  spawn:
+  - prefab: vfx_Potion_health_medium
+    pos: 0,0,0.5
+    triggerRules: false
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•martyr348•heal•service
+  filter: bool, MonsterAI.m_aggravatable, true
+  objectRpc:
+  - name: RPC_Heal
+    1: float, 10000
+    2: bool, 1
+  condition: <float_health=1> > 0
+- prefab: MonsterAI
+  spawn:
+  - prefab: vfx_Potion_health_medium
+    pos: 0,0,0.5
+    triggerRules: false
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•martyr348•heal•tamed
+  filter: int, tamed, 1
+  objectRpc:
+  - name: RPC_Heal
+    1: float, 10000
+    2: bool, 1
+  condition: <float_health=1> > 0
+- prefab: Player
+  spawn:
+  - prefab: vfx_Potion_health_medium
+    pos: 0,0,0.5
+    triggerRules: false
+  type: poke, enigma•martyr348•heal•player
+  objectRpc:
+  - name: RPC_Heal
+    1: float, 10000
+    2: bool, 1
+  condition: <long_playerID> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, enigma•behavior358•volatileWarning
+  condition: (('<par1>' = 'volatileData' OR '<par1>' = 'volatileDataSecond' OR '<par1>' = 'enigma•plainsCrypt•volatileData') AND <int_enigma•volatile358•warned> !=
+    1 AND <float_health=1> > 0)
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  spawn:
+  - prefab: vfx_troll_summoned_prespawn
+    triggerRules: false
+- name: enigma•alarmist•expiryCandidate
+  floats:
+  - enigma•alarmist•expiresAt, 0;<time>
+
+# Development telemetry for the native drop burst near Green. Does not alter the drop request.
+- prefab: Greydwarf,Greydwarf_Elite,Greydwarf_Shaman
+  type: destroy
+  separate: true
+  condition: '''<config_Enigma_mode>'' = ''Development'' AND <int_enigma•nonKillDeparture=0> != 1 AND <int_nonKillDeparture=0> != 1 AND <int_enigma•creatureBirth24•retiring=0>
+    != 1 AND <int_e21•reset•condemned=0> != 1'
+  log: LOOT_BURST3880|stage=greydwarfDestroy|zdo=<zdo>|prefab=<prefab>|position=<pos>|level=<int_level=1>|hp=<float_health=-1>|tamed=<int_tamed=0>|nemesis=<int_enigma•nemesis•identity=0>|uber=<int_isUberMonster=0>|slayer=<int_isSlayerLord=0>|superSlayer=<int_isSuperSlayerLord=0>|site=<string_enigma•encounter•site=none>
+
+- value: enigma•behavior5273•direct•alarmistData, 1
+- value: enigma•behavior5273•direct•alarmistDataSecond, 1
+- value: enigma•behavior5273•direct•apparitionData, 1
+- value: enigma•behavior5273•direct•apparitionDataSecond, 1
+- value: enigma•behavior5273•direct•arroweaterData, 1
+- value: enigma•behavior5273•direct•arroweaterDataSecond, 1
+- value: enigma•behavior5273•direct•assassinData, 1
+- value: enigma•behavior5273•direct•assassinDataSecond, 1
+- value: enigma•behavior5273•direct•bargainerData, 1
+- value: enigma•behavior5273•direct•bargainerDataSecond, 1
+- value: enigma•behavior5273•direct•betrayerData, 1
+- value: enigma•behavior5273•direct•betrayerDataSecond, 1
+- value: enigma•behavior5273•direct•bowstrikerData, 1
+- value: enigma•behavior5273•direct•bowstrikerDataSecond, 1
+- value: enigma•behavior5273•direct•broodmotherData, 1
+- value: enigma•behavior5273•direct•broodmotherDataSecond, 1
+- value: enigma•behavior5273•direct•burningData, 1
+- value: enigma•behavior5273•direct•burningDataSecond, 1
+- value: enigma•behavior5273•direct•chaserData, 1
+- value: enigma•behavior5273•direct•chaserDataSecond, 1
+- value: enigma•behavior5273•direct•conductorData, 1
+- value: enigma•behavior5273•direct•conductorDataSecond, 1
+- value: enigma•behavior5273•direct•cowardData, 1
+- value: enigma•behavior5273•direct•cowardDataSecond, 1
+- value: enigma•behavior5273•direct•crazedData, 1
+- value: enigma•behavior5273•direct•crazedDataSecond, 1
+- value: enigma•behavior5273•direct•dreadbellData, 1
+- value: enigma•behavior5273•direct•dreadbellDataSecond, 1
+- value: enigma•behavior5273•direct•echostrikerData, 1
+- value: enigma•behavior5273•direct•echostrikerDataSecond, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•alarmistData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•apparitionData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•assassinData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•betrayerData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•broodmotherData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•burningData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•chaserData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•conductorData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•cowardData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•crazedData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•dreadbellData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•fadingApparitionData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•gluttonData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•hauntedData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•hiderData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•idolatorData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•immortalData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•manipulatorData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•martyrData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•meteorerData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•nurseData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•ordinary97, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•parasiticData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•regeneratingData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•reviewerData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•riftBornData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•sapperData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•shacklerData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•sporeBearerData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•swiftData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•tankData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•taunterData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•tidebornData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•vampiricData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•vikingHunterData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•volatileData, 1
+- value: enigma•behavior5273•direct•enigma•plainsCrypt•warlockData, 1
+- value: enigma•behavior5273•direct•fadingApparitionData, 1
+- value: enigma•behavior5273•direct•fadingApparitionDataSecond, 1
+- value: enigma•behavior5273•direct•gluttonData, 1
+- value: enigma•behavior5273•direct•gluttonDataSecond, 1
+- value: enigma•behavior5273•direct•hauntedData, 1
+- value: enigma•behavior5273•direct•hauntedDataSecond, 1
+- value: enigma•behavior5273•direct•hiderData, 1
+- value: enigma•behavior5273•direct•hiderDataSecond, 1
+- value: enigma•behavior5273•direct•idolatorData, 1
+- value: enigma•behavior5273•direct•idolatorDataSecond, 1
+- value: enigma•behavior5273•direct•immortalData, 1
+- value: enigma•behavior5273•direct•immortalDataSecond, 1
+- value: enigma•behavior5273•direct•magebaitData, 1
+- value: enigma•behavior5273•direct•magebaitDataSecond, 1
+- value: enigma•behavior5273•direct•manipulatedData, 1
+- value: enigma•behavior5273•direct•manipulatedDataSecond, 1
+- value: enigma•behavior5273•direct•manipulatorData, 1
+- value: enigma•behavior5273•direct•manipulatorDataSecond, 1
+- value: enigma•behavior5273•direct•martyrData, 1
+- value: enigma•behavior5273•direct•martyrDataSecond, 1
+- value: enigma•behavior5273•direct•meteorerData, 1
+- value: enigma•behavior5273•direct•meteorerDataSecond, 1
+- value: enigma•behavior5273•direct•nurseData, 1
+- value: enigma•behavior5273•direct•nurseDataSecond, 1
+- value: enigma•behavior5273•direct•parasiticData, 1
+- value: enigma•behavior5273•direct•parasiticDataSecond, 1
+- value: enigma•behavior5273•direct•petData, 1
+- value: enigma•behavior5273•direct•petDataSecond, 1
+- value: enigma•behavior5273•direct•pretenderData, 1
+- value: enigma•behavior5273•direct•pretenderDataSecond, 1
+- value: enigma•behavior5273•direct•regeneratingData, 1
+- value: enigma•behavior5273•direct•regeneratingDataSecond, 1
+- value: enigma•behavior5273•direct•reviewerData, 1
+- value: enigma•behavior5273•direct•reviewerDataSecond, 1
+- value: enigma•behavior5273•direct•riftBornData, 1
+- value: enigma•behavior5273•direct•riftBornDataSecond, 1
+- value: enigma•behavior5273•direct•sapperData, 1
+- value: enigma•behavior5273•direct•sapperDataSecond, 1
+- value: enigma•behavior5273•direct•shacklerData, 1
+- value: enigma•behavior5273•direct•shacklerDataSecond, 1
+- value: enigma•behavior5273•direct•shapeShifterData, 1
+- value: enigma•behavior5273•direct•shapeShifterDataSecond, 1
+- value: enigma•behavior5273•direct•spelleaterData, 1
+- value: enigma•behavior5273•direct•spelleaterDataSecond, 1
+- value: enigma•behavior5273•direct•sporeBearerData, 1
+- value: enigma•behavior5273•direct•sporeBearerDataSecond, 1
+- value: enigma•behavior5273•direct•stuckData, 1
+- value: enigma•behavior5273•direct•stuckDataSecond, 1
+- value: enigma•behavior5273•direct•swiftData, 1
+- value: enigma•behavior5273•direct•swiftDataSecond, 1
+- value: enigma•behavior5273•direct•tankData, 1
+- value: enigma•behavior5273•direct•tankDataSecond, 1
+- value: enigma•behavior5273•direct•taunterData, 1
+- value: enigma•behavior5273•direct•taunterDataSecond, 1
+- value: enigma•behavior5273•direct•teletrollerData, 1
+- value: enigma•behavior5273•direct•teletrollerDataSecond, 1
+- value: enigma•behavior5273•direct•tidebornData, 1
+- value: enigma•behavior5273•direct•tidebornDataSecond, 1
+- value: enigma•behavior5273•direct•vampiricData, 1
+- value: enigma•behavior5273•direct•vampiricDataSecond, 1
+- value: enigma•behavior5273•direct•vanillaPuristData, 1
+- value: enigma•behavior5273•direct•vikingHunterData, 1
+- value: enigma•behavior5273•direct•vikingHunterDataSecond, 1
+- value: enigma•behavior5273•direct•volatileData, 1
+- value: enigma•behavior5273•direct•volatileDataSecond, 1
+- value: enigma•behavior5273•direct•warlockData, 1
+- value: enigma•behavior5273•direct•warlockDataSecond, 1
+- value: enigma•behavior5273•direct•weakApparitionData, 1
+- value: enigma•behavior5273•direct•weakApparitionDataSecond, 1
+
+- name: enigma•glutton•missingItemData5630
+  bytes:
+  - 'itemData, '

@@ -1,0 +1,559 @@
+# Odin watches on arrival and acts on departure. Eligible outcomes have equal weight except mist, weight 2.
+- prefab: odin
+  type: create
+  bannedFilters:
+  - int, enigma•odin•sourceSchema, 158
+  - int, enigma•odin•sourceSchema, 344
+  - int, enigma•odin•sourceSchema, 354
+  - int, enigma•odinAttack•suppressed, 1
+  - int, enigma•odinVisit•suppressed, 1
+  data: int, enigma•odin•sourceSchema, 354
+  injectData: true
+  spawn:
+  - prefab: fx_lightningweapon_hit
+    triggerRules: false
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 120
+    maxHeight: 80
+    filters:
+    - int, dead, 0
+    bannedFilters:
+    - long, playerID, 0
+    pars: odin354•watch
+- prefab: Player
+  type: poke, odin354•watch
+  command: s            <enigmaText.Odin354.watch>
+- prefab: odin
+  type: destroy
+  filters:
+  - int, enigma•odin•sourceSchema, 354
+  bannedFilters:
+  - int, enigma•odinAttack•suppressed, 1
+  - int, enigma•odinVisit•suppressed, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 120
+    maxHeight: 80
+    filters:
+    - int, dead, 0
+    bannedFilters:
+    - long, playerID, 0
+    pars: odin354•depart
+- prefab: Player
+  type: poke, odin354•depart
+  filters:
+  - int, dead, 0
+  poke:
+  - self: true
+    pars: odin354•outcome
+  - self: true
+    pars: odin354•supplies
+- prefab: Player
+  type: poke, odin354•outcome
+  weight: 1
+  command: s            <enigmaText.Odin354.CorpseRun>
+  objectRpc:
+  - name: RPC_AddStatusEffect
+    target: owner
+    '1': hash, CorpseRun
+    '2': bool, true
+    '3': int, 0
+    '4': float, 0
+    '5': int, 0
+- prefab: Player
+  type: poke, odin354•outcome
+  weight: 1
+  command: s            <enigmaText.Odin354.GP_Eikthyr>
+  objectRpc:
+  - name: RPC_AddStatusEffect
+    target: owner
+    '1': hash, GP_Eikthyr
+    '2': bool, true
+    '3': int, 0
+    '4': float, 0
+    '5': int, 0
+- prefab: Player
+  type: poke, odin354•outcome
+  weight: 1
+  command: s            <enigmaText.Odin354.GP_Moder>
+  objectRpc:
+  - name: RPC_AddStatusEffect
+    target: owner
+    '1': hash, GP_Moder
+    '2': bool, true
+    '3': int, 0
+    '4': float, 0
+    '5': int, 0
+- prefab: Player
+  type: poke, odin354•outcome
+  weight: 1
+  command: s            <enigmaText.Odin354.Potion_TrollPheromones>
+  objectRpc:
+  - name: RPC_Damage
+    '1': hit, status=Potion_TrollPheromones
+- prefab: Player
+  type: poke, odin354•outcome
+  weight: 1
+  command: s            <enigmaText.Odin354.Puke>
+  objectRpc:
+  - name: RPC_Damage
+    '1': hit, status=Puke
+- prefab: Player
+  type: poke, odin354•outcome
+  weight: 1
+  command: s            <enigmaText.Odin354.Potion_hasty>
+  objectRpc:
+  - name: RPC_AddStatusEffect
+    target: owner
+    '1': hash, Potion_hasty
+    '2': bool, true
+    '3': int, 0
+    '4': float, 0
+    '5': int, 0
+- prefab: Player
+  type: poke, odin354•outcome
+  weight: 1
+  command: s            <enigmaText.Odin354.WindRun>
+  objectRpc:
+  - name: RPC_AddStatusEffect
+    target: owner
+    '1': hash, WindRun
+    '2': bool, true
+    '3': int, 0
+    '4': float, 0
+    '5': int, 0
+- prefab: Player
+  type: poke, odin354•outcome
+  weight: 1
+  command: s            <enigmaText.Odin354.SetEffect_HarvesterArmor>
+  objectRpc:
+  - name: RPC_AddStatusEffect
+    target: owner
+    '1': hash, SetEffect_HarvesterArmor
+    '2': bool, true
+    '3': int, 0
+    '4': float, 0
+    '5': int, 0
+- prefab: Player
+  type: poke, odin354•outcome
+  weight: 1
+  command: s            <enigmaText.Odin354.SetEffect_RootArmor>
+  objectRpc:
+  - name: RPC_AddStatusEffect
+    target: owner
+    '1': hash, SetEffect_RootArmor
+    '2': bool, true
+    '3': int, 0
+    '4': float, 0
+    '5': int, 0
+- prefab: Player
+  type: poke, odin354•outcome
+  weight: 1
+  command: s            <enigmaText.Odin354.GP_Fader>
+  objectRpc:
+  - name: RPC_AddStatusEffect
+    target: owner
+    '1': hash, GP_Fader
+    '2': bool, true
+    '3': int, 0
+    '4': float, 0
+    '5': int, 0
+- prefab: Player
+  type: poke, odin354•outcome
+  weight: 1
+  command: s            <enigmaText.Odin354.feathers>
+  spawn:
+  - prefab: CelestialFeather
+    data: int, stack, <randi_3_11>
+    triggerRules: false
+- prefab: Player
+  type: poke, odin354•outcome
+  weight: 1
+  command: s            <enigmaText.Odin354.trophy>
+  spawn:
+  - prefab: TrophyEikthyr,TrophyTheElder,TrophyBonemass,TrophyDragonQueen,TrophyGoblinKing,TrophySeekerQueen,TrophyFader
+    triggerRules: false
+- prefab: Player
+  type: poke, odin354•outcome
+  weight: 1
+  command: s            <enigmaText.Odin354.doors>
+  objects:
+  - prefab: wood_door,flametal_gate,iron_grate,ashwood_door,piece_hexagonal_door,darkwood_gate,wood_gate
+    maxDistance: 20
+    maxHeight: 20
+    filters: &id001
+    - int, state, 0
+  poke:
+  - prefab: wood_door,flametal_gate,iron_grate,ashwood_door,piece_hexagonal_door,darkwood_gate,wood_gate
+    maxDistance: 20
+    maxHeight: 20
+    filters: *id001
+    limit: 10
+    pars: odin354•open
+- prefab: wood_door,flametal_gate,iron_grate,ashwood_door,piece_hexagonal_door,darkwood_gate,wood_gate
+  type: poke, odin354•open
+  filters:
+  - int, state, 0
+  objectRpc:
+  - name: UseDoor
+    '1': bool, true
+- prefab: Player
+  type: poke, odin354•outcome
+  weight: 1
+  command: s            <enigmaText.Odin354.tame>
+  objects:
+  - prefab: MonsterAI
+    excludePrefab: Mistile,Mistile_kamikaze
+    maxDistance: 60
+    maxHeight: 50
+    filters: &id002
+    - int, tamed, 1
+    - int, level, 0;1
+    - float, health, 0.001;10000000
+  poke:
+  - prefab: MonsterAI
+    excludePrefab: Mistile,Mistile_kamikaze
+    maxDistance: 60
+    maxHeight: 50
+    filters: *id002
+    limit: 20
+    pars: odin354•tame
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, odin354•tame
+  filters: *id002
+  data: int, level, 3
+  spawn:
+  - prefab: vfx_boar_love
+    triggerRules: false
+- prefab: Player
+  type: poke, odin354•outcome
+  weight: 1
+  command: s            <enigmaText.Odin354.wheels>
+  objects:
+  - prefab: forge_ext3
+    maxDistance: 100
+    maxHeight: 100
+  poke:
+  - prefab: forge_ext3
+    maxDistance: 100
+    maxHeight: 100
+    limit: 20
+    pars: odin354•wheel
+- prefab: forge_ext3
+  type: poke, odin354•wheel
+  remove: true
+- prefab: Player
+  type: poke, odin354•outcome
+  weight: 1
+  command: s            <enigmaText.Odin354.monsters>
+  objects:
+  - prefab: MonsterAI
+    excludePrefab: Dverger*,Eikthyr,gd_king,Bonemass,Dragon,GoblinKing,SeekerQueen,Fader,FrozenKing,FrozenKing_p2,FrozenKing_p3
+    minDistance: 25
+    maxDistance: 100
+    maxHeight: 50
+    filters: &id003
+    - int, tamed, 0
+    - float, health, 0.001;10000000
+    - int, hasVariants, 0
+    bannedFilters: &id004
+    - int, enigma•summer•ally, 1
+    - int, isGeorge, 1
+    - int, isFriendOfGeorge, 1
+    - int, isSlayerLord, 1
+    - int, isSuperSlayerLord, 1
+    - int, isUberMonster, 1
+    - int, enigma•bossArena•owned, 1
+  poke:
+  - prefab: MonsterAI
+    excludePrefab: Dverger*,Eikthyr,gd_king,Bonemass,Dragon,GoblinKing,SeekerQueen,Fader,FrozenKing,FrozenKing_p2,FrozenKing_p3
+    minDistance: 25
+    maxDistance: 100
+    maxHeight: 50
+    filters: *id003
+    bannedFilters: *id004
+    limit: 20
+    pars: initiateBehaviorAdjustmentProcess
+- prefab: Player
+  type: poke, odin354•outcome
+  weight: 1
+  command: s            <enigmaText.Odin354.regrow>
+  biomes: Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands,AshLands,DeepNorth
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: LocationProxy
+    position: <mul_<i>_64>,<mul_<j>_64>,0
+    maxDistance: 160
+    maxHeight: 10000
+    filter: enigma•ravineRegrowth141•row
+  - prefab: LocationProxy
+    position: <mul_<i>_64>,<mul_<j>_64>,0
+    maxDistance: 138
+    maxHeight: 10000
+    filter: enigma•ravineRegrowth141•pad
+  - prefab: LocationProxy
+    position: <mul_<i>_64>,<mul_<j>_64>,0
+    maxDistance: 154
+    maxHeight: 10000
+    filter: enigma•ravineRegrowth141•terrace
+  commands:
+  - vegetation_add * zone=<i>,<j> force start maxDistance=1 ignore=*cliff_ashlands2*,*Pickable_Ashstone*
+- prefab: Player
+  type: poke, odin354•outcome
+  weight: 1
+  command: s            <enigmaText.Odin354.cage>
+  minAltitude: 0
+  maxAltitude: 1000
+  bannedObjects:
+  - prefab: Karve,VikingShip,Raft,VikingShip_Ashlands
+    maxDistance: 15
+  spawn:
+  - prefab: woodwall
+    pos: -1,0,0
+    rot: 0,90,0
+    triggerRules: true
+    data: odin344•cagePiece
+    removeDelay: 30
+  - prefab: woodwall
+    pos: 1,0,0
+    rot: 0,90,0
+    triggerRules: true
+    data: odin344•cagePiece
+    removeDelay: 30
+  - prefab: woodwall
+    pos: 0,-1,0
+    rot: 0,0,0
+    triggerRules: true
+    data: odin344•cagePiece
+    removeDelay: 30
+  - prefab: wood_door
+    pos: 0,1,0
+    rot: 0,0,0
+    triggerRules: true
+    data: odin344•cagePiece
+    removeDelay: 30
+- prefab: Player
+  type: poke, odin354•outcome
+  weight: 2
+  command: s            <enigmaText.Odin354.mist>
+  spawn:
+  - prefab: MistArea_small
+    data: odin344•mist
+    triggerRules: true
+    removeDelay: 20
+- prefab: Player
+  type: poke, odin354•outcome
+  weight: 1
+  command: s            <enigmaText.Odin354.noise>
+  objectRpc:
+  - name: RPC_AddNoise
+    '1': float, 999
+- prefab: woodwall,wood_door
+  type: create
+  filters:
+  - int, odin344•temporary, 1
+  poke:
+  - self: true
+    pars: odin344•expire
+    delay: <max_0_<sublong_<long_odin344•expires>_<realtime>>>
+- prefab: woodwall,wood_door
+  type: poke, odin344•expire
+  filters:
+  - int, odin344•temporary, 1
+  condition: <realtime> >= <long_odin344•expires>
+  remove: true
+  triggerRules: false
+  drops: false
+- prefab: MistArea_small
+  type: create
+  filters:
+  - int, odin344•temporary, 1
+  poke:
+  - self: true
+    pars: odin344•expire
+    delay: <max_0_<sublong_<long_odin344•expires>_<realtime>>>
+- prefab: MistArea_small
+  type: poke, odin344•expire
+  filters:
+  - int, odin344•temporary, 1
+  condition: <realtime> >= <long_odin344•expires>
+  remove: true
+  triggerRules: false
+  drops: false
+- name: odin344•cagePiece
+  persistent: false
+  ints:
+  - odin344•temporary, 1
+  floats:
+  - health, 20
+  - WearNTear.m_health, 20
+  bools:
+  - Piece.m_canBeRemoved, false
+  longs:
+  - odin344•expires, <addlong_<realtime>_30>
+- name: odin344•mist
+  persistent: false
+  ints:
+  - odin344•temporary, 1
+  - enigma•entranceMist•protected, 1
+  longs:
+  - odin344•expires, <addlong_<realtime>_20>
+- prefab: Player
+  type: poke, odin354•supplies
+  biomes: Meadows
+  weight: 1
+  spawn:
+  - prefab: Chest
+    pos: 1,0,0.3
+    data: odin354•supplies0
+    triggerRules: false
+- prefab: Player
+  type: poke, odin354•supplies
+  biomes: Meadows
+  weight: 1
+  spawn:
+  - prefab: Chest
+    pos: 1,0,0.3
+    data: odin354•supplies1
+    triggerRules: false
+- prefab: Player
+  type: poke, odin354•supplies
+  biomes: BlackForest
+  weight: 1
+  spawn:
+  - prefab: Chest
+    pos: 1,0,0.3
+    data: odin354•supplies1
+    triggerRules: false
+- prefab: Player
+  type: poke, odin354•supplies
+  biomes: BlackForest
+  weight: 1
+  spawn:
+  - prefab: Chest
+    pos: 1,0,0.3
+    data: odin354•supplies2
+    triggerRules: false
+- prefab: Player
+  type: poke, odin354•supplies
+  biomes: Swamp
+  weight: 1
+  spawn:
+  - prefab: Chest
+    pos: 1,0,0.3
+    data: odin354•supplies2
+    triggerRules: false
+- prefab: Player
+  type: poke, odin354•supplies
+  biomes: Swamp
+  weight: 1
+  spawn:
+  - prefab: Chest
+    pos: 1,0,0.3
+    data: odin354•supplies3
+    triggerRules: false
+- prefab: Player
+  type: poke, odin354•supplies
+  biomes: Mountain
+  weight: 1
+  spawn:
+  - prefab: Chest
+    pos: 1,0,0.3
+    data: odin354•supplies3
+    triggerRules: false
+- prefab: Player
+  type: poke, odin354•supplies
+  biomes: Mountain
+  weight: 1
+  spawn:
+  - prefab: Chest
+    pos: 1,0,0.3
+    data: odin354•supplies4
+    triggerRules: false
+- prefab: Player
+  type: poke, odin354•supplies
+  biomes: Plains
+  weight: 1
+  spawn:
+  - prefab: Chest
+    pos: 1,0,0.3
+    data: odin354•supplies4
+    triggerRules: false
+- prefab: Player
+  type: poke, odin354•supplies
+  biomes: Plains
+  weight: 1
+  spawn:
+  - prefab: Chest
+    pos: 1,0,0.3
+    data: odin354•supplies5
+    triggerRules: false
+- prefab: Player
+  type: poke, odin354•supplies
+  biomes: Mistlands
+  weight: 1
+  spawn:
+  - prefab: Chest
+    pos: 1,0,0.3
+    data: odin354•supplies5
+    triggerRules: false
+- prefab: Player
+  type: poke, odin354•supplies
+  biomes: Mistlands
+  weight: 1
+  spawn:
+  - prefab: Chest
+    pos: 1,0,0.3
+    data: odin354•supplies6
+    triggerRules: false
+- prefab: Player
+  type: poke, odin354•supplies
+  biomes: AshLands
+  weight: 1
+  spawn:
+  - prefab: Chest
+    pos: 1,0,0.3
+    data: odin354•supplies6
+    triggerRules: false
+- prefab: Player
+  type: poke, odin354•supplies
+  biomes: AshLands
+  weight: 1
+  spawn:
+  - prefab: Chest
+    pos: 1,0,0.3
+    data: odin354•supplies7
+    triggerRules: false
+- prefab: Player
+  type: poke, odin354•supplies
+  biomes: DeepNorth
+  weight: 1
+  spawn:
+  - prefab: Chest
+    pos: 1,0,0.3
+    data: odin354•supplies7
+    triggerRules: false
+- prefab: Player
+  type: poke, odin354•supplies
+  biomes: Ocean
+  weight: 1
+  spawn:
+  - prefab: Chest
+    pos: 1,0,0.3
+    data: odin354•suppliesOcean
+    triggerRules: false
+- prefab: Chest
+  type: destroy
+  fallback: true
+  filter: bool, Container.m_autoDestroyEmpty, true
+  condition: >-
+    'gift•<string_Container.m_name>' = 'gift•<enigmaText.Odin354.supplies>' OR 'gift•<string_Container.m_name>' = "gift•Odin's Supplies"
+  spawn:
+  - prefab: fx_frozenking_tendrilspawn
+    data: enigma•trade64•smallVanish
+    triggerRules: false

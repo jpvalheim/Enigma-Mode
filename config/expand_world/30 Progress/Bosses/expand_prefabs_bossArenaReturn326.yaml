@@ -1,0 +1,105 @@
+# Reconnect recovery: a terminal encounter plus an observed living player in the
+# world can acknowledge return even after runtime ZDO addresses were remapped.
+# Retain the immutable attempt token and every reward/haul field. No world cleanup.
+# One automatic probe per current Player actor and attempt; explicit entry/test
+# requests also probe. The data write is followed by a delayed continuation.
+- prefab: Player
+  type: state, step
+  keys: <cid>bossraidactive 1
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'parent•<connected>' = 'parent•0:0' AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<load_<cid>enigma•bossRaid•activeAttempt=none>' != 'none' AND <distance_<x>,<z>,0_0,0,0> <= 10000 AND 'a•<string_ewp_bossRaidReconnectProbe326=none>' != 'a•<load_<cid>enigma•bossRaid•activeAttempt=none>'"
+  data: string, ewp_bossRaidReconnectProbe326, <load_<cid>enigma•bossRaid•activeAttempt=none>
+  injectData: true
+  poke:
+  - self: true
+    parameter: bossRaidConfirmWorldReturn326
+    delay: 0.1
+- prefab: Player
+  type: poke, bossRaidConfirmWorldReturn326
+  keys: <cid>bossraidactive 1
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'parent•<connected>' = 'parent•0:0' AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND <distance_<x>,<z>,0_0,0,0> <= 10000 AND '<load_<cid>enigma•bossRaid•activeAttempt=none>' != 'none'"
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 3
+    - string, bossRaidAttemptZdo, <load_<cid>enigma•bossRaid•activeAttempt>
+    maxDistance: 30000
+    maxHeight: 30000
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, bossRaidParticipantState, 2
+    - string, bossRaidParticipantCid, <cid>
+    - string, bossRaidAttemptZdo, <load_<cid>enigma•bossRaid•activeAttempt>
+    maxDistance: 30000
+    maxHeight: 30000
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 0;2
+    - string, bossRaidAttemptZdo, <load_<cid>enigma•bossRaid•activeAttempt>
+    maxDistance: 30000
+    maxHeight: 30000
+  # Held custody must use its exact return path for grave/haul and victory
+  # settlement instead of the legacy state-3/state-2 admission shortcut.
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, br365LootHold, 1
+    - int, bossRaidReturned183, 0
+    - string, bossRaidParticipantCid, <cid>
+    - string, bossRaidAttemptZdo, <load_<cid>enigma•bossRaid•activeAttempt>
+    maxDistance: 30000
+    maxHeight: 30000
+  exec: <save_<cid>bossraidactive_0>
+  data: p293•bossRaidReturnObserved183
+  injectData: true
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, bossRaidParticipantState, 2
+    - string, bossRaidParticipantCid, <cid>
+    - string, bossRaidAttemptZdo, <load_<cid>enigma•bossRaid•activeAttempt>
+    maxDistance: 30000
+    maxHeight: 30000
+    limit: 1
+    pars: bossRaidParticipantAlreadyHome326, <cid>, <load_<cid>enigma•bossRaid•activeAttempt>, <x>, <z>, <y>, <owner>, <zdo>
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Your previous fight has ended.
+    3: int, 0
+- prefab: Skull1
+  type: poke, bossRaidParticipantAlreadyHome326
+  filters:
+  - int, bossRaidParticipant, 1
+  - int, bossRaidParticipantState, 2
+  - string, bossRaidParticipantCid, <par1>
+  - string, bossRaidAttemptZdo, <par2>
+  condition: "'<par1>' != '' AND '<par1>' != '0' AND 'attempt•<par2>' = 'attempt•<load_<par1>enigma•bossRaid•activeAttempt>' AND <load_<par1>bossraidactive=1> = 0 AND <distance_<par3>,<par4>,0_0,0,0> <= 10000"
+  objects:
+  - prefab: Player
+    filters:
+    - long, playerID, <par1>
+    - int, dead, 0
+    position: <par3>,<par4>,<par5>
+    maxDistance: 2
+    maxHeight: 4
+  data: bossRaidParticipantObservedHome326
+  injectData: true
+- name: bossRaidParticipantObservedHome326
+  ints:
+  - fr390Withdrawn, <int_fr390WithdrawIntent>
+  - bossRaidReturned183, 1
+  floats:
+  - bossRaidActualReturnX183, <par3>
+  - bossRaidActualReturnZ183, <par4>
+  - bossRaidActualReturnY183, <par5>
+  longs:
+  - bossRaidActualReturnPeer183, <par6>
+  strings:
+  - bossRaidParticipantPlayerZdo, <par7>

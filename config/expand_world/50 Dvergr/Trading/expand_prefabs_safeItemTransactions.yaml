@@ -1,0 +1,1041 @@
+- prefab: ItemDrop
+  type: create
+  condition: >-
+    (<int_enigma•transaction•state=0> != 0 OR ('route•<string_enigma•transaction•route>' != 'route•' AND 'route•<string_enigma•transaction•route>' != 'route•none') OR ('id•<string_enigma•transaction•transactionId>' != 'id•' AND 'id•<string_enigma•transaction•transactionId>' != 'id•none')) AND
+    NOT ('prefab•<prefab>' = 'prefab•Coins' AND 'route•<string_enigma•transaction•route>' = 'route•bankWithdrawal' AND <int_enigma•transaction•schema> = 2 AND (<int_enigma•transaction•state> = 4 OR <int_enigma•transaction•state> = 5) AND <int_enigma•transaction•payout> = 1 AND <int_notDepositable> = 1 AND <int_stack> = 999)
+  data: enigma•lawfulSale•released
+  injectData: true
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•hq•verifyCommittedSale
+  filter: isFloorTrader
+  locations: TheFloorTradeHQ
+  locationDistance: 180
+  poke:
+  - target: <par1>
+    pars: enigma•hq•grantFarLedgerAccount, <par2>, <zdo>, <par3>, <par4>, <par1>
+  condition: '''<par4>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<par8>'' = ''<zdo>'' AND ''<par1>'' != '''' AND ''<par1>'' != ''0:0'' AND <par3> != 0 AND <par5> >= 0 AND ''<par6>'' != '''' AND ''<par6>'' != ''0:0'' AND <par7> > 0 AND <load_enigma•materialSale301•<par4>•<par2>•paid=0> = 1'
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''<pchar>'' = ''<cid>'')) AND ''<par3>'' = ''<cid>'' AND ''<par4>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<par5>'' = ''<zdo>'' AND ''<par1>'' != '''' AND ''<par2>'' != '''' AND <load_enigma•materialSale301•<par4>•<par1>•paid=0> = 1'
+  type: poke, enigma•hq•grantFarLedgerAccount
+  bannedKeys: <cid>service•farLedger•account 1
+  exec: <save_<cid>landmark•floortraderHQ•discovered_1> <save_<cid>service•farLedger•account_1> <save_<cid>service•farLedger•intro_1>
+- prefab: ItemDrop
+  type: poke, enigma•farLedger•begin
+  filter: enigma•itemService•sourceFree
+  condition: <int_enigma•transaction•state> = 0 AND <addlong_0_<cid>> != 0 AND <owner> != 0 AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != ''
+  poke:
+  - self: true
+    pars: enigma•farLedger•beginReady300, <par1>, <par2>, <par3>, <par4>, <cid>, <owner>, <globalkey_enigma•world•id=unbound>, <int_stack>, <int_quality>, <prefab>
+    delay: 0.01
+  excludePrefab: Trophy*
+- prefab: ItemDrop
+  type: poke, enigma•farLedger•beginReady300
+  data: enigma•farLedger•pending
+  injectData: true
+  poke:
+  - prefab: Player
+    filter: long, playerID, <par5>
+    maxDistance: 6
+    maxHeight: 6
+    pars: enigma•farLedger•claimPlayer, <zdo>, <addlong_1_<long_enigma•transaction•generation>>, <par5>, <par7>
+    delay: 0.1
+  - self: true
+    parameter: enigma•farLedger•releaseUnclaimed <addlong_1_<long_enigma•transaction•generation>>
+    delay: 3
+  filter: enigma•itemService•sourceFree
+  condition: (<int_enigma•transaction•state> = 0 AND <par5> != 0 AND <par6> != 0 AND 'world•<par7>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<par7>' != 'world•' AND 'world•<par7>' != 'world•unbound' AND <par2> > 0 AND <int_stack> = <par8> AND <int_quality> = <par9> AND 'prefab•<prefab>' = 'prefab•<par_10>' AND ('route•<par4>' = 'route•small' OR 'route•<par4>' = 'route•large')) AND ('id•<owner>' = 'id•<par6>' AND 'id•<cid>' = 'id•<par5>')
+  excludePrefab: Trophy*
+- prefab: Player
+  type: poke, enigma•farLedger•claimPlayer
+  keys: <cid>service•farLedger•account 1
+  poke:
+  - target: <par1>
+    pars: enigma•farLedger•playerLocked, <zdo>, 0.50, <par2>, <cid>, <par4>
+  condition: ((<addlong_0_<load_<cid>dvergrblooddebt>> >= 0 AND <addlong_0_<load_<cid>dvergrblooddebt>> <= 29)) AND <cid> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<cid>'
+    = 'cid•<par3>' AND 'world•<par4>' = 'world•<globalkey_enigma•world•id=unbound>' AND <owner> != 0
+- prefab: Player
+  type: poke, enigma•farLedger•claimPlayer
+  keys: <cid>service•farLedger•account 1, <cid>dvergrblooddebt 30;59
+  poke:
+  - target: <par1>
+    pars: enigma•farLedger•playerLocked, <zdo>, 0.425, <par2>, <cid>, <par4>
+  condition: <cid> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<cid>' = 'cid•<par3>' AND 'world•<par4>' = 'world•<globalkey_enigma•world•id=unbound>' AND <owner>
+    != 0
+- prefab: Player
+  type: poke, enigma•farLedger•claimPlayer
+  keys: <cid>service•farLedger•account 1, <cid>dvergrblooddebt 60;99
+  poke:
+  - target: <par1>
+    pars: enigma•farLedger•playerLocked, <zdo>, 0.35, <par2>, <cid>, <par4>
+  condition: <cid> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<cid>' = 'cid•<par3>' AND 'world•<par4>' = 'world•<globalkey_enigma•world•id=unbound>' AND <owner>
+    != 0
+- prefab: Player
+  type: poke, enigma•farLedger•claimPlayer
+  keys: <cid>service•farLedger•account 1, <cid>dvergrblooddebt 100;199
+  poke:
+  - target: <par1>
+    pars: enigma•farLedger•playerLocked, <zdo>, 0.275, <par2>, <cid>, <par4>
+  condition: <cid> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<cid>' = 'cid•<par3>' AND 'world•<par4>' = 'world•<globalkey_enigma•world•id=unbound>' AND <owner>
+    != 0
+- prefab: Player
+  type: poke, enigma•farLedger•claimPlayer
+  keys: <cid>service•farLedger•account 1, <cid>dvergrblooddebt 200;999999
+  poke:
+  - target: <par1>
+    pars: enigma•farLedger•playerLocked, <zdo>, 0.20, <par2>, <cid>, <par4>
+  condition: <cid> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<cid>' = 'cid•<par3>' AND 'world•<par4>' = 'world•<globalkey_enigma•world•id=unbound>' AND <owner>
+    != 0
+- prefab: ItemDrop
+  type: poke, enigma•farLedger•releaseUnclaimed
+  data: int, enigma•transaction•state, 0
+  injectData: true
+  condition: '''item•<string_enigma•transaction•item>'' = ''item•<zdo>'' AND ''route•<string_enigma•transaction•route>'' = ''route•farLedger'' AND ''world•<string_enigma•farLedger•world300>''
+    = ''world•<globalkey_enigma•world•id=unbound>'' AND ''world•<string_enigma•farLedger•world300>'' != ''world•'' AND ''world•<string_enigma•farLedger•world300>'' != ''world•unbound''
+    AND <int_enigma•transaction•state> = 1 AND <long_enigma•transaction•generation> = <par1>'
+- prefab: ItemDrop
+  type: poke, enigma•farLedger•playerLocked
+  data: enigma•farLedger•playerLocked
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•farLedger•resolve <par3>
+    delay: 0.01
+  filter: enigma•itemService•sourceFree
+  condition: ('item•<string_enigma•transaction•item>' = 'item•<zdo>' AND 'route•<string_enigma•transaction•route>' = 'route•farLedger' AND 'world•<string_enigma•farLedger•world300>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<string_enigma•farLedger•world300>' != 'world•' AND 'world•<string_enigma•farLedger•world300>' != 'world•unbound' AND <int_stack> = <int_enigma•transaction•inputStack> AND <int_quality> = <int_enigma•transaction•inputQuality> AND 'prefab•<prefab>' = 'prefab•<string_enigma•transaction•inputPrefab>'
+    AND <int_enigma•transaction•state> = 1 AND <long_enigma•transaction•generation> = <par3> AND 'cid•<par4>' = 'cid•<string_enigma•transaction•playerCID>' AND 'world•<par5>' = 'world•<string_enigma•farLedger•world300>' AND (<par2> = 0.50 OR <par2> = 0.425 OR <par2> = 0.35 OR <par2> = 0.275 OR <par2> = 0.20)) AND ('id•<owner>' = 'id•<long_enigma•farLedger•originPeer300>' AND 'id•<cid>' = 'id•<par4>')
+  excludePrefab: Trophy*
+- prefab: ItemDrop
+  type: poke, enigma•farLedger•resolve
+  poke:
+  - self: true
+    parameter: enigma•farLedger•finalize<string_enigma•farLedger•payoutRoute> <string_enigma•transaction•player> <int_enigma•farLedger•quote> <par1>
+    delay: 0.01
+  filter: enigma•itemService•sourceFree
+  condition: '''item•<string_enigma•transaction•item>'' = ''item•<zdo>'' AND ''route•<string_enigma•transaction•route>'' = ''route•farLedger'' AND ''world•<string_enigma•farLedger•world300>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''world•<string_enigma•farLedger•world300>'' != ''world•'' AND ''world•<string_enigma•farLedger•world300>'' != ''world•unbound'' AND <int_stack> = <int_enigma•transaction•inputStack> AND <int_quality> = <int_enigma•transaction•inputQuality> AND ''prefab•<prefab>''
+    = ''prefab•<string_enigma•transaction•inputPrefab>'' AND <int_enigma•transaction•state> = 2 AND <long_enigma•transaction•generation> = <par1> AND <int_enigma•farLedger•quote> > 0'
+  data: int, enigma•transaction•state, 3
+  injectData: true
+  excludePrefab: Trophy*
+- prefab: ItemDrop
+  type: poke, enigma•farLedger•finalizesmall
+  spawn:
+  - prefab: Coins
+    data: enigma•farLedger•payoutDynamic
+    triggerRules: false
+  poke:
+  - target: <par1>
+    parameter: enigma•farLedger•payoutCommitted <zdo> <par2> <par3>
+    delay: 0.25
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+  condition: ('item•<string_enigma•transaction•item>' = 'item•<zdo>' AND 'route•<string_enigma•transaction•route>' = 'route•farLedger' AND 'world•<string_enigma•farLedger•world300>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<string_enigma•farLedger•world300>' != 'world•' AND 'world•<string_enigma•farLedger•world300>' != 'world•unbound' AND <int_stack> = <int_enigma•transaction•inputStack> AND <int_quality> = <int_enigma•transaction•inputQuality> AND 'prefab•<prefab>' = 'prefab•<string_enigma•transaction•inputPrefab>'
+    AND <int_enigma•transaction•state> = 3 AND <long_enigma•transaction•generation> = <par3> AND 'actor•<par1>' = 'actor•<string_enigma•transaction•player>' AND <par2> = <int_enigma•farLedger•quote> AND <par2> > 0 AND 'route•<string_enigma•farLedger•payoutRoute>' = 'route•small') AND (<addlong_0_<load_enigma•farLedger•finalizedI30•<globalkey_enigma•world•id=unbound>•<zdo>>> < <par3>)
+  filters:
+  - enigma•itemService•sourceFree
+  - int, enigma•farLedger•quote, 1;999
+  excludePrefab: Trophy*
+  exec: <save_enigma•farLedger•finalizedI30•<globalkey_enigma•world•id=unbound>•<zdo>_<par3>>
+- prefab: ItemDrop
+  type: poke, enigma•farLedger•finalizelarge
+  filters:
+  - int, enigma•farLedger•quote, 1000;1998
+  - enigma•itemService•sourceFree
+  spawn:
+  - prefab: Coins
+    pos: 0,0.3,0
+    data: enigma•farLedger•payoutQuote1
+    triggerRules: false
+  - prefab: Coins
+    pos: 0,0.3,0.2
+    data: enigma•farLedger•payoutQuote2
+    triggerRules: false
+  poke:
+  - target: <par1>
+    parameter: enigma•farLedger•payoutCommitted <zdo> <par2> <par3>
+    delay: 0.25
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+  condition: ('item•<string_enigma•transaction•item>' = 'item•<zdo>' AND 'route•<string_enigma•transaction•route>' = 'route•farLedger' AND 'world•<string_enigma•farLedger•world300>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<string_enigma•farLedger•world300>' != 'world•' AND 'world•<string_enigma•farLedger•world300>' != 'world•unbound' AND <int_stack> = <int_enigma•transaction•inputStack> AND <int_quality> = <int_enigma•transaction•inputQuality> AND 'prefab•<prefab>' = 'prefab•<string_enigma•transaction•inputPrefab>'
+    AND <int_enigma•transaction•state> = 3 AND <long_enigma•transaction•generation> = <par3> AND 'actor•<par1>' = 'actor•<string_enigma•transaction•player>' AND <par2> = <int_enigma•farLedger•quote> AND <par2> > 0 AND 'route•<string_enigma•farLedger•payoutRoute>' = 'route•large') AND (<addlong_0_<load_enigma•farLedger•finalizedI30•<globalkey_enigma•world•id=unbound>•<zdo>>> < <par3>)
+  excludePrefab: Trophy*
+  exec: <save_enigma•farLedger•finalizedI30•<globalkey_enigma•world•id=unbound>•<zdo>_<par3>>
+- prefab: ItemDrop
+  type: poke, enigma•farLedger•finalizelarge
+  filters:
+  - int, enigma•farLedger•quote, 1999;2997
+  - enigma•itemService•sourceFree
+  spawn:
+  - prefab: Coins
+    pos: 0,0.3,0
+    data: enigma•farLedger•payoutQuote1
+    triggerRules: false
+  - prefab: Coins
+    pos: 0,0.3,0.2
+    data: enigma•farLedger•payoutQuote2
+    triggerRules: false
+  - prefab: Coins
+    pos: 0,0.3,-0.2
+    data: enigma•farLedger•payoutQuote3
+    triggerRules: false
+  poke:
+  - target: <par1>
+    parameter: enigma•farLedger•payoutCommitted <zdo> <par2> <par3>
+    delay: 0.25
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+  condition: ('item•<string_enigma•transaction•item>' = 'item•<zdo>' AND 'route•<string_enigma•transaction•route>' = 'route•farLedger' AND 'world•<string_enigma•farLedger•world300>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<string_enigma•farLedger•world300>' != 'world•' AND 'world•<string_enigma•farLedger•world300>' != 'world•unbound' AND <int_stack> = <int_enigma•transaction•inputStack> AND <int_quality> = <int_enigma•transaction•inputQuality> AND 'prefab•<prefab>' = 'prefab•<string_enigma•transaction•inputPrefab>'
+    AND <int_enigma•transaction•state> = 3 AND <long_enigma•transaction•generation> = <par3> AND 'actor•<par1>' = 'actor•<string_enigma•transaction•player>' AND <par2> = <int_enigma•farLedger•quote> AND <par2> > 0 AND 'route•<string_enigma•farLedger•payoutRoute>' = 'route•large') AND (<addlong_0_<load_enigma•farLedger•finalizedI30•<globalkey_enigma•world•id=unbound>•<zdo>>> < <par3>)
+  excludePrefab: Trophy*
+  exec: <save_enigma•farLedger•finalizedI30•<globalkey_enigma•world•id=unbound>•<zdo>_<par3>>
+- prefab: ItemDrop
+  type: poke, enigma•farLedger•finalizelarge
+  filters:
+  - int, enigma•farLedger•quote, 2998;3996
+  - enigma•itemService•sourceFree
+  spawn:
+  - prefab: Coins
+    pos: 0,0.3,0
+    data: enigma•farLedger•payoutQuote1
+    triggerRules: false
+  - prefab: Coins
+    pos: 0,0.3,0.2
+    data: enigma•farLedger•payoutQuote2
+    triggerRules: false
+  - prefab: Coins
+    pos: 0,0.3,-0.2
+    data: enigma•farLedger•payoutQuote3
+    triggerRules: false
+  - prefab: Coins
+    pos: 0,0.3,0.4
+    data: enigma•farLedger•payoutQuote4
+    triggerRules: false
+  poke:
+  - target: <par1>
+    parameter: enigma•farLedger•payoutCommitted <zdo> <par2> <par3>
+    delay: 0.25
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+  condition: ('item•<string_enigma•transaction•item>' = 'item•<zdo>' AND 'route•<string_enigma•transaction•route>' = 'route•farLedger' AND 'world•<string_enigma•farLedger•world300>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<string_enigma•farLedger•world300>' != 'world•' AND 'world•<string_enigma•farLedger•world300>' != 'world•unbound' AND <int_stack> = <int_enigma•transaction•inputStack> AND <int_quality> = <int_enigma•transaction•inputQuality> AND 'prefab•<prefab>' = 'prefab•<string_enigma•transaction•inputPrefab>'
+    AND <int_enigma•transaction•state> = 3 AND <long_enigma•transaction•generation> = <par3> AND 'actor•<par1>' = 'actor•<string_enigma•transaction•player>' AND <par2> = <int_enigma•farLedger•quote> AND <par2> > 0 AND 'route•<string_enigma•farLedger•payoutRoute>' = 'route•large') AND (<addlong_0_<load_enigma•farLedger•finalizedI30•<globalkey_enigma•world•id=unbound>•<zdo>>> < <par3>)
+  excludePrefab: Trophy*
+  exec: <save_enigma•farLedger•finalizedI30•<globalkey_enigma•world•id=unbound>•<zdo>_<par3>>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•farLedger•payoutCommitted
+  bannedKeys: <cid>service•farLedger•lastSale <par1>
+  poke:
+  - target: <par1>
+    parameter: enigma•farLedger•acknowledged <par3>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.SafeItemTransactions.TheFarLedgerPaidCoins>
+  exec: <save_<cid>service•farLedger•firstRemoteSale_1> <save_<cid>service•farLedger•lastSale_<par1>>
+- prefab: Player
+  type: poke, enigma•farLedger•payoutCommitted
+  keys: <cid>service•farLedger•lastSale <par1>
+  poke:
+  - target: <par1>
+    parameter: enigma•farLedger•acknowledged <par3>
+- prefab: ItemDrop
+  type: poke, enigma•farLedger•recoverSettled
+  excludePrefab: Trophy*
+  condition: >-
+    'item•<string_enigma•transaction•item>' = 'item•<zdo>' AND 'route•<string_enigma•transaction•route>' = 'route•farLedger' AND 'world•<string_enigma•farLedger•world300>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<string_enigma•farLedger•world300>' != 'world•' AND 'world•<string_enigma•farLedger•world300>' != 'world•unbound' AND <int_enigma•transaction•state> = 3 AND <long_enigma•transaction•generation> > 0
+    AND <long_enigma•transaction•generation> = <load_enigma•farLedger•finalizedI30•<globalkey_enigma•world•id=unbound>•<zdo>=0>
+    AND 'sale•<load_<string_enigma•transaction•playerCID>service•farLedger•lastSale>' = 'sale•<zdo>'
+  triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•farLedger•acknowledged, <long_enigma•transaction•generation>
+- prefab: ItemDrop
+  type: poke, enigma•farLedger•acknowledged
+  remove: true
+  removeDelay: 0.5
+  condition: '''item•<string_enigma•transaction•item>'' = ''item•<zdo>'' AND ''route•<string_enigma•transaction•route>'' = ''route•farLedger'' AND ''world•<string_enigma•farLedger•world300>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''world•<string_enigma•farLedger•world300>'' != ''world•'' AND ''world•<string_enigma•farLedger•world300>'' != ''world•unbound'' AND <int_enigma•transaction•state> = 3 AND <long_enigma•transaction•generation> = <par1>'
+  excludePrefab: Trophy*
+- prefab: Player
+  type: state, step
+  poke:
+  - prefab: treasure_pile
+    bannedFilters:
+    - int, bp4•schema, 4
+    - string, bp4•kind, piece
+    - int, bp143•schema, 143
+    - int, blockDepositAttempt, 1
+    - int, enigma•transaction•payout, 1
+    - int, enigma•itemOperation•accepted, 1
+    - int, enigma•itemOperation•uncertain, 1
+    - int, enigma•itemOperation•restoredHold68, 1
+    - int, enigma•cart•pickupReserved, 1
+    limit: 1
+    maxDistance: 1
+    maxHeight: 1
+    pars: enigma•bank•classifyPileStep4230, <zdo>
+    filters:
+    - int, notDepositable, 0
+    - int, enigma•transaction•state, 0
+- prefab: treasure_pile
+  type: poke, enigma•bank•classifyPileStep4230 *
+  poke:
+  - target: <par1>
+    pars: enigma•bank•classifyPlayerStep4230, <zdo>
+- prefab: treasure_pile
+  type: create
+  separate: true
+  condition: <long_creator=0> != 0 AND <int_tfAFK•fixture=0> = 0 AND <int_notDepositable=0> = 0 AND <int_pickedUp=0> = 0 AND <int_enigma•transaction•state=0> = 0
+  filters:
+  - enigma•pile141•available
+  - int, enigma•cart•pickupReserved, 0
+  objects:
+  - prefab: NpcTalk
+    filters:
+    - int, landmark•bank•fixedTeller, 1
+    - int, dead, 0
+    bannedFilter: enigma•coinPay•alertedAndAggravated
+    maxDistance: 15
+    maxHeight: 10
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: NpcTalk
+    filter: isCoinTrader
+    maxDistance: 6
+    maxHeight: 4
+  - prefab: charcoal_kiln,forge
+    maxDistance: 10
+    maxHeight: 4
+  poke:
+  - prefab: Player
+    filters:
+    - long, playerID, <long_creator>
+    - int, dead, 0
+    maxDistance: 6
+    maxHeight: 2
+    limit: 1
+    delay: 0.5
+    pars: enigma•bank•classifyPlayerBuild5731, <zdo>, <long_creator>, 6
+- prefab: Player
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: NpcTalk
+    filter: isKonar
+    maxDistance: 20
+    maxHeight: 15
+  - prefab: NpcTalk
+    filter: isFloorTrader
+    maxDistance: 8
+    maxHeight: 8
+  - prefab: stone_floor_2x2
+    filter: tributeReceiverChecker
+    maxDistance: 20
+    maxHeight: 20
+  - prefab: Container
+    filter: isBossChest
+    maxDistance: 15
+    maxHeight: 15
+  poke:
+  - target: <par1>
+    pars: enigma•bank•requestPhysical, <zdo>, <cid>, <globalkey_enigma•world•id=unbound>, <x>, <z>, <y>, <par3=2>
+  objects:
+  - prefab: NpcTalk
+    filter: int, landmark•bank•fixedTeller, 1
+    bannedFilter: enigma•coinPay•alertedAndAggravated
+    maxDistance: 15
+    maxHeight: 10
+  types:
+  - poke, enigma•bank•classifyPlayerStep4230 *
+  - poke, enigma•bank•classifyPlayerBuild5731 * * *
+  condition: (<par3=2> = 2 OR (<par3=2> = 6 AND ('cid•<cid>' != 'cid•' AND 'cid•<cid>' != 'cid•0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<cid>' = 'cid•<par2>' AND <owner> !=
+    0 AND 'id•<pid>' != 'id•' AND ('id•<pchar>' = 'id•<zdo>' OR ('id•<pid>' = 'id•Server' AND 'id•<pchar>' = 'id•<cid>')) AND <int_dead=0> = 0)))
+- prefab: Player
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: NpcTalk
+    filter: int, landmark•bank•fixedTeller, 1
+    maxDistance: 15
+    maxHeight: 10
+  - prefab: NpcTalk
+    filter: isKonar
+    maxDistance: 20
+    maxHeight: 15
+  - prefab: NpcTalk
+    bannedFilter: isAngry
+    maxDistance: 8
+    maxHeight: 8
+  - prefab: stone_floor_2x2
+    filter: tributeReceiverChecker
+    maxDistance: 20
+    maxHeight: 20
+  - prefab: Container
+    filter: isBossChest
+    maxDistance: 15
+    maxHeight: 15
+  type: poke, enigma•bank•classifyPlayerStep4230 *
+  poke:
+  - target: <par1>
+    pars: enigma•bank•requestMagical, <zdo>, <cid>, <globalkey_enigma•world•id=unbound>
+- prefab: treasure_pile
+  type: poke, enigma•bank•requestPhysical
+  filter: int, notDepositable, 0
+  objects:
+  - prefab: NpcTalk
+    filter: int, landmark•bank•fixedTeller, 1
+    bannedFilter: enigma•coinPay•alertedAndAggravated
+    position: <par4>,<par5>,<par6>
+    maxDistance: 15
+    maxHeight: 10
+  - prefab: Player
+    filter: long, playerID, <par2>
+    maxDistance: <par7=2>
+    maxHeight: 2
+  data: enigma•bank•depositPending136Physical
+  injectData: true
+  poke:
+  - target: <par1>
+    parameter: enigma•bank•commitPhysical <zdo>
+    delay: 0.1
+  - self: true
+    parameter: enigma•bank•retry
+    delay: 1
+  condition: (<addlong_0_<load_enigma•coinPay•<zdo>•until>> <= <realtime> AND <addlong_0_<load_enigma•bank•credited•<zdo>>> = 0 AND 'text•<par1>' != 'text•' AND 'text•<par2>' != 'text•' AND 'text•<par2>' != 'text•0' AND 'text•<par3>' = 'text•<globalkey_enigma•world•id=unbound>' AND 'text•<par3>' != 'text•' AND 'text•<par3>' != 'text•unbound') AND (<int_enigma•transaction•state> = 0) AND (<par7=2> = 2 OR (<par7=2> = 6 AND <long_creator=0> != 0 AND 'id•<long_creator>' = 'id•<par2>' AND <int_enigma•tribute•paymentPending=0> = 0 AND <int_pickedUp=0> = 0 AND <int_tfAFK•fixture=0> = 0))
+  bannedFilters:
+  - int, bp4•schema, 4
+  - string, bp4•kind, piece
+  - int, bp143•schema, 143
+  - int, blockDepositAttempt, 1
+  - int, enigma•transaction•payout, 1
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•uncertain, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•cart•pickupReserved, 1
+- prefab: treasure_pile
+  type: poke, enigma•bank•requestMagical
+  filter: int, notDepositable, 0
+  data: enigma•bank•depositPending136Magical
+  injectData: true
+  poke:
+  - target: <par1>
+    parameter: enigma•bank•commitMagical <zdo>
+    delay: 0.1
+  - self: true
+    parameter: enigma•bank•retry
+    delay: 1
+  condition: (<addlong_0_<load_enigma•coinPay•<zdo>•until>> <= <realtime> AND <addlong_0_<load_enigma•bank•credited•<zdo>>> = 0 AND 'text•<par1>' != 'text•' AND 'text•<par2>' != 'text•' AND 'text•<par2>' != 'text•0' AND 'text•<par3>' = 'text•<globalkey_enigma•world•id=unbound>' AND 'text•<par3>' != 'text•' AND 'text•<par3>' != 'text•unbound') AND (<int_enigma•transaction•state> = 0)
+  bannedFilters:
+  - int, bp4•schema, 4
+  - string, bp4•kind, piece
+  - int, bp143•schema, 143
+  - int, blockDepositAttempt, 1
+  - int, enigma•transaction•payout, 1
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•uncertain, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•cart•pickupReserved, 1
+  objects:
+  - prefab: Player
+    filter: long, playerID, <par2>
+    maxDistance: 2
+    maxHeight: 2
+- prefab: Player
+  type: poke, enigma•bank•commitPhysical
+  poke:
+  - target: <par1>
+    parameter: enigma•bank•validateAccountOwner <zdo> <cid> physical
+  condition: <addlong_0_<load_enigma•bank•credited•<par1>>> = 0
+- prefab: Player
+  type: poke, enigma•bank•commitMagical
+  poke:
+  - target: <par1>
+    parameter: enigma•bank•validateAccountOwner <zdo> <cid> magical
+  condition: <addlong_0_<load_enigma•bank•credited•<par1>>> = 0
+- prefab: Player
+  types:
+  - poke, enigma•bank•commitPhysical
+  - poke, enigma•bank•commitMagical
+  poke:
+  - target: <par1>
+    parameter: enigma•bank•depositAcknowledged
+  condition: <addlong_0_<load_enigma•bank•credited•<par1>>> = 1
+- prefab: treasure_pile
+  type: poke, enigma•bank•retry
+  condition: <int_enigma•bank•schema136> = 0 AND 'route•<string_enigma•transaction•route>' = 'route•bankPhysical'
+  poke:
+  - target: <string_enigma•transaction•player>
+    parameter: enigma•bank•commitPhysical <zdo>
+- prefab: treasure_pile
+  type: poke, enigma•bank•retry
+  condition: <int_enigma•bank•schema136> = 0 AND 'route•<string_enigma•transaction•route>' = 'route•bankMagical'
+  poke:
+  - target: <string_enigma•transaction•player>
+    parameter: enigma•bank•commitMagical <zdo>
+- prefab: treasure_pile
+  type: poke, enigma•bank•depositAcknowledged
+  spawns:
+  - fx_DvergerMage_MistileSpawn
+  - vfx_coin_pile_destroyed
+  remove: true
+  removeDelay: 0
+  condition: (<addlong_0_<load_enigma•bank•credited•<zdo>>> = 1) AND <int_enigma•bank•schema136> = 0
+- prefab: treasure_pile
+  type: create
+  filter: int, notDepositable, 0
+  objects:
+  - prefab: Player
+    maxDistance: 15
+    maxHeight: 15
+  - prefab: NpcTalk
+    filter: isKonar
+    bannedFilter: enigma•coinPay•alertedAndAggravated
+    maxDistance: 15
+    maxHeight: 15
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: stone_floor_2x2
+    filter: tributeReceiverChecker
+    maxDistance: 20
+    maxHeight: 20
+  - prefab: Container
+    filter: isBossChest
+    maxDistance: 15
+    maxHeight: 15
+  poke:
+  - prefab: Player
+    filter: long, playerID, <long_creator>
+    random: false
+    limit: 1
+    maxDistance: 15
+    maxHeight: 15
+    parameter: enigma•konar•requestPayment <zdo>
+- prefab: Player
+  type: poke, enigma•konar•requestPayment
+  condition: >-
+    'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND
+    ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND <addlong_0_<load_<cid>landmark•konar•initiated>> =
+    1
+  bannedKeys: <cid>enigma•assignment•slayerLock 1, <cid>slayer•contract•refundState 1;2, <cid>landmark•konar•apprenticeActive 1, <cid>slayer•contract•assignmentPending 1
+  poke:
+  - target: <par_1>
+    parameter: enigma•konar•lockPayment <zdo> <pid> <cid>
+- prefab: treasure_pile
+  type: poke, enigma•konar•lockPayment
+  filter: int, notDepositable, 0
+  objects:
+  - prefab: NpcTalk
+    filter: isKonar
+    bannedFilter: enigma•coinPay•alertedAndAggravated
+    maxDistance: 15
+    maxHeight: 15
+  data: enigma•konar•paymentPending67
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•konar•dispatchPayment
+    delay: 0.1
+  - self: true
+    parameter: enigma•konar•retryPayment
+    delay: 1
+  condition: (<long_creator> != 0 AND 'str•<long_creator>' = 'str•<par3>') AND (<int_enigma•transaction•state> = 0 AND <addlong_0_<load_<par3>slayer•contract•assignmentPending>> != 1 AND <addlong_0_<load_enigma•coinPay•<zdo>•until>> <= <realtime> AND <int_enigma•transaction•payout> = 0 AND <int_enigma•itemOperation•uncertain> = 0 AND <int_enigma•itemOperation•restoredHold68> = 0 AND <int_enigma•itemOperation•accepted> = 0 AND <int_enigma•cart•pickupReserved> = 0)
+  bannedFilters:
+  - int, bp4•schema, 4
+  - string, bp4•kind, piece
+  - int, bp143•schema, 143
+  - int, blockDepositAttempt, 1
+- prefab: treasure_pile,AncientCoin
+  type: poke, enigma•konar•dispatchPayment
+  data: int, enigma•transaction•state, 2
+  injectData: true
+  poke:
+  - target: <string_enigma•transaction•player>
+    parameter: enigma•konar•commitPayment <zdo> <string_enigma•transaction•playerPID> <string_enigma•transaction•playerCID> <int_enigma•slayer•difficulty67> <int_enigma•slayer•designVersion67>
+    delay: 0.1
+- prefab: Player
+  type: poke, enigma•konar•commitPayment
+  bannedKeys: <cid>landmark•konar•lastPayment <par_1>, <cid>enigma•assignment•slayerLock 1, <cid>slayer•contract•refundState 1;2
+  poke:
+  - self: true
+    pars: enigma•konar•consumeFee68, <par1>, <par2>, <par3>, <par4>, <par5>
+  condition: ('str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>'
+    OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND (<addlong_0_<load_<cid>landmark•konar•initiated>> = 1 OR <addlong_0_<load_<cid>landmark•konar•apprenticeActive>>
+    = 1) AND 'str•pid:<pid>' = 'str•pid:<par2>' AND 'str•cid:<cid>' = 'str•cid:<par3>' AND (<par4> = 1 OR <par4> = 2 OR <par4> = 0))
+  objects:
+  - prefab: treasure_pile,AncientCoin
+    filters:
+    - string, enigma•transaction•item, <par1>
+    - string, enigma•transaction•playerCID, <cid>
+    - string, enigma•transaction•playerPID, <pid>
+    - string, enigma•transaction•route, konar
+    - int, enigma•transaction•state, 2
+    - int, enigma•slayer•difficulty67, <par4>
+    maxDistance: 30000
+    maxHeight: 30000
+- prefab: Player
+  type: poke, enigma•konar•commitPayment
+  keys: <cid>landmark•konar•lastPayment <par_1>
+  poke:
+  - self: true
+    parameter: enigma•konar•reconcileGrant <par1>
+  condition: ('str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>'))) AND ('str•pid:<pid>' = 'str•pid:<par2>' AND 'str•cid:<cid>' = 'str•cid:<par3>')
+- prefab: treasure_pile,AncientCoin
+  type: poke, enigma•konar•retryPayment
+  poke:
+  - self: true
+    parameter: enigma•konar•dispatchPayment
+- prefab: treasure_pile,AncientCoin
+  type: poke, enigma•konar•paymentAcknowledged
+  spawn:
+  - prefab: fx_DvergerMage_MistileSpawn
+    condition: <int_enigma•transaction•paid=0> != 1
+  remove: true
+  removeDelay: 0.5
+  poke:
+  - self: true
+    parameter: enigma•terminal•commit•a2bcfb5720e3
+  condition: (<max_0_<sub_1_<min_1_<max_<int_enigma•itemOperation•restoredHold68>_<int_enigma•itemOperation•uncertain>>>>> = 1)
+- prefab: treasure_pile
+  type: poke, enigma•bank•validateAccountOwner
+  condition: (<addlong_0_<load_enigma•bank•credited•<zdo>>> = 0 AND ('text•<par3>' = 'text•physical' OR 'text•<par3>' = 'text•magical')) AND <int_enigma•bank•schema136> = 0 AND (('text•<par3>' = 'text•physical' AND 'route•<string_enigma•transaction•route>' = 'route•bankPhysical') OR ('text•<par3>' = 'text•magical' AND 'route•<string_enigma•transaction•route>' = 'route•bankMagical'))
+  poke:
+  - target: <par1>
+    parameter: enigma•bank•creditAccount <zdo> <par2> <par3>
+- prefab: Player
+  type: poke, enigma•bank•creditAccount
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND ('cid•<cid>' = 'cid•<par2>' AND <addlong_0_<load_enigma•bank•credited•<par1>>> = 0)) AND ('id•<cid>' != 'id•' AND 'id•<cid>' != 'id•0' AND 'id•<cid>' = 'id•<long_playerID>' AND <owner> != 0 AND 'id•<pid>' != 'id•' AND ('id•<pchar>' = 'id•<zdo>' OR ('id•<pid>' = 'id•Server' AND 'id•<pchar>' = 'id•<cid>')))
+  exec: <save_enigma•bank•credited•<par1>_1> <save++_<cid>dvergrbank> <save++_<cid>totaldepositsdvergrbank> <save++_<cid>totaldeposits<par3>dvergrbank> <save_<cid>landmark•bank•lastDeposit_<par1>>
+  poke:
+  - target: <par1>
+    parameter: enigma•bank•depositAcknowledged
+  - self: true
+    parameter: announceBank
+    delay: 0.1
+- prefab: Player
+  type: say, bank retry
+  poke:
+  - prefab: treasure_pile
+    filters:
+    - int, enigma•transaction•state, 1, 100
+    - enigma•bank•retry23•legacy
+    - enigma•bank•retry23•current, <min_1_<sub_<len_•<globalkey_enigma•world•id=unbound>>_1>>
+    bannedFilters:
+    - enigma•bank•retry23•legacySentinel
+    - enigma•bank•retry23•invalidWorldUnbound
+    filterLimit: 101
+    maxDistance: 2
+    maxHeight: 2
+    limit: 1
+    parameter: enigma•bank•recoverOwner <zdo> <cid>
+  condition: "('<trim_<par>>' = 'bank retry') AND ('cid•<cid>' != 'cid•' AND 'cid•<cid>' != 'cid•0' AND 'cid•<cid>' = 'cid•<long_playerID>')"
+- prefab: treasure_pile
+  type: poke, enigma•bank•recoverOwner
+  condition: (((<long_creator> != 0 AND <long_creator> != -123412)) AND ('text•<long_creator>' = 'text•<par2>') AND (<addlong_0_<load_enigma•bank•credited•<zdo>>> = 0)) AND (<int_enigma•bank•schema136> = 0) AND ('route•<string_enigma•transaction•route>' = 'route•bankPhysical' OR 'route•<string_enigma•transaction•route>' = 'route•bankMagical')
+  data: string, enigma•transaction•player, <par1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•bank•retry
+    delay: 0.1
+- prefab: treasure_pile,AncientCoin
+  type: poke, enigma•terminal•commit•a2bcfb5720e3
+  condition: <max_0_<sub_1_<min_1_<max_<int_enigma•itemOperation•restoredHold68>_<int_enigma•itemOperation•uncertain>>>>> = 1
+  data: enigma•konar•paymentCompleted
+  injectData: true
+- prefab: Player
+  type: poke, enigma•konar•reconcileGrant
+  keys: <cid>landmark•konar•grantReceipt <par1>
+  poke:
+  - target: <par1>
+    parameter: enigma•konar•paymentAcknowledged
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•''
+    AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>''))'
+- prefab: Player
+  type: poke, enigma•konar•reconcileGrant
+  keys: <cid>landmark•konar•grantPending <par1>
+  bannedKeys: <cid>landmark•konar•grantReceipt <par1>
+  poke:
+  - self: true
+    parameter: enigma•slayer•resumeAssignment
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•''
+    AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>''))'
+- prefab: Player
+  type: poke, enigma•konar•adoptNearby
+  poke:
+  - prefab: treasure_pile,AncientCoin
+    filters:
+    - string, enigma•transaction•route, konar
+    - string, enigma•transaction•playerCID, <cid>
+    - string, enigma•transaction•playerPID, <pid>
+    - int, enigma•transaction•state, 1;2
+    maxDistance: 30
+    maxHeight: 30
+    pars: enigma•konar•rebindPayment16, <zdo>, <pid>, <cid>, <globalkey_enigma•world•id=unbound>, <int_dead>, <float_health=<float_max_health=<float_Player.m_health=0>>>
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•''
+    AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>''))'
+- prefab: Player
+  types:
+  - state, join
+  - state, respawn
+  poke:
+  - self: true
+    parameter: enigma•konar•adoptNearby
+- prefab: Player
+  type: poke, enigma•konar•requestPayment
+  keys: <cid>slayer•contract•refundState 1;2
+  poke:
+  - self: true
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_0.5_<y>>, private, <enigmaText.Relay.HudEnqueue.RefundPending>'
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•''
+    AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>''))'
+- prefab: Player
+  type: poke, enigma•konar•requestPayment
+  keys: <cid>enigma•assignment•slayerLock 1
+  bannedKeys: <cid>slayer•contract•refundState 1;2
+  poke:
+  - self: true
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_0.5_<y>>, private, <enigmaText.Relay.HudEnqueue.PreparingYourSlayerAssignment>'
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•''
+    AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>''))'
+- prefab: AncientCoin
+  condition: "<int_stack=0> = 100 AND (<int_pickedUp=0> = 1)"
+  type: create
+  filters:
+  - playerPickedUp
+  - int, notDepositable, 0
+  objects:
+  - prefab: Player
+    maxDistance: 6
+    maxHeight: 6
+  - prefab: NpcTalk
+    filter: isKonar
+    bannedFilter: enigma•coinPay•alertedAndAggravated
+    maxDistance: 6
+    maxHeight: 6
+  bannedObjects:
+  - prefab: stone_floor_2x2
+    filter: tributeReceiverChecker
+    maxDistance: 20
+    maxHeight: 20
+  - prefab: Container
+    filter: isBossChest
+    maxDistance: 15
+    maxHeight: 15
+  bannedObjectsLimit: 1
+  poke:
+  - prefab: Player
+    filter: long, playerID, <enigmaSlayerDropperCid67>
+    random: false
+    limit: 1
+    maxDistance: 6
+    maxHeight: 6
+    parameter: enigma•konar•requestHardPayment67 <zdo>
+- prefab: Player
+  type: poke, enigma•konar•requestHardPayment67
+  condition: >-
+    'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND
+    ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND <addlong_0_<load_<cid>landmark•konar•initiated>> =
+    1
+  bannedKeys: <cid>enigma•assignment•slayerLock 1, <cid>slayer•contract•refundState 1;2, <cid>landmark•konar•apprenticeActive 1, <cid>slayer•contract•assignmentPending 1
+  poke:
+  - target: <par1>
+    parameter: enigma•konar•lockHardPayment67 <zdo> <pid> <cid>
+- prefab: AncientCoin
+  type: poke, enigma•konar•lockHardPayment67
+  filters:
+  - playerPickedUp
+  - int, stack, 100
+  - int, notDepositable, 0
+  objects:
+  - prefab: NpcTalk
+    filter: isKonar
+    bannedFilter: enigma•coinPay•alertedAndAggravated
+    maxDistance: 6
+    maxHeight: 6
+  data: enigma•konar•hardPaymentPending67
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•konar•dispatchPayment
+    delay: 0.1
+  - self: true
+    parameter: enigma•konar•retryPayment
+    delay: 1
+  condition: (<addlong_0_<cid>> != 0 AND 'str•cid•<addlong_0_<cid>>' = 'str•cid•<par3>') AND (<int_enigma•transaction•state> = 0 AND <addlong_0_<load_<par3>slayer•contract•assignmentPending>> != 1 AND <addlong_0_<load_enigma•coinPay•<zdo>•until>> <= <realtime> AND <int_enigma•transaction•payout> = 0 AND <int_enigma•itemOperation•uncertain> = 0 AND <int_enigma•itemOperation•restoredHold68> = 0 AND <int_enigma•itemOperation•accepted> = 0 AND <int_enigma•cart•pickupReserved> = 0)
+- prefab: Player
+  type: poke, enigma•konar•feeConfirmed68
+  condition: (('str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>'))) AND ('str•<cid>' = 'str•<par3>' AND 'str•<load_<cid>enigma•slayerFee68•id>' = 'str•<par6>' AND 'str•<load_<cid>enigma•slayerFee68•state>' = 'str•consumed') AND 'str•<pid>' = 'str•<par2>' AND 'str•<load_<cid>enigma•slayerFee68•source>' = 'str•<par1>' AND 'str•<load_<cid>enigma•slayerFee68•pid>' = 'str•<pid>' AND 'str•<load_<cid>enigma•slayerFee68•difficulty>' = 'str•<par4>' AND 'str•<load_<cid>enigma•slayerFee68•edition>' = 'str•<par5>' AND 'str•<load_<cid>enigma•slayerFee68•world>' = 'str•<globalkey_enigma•world•id=unbound>' AND 'str•<load_<cid>enigma•slayerFee68•proof>' = 'str•destroy-and-absence•<par6>•<globalkey_enigma•world•id=unbound>' AND 'str•<load_<cid>slayer•contract•consumedFeeId>' != 'str•<par6>') AND (<int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ('id•<load_<cid>enigma•slayerFee68•baseContractI30>' = 'id•' OR 'id•<load_<cid>enigma•slayerFee68•baseContractI30>' = 'id•<load_<cid>slayer•contract•activeId=no-contract>'))
+  exec: <save_<cid>landmark•konar•lastPayment_<par_1>> <clear_<cid>slayer*> <clear_<cid>landmark•konar•apprenticeActive> <clear_<cid>landmark•konar•apprenticeReturnPending> <clear_<cid>landmark•konar•introLocked> <save_<cid>landmark•konar•initiated_1> <save_<cid>slayerontask_1> <save_<cid>landmark•konar•grantPending_<par1>> <save_<cid>slayer•contract•designVersion_<par5>> <save_<cid>slayer•contract•difficulty_<max_1_<par4>>> <save_<cid>slayer•contract•depositItem_<enigmaSlayerDepositItem67_<max_1_<par4>>>> <save_<cid>slayer•contract•consumedFeeId_<par6>>
+  poke:
+  - self: true
+    parameter: assignNewSlayerTask <par6>
+- name: enigma•bank•depositPending136Physical
+  persistent: true
+  ints:
+  - enigma•transaction•state, 1
+  - enigma•transaction•attempt, 1
+  - enigma•bank•schema136, 136
+  - enigma•bank•credit136, 1
+  longs:
+  - enigma•bank•creator136, <long_creator>
+  strings:
+  - enigma•transaction•route, bankPhysical
+  - enigma•transaction•player, <par1>
+  - enigma•transaction•item, <zdo>
+  - enigma•bank•world136, <par3>
+  - enigma•bank•payer136, <par2>
+  - enigma•bank•prefab136, <prefab>
+  - enigma•bank•receipt136, 136|<par3>|<par2>|<zdo>|<prefab>|<long_creator>|bankPhysical|1
+- name: enigma•bank•depositPending136Magical
+  persistent: true
+  ints:
+  - enigma•transaction•state, 1
+  - enigma•transaction•attempt, 1
+  - enigma•bank•schema136, 136
+  - enigma•bank•credit136, 1
+  longs:
+  - enigma•bank•creator136, <long_creator>
+  strings:
+  - enigma•transaction•route, bankMagical
+  - enigma•transaction•player, <par1>
+  - enigma•transaction•item, <zdo>
+  - enigma•bank•world136, <par3>
+  - enigma•bank•payer136, <par2>
+  - enigma•bank•prefab136, <prefab>
+  - enigma•bank•receipt136, 136|<par3>|<par2>|<zdo>|<prefab>|<long_creator>|bankMagical|1
+- prefab: treasure_pile
+  type: poke, enigma•bank•retry
+  filters:
+  - int, enigma•bank•schema136, 136
+  - int, enigma•bank•credit136, 1
+  - int, notDepositable, 0
+  - int, enigma•itemOperation•uncertain, 0
+  - int, enigma•itemOperation•restoredHold68, 0
+  condition: ('text•<string_enigma•bank•world136>' != 'text•') AND ('text•<string_enigma•bank•world136>' != 'text•unbound') AND ('text•<string_enigma•bank•world136>' = 'text•<globalkey_enigma•world•id=unbound>') AND ('text•<string_enigma•bank•payer136>' != 'text•') AND ('text•<string_enigma•bank•payer136>' != 'text•0') AND ('text•<string_enigma•bank•prefab136>' = 'text•<prefab>') AND ('text•creator•<long_enigma•bank•creator136>' = 'text•creator•<long_creator>') AND (<load_enigma•bank•credited•<zdo>=0> = 0) AND ('route•<string_enigma•transaction•route>' = 'route•bankPhysical')
+  poke:
+  - target: <string_enigma•transaction•player>
+    pars: enigma•bank•commitPhysical, <zdo>
+- prefab: treasure_pile
+  type: poke, enigma•bank•retry
+  filters:
+  - int, enigma•bank•schema136, 136
+  - int, enigma•bank•credit136, 1
+  - int, notDepositable, 0
+  - int, enigma•itemOperation•uncertain, 0
+  - int, enigma•itemOperation•restoredHold68, 0
+  condition: ('text•<string_enigma•bank•world136>' != 'text•') AND ('text•<string_enigma•bank•world136>' != 'text•unbound') AND ('text•<string_enigma•bank•world136>' = 'text•<globalkey_enigma•world•id=unbound>') AND ('text•<string_enigma•bank•payer136>' != 'text•') AND ('text•<string_enigma•bank•payer136>' != 'text•0') AND ('text•<string_enigma•bank•prefab136>' = 'text•<prefab>') AND ('text•creator•<long_enigma•bank•creator136>' = 'text•creator•<long_creator>') AND (<load_enigma•bank•credited•<zdo>=0> = 0) AND ('route•<string_enigma•transaction•route>' = 'route•bankMagical')
+  poke:
+  - target: <string_enigma•transaction•player>
+    pars: enigma•bank•commitMagical, <zdo>
+- prefab: treasure_pile
+  type: poke, enigma•bank•validateAccountOwner
+  filters:
+  - int, enigma•bank•schema136, 136
+  - int, enigma•bank•credit136, 1
+  - int, notDepositable, 0
+  - int, enigma•itemOperation•uncertain, 0
+  - int, enigma•itemOperation•restoredHold68, 0
+  - string, enigma•bank•payer136, <par2>
+  condition: ('text•<string_enigma•bank•world136>' != 'text•') AND ('text•<string_enigma•bank•world136>' != 'text•unbound') AND ('text•<string_enigma•bank•world136>' = 'text•<globalkey_enigma•world•id=unbound>') AND ('text•<string_enigma•bank•payer136>' != 'text•') AND ('text•<string_enigma•bank•payer136>' != 'text•0') AND ('text•<string_enigma•bank•prefab136>' = 'text•<prefab>') AND ('text•creator•<long_enigma•bank•creator136>' = 'text•creator•<long_creator>') AND (<load_enigma•bank•credited•<zdo>=0> = 0) AND ((('text•<par3>' = 'text•physical')) OR (('text•<par3>' = 'text•magical')))
+  poke:
+  - target: <par1>
+    pars: enigma•bank•creditAccount136, <zdo>, <par2>, <par3>, <string_enigma•bank•world136>, <long_creator>, <string_enigma•bank•receipt136>, <string_enigma•transaction•route>, <x>, <z>, <y>
+- prefab: Player
+  type: poke, enigma•bank•creditAccount136 * * * * * * * * * *
+  condition: ('text•<cid>' != 'text•' AND 'text•<cid>' != 'text•0' AND 'text•cid•<cid>' = 'text•cid•<long_playerID>' AND 'text•<cid>' = 'text•<par2>' AND 'text•<par4>' = 'text•<globalkey_enigma•world•id=unbound>' AND 'text•<par4>' != 'text•' AND 'text•<par4>' != 'text•unbound' AND 'text•<par1>' != 'text•' AND <load_enigma•bank•credited•<par1>=0> = 0 AND (('text•<par3>' = 'text•physical' AND 'text•<par7>' = 'text•bankPhysical') OR ('text•<par3>' = 'text•magical' AND 'text•<par7>' = 'text•bankMagical'))
+    AND 'text•<par6>' = 'text•136|<par4>|<par2>|<par1>|treasure_pile|<par5>|<par7>|1') AND ('id•<cid>' != 'id•' AND 'id•<cid>' != 'id•0' AND 'id•<cid>' = 'id•<long_playerID>' AND <owner> != 0 AND 'id•<pid>' != 'id•' AND ('id•<pchar>' = 'id•<zdo>' OR ('id•<pid>' = 'id•Server' AND 'id•<pchar>' = 'id•<cid>')))
+    AND <distance_<x>,<z>,0_<par8>,<par9>,0> < 29999.9 AND <abs_<sub_<y>_<par_10>>> < 29999.9
+  objects:
+  - prefab: treasure_pile
+    position: <par8>,<par9>,<par_10>
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filter: enigma•bank•pendingPileProof4333
+  exec: <save_enigma•bank•v136•receipt•<par4>•<par1>_<par6>> <save_enigma•bank•credited•<par1>_1> <save++_<cid>dvergrbank> <save++_<cid>totaldepositsdvergrbank> <save++_<cid>totaldeposits<par3>dvergrbank> <save_<cid>landmark•bank•lastDeposit_<par1>>
+  poke:
+  - target: <par1>
+    parameter: enigma•bank•depositAcknowledged136
+  - self: true
+    parameter: announceBank
+    delay: 0.1
+- prefab: Player
+  type: poke, enigma•bank•creditAccount136
+  fallback: true
+  condition: ('text•<cid>' != 'text•' AND 'text•<cid>' != 'text•0' AND 'text•cid•<cid>' = 'text•cid•<long_playerID>' AND 'text•<cid>' = 'text•<par2>' AND 'text•<par4>' = 'text•<globalkey_enigma•world•id=unbound>' AND 'text•<par4>' != 'text•' AND 'text•<par4>' != 'text•unbound' AND 'text•<par1>' != 'text•' AND <load_enigma•bank•credited•<par1>=0> = 0 AND (('text•<par3>' = 'text•physical' AND 'text•<par7>' = 'text•bankPhysical') OR ('text•<par3>' = 'text•magical' AND 'text•<par7>' = 'text•bankMagical'))
+    AND 'text•<par6>' = 'text•136|<par4>|<par2>|<par1>|treasure_pile|<par5>|<par7>|1') AND ('id•<cid>' != 'id•' AND 'id•<cid>' != 'id•0' AND 'id•<cid>' = 'id•<long_playerID>' AND <owner> != 0 AND 'id•<pid>' != 'id•' AND ('id•<pchar>' = 'id•<zdo>' OR ('id•<pid>' = 'id•Server' AND 'id•<pchar>' = 'id•<cid>')))
+  objects:
+  - prefab: treasure_pile
+    maxDistance: 30000
+    maxHeight: 30000
+    filter: enigma•bank•pendingPileProof4333
+  exec: <save_enigma•bank•v136•receipt•<par4>•<par1>_<par6>> <save_enigma•bank•credited•<par1>_1> <save++_<cid>dvergrbank> <save++_<cid>totaldepositsdvergrbank> <save++_<cid>totaldeposits<par3>dvergrbank> <save_<cid>landmark•bank•lastDeposit_<par1>>
+  poke:
+  - target: <par1>
+    parameter: enigma•bank•depositAcknowledged136
+  - self: true
+    parameter: announceBank
+    delay: 0.1
+- name: enigma•bank•pendingPileProof4333
+  ints:
+  - enigma•bank•schema136, 136
+  - enigma•bank•credit136, 1
+  - enigma•transaction•state, 1
+  - notDepositable, 0
+  - enigma•itemOperation•uncertain, 0
+  - enigma•itemOperation•restoredHold68, 0
+  strings:
+  - enigma•bank•receipt136, <par6>
+  - enigma•transaction•item, <par1>
+  - enigma•bank•payer136, <par2>
+  - enigma•bank•world136, <par4>
+  - enigma•transaction•route, <par7>
+  longs:
+  - creator, <par5>
+- prefab: treasure_pile
+  types:
+  - poke, enigma•bank•depositAcknowledged136
+  - poke, enigma•bank•retry
+  filters:
+  - int, enigma•bank•schema136, 136
+  - int, enigma•bank•credit136, 1
+  - int, notDepositable, 0
+  - int, enigma•itemOperation•uncertain, 0
+  - int, enigma•itemOperation•restoredHold68, 0
+  condition: ('text•<string_enigma•bank•world136>' != 'text•') AND ('text•<string_enigma•bank•world136>' != 'text•unbound') AND ('text•<string_enigma•bank•world136>' = 'text•<globalkey_enigma•world•id=unbound>') AND ('text•<string_enigma•bank•payer136>' != 'text•') AND ('text•<string_enigma•bank•payer136>' != 'text•0') AND ('text•<string_enigma•bank•prefab136>' = 'text•<prefab>') AND ('text•creator•<long_enigma•bank•creator136>' = 'text•creator•<long_creator>') AND (<load_enigma•bank•credited•<zdo>=0> = 1) AND ('text•<load_enigma•bank•v136•receipt•<string_enigma•bank•world136>•<zdo>>' = 'text•<string_enigma•bank•receipt136>')
+  spawns:
+  - fx_DvergerMage_MistileSpawn
+  - vfx_coin_pile_destroyed
+  remove: true
+  removeDelay: 0
+- prefab: treasure_pile
+  type: poke, enigma•bank•recoverOwner
+  filters:
+  - int, enigma•bank•schema136, 136
+  - int, enigma•bank•credit136, 1
+  - int, notDepositable, 0
+  - int, enigma•itemOperation•uncertain, 0
+  - int, enigma•itemOperation•restoredHold68, 0
+  condition: ('text•<string_enigma•bank•world136>' != 'text•') AND ('text•<string_enigma•bank•world136>' != 'text•unbound') AND ('text•<string_enigma•bank•world136>' = 'text•<globalkey_enigma•world•id=unbound>') AND ('text•<string_enigma•bank•payer136>' != 'text•') AND ('text•<string_enigma•bank•payer136>' != 'text•0') AND ('text•<string_enigma•bank•prefab136>' = 'text•<prefab>') AND ('text•creator•<long_enigma•bank•creator136>' = 'text•creator•<long_creator>') AND ('text•<par1>' != 'text•') AND ('text•<par2>' = 'text•<string_enigma•bank•payer136>') AND (<load_enigma•bank•credited•<zdo>=0> = 0)
+  objects:
+  - prefab: Player
+    filters:
+    - long, playerID, <par2>
+    maxDistance: 2
+    maxHeight: 2
+  data: string, enigma•transaction•player, <par1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•bank•retry
+    delay: 0.1
+- prefab: treasure_pile
+  type: poke, enigma•bank•recoverOwner
+  filters:
+  - int, enigma•bank•schema136, 136
+  - int, enigma•bank•credit136, 1
+  - int, notDepositable, 0
+  - int, enigma•itemOperation•uncertain, 0
+  - int, enigma•itemOperation•restoredHold68, 0
+  condition: ('text•<string_enigma•bank•world136>' != 'text•') AND ('text•<string_enigma•bank•world136>' != 'text•unbound') AND ('text•<string_enigma•bank•world136>' = 'text•<globalkey_enigma•world•id=unbound>') AND ('text•<string_enigma•bank•payer136>' != 'text•') AND ('text•<string_enigma•bank•payer136>' != 'text•0') AND ('text•<string_enigma•bank•prefab136>' = 'text•<prefab>') AND ('text•creator•<long_enigma•bank•creator136>' = 'text•creator•<long_creator>') AND ('text•<par2>' = 'text•<string_enigma•bank•payer136>') AND (<load_enigma•bank•credited•<zdo>=0> = 1) AND ('text•<load_enigma•bank•v136•receipt•<string_enigma•bank•world136>•<zdo>>' = 'text•<string_enigma•bank•receipt136>')
+  poke:
+  - self: true
+    parameter: enigma•bank•depositAcknowledged136
+- prefab: treasure_pile
+  type: poke, enigma•bank•recoverOwner
+  bannedFilter: int, enigma•bank•schema136, 1;2147483647
+  condition: ((<long_creator> != 0 AND <long_creator> != -123412)) AND ('text•<long_creator>' = 'text•<par2>') AND (<load_enigma•bank•credited•<zdo>=0> = 1)
+  poke:
+  - target: <par1>
+    pars: enigma•bank•heldNotice136, <par2>, <par1>, <globalkey_enigma•world•id=unbound>, <zdo>
+- prefab: Player
+  type: poke, enigma•bank•heldNotice136
+  condition: '''text•<cid>'' != ''text•'' AND ''text•<cid>'' != ''text•0'' AND ''text•<cid>'' = ''text•<long_playerID>'' AND ''text•<cid>'' = ''text•<par1>'' AND ''text•<zdo>'' = ''text•<par2>'' AND ''text•<par3>'' = ''text•<globalkey_enigma•world•id=unbound>'''
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.SafeItemTransactions.ThisCoinPileHasAnOlderBank>
+- prefab: Trophy*
+  type: poke, enigma•farLedger•playerLocked
+  condition: '''id•<string_enigma•transaction•item>'' = ''id•<zdo>'' AND ''id•<string_enigma•transaction•route>'' = ''id•farLedger'' AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•'' AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•unbound'' AND ''id•<string_enigma•farLedger•world300>'' = ''id•<globalkey_enigma•world•id=unbound>'' AND ''id•<prefab>'' = ''id•<string_enigma•transaction•inputPrefab>'' AND <int_enigma•transaction•state> = 1 AND <long_enigma•transaction•generation> = <par3>
+    AND ''id•<string_enigma•transaction•playerCID>'' = ''id•<par4>'' AND ''id•<globalkey_enigma•world•id=unbound>'' = ''id•<par5>'''
+  data: int, enigma•transaction•state, 0
+  injectData: true
+- prefab: Trophy*
+  type: poke, enigma•farLedger•resolve
+  condition: '''id•<string_enigma•transaction•item>'' = ''id•<zdo>'' AND ''id•<string_enigma•transaction•route>'' = ''id•farLedger'' AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•'' AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•unbound'' AND ''id•<string_enigma•farLedger•world300>'' = ''id•<globalkey_enigma•world•id=unbound>'' AND ''id•<prefab>'' = ''id•<string_enigma•transaction•inputPrefab>'' AND <int_enigma•transaction•state> = 2 AND <long_enigma•transaction•generation> = <par1>'
+  data: int, enigma•transaction•state, 0
+  injectData: true
+- prefab: treasure_pile
+  type: poke, enigma•konar•rebindPayment16
+  filters:
+  - string, enigma•transaction•route, konar
+  - int, enigma•transaction•state, 1;2
+  - int, enigma•slayer•designVersion67, 67
+  - int, enigma•transaction•payout, 0
+  - int, enigma•transaction•paid, 0
+  - int, notDepositable, 0
+  - int, enigma•slayer6•accepted, 0
+  - int, enigma•itemOperation•accepted, 0
+  - int, enigma•itemOperation•restoredHold68, 0
+  - int, enigma•itemOperation•uncertain, 0
+  - int, enigma•cart•pickupReserved, 0
+  condition: >-
+    'world•<par4>' != 'world•' AND 'world•<par4>' != 'world•unbound' AND 'world•<par4>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'actor•<par1>' != 'actor•' AND 'actor•<par1>' != 'actor•0:0' AND 'actor•<par1>' != 'actor•<string_enigma•transaction•player>' AND <par5> = 0 AND <par6> > 0 AND 'cid•<long_creator>' = 'cid•<par3>' AND (<int_enigma•slayer•difficulty67> = 0 OR <int_enigma•slayer•difficulty67> = 1) AND 'pid•<par2>' != 'pid•' AND 'cid•<par3>' != 'cid•' AND 'cid•<par3>' != 'cid•0' AND 'cid•<par3>' = 'cid•<string_enigma•transaction•playerCID>' AND 'pid•<par2>' = 'pid•<string_enigma•transaction•playerPID>' AND 'item•<zdo>' = 'item•<string_enigma•transaction•item>' AND 'item•<zdo>' != 'item•<load_<par3>enigma•slayerFee68•source>' AND 'item•<zdo>' != 'item•<load_<par3>landmark•konar•lastPayment>' AND 'state•<load_<par3>enigma•slayerFee68•state>' != 'state•intent' AND 'state•<load_<par3>enigma•slayerFee68•state>' != 'state•held' AND <load_<par3>landmark•konar•initiated=0> = 1 AND <load_<par3>landmark•konar•apprenticeActive=0> != 1 AND <load_<par3>slayer•contract•assignmentPending=0> != 1 AND <load_<par3>enigma•assignment•slayerLock=0> != 1 AND <load_<par3>slayer•contract•refundState=0> != 1 AND <load_<par3>slayer•contract•refundState=0> != 2
+  data: enigma•konar•reboundPayment16
+  injectData: true
+  poke:
+  - target: <par1>
+    pars: enigma•konar•commitPayment, <zdo>, <string_enigma•transaction•playerPID>, <string_enigma•transaction•playerCID>, <int_enigma•slayer•difficulty67>, <int_enigma•slayer•designVersion67>
+    delay: 0.1
+- prefab: treasure_pile,AncientCoin
+  type: poke, enigma•konar•rebindPayment16
+  fallback: true
+  poke:
+  - self: true
+    parameter: enigma•konar•retryPayment
+- name: enigma•konar•reboundPayment16
+  ints:
+  - enigma•transaction•state, 2
+  strings:
+  - enigma•transaction•player, <par1>
+
+# CP03 bank retry pre-cap eligibility; receiver still verifies exact ownership and receipt.
+- name: enigma•bank•retry23•legacy
+  ints:
+  - enigma•bank•schema136, 0
+  longs:
+  - creator, <cid>
+  strings:
+  - enigma•transaction•route, bankPhysical,bankMagical
+- name: enigma•bank•retry23•current
+  ints:
+  - enigma•bank•schema136, 136
+  - enigma•bank•credit136, 1
+  - notDepositable, 0
+  - enigma•itemOperation•uncertain, 0
+  - enigma•itemOperation•restoredHold68, 0
+  strings:
+  - enigma•bank•payer136, <cid>
+  - enigma•bank•world136, <globalkey_enigma•world•id=unbound>
+  - enigma•bank•prefab136, treasure_pile
+  - enigma•transaction•route, bankPhysical,bankMagical
+- name: enigma•bank•retry23•legacySentinel
+  ints:
+  - enigma•bank•schema136, 0
+  longs:
+  - creator, -123412
+- name: enigma•bank•retry23•invalidWorldUnbound
+  ints:
+  - enigma•bank•schema136, 136
+  strings:
+  - enigma•bank•world136, unbound
+

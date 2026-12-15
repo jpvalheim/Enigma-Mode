@@ -1,0 +1,362 @@
+
+#  Expand World Prefabs is developed by Jere Kuusela
+
+# Scurvy Bats and Love Potions
+# Dodge or block their slow lunge; a Love Potion clears pending sickness.
+# The potion also drives nearby bats away.
+# The vanilla potion supplies the troll-attraction tradeoff.
+
+# Clear Temporary Player State
+
+# Prevent temporary protection or sickness from surviving character transitions.
+- prefab: Player
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'"
+  types:
+  - state, join
+  - state, leave
+  - state, death
+  - state, respawn
+  exec: <clear_<cid>scurvybatsicknessuntil><clear_<cid>scurvybatpheromoneuntil><clear_<cid>scurvyBatSicknessActor4703><clear_<cid>scurvyBatProtectionActor4703>
+# A slow lunge gives the closest crewmate one chance to dodge or block.
+- prefab: Bat
+  type: state, action attack
+  filters:
+  - seaBat
+  - int, ewp_enigma•scurvyBat•phase, 0
+  condition: <float_health=<float_max_health=<float_Humanoid.m_health=0>>> > 0
+  weight: 1e+30
+  data: int, ewp_enigma•scurvyBat•phase, 1
+  injectData: true
+  spawn:
+  - prefab: vfx_blobelite_attack
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: scurvyBatContact
+    delay: 0.5
+- prefab: Bat
+  type: poke, scurvyBatContact
+  filters:
+  - seaBat
+  - int, ewp_enigma•scurvyBat•phase, 1
+  condition: <float_health=<float_max_health=<float_Humanoid.m_health=0>>> > 0
+  poke:
+  - self: true
+    parameter: scurvyBatMarkSpent
+  - prefab: Player
+    limit: 1
+    random: false
+    maxDistance: 2
+    maxHeight: 2
+    filters:
+    - int, dead, 0
+    bannedFilters:
+    - int, dead, 1
+    parameter: scurvyBatBiteAttempt <addlong_<ticks>_100000000> <zdo> scurvy:<ticks>
+  - self: true
+    parameter: scurvyBatBiteBatDestroy
+    delay: 0.1
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 20
+    maxHeight: 20
+    bannedFilters:
+    - int, dead, 1
+    filters:
+    - hasLanternRight
+    - hasLanternLeft
+    filterLimit: 1
+  - prefab: piece_dvergr_lantern,piece_dvergr_lantern_pole,Lantern_DN,Lantern_hooded,piece_hoodedlantern,piece_snowlantern,piece_Lavalantern
+    maxDistance: 22
+    maxHeight: 22
+  - prefab: piece_shieldgenerator
+    filterLimit: 5
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 1
+    - string, enigma•refuge•state, active
+    - float, fuel, 0;10
+    bannedFilter: float, fuel, 0
+    maxDistance: 36
+    maxHeight: 36
+  bannedObjectsLimit: 1;0
+- prefab: Bat
+  type: poke, scurvyBatContact
+  filters:
+  - seaBat
+  - int, ewp_enigma•scurvyBat•phase, 1
+  condition: <float_health=<float_max_health=<float_Humanoid.m_health=0>>> > 0
+  poke:
+  - self: true
+    parameter: scurvyBatMarkSpent
+  - self: true
+    parameter: scurvyBatBiteBatDestroy
+    delay: 0.1
+  fallback: true
+- prefab: Bat
+  filter: seaBat
+  type: poke, scurvyBatMarkSpent
+  poke:
+  - connected: true
+    parameter: enigma•aura•remove bat-spent
+  data: int, ewp_enigma•scurvyBat•phase, 2
+  injectData: true
+  triggerRules: false
+- prefab: Bat
+  filters:
+  - seaBat
+  - int, ewp_enigma•scurvyBat•phase, 2
+  type: poke, scurvyBatBiteBatDestroy
+  remove: true
+  removeDelay: 0.1
+  triggerRules: false
+  spawn:
+  - prefab: vfx_blob_hit
+    triggerRules: false
+- name: scurvyBatBlocking
+  ints:
+  - $blocking, 1
+- prefab: Player
+  type: poke, scurvyBatBiteAttempt
+  bannedFilter: scurvyBatBlocking
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0"
+  poke:
+  - self: true
+    parameter: scurvyBatProtectionCheck <ge_<sublong_<load_<cid>scurvybatpheromoneuntil>_<ticks>>_0> <par_1> <par2> <par3>
+- prefab: Player
+  type: poke, scurvyBatProtectionCheck true
+  spawn:
+  - prefab: vfx_TrollPheromones
+    triggerRules: false
+  poke:
+  - self: true
+    pars: "enigma•floating23•all, 0, 0, 0.5, 0, false, <owner>, <enigmaWorldId>, <add_<time>_5>, <enigmaText.CustomMonsterScurvyBat.REPELLED>"
+    delay: "2"
+- prefab: Player
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'"
+  type: poke, scurvyBatProtectionCheck false
+  exec: <clear_<cid>scurvybatpheromoneuntil>
+  poke:
+  - self: true
+    parameter: scurvyBatPendingCheck <ge_<sublong_<load_<cid>scurvybatsicknessuntil>_<ticks>>_0> <par_2> <par3> <par4>
+- prefab: Player
+  type: poke, scurvyBatPendingCheck true
+  spawn:
+  - prefab: vfx_blobelite_attack
+  poke:
+  - self: true
+    pars: "enigma•floating23•all, 0, 0, 0.5, 0, false, <owner>, <enigmaWorldId>, <add_<time>_5>, <enigmaText.CustomMonsterScurvyBat.Symbol>"
+    delay: "2"
+- prefab: Player
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'"
+  type: poke, scurvyBatPendingCheck false
+  exec: <save_<cid>scurvybatsicknessuntil_<par_2>><save_<cid>scurvyBatSicknessActor4703_<zdo>>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.CustomMonsterScurvyBat.ScurvyBatInfectionTrollPheromoneCanCleanse>
+  spawn:
+  - prefab: vfx_blobelite_attack
+  poke:
+  - self: true
+    parameter: scurvyBatSicknessPulse <par_2>
+    delay: 3.5
+  - self: true
+    parameter: scurvyBatSicknessPulse <par_2>
+    delay: 7
+  - self: true
+    parameter: scurvyBatSicknessResolve <par_2>
+    delay: 10
+  - target: <par3>
+    pars: enigma•visualLink•blueSource, <zdo>, <par4>
+  - self: true
+    pars: "enigma•floating23•all, 0, 0, 0.5, 0, false, <owner>, <enigmaWorldId>, <add_<time>_5>, <enigmaText.CustomMonsterScurvyBat.Symbol>"
+    delay: "2"
+- prefab: Player
+  type: poke, scurvyBatSicknessPulse
+  keys: <cid>scurvybatsicknessuntil <par_1>
+  spawn:
+  - prefab: vfx_blobelite_attack
+  poke:
+  - self: true
+    pars: "enigma•floating23•all, 0, 0, 0.5, 0, false, <owner>, <enigmaWorldId>, <add_<time>_5>, <enigmaText.CustomMonsterScurvyBat.Symbol>"
+    delay: "2"
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, scurvyBatSicknessResolve
+  keys: <cid>scurvybatsicknessuntil <par_1>
+  exec: <clear_<cid>scurvybatsicknessuntil>
+  commands:
+  - wait 3000; s            <enigmaText.Delayed285.CustomMonsterScurvyBat.WasMadeSickByAScurvyBat.36e2ce79ca>
+  objectRpc:
+  - name: RPC_Damage
+    1: hit, status=Puke
+  - name: Message
+    target: owner
+    1: enum_message, TopLeft
+    2: "string, The bat made you sick."
+    3: int, 0
+  spawn:
+  - prefab: vfx_blob_hit
+- prefab: vfx_TrollPheromones
+  type: create
+  condition: <long_ownerZDOUserId> != 0 AND <long_ownerZDOId> != 0
+  poke:
+  - target: <long_ownerZDOUserId>:<long_ownerZDOId>
+    parameter: scurvyBatPheromoneConsumed <addlong_<ticks>_3000000000>
+- prefab: vfx_TrollPheromones
+  type: create
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 1.25
+    maxHeight: 3
+    parameter: scurvyBatPheromoneConsumed <addlong_<ticks>_3000000000>
+  condition: <long_ownerZDOUserId> = 0 AND <long_ownerZDOId> = 0
+  objects:
+  - prefab: Player
+    maxDistance: 1.25
+    maxHeight: 3
+  objectsLimit: 1;1
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0'
+  type: poke, scurvyBatPheromoneConsumed
+  exec: <clear_<cid>scurvybatsicknessuntil><save_<cid>scurvybatpheromoneuntil_<par_1>><save_<cid>scurvyBatProtectionActor4703_<zdo>>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.CustomMonsterScurvyBat.TrollPheromonesCuredYouAndRepelledThe>
+  spawn:
+  - prefab: vfx_MeadSplash
+  poke:
+  - prefab: Bat
+    filter: seaBat
+    limit: 99
+    maxDistance: 35
+    maxHeight: 50
+    parameter: scurvyBatPheromoneRepel
+  - self: true
+    parameter: scurvyBatPheromoneExpire <par_1>
+    delay: 300
+  - self: true
+    pars: enigma•floating23•all, 0, 0, 0.5, 0, false, <owner>, <enigmaWorldId>, <add_<time>_5>, <enigmaText.CustomMonsterScurvyBat.CLEANSED>
+    delay: '2'
+- prefab: Bat
+  filter: seaBat
+  type: poke, scurvyBatPheromoneRepel
+  condition: <int_ewp_enigma•scurvyBat•phase=0> != 2
+  triggerRules: false
+  poke:
+  - self: true
+    parameter: scurvyBatMarkSpent
+  remove: true
+  removeDelay: 0.15
+  spawn:
+  - prefab: vfx_blob_hit
+  - prefab: vfx_TrollPheromones
+    triggerRules: false
+- prefab: Player
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'"
+  type: poke, scurvyBatPheromoneExpire
+  keys: <cid>scurvybatpheromoneuntil <par_1>
+  exec: <clear_<cid>scurvybatpheromoneuntil>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.CustomMonsterScurvyBat.TheTrollMuskFadesScurvyBatsMayApproach>
+
+# A single attached poison aura advertises the slow infectious bat.
+# Reuse the ordinary monster-aura lease; no repeating effect spawning.
+- prefab: Bat
+  types:
+  - create
+  - state, action *
+  - poke, enigma•scurvyAura•ensure
+  filter: seaBat
+  condition: <int_ewp_enigma•scurvyBat•phase=0> < 2 AND <float_health=1> > 0 AND <realtime> >= <long_enigma•aura•nextCheck>
+  poke:
+  - self: true
+    pars: enigma•aura•identify
+  - self: true
+    pars: enigma•scurvyAura•spawn
+- prefab: Bat
+  type: poke, enigma•scurvyAura•spawn
+  filter: seaBat
+  condition: <int_ewp_enigma•scurvyBat•phase=0> < 2 AND <float_health=1> > 0
+  bannedObjects:
+  - prefab: vfx_Poison
+    maxDistance: 20
+    maxHeight: 30
+    filters:
+    - int, enigma•scurvyAura, 1
+    - enigma•aura•attachedToSource
+  spawn:
+  - prefab: vfx_Poison
+    attach: <zdo>
+    data: enigma•scurvyAura•data
+    triggerRules: true
+- name: enigma•scurvyAura•data
+  persistent: true
+  ints:
+  - enigma•aura•owned, 1
+  - enigma•scurvyAura, 1
+  longs:
+  - ewp_enigma•aura•expiresAt, <addlong_<realtime>_30>
+  strings:
+  - enigma•aura•kind, scurvyBat
+  vecs:
+  - relPos, 0,0,0
+  connection: SyncTransform, <zdo>
+# Existing observation wakes sleeping/reloaded bats and clears expired orphan FX.
+- prefab: Player
+  type: poke, enigma•observation•accepted
+  separate: true
+  globalKeys: enigma•scurvyAura•enabled
+  poke:
+  - prefab: Bat
+    filter: seaBat
+    maxDistance: 60
+    maxHeight: 60
+    limit: 12
+    pars: enigma•scurvyAura•ensure
+  - prefab: vfx_Poison
+    filter: int, enigma•scurvyAura, 1
+    maxDistance: 80
+    maxHeight: 80
+    limit: 32
+    pars: enigma•scurvyAura•recover
+- prefab: vfx_Poison
+  type: poke, enigma•scurvyAura•recover
+  filter: int, enigma•scurvyAura, 1
+  condition: <realtime> >= <long_ewp_enigma•aura•expiresAt=<long_enigma•aura•expiresAt>>
+  remove: true
+  triggerRules: false
+- prefab: vfx_Poison
+  type: poke, enigma•scurvyAura•recover
+  filter: int, enigma•scurvyAura, 1
+  condition: <realtime> < <long_ewp_enigma•aura•expiresAt=<long_enigma•aura•expiresAt>> AND <realtime> >= <long_ewp_enigma•aura•watchAfter=<long_enigma•aura•watchAfter>>
+  poke:
+  - self: true
+    pars: enigma•aura•watch
+
+- prefab: Player
+  type: poke, enigma•online361•hostJoined
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  exec:
+  - condition: '''actor•<load_<cid>scurvyBatSicknessActor4703>'' != ''actor•<zdo>'' AND <addlong_0_<load_<cid>scurvybatsicknessuntil=0>> > 0'
+    function: <clear_<cid>scurvybatsicknessuntil><clear_<cid>scurvyBatSicknessActor4703>
+  - condition: '''actor•<load_<cid>scurvyBatProtectionActor4703>'' != ''actor•<zdo>'' AND <addlong_0_<load_<cid>scurvybatpheromoneuntil=0>> > 0'
+    function: <clear_<cid>scurvybatpheromoneuntil><clear_<cid>scurvyBatProtectionActor4703>

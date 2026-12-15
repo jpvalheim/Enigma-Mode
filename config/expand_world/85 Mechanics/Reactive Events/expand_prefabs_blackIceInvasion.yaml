@@ -1,0 +1,1225 @@
+# The destroy event can arrive before the owner sends the creature’s final health.
+# Keep run, receipt and cleanup guards; a stale positive health cache is not a death veto.
+# Enable recovery before the first native core is replaced by its Enigma heart.
+- prefab: BlackIce_Core
+  type: create
+  maxY: 1000
+  bannedGlobalKeys: enigma•jotunFort•recoveryEnabled
+  bannedFilters:
+  - int, enigma•blackIce•heart, 1
+  - int, enigma•publicShip•original, 1
+  - int, enigma•publicShip•bound, 1
+  - int, enigma•publicShip•slotLedger, 1
+  commands:
+  - setkey enigma•jotunFort•recoveryEnabled
+- prefab: BlackIce_Core
+  type: create
+  bannedFilter: int, enigma•blackIce•heart, 1
+  swap:
+  - prefab: BlackIce_Core
+    data: enigma•blackIce•heart
+    owner: server
+    triggerRules: false
+  spawn:
+  - prefab: LocationProxy
+    data: enigma•jotunFort•bootstrap
+    triggerRules: false
+    condition: <int_enigma•publicShip•original> != 1 AND <int_enigma•publicShip•bound> != 1 AND <int_enigma•publicShip•slotLedger> != 1
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 2
+    maxHeight: 10
+    limit: 1
+    filters:
+    - int, enigma•jotunFort•owned, 1
+    - string, enigma•jotunFort•role, bootstrap
+    - string, enigma•blackIce•run, <zdo>
+    pars: enigma•jotunFort•bootstrap
+    delay: 0.1
+  maxY: 1000
+- prefab: MonsterAI
+  type: create
+  excludePrefab: Eikthyr,gd_king,Bonemass,Dragon,GoblinKing,SeekerQueen,Fader,FrozenKing,FrozenKing_p2,FrozenKing_p3,Aspect_Eikthyr,Aspect_Elder,Aspect_Bonemass,Aspect_Moder,Aspect_Yagluth,Aspect_SeekerQueen,Aspect_Fader
+  bannedFilters:
+  - int, bossNemesis, 1
+  - int, karlIntro, 1
+  - int, bossRaidEntity, 1
+  - int, isWelcomeTrader, 1
+  - int, enigma•boat•master, 1;3
+  - int, fishmonger, 1
+  - int, isBankTeller, 1
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  - int, isWanderingDvergr, 1
+  - int, isGemologist, 1
+  - int, isDvergrScrapper, 1
+  - int, CoinTrader, 1
+  - int, enigma•pioneer, 1
+  - int, plagueHealer, 1
+  - int, enigma•eikthyrGuardian, 1
+  - int, graveboundCartQuestEnemy, 1
+  - int, graveboundCartQuestGuardian, 1
+  - int, e21boatDefender, 1
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - int, enigma•morkGuards•unit, 1
+  - int, enigma•blackIce•invasion, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  objectsLimit: 1;1
+  objects:
+  - prefab: BlackIce_Core
+    filter: int, enigma•blackIce•heart, 1
+    bannedFilter: int, cxxi•fort•heart, 1
+    maxDistance: 120
+    maxHeight: 120
+  poke:
+  - self: true
+    pars: enigma•birthReceipt24•register, 0.15, 0, enigma•blackIce•bindToHeart
+  maxY: 1000
+  condition: "(<int_bf132•owned> != 1)"
+- prefab: MonsterAI
+  type: poke, enigma•blackIce•invasionRoll
+  excludePrefab: Eikthyr,gd_king,Bonemass,Dragon,GoblinKing,SeekerQueen,Fader,JotunWitch,FrozenKing,FrozenKing_p2,FrozenKing_p3,Aspect_Eikthyr,Aspect_Elder,Aspect_Bonemass,Aspect_Moder,Aspect_Yagluth,Aspect_SeekerQueen,Aspect_Fader
+  bannedFilters:
+  - int, bossNemesis, 1
+  - int, karlIntro, 1
+  - int, bossRaidEntity, 1
+  - int, isWelcomeTrader, 1
+  - int, enigma•boat•master, 1;3
+  - int, fishmonger, 1
+  - int, isBankTeller, 1
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  - int, isWanderingDvergr, 1
+  - int, isGemologist, 1
+  - int, isDvergrScrapper, 1
+  - int, CoinTrader, 1
+  - int, enigma•pioneer, 1
+  - int, plagueHealer, 1
+  - int, enigma•eikthyrGuardian, 1
+  - int, graveboundCartQuestEnemy, 1
+  - int, graveboundCartQuestGuardian, 1
+  - int, e21boatDefender, 1
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - int, arena•entity, 1
+  - int, enigma•morkGuards•unit, 1
+  - int, enigma•blackIce•invasion, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  objectsLimit: 1;1
+  objects:
+  - prefab: BlackIce_Core
+    maxDistance: 120
+    maxHeight: 120
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - string, enigma•blackIce•run, <par1>
+    - int, enigma•blackIce•jotunnKills, 0;999
+  weight: 0.5
+  swap:
+  - prefab: <enigma•blackIce•invaderPrefab>
+    data: enigma•blackIce•twoStarInvader
+    triggerRules: false
+  maxY: 1000
+  condition: '''<par1>'' != '''' AND ''<par1>'' != ''0:0'''
+- prefab: MonsterAI
+  type: poke, enigma•blackIce•invasionRoll
+  excludePrefab: Eikthyr,gd_king,Bonemass,Dragon,GoblinKing,SeekerQueen,Fader,JotunWitch,FrozenKing,FrozenKing_p2,FrozenKing_p3,Aspect_Eikthyr,Aspect_Elder,Aspect_Bonemass,Aspect_Moder,Aspect_Yagluth,Aspect_SeekerQueen,Aspect_Fader
+  bannedFilters:
+  - int, bossNemesis, 1
+  - int, karlIntro, 1
+  - int, bossRaidEntity, 1
+  - int, isWelcomeTrader, 1
+  - int, enigma•boat•master, 1;3
+  - int, fishmonger, 1
+  - int, isBankTeller, 1
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  - int, isWanderingDvergr, 1
+  - int, isGemologist, 1
+  - int, isDvergrScrapper, 1
+  - int, CoinTrader, 1
+  - int, enigma•pioneer, 1
+  - int, plagueHealer, 1
+  - int, enigma•eikthyrGuardian, 1
+  - int, graveboundCartQuestEnemy, 1
+  - int, graveboundCartQuestGuardian, 1
+  - int, e21boatDefender, 1
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - int, arena•entity, 1
+  - int, enigma•morkGuards•unit, 1
+  - int, enigma•blackIce•invasion, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  objectsLimit: 1;1
+  objects:
+  - prefab: BlackIce_Core
+    maxDistance: 120
+    maxHeight: 120
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - string, enigma•blackIce•run, <par1>
+    - int, enigma•blackIce•jotunnKills, 0;999
+  weight: 0.5
+  data: enigma•blackIce•twoStarResident
+  injectData: false
+  maxY: 1000
+  condition: '''<par1>'' != '''' AND ''<par1>'' != ''0:0'''
+- prefab: BlackIce_Core
+  type: destroy
+  poke:
+  - prefab: MonsterAI
+    limit: 128
+    maxDistance: 380
+    maxHeight: 1000
+    filters:
+    - int, enigma•blackIce•invasion, 1
+    - string, enigma•blackIce•run, <string_enigma•blackIce•run>
+    pars: enigma•blackIce•collapseFrontline, <string_enigma•blackIce•run>
+  maxY: 1000
+  condition: '''<string_enigma•blackIce•run>'' != '''''
+- prefab: MonsterAI
+  type: poke, enigma•blackIce•collapseFrontline
+  maxY: 1000
+  bannedFilters:
+  - int, isWelcomeTrader, 1
+  - int, enigma•boat•master, 1;3
+  - int, fishmonger, 1
+  - int, isBankTeller, 1
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  - int, isWanderingDvergr, 1
+  - int, isGemologist, 1
+  - int, isDvergrScrapper, 1
+  - int, CoinTrader, 1
+  - int, enigma•pioneer, 1
+  - int, plagueHealer, 1
+  - int, enigma•eikthyrGuardian, 1
+  - int, graveboundCartQuestEnemy, 1
+  - int, graveboundCartQuestGuardian, 1
+  - int, e21boatDefender, 1
+  - int, enigma•summer•ally, 1
+  - int, enigma•morkGuards•unit, 1
+  - int, tamed, 1
+  - int, arena•entity, 1
+  - int, enigma•fort29•boss, 1
+  remove: true
+  triggerRules: false
+  filter: int, enigma•blackIce•invasion, 1
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_enigma•blackIce•run>'''
+- prefab: Elaking,ElakingLantern,ElakingMole
+  type: destroy
+  maxY: 1000
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, tamed, 1
+  - int, arena•entity, 1
+  - int, enigma•morkGuards•unit, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, EventCreature, 1
+  - int, DespawnInDay, 1
+  objectsLimit: 1;1
+  objects:
+  - prefab: BlackIce_Core
+    maxDistance: 380
+    maxHeight: 1000
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - string, enigma•blackIce•run, <string_enigma•blackIce•run>
+  spawn:
+  - prefab: fx_iceshard_hit
+    triggerRules: false
+  - prefab: sfx_ice_hit
+    triggerRules: false
+  poke:
+  - prefab: BlackIce_Core
+    limit: 1
+    maxDistance: 380
+    maxHeight: 1000
+    pars: enigma•blackIce•damageElaking, <zdo>, <pos>, <string_enigma•blackIce•run>
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - string, enigma•blackIce•run, <string_enigma•blackIce•run>
+  condition: (<int_enigma•blackIce•invasion> = 1) AND (('<string_enigma•blackIce•run>' != '') AND <int_enigma•nonKillDeparture> != 1)
+
+- prefab: JotunWarrior,JotunWarriorDualWield
+  type: destroy
+  maxY: 1000
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, tamed, 1
+  - int, arena•entity, 1
+  - int, enigma•morkGuards•unit, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, EventCreature, 1
+  - int, DespawnInDay, 1
+  objectsLimit: 1;1
+  objects:
+  - prefab: BlackIce_Core
+    maxDistance: 380
+    maxHeight: 1000
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - string, enigma•blackIce•run, <string_enigma•blackIce•run>
+  spawn:
+  - prefab: fx_iceshard_hit
+    triggerRules: false
+  - prefab: sfx_ice_hit
+    triggerRules: false
+  poke:
+  - prefab: BlackIce_Core
+    limit: 1
+    maxDistance: 380
+    maxHeight: 1000
+    pars: enigma•blackIce•damageWarrior, <zdo>, <pos>, <string_enigma•blackIce•run>
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - string, enigma•blackIce•run, <string_enigma•blackIce•run>
+  condition: (<int_enigma•blackIce•invasion> = 1) AND (('<string_enigma•blackIce•run>' != '') AND <int_enigma•nonKillDeparture> != 1)
+
+- prefab: JotunWitch
+  type: destroy
+  maxY: 1000
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, tamed, 1
+  - int, arena•entity, 1
+  - int, enigma•morkGuards•unit, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, EventCreature, 1
+  - int, DespawnInDay, 1
+  objectsLimit: 1;1
+  objects:
+  - prefab: BlackIce_Core
+    maxDistance: 380
+    maxHeight: 1000
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - string, enigma•blackIce•run, <string_enigma•blackIce•run>
+  spawn:
+  - prefab: fx_iceshard_hit
+    triggerRules: false
+  - prefab: sfx_ice_hit
+    triggerRules: false
+  poke:
+  - prefab: BlackIce_Core
+    limit: 1
+    maxDistance: 380
+    maxHeight: 1000
+    pars: enigma•blackIce•damageHexen, <zdo>, <pos>, <string_enigma•blackIce•run>
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - string, enigma•blackIce•run, <string_enigma•blackIce•run>
+  condition: (<int_enigma•blackIce•invasion> = 1) AND (('<string_enigma•blackIce•run>' != '') AND <int_enigma•nonKillDeparture> != 1)
+
+- prefab: BlackIce_Core
+  type: poke, enigma•blackIce•damageElaking
+  filter: int, enigma•blackIce•heart, 1
+  maxY: 1000
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: '''<par1>'' != '''' AND ''<par1>'' != ''0:0'' AND ''<par2>'' != '''' AND <float_health=0> > 0 AND <load_enigma•blackIce•deathClaim•<par1>=0> = 0 AND ''<par3>'' != '''' AND ''<par3>'' = ''<string_enigma•blackIce•run>'''
+  exec: <save_enigma•blackIce•deathClaim•<par1>_1>
+  spawn:
+  - prefab: fx_JotunWitch_LightningBolt_Explosion
+    triggerRules: false
+  data: int, enigma•blackIce•kills, <min_1000_<add_<int_enigma•blackIce•kills>_1>>
+  injectData: true
+- prefab: BlackIce_Core
+  type: poke, enigma•blackIce•damageWarrior
+  filter: int, enigma•blackIce•heart, 1
+  maxY: 1000
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: '''<par1>'' != '''' AND ''<par1>'' != ''0:0'' AND ''<par2>'' != '''' AND <float_health=0> > 0 AND <load_enigma•blackIce•deathClaim•<par1>=0>
+    = 0 AND ''<par3>'' != '''' AND ''<par3>'' = ''<string_enigma•blackIce•run>'''
+  exec: <save_enigma•blackIce•deathClaim•<par1>_1>
+  spawn:
+  - prefab: Flies
+    removeDelay: 180
+    data: enigma•crystalLink4710•fortRunner
+    delay: <mul_<mod_<int_enigma•blackIce•jotunnKills>_4>_0.03>
+    triggerRules: true
+  data: enigma•blackIce•jotunnCredit
+  injectData: true
+  poke:
+  - self: <ge_<add_<min_1000_<add_<int_enigma•blackIce•jotunnKills>_1>>_<mul_<int_enigma•blackIce•ramHits>_<enigmaFort29RamCredit>>>_1000>
+    pars: enigma•blackIce•killCompletionWake, <string_enigma•blackIce•run>
+    delay: 0.01
+  - self: true
+    pars: enigma•fort29•killFeedback, <string_enigma•blackIce•run>, Krigen
+    delay: 0.72
+- prefab: BlackIce_Core
+  type: poke, enigma•blackIce•damageHexen
+  filter: int, enigma•blackIce•heart, 1
+  maxY: 1000
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: '''<par1>'' != '''' AND ''<par1>'' != ''0:0'' AND ''<par2>'' != '''' AND <float_health=0> > 0 AND <load_enigma•blackIce•deathClaim•<par1>=0>
+    = 0 AND ''<par3>'' != '''' AND ''<par3>'' = ''<string_enigma•blackIce•run>'''
+  exec: <save_enigma•blackIce•deathClaim•<par1>_1>
+  spawn:
+  - prefab: Flies
+    removeDelay: 180
+    data: enigma•crystalLink4710•fortRunner
+    delay: <mul_<mod_<int_enigma•blackIce•jotunnKills>_4>_0.03>
+    triggerRules: true
+  data: enigma•blackIce•jotunnCredit
+  injectData: true
+  poke:
+  - self: <ge_<add_<min_1000_<add_<int_enigma•blackIce•jotunnKills>_1>>_<mul_<int_enigma•blackIce•ramHits>_<enigmaFort29RamCredit>>>_1000>
+    pars: enigma•blackIce•killCompletionWake, <string_enigma•blackIce•run>
+    delay: 0.01
+  - self: true
+    pars: enigma•fort29•killFeedback, <string_enigma•blackIce•run>, Hexen
+    delay: 0.72
+- prefab: MonsterAI
+  type: poke, enigma•blackIce•bindToHeart
+  excludePrefab: Eikthyr,gd_king,Bonemass,Dragon,GoblinKing,SeekerQueen,Fader,FrozenKing,FrozenKing_p2,FrozenKing_p3,Aspect_Eikthyr,Aspect_Elder,Aspect_Bonemass,Aspect_Moder,Aspect_Yagluth,Aspect_SeekerQueen,Aspect_Fader
+  bannedFilters:
+  - int, bossNemesis, 1
+  - int, karlIntro, 1
+  - int, bossRaidEntity, 1
+  - int, isWelcomeTrader, 1
+  - int, enigma•boat•master, 1;3
+  - int, fishmonger, 1
+  - int, isBankTeller, 1
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  - int, isWanderingDvergr, 1
+  - int, isGemologist, 1
+  - int, isDvergrScrapper, 1
+  - int, CoinTrader, 1
+  - int, enigma•pioneer, 1
+  - int, plagueHealer, 1
+  - int, enigma•eikthyrGuardian, 1
+  - int, graveboundCartQuestEnemy, 1
+  - int, graveboundCartQuestGuardian, 1
+  - int, e21boatDefender, 1
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - int, enigma•morkGuards•unit, 1
+  - int, enigma•blackIce•invasion, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  poke:
+  - prefab: BlackIce_Core
+    filter: int, enigma•blackIce•heart, 1
+    bannedFilter: int, cxxi•fort•heart, 1
+    maxDistance: 120
+    maxHeight: 120
+    limit: 2
+    pars: enigma•blackIce•registerInvaderSingle4964, <zdo>, <pokecount_1=0>
+  maxY: 1000
+- prefab: BlackIce_Core
+  type: poke, enigma•blackIce•registerInvader
+  bannedFilter: int, cxxi•fort•heart, 1
+  maxY: 1000
+  filter: int, enigma•blackIce•heart, 1
+  condition: ('<string_enigma•blackIce•run>' != '' AND '<par1>' != '' AND '<par1>' != '0:0' AND <float_health> > 0) AND <int_enigma•blackIce•jotunnKills> < 1000
+  poke:
+  - target: <par1>
+    pars: enigma•summer•admissionSource, <string_enigma•blackIce•run>
+  - target: <par1>
+    pars: enigma•blackIce•invasionRoll, <string_enigma•blackIce•run>
+- prefab: JotunWitch
+  type: poke, enigma•blackIce•invasionRoll
+  bannedFilters:
+  - int, isWelcomeTrader, 1
+  - int, enigma•boat•master, 1;3
+  - int, fishmonger, 1
+  - int, isBankTeller, 1
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  - int, isWanderingDvergr, 1
+  - int, isGemologist, 1
+  - int, isDvergrScrapper, 1
+  - int, CoinTrader, 1
+  - int, enigma•pioneer, 1
+  - int, plagueHealer, 1
+  - int, enigma•eikthyrGuardian, 1
+  - int, graveboundCartQuestEnemy, 1
+  - int, graveboundCartQuestGuardian, 1
+  - int, e21boatDefender, 1
+  - int, tamed, 1
+  - int, arena•entity, 1
+  - int, enigma•morkGuards•unit, 1
+  - int, enigma•blackIce•invasion, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  objectsLimit: 1;1
+  objects:
+  - prefab: BlackIce_Core
+    maxDistance: 120
+    maxHeight: 120
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - string, enigma•blackIce•run, <par1>
+    - int, enigma•blackIce•jotunnKills, 0;999
+  data: <enigma•blackIce•witchResident27>
+  injectData: false
+  maxY: 1000
+  condition: "('<par1>' != '' AND '<par1>' != '0:0') AND (<float_max_health> > 0 AND <float_health=<float_max_health>> > 0 AND <int_level=1> >= 1)"
+- prefab: Player
+  type: state, step
+  maxY: 1000
+  biomes: DeepNorth
+  condition: "<long_playerID> != 0 AND ('actor•<load_enigma•blackIce•scan•<globalkey_enigma•world•id=unbound>•<long_playerID>•actor>' != 'actor•<zdo>' OR <divlong_<addlong_<sublong_<load_enigma•blackIce•scan•<globalkey_enigma•world•id=unbound>•<long_playerID>•until=0>_<ticks>>_49999999>_50000000> != 1)"
+  exec: <save_enigma•blackIce•scan•<globalkey_enigma•world•id=unbound>•<long_playerID>•actor_<zdo>> <save_enigma•blackIce•scan•<globalkey_enigma•world•id=unbound>•<long_playerID>•until_<addlong_<ticks>_50000000>>
+  poke:
+  - self: true
+    pars: enigma•blackIce•scan4329
+- prefab: Player
+  type: poke, enigma•blackIce•scan4329
+  poke:
+  - prefab: BlackIce_Core
+    filter: int, enigma•blackIce•heart, 1
+    maxDistance: 80
+    maxHeight: 80
+    limit: 2
+    pars: enigma•blackIce•singleHeart3270, <pokecount_1=0>
+  - self: <ge_<pokecount_1=0>_2>
+    pars: enigma•blackIce•overlap3270
+- prefab: BlackIce_Core
+  type: poke, enigma•blackIce•singleHeart3270 1
+  poke:
+  - self: true
+    pars: enigma•blackIce•recoveryBatch28
+  - self: <eq_<ne_<int_enigma•jotunFort•state=0>_2>•<ne_<int_enigma•jotunFort•state=0>_3>_true•true>
+    pars: enigma•jotunFort•ensure
+- prefab: Player
+  type: poke, enigma•blackIce•overlap3270
+  poke:
+  - prefab: BlackIce_Core
+    filter: int, enigma•blackIce•heart, 1
+    maxDistance: 80
+    maxHeight: 80
+    limit: 1
+    pars: enigma•blackIce•recoveryBatch28
+  - prefab: BlackIce_Core
+    filter: int, enigma•blackIce•heart, 1
+    maxDistance: 80
+    maxHeight: 80
+    limit: 1
+    bannedFilter: int, enigma•jotunFort•state, 2;3
+    pars: enigma•jotunFort•ensure
+- prefab: BlackIce_Core
+  type: poke, enigma•blackIce•recoveryBatch28
+  poke:
+  - self: true
+    pars: enigma•blackIce•adoptRun
+  - self: true
+    pars: enigma•blackIce•protectCore
+  - self: true
+    pars: enigma•blackIce•surge
+- prefab: BlackIce_Core
+  type: poke, enigma•blackIce•adoptRun
+  maxY: 1000
+  filter: int, enigma•blackIce•heart, 1
+  condition: '''<string_enigma•blackIce•run>'' = '''' AND <float_health> > 0'
+  data: string, enigma•blackIce•run, <zdo>
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•blackIce•bindLegacy
+    delay: 0.1
+- prefab: BlackIce_Core
+  type: poke, enigma•blackIce•surge
+  maxY: 1000
+  filter: int, enigma•blackIce•heart, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, cxxi•fort•heart, 1
+  condition: ('<string_enigma•blackIce•run>' != '' AND <float_health> > 0 AND <ticks> >= <long_enigma•blackIce•surgeAfter>) AND <int_enigma•blackIce•jotunnKills> < 1000
+  objects:
+  - prefab: Player
+    maxDistance: 80
+    maxHeight: 80
+  bannedObjectsLimit: 6
+  bannedObjects:
+  - prefab: Elaking,ElakingLantern
+    filters:
+    - int, enigma•blackIce•surgeUnit, 1
+    - string, enigma•blackIce•run, <string_enigma•blackIce•run>
+    maxDistance: 380
+    maxHeight: 1000
+  data: enigma•blackIce•surgeClock
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•blackIce•surgeMember1, <ticks>, 1
+    delay: 0.1
+  - self: true
+    pars: enigma•blackIce•surgeMember2, <ticks>, 2
+    delay: 6.1
+  - self: true
+    pars: enigma•blackIce•surgeMember3, <ticks>, 3
+    delay: 12.1
+- prefab: MonsterAI
+  types:
+  - state, step
+  - poke, enigma•blackIce•checkLeash
+  maxY: 1000
+  bannedFilters:
+  - int, enigma•skyDef21•owned, 1
+  - int, isWelcomeTrader, 1
+  - int, enigma•boat•master, 1;3
+  - int, fishmonger, 1
+  - int, isBankTeller, 1
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  - int, isWanderingDvergr, 1
+  - int, isGemologist, 1
+  - int, isDvergrScrapper, 1
+  - int, CoinTrader, 1
+  - int, enigma•pioneer, 1
+  - int, plagueHealer, 1
+  - int, enigma•eikthyrGuardian, 1
+  - int, graveboundCartQuestEnemy, 1
+  - int, graveboundCartQuestGuardian, 1
+  - int, e21boatDefender, 1
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - int, enigma•morkGuards•unit, 1
+  - int, enigma•fort29•boss, 1
+  condition: (<int_enigma•blackIce•invasion> = 1) AND (('<vec_spawnpoint>' != '0,0,0' AND <distance_<pos>_<vec_spawnpoint>> > 380 AND '<string_enigma•blackIce•run>' != ''))
+  data: enigma•blackIce•returnHome
+  injectData: false
+  triggerRules: false
+  objects:
+  - prefab: BlackIce_Core
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - string, enigma•blackIce•run, <string_enigma•blackIce•run>
+    position: <vec_spawnpoint>
+    maxDistance: 380
+    maxHeight: 1000
+
+- prefab: Player
+  type: poke, enigma•session3•adoptNearby
+  maxY: 1000
+  poke:
+  - prefab: MonsterAI
+    filter: int, enigma•blackIce•invasion, 1
+    maxDistance: 380
+    maxHeight: 1000
+    limit: 32
+    pars: enigma•blackIce•checkLeash
+- prefab: BlackIce_Core
+  type: destroy
+  maxY: 1000
+  filter: int, enigma•blackIce•heart, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: '''<string_enigma•blackIce•run>'' != '''' AND <load_enigma•blackIce•salvage•<string_enigma•blackIce•run>=0> = 0'
+  exec: <save_enigma•blackIce•salvage•<string_enigma•blackIce•run>_1>
+  spawn:
+  - prefab: piece_chest_wood
+    pos: 0,0,0.5
+    snap: true
+    data: enigma•blackIce•salvage
+    triggerRules: false
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+- prefab: BlackIce_Core
+  type: poke, enigma•blackIce•bindLegacy
+  bannedFilter: int, cxxi•fort•heart, 1
+  maxY: 1000
+  filter: int, enigma•blackIce•heart, 1
+  condition: '''<string_enigma•blackIce•run>'' != '''' AND <float_health> > 0'
+  poke:
+  - prefab: MonsterAI
+    filter: int, enigma•blackIce•invasion, 1
+    maxDistance: 120
+    maxHeight: 120
+    limit: 128
+    pars: enigma•blackIce•bindLegacyInvader, <string_enigma•blackIce•run>
+- prefab: MonsterAI
+  type: poke, enigma•blackIce•bindLegacyInvader
+  maxY: 1000
+  bannedFilters:
+  - int, isWelcomeTrader, 1
+  - int, enigma•boat•master, 1;3
+  - int, fishmonger, 1
+  - int, isBankTeller, 1
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  - int, isWanderingDvergr, 1
+  - int, isGemologist, 1
+  - int, isDvergrScrapper, 1
+  - int, CoinTrader, 1
+  - int, enigma•pioneer, 1
+  - int, plagueHealer, 1
+  - int, enigma•eikthyrGuardian, 1
+  - int, graveboundCartQuestEnemy, 1
+  - int, graveboundCartQuestGuardian, 1
+  - int, e21boatDefender, 1
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - int, arena•entity, 1
+  - int, enigma•morkGuards•unit, 1
+  condition: (<int_enigma•blackIce•invasion> = 1) AND ('<string_enigma•blackIce•run>' = '' AND '<par1>' != '')
+  objectsLimit: 1;1
+  objects:
+  - prefab: BlackIce_Core
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - string, enigma•blackIce•run, <par1>
+    - int, enigma•blackIce•jotunnKills, 0;999
+    maxDistance: 120
+    maxHeight: 120
+  data: string, enigma•blackIce•run, <par1>
+  injectData: true
+  bannedObjects:
+  - prefab: BlackIce_Core
+    filter: int, enigma•blackIce•heart, 1
+    bannedFilter: string, enigma•blackIce•run, <par1>
+    maxDistance: 120
+    maxHeight: 120
+
+- prefab: MonsterAI
+  types:
+  - state, step
+  - poke, enigma•blackIce•checkLeash
+  maxY: 1000
+  bannedFilters:
+  - int, isWelcomeTrader, 1
+  - int, enigma•boat•master, 1;3
+  - int, fishmonger, 1
+  - int, isBankTeller, 1
+  - int, isFloorTrader, 1
+  - int, isSwapTrader, 1
+  - int, isWanderingDvergr, 1
+  - int, isGemologist, 1
+  - int, isDvergrScrapper, 1
+  - int, CoinTrader, 1
+  - int, enigma•pioneer, 1
+  - int, plagueHealer, 1
+  - int, enigma•eikthyrGuardian, 1
+  - int, graveboundCartQuestEnemy, 1
+  - int, graveboundCartQuestGuardian, 1
+  - int, e21boatDefender, 1
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - int, arena•entity, 1
+  - int, enigma•morkGuards•unit, 1
+  - int, enigma•fort29•boss, 1
+  condition: (<int_enigma•blackIce•invasion> = 1) AND (('<string_enigma•blackIce•run>' != '' AND '<vec_spawnpoint>' != '0,0,0'))
+  bannedObjects:
+  - prefab: BlackIce_Core
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - string, enigma•blackIce•run, <string_enigma•blackIce•run>
+    position: <vec_spawnpoint>
+    maxDistance: 380
+    maxHeight: 1000
+  remove: true
+  triggerRules: false
+
+- prefab: BlackIce_Core
+  type: poke, enigma•blackIce•surgeMember1
+  maxY: 1000
+  filter: int, enigma•blackIce•heart, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilter: int, e21•reset•condemned, 1
+  condition: ('<par1>' = '<string_enigma•blackIce•surgeToken>' AND <par2> > <int_enigma•blackIce•surgeLast> AND <par2> >= 1 AND <par2> <= 3 AND <float_health>
+    > 0 AND <par2> = 1) AND <int_enigma•blackIce•jotunnKills> < 1000
+  objects:
+  - prefab: Player
+    maxDistance: 80
+    maxHeight: 80
+  bannedObjectsLimit: 6
+  bannedObjects:
+  - prefab: Elaking,ElakingLantern
+    filters:
+    - int, enigma•blackIce•surgeUnit, 1
+    - string, enigma•blackIce•run, <string_enigma•blackIce•run>
+    maxDistance: 380
+    maxHeight: 1000
+  data: int, enigma•blackIce•surgeLast, <par2>
+  injectData: true
+  spawn:
+  - prefab: <enigma•blackIce•invaderPrefab>
+    pos: 18,0,0.5
+    snap: false
+    data: enigma•blackIce•surgeUnit
+    triggerRules: false
+- prefab: BlackIce_Core
+  type: poke, enigma•blackIce•surgeMember2
+  maxY: 1000
+  filter: int, enigma•blackIce•heart, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilter: int, e21•reset•condemned, 1
+  condition: ('<par1>' = '<string_enigma•blackIce•surgeToken>' AND <par2> > <int_enigma•blackIce•surgeLast> AND <par2> >= 1 AND <par2> <= 3 AND <float_health>
+    > 0 AND <par2> = 2) AND <int_enigma•blackIce•jotunnKills> < 1000
+  objects:
+  - prefab: Player
+    maxDistance: 80
+    maxHeight: 80
+  bannedObjectsLimit: 6
+  bannedObjects:
+  - prefab: Elaking,ElakingLantern
+    filters:
+    - int, enigma•blackIce•surgeUnit, 1
+    - string, enigma•blackIce•run, <string_enigma•blackIce•run>
+    maxDistance: 380
+    maxHeight: 1000
+  data: int, enigma•blackIce•surgeLast, <par2>
+  injectData: true
+  spawn:
+  - prefab: <enigma•blackIce•invaderPrefab>
+    pos: -9,16,0.5
+    snap: false
+    data: enigma•blackIce•surgeUnit
+    triggerRules: false
+- prefab: BlackIce_Core
+  type: poke, enigma•blackIce•surgeMember3
+  maxY: 1000
+  filter: int, enigma•blackIce•heart, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilter: int, e21•reset•condemned, 1
+  condition: ('<par1>' = '<string_enigma•blackIce•surgeToken>' AND <par2> > <int_enigma•blackIce•surgeLast> AND <par2> >= 1 AND <par2> <= 3 AND <float_health>
+    > 0 AND <par2> = 3) AND <int_enigma•blackIce•jotunnKills> < 1000
+  objects:
+  - prefab: Player
+    maxDistance: 80
+    maxHeight: 80
+  bannedObjectsLimit: 6
+  bannedObjects:
+  - prefab: Elaking,ElakingLantern
+    filters:
+    - int, enigma•blackIce•surgeUnit, 1
+    - string, enigma•blackIce•run, <string_enigma•blackIce•run>
+    maxDistance: 380
+    maxHeight: 1000
+  data: int, enigma•blackIce•surgeLast, <par2>
+  injectData: true
+  spawn:
+  - prefab: <enigma•blackIce•invaderPrefab>
+    pos: -9,-16,0.5
+    snap: false
+    data: enigma•blackIce•surgeUnit
+    triggerRules: false
+- valueGroup: enigma•blackIce•invaderPrefab
+  values:
+  - Elaking
+  - ElakingLantern
+- name: enigma•blackIce•twoStarInvader
+  persistent: true
+  ints:
+  - HasFieldsMonsterAI, 1
+  - HasFields, 1
+  - level, <randi_1_3>
+  - enigma•blackIce•invasion, 1
+  - enigma•blackIce•deepNorthified, 1
+  - thisBlocksEmpowerSystem, 1
+  strings:
+  - enigma•blackIce•run, <par1>
+  vecs:
+  - spawnpoint, <pos>
+  bools:
+  - MonsterAI.m_avoidWater, true
+- name: enigma•blackIce•twoStarResident
+  persistent: true
+  ints:
+  - HasFieldsMonsterAI, 1
+  - HasFields, 1
+  - level, <randi_1_3>
+  - enigma•blackIce•invasion, 1
+  - enigma•blackIce•deepNorthified, 0
+  - thisBlocksEmpowerSystem, 1
+  strings:
+  - enigma•blackIce•run, <par1>
+  vecs:
+  - spawnpoint, <pos>
+  bools:
+  - MonsterAI.m_avoidWater, true
+- name: enigma•blackIce•heart
+  persistent: true
+  # Sky geometry owns new fortress construction; the authentic core is lifted after geometry verification.
+  ints:
+  - enigma•skyAuto•enabled, 1
+  - enigma•blackIce•heart, 1
+  - enigma•blackIce•kills, 0
+  - enigma•blackIce•jotunnKills, 0
+  - enigma•blackIce•ramHits, 0
+  floats:
+  - Destructible.m_health, 1000000
+  - enigma•blackIce•maxHP, 1000000
+  - health, 1000000
+  strings:
+  - enigma•blackIce•run, <zdo>
+- name: enigma•blackIce•bloodAtDeath
+  position: <par2>
+  strings:
+  - enigma•blackIce•run, <string_enigma•blackIce•run>
+- name: enigma•blackIce•surgeClock
+  longs:
+  - enigma•blackIce•surgeAfter, <addlong_<ticks>_450000000>
+  strings:
+  - enigma•blackIce•surgeToken, <ticks>
+  ints:
+  - enigma•blackIce•surgeLast, 0
+- name: enigma•blackIce•surgeUnit
+  persistent: true
+  ints:
+  - HasFieldsMonsterAI, 1
+  - HasFields, 1
+  - level, <randi_2_4>
+  - enigma•blackIce•invasion, 1
+  - enigma•blackIce•surgeUnit, 1
+  - enigma•blackIce•surgeLast, 0
+  - thisBlocksEmpowerSystem, 1
+  - EventCreature, 0
+  - DespawnInDay, 0
+  strings:
+  - enigma•blackIce•run, <string_enigma•blackIce•run>
+  bools:
+  - MonsterAI.m_avoidWater, true
+  - MonsterAI.m_attackPlayerObjects, false
+  floats:
+  - MonsterAI.m_maxChaseDistance, 30
+- name: enigma•blackIce•returnHome
+  position: <vec_spawnpoint>
+  ints:
+  - alert, 0
+  - huntplayer, 0
+- name: enigma•blackIce•salvage
+  persistent: true
+  ints:
+  - Container.m_width, 6
+  - Container.m_height, 2
+  bools:
+  - Container.m_autoDestroyEmpty, true
+  strings:
+  - enigma•blackIce•run, <string_enigma•blackIce•run>
+  - Container.m_name, <enigmaText.Display281.RimeboundSalvage.8595fc3486fa>
+  items:
+  - prefab: Frostwood
+    pos: 0,0
+    stack: 50
+    pickedUp: true
+  - prefab: Frostwood
+    pos: 1,0
+    stack: 50
+    pickedUp: true
+  - prefab: Frostwood
+    pos: 2,0
+    stack: 50
+    pickedUp: true
+  - prefab: Frostwood
+    pos: 3,0
+    stack: 50
+    pickedUp: true
+  - prefab: Frostwood
+    pos: 4,0
+    stack: 50
+    pickedUp: true
+  - prefab: Frostwood
+    pos: 5,0
+    stack: 50
+    pickedUp: true
+  - prefab: Frostwood
+    pos: 0,1
+    stack: 50
+    pickedUp: true
+  - prefab: Frostwood
+    pos: 1,1
+    stack: 50
+    pickedUp: true
+  - prefab: Crystal
+    pos: 2,1
+    stack: 50
+    pickedUp: true
+  - prefab: Crystal
+    pos: 3,1
+    stack: 50
+    pickedUp: true
+  - prefab: Crystal
+    pos: 4,1
+    stack: 50
+    pickedUp: true
+  - prefab: Crystal
+    pos: 5,1
+    stack: 50
+    pickedUp: true
+- prefab: BlackIce_Core
+  type: poke, enigmaJotunRamImpact
+  maxY: 1000
+  filter: int, enigma•blackIce•heart, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•publicShip•original, 1
+  - int, enigma•publicShip•bound, 1
+  - int, enigma•publicShip•slotLedger, 1
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_enigma•blackIce•run>'' AND ''<par2>'' != '''' AND ''<par2>'' = ''<par4>'' AND ''<par3>'' !=
+    '''' AND ''<par3>'' != ''0:0'' AND ''<par4>'' != '''' AND ''<par4>'' != ''0:0'' AND <float_health> > 0 AND <int_enigma•blackIce•ramHits> >= 0 AND <add_<int_enigma•blackIce•jotunnKills>_<mul_<int_enigma•blackIce•ramHits>_<enigmaFort29RamCredit>>>
+    < 1000 AND <load_enigma•jotunFort•ramClaim•<par1>•<par2>=0> = 0 AND <par5> > 0 AND <long_enigma•fort29•lastCoreDamage> >= <sublong_<par5>_2000000> AND
+    <long_enigma•fort29•lastCoreDamage> <= <addlong_<par5>_5000000> AND <ticks> <= <addlong_<par5>_8000000>'
+  exec: <save_enigma•jotunFort•ramClaim•<par1>•<par2>_1>
+  data: int, enigma•blackIce•ramHits, <add_<int_enigma•blackIce•ramHits>_1>
+  injectData: true
+  owner: server
+  spawn:
+  - prefab: fx_JotunWitch_LightningBolt_Explosion
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•blackIce•finishRam, <string_enigma•blackIce•run>
+    delay: 0.1
+  # Required rally uses committed hit state, independently of floating text.
+  - self: true
+    pars: enigma•fort29•ramProgress, <string_enigma•blackIce•run>
+    delay: 0.05
+  - self: true
+    pars: enigma•fort29•ramFeedback, <string_enigma•blackIce•run>
+    delay: 0.12
+- prefab: BlackIce_Core
+  # Same floating-text protocol as the protected Morkhalla ice. No health is fabricated.
+  type: clientstate, damage
+  maxY: 1000
+  filter: int, enigma•blackIce•heart, 1
+  bannedFilters:
+  - int, enigma•publicShip•original, 1
+  - int, enigma•publicShip•bound, 1
+  - int, enigma•publicShip•slotLedger, 1
+  condition: <add_<int_enigma•blackIce•jotunnKills>_<mul_<int_enigma•blackIce•ramHits>_<enigmaFort29RamCredit>>> < 1000
+  cancel: true
+  poke:
+  - prefab: Player
+    position: <x>,<z>,<add_<y>_3>
+    maxDistance: 300
+    maxHeight: 300
+    pars: enigma•positionedChat•deliver, <x>,<z>,<add_<y>_3>, private, Defeat the Jotun or ram the Heart to make it vulnerable.
+  data: long, enigma•fort29•lastCoreDamage, <ticks>
+  injectData: true
+- prefab: BlackIce_Core
+  type: poke, enigma•blackIce•protectCore
+  maxY: 1000
+  filter: int, enigma•blackIce•heart, 1
+  bannedFilters:
+  - int, enigma•publicShip•original, 1
+  - int, enigma•publicShip•bound, 1
+  - int, enigma•publicShip•slotLedger, 1
+  condition: <add_<int_enigma•blackIce•jotunnKills>_<mul_<int_enigma•blackIce•ramHits>_<enigmaFort29RamCredit>>> < 1000
+  owner: server
+  poke:
+  - self: true
+    pars: enigma•blackIce•finishRam, <string_enigma•blackIce•run>
+    delay: 0.1
+- prefab: BlackIce_Core
+  type: poke, enigma•blackIce•finishRam
+  maxY: 1000
+  filter: int, enigma•blackIce•heart, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•publicShip•original, 1
+  - int, enigma•publicShip•bound, 1
+  - int, enigma•publicShip•slotLedger, 1
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_enigma•blackIce•run>'' AND <add_<int_enigma•blackIce•jotunnKills>_<mul_<int_enigma•blackIce•ramHits>_<enigmaFort29RamCredit>>>
+    >= 1000 AND <float_health> > 0'
+  poke:
+  - self: true
+    pars: enigma•blackIce•killCompletionWake, <string_enigma•blackIce•run>
+    delay: 0.01
+- prefab: MonsterAI
+  types:
+  - state, step
+  - poke, enigma•blackIce•checkLeash
+  - poke, enigma•blackIce•collapseFrontline
+  maxY: 1000
+  condition: <int_enigma•blackIce•invasion> = 1 AND (<int_isWelcomeTrader> = 1 OR (<int_enigma•boat•master> >= 1 AND <int_enigma•boat•master> <= 3) OR <int_fishmonger> = 1 OR <int_isBankTeller>
+    = 1 OR <int_isFloorTrader> = 1 OR <int_isSwapTrader> = 1 OR <int_isWanderingDvergr> = 1 OR <int_isGemologist> = 1 OR <int_isDvergrScrapper> = 1 OR <int_CoinTrader> = 1 OR <int_enigma•pioneer>
+    = 1 OR <int_plagueHealer> = 1 OR <int_enigma•eikthyrGuardian> = 1 OR <int_graveboundCartQuestEnemy> = 1 OR <int_graveboundCartQuestGuardian> = 1 OR <int_e21boatDefender> = 1)
+  data: enigma•blackIce117•releaseProtected
+  injectData: true
+  bannedFilters:
+  - int, enigma•fort29•boss, 1
+- name: enigma•blackIce117•releaseProtected
+  ints:
+  - enigma•blackIce•invasion, 0
+  strings:
+  - enigma•blackIce•run,
+# 1000 true-Jotunn alternate victory. Existing mixed kills are not retroactive credit.
+# The logical core run owns the objective; only authenticated run-bound Warrior/Witch
+# destroy receipts above write it. Elaking keeps its old loot/mixed-counter behavior.
+- name: enigma•blackIce•jotunnCredit
+  ints:
+  - enigma•blackIce•kills, <min_1000_<add_<int_enigma•blackIce•kills>_1>>
+  - enigma•blackIce•jotunnKills, <min_1000_<add_<int_enigma•blackIce•jotunnKills>_1>>
+# Reuse established core wakes: no new Player watcher, radius or world scan.
+# Core ensure is reached by the existing all-biome 150m fort-recovery lane.
+- prefab: BlackIce_Core
+# Hand back once per round. Do not reclaim server ownership between native attempts.
+# Each round schedules at most 8 attempts at nominal offsets 11.05s through 25.05s after the wake in older layouts (9.05s to 23.05s with the layout 30 lift); the next round needs an external wake
+# after 30s. Pending self-pokes and terminal count persist; no success is fabricated.
+  types:
+  - poke, enigma•blackIce•protectCore
+  - poke, enigma•jotunFort•ensure
+  maxY: 1000
+  filter: int, enigma•blackIce•heart, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•publicShip•original, 1
+  - int, enigma•publicShip•bound, 1
+  - int, enigma•publicShip•slotLedger, 1
+  condition: <add_<int_enigma•blackIce•jotunnKills>_<mul_<int_enigma•blackIce•ramHits>_<enigmaFort29RamCredit>>> >= 1000 AND '<string_enigma•blackIce•run>'
+    != '' AND '<string_enigma•blackIce•run>' != '0:0' AND <float_health=0> > 0 AND <realtime> >= <long_enigma•blackIce•killFinishNext>
+  poke:
+  - self: true
+    pars: enigma•blackIce•killCompletionWake, <string_enigma•blackIce•run>
+    delay: 0.01
+- prefab: BlackIce_Core
+  type: poke, enigma•blackIce•killCompletionWake
+  maxY: 1000
+  filter: int, enigma•blackIce•heart, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•publicShip•original, 1
+  - int, enigma•publicShip•bound, 1
+  - int, enigma•publicShip•slotLedger, 1
+  condition: <add_<int_enigma•blackIce•jotunnKills>_<mul_<int_enigma•blackIce•ramHits>_<enigmaFort29RamCredit>>> >= 1000 AND '<string_enigma•blackIce•run>'
+    != '' AND '<string_enigma•blackIce•run>' != '0:0' AND <float_health=0> > 0 AND '<par1>' = '<string_enigma•blackIce•run>' AND <realtime> >= <long_enigma•blackIce•killFinishNext>
+  owner: 0
+  data: enigma•blackIce•killCompletionRound
+  injectData: true
+  triggerRules: false
+  spawn:
+  - prefab: shieldgenerator_attack
+    data: visualfx
+    triggerRules: false
+    removeDelay: 14
+  poke:
+  - self: true
+    pars: enigma•blackIce•killFinishAttempt, <string_enigma•blackIce•run>, <add_<int_enigma•blackIce•killFinishRound>_1>, 1
+    delay: <enigma•blackIce•finishVisualDelay•<eq_<int_enigma•fort30•liftOffset=0>_40>=11>
+- value: enigma•blackIce•finishVisualDelay•true, 9
+- value: enigma•blackIce•finishVisualDelay•false, 11
+- name: enigma•blackIce•killCompletionRound
+  ints:
+  - enigma•blackIce•killFinishRound, <add_<int_enigma•blackIce•killFinishRound>_1>
+  - enigma•blackIce•killFinishStep, 0
+  longs:
+  - enigma•blackIce•killFinishNext, <addlong_<realtime>_30>
+- prefab: BlackIce_Core
+# Receiver selection checks both attempt rules before either commits its step.
+# Keep continuation admission on the rule: self-poke query conditions are ignored.
+  type: poke, enigma•blackIce•killFinishAttempt
+  maxY: 1000
+  filter: int, enigma•blackIce•heart, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•publicShip•original, 1
+  - int, enigma•publicShip•bound, 1
+  - int, enigma•publicShip•slotLedger, 1
+  condition: <add_<int_enigma•blackIce•jotunnKills>_<mul_<int_enigma•blackIce•ramHits>_<enigmaFort29RamCredit>>> >= 1000 AND '<string_enigma•blackIce•run>'
+    != '' AND '<string_enigma•blackIce•run>' != '0:0' AND <float_health=0> > 0 AND '<par1>' = '<string_enigma•blackIce•run>' AND <par2> = <int_enigma•blackIce•killFinishRound>
+    AND <par3> >= 1 AND <par3> <= 8 AND <par3> = <add_<int_enigma•blackIce•killFinishStep>_1>
+  data: int, enigma•blackIce•killFinishStep, <par3>
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•blackIce•killFinishIssue, <par1>, <par2>, <par3>
+    delay: 0.05
+- prefab: BlackIce_Core
+# Exec consumes this run/round/step before native RPC, with no post-destruction data
+# write. It records issuance only, never victory. A dropped RPC is retried boundedly.
+  type: poke, enigma•blackIce•killFinishAttempt
+  maxY: 1000
+  filter: int, enigma•blackIce•heart, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•publicShip•original, 1
+  - int, enigma•publicShip•bound, 1
+  - int, enigma•publicShip•slotLedger, 1
+  condition: <add_<int_enigma•blackIce•jotunnKills>_<mul_<int_enigma•blackIce•ramHits>_<enigmaFort29RamCredit>>> >= 1000 AND '<string_enigma•blackIce•run>'
+    != '' AND '<string_enigma•blackIce•run>' != '0:0' AND <float_health=0> > 0 AND '<par1>' = '<string_enigma•blackIce•run>' AND <par2> = <int_enigma•blackIce•killFinishRound>
+    AND <par3> >= 1 AND <par3> < 8 AND <par3> = <add_<int_enigma•blackIce•killFinishStep>_1>
+  poke:
+  - self: true
+    pars: enigma•blackIce•killFinishAttempt, <par1>, <par2>, <add_<par3>_1>
+    delay: 2
+- prefab: BlackIce_Core
+# Issue one native damage RPC for this validated run/round/step.
+# The issuance receipt prevents replay; only actual destruction completes victory.
+  type: poke, enigma•blackIce•killFinishIssue
+  maxY: 1000
+  filter: int, enigma•blackIce•heart, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•publicShip•original, 1
+  - int, enigma•publicShip•bound, 1
+  - int, enigma•publicShip•slotLedger, 1
+  condition: <add_<int_enigma•blackIce•jotunnKills>_<mul_<int_enigma•blackIce•ramHits>_<enigmaFort29RamCredit>>> >= 1000 AND '<string_enigma•blackIce•run>'
+    != '' AND '<string_enigma•blackIce•run>' != '0:0' AND <float_health=0> > 0 AND '<par1>' = '<string_enigma•blackIce•run>' AND <par2> = <int_enigma•blackIce•killFinishRound>
+    AND <par3> >= 1 AND <par3> <= 8 AND <par3> = <int_enigma•blackIce•killFinishStep> AND <owner> != 0 AND '<load_enigma•blackIce•killIssued•<string_enigma•blackIce•run>=none>'
+    != '<par2>•<par3>'
+  exec: <save_enigma•blackIce•killIssued•<string_enigma•blackIce•run>_<par2>•<par3>>
+  objectRpc:
+  - name: RPC_Damage
+    target: owner
+    1: hit, damage=<add_<float_health>_1> tier=2
+# Fixed level-specific regeneration data preserves wounded health fraction.
+- name: enigma•blackIce•witchResident27•2
+  persistent: true
+  ints:
+  - HasFieldsMonsterAI, 1
+  - HasFields, 1
+  - level, 2
+  - enigma•blackIce•invasion, 1
+  - enigma•blackIce•deepNorthified, 0
+  - thisBlocksEmpowerSystem, 1
+  strings:
+  - enigma•blackIce•run, <par1>
+  vecs:
+  - spawnpoint, <pos>
+  bools:
+  - MonsterAI.m_avoidWater, true
+  floats:
+  - max_health, <mul_<div_<float_max_health>_<max_1_<int_level>>>_2>
+  - health, <mul_<div_<float_health=<float_max_health>>_<max_1_<int_level>>>_2>
+- name: enigma•blackIce•witchResident27•3
+  persistent: true
+  ints:
+  - HasFieldsMonsterAI, 1
+  - HasFields, 1
+  - level, 3
+  - enigma•blackIce•invasion, 1
+  - enigma•blackIce•deepNorthified, 0
+  - thisBlocksEmpowerSystem, 1
+  strings:
+  - enigma•blackIce•run, <par1>
+  vecs:
+  - spawnpoint, <pos>
+  bools:
+  - MonsterAI.m_avoidWater, true
+  floats:
+  - max_health, <mul_<div_<float_max_health>_<max_1_<int_level>>>_3>
+  - health, <mul_<div_<float_health=<float_max_health>>_<max_1_<int_level>>>_3>
+
+- valueGroup: enigma•blackIce•witchResident27
+  values:
+  - enigma•blackIce•witchResident27•2
+  - enigma•blackIce•witchResident27•3
+  - enigma•blackIce•witchResident27•3
+  - enigma•blackIce•witchResident27•3
+  - enigma•blackIce•witchResident27•3
+
+- prefab: BlackIce_Core
+  type: poke, enigma•blackIce•registerInvaderSingle4964 * 1
+  bannedFilter: int, cxxi•fort•heart, 1
+  maxY: 1000
+  filter: int, enigma•blackIce•heart, 1
+  condition: ('<string_enigma•blackIce•run>' != '' AND '<par1>' != '' AND '<par1>' != '0:0' AND <float_health> > 0) AND <int_enigma•blackIce•jotunnKills> < 1000
+  poke:
+  - target: <par1>
+    pars: enigma•summer•admissionSource, <string_enigma•blackIce•run>
+  - target: <par1>
+    pars: enigma•blackIce•invasionRoll, <string_enigma•blackIce•run>

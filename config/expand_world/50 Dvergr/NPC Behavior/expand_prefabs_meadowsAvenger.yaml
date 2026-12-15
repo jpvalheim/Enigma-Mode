@@ -1,0 +1,959 @@
+- prefab: Draugr,Draugr_Ranged,Draugr_Elite
+  globalKeys: allowspicers
+  type: create
+  biomes: Meadows,Dark Meadows
+  chance: 0.2
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Dverger
+    filter: int, enigma•meadowsGuardian•identity, 1
+    maxDistance: 100
+    maxHeight: 100
+  spawn:
+  - prefab: Dverger
+    owner: 0
+    data: enigma•meadowsGuardian•identity
+    pos: 3,0,0
+    snap: true
+    triggerRules: true
+- prefab: Player
+  type: state, death
+  biomes: Meadows
+  maxY: 1000
+  weight: 1
+  objects:
+  - prefab: Skeleton
+    maxDistance: 10
+    maxHeight: 30
+  poke:
+  - self: true
+    pars: enigma•meadowsAvenger•routeDeath, <enigmaText.Relay.MeadowsavengerRoutedeath.Skeleton>
+- prefab: Player
+  type: state, death
+  biomes: Meadows
+  maxY: 1000
+  weight: 1
+  objects:
+  - prefab: Greydwarf_Elite
+    maxDistance: 10
+    maxHeight: 30
+  poke:
+  - self: true
+    pars: enigma•meadowsAvenger•routeDeath, <enigmaText.Relay.MeadowsavengerRoutedeath.GreydwarfBrute>
+- prefab: Player
+  type: state, death
+  biomes: Meadows
+  maxY: 1000
+  weight: 1
+  objects:
+  - prefab: Greydwarf_Shaman
+    maxDistance: 10
+    maxHeight: 30
+  poke:
+  - self: true
+    pars: enigma•meadowsAvenger•routeDeath, <enigmaText.Relay.MeadowsavengerRoutedeath.GreydwarfShaman>
+- prefab: Player
+  type: state, death
+  biomes: Meadows
+  maxY: 1000
+  weight: 1
+  objects:
+  - prefab: Goblin
+    maxDistance: 10
+    maxHeight: 30
+  poke:
+  - self: true
+    pars: enigma•meadowsAvenger•routeDeath, <enigmaText.Relay.MeadowsavengerRoutedeath.Fuling>
+- prefab: Player
+  type: state, death
+  biomes: Meadows
+  maxY: 1000
+  weight: 1
+  objects:
+  - prefab: GoblinShaman
+    maxDistance: 10
+    maxHeight: 30
+  poke:
+  - self: true
+    pars: enigma•meadowsAvenger•routeDeath, <enigmaText.Relay.MeadowsavengerRoutedeath.FulingShaman>
+- prefab: Player
+  type: state, death
+  biomes: Meadows
+  maxY: 1000
+  weight: 1
+  objects:
+  - prefab: GoblinBrute
+    maxDistance: 10
+    maxHeight: 30
+  poke:
+  - self: true
+    pars: enigma•meadowsAvenger•routeDeath, <enigmaText.Relay.MeadowsavengerRoutedeath.FulingBerserker>
+- prefab: Player
+  type: poke, enigma•meadowsAvenger•routeDeath
+  biomes: Meadows
+  maxY: 1000
+  weight: 1e+30
+  objects:
+  - prefab: Dverger
+    filter: int, enigma•meadowsAvenger•identity, 1
+    maxDistance: 200
+    maxHeight: 200
+  poke:
+  - prefab: Dverger
+    limit: 1
+    filter: int, enigma•meadowsAvenger•identity, 1
+    maxDistance: 200
+    maxHeight: 200
+    pars: enigma•meadowsAvenger•relocate, <cid>, <pname>, <x>, <z>, <y>, <i>, <j>, <par_1>, <cid>|<x>|<z>|<realtime>, <zdo>
+- prefab: Player
+  type: poke, enigma•meadowsAvenger•routeDeath
+  biomes: Meadows
+  maxY: 1000
+  weight: 1e+30
+  bannedLocations: StartTemple:Red, StartTemple:Main, StartTemple, Eikthyrnir, Eikthyrnir:TempleBlue, Eikthyrnir:TempleRed, Eikthyrnir:TempleGreen
+  bannedLocationDistance: 20
+  bannedObjects:
+  - prefab: Dverger
+    filter: int, enigma•meadowsAvenger•identity, 1
+    maxDistance: 200
+    maxHeight: 200
+  spawn:
+  - prefab: Dverger
+    owner: 0
+    data: enigma•meadowsAvenger•newIdentity
+    pos: 3,0,0
+    snap: true
+    triggerRules: true
+  locationDistance: 20
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•relocate
+  filter: int, enigma•meadowsAvenger•identity, 1
+  data: enigma•meadowsAvenger•relocatedIdentity
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•meadowsAvenger•relocationCommit, <par_9>, <par_10>
+    delay: 0.1
+- prefab: Player
+  type: poke, enigma•meadowsAvenger•relocationWatch
+  poke:
+  - self: true
+    pars: enigma•meadowsAvenger•relocationCheck, <par_1>, <par_2>, <par_3>, <par_4>, <par_5>
+    delay: 0.4
+    repeat: 7
+    repeatInterval: 0.4
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•relocationCommit
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•relocationPending, 1
+  - string, enigma•meadowsAvenger•assignmentToken, <par_1>
+  data: enigma•meadowsAvenger•relocatedPosition
+  injectData: false
+  poke:
+  - target: <par_2>
+    pars: enigma•meadowsAvenger•relocationWatch, <long_enigma•meadowsAvenger•avengeeCid>, <float_enigma•meadowsAvenger•deathX>, <float_enigma•meadowsAvenger•deathZ>, <float_enigma•meadowsAvenger•deathY>, <par_1>
+- prefab: Player
+  type: poke, enigma•meadowsAvenger•relocationCheck
+  poke:
+  - prefab: Dverger
+    limit: 1
+    position: <par_2>,<par_3>,<par_4>
+    maxDistance: 12
+    maxHeight: 30
+    filters:
+    - int, enigma•meadowsAvenger•identity, 1
+    - int, enigma•meadowsAvenger•relocationPending, 1
+    - long, enigma•meadowsAvenger•avengeeCid, <par_1>
+    - string, enigma•meadowsAvenger•assignmentToken, <par_5>
+    pars: enigma•meadowsAvenger•relocationConfirmed, <par_5>
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•relocationConfirmed
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•relocationPending, 1
+  - string, enigma•meadowsAvenger•assignmentToken, <par_1>
+  data: enigma•meadowsAvenger•relocationConfirmed
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•meadowsAvenger•arrival, <string_enigma•meadowsAvenger•assignmentToken>
+    delay: 0.1
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: create
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•relocationPending, 0
+  poke:
+  - self: true
+    pars: enigma•birthReceipt24•register, 0.15, 1, enigma•meadowsAvenger•arrival, <string_enigma•meadowsAvenger•assignmentToken>
+  - self: true
+    pars: enigma•meadowsAvenger•arrival, <string_enigma•meadowsAvenger•assignmentToken>
+    delay: 0.8
+  condition: <globalkey_enigma•pioneer•enabled> != 1 OR '<biome>' != 'DeepNorth'
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•arrival
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•relocationPending, 0
+  - int, enigma•meadowsAvenger•tombstoneReady, 0
+  - string, enigma•meadowsAvenger•assignmentToken, <par_1>
+  - int, ewp_enigma•meadowsAvenger•arrivalStarted, 0
+  data: int, ewp_enigma•meadowsAvenger•arrivalStarted, 1
+  injectData: true
+  spawn:
+  - prefab: fx_DvergerMage_Support_start
+    triggerRules: false
+  - prefab: sfx_dverger_vo_alerted
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•meadowsAvenger•speakArrival, <par_1>
+    delay: 1.3
+  - self: true
+    pars: enigma•meadowsAvenger•captureRoot, <par_1>
+    delay: 0.5
+    repeat: 5
+    repeatInterval: 0.5
+  - self: true
+    pars: enigma•meadowsAvenger•captureTombstone, <par_1>
+    delay: 0.3
+    repeat: 6
+    repeatInterval: 0.5
+  - self: true
+    pars: enigma•meadowsAvenger•refreshVisibleName, <par_1>
+    delay: 4
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•speakArrival
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•relocationPending, 0
+  - string, enigma•meadowsAvenger•assignmentToken, <par_1>
+  poke:
+  - prefab: Player
+    position: <x>,<z>,<add_<y>_1.4>
+    maxDistance: 96
+    maxHeight: 96
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_<y>_1.4>, nearby, <enigma•meadowsAvenger•arrivalLine>'
+    delay: 1.4
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•captureRoot
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•rootReady, 0
+  - string, enigma•meadowsAvenger•assignmentToken, <par_1>
+  poke:
+  - prefab: Skull1,Flies
+    limit: 1
+    position: <float_enigma•meadowsAvenger•deathX>,<float_enigma•meadowsAvenger•deathZ>,<float_enigma•meadowsAvenger•deathY>
+    maxDistance: 4
+    maxHeight: 30
+    filters:
+    - int, enigma•death•root, 1
+    - string, enigma•death•owner, <long_enigma•meadowsAvenger•avengeeCid>
+    - int, enigma•death•state, 1
+    pars: enigma•meadowsAvenger•rootRequest, <zdo>, <par_1>
+- prefab: Skull1,Flies
+  type: poke, enigma•meadowsAvenger•rootRequest
+  filters:
+  - int, enigma•death•root, 1
+  - int, enigma•death•state, 1
+  poke:
+  - target: <par_1>
+    pars: enigma•meadowsAvenger•rootReceipt, <zdo>, <par_2>
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•rootReceipt
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•rootReady, 0
+  - string, enigma•meadowsAvenger•assignmentToken, <par_2>
+  data: enigma•meadowsAvenger•rootBound
+  injectData: true
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•captureTombstone
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•tombstoneReady, 0
+  - string, enigma•meadowsAvenger•assignmentToken, <par_1>
+  poke:
+  - prefab: Player_tombstone
+    limit: 1
+    position: <float_enigma•meadowsAvenger•deathX>,<float_enigma•meadowsAvenger•deathZ>,<float_enigma•meadowsAvenger•deathY>
+    maxDistance: 12
+    maxHeight: 30
+    filter: long, owner, <long_enigma•meadowsAvenger•avengeeCid>
+    pars: enigma•meadowsAvenger•tagTombstone, <zdo>, <par_1>, <long_enigma•meadowsAvenger•avengeeCid>
+- prefab: Player_tombstone
+  type: poke, enigma•meadowsAvenger•tagTombstone
+  condition: "<long_owner> != 0 AND 'owner•<long_owner>' = 'owner•<par_3>' AND 'assignment•<par_2>' != 'assignment•'"
+  bannedFilter: string, enigma•meadowsAvenger•assignmentToken, <par_2>
+  data: enigma•meadowsAvenger•taggedTombstone
+  injectData: true
+  poke:
+  - target: <par_1>
+    pars: enigma•meadowsAvenger•tombstoneReceipt, <zdo>, <par_2>
+- prefab: Player_tombstone
+  type: poke, enigma•meadowsAvenger•tagTombstone
+  poke:
+  - target: <par_1>
+    pars: enigma•meadowsAvenger•tombstoneReceipt, <zdo>, <par_2>
+  filter: string, enigma•meadowsAvenger•assignmentToken, <par_2>
+  condition: <long_owner> != 0 AND 'owner•<long_owner>' = 'owner•<par_3>' AND 'assignment•<par_2>' != 'assignment•'
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•tombstoneReceipt
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•tombstoneReady, 0
+  - string, enigma•meadowsAvenger•assignmentToken, <par_2>
+  data: enigma•meadowsAvenger•tombstoneBound
+  injectData: true
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•refreshVisibleName
+  commands:
+  - setkey enigma•meadowsAvenger•appeared
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - string, enigma•meadowsAvenger•assignmentToken, <par_1>
+  data: enigma•meadowsAvenger•visibleName
+  injectData: false
+- prefab: Player_tombstone
+  type: destroy
+  separate: true
+  condition: <long_owner> != 0 AND 'assignment•<string_enigma•meadowsAvenger•assignmentToken>' != 'assignment•'
+  poke:
+  - prefab: Dverger
+    limit: 1
+    filters:
+    - int, enigma•meadowsAvenger•identity, 1
+    - int, enigma•meadowsAvenger•tombstoneReady, 1
+    - int, enigma•meadowsAvenger•tombstoneDestroyed, 0
+    - string, enigma•meadowsAvenger•assignmentToken, <string_enigma•meadowsAvenger•assignmentToken>
+    - string, enigma•meadowsAvenger•tombstoneZdo, <zdo>
+    - long, enigma•meadowsAvenger•avengeeCid, <long_owner>
+    bannedFilter: int, enigma•summer•ally, 1
+    maxDistance: 10
+    maxHeight: 10
+    pars: enigma•meadowsAvenger•tombstoneDestroyed, <zdo>, <string_enigma•meadowsAvenger•assignmentToken>, <long_owner>
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•tombstoneDestroyed
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•tombstoneReady, 1
+  - int, enigma•meadowsAvenger•tombstoneDestroyed, 0
+  - string, enigma•meadowsAvenger•tombstoneZdo, <par1>
+  - string, enigma•meadowsAvenger•assignmentToken, <par2>
+  - long, enigma•meadowsAvenger•avengeeCid, <par3>
+  condition: <par3=0> != 0 AND 'assignment•<par2>' != 'assignment•'
+  data: int, enigma•meadowsAvenger•tombstoneDestroyed, 1
+  injectData: true
+- prefab: Player
+  type: state, resetcloth
+  globalKeys: enigma•meadowsAvenger•appeared
+  poke:
+  - prefab: Dverger
+    limit: 1
+    filters:
+    - int, enigma•meadowsAvenger•identity, 1
+    - int, enigma•meadowsAvenger•returnReady, 1
+    - int, enigma•meadowsAvenger•tombstoneReady, 1
+    - int, enigma•meadowsAvenger•tombstoneDestroyed, 0;1
+    bannedFilter: int, enigma•summer•ally, 1
+    maxDistance: 10
+    maxHeight: 10
+    pars: enigma•meadowsAvenger•return, <cid>, <pname>, <zdo>
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•return
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•returnReady, 1
+  - int, enigma•meadowsAvenger•avengeeReturnSeen, 0
+  - int, enigma•meadowsAvenger•tombstoneReady, 1
+  - int, enigma•meadowsAvenger•tombstoneDestroyed, 1
+  - long, enigma•meadowsAvenger•avengeeCid, <par_1>
+  data: enigma•meadowsAvenger•startAvengeeReturnProbe
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•meadowsAvenger•tombstoneGoneAvengee, <par_3>, <string_enigma•meadowsAvenger•assignmentToken>
+    delay: 0.05
+- prefab: Dverger
+  type: poke, enigma•meadowsAvenger•return
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•returnReady, 1
+  - int, enigma•meadowsAvenger•otherReturnSeen, 0
+  - int, enigma•meadowsAvenger•tombstoneReady, 1
+  - int, enigma•meadowsAvenger•tombstoneDestroyed, 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - long, enigma•meadowsAvenger•avengeeCid, <par_1>
+  data: enigma•meadowsAvenger•startOtherReturnProbe
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•meadowsAvenger•tombstoneGoneOther, <par_3>, <string_enigma•meadowsAvenger•assignmentToken>
+    delay: 0.05
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•return
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•returnReady, 1
+  - int, enigma•meadowsAvenger•avengeeReturnSeen, 0
+  - int, enigma•meadowsAvenger•tombstoneReady, 1
+  - int, enigma•meadowsAvenger•tombstoneDestroyed, 0
+  - long, enigma•meadowsAvenger•avengeeCid, <par_1>
+  data: enigma•meadowsAvenger•startAvengeeReturnProbe
+  injectData: true
+  poke:
+  - target: <string_enigma•meadowsAvenger•tombstoneZdo>
+    pars: enigma•meadowsAvenger•probeTombstoneAvengee, <zdo>, <par_3>, <string_enigma•meadowsAvenger•assignmentToken>
+    delay: 0.01
+  - self: true
+    pars: enigma•meadowsAvenger•tombstoneGoneAvengee, <par_3>, <string_enigma•meadowsAvenger•assignmentToken>
+    delay: 2
+- prefab: Dverger
+  type: poke, enigma•meadowsAvenger•return
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•returnReady, 1
+  - int, enigma•meadowsAvenger•otherReturnSeen, 0
+  - int, enigma•meadowsAvenger•tombstoneReady, 1
+  - int, enigma•meadowsAvenger•tombstoneDestroyed, 0
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - long, enigma•meadowsAvenger•avengeeCid, <par_1>
+  data: enigma•meadowsAvenger•startOtherReturnProbe
+  injectData: true
+  poke:
+  - target: <string_enigma•meadowsAvenger•tombstoneZdo>
+    pars: enigma•meadowsAvenger•probeTombstoneOther, <zdo>, <par_3>, <string_enigma•meadowsAvenger•assignmentToken>
+    delay: 0.01
+  - self: true
+    pars: enigma•meadowsAvenger•tombstoneGoneOther, <par_3>, <string_enigma•meadowsAvenger•assignmentToken>
+    delay: 2
+- prefab: Player_tombstone
+  type: poke, enigma•meadowsAvenger•probeTombstoneAvengee
+  filter: string, enigma•meadowsAvenger•assignmentToken, <par_3>
+  poke:
+  - target: <par_1>
+    pars: enigma•meadowsAvenger•tombstonePresentAvengee, <par_2>, <par_3>
+- prefab: Player_tombstone
+  type: poke, enigma•meadowsAvenger•probeTombstoneOther
+  filter: string, enigma•meadowsAvenger•assignmentToken, <par_3>
+  poke:
+  - target: <par_1>
+    pars: enigma•meadowsAvenger•tombstonePresentOther, <par_2>, <par_3>
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•tombstonePresentAvengee
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•avengeeProbePending, 1
+  - string, enigma•meadowsAvenger•assignmentToken, <par_2>
+  data: enigma•meadowsAvenger•finishAvengeeReturnProbe
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•meadowsAvenger•speakAvengeeGravePresent, <par_2>
+    delay: 1.3
+  - target: <par_1>
+    pars: enigma•meadowsAvenger•progressRequest, <zdo>, <string_enigma•meadowsAvenger•assignmentToken>
+    delay: 6
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•tombstoneGoneAvengee
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•avengeeProbePending, 1
+  - string, enigma•meadowsAvenger•assignmentToken, <par_2>
+  data: enigma•meadowsAvenger•finishAvengeeReturnProbe
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•meadowsAvenger•speakAvengeeGraveGone, <par_2>
+    delay: 1.3
+  - target: <par_1>
+    pars: enigma•meadowsAvenger•progressRequest, <zdo>, <string_enigma•meadowsAvenger•assignmentToken>
+    delay: 6
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•tombstonePresentOther
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•otherProbePending, 1
+  - string, enigma•meadowsAvenger•assignmentToken, <par_2>
+  data: enigma•meadowsAvenger•finishOtherReturnProbe
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•meadowsAvenger•speakOtherGravePresent, <par_2>
+    delay: 1.3
+  - target: <par_1>
+    pars: enigma•meadowsAvenger•progressRequest, <zdo>, <string_enigma•meadowsAvenger•assignmentToken>
+    delay: 6
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•tombstoneGoneOther
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•otherProbePending, 1
+  - string, enigma•meadowsAvenger•assignmentToken, <par_2>
+  data: enigma•meadowsAvenger•finishOtherReturnProbe
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•meadowsAvenger•speakOtherGraveGone, <par_2>
+    delay: 1.3
+  - target: <par_1>
+    pars: enigma•meadowsAvenger•progressRequest, <zdo>, <string_enigma•meadowsAvenger•assignmentToken>
+    delay: 6
+- prefab: Player
+  type: poke, enigma•death•inspectArm
+  poke:
+  - prefab: Dverger
+    limit: 1
+    maxDistance: 200
+    maxHeight: 200
+    pars: enigma•meadowsAvenger•memorialWitness, <par_1>, <par_2>, <cid>, <pname>
+    filters:
+    - int, enigma•meadowsAvenger•identity, 1
+    - int, enigma•meadowsAvenger•rootReady, 1
+    - string, enigma•meadowsAvenger•deathRootZdo, <par1>
+    bannedFilter: int, enigma•summer•ally, 1
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•memorialWitness
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•rootReady, 1
+  - int, enigma•meadowsAvenger•avengeeMemorialSeen, 0
+  - string, enigma•meadowsAvenger•deathRootZdo, <par_1>
+  - long, enigma•meadowsAvenger•avengeeCid, <par_3>
+  data: enigma•meadowsAvenger•markAvengeeMemorial
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•meadowsAvenger•speakMemorialAvengee, <string_enigma•meadowsAvenger•assignmentToken>
+    delay: 1.3
+- prefab: Dverger
+  type: poke, enigma•meadowsAvenger•memorialWitness
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•rootReady, 1
+  - int, enigma•meadowsAvenger•otherMemorialSeen, 0
+  - string, enigma•meadowsAvenger•deathRootZdo, <par_1>
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - long, enigma•meadowsAvenger•avengeeCid, <par_3>
+  data: enigma•meadowsAvenger•markOtherMemorial
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•meadowsAvenger•speakMemorialOther, <string_enigma•meadowsAvenger•assignmentToken>
+    delay: 1.3
+- prefab: Player
+  type: poke, enigma•meadowsAvenger•progressRequest
+  poke:
+  - target: <par_1>
+    pars: enigma•meadowsAvenger•progressSpeak, <enigmaText.Relay.MeadowsavengerProgressspeak.Eikthyr>, <par_2>
+  condition: (<addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬eikthyr>> >= 0 AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬eikthyr>> <= 1)
+- prefab: Player
+  type: poke, enigma•meadowsAvenger•progressRequest
+  keys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬eikthyr 2;999999
+  poke:
+  - target: <par_1>
+    pars: enigma•meadowsAvenger•progressSpeak, <enigmaText.Relay.MeadowsavengerProgressspeak.TheElder>, <par_2>
+  condition: (<addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬elder>> >= 0 AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬elder>> <= 1)
+- prefab: Player
+  type: poke, enigma•meadowsAvenger•progressRequest
+  keys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬eikthyr 2;999999, enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬elder 2;999999
+  poke:
+  - target: <par_1>
+    pars: enigma•meadowsAvenger•progressSpeak, <enigmaText.Relay.MeadowsavengerProgressspeak.Bonemass>, <par_2>
+  condition: (<addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬bonemass>> >= 0 AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬bonemass>> <= 1)
+- prefab: Player
+  type: poke, enigma•meadowsAvenger•progressRequest
+  keys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬eikthyr 2;999999, enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬elder 2;999999, enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬bonemass 2;999999
+  poke:
+  - target: <par_1>
+    pars: enigma•meadowsAvenger•progressSpeak, <enigmaText.Relay.MeadowsavengerProgressspeak.Moder>, <par_2>
+  condition: (<addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬moder>> >= 0 AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬moder>> <= 1)
+- prefab: Player
+  type: poke, enigma•meadowsAvenger•progressRequest
+  keys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬eikthyr 2;999999, enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬elder 2;999999, enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬bonemass 2;999999, enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬moder 2;999999
+  poke:
+  - target: <par_1>
+    pars: enigma•meadowsAvenger•progressSpeak, <enigmaText.Relay.MeadowsavengerProgressspeak.Yagluth>, <par_2>
+  condition: (<addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬yagluth>> >= 0 AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬yagluth>> <= 1)
+- prefab: Player
+  type: poke, enigma•meadowsAvenger•progressRequest
+  keys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬eikthyr 2;999999, enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬elder 2;999999, enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬bonemass 2;999999, enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬moder 2;999999, enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬yagluth 2;999999
+  poke:
+  - target: <par_1>
+    pars: enigma•meadowsAvenger•progressSpeak, <enigmaText.Relay.MeadowsavengerProgressspeak.TheQueen>, <par_2>
+  condition: (<addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬queen>> >= 0 AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬queen>> <= 1)
+- prefab: Player
+  type: poke, enigma•meadowsAvenger•progressRequest
+  keys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬eikthyr 2;999999, enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬elder 2;999999, enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬bonemass 2;999999, enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬moder 2;999999, enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬yagluth 2;999999, enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬queen 2;999999
+  poke:
+  - target: <par_1>
+    pars: enigma•meadowsAvenger•progressSpeak, <enigmaText.Relay.MeadowsavengerProgressspeak.Fader>, <par_2>
+  condition: (<addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬fader>> >= 0 AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬fader>> <= 1)
+- prefab: Player
+  type: poke, enigma•meadowsAvenger•progressRequest
+  keys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬eikthyr 2;999999, enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬elder 2;999999, enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬bonemass 2;999999, enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬moder 2;999999, enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬yagluth 2;999999, enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬queen 2;999999, enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬fader 2;999999
+  poke:
+  - target: <par_1>
+    pars: enigma•meadowsAvenger•progressComplete, <par_2>
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•progressSpeak
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - string, enigma•meadowsAvenger•assignmentToken, <par_2>
+  poke:
+  - self: true
+    pars: enigma•meadowsAvenger•speakProgressNext, <par_1>, <par_2>
+    delay: 1.3
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•progressComplete
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - string, enigma•meadowsAvenger•assignmentToken, <par_1>
+  poke:
+  - self: true
+    pars: enigma•meadowsAvenger•speakProgressComplete, <par_1>
+    delay: 1.3
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•speakAvengeeGravePresent
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•relocationPending, 0
+  - string, enigma•meadowsAvenger•assignmentToken, <par_1>
+  poke:
+  - prefab: Player
+    position: <x>,<z>,<add_<y>_1.4>
+    maxDistance: 96
+    maxHeight: 96
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_<y>_1.4>, nearby, <enigma•meadowsAvenger•gravePresentAvengee>'
+    delay: 1.4
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•speakAvengeeGraveGone
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•relocationPending, 0
+  - string, enigma•meadowsAvenger•assignmentToken, <par_1>
+  poke:
+  - prefab: Player
+    position: <x>,<z>,<add_<y>_1.4>
+    maxDistance: 96
+    maxHeight: 96
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_<y>_1.4>, nearby, <enigma•meadowsAvenger•graveGoneAvengee>'
+    delay: 1.4
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•speakOtherGravePresent
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•relocationPending, 0
+  - string, enigma•meadowsAvenger•assignmentToken, <par_1>
+  poke:
+  - prefab: Player
+    position: <x>,<z>,<add_<y>_1.4>
+    maxDistance: 96
+    maxHeight: 96
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_<y>_1.4>, nearby, <enigma•meadowsAvenger•gravePresentOther>'
+    delay: 1.4
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•speakOtherGraveGone
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•relocationPending, 0
+  - string, enigma•meadowsAvenger•assignmentToken, <par_1>
+  poke:
+  - prefab: Player
+    position: <x>,<z>,<add_<y>_1.4>
+    maxDistance: 96
+    maxHeight: 96
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_<y>_1.4>, nearby, <enigma•meadowsAvenger•graveGoneOther>'
+    delay: 1.4
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•speakMemorialAvengee
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•relocationPending, 0
+  - string, enigma•meadowsAvenger•assignmentToken, <par_1>
+  poke:
+  - self: true
+    pars: 'enigma•positionedChat•relay, 0, 0, 1.4, nearby, <enigmaWorldId>, <enigma•meadowsAvenger•memorialAvengee>'
+    delay: "2"
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•speakMemorialOther
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•relocationPending, 0
+  - string, enigma•meadowsAvenger•assignmentToken, <par_1>
+  poke:
+  - prefab: Player
+    position: <x>,<z>,<add_<y>_1.4>
+    maxDistance: 96
+    maxHeight: 96
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_<y>_1.4>, nearby, <enigma•meadowsAvenger•memorialOther>'
+    delay: 1.4
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•speakProgressNext
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•relocationPending, 0
+  - string, enigma•meadowsAvenger•assignmentToken, <par_2>
+  poke:
+  - prefab: Player
+    position: <x>,<z>,<add_<y>_1.4>
+    maxDistance: 96
+    maxHeight: 96
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_<y>_1.4>, nearby, <enigma•meadowsAvenger•progressNext>'
+    delay: 1.4
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•meadowsAvenger•speakProgressComplete
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•relocationPending, 0
+  - string, enigma•meadowsAvenger•assignmentToken, <par_1>
+  poke:
+  - self: true
+    pars: 'enigma•positionedChat•relay, 0, 0, 1.4, nearby, <enigmaWorldId>, <enigma•meadowsAvenger•progressComplete>'
+    delay: "2"
+- prefab: Dverger
+  type: poke, enigma•meadowsProtector•repairStructureSafety
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsGuardian•identity, 1
+  filterLimit: 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•meadowsProtector•structureSafetySchema, 1
+  condition: (<float_health=1> > 0) AND (<int_enigma•meadowsGuardian•identity> = 1 OR (<int_enigma•meadowsAvenger•returnReady> = 1 AND <int_enigma•meadowsAvenger•relocationPending> = 0 AND <int_enigma•meadowsAvenger•avengeeProbePending> = 0 AND <int_enigma•meadowsAvenger•otherProbePending> = 0))
+  data: enigma•meadowsProtector•structureSafety
+  injectData: false
+- name: enigma•meadowsProtector•structureSafety
+  ints:
+  - enigma•meadowsProtector•structureSafetySchema, 1
+  bools:
+  - MonsterAI.m_attackPlayerObjects, false
+- name: enigma•meadowsGuardian•identity
+  persistent: true
+  ints:
+  - enigma•meadowsProtector•structureSafetySchema, 1
+  - enigma•meadowsGuardian•identity, 1
+  - enigma•dvergr•summoned, 1
+  - enigma•dvergr•nameSchema, 1
+  - enigma•dvergr•nameExempt, 1
+  - enigma•identity•baseSchema, 1
+  - hasName, 1
+  - level, 6
+  - alert, 0
+  - thisBlocksEmpowerSystem, 1
+  bools:
+  - MonsterAI.m_attackPlayerObjects, false
+  - MonsterAI.m_avoidWater, true
+  - MonsterAI.m_circulateWhileChargingFlying, false
+  - MonsterAI.m_circulateWhileCharging, false
+  - MonsterAI.m_aggravatable, false
+  - ZNetView.m_persistent, true
+  strings:
+  - enigma•dvergr•fullName, <enigmaText.Display281.MeadowsGuardian.3b354091c050>
+  - enigma•dvergr•plainName, <enigmaText.Display281.MeadowsGuardian.3b354091c050>
+  - enigma•identity•displayBase, <enigmaText.Display281.MeadowsGuardian.3b354091c050>
+  - Humanoid.m_name, <enigmaText.Display281.MeadowsGuardian.3b354091c050>
+  floats:
+  - MonsterAI.m_circleTargetInterval, 1e30
+  - MonsterAI.m_minAttackInterval, 1
+  - MonsterAI.m_maxChaseDistance, 45
+- name: enigma•meadowsAvenger•newIdentity
+  ints:
+  - enigma•meadowsProtector•structureSafetySchema, 1
+  - enigma•meadowsAvenger•identity, 1
+  - enigma•meadowsAvenger•rootReady, 0
+  - ewp_enigma•meadowsAvenger•arrivalStarted, 0
+  - enigma•meadowsAvenger•tombstoneReady, 0
+  - enigma•meadowsAvenger•tombstoneDestroyed, 0
+  - enigma•meadowsAvenger•returnReady, 0
+  - enigma•meadowsAvenger•avengeeReturnSeen, 0
+  - enigma•meadowsAvenger•otherReturnSeen, 0
+  - enigma•meadowsAvenger•avengeeProbePending, 0
+  - enigma•meadowsAvenger•otherProbePending, 0
+  - enigma•meadowsAvenger•avengeeMemorialSeen, 0
+  - enigma•meadowsAvenger•otherMemorialSeen, 0
+  - enigma•meadowsAvenger•relocationPending, 0
+  - enigma•dvergr•summoned, 1
+  - enigma•dvergr•nameSchema, 1
+  - enigma•dvergr•clanSchema, 2
+  - enigma•dvergr•nameExempt, 1
+  - enigma•identity•baseSchema, 1
+  - enigma•dvergrClan•territoryCommitted, 1
+  - enigma•dvergrClan•zoneX, <i>
+  - enigma•dvergrClan•zoneZ, <j>
+  - level, 6
+  - hasName, 1
+  - thisBlocksEmpowerSystem, 1
+  bools:
+  - MonsterAI.m_attackPlayerObjects, false
+  - MonsterAI.m_aggravatable, false
+  longs:
+  - enigma•meadowsAvenger•avengeeCid, <cid>
+  floats:
+  - NpcTalk.m_greetRange, 1
+  - MonsterAI.m_maxChaseDistance, 45
+  - MonsterAI.m_randomMoveRange, 8
+  - enigma•meadowsAvenger•deathX, <x>
+  - enigma•meadowsAvenger•deathZ, <z>
+  - enigma•meadowsAvenger•deathY, <y>
+  vecs:
+  - spawnpoint, <add_<x>_3>,<z>,<y>
+  strings:
+  - enigma•meadowsAvenger•assignmentToken, <x>|<z>|<realtime>
+  - enigma•meadowsAvenger•avengeeName, <pname>
+  - enigma•meadowsAvenger•threatName, <par_1>
+  - enigma•meadowsAvenger•deathRootZdo, pending
+  - enigma•meadowsAvenger•tombstoneZdo, pending
+  - enigma•dvergr•firstName, <pname>s
+  - enigma•dvergr•clanName, Bridgewarden
+  - enigma•dvergr•clanSource, authored
+  - enigma•dvergr•specialistFamily, Bridgewarden
+  - enigma•dvergr•roleName, Avenger
+  - enigma•dvergr•fullName, <enigmaText.Display281.sAvenger.c10409bf10e7>
+  - enigma•dvergr•plainName, <enigmaText.DynamicNames281.sAvenger.d013bd85f057>
+  - enigma•identity•displayBase, <enigmaText.Display281.sAvenger.c10409bf10e7>
+  - enigma•dvergr•territoryClan, Bridgewarden
+  - enigma•dvergr•territory, <i>:<j>
+  - enigma•dvergr•territorySource, avenger
+  - Humanoid.m_name, <enigmaText.Display281.sAvenger.c10409bf10e7>
+- name: enigma•meadowsAvenger•relocatedIdentity
+  ints:
+  - enigma•meadowsProtector•structureSafetySchema, 1
+  - enigma•meadowsAvenger•identity, 1
+  - enigma•meadowsAvenger•rootReady, 0
+  - ewp_enigma•meadowsAvenger•arrivalStarted, 0
+  - enigma•meadowsAvenger•tombstoneReady, 0
+  - enigma•meadowsAvenger•tombstoneDestroyed, 0
+  - enigma•meadowsAvenger•returnReady, 0
+  - enigma•meadowsAvenger•avengeeReturnSeen, 0
+  - enigma•meadowsAvenger•otherReturnSeen, 0
+  - enigma•meadowsAvenger•avengeeProbePending, 0
+  - enigma•meadowsAvenger•otherProbePending, 0
+  - enigma•meadowsAvenger•avengeeMemorialSeen, 0
+  - enigma•meadowsAvenger•otherMemorialSeen, 0
+  - enigma•meadowsAvenger•relocationPending, 1
+  - enigma•dvergr•summoned, 1
+  - enigma•dvergr•nameSchema, 1
+  - enigma•dvergr•clanSchema, 2
+  - enigma•dvergr•nameExempt, 1
+  - enigma•identity•baseSchema, 1
+  - enigma•dvergrClan•territoryCommitted, 1
+  - enigma•dvergrClan•zoneX, <par_6>
+  - enigma•dvergrClan•zoneZ, <par_7>
+  - level, 6
+  - hasName, 1
+  - thisBlocksEmpowerSystem, 1
+  bools:
+  - MonsterAI.m_attackPlayerObjects, false
+  - MonsterAI.m_aggravatable, false
+  longs:
+  - enigma•meadowsAvenger•avengeeCid, <par_1>
+  floats:
+  - NpcTalk.m_greetRange, 1
+  - MonsterAI.m_maxChaseDistance, 45
+  - MonsterAI.m_randomMoveRange, 8
+  - enigma•meadowsAvenger•deathX, <par_3>
+  - enigma•meadowsAvenger•deathZ, <par_4>
+  - enigma•meadowsAvenger•deathY, <par_5>
+  vecs:
+  - spawnpoint, <add_<par_3>_3>,<par_4>,<par_5>
+  strings:
+  - enigma•meadowsAvenger•assignmentToken, <par_9>
+  - enigma•meadowsAvenger•avengeeName, <par_2>
+  - enigma•meadowsAvenger•threatName, <par_8>
+  - enigma•meadowsAvenger•deathRootZdo, pending
+  - enigma•meadowsAvenger•tombstoneZdo, pending
+  - enigma•dvergr•firstName, <par_2>s
+  - enigma•dvergr•clanName, Bridgewarden
+  - enigma•dvergr•clanSource, authored
+  - enigma•dvergr•specialistFamily, Bridgewarden
+  - enigma•dvergr•roleName, Avenger
+  - enigma•dvergr•fullName, <enigmaText.Display281.sAvenger.c99ea216ab03>
+  - enigma•dvergr•plainName, <enigmaText.DynamicNames281.sAvenger.d92ea0543021>
+  - enigma•identity•displayBase, <enigmaText.Display281.sAvenger.c99ea216ab03>
+  - enigma•dvergr•territoryClan, Bridgewarden
+  - enigma•dvergr•territory, <par_6>:<par_7>
+  - enigma•dvergr•territorySource, avenger
+  - Humanoid.m_name, <enigmaText.Display281.sAvenger.c99ea216ab03>
+- name: enigma•meadowsAvenger•relocatedPosition
+  position: <add_<float_enigma•meadowsAvenger•deathX>_3>,<float_enigma•meadowsAvenger•deathZ>,<float_enigma•meadowsAvenger•deathY>
+  ints:
+  - enigma•meadowsAvenger•relocationPending, 1
+- name: enigma•meadowsAvenger•relocationConfirmed
+  ints:
+  - enigma•meadowsAvenger•relocationPending, 0
+- name: enigma•meadowsAvenger•rootBound
+  ints:
+  - enigma•meadowsAvenger•rootReady, 1
+  strings:
+  - enigma•meadowsAvenger•deathRootZdo, <par_1>
+- name: enigma•meadowsAvenger•taggedTombstone
+  strings:
+  - enigma•meadowsAvenger•assignmentToken, <par_2>
+- name: enigma•meadowsAvenger•tombstoneBound
+  ints:
+  - enigma•meadowsAvenger•tombstoneReady, 1
+  strings:
+  - enigma•meadowsAvenger•tombstoneZdo, <par_1>
+- name: enigma•meadowsAvenger•visibleName
+  ints:
+  - enigma•meadowsProtector•structureSafetySchema, 1
+  - enigma•meadowsAvenger•returnReady, 1
+  strings:
+  - Humanoid.m_name, <string_enigma•identity•displayBase>
+  bools:
+  - MonsterAI.m_attackPlayerObjects, false
+- name: enigma•meadowsAvenger•startAvengeeReturnProbe
+  ints:
+  - enigma•meadowsAvenger•avengeeReturnSeen, 1
+  - enigma•meadowsAvenger•avengeeProbePending, 1
+- name: enigma•meadowsAvenger•finishAvengeeReturnProbe
+  ints:
+  - enigma•meadowsAvenger•avengeeProbePending, 0
+- name: enigma•meadowsAvenger•startOtherReturnProbe
+  ints:
+  - enigma•meadowsAvenger•otherReturnSeen, 1
+  - enigma•meadowsAvenger•otherProbePending, 1
+- name: enigma•meadowsAvenger•finishOtherReturnProbe
+  ints:
+  - enigma•meadowsAvenger•otherProbePending, 0
+- name: enigma•meadowsAvenger•markAvengeeMemorial
+  ints:
+  - enigma•meadowsAvenger•avengeeMemorialSeen, 1
+- name: enigma•meadowsAvenger•markOtherMemorial
+  ints:
+  - enigma•meadowsAvenger•otherMemorialSeen, 1

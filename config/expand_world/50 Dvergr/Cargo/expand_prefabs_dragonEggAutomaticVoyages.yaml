@@ -1,0 +1,270 @@
+# Load eggs, close the hold, sail, then open it at the destination.
+# Count-based shared hull allowance: crew may trade the cargo near its berth.
+# No exact egg-custody claim; unrelated food and loot can freely change.
+# Occupied-hull samples are coalesced to ten seconds, with no world scans.
+- prefab: Karve,VikingShip,VikingShip_Ashlands
+  type: change, InUse 0
+  poke:
+  - self: true
+    pars: enigma•eggVoyage•empty
+  - self: true
+    pars: enigma•eggVoyage•depart
+- prefab: Karve,VikingShip,VikingShip_Ashlands
+  type: change, InUse 1
+  poke:
+  - self: true
+    pars: enigma•eggVoyage•arrive
+- prefab: Karve,VikingShip,VikingShip_Ashlands
+  type: poke, enigma•eggVoyage•observe
+  condition: <realtime> >= <long_enigma•eggVoyage•due> AND <int_enigma•eggVoyage•phase> != 0
+  poke:
+  - self: true
+    pars: enigma•eggVoyage•cooldown
+  - self: <ne_<int_enigma•eggVoyage•phase>_0>
+    pars: enigma•eggVoyage•validate
+  - self: <eq_<int_enigma•eggVoyage•phase>_1>
+    pars: enigma•eggVoyage•sample
+  - self: <eq_<int_enigma•eggVoyage•phase>_0>
+    pars: enigma•eggVoyage•depart
+- prefab: Karve,VikingShip,VikingShip_Ashlands
+  type: poke, enigma•eggVoyage•observe
+  condition: <realtime> >= <long_enigma•eggVoyage•due> AND <int_enigma•eggVoyage•phase> = 0 AND <int_InUse> = 0 AND <item_DragonEgg> > 0
+  data: enigma•eggVoyage•departure
+  injectData: true
+- prefab: Karve,VikingShip,VikingShip_Ashlands
+  type: poke, enigma•eggVoyage•observe
+  data: long, enigma•eggVoyage•due, <addlong_<realtime>_10>
+  injectData: true
+  condition: <realtime> >= <long_enigma•eggVoyage•due> AND <int_enigma•eggVoyage•phase> = 0
+  fallback: true
+- prefab: Karve,VikingShip,VikingShip_Ashlands
+  type: poke, enigma•eggVoyage•empty
+  condition: (<int_enigma•eggVoyage•phase> = 1 AND <item_DragonEgg> = 0) OR (<int_enigma•eggVoyage•phase> = 2 AND <int_enigma•eggVoyage•remaining> = 0)
+  data: int, enigma•eggVoyage•phase, 0
+  injectData: true
+- prefab: Karve,VikingShip,VikingShip_Ashlands
+  type: poke, enigma•eggVoyage•depart
+  condition: <int_enigma•eggVoyage•phase> = 0 AND <int_InUse> = 0 AND <item_DragonEgg> > 0
+  data: enigma•eggVoyage•departure
+  injectData: true
+- name: enigma•eggVoyage•departure
+  ints:
+  - enigma•eggVoyage•phase, 1
+  - enigma•eggVoyage•count, <item_DragonEgg>
+  - enigma•eggVoyage•remaining, 0
+  floats:
+  - enigma•eggVoyage•startX, <x>
+  - enigma•eggVoyage•startZ, <z>
+  - enigma•eggVoyage•lastX, <x>
+  - enigma•eggVoyage•lastZ, <z>
+  longs:
+  - enigma•eggVoyage•lastAt, <realtime>
+  - enigma•eggVoyage•due, <addlong_<realtime>_10>
+- prefab: Karve,VikingShip,VikingShip_Ashlands
+  type: poke, enigma•eggVoyage•validate
+  condition: (<int_enigma•eggVoyage•phase> = 1 AND NOT ((<realtime> <= <addlong_<long_enigma•eggVoyage•lastAt>_30> AND <distance_<x>,<z>,0_<float_enigma•eggVoyage•lastX>,<float_enigma•eggVoyage•lastZ>,0> <= <max_300_<mul_40_<max_0_<sublong_<realtime>_<long_enigma•eggVoyage•lastAt>>>>>) OR (NOT (<realtime> <= <addlong_<long_enigma•eggVoyage•lastAt>_30>) AND <distance_<x>,<z>,0_<float_enigma•eggVoyage•lastX>,<float_enigma•eggVoyage•lastZ>,0> <= 300))) OR (<int_enigma•eggVoyage•phase> = 2 AND <distance_<x>,<z>,0_<float_enigma•eggVoyage•arrivalX>,<float_enigma•eggVoyage•arrivalZ>,0> > 150)
+  data: int, enigma•eggVoyage•phase, 0
+  injectData: true
+- prefab: Karve,VikingShip,VikingShip_Ashlands
+  type: poke, enigma•eggVoyage•sample
+  condition: <int_enigma•eggVoyage•phase> = 1 AND <int_InUse> = 0
+  data: enigma•eggVoyage•sample
+  injectData: true
+- name: enigma•eggVoyage•sample
+  ints:
+  - enigma•eggVoyage•count, <min_<int_enigma•eggVoyage•count>_<item_DragonEgg>>
+  floats:
+  - enigma•eggVoyage•lastX, <x>
+  - enigma•eggVoyage•lastZ, <z>
+  longs:
+  - enigma•eggVoyage•lastAt, <realtime>
+  - enigma•eggVoyage•due, <addlong_<realtime>_10>
+- prefab: Karve,VikingShip,VikingShip_Ashlands
+  type: poke, enigma•eggVoyage•arrive
+  condition: <int_enigma•eggVoyage•phase> = 1 AND <int_enigma•eggVoyage•count> > 0 AND <distance_<x>,<z>,0_<float_enigma•eggVoyage•startX>,<float_enigma•eggVoyage•startZ>,0> > 2000 AND ((<realtime> <= <addlong_<long_enigma•eggVoyage•lastAt>_30> AND <distance_<x>,<z>,0_<float_enigma•eggVoyage•lastX>,<float_enigma•eggVoyage•lastZ>,0> <= <max_300_<mul_40_<max_0_<sublong_<realtime>_<long_enigma•eggVoyage•lastAt>>>>>) OR (NOT (<realtime> <= <addlong_<long_enigma•eggVoyage•lastAt>_30>) AND <distance_<x>,<z>,0_<float_enigma•eggVoyage•lastX>,<float_enigma•eggVoyage•lastZ>,0> <= 300))
+  data: enigma•eggVoyage•arrival
+  injectData: true
+- name: enigma•eggVoyage•arrival
+  ints:
+  - enigma•eggVoyage•phase, 2
+  - enigma•eggVoyage•remaining, <int_enigma•eggVoyage•count>
+  floats:
+  - enigma•eggVoyage•distance, <sqrt_<add_<pow_<sub_<x>_<float_enigma•eggVoyage•startX>>_2>_<pow_<sub_<z>_<float_enigma•eggVoyage•startZ>>_2>>>
+  - enigma•eggVoyage•arrivalX, <x>
+  - enigma•eggVoyage•arrivalZ, <z>
+- prefab: Karve,VikingShip,VikingShip_Ashlands
+  type: poke, enigma•eggVoyage•claim
+  condition: <int_enigma•eggVoyage•phase> = 2 AND <int_enigma•eggVoyage•remaining> > 0 AND <load_enigma•egg•paid•<par1>=0> = 1 AND 'world•<par6>' = 'world•<globalkey_enigma•world•id=unbound>' AND <min_<par4>_<float_enigma•eggVoyage•distance>>
+    > 2000 AND <add_<min_9990_<add_<floor_<div_<mul_999_<min_<par4>_<float_enigma•eggVoyage•distance>>>_2000>>_<floor_<div_<mul_999_<max_0_<sub_<min_<par4>_<float_enigma•eggVoyage•distance>>_2000>>>_1000>>>>_<mul_4995_<mul_<min_1_<max_0_<sub_1_<load_enigma•eggVoyage•first•<par6>•<par3>=0>>>>_<min_1_<floor_<div_<min_<par4>_<float_enigma•eggVoyage•distance>>_6000>>>>>>
+    > <par5> AND <distance_<x>,<z>,0_<float_enigma•eggVoyage•arrivalX>,<float_enigma•eggVoyage•arrivalZ>,0> <= 150
+  objects:
+  - prefab: Player
+    maxDistance: 150
+    maxHeight: 30
+    filters:
+    - long, playerID, <par3>
+  poke:
+  - target: <par2>
+    pars: enigma•eggVoyage•verifySeller4615, <zdo>, <par1>, <par3>, <sub_<add_<min_9990_<add_<floor_<div_<mul_999_<min_<par4>_<float_enigma•eggVoyage•distance>>>_2000>>_<floor_<div_<mul_999_<max_0_<sub_<min_<par4>_<float_enigma•eggVoyage•distance>>_2000>>>_1000>>>>_<mul_4995_<mul_<min_1_<max_0_<sub_1_<load_enigma•eggVoyage•first•<par6>•<par3>=0>>>>_<min_1_<floor_<div_<min_<par4>_<float_enigma•eggVoyage•distance>>_6000>>>>>>_<par5>>,
+      <par6>, <min_<par4>_<float_enigma•eggVoyage•distance>>
+- prefab: Player
+  type: poke, enigma•eggVoyage•verifySeller4615 * * * * * *
+  condition: '''identity•<long_playerID>'' = ''identity•<par3>'' AND <long_playerID> != 0 AND <load_enigma•egg•paid•<par2>=0> = 1 AND <par4> > 0 AND <par4> <= 14985 AND ''world•<par5>'' = ''world•<globalkey_enigma•world•id=unbound>'''
+  poke:
+  - target: <par1>
+    pars: enigma•eggVoyage•settle, <par2>, <zdo>, <par3>, <par4>, <par5>, <par6>
+- prefab: Karve,VikingShip,VikingShip_Ashlands
+  type: poke, enigma•eggVoyage•settle
+  condition: <int_enigma•eggVoyage•phase> = 2 AND <int_enigma•eggVoyage•remaining> > 0 AND <load_enigma•egg•paid•<par1>=0> = 1 AND <par4> > 0 AND <par4> <= 14985 AND 'world•<par5>' =
+    'world•<globalkey_enigma•world•id=unbound>'
+  exec: <save_enigma•egg•paid•<par1>_2>
+  poke:
+  - self: true
+    pars: enigma•eggVoyage•consume
+  - self: true
+    pars: enigma•eggVoyage•first, <par3>, <par5>, <par6>
+  - target: <par2>
+    pars: enigma•eggVoyage•pay, <par1>, <par3>, <par4>, <par5>
+- prefab: Karve,VikingShip,VikingShip_Ashlands
+  type: poke, enigma•eggVoyage•first
+  condition: <par3> >= 6000
+  exec: <save_enigma•eggVoyage•first•<par2>•<par1>_1>
+- prefab: Player
+  type: poke, enigma•eggVoyage•pay
+  condition: "'identity•<long_playerID>' = 'identity•<par2>' AND <load_enigma•egg•paid•<par1>=0> = 2 AND <par3> > 0 AND <par3> <= 14985 AND 'world•<par4>' = 'world•<globalkey_enigma•world•id=unbound>'"
+  exec: <save_enigma•egg•paid•<par1>_3>
+  spawn:
+  - prefab: Coins
+    data: enigma•eggVoyage•coins0
+    triggerRules: false
+    pos: -0.25,0,0.0
+  - prefab: Coins
+    condition: <par3> > 999
+    data: enigma•eggVoyage•coins1
+    triggerRules: false
+    pos: 0.0,0,0.0
+  - prefab: Coins
+    condition: <par3> > 1998
+    data: enigma•eggVoyage•coins2
+    triggerRules: false
+    pos: 0.25,0,0.0
+  - prefab: Coins
+    condition: <par3> > 2997
+    data: enigma•eggVoyage•coins3
+    triggerRules: false
+    pos: -0.25,0,0.15
+  - prefab: Coins
+    condition: <par3> > 3996
+    data: enigma•eggVoyage•coins4
+    triggerRules: false
+    pos: 0.0,0,0.15
+  - prefab: Coins
+    condition: <par3> > 4995
+    data: enigma•eggVoyage•coins5
+    triggerRules: false
+    pos: 0.25,0,0.15
+  - prefab: Coins
+    condition: <par3> > 5994
+    data: enigma•eggVoyage•coins6
+    triggerRules: false
+    pos: -0.25,0,0.3
+  - prefab: Coins
+    condition: <par3> > 6993
+    data: enigma•eggVoyage•coins7
+    triggerRules: false
+    pos: 0.0,0,0.3
+  - prefab: Coins
+    condition: <par3> > 7992
+    data: enigma•eggVoyage•coins8
+    triggerRules: false
+    pos: 0.25,0,0.3
+  - prefab: Coins
+    condition: <par3> > 8991
+    data: enigma•eggVoyage•coins9
+    triggerRules: false
+    pos: -0.25,0,0.44999999999999996
+  - prefab: Coins
+    condition: <par3> > 9990
+    data: enigma•eggVoyage•coins10
+    triggerRules: false
+    pos: 0.0,0,0.44999999999999996
+  - prefab: Coins
+    condition: <par3> > 10989
+    data: enigma•eggVoyage•coins11
+    triggerRules: false
+    pos: 0.25,0,0.44999999999999996
+  - prefab: Coins
+    condition: <par3> > 11988
+    data: enigma•eggVoyage•coins12
+    triggerRules: false
+    pos: -0.25,0,0.6
+  - prefab: Coins
+    condition: <par3> > 12987
+    data: enigma•eggVoyage•coins13
+    triggerRules: false
+    pos: 0.0,0,0.6
+  - prefab: Coins
+    condition: <par3> > 13986
+    data: enigma•eggVoyage•coins14
+    triggerRules: false
+    pos: 0.25,0,0.6
+  - prefab: sfx_coins_placed
+    triggerRules: false
+  objectRpc:
+  - name: Message
+    '1': enum_message, 2
+    '2': "string, <color=white><enigmaHudIII.enigmaText.EggVoyage.Bonus></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    '3': int, 0
+- name: enigma•eggVoyage•coins0
+  ints:
+  - stack, <min_999_<sub_<par3>_0>>
+- name: enigma•eggVoyage•coins1
+  ints:
+  - stack, <min_999_<sub_<par3>_999>>
+- name: enigma•eggVoyage•coins2
+  ints:
+  - stack, <min_999_<sub_<par3>_1998>>
+- name: enigma•eggVoyage•coins3
+  ints:
+  - stack, <min_999_<sub_<par3>_2997>>
+- name: enigma•eggVoyage•coins4
+  ints:
+  - stack, <min_999_<sub_<par3>_3996>>
+- name: enigma•eggVoyage•coins5
+  ints:
+  - stack, <min_999_<sub_<par3>_4995>>
+- name: enigma•eggVoyage•coins6
+  ints:
+  - stack, <min_999_<sub_<par3>_5994>>
+- name: enigma•eggVoyage•coins7
+  ints:
+  - stack, <min_999_<sub_<par3>_6993>>
+- name: enigma•eggVoyage•coins8
+  ints:
+  - stack, <min_999_<sub_<par3>_7992>>
+- name: enigma•eggVoyage•coins9
+  ints:
+  - stack, <min_999_<sub_<par3>_8991>>
+- name: enigma•eggVoyage•coins10
+  ints:
+  - stack, <min_999_<sub_<par3>_9990>>
+- name: enigma•eggVoyage•coins11
+  ints:
+  - stack, <min_999_<sub_<par3>_10989>>
+- name: enigma•eggVoyage•coins12
+  ints:
+  - stack, <min_999_<sub_<par3>_11988>>
+- name: enigma•eggVoyage•coins13
+  ints:
+  - stack, <min_999_<sub_<par3>_12987>>
+- name: enigma•eggVoyage•coins14
+  ints:
+  - stack, <min_999_<sub_<par3>_13986>>
+- prefab: Karve,VikingShip,VikingShip_Ashlands
+  type: poke, enigma•eggVoyage•cooldown
+  data: long, enigma•eggVoyage•due, <addlong_<realtime>_10>
+  injectData: true
+- prefab: Karve,VikingShip,VikingShip_Ashlands
+  type: poke, enigma•eggVoyage•consume
+  data: int, enigma•eggVoyage•remaining, <sub_<int_enigma•eggVoyage•remaining>_1>
+  injectData: true

@@ -1,0 +1,321 @@
+# Fins: native Karve/longship, completed Tune/Knarr/Barden, and earned Fishing Raft.
+# Hunt starts 70 m off the hull, beyond immediate Stormguard reach; normal defense stays active.
+# This is an interception window, not immunity once prey approaches the boat.
+# Both the native parent connection and the occupied helm ID must agree again before birth.
+- prefab: Player
+  type: say, trinket sea hunt
+  biomes: Ocean
+  minAltitude: -3
+  maxAltitude: 5
+  maxTerrainHeight: 20
+  filter: hasFinsofDestiny
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0>
+    = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '') AND ('<trim_<par>>' = 'trinket sea hunt') AND
+    ('<connected>' != '0:0') AND (<realtime> >= <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>•trinket•sea=0>>)
+  objects:
+  - prefab: Karve,VikingShip,VikingShip_Ashlands,Raft
+    filter: long, user, <cid>
+    bannedFilters:
+    - isStartingKarve
+    - int, isDvergrTradership, 1
+    maxDistance: 28
+    maxHeight: 12
+  poke:
+  - target: <connected>
+    pars: enigma•trinket•seaProbe, <cid>, <zdo>
+- prefab: Player
+  type: say, trinket sea hunt
+  filter: hasFinsofDestiny
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0>
+    = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('<trim_<par>>' = 'trinket sea hunt') AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>'
+    != '') AND (<realtime> < <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>•trinket•sea=0>>)
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: 'string, Hunt cooldown: <sublong_<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>•trinket•sea=0>>_<realtime>>s.'
+    3: int, 0
+- prefab: Player
+  type: say, trinket sea hunt
+  filter: hasFinsofDestiny
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0>
+    = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('<trim_<par>>' = 'trinket sea hunt')
+  fallback: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Take an eligible boat’s helm offshore.
+    3: int, 0
+- prefab: Karve,VikingShip,VikingShip_Ashlands,Raft
+  type: poke, enigma•trinket•seaProbe
+  biomes: Ocean
+  minAltitude: -3
+  maxAltitude: 5
+  maxTerrainHeight: 20
+  bannedFilters:
+  - isStartingKarve
+  - int, isDvergrTradership, 1
+  condition: ((('<prefab>' = 'Karve' OR '<prefab>' = 'VikingShip') AND <int_enigma•boat•reward=0> = 0 AND <int_e21boatPhase=0> = 0 AND '<string_ShipControlls.m_hoverText>' != '<enigmaText.Display281.Tune.b7b8644874d3>' AND '<string_ShipControlls.m_hoverText>' != '<enigmaText.Display281.Knarr.47f5e004ef9c>') OR (<int_e21boatPhase=0> = 2 AND (('<prefab>' = 'Karve' AND <int_enigma•boat•reward=0> = 1) OR ('<prefab>' = 'VikingShip' AND <int_enigma•boat•reward=0> = 2) OR ('<prefab>' = 'VikingShip_Ashlands' AND <int_enigma•boat•reward=0> = 3))) OR ('<prefab>' = 'Raft' AND <int_fishmongerFishingRaft=0> = 1 AND <int_e21raftPhase=0> = 2)) AND (('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '') AND ('pilot•<long_user=0>' = 'pilot•<par1>') AND (<long_user=0> !=
+    0)) AND (<realtime> >= <long_ewp_enigma•trinket•seaAttemptUntil=0>) AND (<realtime> >= <long_ewp_enigma•trinket•seaQuietUntil=0>)
+  objects:
+  - prefab: Player
+    filters:
+    - hasFinsofDestiny
+    - long, playerID, <par1>
+    bannedFilters:
+    - int, dead, 1
+    - long, playerID, 0
+    maxDistance: 28
+    maxHeight: 12
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: WearNTear,PrivateArea
+    maxDistance: 20
+    maxHeight: 8
+  - prefab: Serpent,BonemawSerpent
+    maxDistance: 80
+    maxHeight: 12
+  - prefab: FireFlies
+    filter: int, enigma•trinket•seaProbe, 1
+    maxDistance: 80
+    maxHeight: 12
+  data: long, ewp_enigma•trinket•seaAttemptUntil, <addlong_<realtime>_6>
+  injectData: true
+  spawn:
+  - prefab: FireFlies
+    data: enigma•trinket•seaProbe
+    triggerRules: true
+    removeDelay: 6
+    pos: 70,0,0
+- prefab: Karve,VikingShip,VikingShip_Ashlands,Raft
+  type: poke, enigma•trinket•seaProbe
+  bannedFilters:
+  - isStartingKarve
+  - int, isDvergrTradership, 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '') AND ('pilot•<long_user=0>' = 'pilot•<par1>') AND (<long_user=0> != 0)
+  objects:
+  - prefab: Player
+    filters:
+    - hasFinsofDestiny
+    - long, playerID, <par1>
+    bannedFilters:
+    - int, dead, 1
+    - long, playerID, 0
+    maxDistance: 28
+    maxHeight: 12
+  fallback: true
+  poke:
+  - target: <par2>
+    pars: enigma•trinket•seaUnavailable, <par1>, <zdo>
+- prefab: FireFlies
+  type: create
+  biomes: Ocean
+  minAltitude: -3
+  maxAltitude: 5
+  maxTerrainHeight: 20
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Mistile
+    filter: int, e21boatDefender, 1
+    maxDistance: 85
+    maxHeight: 30
+  - prefab: Karve,VikingShip,VikingShip_Ashlands
+    filter: int, e21boatPhase, 2
+    maxDistance: 65
+    maxHeight: 30
+  - prefab: WearNTear,PrivateArea
+    maxDistance: 20
+    maxHeight: 8
+  - prefab: Serpent,BonemawSerpent
+    maxDistance: 80
+    maxHeight: 12
+  condition: "(<int_enigma•trinket•seaProbe> = 1) AND (('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '') AND (<realtime> >= <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<string_ewp_enigma•trinket•seaCid>•trinket•sea=0>>))"
+  spawn:
+  - prefab: sfx_serpent_alerted
+    triggerRules: false
+  poke:
+  - target: <string_ewp_enigma•trinket•seaActor>
+    pars: enigma•trinket•seaWarn, <string_ewp_enigma•trinket•seaCid>, <string_ewp_enigma•trinket•seaHull>
+  - self: true
+    pars: enigma•trinket•seaDue
+    delay: 1.5
+- prefab: Player
+  type: poke, enigma•trinket•seaWarn
+  filter: hasFinsofDestiny
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner>
+    != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('cid•<cid>' = 'cid•<par1>') AND ('<connected>' = '<par2>')
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, Center
+    2: string, <color=white>Stay at the helm until the serpent appears.</color><enigma•commandHud•upper>
+    3: int, 0
+  spawn:
+  - prefab: vfx_Place_bed
+  - prefab: sfx_haldor_yea
+- prefab: Player
+  type: poke, enigma•trinket•seaUnavailable
+  filter: hasFinsofDestiny
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0>
+    = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('cid•<cid>' = 'cid•<par1>') AND ('<connected>' = '<par2>')
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Use an eligible boat in clear water.
+    3: int, 0
+- prefab: FireFlies
+  type: poke, enigma•trinket•seaDue
+  biomes: Ocean
+  minAltitude: -3
+  maxAltitude: 5
+  maxTerrainHeight: 20
+  filter: int, enigma•trinket•seaProbe, 1
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Mistile
+    filter: int, e21boatDefender, 1
+    maxDistance: 85
+    maxHeight: 30
+  - prefab: Karve,VikingShip,VikingShip_Ashlands
+    filter: int, e21boatPhase, 2
+    maxDistance: 65
+    maxHeight: 30
+  - prefab: WearNTear,PrivateArea
+    maxDistance: 20
+    maxHeight: 8
+  - prefab: Serpent,BonemawSerpent
+    maxDistance: 80
+    maxHeight: 12
+  condition: ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '') AND (<realtime> >= <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<string_ewp_enigma•trinket•seaCid>•trinket•sea=0>>)
+  poke:
+  - target: <string_ewp_enigma•trinket•seaHull>
+    pars: enigma•trinket•seaCheckHelm, <string_ewp_enigma•trinket•seaCid>, <zdo>, <string_ewp_enigma•trinket•seaActor>
+- prefab: Karve,VikingShip,VikingShip_Ashlands,Raft
+  type: poke, enigma•trinket•seaCheckHelm
+  biomes: Ocean
+  minAltitude: -3
+  maxAltitude: 5
+  maxTerrainHeight: 20
+  bannedFilters:
+  - isStartingKarve
+  - int, isDvergrTradership, 1
+  condition: ((('<prefab>' = 'Karve' OR '<prefab>' = 'VikingShip') AND <int_enigma•boat•reward=0> = 0 AND <int_e21boatPhase=0> = 0 AND '<string_ShipControlls.m_hoverText>' != '<enigmaText.Display281.Tune.b7b8644874d3>' AND '<string_ShipControlls.m_hoverText>' != '<enigmaText.Display281.Knarr.47f5e004ef9c>') OR (<int_e21boatPhase=0> = 2 AND (('<prefab>' = 'Karve' AND <int_enigma•boat•reward=0> = 1) OR ('<prefab>' = 'VikingShip' AND <int_enigma•boat•reward=0> = 2) OR ('<prefab>' = 'VikingShip_Ashlands' AND <int_enigma•boat•reward=0> = 3))) OR ('<prefab>' = 'Raft' AND <int_fishmongerFishingRaft=0> = 1 AND <int_e21raftPhase=0> = 2)) AND (('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '') AND ('pilot•<long_user=0>' = 'pilot•<par1>') AND (<long_user=0> !=
+    0)) AND (<realtime> >= <long_ewp_enigma•trinket•seaQuietUntil=0>)
+  objects:
+  - prefab: Player
+    filters:
+    - hasFinsofDestiny
+    - long, playerID, <par1>
+    bannedFilters:
+    - int, dead, 1
+    - long, playerID, 0
+    maxDistance: 28
+    maxHeight: 12
+  - prefab: FireFlies
+    minDistance: 65
+    maxDistance: 85
+    maxHeight: 10
+    filters:
+    - int, enigma•trinket•seaProbe, 1
+    - string, ewp_enigma•trinket•seaHull, <zdo>
+  poke:
+  - target: <par3>
+    pars: enigma•trinket•seaCheckWearer, <par1>, <par2>, <zdo>
+# If the hull moves out of its landing window, the original pilot still gets a result.
+- prefab: Karve,VikingShip,VikingShip_Ashlands,Raft
+  type: poke, enigma•trinket•seaCheckHelm
+  fallback: true
+  condition: >-
+    '<par1>' != '' AND '<par1>' != '0' AND '<par2>' != '' AND '<par2>' != '0:0'
+    AND '<par3>' != '' AND '<par3>' != '0:0'
+  poke:
+  - target: <par3>
+    pars: enigma•trinket•seaInterrupted4205, <par1>, <zdo>
+- prefab: Player
+  type: poke, enigma•trinket•seaCheckWearer
+  filter: hasFinsofDestiny
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0>
+    = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('cid•<cid>' = 'cid•<par1>') AND ('<connected>' = '<par3>')
+  poke:
+  - target: <par2>
+    pars: enigma•trinket•seaLaunch, <cid>, <zdo>, <connected>
+- prefab: FireFlies
+  type: poke, enigma•trinket•seaLaunch
+  biomes: Ocean
+  minAltitude: -3
+  maxAltitude: 5
+  maxTerrainHeight: 20
+  filter: int, enigma•trinket•seaProbe, 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '') AND (<realtime> >= <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<string_ewp_enigma•trinket•seaCid>•trinket•sea=0>>)
+    AND ('cid•<par1>' = 'cid•<string_ewp_enigma•trinket•seaCid>') AND ('<par3>' = '<string_ewp_enigma•trinket•seaHull>') AND ('<par2>' = '<string_ewp_enigma•trinket•seaActor>')
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Mistile
+    filter: int, e21boatDefender, 1
+    maxDistance: 85
+    maxHeight: 30
+  - prefab: Karve,VikingShip,VikingShip_Ashlands
+    filter: int, e21boatPhase, 2
+    maxDistance: 65
+    maxHeight: 30
+  - prefab: WearNTear,PrivateArea
+    maxDistance: 20
+    maxHeight: 8
+  - prefab: Serpent,BonemawSerpent
+    maxDistance: 80
+    maxHeight: 12
+  exec: <save_<globalkey_enigma•world•id=unbound>•<string_ewp_enigma•trinket•seaCid>•trinket•sea_<addlong_<realtime>_720>>
+  spawn:
+  - prefab: Serpent
+    data: enigma•trinket•seaSerpent
+    triggerRules: false
+  poke:
+  - target: <string_ewp_enigma•trinket•seaHull>
+    pars: enigma•trinket•seaQuiet, <string_ewp_enigma•trinket•seaCid>
+  remove: true
+  triggerRules: false
+- prefab: Karve,VikingShip,VikingShip_Ashlands,Raft
+  type: poke, enigma•trinket•seaQuiet
+  bannedFilters:
+  - isStartingKarve
+  - int, isDvergrTradership, 1
+  condition: ((('<prefab>' = 'Karve' OR '<prefab>' = 'VikingShip') AND <int_enigma•boat•reward=0> = 0 AND <int_e21boatPhase=0> = 0 AND '<string_ShipControlls.m_hoverText>' != '<enigmaText.Display281.Tune.b7b8644874d3>' AND '<string_ShipControlls.m_hoverText>' != '<enigmaText.Display281.Knarr.47f5e004ef9c>') OR (<int_e21boatPhase=0> = 2 AND (('<prefab>' = 'Karve' AND <int_enigma•boat•reward=0> = 1) OR ('<prefab>' = 'VikingShip' AND <int_enigma•boat•reward=0> = 2) OR ('<prefab>' = 'VikingShip_Ashlands' AND <int_enigma•boat•reward=0> = 3))) OR ('<prefab>' = 'Raft' AND <int_fishmongerFishingRaft=0> = 1 AND <int_e21raftPhase=0> = 2)) AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '') AND ('pilot•<long_user=0>' = 'pilot•<par1>') AND (<long_user=0> != 0)
+  data: long, ewp_enigma•trinket•seaQuietUntil, <addlong_<realtime>_720>
+  injectData: true
+
+# Failed birth-site admission is visible; the finite probe still expires without a hunt.
+- prefab: FireFlies
+  type: create
+  filter: int, enigma•trinket•seaProbe, 1
+  fallback: true
+  poke:
+  - target: <string_ewp_enigma•trinket•seaActor>
+    pars: enigma•trinket•seaUnavailable, <string_ewp_enigma•trinket•seaCid>, <string_ewp_enigma•trinket•seaHull>
+
+
+# Exact delayed hunt callbacks can fail after the warning. Only direct the
+# explanation to the original pilot if they are still on the same hull.
+- prefab: FireFlies
+  types:
+  - poke, enigma•trinket•seaDue
+  - poke, enigma•trinket•seaLaunch
+  filter: int, enigma•trinket•seaProbe, 1
+  fallback: true
+  poke:
+  - target: <string_ewp_enigma•trinket•seaActor>
+    pars: enigma•trinket•seaInterrupted4205, <string_ewp_enigma•trinket•seaCid>, <string_ewp_enigma•trinket•seaHull>
+- prefab: Player
+  type: poke, enigma•trinket•seaInterrupted4205
+  condition: >-
+    ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'))
+    AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'
+    AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0
+    AND 'cid•<cid>' = 'cid•<par1>' AND '<par2>' != '0:0' AND '<connected>' = '<par2>'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, TopLeft
+    2: string, The hunting spot is no longer clear.
+    3: int, 0

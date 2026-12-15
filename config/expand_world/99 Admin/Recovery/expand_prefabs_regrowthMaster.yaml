@@ -1,0 +1,311 @@
+# New native vegetation gets one clearance pass. Nearby player builds protect their trees.
+- prefab: AshlandsTree6_big
+  type: create
+  maxDistance: 2400
+  biomes: BlackForest
+  poke:
+  - self: true
+    pars: waitForOtherTrees
+    delay: 5
+- prefab: TreeBase
+  type: poke, waitForOtherTrees
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 15
+  poke:
+  - prefab: TreeBase
+    maxDistance: 6
+    pars: destroyTreeFromTree
+- prefab: TreeBase
+  type: poke, destroyTreeFromTree
+  remove: true
+  condition: <long_creator=0> = 0 AND <int_enigma•harden•protected=0> != 1
+  bannedObjects:
+  - prefab: Piece
+    bannedFilter: long, creator, 0
+    maxDistance: 16
+    maxHeight: 20
+- prefab: Pinetree_01,FirTree,FirTree_small,BlueberryBush,shrub_2,stubbe,Beech1,Beech_small1,Beech_small2,Oak1,Birch1,Birch2,Birch1_aut,Birch2_aut,Bush02_en,CloudberryBush,FirTree_small_dead,SwampTree1,Bush01,Bush01_heath,shrub_2_heath,RaspberryBush,YggaShoot_small1,YggaShoot3,YggaShoot2,YggaShoot1,AshlandsTree1,AshlandsTree3,AshlandsTree6,AshlandsBush1,UnstableLavaRock,AshlandsBranch3,AshlandsBranch2,AshlandsBranch1
+  type: create
+  objectsLimit: 1
+  objects:
+  - prefab: Skull1
+    maxDistance: 3
+    filters:
+    - enigma•recall•vegetationProtection89
+    - enigma•recall•vegetationProtection89•persistent
+    filterLimit: 1
+  - prefab: Player_tombstone
+    maxDistance: 3
+  bannedObjects:
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    filter: isEnigmaPathSpine
+    maxDistance: 8
+  remove: true
+- prefab: rock3_mountain,rock4_coast,rock4_forest,rock4_copper
+  type: create
+  biomes: BlackForest,Meadows
+  poke:
+  - prefab: FirTree,Pinetree_01,FirTree_small
+    maxDistance: 12
+    maxHeight: 32
+    pars: clearTreesRock
+    delay: 2
+  maxY: 3000
+- prefab: FirTree,Pinetree_01,FirTree_small
+  type: poke, clearTreesRock
+  remove: true
+  condition: <long_creator=0> = 0 AND <int_enigma•harden•protected=0> != 1
+  bannedObjects:
+  - prefab: Piece
+    bannedFilter: long, creator, 0
+    maxDistance: 16
+    maxHeight: 20
+- prefab: FirTree_Stub,FirTree_Snow_Stub,FirTree_Big_plantable_Stub,BirchStub,Beech_Stub,OakStub,Pinetree_01_Stub,SwampTree1_Stub,AshlandsTreeStump1,AshlandsTreeStump2,AshlandsTreeStump3,ShootStump
+  type: create
+  bannedFilter: int, enigma•vegetation•naturalStump, 1
+  condition: <int_enigma•harden•protected> != 1
+  remove: true
+  removeDelay: 20
+  clientRpc:
+  - name: RPC_DamageText
+    target: all
+    packaged: true
+    1: enum_damagetext, 0
+    2: vec, <x>,<z>,<add_0.5_<y>>
+    3: string, <enigmaText.RegrowthMaster.Unstumped>
+    4: bool, false
+    delay: 21.7
+- prefab: Greydwarf,Greydwarf_Elite,Greydwarf_Shaman,Greyling
+  type: poke, e6•slayer•wispCheck
+  bannedFilters:
+  - isTamed
+  - int, arena•entity, 1
+  objects:
+  - prefab: piece_groundtorch_mist
+    maxDistance: 40
+  remove: true
+  removeDelay: 0.2
+  triggerRules: false
+  spawn:
+  - prefab: fx_greenroots_projectile_hit
+  - prefab: fx_RootAshlands
+    data: notPersistant
+  - prefab: sfx_bush_hit
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 40
+    maxHeight: 8
+    filters:
+    - int, ewp_enigma•slayer6•wispShield, 1
+    - int, dead, 0
+    - long, ewp_enigma•slayer6•wispCheckedAt, <sublong_<realtime>_2>;<realtime>
+  bannedObjectsLimit: 1;0
+  condition: '''<prefab>'' != ''Greyling'''
+  poke:
+  - self: true
+    pars: enigma•creatureBirth24•depart, 0.2, 0
+  - prefab: Player
+    position: <x>,<z>,<add_0.5_<y>>
+    maxDistance: 96
+    maxHeight: 96
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_0.5_<y>>, nearby, <enigmaText.RegrowthMaster.RemovedByWispTorchWithin40m>'
+    delay: 1.4
+- prefab: Greyling
+  type: poke, e6•slayer•wispCheck
+  bannedFilters:
+  - isTamed
+  - int, arena•entity, 1
+  objects:
+  - prefab: piece_groundtorch_mist
+    maxDistance: 40
+  remove: true
+  removeDelay: 0.2
+  triggerRules: false
+  spawn:
+  - prefab: fx_greenroots_projectile_hit
+  - prefab: fx_RootAshlands
+    data: notPersistant
+  - prefab: sfx_bush_hit
+  poke:
+  - self: true
+    pars: enigma•creatureBirth24•depart, 0.2, 0
+  - prefab: Player
+    position: <x>,<z>,<add_0.5_<y>>
+    maxDistance: 96
+    maxHeight: 96
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_0.5_<y>>, nearby, <enigmaText.RegrowthMaster.RemovedByWispTorchWithin40m>'
+    delay: 1.4
+- prefab: Pinetree_01,FirTree,FirTree_small,BlueberryBush,shrub_2,stubbe,Beech1,Beech_small1,Beech_small2,Oak1,Birch1,Birch2,Birch1_aut,Birch2_aut,Bush02_en,CloudberryBush,FirTree_small_dead,SwampTree1,Bush01,Bush01_heath,shrub_2_heath,RaspberryBush,YggaShoot_small1,YggaShoot3,YggaShoot2,YggaShoot1,AshlandsTree1,AshlandsTree3,AshlandsTree6,AshlandsBush1,UnstableLavaRock,AshlandsBranch3,AshlandsBranch2,AshlandsBranch1
+  type: destroy
+  bannedFilters:
+  - int, enigma•oceanForest•tree, 1
+  chance: 0.48
+  spawn:
+  - prefab: Flies
+    data: regrowthDataHolder
+    pos: <randi_-15_15>,<randi_-15_15>,0
+    snap: true
+    delay: <veryShortRandomizedDelays>
+    triggerRules: true
+  - prefab: Flies
+    data: regrowthDataHolderSecond
+    pos: <randi_-15_15>,<randi_-15_15>,0
+    snap: true
+    delay: <veryShortRandomizedDelays>
+    triggerRules: true
+  clientRpc:
+  - name: RPC_DamageText
+    delay: 1.4
+    target: all
+    packaged: true
+    1: enum_damagetext, 0
+    2: vec, <x>,<z>,<add_1.5_<y>>
+    3: string, <enigmaText.RegrowthMaster.Symbol>
+    4: bool, false
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+- prefab: BlueberryBush,shrub_2,stubbe,Beech1,Beech_small1,Beech_small2,Oak1,Birch1,Birch2,Birch1_aut,Birch2_aut,Bush01,Bush01_heath,shrub_2_heath,RaspberryBush
+  type: destroy
+  biomes: Meadows
+  bannedFilters:
+  - int, enigma•oceanForest•tree, 1
+  chance: 0.1
+  spawn:
+  - prefab: Flies
+    data: birchRegrowthDataHolder
+    pos: <randi_-15_15>,<randi_-15_15>,0
+    snap: true
+    delay: <veryShortRandomizedDelays>
+    triggerRules: true
+  clientRpc:
+  - name: RPC_DamageText
+    delay: 1.4
+    target: all
+    packaged: true
+    1: enum_damagetext, 0
+    2: vec, <x>,<add_0.4_<z>>,<add_1.5_<y>>
+    3: string, <enigmaText.RegrowthMaster.Symbol>
+    4: bool, false
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+- prefab: silvervein,rock4_copper,giant_skull,giant_brain
+  type: destroy
+  maxY: 1000
+  bannedFilters:
+  - isEnigmaPathCaveVeg
+  - int, floatingEndPointVegetation, 1
+  objects:
+  - prefab: Player
+    maxDistance: 100
+    maxHeight: 100
+  spawn:
+  - prefab: Flies
+    data: regrowthDataHolderMetals
+    triggerRules: true
+  clientRpc:
+  - name: RPC_DamageText
+    delay: 1.4
+    target: all
+    packaged: true
+    1: enum_damagetext, 0
+    2: vec, <x>,<z>,<add_1.5_<y>>
+    3: string, <enigmaText.RegrowthMaster.Symbol>
+    4: bool, false
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+- prefab: MineRock_Tin,MineRock_Obsidian,rock4_coast,rock4_heath,giant_helmet1,giant_helmet2,giant_sword1,giant_sword2,giant_ribs,giant_arm,HeathRockPillar,rock2_heath,rock3_mountain,rock1_mountain,rock2_mountain,Rock_4,RockFinger,mudpile_beacon,Rock_4_plains,Rock_3,rock4_forest,cliff_mistlands1,cliff_mistlands2,rock_mistlands1,cliff_ashlands2,cliff_ashlands3_Arch_1,cliff_ashlands5,cliff_ashlands6,cliff_ashlands4,Ashlands_rock2,Ashlands_ArchRoofDamaged,Ashlands_Pillar4,Ashlands_Ruins_Wall_Windows_Broken_4x6
+  type: destroy
+  maxY: 1000
+  objects:
+  - prefab: Player
+    maxDistance: 100
+    maxHeight: 100
+  bannedObjects:
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 60
+    maxHeight: 30
+    filter: isEnigmaPathSpine
+  bannedLocations: MountainCave02,MorgenHole1,MorgenHole2,MorgenHole3,MorgenHole1:Extras,MorgenHole2:Extras,MorgenHole3:Extras,CharredRuins1,CharredRuins1:Mountain,CharredRuins1:Swamp,CharredRuins1:BlackForest
+  bannedLocationDistance: 15
+  bannedFilters:
+  - int, enigma•worldDesign67•proxyEdgeRock, 1
+  - isEnigmaPathCaveVeg
+  - int, floatingEndPointVegetation, 1
+  spawn:
+  - prefab: Flies
+    data: regrowthDataHolderRocks
+    triggerRules: true
+  clientRpc:
+  - name: RPC_DamageText
+    delay: 1.4
+    target: all
+    packaged: true
+    1: enum_damagetext, 0
+    2: vec, <x>,<z>,<add_1.5_<y>>
+    3: string, <enigmaText.RegrowthMaster.Symbol>
+    4: bool, false
+  locationDistance: 15
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+- prefab: Beech_Sapling,Birch_Sapling,FirTree_Sapling,Oak_Sapling,PineTree_Sapling,Pinetree_01,FirTree,FirTree_small,BlueberryBush,shrub_2,stubbe,Beech1,Beech_small1,Beech_small2,Oak1,Birch1,Birch2,Birch1_aut,Birch2_aut,Bush02_en,CloudberryBush,FirTree_small_dead,Bush01,Bush01_heath,shrub_2_heath,RaspberryBush,YggaShoot_small1,YggaShoot3,YggaShoot2,YggaShoot1,AshlandsTree1,AshlandsBush1
+  type: create
+  maxY: 30
+  # Keep shoreline scenery authored by world generation; planted objects still use the waterline rule.
+  condition: '<int_enigma•vegetation•nativeShoreScenery=0> != 1'
+  bannedObjectsLimit: 1;0
+  bannedObjects:
+  - prefab: Skull1
+    maxDistance: 3
+    filterLimit: 1
+    filters:
+    - enigma•recall•vegetationProtection89
+    - enigma•recall•vegetationProtection89•persistent
+  - prefab: Player_tombstone
+    maxDistance: 3
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    filter: isEnigmaPathSpine
+    maxDistance: 8
+  remove: true
+  removeDelay: 0.3
+  triggerRules: false
+  poke:
+  - prefab: Player
+    position: <x>,<z>,<add_0.5_<y>>
+    maxDistance: 96
+    maxHeight: 96
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_0.5_<y>>, nearby, <enigmaText.RegrowthMaster.TooCloseToWaterline>'
+    delay: 1.4
+- prefab: SwampTree1
+  type: create
+  maxY: 25
+  bannedObjectsLimit: 1;0
+  bannedObjects:
+  - prefab: Skull1
+    maxDistance: 3
+    filterLimit: 1
+    filters:
+    - enigma•recall•vegetationProtection89
+    - enigma•recall•vegetationProtection89•persistent
+  - prefab: Player_tombstone
+    maxDistance: 3
+  remove: true
+  removeDelay: 0.3
+  triggerRules: false
+  poke:
+  - prefab: Player
+    position: <x>,<z>,<add_0.5_<y>>
+    maxDistance: 96
+    maxHeight: 96
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_0.5_<y>>, nearby, <enigmaText.RegrowthMaster.TooCloseToWaterline>'
+    delay: 1.4
+- type: globalkey, regrowth
+  remove: false
+- type: globalkey, regrowth
+  remove: true
+  commands:
+  - wait 1000; s            <enigmaText.Delayed285.RegrowthMaster.RegrowthIsNowDisabled.d67b30eaba>
+- prefab: giant_skull
+  type: create
+  chance: 0.7
+  bannedLocations: Mistlands_Giant1,Mistlands_Giant2,Mistlands_Giant1:BlackForest
+  bannedLocationDistance: 20
+  spawn:
+  - prefab: giant_brain
+  locationDistance: 20

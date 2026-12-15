@@ -1,0 +1,308 @@
+- prefab: ItemDrop
+  excludePrefab: HildirKey_*,Upgrader*,Spear*,Wishbone
+  type: create
+  filters:
+  - enigma•itemService•sourceFree
+  - int, pickedUp, 1
+  - int, stack, 1;2147483647
+  bannedFilters:
+  - int, notDepositable, 1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <int_enigma•pack348•outputHold=0> = 0 AND ''<string_enigma•pack348•output>'' = '''''
+  data: enigma•pack356•freshPile
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•pack356•toss
+    delay: 0.2
+  - self: true
+    pars: enigma•pack356•toss
+    delay: 1
+  - self: true
+    pars: enigma•pack356•toss
+    delay: 2.5
+  separate: true
+- prefab: ItemDrop
+  type: poke, enigma•pack356•toss
+  condition: <long_enigma•pack356•until=0> >= <realtime> AND <int_pickedUp=0> = 1 AND 'actor•<string_enigma•pack356•player>' != 'actor•<string_enigma•pack356•cid>'
+  filter: enigma•itemService•sourceFree
+  poke:
+  - prefab: Lox
+    filters:
+    - int, packLoxen, 1
+    - int, dead, 0
+    maxDistance: 7
+    maxHeight: 6
+    limit: 2
+    pars: enigma•pack3603•inspectIfSingle, <string_enigma•pack356•player>, <string_enigma•pack356•cid>, <pos>, <zdo>, <pokecount_1=0>
+
+- prefab: fx_lox_pet
+  type: create
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND <owner> != 0 AND ''peer•<left_<zdo>_<search_:_<zdo>>>'' = ''peer•<owner>'''
+  poke:
+  - prefab: Player
+    filters:
+    - long, playerID, <cid>
+    maxDistance: 12
+    maxHeight: 12
+    limit: 2
+    pars: enigma•pack3603•petActorIfSingle, <zdo>, <cid>, <owner>, <pokecount_1=0>
+    delay: 0.01
+  separate: true
+
+- prefab: Player
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND '<pid>' != '' AND (('<pchar>' = '<zdo>') OR
+    ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND '<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND 'cid•<cid>' = 'cid•<par2>' AND 'peer•<owner>' = 'peer•<par3>'
+  poke:
+  - target: <par1>
+    pars: enigma•pack356•petVerified, <zdo>, <cid>, <pos>, <int_$crouching=0>
+  types:
+  - poke, enigma•pack356•petActor
+  - poke, enigma•pack3603•petActorIfSingle * * * 1
+
+- prefab: fx_lox_pet
+  type: poke, enigma•pack356•petVerified
+  condition: '''<par1>'' != '''''
+  poke:
+  - prefab: Lox
+    maxDistance: 0.25
+    maxHeight: 0.25
+    limit: 2
+    pars: enigma•pack3603•petIfSingle, <par1>, <par2>, <par3>, <zdo>, <par4>, <pokecount_1=0>
+
+- prefab: Lox
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <float_health=<float_max_health=<float_Humanoid.m_health=0>>>
+    > 0 AND <int_dead=0> = 0 AND <long_user=0> = 0 AND <distance_<pos>_<par3>=999999> <= 12 AND <load_enigma•pack356•pet•<par4>=0> = 0'
+  filter: int, packLoxen, 1
+  exec: <save_enigma•pack356•pet•<par4>_1>
+  poke:
+  - self: true
+    pars: enigma•pack356•petDispatch, <par1>, <par2>, <par3>, <par4>, <par5>
+    delay: 0.01
+  types:
+  - poke, enigma•pack356•pet
+  - poke, enigma•pack3603•petIfSingle * * * * * 1
+
+- prefab: Lox
+  type: poke, enigma•pack356•petDispatch
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <float_health=<float_max_health=<float_Humanoid.m_health=0>>>
+    > 0 AND <int_dead=0> = 0 AND <long_user=0> = 0 AND <load_enigma•pack348•<string_enigma•pack348•mount>•count=0> > 0 AND <load_enigma•pack348•<string_enigma•pack348•mount>•busy=0>
+    = 0'
+  filter: int, packLoxen, 1
+  exec: <save_enigma•pack356•<zdo>•packUntil_0>
+  poke:
+  - self: true
+    pars: enigma•packlox346•unload, <par1>, <par2>, <par3>, <par4>
+    delay: 0.01
+- prefab: Lox
+  type: poke, enigma•pack356•petDispatch
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <float_health=<float_max_health=<float_Humanoid.m_health=0>>> > 0 AND <int_dead=0> = 0 AND <par5> = 1 AND <long_user=0> = 0 AND <load_enigma•pack348•<string_enigma•pack348•mount>•count=0> = 0 AND <load_enigma•pack348•<string_enigma•pack348•mount>•busy=0> = 0 AND <int_enigma•mount352•managed> = 1 AND <load_enigma•mount352•<string_enigma•mount352•identity>•state=0> = 3 AND ''cid•<long_enigma•mount352•ownerCID>'' = ''cid•<par2>'' AND (<realtime> <= <load_enigma•pack356•<zdo>•packUntil=0> AND <sublong_<ticks>_<load_enigma•pack356•<zdo>•packTick=0>> > 10000000 AND ''fx•<par4>'' != ''fx•<load_enigma•pack356•<zdo>•packFx>'' AND ''cid•<par2>'' = ''cid•<load_enigma•pack356•<zdo>•packActor>'' AND ''gen•<load_enigma•mount352•<string_enigma•mount352•identity>•generation=0>'' = ''gen•<load_enigma•pack356•<zdo>•packGeneration>'' AND ''rev•<load_enigma•packlox346•<globalkey_enigma•world•id>•<zdo>•revision=0>'' = ''rev•<load_enigma•pack356•<zdo>•packRevision>'' AND ''<rot>'' = ''<load_enigma•pack356•<zdo>•packRotation>'' AND <distance_<pos>_<load_enigma•pack356•<zdo>•packPosition=0,0,0>=999999> <= 0.25)'
+  filter: int, packLoxen, 1
+  exec: <save_enigma•pack356•<zdo>•packUntil_0>
+  poke:
+  - self: true
+    pars: enigma•mount352•pack, <par1>, <par2>, <par3>
+    delay: 0.05
+- prefab: Lox
+  type: poke, enigma•pack356•petDispatch
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <float_health=<float_max_health=<float_Humanoid.m_health=0>>>
+    > 0 AND <int_dead=0> = 0 AND <par5> = 1 AND <long_user=0> = 0 AND <load_enigma•pack348•<string_enigma•pack348•mount>•count=0> = 0 AND <load_enigma•pack348•<string_enigma•pack348•mount>•busy=0>
+    = 0 AND <int_enigma•mount352•managed> = 1 AND <load_enigma•mount352•<string_enigma•mount352•identity>•state=0> = 3 AND ''cid•<long_enigma•mount352•ownerCID>''
+    = ''cid•<par2>'' AND NOT (<realtime> <= <load_enigma•pack356•<zdo>•packUntil=0> AND <sublong_<ticks>_<load_enigma•pack356•<zdo>•packTick=0>> > 10000000 AND
+    ''fx•<par4>'' != ''fx•<load_enigma•pack356•<zdo>•packFx>'' AND ''cid•<par2>'' = ''cid•<load_enigma•pack356•<zdo>•packActor>'' AND ''gen•<load_enigma•mount352•<string_enigma•mount352•identity>•generation=0>''
+    = ''gen•<load_enigma•pack356•<zdo>•packGeneration>'' AND ''rev•<load_enigma•packlox346•<globalkey_enigma•world•id>•<zdo>•revision=0>'' = ''rev•<load_enigma•pack356•<zdo>•packRevision>''
+    AND ''<rot>'' = ''<load_enigma•pack356•<zdo>•packRotation>'' AND <distance_<pos>_<load_enigma•pack356•<zdo>•packPosition=0,0,0>=999999> <= 0.25)'
+  filter: int, packLoxen, 1
+  exec: <save_enigma•pack356•<zdo>•packUntil_<addlong_<realtime>_5>> <save_enigma•pack356•<zdo>•packTick_<ticks>> <save_enigma•pack356•<zdo>•packFx_<par4>> <save_enigma•pack356•<zdo>•packActor_<par2>>
+    <save_enigma•pack356•<zdo>•packGeneration_<load_enigma•mount352•<string_enigma•mount352•identity>•generation=0>> <save_enigma•pack356•<zdo>•packRevision_<load_enigma•packlox346•<globalkey_enigma•world•id>•<zdo>•revision=0>>
+    <save_enigma•pack356•<zdo>•packPosition_<pos>> <save_enigma•pack356•<zdo>•packRotation_<rot>>
+  poke:
+  - target: <par1>
+    pars: enigma•packlox4157•hint, <par2>, Stay crouched. Wait a second and pet again.
+- prefab: Lox
+  type: poke, enigma•pack356•petDispatch
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <float_health=<float_max_health=<float_Humanoid.m_health=0>>>
+    > 0 AND <int_dead=0> = 0 AND <long_user=0> = 0 AND <load_enigma•pack348•<string_enigma•pack348•mount>•busy=0> != 0'
+  filter: int, packLoxen, 1
+  poke:
+  - target: <par1>
+    pars: 'enigma•packlox4157•hint, <par2>, Transfer pending. If stuck: /say cancelcargo.'
+- prefab: Lox
+  type: poke, enigma•pack356•petDispatch
+  filter: int, packLoxen, 1
+  triggerRules: false
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <float_health=<float_max_health=<float_Humanoid.m_health=0>>>
+    > 0 AND <int_dead=0> = 0 AND <long_user=0> = 0) AND <load_enigma•pack348•<string_enigma•pack348•mount>•busy=0> = 0 AND <load_enigma•pack348•<string_enigma•pack348•mount>•count=0>
+    = 0 AND <par5> = 1 AND <int_enigma•mount352•managed> = 1 AND NOT ('cid•<long_enigma•mount352•ownerCID>' = 'cid•<par2>')
+  poke:
+  - target: <par1>
+    pars: enigma•packlox4157•hint, <par2>, Only its owner can pack this Lox.
+- prefab: Lox
+  type: poke, enigma•pack356•petDispatch
+  filter: int, packLoxen, 1
+  triggerRules: false
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <float_health=<float_max_health=<float_Humanoid.m_health=0>>>
+    > 0 AND <int_dead=0> = 0 AND <long_user=0> = 0) AND <load_enigma•pack348•<string_enigma•pack348•mount>•busy=0> = 0 AND <load_enigma•pack348•<string_enigma•pack348•mount>•count=0>
+    = 0 AND <par5> != 1
+  poke:
+  - self: true
+    pars: enigma•packlox346•status, <par1>, <par2>, <par3>
+- prefab: HildirKey_plainsfortress,HildirKey_forestcrypt
+  type: create
+  condition: <int_pickedUp=0> = 1 AND <int_stack=0> = 1 AND <int_enigma•mount352•initialGround=0> = 0 AND <int_enigma•mount352•heldKey=0> = 0 AND '<string_data_0>' = 'enigma.mount' AND <int_dataCount=0> = 1 AND '<load_enigma•mount352•<load_enigma•mount352•token•<string_data__0>•identity>•variant>' = 'pack'
+  poke:
+  - self: true
+    pars: enigma•pack356•keyDrop
+    delay: 0.1
+  separate: true
+- prefab: HildirKey_plainsfortress,HildirKey_forestcrypt
+  type: create
+  condition: <int_pickedUp=0> = 1 AND <int_stack=0> = 1 AND <int_enigma•mount352•initialGround=0> = 0 AND <int_enigma•mount352•heldKey=0> = 0 AND <int_dataCount=0> = 0
+  poke:
+  - self: true
+    pars: enigma•pack356•keyDrop
+    delay: 0.1
+  filter: isBeastKeyPackLoxen
+  separate: true
+- prefab: HildirKey_plainsfortress,HildirKey_forestcrypt
+  type: poke, enigma•pack356•keyDrop
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND <owner> != 0 AND ''peer•<left_<zdo>_<search_:_<zdo>>>'' = ''peer•<owner>'' AND <int_pickedUp=0> = 1'
+  poke:
+  - prefab: Player
+    filters:
+    - long, playerID, <cid>
+    maxDistance: 12
+    maxHeight: 12
+    limit: 2
+    pars: enigma•pack4469•keyActorIfSingle, <zdo>, <cid>, <owner>, <pokecount_1=0>
+- prefab: Player
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND '<pid>' != '' AND (('<pchar>' = '<zdo>') OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND 'cid•<cid>' = 'cid•<par2>' AND 'peer•<owner>' = 'peer•<par3>'
+  poke:
+  - target: <par1>
+    pars: enigma•mount352•summon, <zdo>, <cid>, <pos>
+    delay: 0.05
+  types:
+  - poke, enigma•pack356•keyActor
+  - poke, enigma•pack4469•keyActorIfSingle * * * 1
+- prefab: Lox,Asksvin
+  type: poke, enigma•mount352•active
+  condition: <int_enigma•mount352•managed> = 1 AND <load_enigma•mount352•<string_enigma•mount352•identity>•state=0> = 2 AND <load_enigma•mount352•<string_enigma•mount352•identity>•keyDebitIssued=0>
+    = 1 AND '<load_enigma•mount352•<string_enigma•mount352•identity>•variant>' = 'pack'
+  bannedObjects:
+  - prefab: HildirKey_plainsfortress,HildirKey_forestcrypt
+    filters:
+    - string, data_0, enigma.mount
+    - string, data__0, <par1>
+    position: 0,0,0
+    maxDistance: 50000
+    maxHeight: 30000
+  exec: <save_enigma•mount352•<string_enigma•mount352•identity>•state_3> <save_enigma•mount352•<string_enigma•mount352•identity>•ownerCID_<long_enigma•mount352•ownerCID>>
+    <save_enigma•mount352•<string_enigma•mount352•identity>•activeZdo_<zdo>>
+  poke:
+  - target: <string_enigma•mount352•actor>
+    pars: enigma•packlox4157•hint, <long_enigma•mount352•ownerCID>, Toss one stack at the Lox’s muzzle.
+- prefab: HildirKey_forestcrypt
+  type: poke, enigma•mount352•packed
+  condition: <int_enigma•mount352•heldKey> = 1 AND <load_enigma•mount352•<string_enigma•mount352•identity>•state=0> = 4 AND <load_enigma•mount352•<string_enigma•mount352•identity>•retireIssued=0>
+    = 1 AND '<load_enigma•mount352•<string_enigma•mount352•identity>•variant>' = 'pack'
+  bannedObjects:
+  - prefab: Lox,Asksvin
+    filters:
+    - int, enigma•mount352•managed, 1
+    - string, enigma•mount352•identity, <string_enigma•mount352•identity>
+    position: 0,0,0
+    maxDistance: 50000
+    maxHeight: 30000
+  exec: <save_enigma•mount352•<string_enigma•mount352•identity>•state_1> <save_enigma•pack348•<string_enigma•mount352•identity>•busy_0> <save_enigma•mount352•<string_enigma•mount352•identity>•spawnIssued_0>
+    <save_enigma•mount352•<string_enigma•mount352•identity>•keyDebitIssued_0> <save_enigma•mount352•<string_enigma•mount352•identity>•retireIssued_0>
+  data: enigma•mount352•keyReleased
+  injectData: true
+  owner: 0
+  poke:
+  - target: <string_enigma•mount352•actor>
+    pars: enigma•packlox4157•hint, <long_enigma•mount352•ownerCID>, Pick up the key. Toss it on open ground to summon.
+- prefab: HildirKey_plainsfortress,HildirKey_forestcrypt
+  type: poke, enigma•pack356•cancelUnissuedKey
+  condition: "<int_enigma•mount352•keyPhase> = 1 AND <load_enigma•mount352•<string_enigma•mount352•identity>•state=0> = 2 AND <load_enigma•mount352•<string_enigma•mount352•identity>•spawnIssued=0> = 0"
+  poke:
+  - self: true
+    pars: enigma•mount352•cancelSummon, <string_enigma•mount352•actor>, <string_enigma•mount352•actorCID>
+    delay: 0.05
+- prefab: Lox
+  type: poke, enigma•pack356•cancelUnissuedPack
+  condition: <load_enigma•mount352•<string_enigma•mount352•identity>•state=0> = 4 AND <load_enigma•mount352•<string_enigma•mount352•identity>•keySpawnIssued=0> = 0 AND <load_enigma•mount352•<string_enigma•mount352•identity>•timedPackSchema=0>
+    = 0
+  filter: int, packLoxen, 1
+  poke:
+  - self: true
+    pars: enigma•mount352•cancelPack, <string_enigma•mount352•packActor>, <long_enigma•mount352•ownerCID>
+
+- prefab: LocationProxy
+  type: poke, enigma•pack356•recoveryRetry
+  condition: <int_enigma•pack350•master> = 1 AND <int_enigma•pack350•phase> = 3 AND <load_enigma•pack348•<string_enigma•pack348•mount>•deathSpawnIssued=0> = 0
+  poke:
+  - self: true
+    pars: enigma•pack350•publish
+    delay: 0.05
+- prefab: LocationProxy
+  type: poke, enigma•pack356•recoveryRetry
+  condition: <int_enigma•pack350•master> = 1 AND (<int_enigma•pack350•phase> = 3 OR <int_enigma•pack350•phase> = 4) AND <load_enigma•pack348•<string_enigma•pack348•mount>•deathSpawnIssued=0> = 1
+  poke:
+  - self: true
+    pars: enigma•pack350•readback
+    delay: 0.05
+- prefab: Piece
+  type: destroy
+  condition: NOT (<int_enigma•freebuild•station> = 1 AND <int_fb347•slot> >= 1 AND <int_fb347•slot> <= 3 AND '<string_fb347•world>' != '' AND '<string_fb347•world>' != 'unbound' AND '<string_fb347•world>' = '<globalkey_enigma•world•id=unbound>'
+    AND <long_creator> != 0 AND 'cid•<long_creator>' = 'cid•<string_fb347•cid>' AND '<string_fb347•token>' != '' AND '<string_fb347•token>' != 'none' AND 'receipt•<load_fb347•<string_fb347•world>•<string_fb347•cid>•<int_fb347•slot>•retire•<safeprefab>=none>'
+    = 'receipt•<zdo>•<string_fb347•token>' AND <load_fb347•<string_fb347•world>•<string_fb347•cid>•<int_fb347•slot>•state=0> = 3 AND '<string_fb347•token>' = '<load_fb347•<string_fb347•world>•<string_fb347•cid>•<int_fb347•slot>•token=none>' AND
+    '<zdo>' = '<load_fb347•<string_fb347•world>•<string_fb347•cid>•<int_fb347•slot>•member•<safeprefab>=none>')
+  poke:
+  - prefab: LocationProxy
+    filters:
+    - int, enigma•pack350•master, 1
+    - int, enigma•pack350•phase, 3;4
+    maxDistance: 20
+    maxHeight: 20
+    limit: 2
+    pars: enigma•pack356•recoveryRetry
+    delay: 0.2
+  separate: true
+  excludePrefab: Pukeberries,Lingonberry,Bread
+- prefab: ItemDrop
+  type: poke, enigma•pack356•toss
+  condition: <long_enigma•pack356•until=0> >= <realtime> AND <int_pickedUp=0> = 1 AND 'actor•<string_enigma•pack356•player>' = 'actor•<string_enigma•pack356•cid>' AND 'cid•<string_enigma•pack356•cid>' != 'cid•' AND 'cid•<string_enigma•pack356•cid>' != 'cid•0' AND 'cid•<string_enigma•pack356•cid>' = 'cid•<cid>' AND '<pid>' = 'Server' AND <owner> != 0 AND 'peer•<left_<zdo>_<search_:_<zdo>>>' = 'peer•<owner>'
+  filter: enigma•itemService•sourceFree
+  objects:
+  - prefab: Lox
+    filters:
+    - int, packLoxen, 1
+    - int, dead, 0
+    maxDistance: 7
+    maxHeight: 6
+  objectsLimit: 1;1
+  poke:
+  - prefab: Player
+    filters:
+    - long, playerID, <string_enigma•pack356•cid>
+    maxDistance: 12
+    maxHeight: 12
+    limit: 2
+    pars: enigma•pack363•localTossActor, <zdo>, <string_enigma•pack356•cid>, <owner>, <pokecount_**>
+- prefab: Player
+  type: poke, enigma•pack363•localTossActor
+  condition: >-
+    <par4> = 1 AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>' AND <owner> != 0 AND 'peer•<owner>' = 'peer•<par3>' AND 'cid•<cid>' = 'cid•<par2>' AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'
+  poke:
+  - target: <par1>
+    pars: enigma•pack363•localTossReady, <zdo>, <cid>, <owner>
+- prefab: ItemDrop
+  type: poke, enigma•pack363•localTossReady
+  condition: <long_enigma•pack356•until=0> >= <realtime> AND <int_pickedUp=0> = 1 AND 'actor•<string_enigma•pack356•player>' = 'actor•<string_enigma•pack356•cid>' AND 'cid•<string_enigma•pack356•cid>' != 'cid•' AND 'cid•<string_enigma•pack356•cid>' != 'cid•0' AND 'cid•<string_enigma•pack356•cid>' = 'cid•<cid>' AND 'cid•<cid>' = 'cid•<par2>' AND '<pid>' = 'Server' AND <owner> != 0 AND 'peer•<owner>' = 'peer•<par3>' AND 'peer•<left_<zdo>_<search_:_<zdo>>>' = 'peer•<owner>' AND '<par1>' != '' AND <search_:_<par1>> > 0
+  filter: enigma•itemService•sourceFree
+  data: string, enigma•pack356•player, <par1>
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•pack356•toss
+    delay: 0.001

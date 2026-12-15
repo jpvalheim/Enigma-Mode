@@ -1,0 +1,2756 @@
+# Homestead UTC lifecycle; exact successor receipts and integer deadlines.
+# The read-only spaced WearNTear. m_health key is a verified EWP prefab-reflection alias.
+- prefab: Player
+  type: poke, enigma•observation•accepted
+  separate: true
+  globalKeys: enigma•homestead•started
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''<pchar>'' = ''<cid>'')) AND <float_health=<float_max_health=1>> > 0 AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND (<sublong_<realtime>_<load_enigma•homestead•<globalkey_enigma•world•id=unbound>•<cid>•scanAfter=0>> >= 0 OR <sublong_<realtime>_<load_enigma•homestead•<globalkey_enigma•world•id=unbound>•<cid>•scanAfter=0>> < -30)'
+  exec: <save_enigma•homestead•<globalkey_enigma•world•id=unbound>•<cid>•scanAfter_<addlong_<realtime>_30>>
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 64
+    maxHeight: 64
+    limit: 32
+    random: false
+    filters:
+    - long, ewp_enigma•homestead•visitAfterUtc, 0;<realtime>
+    - long, ewp_enigma•homestead•placementReadyTicks, -9223372036854775808;<ticks>
+    - int, ewp_enigma•homestead•terminal, 0
+    pars: enigma•homestead•visit, <zdo>, <cid>, <globalkey_enigma•world•id=unbound>
+  - prefab: piece_birdnest
+    maxDistance: 64
+    maxHeight: 64
+    limit: 16
+    random: false
+    filters:
+    - long, ewp_enigma•homestead•visitAfterUtc, 0;<realtime>
+    - long, ewp_enigma•homestead•placementReadyTicks, -9223372036854775808;<ticks>
+    - int, ewp_enigma•homestead•terminal, 0
+    - int, enigma•homestead•wildNest, 0
+    pars: enigma•homestead•visit, <zdo>, <cid>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive,piece_birdnest
+  type: poke, enigma•homestead•visit
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <realtime> >= <long_ewp_enigma•homestead•visitAfterUtc> AND <int_enigma•homestead•wildNest> = 0 AND '<par3>' = '<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveVisit, <par1>, <par2>, <par3>
+  - self: true
+    pars: enigma•homestead•profile
+- prefab: piece_beehive,piece_birdnest
+  type: poke, enigma•homestead•reserveVisit
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <realtime> >= <long_ewp_enigma•homestead•visitAfterUtc>
+  data: enigma•homestead•visitReceipt
+  injectData: true
+  triggerRules: false
+- prefab: piece_beehive,piece_birdnest
+  type: poke, enigma•homestead•reserveTransition
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0
+  data: enigma•homestead•reserveTransition
+  injectData: true
+  triggerRules: false
+- prefab: piece_beehive,piece_birdnest
+  type: poke, enigma•homestead•successor
+  condition: '''<par3>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<par1>'' = ''<string_ewp_enigma•homestead•successorOf>'' AND ''<par2>'' = ''<string_ewp_enigma•homestead•receiptToken>''
+    AND ''<par2>'' = ''<string_ewp_enigma•homestead•transitionToken>'' AND <int_ewp_enigma•homestead•receiptDone> = 0 AND <int_level> = <int_ewp_enigma•homestead•expectedLevel>
+    AND <float_product> = <float_ewp_enigma•homestead•expectedProduct> AND <sublong_<long_lastTime>_<long_ewp_enigma•homestead•expectedTime>> = 0 AND <long_creator>
+    = <long_ewp_enigma•homestead•expectedCreator> AND <int_Beehive.m_maxHoney> = <int_ewp_enigma•homestead•expectedCap> AND <float_Beehive.m_secPerUnit> = <float_ewp_enigma•homestead•expectedRate>
+    AND ''<string_Beehive.m_honeyItem>'' = ''<string_ewp_enigma•homestead•expectedItem>'' AND <int_beehiveNew> = <int_ewp_enigma•homestead•expectedNew> AND <int_beehiveNormal>
+    = <int_ewp_enigma•homestead•expectedNormal> AND <int_beehiveEstablished> = <int_ewp_enigma•homestead•expectedEstablished> AND <int_beehiveSick> = <int_ewp_enigma•homestead•expectedSick>
+    AND <int_enigma•birdNest•stage> = <int_ewp_enigma•homestead•expectedNestStage>'
+  poke:
+  - self: true
+    pars: enigma•homestead•commitSuccessor, <par2>
+  - self: true
+    pars: enigma•homestead•afterTransition
+
+- prefab: piece_beehive,piece_birdnest
+  type: poke, enigma•homestead•commitSuccessor
+  condition: '''<par1>'' = ''<string_ewp_enigma•homestead•receiptToken>'' AND <int_ewp_enigma•homestead•receiptDone> = 0'
+  data: int, ewp_enigma•homestead•receiptDone, 1
+  injectData: true
+  triggerRules: false
+- prefab: piece_beehive,piece_birdnest
+  type: poke, enigma•homestead•publishNotice
+  poke:
+  - self: true
+    pars: enigma•homestead•prepareNotice, <par1>
+  - prefab: Player
+    maxDistance: 20
+    maxHeight: 5
+    pars: enigma•homestead•noticeCandidate, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive,piece_birdnest
+  type: poke, enigma•homestead•prepareNotice
+  data: enigma•homestead•noticeReady
+  injectData: true
+  triggerRules: false
+- prefab: Player
+  type: poke, enigma•homestead•noticeCandidate
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''<pchar>'' = ''<cid>'')) AND <float_health=<float_max_health=1>> > 0 AND ''<par3>'' = ''<globalkey_enigma•world•id=unbound>'''
+  poke:
+  - target: <par1>
+    pars: enigma•homestead•claimNotice, <zdo>, <cid>, <par2>, <par3>
+- prefab: piece_beehive,piece_birdnest
+  type: poke, enigma•homestead•claimNotice
+  condition: <int_ewp_enigma•homestead•noticePending> = 1 AND '<par3>' = '<string_ewp_enigma•homestead•transitionToken>' AND '<par4>' = '<globalkey_enigma•world•id=unbound>'
+  poke:
+  - self: true
+    pars: enigma•homestead•noticeConsumed
+  - target: <par1>
+    pars: enigma•homestead•notice, <par2>, <par4>, <string_ewp_enigma•homestead•noticeText>, <par1>
+- prefab: piece_beehive,piece_birdnest
+  type: poke, enigma•homestead•noticeConsumed
+  data: int, ewp_enigma•homestead•noticePending, 0
+  injectData: true
+  triggerRules: false
+- prefab: Player
+  type: poke, enigma•homestead•notice
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''<pchar>'' = ''<cid>'')) AND <float_health=<float_max_health=1>> > 0 AND ''<par1>'' = ''<cid>'' AND ''<par2>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<par4>'' = ''<zdo>'''
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, TopLeft
+    '2': string, <par3>
+    '3': int, 0
+- prefab: piece_beehive
+  type: poke, enigma•homestead•initialHive
+  condition: <int_mastercraftedUnit> = 0 AND <int_beehive> = 0
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, hiveNew
+  - self: true
+    pars: enigma•homestead•applyInitialHive
+- prefab: piece_beehive
+  type: poke, enigma•homestead•start•hiveNew
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 0 AND <int_beehive> = 0
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, hiveNew
+  - self: true
+    pars: enigma•homestead•apply•hiveNew
+- prefab: piece_beehive
+  type: poke, enigma•homestead•apply•hiveNew
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 0 AND <int_beehive> = 0 AND '<string_ewp_enigma•homestead•transitionKind>' = 'hiveNew' AND '<string_ewp_enigma•homestead•transitionToken>' != ''
+  data: enigma•homestead•transition•hiveNew
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•afterTransition
+  condition: '''<string_ewp_enigma•homestead•transitionKind>'' = ''hiveNew'' AND <int_ewp_enigma•homestead•receiptDone> = 1'
+  poke:
+  - self: true
+    pars: enigma•homestead•publishNotice, <enigmaText.BeeHiveRealism.StartedANewBeeColony>
+  - self: true
+    pars: enigma•homestead•profile
+  spawn:
+  - prefab: fx_BonusYield
+    triggerRules: false
+- prefab: piece_beehive
+  type: poke, enigma•homestead•applyInitialHive
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <int_mastercraftedUnit> = 0 AND <int_beehive> = 0 AND '<string_ewp_enigma•homestead•transitionKind>' = 'hiveNew' AND '<string_ewp_enigma•homestead•transitionToken>' != ''
+  data: enigma•homestead•transition•hiveNew
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•start•hiveGrowing
+  condition: ((<float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks>
+    AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND <int_enigma•hiveFallback•active> = 0 AND <int_beehiveNew> = 1 AND <sublong_<long_lastTime>_<long_ewp_enigma•homestead•activityBoundary>>
+    > 0 AND <sublong_<ticks>_<long_lastTime>> >= 0 AND <sublong_<ticks>_<long_lastTime>> <= 300000000 AND <int_ewp_enigma•homestead•didColonyAction> = 0 AND <long_ewp_enigma•homestead•nextStageUtc>
+    > 0 AND <realtime> >= <long_ewp_enigma•homestead•nextStageUtc>) AND (<int_beehiveNormal> = 0 AND <int_beehiveEstablished> = 0))
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, hiveGrowing
+  - self: true
+    pars: enigma•homestead•apply•hiveGrowing
+
+- prefab: piece_beehive
+  type: poke, enigma•homestead•apply•hiveGrowing
+  condition: ((<float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks>
+    AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND <int_enigma•hiveFallback•active> = 0 AND <int_beehiveNew> = 1 AND <sublong_<long_lastTime>_<long_ewp_enigma•homestead•activityBoundary>>
+    > 0 AND <sublong_<ticks>_<long_lastTime>> >= 0 AND <sublong_<ticks>_<long_lastTime>> <= 300000000 AND <int_ewp_enigma•homestead•didColonyAction> = 0 AND <long_ewp_enigma•homestead•nextStageUtc>
+    > 0 AND <realtime> >= <long_ewp_enigma•homestead•nextStageUtc> AND '<string_ewp_enigma•homestead•transitionKind>' = 'hiveGrowing' AND '<string_ewp_enigma•homestead•transitionToken>'
+    != '') AND (<int_beehiveNormal> = 0 AND <int_beehiveEstablished> = 0))
+  data: enigma•homestead•transition•hiveGrowing
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+
+- prefab: piece_beehive
+  type: poke, enigma•homestead•afterTransition
+  condition: '''<string_ewp_enigma•homestead•transitionKind>'' = ''hiveGrowing'' AND <int_ewp_enigma•homestead•receiptDone> = 1'
+  poke:
+  - self: true
+    pars: enigma•homestead•publishNotice, <enigmaText.BeeHiveRealism.ABeeColonyNearJustGrewStronger>
+  - self: true
+    pars: enigma•homestead•profile
+  spawn:
+  - prefab: fx_BonusYield
+    triggerRules: false
+- prefab: piece_beehive
+  type: poke, enigma•homestead•start•hiveEstablished
+  condition: ((<float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks>
+    AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND <int_enigma•hiveFallback•active> = 0 AND <int_beehiveNormal> = 1 AND <sublong_<long_lastTime>_<long_ewp_enigma•homestead•activityBoundary>>
+    > 0 AND <sublong_<ticks>_<long_lastTime>> >= 0 AND <sublong_<ticks>_<long_lastTime>> <= 300000000 AND <int_ewp_enigma•homestead•didColonyAction> = 0 AND <long_ewp_enigma•homestead•nextStageUtc>
+    > 0 AND <realtime> >= <long_ewp_enigma•homestead•nextStageUtc>) AND (<int_beehiveNew> = 0 AND <int_beehiveEstablished> = 0))
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, hiveEstablished
+  - self: true
+    pars: enigma•homestead•apply•hiveEstablished
+
+- prefab: piece_beehive
+  type: poke, enigma•homestead•apply•hiveEstablished
+  condition: ((<float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks>
+    AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND <int_enigma•hiveFallback•active> = 0 AND <int_beehiveNormal> = 1 AND <sublong_<long_lastTime>_<long_ewp_enigma•homestead•activityBoundary>>
+    > 0 AND <sublong_<ticks>_<long_lastTime>> >= 0 AND <sublong_<ticks>_<long_lastTime>> <= 300000000 AND <int_ewp_enigma•homestead•didColonyAction> = 0 AND <long_ewp_enigma•homestead•nextStageUtc>
+    > 0 AND <realtime> >= <long_ewp_enigma•homestead•nextStageUtc> AND '<string_ewp_enigma•homestead•transitionKind>' = 'hiveEstablished' AND '<string_ewp_enigma•homestead•transitionToken>'
+    != '') AND (<int_beehiveNew> = 0 AND <int_beehiveEstablished> = 0))
+  data: enigma•homestead•transition•hiveEstablished
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+
+- prefab: piece_beehive
+  type: poke, enigma•homestead•afterTransition
+  condition: '''<string_ewp_enigma•homestead•transitionKind>'' = ''hiveEstablished'' AND <int_ewp_enigma•homestead•receiptDone> = 1'
+  poke:
+  - self: true
+    pars: enigma•homestead•publishNotice, <enigmaText.BeeHiveRealism.ABeeColonyNearJustGrewMuch>
+  - self: true
+    pars: enigma•homestead•profile
+  spawn:
+  - prefab: fx_BonusYield
+    triggerRules: false
+- prefab: piece_beehive
+  type: poke, enigma•homestead•start•legacySickNew
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 1 AND <long_ewp_enigma•homestead•recoverUtc> = 0 AND <int_beehiveNew> = 1 AND <int_beehiveNormal> = 0 AND <int_beehiveEstablished> = 0
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, legacySickNew
+  - self: true
+    pars: enigma•homestead•apply•legacySickNew
+- prefab: piece_beehive
+  type: poke, enigma•homestead•apply•legacySickNew
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 1 AND <long_ewp_enigma•homestead•recoverUtc> = 0 AND <int_beehiveNew> = 1 AND <int_beehiveNormal> = 0 AND <int_beehiveEstablished> = 0 AND '<string_ewp_enigma•homestead•transitionKind>' = 'legacySickNew' AND '<string_ewp_enigma•homestead•transitionToken>' != ''
+  data: enigma•homestead•transition•legacySickNew
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•afterTransition
+  poke:
+  - self: true
+    pars: enigma•homestead•profile
+  condition: '''‖t•<string_ewp_enigma•homestead•transitionKind>‖'' IN ''‖t•legacySickNew‖,‖t•legacySickGrowing‖,‖t•legacySickEstablished‖,‖t•legacyHealth‖,‖t•mcRepairJelly‖,‖t•mcRepairAmber‖,‖t•mcRepairPearl‖,‖t•mcRepairQueen‖,‖t•mcCapJelly‖,‖t•mcCapAmber‖,‖t•mcCapPearl‖,‖t•mcCapQueen‖,‖t•fallbackEnter‖,‖t•fallbackLeave‖''
+    AND <int_ewp_enigma•homestead•receiptDone> = 1'
+- prefab: piece_beehive
+  type: poke, enigma•homestead•start•recoverNew
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 1 AND <int_ewp_enigma•homestead•healthyStage> = 1 AND <long_ewp_enigma•homestead•recoverUtc> > 0 AND <realtime> >= <long_ewp_enigma•homestead•recoverUtc>
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, recoverNew
+  - self: true
+    pars: enigma•homestead•apply•recoverNew
+- prefab: piece_beehive
+  type: poke, enigma•homestead•apply•recoverNew
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 1 AND <int_ewp_enigma•homestead•healthyStage> = 1 AND <long_ewp_enigma•homestead•recoverUtc> > 0 AND <realtime> >= <long_ewp_enigma•homestead•recoverUtc> AND '<string_ewp_enigma•homestead•transitionKind>' = 'recoverNew' AND '<string_ewp_enigma•homestead•transitionToken>' != ''
+  data: enigma•homestead•transition•recoverNew
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•afterTransition
+  poke:
+  - self: true
+    pars: enigma•homestead•publishNotice, <enigmaText.Homestead.HiveRecovered>
+  - self: true
+    pars: enigma•homestead•profile
+  spawn:
+  - prefab: fx_BonusYield
+    triggerRules: false
+  condition: '''‖t•<string_ewp_enigma•homestead•transitionKind>‖'' IN ''‖t•recoverNew‖,‖t•recoverGrowing‖,‖t•recoverEstablished‖'' AND <int_ewp_enigma•homestead•receiptDone>
+    = 1'
+- prefab: piece_beehive
+  type: poke, enigma•homestead•start•legacySickGrowing
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 1 AND <long_ewp_enigma•homestead•recoverUtc> = 0 AND <int_beehiveNormal> = 1 AND <int_beehiveEstablished> = 0
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, legacySickGrowing
+  - self: true
+    pars: enigma•homestead•apply•legacySickGrowing
+- prefab: piece_beehive
+  type: poke, enigma•homestead•apply•legacySickGrowing
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 1 AND <long_ewp_enigma•homestead•recoverUtc> = 0 AND <int_beehiveNormal> = 1 AND <int_beehiveEstablished> = 0 AND '<string_ewp_enigma•homestead•transitionKind>' = 'legacySickGrowing' AND '<string_ewp_enigma•homestead•transitionToken>' != ''
+  data: enigma•homestead•transition•legacySickGrowing
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•start•recoverGrowing
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 1 AND <int_ewp_enigma•homestead•healthyStage> = 2 AND <long_ewp_enigma•homestead•recoverUtc> > 0 AND <realtime> >= <long_ewp_enigma•homestead•recoverUtc>
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, recoverGrowing
+  - self: true
+    pars: enigma•homestead•apply•recoverGrowing
+- prefab: piece_beehive
+  type: poke, enigma•homestead•apply•recoverGrowing
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 1 AND <int_ewp_enigma•homestead•healthyStage> = 2 AND <long_ewp_enigma•homestead•recoverUtc> > 0 AND <realtime> >= <long_ewp_enigma•homestead•recoverUtc> AND '<string_ewp_enigma•homestead•transitionKind>' = 'recoverGrowing' AND '<string_ewp_enigma•homestead•transitionToken>' != ''
+  data: enigma•homestead•transition•recoverGrowing
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•start•legacySickEstablished
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 1 AND <long_ewp_enigma•homestead•recoverUtc> = 0 AND (<int_beehiveEstablished> = 1 OR (<int_beehiveNew> = 0 AND <int_beehiveNormal> = 0))
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, legacySickEstablished
+  - self: true
+    pars: enigma•homestead•apply•legacySickEstablished
+- prefab: piece_beehive
+  type: poke, enigma•homestead•apply•legacySickEstablished
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 1 AND <long_ewp_enigma•homestead•recoverUtc> = 0 AND (<int_beehiveEstablished> = 1 OR (<int_beehiveNew> = 0 AND <int_beehiveNormal> = 0)) AND '<string_ewp_enigma•homestead•transitionKind>' = 'legacySickEstablished' AND '<string_ewp_enigma•homestead•transitionToken>' != ''
+  data: enigma•homestead•transition•legacySickEstablished
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•start•recoverEstablished
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 1 AND <int_ewp_enigma•homestead•healthyStage> = 3 AND <long_ewp_enigma•homestead•recoverUtc> > 0 AND <realtime> >= <long_ewp_enigma•homestead•recoverUtc>
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, recoverEstablished
+  - self: true
+    pars: enigma•homestead•apply•recoverEstablished
+- prefab: piece_beehive
+  type: poke, enigma•homestead•apply•recoverEstablished
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 1 AND <int_ewp_enigma•homestead•healthyStage> = 3 AND <long_ewp_enigma•homestead•recoverUtc> > 0 AND <realtime> >= <long_ewp_enigma•homestead•recoverUtc> AND '<string_ewp_enigma•homestead•transitionKind>' = 'recoverEstablished' AND '<string_ewp_enigma•homestead•transitionToken>' != ''
+  data: enigma•homestead•transition•recoverEstablished
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•start•legacyHealth
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 1 AND <float_WearNTear.m_health> = 10 AND <float_WearNTear. m_health=0> > 10
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, legacyHealth
+  - self: true
+    pars: enigma•homestead•apply•legacyHealth
+- prefab: piece_beehive
+  type: poke, enigma•homestead•apply•legacyHealth
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 1 AND <float_WearNTear.m_health> = 10 AND <float_WearNTear. m_health=0> > 10 AND '<string_ewp_enigma•homestead•transitionKind>' = 'legacyHealth' AND '<string_ewp_enigma•homestead•transitionToken>' != ''
+  data: enigma•homestead•transition•legacyHealth
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•start•sickPrimary
+  condition: ((<float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND
+    <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND <int_enigma•hiveFallback•active> = 0 ) AND ((<int_beehiveNew> = 1 AND <int_beehiveNormal> = 0 AND <int_beehiveEstablished>
+    = 0) OR (<int_beehiveNew> = 0 AND ((<int_beehiveNormal> = 1 AND <int_beehiveEstablished> = 0) OR (<int_beehiveNormal> = 0 AND <int_beehiveEstablished> = 1)))))
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, sickPrimary
+  - self: true
+    pars: enigma•homestead•apply•sickPrimary
+- prefab: piece_beehive
+  type: poke, enigma•homestead•apply•sickPrimary
+  condition: ((<float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND
+    <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND <int_enigma•hiveFallback•active> = 0  AND '<string_ewp_enigma•homestead•transitionKind>' = 'sickPrimary' AND '<string_ewp_enigma•homestead•transitionToken>'
+    != '') AND ((<int_beehiveNew> = 1 AND <int_beehiveNormal> = 0 AND <int_beehiveEstablished> = 0) OR (<int_beehiveNew> = 0 AND ((<int_beehiveNormal> = 1 AND <int_beehiveEstablished>
+    = 0) OR (<int_beehiveNormal> = 0 AND <int_beehiveEstablished> = 1)))))
+  data: enigma•homestead•transition•sickPrimary
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•afterTransition
+  poke:
+  - self: true
+    pars: enigma•homestead•publishNotice, <enigmaText.BeeHiveRealism.ABeeColonyNearJustBecameSick>
+  - self: true
+    pars: enigma•homestead•profile
+  spawn:
+  - prefab: vfx_beehive_hit
+    triggerRules: false
+  condition: '''‖t•<string_ewp_enigma•homestead•transitionKind>‖'' IN ''‖t•sickPrimary‖,‖t•sickSecondary‖'' AND <int_ewp_enigma•homestead•receiptDone> = 1'
+- prefab: piece_beehive
+  type: poke, enigma•homestead•start•sickSecondary
+  condition: ((<float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND
+    <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND <int_enigma•hiveFallback•active> = 0 ) AND ((<int_beehiveNew> = 1 AND <int_beehiveNormal> = 0 AND <int_beehiveEstablished>
+    = 0) OR (<int_beehiveNew> = 0 AND ((<int_beehiveNormal> = 1 AND <int_beehiveEstablished> = 0) OR (<int_beehiveNormal> = 0 AND <int_beehiveEstablished> = 1)))))
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, sickSecondary
+  - self: true
+    pars: enigma•homestead•apply•sickSecondary
+- prefab: piece_beehive
+  type: poke, enigma•homestead•apply•sickSecondary
+  condition: ((<float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND
+    <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND <int_enigma•hiveFallback•active> = 0  AND '<string_ewp_enigma•homestead•transitionKind>' = 'sickSecondary' AND '<string_ewp_enigma•homestead•transitionToken>'
+    != '') AND ((<int_beehiveNew> = 1 AND <int_beehiveNormal> = 0 AND <int_beehiveEstablished> = 0) OR (<int_beehiveNew> = 0 AND ((<int_beehiveNormal> = 1 AND <int_beehiveEstablished>
+    = 0) OR (<int_beehiveNormal> = 0 AND <int_beehiveEstablished> = 1)))))
+  data: enigma•homestead•transition•sickSecondary
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•profile
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 1 AND <float_WearNTear.m_health> = 10 AND <float_WearNTear. m_health=0> > 10
+  poke:
+  - self: true
+    pars: enigma•homestead•start•legacyHealth
+- prefab: piece_beehive
+  type: poke, enigma•homestead•profile
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks>
+  fallback: true
+  poke:
+  - self: true
+    pars: enigma•homestead•mastercraftProfile
+- prefab: piece_beehive
+  type: poke, enigma•homestead•start•mcRepairJelly
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 1 AND '<string_ewp_enigma•mc10•variant>' = 'royaljellybeehive' AND '<string_ewp_enigma•mc10•ticket>' != '' AND '<load_enigma•mc10•install•<string_ewp_enigma•mc10•ticket>=none>' = 'installed•royaljellybeehive•<long_ewp_enigma•mc10•builder>' AND (<int_beehiveSick> = 1 OR '<string_Beehive.m_honeyItem>' != 'RoyalJelly') AND ('<string_Beehive.m_honeyItem>' = 'RoyalJelly' OR <int_level> = 0)
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, mcRepairJelly
+  - self: true
+    pars: enigma•homestead•apply•mcRepairJelly
+- prefab: piece_beehive
+  type: poke, enigma•homestead•apply•mcRepairJelly
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 1 AND '<string_ewp_enigma•mc10•variant>' = 'royaljellybeehive' AND '<string_ewp_enigma•mc10•ticket>' != '' AND '<load_enigma•mc10•install•<string_ewp_enigma•mc10•ticket>=none>' = 'installed•royaljellybeehive•<long_ewp_enigma•mc10•builder>' AND (<int_beehiveSick> = 1 OR '<string_Beehive.m_honeyItem>' != 'RoyalJelly') AND ('<string_Beehive.m_honeyItem>' = 'RoyalJelly' OR <int_level> = 0) AND '<string_ewp_enigma•homestead•transitionKind>' = 'mcRepairJelly' AND '<string_ewp_enigma•homestead•transitionToken>' != ''
+  data: enigma•homestead•transition•mcRepairJelly
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•mastercraftProfile
+  condition: <int_mastercraftedUnit> = 1 AND '<string_ewp_enigma•mc10•variant>' = 'royaljellybeehive' AND '<string_ewp_enigma•mc10•ticket>' != '' AND '<load_enigma•mc10•install•<string_ewp_enigma•mc10•ticket>=none>' = 'installed•royaljellybeehive•<long_ewp_enigma•mc10•builder>' AND (<int_beehiveSick> = 1 OR '<string_Beehive.m_honeyItem>' != 'RoyalJelly') AND ('<string_Beehive.m_honeyItem>' = 'RoyalJelly' OR <int_level> = 0)
+  poke:
+  - self: true
+    pars: enigma•homestead•start•mcRepairJelly
+- prefab: piece_beehive
+  type: poke, enigma•homestead•start•mcRepairAmber
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 1 AND '<string_ewp_enigma•mc10•variant>' = 'amberbeehive' AND '<string_ewp_enigma•mc10•ticket>' != '' AND '<load_enigma•mc10•install•<string_ewp_enigma•mc10•ticket>=none>' = 'installed•amberbeehive•<long_ewp_enigma•mc10•builder>' AND (<int_beehiveSick> = 1 OR '<string_Beehive.m_honeyItem>' != 'Amber') AND ('<string_Beehive.m_honeyItem>' = 'Amber' OR <int_level> = 0)
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, mcRepairAmber
+  - self: true
+    pars: enigma•homestead•apply•mcRepairAmber
+- prefab: piece_beehive
+  type: poke, enigma•homestead•apply•mcRepairAmber
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 1 AND '<string_ewp_enigma•mc10•variant>' = 'amberbeehive' AND '<string_ewp_enigma•mc10•ticket>' != '' AND '<load_enigma•mc10•install•<string_ewp_enigma•mc10•ticket>=none>' = 'installed•amberbeehive•<long_ewp_enigma•mc10•builder>' AND (<int_beehiveSick> = 1 OR '<string_Beehive.m_honeyItem>' != 'Amber') AND ('<string_Beehive.m_honeyItem>' = 'Amber' OR <int_level> = 0) AND '<string_ewp_enigma•homestead•transitionKind>' = 'mcRepairAmber' AND '<string_ewp_enigma•homestead•transitionToken>' != ''
+  data: enigma•homestead•transition•mcRepairAmber
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•mastercraftProfile
+  condition: <int_mastercraftedUnit> = 1 AND '<string_ewp_enigma•mc10•variant>' = 'amberbeehive' AND '<string_ewp_enigma•mc10•ticket>' != '' AND '<load_enigma•mc10•install•<string_ewp_enigma•mc10•ticket>=none>' = 'installed•amberbeehive•<long_ewp_enigma•mc10•builder>' AND (<int_beehiveSick> = 1 OR '<string_Beehive.m_honeyItem>' != 'Amber') AND ('<string_Beehive.m_honeyItem>' = 'Amber' OR <int_level> = 0)
+  poke:
+  - self: true
+    pars: enigma•homestead•start•mcRepairAmber
+- prefab: piece_beehive
+  type: poke, enigma•homestead•start•mcRepairPearl
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 1 AND '<string_ewp_enigma•mc10•variant>' = 'amberpearlbeehive' AND '<string_ewp_enigma•mc10•ticket>' != '' AND '<load_enigma•mc10•install•<string_ewp_enigma•mc10•ticket>=none>' = 'installed•amberpearlbeehive•<long_ewp_enigma•mc10•builder>' AND (<int_beehiveSick> = 1 OR '<string_Beehive.m_honeyItem>' != 'AmberPearl') AND ('<string_Beehive.m_honeyItem>' = 'AmberPearl' OR <int_level> = 0)
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, mcRepairPearl
+  - self: true
+    pars: enigma•homestead•apply•mcRepairPearl
+- prefab: piece_beehive
+  type: poke, enigma•homestead•apply•mcRepairPearl
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 1 AND '<string_ewp_enigma•mc10•variant>' = 'amberpearlbeehive' AND '<string_ewp_enigma•mc10•ticket>' != '' AND '<load_enigma•mc10•install•<string_ewp_enigma•mc10•ticket>=none>' = 'installed•amberpearlbeehive•<long_ewp_enigma•mc10•builder>' AND (<int_beehiveSick> = 1 OR '<string_Beehive.m_honeyItem>' != 'AmberPearl') AND ('<string_Beehive.m_honeyItem>' = 'AmberPearl' OR <int_level> = 0) AND '<string_ewp_enigma•homestead•transitionKind>' = 'mcRepairPearl' AND '<string_ewp_enigma•homestead•transitionToken>' != ''
+  data: enigma•homestead•transition•mcRepairPearl
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•mastercraftProfile
+  condition: <int_mastercraftedUnit> = 1 AND '<string_ewp_enigma•mc10•variant>' = 'amberpearlbeehive' AND '<string_ewp_enigma•mc10•ticket>' != '' AND '<load_enigma•mc10•install•<string_ewp_enigma•mc10•ticket>=none>' = 'installed•amberpearlbeehive•<long_ewp_enigma•mc10•builder>' AND (<int_beehiveSick> = 1 OR '<string_Beehive.m_honeyItem>' != 'AmberPearl') AND ('<string_Beehive.m_honeyItem>' = 'AmberPearl' OR <int_level> = 0)
+  poke:
+  - self: true
+    pars: enigma•homestead•start•mcRepairPearl
+- prefab: piece_beehive
+  type: poke, enigma•homestead•start•mcRepairQueen
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 1 AND '<string_ewp_enigma•mc10•variant>' = 'queenbeebeehive' AND '<string_ewp_enigma•mc10•ticket>' != '' AND '<load_enigma•mc10•install•<string_ewp_enigma•mc10•ticket>=none>' = 'installed•queenbeebeehive•<long_ewp_enigma•mc10•builder>' AND (<int_beehiveSick> = 1 OR '<string_Beehive.m_honeyItem>' != 'QueenBee') AND ('<string_Beehive.m_honeyItem>' = 'QueenBee' OR <int_level> = 0)
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, mcRepairQueen
+  - self: true
+    pars: enigma•homestead•apply•mcRepairQueen
+- prefab: piece_beehive
+  type: poke, enigma•homestead•apply•mcRepairQueen
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 1 AND '<string_ewp_enigma•mc10•variant>' = 'queenbeebeehive' AND '<string_ewp_enigma•mc10•ticket>' != '' AND '<load_enigma•mc10•install•<string_ewp_enigma•mc10•ticket>=none>' = 'installed•queenbeebeehive•<long_ewp_enigma•mc10•builder>' AND (<int_beehiveSick> = 1 OR '<string_Beehive.m_honeyItem>' != 'QueenBee') AND ('<string_Beehive.m_honeyItem>' = 'QueenBee' OR <int_level> = 0) AND '<string_ewp_enigma•homestead•transitionKind>' = 'mcRepairQueen' AND '<string_ewp_enigma•homestead•transitionToken>' != ''
+  data: enigma•homestead•transition•mcRepairQueen
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•mastercraftProfile
+  condition: <int_mastercraftedUnit> = 1 AND '<string_ewp_enigma•mc10•variant>' = 'queenbeebeehive' AND '<string_ewp_enigma•mc10•ticket>' != '' AND '<load_enigma•mc10•install•<string_ewp_enigma•mc10•ticket>=none>' = 'installed•queenbeebeehive•<long_ewp_enigma•mc10•builder>' AND (<int_beehiveSick> = 1 OR '<string_Beehive.m_honeyItem>' != 'QueenBee') AND ('<string_Beehive.m_honeyItem>' = 'QueenBee' OR <int_level> = 0)
+  poke:
+  - self: true
+    pars: enigma•homestead•start•mcRepairQueen
+- prefab: piece_beehive
+  type: poke, enigma•homestead•mastercraftProfile
+  fallback: true
+  poke:
+  - self: true
+    pars: enigma•homestead•canonicalCap
+- prefab: piece_beehive
+  type: poke, enigma•homestead•start•mcCapJelly
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 1 AND '<string_Beehive.m_honeyItem>' = 'RoyalJelly' AND (<int_Beehive.m_maxHoney> != <max_50_<int_level>> OR <int_enigma•hiveFallback•normalCap> != 50)
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, mcCapJelly
+  - self: true
+    pars: enigma•homestead•apply•mcCapJelly
+- prefab: piece_beehive
+  type: poke, enigma•homestead•apply•mcCapJelly
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 1 AND '<string_Beehive.m_honeyItem>' = 'RoyalJelly' AND (<int_Beehive.m_maxHoney> != <max_50_<int_level>> OR <int_enigma•hiveFallback•normalCap> != 50) AND '<string_ewp_enigma•homestead•transitionKind>' = 'mcCapJelly' AND '<string_ewp_enigma•homestead•transitionToken>' != ''
+  data: enigma•homestead•transition•mcCapJelly
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•canonicalCap
+  condition: <int_mastercraftedUnit> = 1 AND '<string_Beehive.m_honeyItem>' = 'RoyalJelly' AND (<int_Beehive.m_maxHoney> != <max_50_<int_level>> OR <int_enigma•hiveFallback•normalCap> != 50)
+  poke:
+  - self: true
+    pars: enigma•homestead•start•mcCapJelly
+- prefab: piece_beehive
+  type: poke, enigma•homestead•start•mcCapAmber
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 1 AND '<string_Beehive.m_honeyItem>' = 'Amber' AND (<int_Beehive.m_maxHoney> != <max_20_<int_level>> OR <int_enigma•hiveFallback•normalCap> != 20)
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, mcCapAmber
+  - self: true
+    pars: enigma•homestead•apply•mcCapAmber
+- prefab: piece_beehive
+  type: poke, enigma•homestead•apply•mcCapAmber
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 1 AND '<string_Beehive.m_honeyItem>' = 'Amber' AND (<int_Beehive.m_maxHoney> != <max_20_<int_level>> OR <int_enigma•hiveFallback•normalCap> != 20) AND '<string_ewp_enigma•homestead•transitionKind>' = 'mcCapAmber' AND '<string_ewp_enigma•homestead•transitionToken>' != ''
+  data: enigma•homestead•transition•mcCapAmber
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•canonicalCap
+  condition: <int_mastercraftedUnit> = 1 AND '<string_Beehive.m_honeyItem>' = 'Amber' AND (<int_Beehive.m_maxHoney> != <max_20_<int_level>> OR <int_enigma•hiveFallback•normalCap> != 20)
+  poke:
+  - self: true
+    pars: enigma•homestead•start•mcCapAmber
+- prefab: piece_beehive
+  type: poke, enigma•homestead•start•mcCapPearl
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 1 AND '<string_Beehive.m_honeyItem>' = 'AmberPearl' AND (<int_Beehive.m_maxHoney> != <max_50_<int_level>> OR <int_enigma•hiveFallback•normalCap> != 50)
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, mcCapPearl
+  - self: true
+    pars: enigma•homestead•apply•mcCapPearl
+- prefab: piece_beehive
+  type: poke, enigma•homestead•apply•mcCapPearl
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 1 AND '<string_Beehive.m_honeyItem>' = 'AmberPearl' AND (<int_Beehive.m_maxHoney> != <max_50_<int_level>> OR <int_enigma•hiveFallback•normalCap> != 50) AND '<string_ewp_enigma•homestead•transitionKind>' = 'mcCapPearl' AND '<string_ewp_enigma•homestead•transitionToken>' != ''
+  data: enigma•homestead•transition•mcCapPearl
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•canonicalCap
+  condition: <int_mastercraftedUnit> = 1 AND '<string_Beehive.m_honeyItem>' = 'AmberPearl' AND (<int_Beehive.m_maxHoney> != <max_50_<int_level>> OR <int_enigma•hiveFallback•normalCap> != 50)
+  poke:
+  - self: true
+    pars: enigma•homestead•start•mcCapPearl
+- prefab: piece_beehive
+  type: poke, enigma•homestead•start•mcCapQueen
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 1 AND '<string_Beehive.m_honeyItem>' = 'QueenBee' AND (<int_Beehive.m_maxHoney> != <max_2_<int_level>> OR <int_enigma•hiveFallback•normalCap> != 2)
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, mcCapQueen
+  - self: true
+    pars: enigma•homestead•apply•mcCapQueen
+- prefab: piece_beehive
+  type: poke, enigma•homestead•apply•mcCapQueen
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_mastercraftedUnit> = 1 AND '<string_Beehive.m_honeyItem>' = 'QueenBee' AND (<int_Beehive.m_maxHoney> != <max_2_<int_level>> OR <int_enigma•hiveFallback•normalCap> != 2) AND '<string_ewp_enigma•homestead•transitionKind>' = 'mcCapQueen' AND '<string_ewp_enigma•homestead•transitionToken>' != ''
+  data: enigma•homestead•transition•mcCapQueen
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•canonicalCap
+  condition: <int_mastercraftedUnit> = 1 AND '<string_Beehive.m_honeyItem>' = 'QueenBee' AND (<int_Beehive.m_maxHoney> != <max_2_<int_level>> OR <int_enigma•hiveFallback•normalCap> != 2)
+  poke:
+  - self: true
+    pars: enigma•homestead•start•mcCapQueen
+- prefab: piece_beehive
+  type: poke, enigma•homestead•canonicalCap
+  fallback: true
+  poke:
+  - self: true
+    pars: enigma•homestead•maskUpdate
+  - self: true
+    pars: enigma•homestead•biome
+- prefab: piece_beehive
+  type: poke, enigma•homestead•start•fallbackEnter
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_enigma•hiveFallback•active> = 0
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, fallbackEnter
+  - self: true
+    pars: enigma•homestead•apply•fallbackEnter
+- prefab: piece_beehive
+  type: poke, enigma•homestead•apply•fallbackEnter
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_enigma•hiveFallback•active> = 0 AND '<string_ewp_enigma•homestead•transitionKind>' = 'fallbackEnter' AND '<string_ewp_enigma•homestead•transitionToken>' != ''
+  data: enigma•homestead•transition•fallbackEnter
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•start•fallbackLeave
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_enigma•hiveFallback•active> = 1
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, fallbackLeave
+  - self: true
+    pars: enigma•homestead•apply•fallbackLeave
+- prefab: piece_beehive
+  type: poke, enigma•homestead•apply•fallbackLeave
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_enigma•hiveFallback•active> = 1 AND '<string_ewp_enigma•homestead•transitionKind>' = 'fallbackLeave' AND '<string_ewp_enigma•homestead•transitionToken>' != ''
+  data: enigma•homestead•transition•fallbackLeave
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•biome
+  condition: <modlong_<divlong_<int_enigma•hiveFallback•allowedMask>_1>_2> = 0 AND <int_enigma•hiveFallback•active> = 0
+  biomes: Meadows
+  poke:
+  - self: true
+    pars: enigma•homestead•start•fallbackEnter
+- prefab: piece_beehive
+  type: poke, enigma•homestead•biome
+  condition: <modlong_<divlong_<int_enigma•hiveFallback•allowedMask>_1>_2> = 1 AND <int_enigma•hiveFallback•active> = 1
+  biomes: Meadows
+  poke:
+  - self: true
+    pars: enigma•homestead•start•fallbackLeave
+- prefab: piece_beehive
+  type: poke, enigma•homestead•biome
+  condition: <modlong_<divlong_<int_enigma•hiveFallback•allowedMask>_2>_2> = 0 AND <int_enigma•hiveFallback•active> = 0
+  biomes: Swamp
+  poke:
+  - self: true
+    pars: enigma•homestead•start•fallbackEnter
+- prefab: piece_beehive
+  type: poke, enigma•homestead•biome
+  condition: <modlong_<divlong_<int_enigma•hiveFallback•allowedMask>_2>_2> = 1 AND <int_enigma•hiveFallback•active> = 1
+  biomes: Swamp
+  poke:
+  - self: true
+    pars: enigma•homestead•start•fallbackLeave
+- prefab: piece_beehive
+  type: poke, enigma•homestead•biome
+  condition: <modlong_<divlong_<int_enigma•hiveFallback•allowedMask>_4>_2> = 0 AND <int_enigma•hiveFallback•active> = 0
+  biomes: Mountain
+  poke:
+  - self: true
+    pars: enigma•homestead•start•fallbackEnter
+- prefab: piece_beehive
+  type: poke, enigma•homestead•biome
+  condition: <modlong_<divlong_<int_enigma•hiveFallback•allowedMask>_4>_2> = 1 AND <int_enigma•hiveFallback•active> = 1
+  biomes: Mountain
+  poke:
+  - self: true
+    pars: enigma•homestead•start•fallbackLeave
+- prefab: piece_beehive
+  type: poke, enigma•homestead•biome
+  condition: <modlong_<divlong_<int_enigma•hiveFallback•allowedMask>_8>_2> = 0 AND <int_enigma•hiveFallback•active> = 0
+  biomes: BlackForest
+  poke:
+  - self: true
+    pars: enigma•homestead•start•fallbackEnter
+- prefab: piece_beehive
+  type: poke, enigma•homestead•biome
+  condition: <modlong_<divlong_<int_enigma•hiveFallback•allowedMask>_8>_2> = 1 AND <int_enigma•hiveFallback•active> = 1
+  biomes: BlackForest
+  poke:
+  - self: true
+    pars: enigma•homestead•start•fallbackLeave
+- prefab: piece_beehive
+  type: poke, enigma•homestead•biome
+  condition: <modlong_<divlong_<int_enigma•hiveFallback•allowedMask>_16>_2> = 0 AND <int_enigma•hiveFallback•active> = 0
+  biomes: Plains
+  poke:
+  - self: true
+    pars: enigma•homestead•start•fallbackEnter
+- prefab: piece_beehive
+  type: poke, enigma•homestead•biome
+  condition: <modlong_<divlong_<int_enigma•hiveFallback•allowedMask>_16>_2> = 1 AND <int_enigma•hiveFallback•active> = 1
+  biomes: Plains
+  poke:
+  - self: true
+    pars: enigma•homestead•start•fallbackLeave
+- prefab: piece_beehive
+  type: poke, enigma•homestead•biome
+  condition: <modlong_<divlong_<int_enigma•hiveFallback•allowedMask>_32>_2> = 0 AND <int_enigma•hiveFallback•active> = 0
+  biomes: AshLands
+  poke:
+  - self: true
+    pars: enigma•homestead•start•fallbackEnter
+- prefab: piece_beehive
+  type: poke, enigma•homestead•biome
+  condition: <modlong_<divlong_<int_enigma•hiveFallback•allowedMask>_32>_2> = 1 AND <int_enigma•hiveFallback•active> = 1
+  biomes: AshLands
+  poke:
+  - self: true
+    pars: enigma•homestead•start•fallbackLeave
+- prefab: piece_beehive
+  type: poke, enigma•homestead•biome
+  condition: <modlong_<divlong_<int_enigma•hiveFallback•allowedMask>_64>_2> = 0 AND <int_enigma•hiveFallback•active> = 0
+  biomes: DeepNorth
+  poke:
+  - self: true
+    pars: enigma•homestead•start•fallbackEnter
+- prefab: piece_beehive
+  type: poke, enigma•homestead•biome
+  condition: <modlong_<divlong_<int_enigma•hiveFallback•allowedMask>_64>_2> = 1 AND <int_enigma•hiveFallback•active> = 1
+  biomes: DeepNorth
+  poke:
+  - self: true
+    pars: enigma•homestead•start•fallbackLeave
+- prefab: piece_beehive
+  type: poke, enigma•homestead•biome
+  condition: <modlong_<divlong_<int_enigma•hiveFallback•allowedMask>_256>_2> = 0 AND <int_enigma•hiveFallback•active> = 0
+  biomes: Ocean
+  poke:
+  - self: true
+    pars: enigma•homestead•start•fallbackEnter
+- prefab: piece_beehive
+  type: poke, enigma•homestead•biome
+  condition: <modlong_<divlong_<int_enigma•hiveFallback•allowedMask>_256>_2> = 1 AND <int_enigma•hiveFallback•active> = 1
+  biomes: Ocean
+  poke:
+  - self: true
+    pars: enigma•homestead•start•fallbackLeave
+- prefab: piece_beehive
+  type: poke, enigma•homestead•biome
+  condition: <modlong_<divlong_<int_enigma•hiveFallback•allowedMask>_512>_2> = 0 AND <int_enigma•hiveFallback•active> = 0
+  biomes: Mistlands
+  poke:
+  - self: true
+    pars: enigma•homestead•start•fallbackEnter
+- prefab: piece_beehive
+  type: poke, enigma•homestead•biome
+  condition: <modlong_<divlong_<int_enigma•hiveFallback•allowedMask>_512>_2> = 1 AND <int_enigma•hiveFallback•active> = 1
+  biomes: Mistlands
+  poke:
+  - self: true
+    pars: enigma•homestead•start•fallbackLeave
+- prefab: piece_beehive
+  type: poke, enigma•homestead•biome
+  fallback: true
+  poke:
+  - self: true
+    pars: enigma•homestead•creditIfDue
+  - self: true
+    pars: enigma•homestead•colony
+  - self: true
+    pars: enigma•homestead•planVisit
+- prefab: piece_beehive
+  type: poke, enigma•homestead•creditIfDue
+  condition: <int_enigma•hiveFallback•active> = 1 AND <sublong_<realtime>_<long_enigma•hiveFallback•creditedAt>> >= <max_1_<ceil_<float_Beehive.m_secPerUnit>>>
+  poke:
+  - self: true
+    pars: enigma•hiveFallback•credit255, <realtime>, <long_enigma•hiveFallback•creditedAt>, <int_level>, <max_1_<ceil_<float_Beehive.m_secPerUnit>>>
+- prefab: piece_beehive
+  type: poke, enigma•hiveFallback•credit255
+  condition: <int_enigma•hiveFallback•active> = 1 AND <par2> = <long_enigma•hiveFallback•creditedAt> AND <par3> = <int_level> AND <par4> = <max_1_<ceil_<float_Beehive.m_secPerUnit>>> AND <par4> > 0 AND <sublong_<par1>_<par2>> >= <par4> AND <max_<par3>_<min_<add_<mul_<min_1_<max_0_<int_mastercraftedUnit>>>_<int_enigma•hiveFallback•normalCap=4>>_<mul_<sub_1_<min_1_<max_0_<int_mastercraftedUnit>>>>_4>>_<add_<par3>_<divlong_<sublong_<par1>_<par2>>_<par4>>>>> != <par3>
+  data: enigma•hiveFallback•credit
+  injectData: true
+  triggerRules: false
+- prefab: piece_beehive
+  type: poke, enigma•hiveFallback•credit255
+  condition: <int_enigma•hiveFallback•active> = 1 AND <par2> = <long_enigma•hiveFallback•creditedAt> AND <par3> = <int_level> AND <par4> = <max_1_<ceil_<float_Beehive.m_secPerUnit>>> AND <par4> > 0 AND <sublong_<par1>_<par2>> >= <par4> AND <max_<par3>_<min_<add_<mul_<min_1_<max_0_<int_mastercraftedUnit>>>_<int_enigma•hiveFallback•normalCap=4>>_<mul_<sub_1_<min_1_<max_0_<int_mastercraftedUnit>>>>_4>>_<add_<par3>_<divlong_<sublong_<par1>_<par2>>_<par4>>>>> = <par3>
+  data: enigma•hiveFallback•creditCappedReceipt
+  injectData: true
+  triggerRules: false
+- prefab: piece_beehive
+  type: poke, enigma•homestead•enroll
+  condition: ((<int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND <int_beehiveNew> = 1 AND <long_ewp_enigma•homestead•nextStageUtc> = 0) AND (<int_beehiveNormal>
+    = 0 AND <int_beehiveEstablished> = 0))
+  data: enigma•homestead•enrollHivenew
+  injectData: true
+  triggerRules: false
+- prefab: piece_beehive
+  type: poke, enigma•homestead•enroll
+  condition: ((<int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND <int_beehiveNormal> = 1 AND <long_ewp_enigma•homestead•nextStageUtc> = 0) AND (<int_beehiveNew>
+    = 0 AND <int_beehiveEstablished> = 0))
+  data: enigma•homestead•enrollHivegrowing
+  injectData: true
+  triggerRules: false
+- prefab: piece_beehive
+  type: poke, enigma•homestead•enroll
+  condition: ((<int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND <int_beehiveEstablished> = 1 AND <long_ewp_enigma•homestead•nextFateUtc> = 0) AND (<int_beehiveNew>
+    = 0 AND <int_beehiveNormal> = 0))
+  data: enigma•homestead•enrollHiveestablished
+  injectData: true
+  triggerRules: false
+- prefab: piece_beehive
+  type: poke, enigma•homestead•colony
+  condition: <int_mastercraftedUnit> = 0 AND <int_beehive> = 0
+  poke:
+  - self: true
+    pars: enigma•homestead•start•hiveNew
+- prefab: piece_beehive
+  type: poke, enigma•homestead•colony
+  condition: <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 1 AND <long_ewp_enigma•homestead•recoverUtc> = 0
+  poke:
+  - self: true
+    pars: enigma•homestead•legacySick
+- prefab: piece_beehive
+  type: poke, enigma•homestead•legacySick
+  condition: <int_beehiveNew> = 1 AND <int_beehiveNormal> = 0 AND <int_beehiveEstablished> = 0
+  poke:
+  - self: true
+    pars: enigma•homestead•start•legacySickNew
+- prefab: piece_beehive
+  type: poke, enigma•homestead•legacySick
+  condition: <int_beehiveNormal> = 1 AND <int_beehiveEstablished> = 0
+  poke:
+  - self: true
+    pars: enigma•homestead•start•legacySickGrowing
+- prefab: piece_beehive
+  type: poke, enigma•homestead•legacySick
+  condition: (<int_beehiveEstablished> = 1 OR (<int_beehiveNew> = 0 AND <int_beehiveNormal> = 0))
+  poke:
+  - self: true
+    pars: enigma•homestead•start•legacySickEstablished
+- prefab: piece_beehive
+  type: poke, enigma•homestead•colony
+  condition: <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 1 AND <long_ewp_enigma•homestead•recoverUtc> > 0 AND <realtime> >= <long_ewp_enigma•homestead•recoverUtc>
+  poke:
+  - self: true
+    pars: enigma•homestead•recovery
+- prefab: piece_beehive
+  type: poke, enigma•homestead•recovery
+  condition: <int_ewp_enigma•homestead•healthyStage> = 1
+  poke:
+  - self: true
+    pars: enigma•homestead•start•recoverNew
+- prefab: piece_beehive
+  type: poke, enigma•homestead•recovery
+  condition: <int_ewp_enigma•homestead•healthyStage> = 2
+  poke:
+  - self: true
+    pars: enigma•homestead•start•recoverGrowing
+- prefab: piece_beehive
+  type: poke, enigma•homestead•recovery
+  condition: <int_ewp_enigma•homestead•healthyStage> = 3
+  poke:
+  - self: true
+    pars: enigma•homestead•start•recoverEstablished
+- prefab: piece_beehive
+  type: poke, enigma•homestead•colony
+  condition: <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 1 AND <realtime> < <long_ewp_enigma•homestead•recoverUtc>
+  poke:
+  - self: true
+    pars: enigma•homestead•spreadIfDue
+- prefab: piece_beehive
+  type: poke, enigma•homestead•colony
+  condition: <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND <int_beehive> = 1
+  poke:
+  - self: true
+    pars: enigma•homestead•enroll
+  - self: true
+    pars: enigma•homestead•healthyVisit
+- prefab: piece_beehive
+  type: poke, enigma•homestead•healthyVisit
+  condition: ((<int_enigma•hiveFallback•active> = 0 AND <int_ewp_enigma•homestead•didColonyAction> = 0 AND <int_beehiveNew> = 1 AND <long_ewp_enigma•homestead•nextStageUtc>
+    > 0 AND <realtime> >= <long_ewp_enigma•homestead•nextStageUtc> AND <sublong_<long_lastTime>_<long_ewp_enigma•homestead•activityBoundary>> > 0 AND <sublong_<ticks>_<long_lastTime>>
+    >= 0 AND <sublong_<ticks>_<long_lastTime>> <= 300000000) AND (<int_beehiveNormal> = 0 AND <int_beehiveEstablished> = 0))
+  poke:
+  - self: true
+    pars: enigma•homestead•start•hiveGrowing
+
+- prefab: piece_beehive
+  type: poke, enigma•homestead•healthyVisit
+  condition: ((<int_enigma•hiveFallback•active> = 0 AND <int_ewp_enigma•homestead•didColonyAction> = 0 AND <int_beehiveNormal> = 1 AND <long_ewp_enigma•homestead•nextStageUtc>
+    > 0 AND <realtime> >= <long_ewp_enigma•homestead•nextStageUtc> AND <sublong_<long_lastTime>_<long_ewp_enigma•homestead•activityBoundary>> > 0 AND <sublong_<ticks>_<long_lastTime>>
+    >= 0 AND <sublong_<ticks>_<long_lastTime>> <= 300000000) AND (<int_beehiveNew> = 0 AND <int_beehiveEstablished> = 0))
+  poke:
+  - self: true
+    pars: enigma•homestead•start•hiveEstablished
+
+- prefab: piece_beehive
+  type: poke, enigma•homestead•healthyVisit
+  condition: ((<int_enigma•hiveFallback•active> = 0 AND <int_ewp_enigma•homestead•didColonyAction> = 0 AND <int_beehiveEstablished> = 1 AND <long_ewp_enigma•homestead•nextFateUtc>
+    > 0 AND <realtime> >= <long_ewp_enigma•homestead•nextFateUtc>) AND (<int_beehiveNew> = 0 AND <int_beehiveNormal> = 0))
+  poke:
+  - target: <string_ewp_enigma•homestead•observer>
+    pars: enigma•homestead•fateObserver, <zdo>, <long_ewp_enigma•homestead•generation>, <x>, <z>, <y>, <string_ewp_enigma•homestead•observerCid>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•healthyVisit
+  fallback: true
+  poke: []
+  condition: ((<int_beehiveNew> = 1 AND <int_beehiveNormal> = 0 AND <int_beehiveEstablished> = 0) OR (<int_beehiveNew> = 0 AND ((<int_beehiveNormal> = 1 AND <int_beehiveEstablished>
+    = 0) OR (<int_beehiveNormal> = 0 AND <int_beehiveEstablished> = 1))))
+- prefab: piece_beehive
+  type: poke, enigma•homestead•spreadIfDue
+  condition: <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 1 AND <int_enigma•hiveFallback•active> = 0 AND <long_ewp_enigma•homestead•spreadUtc> > 0 AND <realtime> >= <long_ewp_enigma•homestead•spreadUtc> AND <realtime> < <long_ewp_enigma•homestead•recoverUtc>
+  poke:
+  - self: true
+    pars: enigma•homestead•commitSpread
+  - self: true
+    pars: enigma•homestead•emitSpread
+- prefab: piece_beehive
+  type: poke, enigma•homestead•commitSpread
+  condition: <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 1 AND <int_enigma•hiveFallback•active> = 0 AND <long_ewp_enigma•homestead•spreadUtc> > 0 AND <realtime> >= <long_ewp_enigma•homestead•spreadUtc> AND <realtime> < <long_ewp_enigma•homestead•recoverUtc>
+  data: enigma•homestead•spreadCommitted
+  injectData: true
+  triggerRules: false
+- prefab: piece_beehive
+  type: poke, enigma•homestead•emitSpread
+  condition: <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 1 AND <int_enigma•hiveFallback•active> = 0 AND <realtime> < <long_ewp_enigma•homestead•recoverUtc> AND <int_ewp_enigma•homestead•spreadAvailable> = 1
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 20
+    maxHeight: 4
+    limit: 1
+    random: false
+    filters:
+    - int, mastercraftedUnit, 0
+    - int, beehiveSick, 0
+    - int, beehive, 1
+    - int, enigma•hiveFallback•active, 0
+    - int, ewp_enigma•homestead•terminal, 0
+    pars: enigma•homestead•receiveSpread, <zdo>, <long_ewp_enigma•homestead•spreadToken>, <globalkey_enigma•world•id=unbound>, <x>, <z>, <y>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•receiveSpread
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND <int_enigma•hiveFallback•active> = 0 AND '<par3>' = '<globalkey_enigma•world•id=unbound>' AND <distance_<x>,<z>,0_<par4>,<par5>,0> <= 20 AND <abs_<sub_<y>_<par6>>> <= 4
+  poke:
+  - target: <par1>
+    pars: enigma•homestead•verifySpread, <zdo>, <par2>, <par3>, <x>, <z>, <y>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•verifySpread
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 1 AND <int_enigma•hiveFallback•active> = 0 AND <realtime> < <long_ewp_enigma•homestead•recoverUtc> AND <par2> = <long_ewp_enigma•homestead•spreadToken> AND '<par3>' = '<globalkey_enigma•world•id=unbound>' AND <distance_<x>,<z>,0_<par4>,<par5>,0> <= 20 AND <abs_<sub_<y>_<par6>>> <= 4 AND <int_ewp_enigma•homestead•spreadAvailable> = 1
+  poke:
+  - self: true
+    pars: enigma•homestead•consumeSpread
+  - target: <par1>
+    pars: enigma•homestead•start•sickSecondary
+- prefab: Player
+  type: poke, enigma•homestead•fateObserver
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''<pchar>'' = ''<cid>'')) AND <float_health=<float_max_health=1>> > 0 AND ''<par6>'' = ''<cid>'' AND ''<par7>'' = ''<globalkey_enigma•world•id=unbound>'' AND <distance_<x>,<z>,0_<par3>,<par4>,0> <= 20 AND <abs_<sub_<y>_<par5>>> <= 5'
+  poke:
+  - target: <par1>
+    pars: enigma•homestead•admitFate, <par2>, <zdo>, <cid>, <par7>, <x>, <z>, <y>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•admitFate
+  condition: ((<float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND
+    <int_enigma•hiveFallback•active> = 0 AND <int_beehiveEstablished> = 1 AND <int_ewp_enigma•homestead•didColonyAction> = 0 AND <par1> = <long_ewp_enigma•homestead•generation>
+    AND '<par4>' = '<globalkey_enigma•world•id=unbound>' AND <long_ewp_enigma•homestead•nextFateUtc> > 0 AND <realtime> >= <long_ewp_enigma•homestead•nextFateUtc> AND <distance_<x>,<z>,0_<par5>,<par6>,0>
+    <= 20 AND <abs_<sub_<y>_<par7>>> <= 5) AND (<int_beehiveNew> = 0 AND <int_beehiveNormal> = 0))
+  poke:
+  - self: true
+    pars: enigma•homestead•commitFate
+  - self: true
+    pars: enigma•homestead•rollFate, <long_ewp_enigma•homestead•fateGeneration>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•commitFate
+  condition: ((<float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND
+    <int_enigma•hiveFallback•active> = 0 AND <int_beehiveEstablished> = 1 AND <int_ewp_enigma•homestead•didColonyAction> = 0 AND <realtime> >= <long_ewp_enigma•homestead•nextFateUtc>)
+    AND (<int_beehiveNew> = 0 AND <int_beehiveNormal> = 0))
+  data: enigma•homestead•fateCommitted
+  injectData: true
+  triggerRules: false
+- prefab: piece_beehive
+  type: poke, enigma•homestead•dispatchFate
+  condition: ((<float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND
+    <int_enigma•hiveFallback•active> = 0 AND <int_beehiveEstablished> = 1 AND <par1> = <long_ewp_enigma•homestead•fateGeneration> AND <int_ewp_enigma•homestead•didColonyAction>
+    = 1 AND <int_ewp_enigma•homestead•fateDraw> >= 1 AND <int_ewp_enigma•homestead•fateDraw> <= 5) AND (<int_beehiveNew> = 0 AND <int_beehiveNormal> = 0))
+  poke:
+  - prefab: Beech1,Birch1,Birch1_aut,Birch2,Birch2_aut,Oak1,FirTree,Pinetree_01
+    maxDistance: 32
+    maxHeight: 6
+    limit: 1
+    random: false
+    pars: enigma•homestead•migrationTree, <zdo>, <par1>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•dispatchFate
+  condition: ((<float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND
+    <int_enigma•hiveFallback•active> = 0 AND <int_beehiveEstablished> = 1 AND <par1> = <long_ewp_enigma•homestead•fateGeneration> AND <int_ewp_enigma•homestead•didColonyAction>
+    = 1 AND <int_ewp_enigma•homestead•fateDraw> >= 6 AND <int_ewp_enigma•homestead•fateDraw> <= 8 AND <int_level> = 0) AND (<int_beehiveNew> = 0 AND <int_beehiveNormal>
+    = 0))
+  poke:
+  - self: true
+    pars: enigma•homestead•abandon, <par1>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•abandon
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND <int_enigma•hiveFallback•active> = 0 AND <int_beehiveEstablished> = 1 AND <par1> = <long_ewp_enigma•homestead•fateGeneration> AND <int_ewp_enigma•homestead•didColonyAction> = 1 AND <int_level> = 0
+  poke:
+  - self: true
+    pars: enigma•homestead•publishNotice, <enigmaText.BeeHiveRealism.ABeeColonyNearJustAbandonedThe>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+  spawn:
+  - prefab: vfx_beehive_destroyed
+    triggerRules: false
+- prefab: piece_beehive
+  type: poke, enigma•homestead•dispatchFate
+  condition: ((<float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND
+    <int_enigma•hiveFallback•active> = 0 AND <int_beehiveEstablished> = 1 AND <par1> = <long_ewp_enigma•homestead•fateGeneration> AND <int_ewp_enigma•homestead•didColonyAction>
+    = 1 AND <int_ewp_enigma•homestead•fateDraw> >= 9 AND <int_ewp_enigma•homestead•fateDraw> <= 13 AND <int_level> = 0) AND (<int_beehiveNew> = 0 AND <int_beehiveNormal>
+    = 0))
+  poke:
+  - self: true
+    pars: enigma•homestead•aggressive, <par1>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•aggressive
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND <int_enigma•hiveFallback•active> = 0 AND <int_beehiveEstablished> = 1 AND <par1> = <long_ewp_enigma•homestead•fateGeneration> AND <int_ewp_enigma•homestead•didColonyAction> = 1 AND <int_level> = 0
+  poke:
+  - self: true
+    pars: enigma•homestead•publishNotice, <enigmaText.BeeHiveRealism.ABeeColonyNearJustBecameAggressive>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+  spawn:
+  - prefab: Beehive
+    pos: 0,0,1
+    triggerRules: true
+  - prefab: vfx_beehive_destroyed
+    triggerRules: false
+- prefab: piece_beehive
+  type: poke, enigma•homestead•dispatchFate
+  condition: ((<float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND
+    <int_enigma•hiveFallback•active> = 0 AND <int_beehiveEstablished> = 1 AND <par1> = <long_ewp_enigma•homestead•fateGeneration> AND <int_ewp_enigma•homestead•didColonyAction>
+    = 1 AND <int_ewp_enigma•homestead•fateDraw> >= 14 AND <int_ewp_enigma•homestead•fateDraw> <= 16) AND (<int_beehiveNew> = 0 AND <int_beehiveNormal> = 0))
+  poke:
+  - self: true
+    pars: enigma•homestead•start•sickPrimary
+- prefab: Beech1,Birch1,Birch1_aut,Birch2,Birch2_aut,Oak1,FirTree,Pinetree_01
+  type: poke, enigma•homestead•migrationTree
+  condition: '''<par3>'' = ''<globalkey_enigma•world•id=unbound>'''
+  poke:
+  - target: <par1>
+    pars: enigma•homestead•acceptTree, <zdo>, <par2>, <par3>, <x>, <z>, <y>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•acceptTree
+  condition: ((<float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND <int_enigma•hiveFallback•active>
+    = 0 AND <par2> = <long_ewp_enigma•homestead•fateGeneration> AND '<par3>' = '<globalkey_enigma•world•id=unbound>' AND <distance_<x>,<z>,0_<par4>,<par5>,0> <= 32 AND <abs_<sub_<y>_<par6>>>
+    <= 6) AND ((<int_beehiveNew> = 1 AND <int_beehiveNormal> = 0 AND <int_beehiveEstablished> = 0) OR (<int_beehiveNew> = 0 AND ((<int_beehiveNormal> = 1 AND <int_beehiveEstablished>
+    = 0) OR (<int_beehiveNormal> = 0 AND <int_beehiveEstablished> = 1)))))
+  poke:
+  - target: <par1>
+    pars: enigma•homestead•verifyMigrationTree, <zdo>, <par2>, <par3>, <par4>, <par5>, <par6>
+- prefab: Beech1,Birch1,Birch1_aut,Birch2,Birch2_aut,Oak1,FirTree,Pinetree_01
+  type: poke, enigma•homestead•verifyMigrationTree
+  condition: '''<par3>'' = ''<globalkey_enigma•world•id=unbound>'' AND <x> = <par4> AND <z> = <par5> AND <y> = <par6>'
+  poke:
+  - target: <par1>
+    pars: enigma•homestead•migrationDestination, <zdo>, <par2>, <par3>, <x>, <z>, <y>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•migrationDestination
+  condition: ((<float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND <int_enigma•hiveFallback•active>
+    = 0 AND <par2> = <long_ewp_enigma•homestead•fateGeneration> AND '<par3>' = '<globalkey_enigma•world•id=unbound>') AND ((<int_beehiveNew> = 1 AND <int_beehiveNormal> = 0 AND
+    <int_beehiveEstablished> = 0) OR (<int_beehiveNew> = 0 AND ((<int_beehiveNormal> = 1 AND <int_beehiveEstablished> = 0) OR (<int_beehiveNormal> = 0 AND <int_beehiveEstablished>
+    = 1)))))
+  poke:
+  - self: true
+    pars: enigma•homestead•rememberTree, <par1>, <par4>, <par5>, <par6>
+  - self: true
+    pars: enigma•homestead•start•migration
+- prefab: piece_beehive
+  type: poke, enigma•homestead•rememberTree
+  data: enigma•homestead•treeReceipt
+  injectData: true
+  triggerRules: false
+- prefab: piece_beehive
+  type: poke, enigma•homestead•start•migration
+  condition: ((<float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks>
+    AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND <int_enigma•hiveFallback•active> = 0 AND <int_beehiveEstablished> = 1) AND (<int_beehiveNew> = 0 AND <int_beehiveNormal>
+    = 0))
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, migration
+  - self: true
+    pars: enigma•homestead•apply•migration
+- prefab: piece_beehive
+  type: poke, enigma•homestead•apply•migration
+  condition: ((<float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks>
+    AND <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND <int_enigma•hiveFallback•active> = 0 AND <int_beehiveEstablished> = 1 AND '<string_ewp_enigma•homestead•transitionKind>'
+    = 'migration' AND '<string_ewp_enigma•homestead•transitionToken>' != '') AND (<int_beehiveNew> = 0 AND <int_beehiveNormal> = 0))
+  data: enigma•homestead•transition•migration
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_beehive
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•afterTransition
+  condition: '''<string_ewp_enigma•homestead•transitionKind>'' = ''migration'' AND <int_ewp_enigma•homestead•receiptDone> = 1'
+  poke:
+  - self: true
+    pars: enigma•homestead•publishNotice, <enigmaText.BeeHiveRealism.ABeeColonyNearJustMovedOnto>
+  - self: true
+    pars: enigma•homestead•profile
+  spawn:
+  - prefab: fx_BonusYield
+    triggerRules: false
+- prefab: piece_birdnest
+  type: poke, enigma•homestead•profile
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <int_enigma•homestead•wildNest> = 0
+  poke:
+  - self: true
+    pars: enigma•homestead•nestVisit
+  - self: true
+    pars: enigma•homestead•planVisit
+- prefab: piece_birdnest
+  type: poke, enigma•homestead•start•nestNew
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_enigma•homestead•wildNest> = 0 AND <int_enigma•birdNest•stage> = 0
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, nestNew
+  - self: true
+    pars: enigma•homestead•apply•nestNew
+- prefab: piece_birdnest
+  type: poke, enigma•homestead•apply•nestNew
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks> AND <int_enigma•homestead•wildNest> = 0 AND <int_enigma•birdNest•stage> = 0 AND '<string_ewp_enigma•homestead•transitionKind>' = 'nestNew' AND '<string_ewp_enigma•homestead•transitionToken>' != ''
+  data: enigma•homestead•transition•nestNew
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_birdnest
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_birdnest
+  type: poke, enigma•homestead•afterTransition
+  condition: '''<string_ewp_enigma•homestead•transitionKind>'' = ''nestNew'' AND <int_ewp_enigma•homestead•receiptDone> = 1'
+  poke:
+  - self: true
+    pars: enigma•homestead•publishNotice, <enigmaText.Homestead.nestNew>
+  - self: true
+    pars: enigma•homestead•profile
+  spawn:
+  - prefab: fx_BonusYield
+    triggerRules: false
+- prefab: piece_birdnest
+  type: poke, enigma•homestead•start•nestGrowing
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks>
+    AND <int_enigma•homestead•wildNest> = 0 AND <int_enigma•birdNest•stage> = 1 AND <sublong_<long_lastTime>_<long_ewp_enigma•homestead•activityBoundary>> >
+    0 AND <sublong_<ticks>_<long_lastTime>> >= 0 AND <sublong_<ticks>_<long_lastTime>> <= 300000000 AND <int_ewp_enigma•homestead•didColonyAction> = 0 AND <long_ewp_enigma•homestead•nextStageUtc>
+    > 0 AND <realtime> >= <long_ewp_enigma•homestead•nextStageUtc>
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, nestGrowing
+  - self: true
+    pars: enigma•homestead•apply•nestGrowing
+
+- prefab: piece_birdnest
+  type: poke, enigma•homestead•apply•nestGrowing
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks>
+    AND <int_enigma•homestead•wildNest> = 0 AND <int_enigma•birdNest•stage> = 1 AND <sublong_<long_lastTime>_<long_ewp_enigma•homestead•activityBoundary>> >
+    0 AND <sublong_<ticks>_<long_lastTime>> >= 0 AND <sublong_<ticks>_<long_lastTime>> <= 300000000 AND <int_ewp_enigma•homestead•didColonyAction> = 0 AND <long_ewp_enigma•homestead•nextStageUtc>
+    > 0 AND <realtime> >= <long_ewp_enigma•homestead•nextStageUtc> AND '<string_ewp_enigma•homestead•transitionKind>' = 'nestGrowing' AND '<string_ewp_enigma•homestead•transitionToken>'
+    != ''
+  data: enigma•homestead•transition•nestGrowing
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_birdnest
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+
+- prefab: piece_birdnest
+  type: poke, enigma•homestead•afterTransition
+  condition: '''<string_ewp_enigma•homestead•transitionKind>'' = ''nestGrowing'' AND <int_ewp_enigma•homestead•receiptDone> = 1'
+  poke:
+  - self: true
+    pars: enigma•homestead•publishNotice, <enigmaText.Homestead.nestGrowing>
+  - self: true
+    pars: enigma•homestead•profile
+  spawn:
+  - prefab: fx_BonusYield
+    triggerRules: false
+- prefab: piece_birdnest
+  type: poke, enigma•homestead•start•nestEstablished
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks>
+    AND <int_enigma•homestead•wildNest> = 0 AND <int_enigma•birdNest•stage> = 2 AND <sublong_<long_lastTime>_<long_ewp_enigma•homestead•activityBoundary>> >
+    0 AND <sublong_<ticks>_<long_lastTime>> >= 0 AND <sublong_<ticks>_<long_lastTime>> <= 300000000 AND <int_ewp_enigma•homestead•didColonyAction> = 0 AND <long_ewp_enigma•homestead•nextStageUtc>
+    > 0 AND <realtime> >= <long_ewp_enigma•homestead•nextStageUtc>
+  poke:
+  - self: true
+    pars: enigma•homestead•reserveTransition, nestEstablished
+  - self: true
+    pars: enigma•homestead•apply•nestEstablished
+  objects:
+  - prefab: Beech1,Birch1,Birch1_aut,Birch2,Birch2_aut,Oak1,FirTree,Pinetree_01
+    maxDistance: 12
+    maxHeight: 5
+
+- prefab: piece_birdnest
+  type: poke, enigma•homestead•apply•nestEstablished
+  condition: <float_health=<float_WearNTear.m_health=1>> != 0 AND <int_ewp_enigma•homestead•terminal> = 0 AND <ticks> >= <long_ewp_enigma•homestead•placementReadyTicks>
+    AND <int_enigma•homestead•wildNest> = 0 AND <int_enigma•birdNest•stage> = 2 AND <sublong_<long_lastTime>_<long_ewp_enigma•homestead•activityBoundary>> >
+    0 AND <sublong_<ticks>_<long_lastTime>> >= 0 AND <sublong_<ticks>_<long_lastTime>> <= 300000000 AND <int_ewp_enigma•homestead•didColonyAction> = 0 AND <long_ewp_enigma•homestead•nextStageUtc>
+    > 0 AND <realtime> >= <long_ewp_enigma•homestead•nextStageUtc> AND '<string_ewp_enigma•homestead•transitionKind>' = 'nestEstablished' AND '<string_ewp_enigma•homestead•transitionToken>'
+    != ''
+  data: enigma•homestead•transition•nestEstablished
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: piece_birdnest
+    maxDistance: 40
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - string, ewp_enigma•homestead•successorOf, <zdo>
+    - string, ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+    pars: enigma•homestead•successor, <zdo>, <string_ewp_enigma•homestead•transitionToken>, <globalkey_enigma•world•id=unbound>
+  objects:
+  - prefab: Beech1,Birch1,Birch1_aut,Birch2,Birch2_aut,Oak1,FirTree,Pinetree_01
+    maxDistance: 12
+    maxHeight: 5
+
+- prefab: piece_birdnest
+  type: poke, enigma•homestead•afterTransition
+  condition: '''<string_ewp_enigma•homestead•transitionKind>'' = ''nestEstablished'' AND <int_ewp_enigma•homestead•receiptDone> = 1'
+  poke:
+  - self: true
+    pars: enigma•homestead•publishNotice, <enigmaText.Homestead.nestEstablished>
+  - self: true
+    pars: enigma•homestead•profile
+  spawn:
+  - prefab: fx_BonusYield
+    triggerRules: false
+- prefab: piece_birdnest
+  type: poke, enigma•homestead•nestVisit
+  condition: <int_enigma•homestead•wildNest> = 0 AND <int_enigma•birdNest•stage> = 0
+  poke:
+  - self: true
+    pars: enigma•homestead•start•nestNew
+- prefab: piece_birdnest
+  type: poke, enigma•homestead•nestVisit
+  condition: <int_enigma•homestead•wildNest> = 0 AND <int_enigma•birdNest•stage> = 1
+  poke:
+  - self: true
+    pars: enigma•homestead•enrollNest1
+  - self: true
+    pars: enigma•homestead•dueNest1
+- prefab: piece_birdnest
+  type: poke, enigma•homestead•enrollNest1
+  condition: <long_ewp_enigma•homestead•nextStageUtc> = 0
+  data: enigma•homestead•enrollNest1
+  injectData: true
+  triggerRules: false
+- prefab: piece_birdnest
+  type: poke, enigma•homestead•dueNest1
+  condition: <sublong_<long_lastTime>_<long_ewp_enigma•homestead•activityBoundary>> > 0 AND <sublong_<ticks>_<long_lastTime>> >= 0 AND <sublong_<ticks>_<long_lastTime>>
+    <= 300000000 AND <int_ewp_enigma•homestead•didColonyAction> = 0 AND <long_ewp_enigma•homestead•nextStageUtc> > 0 AND <realtime> >= <long_ewp_enigma•homestead•nextStageUtc>
+  poke:
+  - self: true
+    pars: enigma•homestead•start•nestGrowing
+
+- prefab: piece_birdnest
+  type: poke, enigma•homestead•nestVisit
+  condition: <int_enigma•homestead•wildNest> = 0 AND <int_enigma•birdNest•stage> = 2
+  poke:
+  - self: true
+    pars: enigma•homestead•enrollNest2
+  - self: true
+    pars: enigma•homestead•dueNest2
+- prefab: piece_birdnest
+  type: poke, enigma•homestead•enrollNest2
+  condition: <long_ewp_enigma•homestead•nextStageUtc> = 0
+  data: enigma•homestead•enrollNest2
+  injectData: true
+  triggerRules: false
+- prefab: piece_birdnest
+  type: poke, enigma•homestead•dueNest2
+  condition: <sublong_<long_lastTime>_<long_ewp_enigma•homestead•activityBoundary>> > 0 AND <sublong_<ticks>_<long_lastTime>> >= 0 AND <sublong_<ticks>_<long_lastTime>>
+    <= 300000000 AND <int_ewp_enigma•homestead•didColonyAction> = 0 AND <long_ewp_enigma•homestead•nextStageUtc> > 0 AND <realtime> >= <long_ewp_enigma•homestead•nextStageUtc>
+  poke:
+  - self: true
+    pars: enigma•homestead•start•nestEstablished
+  objects:
+  - prefab: Beech1,Birch1,Birch1_aut,Birch2,Birch2_aut,Oak1,FirTree,Pinetree_01
+    maxDistance: 12
+    maxHeight: 5
+
+- name: enigma•homestead•visitReceipt
+  longs:
+  - ewp_enigma•homestead•visitAfterUtc, <addlong_<realtime>_65>
+  ints:
+  - ewp_enigma•homestead•didColonyAction, 0
+  strings:
+  - ewp_enigma•homestead•observer, <par1>
+  - ewp_enigma•homestead•observerCid, <par2>
+  - ewp_enigma•homestead•world, <par3>
+- name: enigma•homestead•reserveTransition
+  longs:
+  - ewp_enigma•homestead•generation, <addlong_<long_ewp_enigma•homestead•generation>_1>
+  strings:
+  - ewp_enigma•homestead•transitionKind, <par1>
+  - ewp_enigma•homestead•transitionToken, <zdo>•<ticks>•<addlong_<long_ewp_enigma•homestead•generation>_1>
+- name: enigma•homestead•noticeReady
+  ints:
+  - ewp_enigma•homestead•noticePending, 1
+  strings:
+  - ewp_enigma•homestead•noticeText, <par1>
+- name: enigma•homestead•transition•hiveNew
+  ints:
+  - Piece.m_targetNonPlayerBuilt, 1
+  - Piece.m_primaryTarget, 1
+  - Piece.m_randomTarget, 1
+  - Beehive.m_effectOnlyInDaylight, 1
+  - Beehive.m_maxHoney, <max_4_<int_level>>
+  - beehive, 1
+  - beehiveNew, 1
+  - beehiveNormal, 0
+  - beehiveEstablished, 0
+  - beehiveSick, 0
+  - ewp_enigma•homestead•schema, 1
+  - ewp_enigma•homestead•didColonyAction, 1
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - ewp_enigma•homestead•expectedCap, <max_4_<int_level>>
+  - ewp_enigma•homestead•expectedNew, 1
+  - ewp_enigma•homestead•expectedNormal, 0
+  - ewp_enigma•homestead•expectedEstablished, 0
+  - ewp_enigma•homestead•expectedSick, 0
+  - ewp_enigma•homestead•expectedNestStage, <int_enigma•birdNest•stage>
+  floats:
+  - Beehive.m_secPerUnit, 1200
+  - ZSFX.m_maxVol, 0.8
+  - ZSFX.m_customReverbDistance, 20
+  - product, <float_product>
+  - ewp_enigma•homestead•expectedProduct, <float_product>
+  - ewp_enigma•homestead•expectedRate, 1200
+  strings:
+  - Beehive.m_name, <enigmaText.Display281.NewBeehive.45f794b54315>
+  - Beehive.m_honeyItem, Honey
+  - Beehive.m_extractText, <enigmaText.Display281.Harvest.c91ab8b61d37>
+  - Beehive.m_checkText, <enigmaText.Display281.Inspect.e0723a86a5b9>
+  - Beehive.m_areaText, $piece_beehive_area
+  - Beehive.m_sleepText, <enigmaText.Display281.TheSmallColonySleeps.58003de96eaa>
+  - Beehive.m_happyText, <enigmaText.Display281.TheColonyIsStillSmall.cffe2cdaa85c>
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, Honey
+  longs:
+  - ewp_enigma•homestead•nextStageUtc, <addlong_<realtime>_1800>
+  - ewp_enigma•homestead•activityBoundary, <long_lastTime>
+  - lastTime, <long_lastTime>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <long_lastTime>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+- name: enigma•homestead•transition•hiveGrowing
+  ints:
+  - Piece.m_targetNonPlayerBuilt, 1
+  - Piece.m_primaryTarget, 1
+  - Piece.m_randomTarget, 1
+  - Beehive.m_effectOnlyInDaylight, 1
+  - Beehive.m_maxHoney, <max_8_<int_level>>
+  - beehive, 1
+  - beehiveNormal, 1
+  - beehiveNew, 0
+  - beehiveEstablished, 0
+  - beehiveSick, 0
+  - ewp_enigma•homestead•didColonyAction, 1
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - ewp_enigma•homestead•expectedCap, <max_8_<int_level>>
+  - ewp_enigma•homestead•expectedNew, 0
+  - ewp_enigma•homestead•expectedNormal, 1
+  - ewp_enigma•homestead•expectedEstablished, 0
+  - ewp_enigma•homestead•expectedSick, 0
+  - ewp_enigma•homestead•expectedNestStage, <int_enigma•birdNest•stage>
+  floats:
+  - Beehive.m_secPerUnit, 1000
+  - ZSFX.m_maxVol, 0.8
+  - ZSFX.m_customReverbDistance, 20
+  - product, <float_product>
+  - ewp_enigma•homestead•expectedProduct, <float_product>
+  - ewp_enigma•homestead•expectedRate, 1000
+  strings:
+  - Beehive.m_name, <enigmaText.Display281.GrowingBeehive.66074e452790>
+  - Beehive.m_honeyItem, Honey
+  - Beehive.m_extractText, <enigmaText.Display281.Harvest.c91ab8b61d37>
+  - Beehive.m_checkText, <enigmaText.Display281.Inspect.e0723a86a5b9>
+  - Beehive.m_areaText, $piece_beehive_area
+  - Beehive.m_sleepText, <enigmaText.Display281.TheColonySleeps.6972e3b9ee73>
+  - Beehive.m_happyText, <enigmaText.Display281.TheColonyIsGrowing.15a29f0451f1>
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, Honey
+  longs:
+  - ewp_enigma•homestead•nextStageUtc, <addlong_<realtime>_3600>
+  - ewp_enigma•homestead•nextFateUtc, 0
+  - lastTime, <long_lastTime>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <long_lastTime>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+- name: enigma•homestead•transition•hiveEstablished
+  ints:
+  - Piece.m_targetNonPlayerBuilt, 1
+  - Piece.m_primaryTarget, 1
+  - Piece.m_randomTarget, 1
+  - Beehive.m_effectOnlyInDaylight, 1
+  - Beehive.m_maxHoney, <max_16_<int_level>>
+  - beehive, 1
+  - beehiveEstablished, 1
+  - beehiveNew, 0
+  - beehiveNormal, 0
+  - beehiveSick, 0
+  - ewp_enigma•homestead•didColonyAction, 1
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - ewp_enigma•homestead•expectedCap, <max_16_<int_level>>
+  - ewp_enigma•homestead•expectedNew, 0
+  - ewp_enigma•homestead•expectedNormal, 0
+  - ewp_enigma•homestead•expectedEstablished, 1
+  - ewp_enigma•homestead•expectedSick, 0
+  - ewp_enigma•homestead•expectedNestStage, <int_enigma•birdNest•stage>
+  floats:
+  - Beehive.m_secPerUnit, 800
+  - ZSFX.m_maxVol, 0.8
+  - ZSFX.m_customReverbDistance, 20
+  - product, <float_product>
+  - ewp_enigma•homestead•expectedProduct, <float_product>
+  - ewp_enigma•homestead•expectedRate, 800
+  strings:
+  - Beehive.m_name, <enigmaText.Display281.EstablishedBeehive.ff202be60a28>
+  - Beehive.m_honeyItem, Honey
+  - Beehive.m_extractText, <enigmaText.Display281.Harvest.c91ab8b61d37>
+  - Beehive.m_checkText, <enigmaText.Display281.Inspect.e0723a86a5b9>
+  - Beehive.m_areaText, $piece_beehive_area
+  - Beehive.m_sleepText, <enigmaText.Display281.TheEstablishedColonySleeps.1e7e9b5f5106>
+  - Beehive.m_happyText, <enigmaText.Display281.TheColonyIsThriving.8d4fb859928a>
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, Honey
+  longs:
+  - ewp_enigma•homestead•nextStageUtc, 0
+  - ewp_enigma•homestead•nextFateUtc, <addlong_<realtime>_7200>
+  - lastTime, <long_lastTime>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <long_lastTime>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+- name: enigma•homestead•transition•legacySickNew
+  ints:
+  - Piece.m_targetNonPlayerBuilt, 1
+  - Piece.m_primaryTarget, 1
+  - Piece.m_randomTarget, 1
+  - Beehive.m_effectOnlyInDaylight, 1
+  - beehive, 1
+  - beehiveSick, 1
+  - beehiveNew, 1
+  - beehiveNormal, 0
+  - beehiveEstablished, 0
+  - Beehive.m_maxHoney, <max_4_<int_level>>
+  - ewp_enigma•homestead•schema, 1
+  - ewp_enigma•homestead•healthyStage, 1
+  - ewp_enigma•homestead•healthyCap, 4
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - enigma•hiveFallback•normalCap, 4
+  - ewp_enigma•homestead•expectedCap, <max_4_<int_level>>
+  - ewp_enigma•homestead•expectedNew, 1
+  - ewp_enigma•homestead•expectedNormal, 0
+  - ewp_enigma•homestead•expectedEstablished, 0
+  - ewp_enigma•homestead•expectedSick, 1
+  - ewp_enigma•homestead•expectedNestStage, <int_enigma•birdNest•stage>
+  floats:
+  - Beehive.m_secPerUnit, 2400
+  - ZSFX.m_maxVol, 0.8
+  - ZSFX.m_customReverbDistance, 20
+  - product, <float_product>
+  - ewp_enigma•homestead•expectedProduct, <float_product>
+  - ewp_enigma•homestead•expectedRate, 2400
+  strings:
+  - Beehive.m_name, <enigmaText.Display281.SickBeehive.be7a99215bdb>
+  - Beehive.m_honeyItem, Honey
+  - Beehive.m_extractText, <enigmaText.Display281.Harvest.c91ab8b61d37>
+  - Beehive.m_checkText, <enigmaText.Display281.Inspect.e0723a86a5b9>
+  - Beehive.m_areaText, $piece_beehive_area
+  - Beehive.m_sleepText, <enigmaText.Display281.TheColonyIsSickRebuildIts.4a9510601288>
+  - Beehive.m_happyText, <enigmaText.Display281.TheColonyIsSickRebuildIts.4a9510601288>
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, Honey
+  longs:
+  - ewp_enigma•homestead•recoverUtc, <addlong_<realtime>_1800>
+  - ewp_enigma•homestead•spreadUtc, 0
+  - ewp_enigma•homestead•nextStageUtc, <addlong_<realtime>_1800>
+  - lastTime, <long_lastTime>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <long_lastTime>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+- name: enigma•homestead•transition•recoverNew
+  ints:
+  - Piece.m_targetNonPlayerBuilt, 1
+  - Piece.m_primaryTarget, 1
+  - Piece.m_randomTarget, 1
+  - Beehive.m_effectOnlyInDaylight, 1
+  - Beehive.m_maxHoney, <max_4_<int_level>>
+  - beehive, 1
+  - beehiveNew, 1
+  - beehiveNormal, 0
+  - beehiveEstablished, 0
+  - beehiveSick, 0
+  - ewp_enigma•homestead•didColonyAction, 1
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - enigma•hiveFallback•normalCap, 4
+  - ewp_enigma•homestead•expectedCap, <max_4_<int_level>>
+  - ewp_enigma•homestead•expectedNew, 1
+  - ewp_enigma•homestead•expectedNormal, 0
+  - ewp_enigma•homestead•expectedEstablished, 0
+  - ewp_enigma•homestead•expectedSick, 0
+  - ewp_enigma•homestead•expectedNestStage, <int_enigma•birdNest•stage>
+  floats:
+  - Beehive.m_secPerUnit, 1200
+  - ZSFX.m_maxVol, 0.8
+  - ZSFX.m_customReverbDistance, 20
+  - product, <float_product>
+  - ewp_enigma•homestead•expectedProduct, <float_product>
+  - ewp_enigma•homestead•expectedRate, 1200
+  strings:
+  - Beehive.m_name, <enigmaText.Display281.NewBeehive.45f794b54315>
+  - Beehive.m_honeyItem, Honey
+  - Beehive.m_extractText, <enigmaText.Display281.Harvest.c91ab8b61d37>
+  - Beehive.m_checkText, <enigmaText.Display281.Inspect.e0723a86a5b9>
+  - Beehive.m_areaText, $piece_beehive_area
+  - Beehive.m_sleepText, <enigmaText.Display281.TheSmallColonySleeps.58003de96eaa>
+  - Beehive.m_happyText, <enigmaText.Display281.TheColonyIsStillSmall.cffe2cdaa85c>
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, Honey
+  longs:
+  - ewp_enigma•homestead•recoverUtc, 0
+  - ewp_enigma•homestead•spreadUtc, 0
+  - ewp_enigma•homestead•nextFateUtc, 0
+  - lastTime, <long_lastTime>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <long_lastTime>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+- name: enigma•homestead•transition•legacySickGrowing
+  ints:
+  - Piece.m_targetNonPlayerBuilt, 1
+  - Piece.m_primaryTarget, 1
+  - Piece.m_randomTarget, 1
+  - Beehive.m_effectOnlyInDaylight, 1
+  - beehive, 1
+  - beehiveSick, 1
+  - beehiveNew, 0
+  - beehiveNormal, 1
+  - beehiveEstablished, 0
+  - Beehive.m_maxHoney, <max_8_<int_level>>
+  - ewp_enigma•homestead•schema, 1
+  - ewp_enigma•homestead•healthyStage, 2
+  - ewp_enigma•homestead•healthyCap, 8
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - enigma•hiveFallback•normalCap, 8
+  - ewp_enigma•homestead•expectedCap, <max_8_<int_level>>
+  - ewp_enigma•homestead•expectedNew, 0
+  - ewp_enigma•homestead•expectedNormal, 1
+  - ewp_enigma•homestead•expectedEstablished, 0
+  - ewp_enigma•homestead•expectedSick, 1
+  - ewp_enigma•homestead•expectedNestStage, <int_enigma•birdNest•stage>
+  floats:
+  - Beehive.m_secPerUnit, 2400
+  - ZSFX.m_maxVol, 0.8
+  - ZSFX.m_customReverbDistance, 20
+  - product, <float_product>
+  - ewp_enigma•homestead•expectedProduct, <float_product>
+  - ewp_enigma•homestead•expectedRate, 2400
+  strings:
+  - Beehive.m_name, <enigmaText.Display281.SickBeehive.be7a99215bdb>
+  - Beehive.m_honeyItem, Honey
+  - Beehive.m_extractText, <enigmaText.Display281.Harvest.c91ab8b61d37>
+  - Beehive.m_checkText, <enigmaText.Display281.Inspect.e0723a86a5b9>
+  - Beehive.m_areaText, $piece_beehive_area
+  - Beehive.m_sleepText, <enigmaText.Display281.TheColonyIsSickRebuildIts.4a9510601288>
+  - Beehive.m_happyText, <enigmaText.Display281.TheColonyIsSickRebuildIts.4a9510601288>
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, Honey
+  longs:
+  - ewp_enigma•homestead•recoverUtc, <addlong_<realtime>_1800>
+  - ewp_enigma•homestead•spreadUtc, 0
+  - ewp_enigma•homestead•nextStageUtc, <addlong_<realtime>_3600>
+  - lastTime, <long_lastTime>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <long_lastTime>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+- name: enigma•homestead•transition•recoverGrowing
+  ints:
+  - Piece.m_targetNonPlayerBuilt, 1
+  - Piece.m_primaryTarget, 1
+  - Piece.m_randomTarget, 1
+  - Beehive.m_effectOnlyInDaylight, 1
+  - Beehive.m_maxHoney, <max_8_<int_level>>
+  - beehive, 1
+  - beehiveNormal, 1
+  - beehiveNew, 0
+  - beehiveEstablished, 0
+  - beehiveSick, 0
+  - ewp_enigma•homestead•didColonyAction, 1
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - enigma•hiveFallback•normalCap, 8
+  - ewp_enigma•homestead•expectedCap, <max_8_<int_level>>
+  - ewp_enigma•homestead•expectedNew, 0
+  - ewp_enigma•homestead•expectedNormal, 1
+  - ewp_enigma•homestead•expectedEstablished, 0
+  - ewp_enigma•homestead•expectedSick, 0
+  - ewp_enigma•homestead•expectedNestStage, <int_enigma•birdNest•stage>
+  floats:
+  - Beehive.m_secPerUnit, 1000
+  - ZSFX.m_maxVol, 0.8
+  - ZSFX.m_customReverbDistance, 20
+  - product, <float_product>
+  - ewp_enigma•homestead•expectedProduct, <float_product>
+  - ewp_enigma•homestead•expectedRate, 1000
+  strings:
+  - Beehive.m_name, <enigmaText.Display281.GrowingBeehive.66074e452790>
+  - Beehive.m_honeyItem, Honey
+  - Beehive.m_extractText, <enigmaText.Display281.Harvest.c91ab8b61d37>
+  - Beehive.m_checkText, <enigmaText.Display281.Inspect.e0723a86a5b9>
+  - Beehive.m_areaText, $piece_beehive_area
+  - Beehive.m_sleepText, <enigmaText.Display281.TheColonySleeps.6972e3b9ee73>
+  - Beehive.m_happyText, <enigmaText.Display281.TheColonyIsGrowing.15a29f0451f1>
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, Honey
+  longs:
+  - ewp_enigma•homestead•recoverUtc, 0
+  - ewp_enigma•homestead•spreadUtc, 0
+  - ewp_enigma•homestead•nextFateUtc, 0
+  - lastTime, <long_lastTime>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <long_lastTime>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+- name: enigma•homestead•transition•legacySickEstablished
+  ints:
+  - Piece.m_targetNonPlayerBuilt, 1
+  - Piece.m_primaryTarget, 1
+  - Piece.m_randomTarget, 1
+  - Beehive.m_effectOnlyInDaylight, 1
+  - beehive, 1
+  - beehiveSick, 1
+  - beehiveNew, 0
+  - beehiveNormal, 0
+  - beehiveEstablished, 1
+  - Beehive.m_maxHoney, <max_16_<int_level>>
+  - ewp_enigma•homestead•schema, 1
+  - ewp_enigma•homestead•healthyStage, 3
+  - ewp_enigma•homestead•healthyCap, 16
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - enigma•hiveFallback•normalCap, 16
+  - ewp_enigma•homestead•expectedCap, <max_16_<int_level>>
+  - ewp_enigma•homestead•expectedNew, 0
+  - ewp_enigma•homestead•expectedNormal, 0
+  - ewp_enigma•homestead•expectedEstablished, 1
+  - ewp_enigma•homestead•expectedSick, 1
+  - ewp_enigma•homestead•expectedNestStage, <int_enigma•birdNest•stage>
+  floats:
+  - Beehive.m_secPerUnit, 2400
+  - ZSFX.m_maxVol, 0.8
+  - ZSFX.m_customReverbDistance, 20
+  - product, <float_product>
+  - ewp_enigma•homestead•expectedProduct, <float_product>
+  - ewp_enigma•homestead•expectedRate, 2400
+  strings:
+  - Beehive.m_name, <enigmaText.Display281.SickBeehive.be7a99215bdb>
+  - Beehive.m_honeyItem, Honey
+  - Beehive.m_extractText, <enigmaText.Display281.Harvest.c91ab8b61d37>
+  - Beehive.m_checkText, <enigmaText.Display281.Inspect.e0723a86a5b9>
+  - Beehive.m_areaText, $piece_beehive_area
+  - Beehive.m_sleepText, <enigmaText.Display281.TheColonyIsSickRebuildIts.4a9510601288>
+  - Beehive.m_happyText, <enigmaText.Display281.TheColonyIsSickRebuildIts.4a9510601288>
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, Honey
+  longs:
+  - ewp_enigma•homestead•recoverUtc, <addlong_<realtime>_1800>
+  - ewp_enigma•homestead•spreadUtc, 0
+  - ewp_enigma•homestead•nextStageUtc, 0
+  - lastTime, <long_lastTime>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <long_lastTime>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+- name: enigma•homestead•transition•recoverEstablished
+  ints:
+  - Piece.m_targetNonPlayerBuilt, 1
+  - Piece.m_primaryTarget, 1
+  - Piece.m_randomTarget, 1
+  - Beehive.m_effectOnlyInDaylight, 1
+  - Beehive.m_maxHoney, <max_16_<int_level>>
+  - beehive, 1
+  - beehiveEstablished, 1
+  - beehiveNew, 0
+  - beehiveNormal, 0
+  - beehiveSick, 0
+  - ewp_enigma•homestead•didColonyAction, 1
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - enigma•hiveFallback•normalCap, 16
+  - ewp_enigma•homestead•expectedCap, <max_16_<int_level>>
+  - ewp_enigma•homestead•expectedNew, 0
+  - ewp_enigma•homestead•expectedNormal, 0
+  - ewp_enigma•homestead•expectedEstablished, 1
+  - ewp_enigma•homestead•expectedSick, 0
+  - ewp_enigma•homestead•expectedNestStage, <int_enigma•birdNest•stage>
+  floats:
+  - Beehive.m_secPerUnit, 800
+  - ZSFX.m_maxVol, 0.8
+  - ZSFX.m_customReverbDistance, 20
+  - product, <float_product>
+  - ewp_enigma•homestead•expectedProduct, <float_product>
+  - ewp_enigma•homestead•expectedRate, 800
+  strings:
+  - Beehive.m_name, <enigmaText.Display281.EstablishedBeehive.ff202be60a28>
+  - Beehive.m_honeyItem, Honey
+  - Beehive.m_extractText, <enigmaText.Display281.Harvest.c91ab8b61d37>
+  - Beehive.m_checkText, <enigmaText.Display281.Inspect.e0723a86a5b9>
+  - Beehive.m_areaText, $piece_beehive_area
+  - Beehive.m_sleepText, <enigmaText.Display281.TheEstablishedColonySleeps.1e7e9b5f5106>
+  - Beehive.m_happyText, <enigmaText.Display281.TheColonyIsThriving.8d4fb859928a>
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, Honey
+  longs:
+  - ewp_enigma•homestead•recoverUtc, 0
+  - ewp_enigma•homestead•spreadUtc, 0
+  - ewp_enigma•homestead•nextFateUtc, <addlong_<realtime>_7200>
+  - lastTime, <long_lastTime>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <long_lastTime>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+- name: enigma•homestead•transition•legacyHealth
+  floats:
+  - WearNTear.m_health, <float_WearNTear. m_health=0>
+  - product, <float_product>
+  - ewp_enigma•homestead•expectedProduct, <float_product>
+  - ewp_enigma•homestead•expectedRate, <float_Beehive.m_secPerUnit>
+  ints:
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - ewp_enigma•homestead•expectedCap, <int_Beehive.m_maxHoney>
+  - ewp_enigma•homestead•expectedNew, <int_beehiveNew>
+  - ewp_enigma•homestead•expectedNormal, <int_beehiveNormal>
+  - ewp_enigma•homestead•expectedEstablished, <int_beehiveEstablished>
+  - ewp_enigma•homestead•expectedSick, <int_beehiveSick>
+  - ewp_enigma•homestead•expectedNestStage, <int_enigma•birdNest•stage>
+  longs:
+  - lastTime, <long_lastTime>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <long_lastTime>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+  strings:
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, <string_Beehive.m_honeyItem>
+- name: enigma•homestead•transition•sickPrimary
+  ints:
+  - Piece.m_targetNonPlayerBuilt, 1
+  - Piece.m_primaryTarget, 1
+  - Piece.m_randomTarget, 1
+  - Beehive.m_effectOnlyInDaylight, 1
+  - beehive, 1
+  - beehiveSick, 1
+  - Beehive.m_maxHoney, <max_<int_Beehive.m_maxHoney>_<int_level>>
+  - ewp_enigma•homestead•didColonyAction, 1
+  - ewp_enigma•homestead•healthyStage, <add_<int_beehiveNew>_<add_<mul_2_<int_beehiveNormal>>_<mul_3_<int_beehiveEstablished>>>>
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - ewp_enigma•homestead•healthyCap, <add_<mul_4_<int_beehiveNew>>_<add_<mul_8_<int_beehiveNormal>>_<mul_16_<int_beehiveEstablished>>>>
+  - ewp_enigma•homestead•expectedCap, <max_<int_Beehive.m_maxHoney>_<int_level>>
+  - ewp_enigma•homestead•expectedNew, <int_beehiveNew>
+  - ewp_enigma•homestead•expectedNormal, <int_beehiveNormal>
+  - ewp_enigma•homestead•expectedEstablished, <int_beehiveEstablished>
+  - ewp_enigma•homestead•expectedSick, 1
+  - ewp_enigma•homestead•expectedNestStage, <int_enigma•birdNest•stage>
+  floats:
+  - Beehive.m_secPerUnit, 2400
+  - ZSFX.m_maxVol, 0.8
+  - ZSFX.m_customReverbDistance, 20
+  - product, <float_product>
+  - ewp_enigma•homestead•expectedProduct, <float_product>
+  - ewp_enigma•homestead•expectedRate, 2400
+  strings:
+  - Beehive.m_name, <enigmaText.Display281.SickBeehive.be7a99215bdb>
+  - Beehive.m_honeyItem, Honey
+  - Beehive.m_extractText, <enigmaText.Display281.Harvest.c91ab8b61d37>
+  - Beehive.m_checkText, <enigmaText.Display281.Inspect.e0723a86a5b9>
+  - Beehive.m_areaText, $piece_beehive_area
+  - Beehive.m_sleepText, <enigmaText.Display281.TheColonyIsSickRebuildIts.4a9510601288>
+  - Beehive.m_happyText, <enigmaText.Display281.TheColonyIsSickRebuildIts.4a9510601288>
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, Honey
+  longs:
+  - ewp_enigma•homestead•recoverUtc, <addlong_<realtime>_1800>
+  - ewp_enigma•homestead•spreadUtc, <addlong_<realtime>_600>
+  - lastTime, <long_lastTime>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <long_lastTime>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+- name: enigma•homestead•transition•sickSecondary
+  ints:
+  - Piece.m_targetNonPlayerBuilt, 1
+  - Piece.m_primaryTarget, 1
+  - Piece.m_randomTarget, 1
+  - Beehive.m_effectOnlyInDaylight, 1
+  - beehive, 1
+  - beehiveSick, 1
+  - Beehive.m_maxHoney, <max_<int_Beehive.m_maxHoney>_<int_level>>
+  - ewp_enigma•homestead•didColonyAction, 1
+  - ewp_enigma•homestead•healthyStage, <add_<int_beehiveNew>_<add_<mul_2_<int_beehiveNormal>>_<mul_3_<int_beehiveEstablished>>>>
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - ewp_enigma•homestead•healthyCap, <add_<mul_4_<int_beehiveNew>>_<add_<mul_8_<int_beehiveNormal>>_<mul_16_<int_beehiveEstablished>>>>
+  - ewp_enigma•homestead•expectedCap, <max_<int_Beehive.m_maxHoney>_<int_level>>
+  - ewp_enigma•homestead•expectedNew, <int_beehiveNew>
+  - ewp_enigma•homestead•expectedNormal, <int_beehiveNormal>
+  - ewp_enigma•homestead•expectedEstablished, <int_beehiveEstablished>
+  - ewp_enigma•homestead•expectedSick, 1
+  - ewp_enigma•homestead•expectedNestStage, <int_enigma•birdNest•stage>
+  floats:
+  - Beehive.m_secPerUnit, 2400
+  - ZSFX.m_maxVol, 0.8
+  - ZSFX.m_customReverbDistance, 20
+  - product, <float_product>
+  - ewp_enigma•homestead•expectedProduct, <float_product>
+  - ewp_enigma•homestead•expectedRate, 2400
+  strings:
+  - Beehive.m_name, <enigmaText.Display281.SickBeehive.be7a99215bdb>
+  - Beehive.m_honeyItem, Honey
+  - Beehive.m_extractText, <enigmaText.Display281.Harvest.c91ab8b61d37>
+  - Beehive.m_checkText, <enigmaText.Display281.Inspect.e0723a86a5b9>
+  - Beehive.m_areaText, $piece_beehive_area
+  - Beehive.m_sleepText, <enigmaText.Display281.TheColonyIsSickRebuildIts.4a9510601288>
+  - Beehive.m_happyText, <enigmaText.Display281.TheColonyIsSickRebuildIts.4a9510601288>
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, Honey
+  longs:
+  - ewp_enigma•homestead•recoverUtc, <addlong_<realtime>_1800>
+  - ewp_enigma•homestead•spreadUtc, 0
+  - lastTime, <long_lastTime>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <long_lastTime>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+- name: enigma•homestead•transition•mcRepairJelly
+  ints:
+  - mastercraftedUnit, 1
+  - beehiveSick, 0
+  - Beehive.m_maxHoney, <max_50_<int_level>>
+  - enigma•hiveFallback•normalCap, 50
+  - Beehive.m_effectOnlyInDaylight, 0
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - ewp_enigma•homestead•expectedCap, <max_50_<int_level>>
+  - ewp_enigma•homestead•expectedNew, <int_beehiveNew>
+  - ewp_enigma•homestead•expectedNormal, <int_beehiveNormal>
+  - ewp_enigma•homestead•expectedEstablished, <int_beehiveEstablished>
+  - ewp_enigma•homestead•expectedSick, 0
+  - ewp_enigma•homestead•expectedNestStage, <int_enigma•birdNest•stage>
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Beehive.m_maxCover, 0.9
+  - Beehive.m_secPerUnit, 180
+  - product, <float_product>
+  - ewp_enigma•homestead•expectedProduct, <float_product>
+  - ewp_enigma•homestead•expectedRate, 180
+  strings:
+  - Beehive.m_honeyItem, RoyalJelly
+  - Beehive.m_name, <enigmaText.Homestead.MastercraftedJelly>
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, RoyalJelly
+  longs:
+  - ewp_enigma•homestead•recoverUtc, 0
+  - ewp_enigma•homestead•spreadUtc, 0
+  - lastTime, <long_lastTime>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <long_lastTime>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+- name: enigma•homestead•transition•mcRepairAmber
+  ints:
+  - mastercraftedUnit, 1
+  - beehiveSick, 0
+  - Beehive.m_maxHoney, <max_20_<int_level>>
+  - enigma•hiveFallback•normalCap, 20
+  - Beehive.m_effectOnlyInDaylight, 0
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - ewp_enigma•homestead•expectedCap, <max_20_<int_level>>
+  - ewp_enigma•homestead•expectedNew, <int_beehiveNew>
+  - ewp_enigma•homestead•expectedNormal, <int_beehiveNormal>
+  - ewp_enigma•homestead•expectedEstablished, <int_beehiveEstablished>
+  - ewp_enigma•homestead•expectedSick, 0
+  - ewp_enigma•homestead•expectedNestStage, <int_enigma•birdNest•stage>
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Beehive.m_maxCover, 0.9
+  - Beehive.m_secPerUnit, 1000
+  - product, <float_product>
+  - ewp_enigma•homestead•expectedProduct, <float_product>
+  - ewp_enigma•homestead•expectedRate, 1000
+  strings:
+  - Beehive.m_honeyItem, Amber
+  - Beehive.m_name, <enigmaText.Homestead.MastercraftedAmber>
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, Amber
+  longs:
+  - ewp_enigma•homestead•recoverUtc, 0
+  - ewp_enigma•homestead•spreadUtc, 0
+  - lastTime, <long_lastTime>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <long_lastTime>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+- name: enigma•homestead•transition•mcRepairPearl
+  ints:
+  - mastercraftedUnit, 1
+  - beehiveSick, 0
+  - Beehive.m_maxHoney, <max_50_<int_level>>
+  - enigma•hiveFallback•normalCap, 50
+  - Beehive.m_effectOnlyInDaylight, 0
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - ewp_enigma•homestead•expectedCap, <max_50_<int_level>>
+  - ewp_enigma•homestead•expectedNew, <int_beehiveNew>
+  - ewp_enigma•homestead•expectedNormal, <int_beehiveNormal>
+  - ewp_enigma•homestead•expectedEstablished, <int_beehiveEstablished>
+  - ewp_enigma•homestead•expectedSick, 0
+  - ewp_enigma•homestead•expectedNestStage, <int_enigma•birdNest•stage>
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Beehive.m_maxCover, 0.9
+  - Beehive.m_secPerUnit, 9000
+  - product, <float_product>
+  - ewp_enigma•homestead•expectedProduct, <float_product>
+  - ewp_enigma•homestead•expectedRate, 9000
+  strings:
+  - Beehive.m_honeyItem, AmberPearl
+  - Beehive.m_name, <enigmaText.Homestead.MastercraftedPearl>
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, AmberPearl
+  longs:
+  - ewp_enigma•homestead•recoverUtc, 0
+  - ewp_enigma•homestead•spreadUtc, 0
+  - lastTime, <long_lastTime>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <long_lastTime>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+- name: enigma•homestead•transition•mcRepairQueen
+  ints:
+  - mastercraftedUnit, 1
+  - beehiveSick, 0
+  - Beehive.m_maxHoney, <max_2_<int_level>>
+  - enigma•hiveFallback•normalCap, 2
+  - Beehive.m_effectOnlyInDaylight, 0
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - ewp_enigma•homestead•expectedCap, <max_2_<int_level>>
+  - ewp_enigma•homestead•expectedNew, <int_beehiveNew>
+  - ewp_enigma•homestead•expectedNormal, <int_beehiveNormal>
+  - ewp_enigma•homestead•expectedEstablished, <int_beehiveEstablished>
+  - ewp_enigma•homestead•expectedSick, 0
+  - ewp_enigma•homestead•expectedNestStage, <int_enigma•birdNest•stage>
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Beehive.m_maxCover, 0.9
+  - Beehive.m_secPerUnit, 1200
+  - product, <float_product>
+  - ewp_enigma•homestead•expectedProduct, <float_product>
+  - ewp_enigma•homestead•expectedRate, 1200
+  strings:
+  - Beehive.m_honeyItem, QueenBee
+  - Beehive.m_name, <enigmaText.Homestead.MastercraftedQueen>
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, QueenBee
+  longs:
+  - ewp_enigma•homestead•recoverUtc, 0
+  - ewp_enigma•homestead•spreadUtc, 0
+  - lastTime, <long_lastTime>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <long_lastTime>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+- name: enigma•homestead•transition•mcCapJelly
+  ints:
+  - Beehive.m_maxHoney, <max_50_<int_level>>
+  - enigma•hiveFallback•normalCap, 50
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - ewp_enigma•homestead•expectedCap, <max_50_<int_level>>
+  - ewp_enigma•homestead•expectedNew, <int_beehiveNew>
+  - ewp_enigma•homestead•expectedNormal, <int_beehiveNormal>
+  - ewp_enigma•homestead•expectedEstablished, <int_beehiveEstablished>
+  - ewp_enigma•homestead•expectedSick, <int_beehiveSick>
+  - ewp_enigma•homestead•expectedNestStage, <int_enigma•birdNest•stage>
+  floats:
+  - product, <float_product>
+  - ewp_enigma•homestead•expectedProduct, <float_product>
+  - ewp_enigma•homestead•expectedRate, <float_Beehive.m_secPerUnit>
+  longs:
+  - lastTime, <long_lastTime>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <long_lastTime>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+  strings:
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, <string_Beehive.m_honeyItem>
+- name: enigma•homestead•transition•mcCapAmber
+  ints:
+  - Beehive.m_maxHoney, <max_20_<int_level>>
+  - enigma•hiveFallback•normalCap, 20
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - ewp_enigma•homestead•expectedCap, <max_20_<int_level>>
+  - ewp_enigma•homestead•expectedNew, <int_beehiveNew>
+  - ewp_enigma•homestead•expectedNormal, <int_beehiveNormal>
+  - ewp_enigma•homestead•expectedEstablished, <int_beehiveEstablished>
+  - ewp_enigma•homestead•expectedSick, <int_beehiveSick>
+  - ewp_enigma•homestead•expectedNestStage, <int_enigma•birdNest•stage>
+  floats:
+  - product, <float_product>
+  - ewp_enigma•homestead•expectedProduct, <float_product>
+  - ewp_enigma•homestead•expectedRate, <float_Beehive.m_secPerUnit>
+  longs:
+  - lastTime, <long_lastTime>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <long_lastTime>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+  strings:
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, <string_Beehive.m_honeyItem>
+- name: enigma•homestead•transition•mcCapPearl
+  ints:
+  - Beehive.m_maxHoney, <max_50_<int_level>>
+  - enigma•hiveFallback•normalCap, 50
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - ewp_enigma•homestead•expectedCap, <max_50_<int_level>>
+  - ewp_enigma•homestead•expectedNew, <int_beehiveNew>
+  - ewp_enigma•homestead•expectedNormal, <int_beehiveNormal>
+  - ewp_enigma•homestead•expectedEstablished, <int_beehiveEstablished>
+  - ewp_enigma•homestead•expectedSick, <int_beehiveSick>
+  - ewp_enigma•homestead•expectedNestStage, <int_enigma•birdNest•stage>
+  floats:
+  - product, <float_product>
+  - ewp_enigma•homestead•expectedProduct, <float_product>
+  - ewp_enigma•homestead•expectedRate, <float_Beehive.m_secPerUnit>
+  longs:
+  - lastTime, <long_lastTime>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <long_lastTime>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+  strings:
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, <string_Beehive.m_honeyItem>
+- name: enigma•homestead•transition•mcCapQueen
+  ints:
+  - Beehive.m_maxHoney, <max_2_<int_level>>
+  - enigma•hiveFallback•normalCap, 2
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - ewp_enigma•homestead•expectedCap, <max_2_<int_level>>
+  - ewp_enigma•homestead•expectedNew, <int_beehiveNew>
+  - ewp_enigma•homestead•expectedNormal, <int_beehiveNormal>
+  - ewp_enigma•homestead•expectedEstablished, <int_beehiveEstablished>
+  - ewp_enigma•homestead•expectedSick, <int_beehiveSick>
+  - ewp_enigma•homestead•expectedNestStage, <int_enigma•birdNest•stage>
+  floats:
+  - product, <float_product>
+  - ewp_enigma•homestead•expectedProduct, <float_product>
+  - ewp_enigma•homestead•expectedRate, <float_Beehive.m_secPerUnit>
+  longs:
+  - lastTime, <long_lastTime>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <long_lastTime>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+  strings:
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, <string_Beehive.m_honeyItem>
+- name: enigma•homestead•transition•fallbackEnter
+  ints:
+  - enigma•hiveFallback•active, 1
+  - enigma•hiveFallback•normalCap, <int_Beehive.m_maxHoney>
+  - Beehive.m_maxHoney, <max_<int_Beehive.m_maxHoney>_<int_level>>
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - ewp_enigma•homestead•expectedCap, <max_<int_Beehive.m_maxHoney>_<int_level>>
+  - ewp_enigma•homestead•expectedNew, <int_beehiveNew>
+  - ewp_enigma•homestead•expectedNormal, <int_beehiveNormal>
+  - ewp_enigma•homestead•expectedEstablished, <int_beehiveEstablished>
+  - ewp_enigma•homestead•expectedSick, <int_beehiveSick>
+  - ewp_enigma•homestead•expectedNestStage, <int_enigma•birdNest•stage>
+  longs:
+  - enigma•hiveFallback•creditedAt, <realtime>
+  - lastTime, <ticks>
+  - ewp_enigma•homestead•activityBoundary, <ticks>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <ticks>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+  floats:
+  - product, 0
+  - ewp_enigma•homestead•expectedProduct, 0
+  - ewp_enigma•homestead•expectedRate, <float_Beehive.m_secPerUnit>
+  strings:
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, <string_Beehive.m_honeyItem>
+- name: enigma•homestead•transition•fallbackLeave
+  ints:
+  - enigma•hiveFallback•active, 0
+  - Beehive.m_maxHoney, <max_<int_enigma•hiveFallback•normalCap>_<int_level>>
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - ewp_enigma•homestead•expectedCap, <max_<int_enigma•hiveFallback•normalCap>_<int_level>>
+  - ewp_enigma•homestead•expectedNew, <int_beehiveNew>
+  - ewp_enigma•homestead•expectedNormal, <int_beehiveNormal>
+  - ewp_enigma•homestead•expectedEstablished, <int_beehiveEstablished>
+  - ewp_enigma•homestead•expectedSick, <int_beehiveSick>
+  - ewp_enigma•homestead•expectedNestStage, <int_enigma•birdNest•stage>
+  longs:
+  - lastTime, <ticks>
+  - ewp_enigma•homestead•activityBoundary, <ticks>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <ticks>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+  floats:
+  - product, 0
+  - ewp_enigma•homestead•expectedProduct, 0
+  - ewp_enigma•homestead•expectedRate, <float_Beehive.m_secPerUnit>
+  strings:
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, <string_Beehive.m_honeyItem>
+- name: enigma•hiveFallback•credit
+  ints:
+  - level, <max_<par3>_<min_<add_<mul_<min_1_<max_0_<int_mastercraftedUnit>>>_<int_enigma•hiveFallback•normalCap=4>>_<mul_<sub_1_<min_1_<max_0_<int_mastercraftedUnit>>>>_4>>_<add_<par3>_<divlong_<sublong_<par1>_<par2>>_<par4>>>>>
+  longs:
+  - enigma•hiveFallback•creditedAt, <sublong_<par1>_<modlong_<sublong_<par1>_<par2>>_<par4>>>
+  - lastTime, <ticks>
+  floats:
+  - product, 0
+- name: enigma•hiveFallback•creditCappedReceipt
+  longs:
+  - enigma•hiveFallback•creditedAt, <sublong_<par1>_<modlong_<sublong_<par1>_<par2>>_<par4>>>
+  - lastTime, <ticks>
+  floats:
+  - product, 0
+- name: enigma•homestead•enrollHivenew
+  longs:
+  - ewp_enigma•homestead•nextStageUtc, <addlong_<realtime>_1800>
+  - ewp_enigma•homestead•activityBoundary, <long_lastTime>
+  ints:
+  - ewp_enigma•homestead•schema, 1
+- name: enigma•homestead•enrollHivegrowing
+  longs:
+  - ewp_enigma•homestead•nextStageUtc, <addlong_<realtime>_3600>
+  - ewp_enigma•homestead•activityBoundary, <long_lastTime>
+  ints:
+  - ewp_enigma•homestead•schema, 1
+- name: enigma•homestead•enrollHiveestablished
+  longs:
+  - ewp_enigma•homestead•nextFateUtc, <addlong_<realtime>_7200>
+  - ewp_enigma•homestead•activityBoundary, <long_lastTime>
+  ints:
+  - ewp_enigma•homestead•schema, 1
+- name: enigma•homestead•spreadCommitted
+  longs:
+  - ewp_enigma•homestead•spreadUtc, 0
+  - ewp_enigma•homestead•spreadToken, <addlong_<long_ewp_enigma•homestead•spreadToken>_1>
+  ints:
+  - ewp_enigma•homestead•spreadAvailable, 1
+- name: enigma•homestead•fateCommitted
+  longs:
+  - ewp_enigma•homestead•nextFateUtc, <addlong_<realtime>_7200>
+  - ewp_enigma•homestead•fateGeneration, <addlong_<long_ewp_enigma•homestead•fateGeneration>_1>
+  ints:
+  - ewp_enigma•homestead•didColonyAction, 1
+  - ewp_enigma•homestead•fateAvailable, 1
+  - ewp_enigma•homestead•fateDraw, <randi_1_101>
+- name: enigma•homestead•treeReceipt
+  strings:
+  - ewp_enigma•homestead•tree, <par1>
+  floats:
+  - ewp_enigma•homestead•treeX, <par2>
+  - ewp_enigma•homestead•treeZ, <par3>
+  - ewp_enigma•homestead•treeY, <par4>
+- name: enigma•homestead•transition•migration
+  position: <float_ewp_enigma•homestead•treeX>,<add_0.6_<float_ewp_enigma•homestead•treeZ>>,<add_2_<float_ewp_enigma•homestead•treeY>>
+  ints:
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - ewp_enigma•homestead•expectedCap, <int_Beehive.m_maxHoney>
+  - ewp_enigma•homestead•expectedNew, <int_beehiveNew>
+  - ewp_enigma•homestead•expectedNormal, <int_beehiveNormal>
+  - ewp_enigma•homestead•expectedEstablished, <int_beehiveEstablished>
+  - ewp_enigma•homestead•expectedSick, <int_beehiveSick>
+  - ewp_enigma•homestead•expectedNestStage, <int_enigma•birdNest•stage>
+  floats:
+  - product, <float_product>
+  - ewp_enigma•homestead•expectedProduct, <float_product>
+  - ewp_enigma•homestead•expectedRate, <float_Beehive.m_secPerUnit>
+  longs:
+  - lastTime, <long_lastTime>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <long_lastTime>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+  strings:
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, <string_Beehive.m_honeyItem>
+- name: enigma•homestead•transition•nestNew
+  ints:
+  - enigma•birdNest•stage, 1
+  - Beehive.m_maxHoney, <max_6_<int_level>>
+  - ewp_enigma•homestead•schema, 1
+  - ewp_enigma•homestead•didColonyAction, 1
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - ewp_enigma•homestead•expectedCap, <max_6_<int_level>>
+  - ewp_enigma•homestead•expectedNew, <int_beehiveNew>
+  - ewp_enigma•homestead•expectedNormal, <int_beehiveNormal>
+  - ewp_enigma•homestead•expectedEstablished, <int_beehiveEstablished>
+  - ewp_enigma•homestead•expectedSick, <int_beehiveSick>
+  - ewp_enigma•homestead•expectedNestStage, 1
+  floats:
+  - Beehive.m_secPerUnit, 900
+  - product, <float_product>
+  - ewp_enigma•homestead•expectedProduct, <float_product>
+  - ewp_enigma•homestead•expectedRate, 900
+  strings:
+  - Beehive.m_honeyItem, Feathers
+  - Beehive.m_name, <enigmaText.Display281.NewBirdNest.1b3cbf7501d8>
+  - Beehive.m_extractText, <enigmaText.Display281.HarvestFeathers.032916d6ce27>
+  - Beehive.m_checkText, <enigmaText.Display281.InspectNest.f01012f135c9>
+  - Beehive.m_happyText, <enigmaText.Display281.TheBirdsAreNestingHere.94fa0e198a24>
+  - Beehive.m_sleepText, <enigmaText.Display281.TheBirdsAreResting.889e3051d6ca>
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, Feathers
+  longs:
+  - ewp_enigma•homestead•nextStageUtc, <addlong_<realtime>_1800>
+  - ewp_enigma•homestead•activityBoundary, <long_lastTime>
+  - lastTime, <long_lastTime>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <long_lastTime>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+- name: enigma•homestead•transition•nestGrowing
+  ints:
+  - enigma•birdNest•stage, 2
+  - Beehive.m_maxHoney, <max_12_<int_level>>
+  - ewp_enigma•homestead•schema, 1
+  - ewp_enigma•homestead•didColonyAction, 1
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - ewp_enigma•homestead•expectedCap, <max_12_<int_level>>
+  - ewp_enigma•homestead•expectedNew, <int_beehiveNew>
+  - ewp_enigma•homestead•expectedNormal, <int_beehiveNormal>
+  - ewp_enigma•homestead•expectedEstablished, <int_beehiveEstablished>
+  - ewp_enigma•homestead•expectedSick, <int_beehiveSick>
+  - ewp_enigma•homestead•expectedNestStage, 2
+  floats:
+  - Beehive.m_secPerUnit, 600
+  - product, <float_product>
+  - ewp_enigma•homestead•expectedProduct, <float_product>
+  - ewp_enigma•homestead•expectedRate, 600
+  strings:
+  - Beehive.m_honeyItem, Feathers
+  - Beehive.m_name, <enigmaText.Display281.GrowingBirdNest.980949279ad0>
+  - Beehive.m_extractText, <enigmaText.Display281.HarvestFeathers.032916d6ce27>
+  - Beehive.m_checkText, <enigmaText.Display281.InspectNest.f01012f135c9>
+  - Beehive.m_sleepText, <enigmaText.Display281.TheBirdsAreResting.889e3051d6ca>
+  - Beehive.m_happyText, <enigmaText.Homestead.NestTreeHint>
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, Feathers
+  longs:
+  - ewp_enigma•homestead•nextStageUtc, <addlong_<realtime>_3600>
+  - lastTime, <long_lastTime>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <long_lastTime>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+- name: enigma•homestead•transition•nestEstablished
+  ints:
+  - enigma•birdNest•stage, 3
+  - Beehive.m_maxHoney, <max_24_<int_level>>
+  - ewp_enigma•homestead•schema, 1
+  - ewp_enigma•homestead•didColonyAction, 1
+  - level, <int_level>
+  - ewp_enigma•homestead•receiptDone, 0
+  - ewp_enigma•homestead•expectedLevel, <int_level>
+  - ewp_enigma•homestead•expectedCap, <max_24_<int_level>>
+  - ewp_enigma•homestead•expectedNew, <int_beehiveNew>
+  - ewp_enigma•homestead•expectedNormal, <int_beehiveNormal>
+  - ewp_enigma•homestead•expectedEstablished, <int_beehiveEstablished>
+  - ewp_enigma•homestead•expectedSick, <int_beehiveSick>
+  - ewp_enigma•homestead•expectedNestStage, 3
+  floats:
+  - Beehive.m_secPerUnit, 300
+  - product, <float_product>
+  - ewp_enigma•homestead•expectedProduct, <float_product>
+  - ewp_enigma•homestead•expectedRate, 300
+  strings:
+  - Beehive.m_honeyItem, Feathers
+  - Beehive.m_name, <enigmaText.Display281.EstablishedBirdNest.f321e00f1dd3>
+  - Beehive.m_extractText, <enigmaText.Display281.HarvestFeathers.032916d6ce27>
+  - Beehive.m_checkText, <enigmaText.Display281.InspectNest.f01012f135c9>
+  - Beehive.m_happyText, <enigmaText.Display281.TheBirdsAreNestingHere.94fa0e198a24>
+  - Beehive.m_sleepText, <enigmaText.Display281.TheBirdsAreResting.889e3051d6ca>
+  - ewp_enigma•homestead•successorOf, <zdo>
+  - ewp_enigma•homestead•receiptToken, <string_ewp_enigma•homestead•transitionToken>
+  - ewp_enigma•homestead•expectedItem, Feathers
+  longs:
+  - ewp_enigma•homestead•nextStageUtc, 0
+  - lastTime, <long_lastTime>
+  - creator, <long_creator>
+  - ewp_enigma•homestead•expectedTime, <long_lastTime>
+  - ewp_enigma•homestead•expectedCreator, <long_creator>
+- name: enigma•homestead•enrollNest1
+  longs:
+  - ewp_enigma•homestead•nextStageUtc, <addlong_<realtime>_1800>
+  - ewp_enigma•homestead•activityBoundary, <long_lastTime>
+- name: enigma•homestead•enrollNest2
+  longs:
+  - ewp_enigma•homestead•nextStageUtc, <addlong_<realtime>_3600>
+  - ewp_enigma•homestead•activityBoundary, <long_lastTime>
+- name: enigma•homestead•wildNestData
+  persistent: true
+  ints:
+  - enigma•homestead•wildNest, 1
+  - Beehive.m_maxHoney, 4
+  longs:
+  - creator, 0
+  floats:
+  - Beehive.m_secPerUnit, 1200
+  strings:
+  - ewp_enigma•homestead•wildNestHostZdo, <zdo>
+  - Beehive.m_honeyItem, Feathers
+  - Beehive.m_name, <enigmaText.Homestead.WildBirdNest>
+- name: enigma•homestead•ordinarySickDonor
+  ints:
+  - mastercraftedUnit, 0
+  - beehiveSick, 1
+- name: enigma•homestead•bearSelection
+  longs:
+  - ewp_enigma•bjornHive365•generation, <addlong_<long_ewp_enigma•bjornHive365•generation>_1>
+  floats:
+  - ewp_enigma•bjornHive365•distance, 4
+  strings:
+  - ewp_enigma•bjornHive365•target, none
+- name: enigma•homestead•bearChosen
+  strings:
+  - ewp_enigma•bjornHive365•target, <par1>
+  floats:
+  - ewp_enigma•bjornHive365•distance, <par3>
+  - ewp_enigma•bjornHive365•reachY, <par4>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•maskUpdate
+  data: int, enigma•hiveFallback•allowedMask, <int_Beehive.m_biome>
+  injectData: true
+  triggerRules: false
+  condition: <int_Beehive.m_biome> > 0 AND <int_enigma•hiveFallback•allowedMask> != <int_Beehive.m_biome>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•maskUpdate
+  data: int, enigma•hiveFallback•allowedMask, <int_Beehive.m_biome.value__>
+  injectData: true
+  triggerRules: false
+  condition: <int_Beehive.m_biome> <= 0 AND <int_enigma•hiveFallback•allowedMask> != <int_Beehive.m_biome.value__>
+- prefab: piece_beehive
+  type: poke, enigma•homestead•consumeSpread
+  data: int, ewp_enigma•homestead•spreadAvailable, 0
+  injectData: true
+  triggerRules: false
+  condition: <int_ewp_enigma•homestead•spreadAvailable> = 1
+- prefab: piece_beehive
+  type: poke, enigma•homestead•rollFate
+  poke:
+  - self: true
+    pars: enigma•homestead•consumeFate
+  - self: true
+    pars: enigma•homestead•dispatchFate, <par1>
+  condition: <par1> = <long_ewp_enigma•homestead•fateGeneration> AND <int_ewp_enigma•homestead•fateAvailable> = 1
+- prefab: piece_beehive
+  type: poke, enigma•homestead•consumeFate
+  data: int, ewp_enigma•homestead•fateAvailable, 0
+  injectData: true
+  triggerRules: false
+  condition: <int_ewp_enigma•homestead•fateAvailable> = 1
+- prefab: piece_beehive,piece_birdnest
+  type: poke, enigma•homestead•planVisit
+  poke:
+  - self: true
+    pars: enigma•homestead•recordPosition
+  - self: true
+    pars: enigma•homestead•planReset
+  - self: true
+    pars: enigma•homestead•proposeDeadlines
+  - self: true
+    pars: enigma•homestead•planCommit
+- prefab: piece_beehive,piece_birdnest
+  type: poke, enigma•homestead•planReset
+  data: long, ewp_enigma•homestead•plannedVisit, 0
+  injectData: true
+  triggerRules: false
+- prefab: piece_beehive,piece_birdnest
+  type: poke, enigma•homestead•proposeDeadline
+  data: long, ewp_enigma•homestead•plannedVisit, <par1>
+  injectData: true
+  triggerRules: false
+  condition: <par1> > <realtime> AND (<long_ewp_enigma•homestead•plannedVisit> = 0 OR <par1> < <long_ewp_enigma•homestead•plannedVisit>)
+- prefab: piece_beehive
+  type: poke, enigma•homestead•proposeDeadlines
+  poke:
+  - self: true
+    pars: enigma•homestead•proposeDeadline, <addlong_<long_enigma•hiveFallback•creditedAt>_<max_1_<ceil_<float_Beehive.m_secPerUnit>>>>
+  condition: <int_enigma•hiveFallback•active> = 1
+- prefab: piece_beehive
+  type: poke, enigma•homestead•proposeDeadlines
+  poke:
+  - self: true
+    pars: enigma•homestead•proposeDeadline, <long_ewp_enigma•homestead•recoverUtc>
+  condition: <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 1
+- prefab: piece_beehive
+  type: poke, enigma•homestead•proposeDeadlines
+  poke:
+  - self: true
+    pars: enigma•homestead•proposeDeadline, <long_ewp_enigma•homestead•spreadUtc>
+  condition: <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 1 AND <int_enigma•hiveFallback•active> = 0
+- prefab: piece_beehive
+  type: poke, enigma•homestead•proposeDeadlines
+  poke:
+  - self: true
+    pars: enigma•homestead•proposeDeadline, <long_ewp_enigma•homestead•nextStageUtc>
+  condition: <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND <int_enigma•hiveFallback•active> = 0 AND (<int_beehiveNew> = 1 OR <int_beehiveNormal> = 1)
+- prefab: piece_beehive
+  type: poke, enigma•homestead•proposeDeadlines
+  poke:
+  - self: true
+    pars: enigma•homestead•proposeDeadline, <long_ewp_enigma•homestead•nextFateUtc>
+  condition: <int_mastercraftedUnit> = 0 AND <int_beehiveSick> = 0 AND <int_enigma•hiveFallback•active> = 0 AND <int_beehiveEstablished> = 1
+- prefab: piece_birdnest
+  type: poke, enigma•homestead•proposeDeadlines
+  poke:
+  - self: true
+    pars: enigma•homestead•proposeDeadline, <long_ewp_enigma•homestead•nextStageUtc>
+  condition: <int_enigma•homestead•wildNest> = 0 AND (<int_enigma•birdNest•stage> = 1 OR <int_enigma•birdNest•stage> = 2)
+- prefab: piece_birdnest
+  type: poke, enigma•homestead•proposeDeadlines
+  poke:
+  - self: true
+    pars: enigma•homestead•proposeDeadline, 9223372036854775807
+  condition: <int_enigma•homestead•wildNest> = 0 AND <int_enigma•birdNest•stage> = 3
+- prefab: piece_beehive,piece_birdnest
+  type: poke, enigma•homestead•planCommit
+  data: long, ewp_enigma•homestead•visitAfterUtc, <long_ewp_enigma•homestead•plannedVisit>
+  injectData: true
+  triggerRules: false
+  condition: <long_ewp_enigma•homestead•plannedVisit> > <realtime>
+- prefab: piece_beehive,piece_birdnest
+  type: poke, enigma•homestead•planCommit
+  data: long, ewp_enigma•homestead•visitAfterUtc, <addlong_<realtime>_65>
+  injectData: true
+  triggerRules: false
+  condition: <long_ewp_enigma•homestead•plannedVisit> <= <realtime>
+- name: enigma•homestead•profilePosition
+  floats:
+  - ewp_enigma•homestead•profileX, <x>
+  - ewp_enigma•homestead•profileZ, <z>
+  - ewp_enigma•homestead•profileY, <y>
+  ints:
+  - ewp_enigma•homestead•positionRecorded, 1
+- prefab: piece_beehive,piece_birdnest
+  type: poke, enigma•homestead•recordPosition
+  data: enigma•homestead•profilePosition
+  injectData: true
+  triggerRules: false
+- prefab: piece_beehive,piece_birdnest
+  type: change, lastTime
+  condition: <int_enigma•homestead•wildNest> = 0 AND <int_ewp_enigma•homestead•positionRecorded> = 1 AND (<float_ewp_enigma•homestead•profileX> != <x> OR <float_ewp_enigma•homestead•profileZ> != <z> OR <float_ewp_enigma•homestead•profileY> != <y>)
+  data: long, ewp_enigma•homestead•visitAfterUtc, 0
+  injectData: true
+  triggerRules: false
+
+# Wild nests and tree beehives do not start domestic lifecycle discovery.
+- prefab: piece_beehive,piece_birdnest
+  types:
+  - create
+  - change, lastTime
+  filter: int, enigma•homestead•wildNest, 0
+  bannedGlobalKeys: enigma•homestead•started
+  commands:
+  - setkey enigma•homestead•started

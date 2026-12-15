@@ -1,0 +1,70 @@
+# Paths and ordinary building pieces stay available.
+- prefab: CraftingStation,StationExtension,CookingStation,Smelter,Fermenter
+  type: create
+  separate: true
+  filter: int, enigma•temple288•refunded, 0
+  bannedFilter: long, creator, 0
+  poke:
+  - prefab: Skull1
+    maxDistance: <max_<max_<enigma•temple288•stationRadiusConfig1>_<enigma•temple288•stationRadiusConfig2>>_<enigma•temple288•stationRadiusConfig3>>
+    maxHeight: 100
+    pars: enigma•temple288•checkStation, <zdo>, <long_creator>, <x>, <z>
+    filters:
+    - int, isWelcomeSkull, 1;3
+    - int, isAnyWelcomeSkull, 1
+- prefab: Skull1
+  type: poke, enigma•temple288•checkStation
+  filters:
+  - int, isWelcomeSkull, 1;3
+  - int, isAnyWelcomeSkull, 1
+  condition: >-
+    '<par1>' != '' AND 'cid•<par2>' != 'cid•0'
+    AND <distance_<x>,<z>,0_<par3>,<par4>,0> <= <enigma•temple288•stationRadiusConfig<int_isWelcomeSkull>>
+  poke:
+  - target: <par1>
+    pars: enigma•temple288•rejectStation, <par2>, <x>, <z>, <enigma•temple288•stationRadiusConfig<int_isWelcomeSkull>>
+- prefab: CraftingStation,StationExtension,CookingStation,Smelter,Fermenter
+  type: poke, enigma•temple288•rejectStation
+  filters:
+  - long, creator, <par1>
+  - int, enigma•temple288•refunded, 0
+  condition: '''cid•<par1>'' != ''cid•0'' AND <distance_<x>,<z>,0_<par2>,<par3>,0> <= <par4>'
+  data: int, enigma•temple288•refunded, 1
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•temple288•refundStation, <par1>, <par2>, <par3>, <par4>
+    delay: 0.01
+- prefab: CraftingStation,StationExtension,CookingStation,Smelter,Fermenter
+  type: poke, enigma•temple288•refundStation
+  filters:
+  - long, creator, <par1>
+  - int, enigma•temple288•refunded, 1
+  condition: '''cid•<par1>'' != ''cid•0'' AND <distance_<x>,<z>,0_<par2>,<par3>,0> <= <par4>'
+  drops: true
+  remove: true
+  triggerRules: false
+  poke:
+  - prefab: Player
+    filter: long, playerID, <par1>
+    maxDistance: 30
+    maxHeight: 30
+    limit: 1
+    random: false
+    pars: enigma•temple288•blockedNotice, <par4>
+- prefab: Player
+  type: poke, enigma•temple288•blockedNotice
+  condition: '(<par1> = <enigma•temple288•stationRadiusConfig1> OR <par1> = <enigma•temple288•stationRadiusConfig2> OR <par1> = <enigma•temple288•stationRadiusConfig3>) AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>''
+    = ''cid•<long_playerID>'' AND <owner> != 0'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Build stations at least <par1> m from this Start Temple.
+    3: int, 0
+- value: enigma•temple288•stationRadius1, 180
+- value: enigma•temple288•stationRadiusConfig1, <config_Enigma_startTempleBlueStationRadius=180>
+- value: enigma•temple288•stationRadius2, 90
+- value: enigma•temple288•stationRadiusConfig2, <config_Enigma_startTempleRedStationRadius=90>
+- value: enigma•temple288•stationRadiusConfig3, <config_Enigma_startTempleGreenStationRadius=90>

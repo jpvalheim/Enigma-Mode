@@ -1,0 +1,99 @@
+# Audit2: guard the actual delayed teleport dispatch, not only the initial request.
+# EWP clientRpc delays retain a peer and packaged coordinates but do not recheck rule conditions.
+# Producers now capture one actor/world/operation-fenced self-poke at the original delay.
+# Only the newest admitted request for this character/world may send; duplicate callbacks consume no second RPC.
+# Start own and paired Pocket cooldowns at the authorized entry dispatch.
+# Keep any running cooldown from an already charged entry.
+# Travel request and dispatch IDs reuse two storage keys per character/world.
+# Existing arrival observers and recovery remain authoritative. A skipped stale callback is not arrival.
+- prefab: Player
+  type: poke, travel302•failedReturn
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND ''parent•<connected>'' = ''parent•0:0'' AND ''request•<par1>'' != ''request•'' AND ''request•<par1>'' = ''request•<load_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•request>'' AND ''request•<par1>'' != ''request•<load_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•dispatched>'' AND ''world•<par2>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''cid•<par3>'' = ''cid•<cid>'' AND ''actor•<par4>'' = ''actor•<zdo>'' AND ''peer•<par5>'' = ''peer•<owner>'' AND ''generation•<par6>'' = ''generation•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0>'' AND ''actor•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>'' = ''actor•<zdo>'' AND ''trip•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>'' = ''<par7>'' AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive=0> = 1 AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending=0> = 1 AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0> = 1 AND ''<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>'' != ''meet'''
+  exec: <save_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•dispatched_<par1>>
+  clientRpc:
+  - name: RPC_TeleportPlayer
+    1: vec, <par9>, <par_10>, <par_11>
+    2: quat, 1
+    3: bool, true
+- prefab: Player
+  type: poke, travel302•meetReturn
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND ''parent•<connected>'' = ''parent•0:0'' AND ''request•<par1>'' != ''request•'' AND ''request•<par1>'' = ''request•<load_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•request>'' AND ''request•<par1>'' != ''request•<load_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•dispatched>'' AND ''world•<par2>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''cid•<par3>'' = ''cid•<cid>'' AND ''actor•<par4>'' = ''actor•<zdo>'' AND ''peer•<par5>'' = ''peer•<owner>'' AND ''generation•<par6>'' = ''generation•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0>'' AND ''actor•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>'' = ''actor•<zdo>'' AND ''trip•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>'' = ''<par7>'' AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive=0> = 1 AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending=0> = 1 AND ''<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>'' = ''meet'''
+  exec: <save_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•dispatched_<par1>>
+  clientRpc:
+  - name: RPC_TeleportPlayer
+    1: vec, <par9>, <par_10>, <par_11>
+    2: quat, 1
+    3: bool, true
+- prefab: Player
+  type: poke, travel302•ownEntry
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND ''parent•<connected>'' = ''parent•0:0'' AND ''request•<par1>'' != ''request•'' AND ''request•<par1>'' = ''request•<load_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•request>'' AND ''request•<par1>'' != ''request•<load_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•dispatched>'' AND ''world•<par2>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''cid•<par3>'' = ''cid•<cid>'' AND ''actor•<par4>'' = ''actor•<zdo>'' AND ''peer•<par5>'' = ''peer•<owner>'' AND ''generation•<par6>'' = ''generation•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0>'' AND ''actor•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>'' = ''actor•<zdo>'' AND ''trip•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>'' = ''<par7>'' AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive=0> = 1 AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit=0> = 1 AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending=0> = 0 AND ''<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>'' != ''meet'''
+  exec:
+  - function: <save_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•dispatched_<par1>>
+  - function: <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownUntil_<addlong_<realtime>_<pocket•cooldownSeconds>>> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownActive_1>
+    condition: <realtime> >= <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownUntil=0>
+  clientRpc:
+  - name: RPC_TeleportPlayer
+    1: vec, <par9>, <par_10>, <par_11>
+    2: quat, 1
+    3: bool, true
+- prefab: Player
+  type: poke, travel302•normalReturn
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND ''parent•<connected>'' = ''parent•0:0'' AND ''request•<par1>'' != ''request•'' AND ''request•<par1>'' = ''request•<load_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•request>'' AND ''request•<par1>'' != ''request•<load_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•dispatched>'' AND ''world•<par2>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''cid•<par3>'' = ''cid•<cid>'' AND ''actor•<par4>'' = ''actor•<zdo>'' AND ''peer•<par5>'' = ''peer•<owner>'' AND ''generation•<par6>'' = ''generation•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0>'' AND ''actor•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>'' = ''actor•<zdo>'' AND ''trip•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>'' = ''<par7>'' AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive=0> = 1 AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending=0> = 1 AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0> = 0'
+  exec: <save_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•dispatched_<par1>>
+  clientRpc:
+  - name: RPC_TeleportPlayer
+    1: vec, <par9>, <par_10>, <par_11>
+    2: quat, 1
+    3: bool, true
+- prefab: Player
+  type: poke, travel302•sharedEntry
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND ''parent•<connected>'' = ''parent•0:0'' AND ''request•<par1>'' != ''request•'' AND ''request•<par1>'' = ''request•<load_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•request>'' AND ''request•<par1>'' != ''request•<load_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•dispatched>'' AND ''world•<par2>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''cid•<par3>'' = ''cid•<cid>'' AND ''actor•<par4>'' = ''actor•<zdo>'' AND ''peer•<par5>'' = ''peer•<owner>'' AND ''generation•<par6>'' = ''generation•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0>'' AND ''actor•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>'' = ''actor•<zdo>'' AND ''trip•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>'' = ''<par7>'' AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive=0> = 1 AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit=0> = 1 AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending=0> = 0 AND ''trip•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripSent>'' = ''<par7>'' AND ''actor•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripActor>'' = ''actor•<zdo>'''
+  exec:
+  - function: <save_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•dispatched_<par1>>
+  - function: <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownUntil_<addlong_<realtime>_<pocket•cooldownSeconds>>> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownActive_1>
+    condition: <realtime> >= <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownUntil=0>
+  clientRpc:
+  - name: RPC_TeleportPlayer
+    1: vec, <par9>, <par_10>, <par_11>
+    2: quat, 1
+    3: bool, true
+- prefab: Player
+  type: poke, travel302•hearthSerpent
+  # The admitted Hearth anchor already supplied these coordinates.
+  exec: <save_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•dispatched_<par1>> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•dispatched_<par1>> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•dispatchAt_<realtime>>
+  clientRpc:
+  - name: RPC_TeleportPlayer
+    '1': vec, <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•x>, <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•z>, <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•y>
+    '2': quat, 1
+    '3': bool, true
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<par1>'' != '''' AND ''<par1>'' = ''<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•token>'' AND ''<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•world>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•actor>'' = ''<zdo>'' AND ''peer•<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•peer=0>'' = ''peer•<owner>'' AND <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•until=0> > <realtime> AND ''<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•layer>'' = ''serpent'' AND ''<par1>'' = ''<load_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•request>'' AND ''<par1>'' != ''<load_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•dispatched>'' AND ''parent•<connected>'' = ''parent•0:0'''
+- prefab: Player
+  type: poke, travel302•hearthIsland
+  # The admitted Hearth anchor already supplied these coordinates.
+  exec: <save_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•dispatched_<par1>> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•dispatched_<par1>> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•dispatchAt_<realtime>>
+  clientRpc:
+  - name: RPC_TeleportPlayer
+    '1': vec, <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•x>, <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•z>, <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•y>
+    '2': quat, 1
+    '3': bool, true
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<par1>'' != '''' AND ''<par1>'' = ''<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•token>'' AND ''<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•world>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•actor>'' = ''<zdo>'' AND ''peer•<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•peer=0>'' = ''peer•<owner>'' AND <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•until=0> > <realtime> AND ''<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•layer>'' = ''island'' AND ''<par1>'' = ''<load_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•request>'' AND ''<par1>'' != ''<load_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•dispatched>'' AND ''parent•<connected>'' = ''parent•0:0'''
+- prefab: Player
+  type: poke, travel302•skyRecovery
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND ''parent•<connected>'' = ''parent•0:0'' AND ''request•<par1>'' != ''request•'' AND ''request•<par1>'' = ''request•<load_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•request>'' AND ''request•<par1>'' != ''request•<load_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•dispatched>'' AND ''world•<par2>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''cid•<par3>'' = ''cid•<cid>'' AND ''actor•<par4>'' = ''actor•<zdo>'' AND ''peer•<par5>'' = ''peer•<owner>'''
+  exec: <save_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•dispatched_<par1>>
+  objectRpc:
+  - name: Message
+    target: owner
+    chance: <skyPathReturnCue2278•<eq_<par_12>_manual>>
+    1: enum_message, 2
+    2: string, <color=white>Returning to the Sky Path.</color><enigma•commandHud•upper>
+    3: int, 0
+  clientRpc:
+  - name: RPC_TeleportPlayer
+    1: vec, <par9>, <par_10>, <par_11>
+    2: quat, 1
+    3: bool, false
+
+- value: skyPathReturnCue2278•true, 1
+
+- value: skyPathReturnCue2278•false, -1

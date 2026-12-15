@@ -1,0 +1,183 @@
+- prefab: Player
+  type: poke, routeLogicThroughPlayerDvergrCalmer
+  bannedKeys: <cid>dvergrkiller 1
+  poke:
+  - prefab: Dverger,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    filter: int, aggravated, 1
+    maxDistance: 100
+    maxHeight: 100
+    limit: 10
+    parameter: dvergrForgetsHolder
+- prefab: Dverger,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, dvergrForgetsHolder
+  condition: NOT (<int_enigma•plague21•schema> = 1 AND <int_plagueStage> = 6)
+  poke:
+  - self: true
+    parameter: dvergrForgets
+    delay: 20
+  filter: int, aggravated, 1
+- prefab: Dverger,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, dvergrForgets
+  condition: NOT (<int_enigma•plague21•schema> = 1 AND <int_plagueStage> = 6)
+  filter: int, aggravated, 1
+  data: revengeCalmDvergr
+  injectData: true
+  objectRpc:
+  - name: SetAggravated
+    1: bool, false
+    2: int, 0
+  poke:
+  - self: true
+    pars: "enigma•positionedChat•relay, 0, 0, 1.4, nearby, <enigmaWorldId>, <enigmaGreenSpace><dvergrForgetMessageRoller>"
+    delay: "2.4"
+- prefab: Player
+  type: state, death
+  bannedKeys: <cid>dvergrkiller 1
+  poke:
+  - prefab: NpcTalk
+    filter: int, aggravated, 1
+    limit: 200
+    maxDistance: 199
+    pars: revengeCalmer, <pname>
+    delay: 2
+  - prefab: MonsterAI
+    excludePrefab: Mistile,Mistile_kamikaze
+    limit: 4
+    maxDistance: 5
+    parameter: healNearbyMonsters
+    delay: 10
+  - prefab: MonsterAI
+    excludePrefab: Mistile,Mistile_kamikaze
+    limit: 1
+    maxDistance: 20
+    pars: enigma•empower•queueNearest2878, 13, 15
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, revengeCalmer
+  condition: NOT (<int_enigma•plague21•schema> = 1 AND <int_plagueStage> = 6)
+  filter: int, aggravated, 1
+  spawn:
+  - prefab: sfx_haldor_yea
+  poke:
+  - self: true
+    delay: 0.3
+    pars: revengeCalmerNamer, <par_1>
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, revengeCalmerNamer
+  condition: NOT (<int_enigma•plague21•schema> = 1 AND <int_plagueStage> = 6)
+  data: revengeCalmDvergr
+  injectData: true
+  filter: int, aggravated, 1
+  objectRpc:
+  - name: SetAggravated
+    1: bool, false
+    2: int, 0
+- name: enigma•coinDeal•calmed
+  ints:
+  - alert, 0
+  - aggravated, 0
+  - haveTarget, 0
+  - exhausted, 0
+  - tired, 0
+- name: enigma•plague21•terminalCrazed
+  ints:
+  - enigma•plague21•schema, 1
+  - plagueStage, 6
+
+- prefab: Player
+  type: say, sorry
+  bannedKeys: <cid>dvergrkiller 1
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>>
+    > 0 AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>'))) AND ('<globalkey_enigma•world•id=unbound>' != '' AND
+    '<globalkey_enigma•world•id=unbound>' != 'unbound') AND '<trim_<par>>' = 'sorry'
+  poke:
+  - prefab: Dverger,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerMage
+    filters: &id001
+    - int, aggravated, 1
+    - enigma•apology4874•angryFish
+    filterLimit: 1
+    bannedFilters: &id002
+    - int, enigma•summer•ally, 1
+    - enigma•plague21•terminalCrazed
+    - int, enigma•plague21•deathPending, 1
+    - int, questMonster, 1
+    - int, arena•entity, 1
+    - int, e21•reset•condemned, 1
+    - int, enigma•nonKillDeparture, 1
+    - int, enigma•creatureBirth24•retiring, 1
+    - int, dead, 1
+    maxDistance: 6
+    maxHeight: 4
+    limit: 1
+    random: false
+    pars: enigma•apology4874•accept, <zdo>, <cid>, <owner>, <enigmaWorldId>
+- prefab: Dverger,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerMage
+  type: poke, enigma•apology4874•accept
+  filterLimit: 1
+  filters: *id001
+  bannedFilters: *id002
+  bannedKeys: <par2>dvergrkiller 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND 'w•<par4>' = 'w•<enigmaWorldId>' AND '<par2>'
+    != '' AND '<par2>' != '0' AND <par3> != 0 AND <float_health=<float_max_health=<float_Humanoid.m_health=0>>> > 0
+  objects:
+  - prefab: Player
+    maxDistance: 6
+    maxHeight: 4
+    filters:
+    - long, playerID, <par2>
+    - int, dead, 0
+  poke:
+  - target: <par1>
+    pars: enigma•apology4874•witness, <zdo>, <par2>, <par3>, <par4>, <x>, <z>, <y>
+- prefab: Player
+  type: poke, enigma•apology4874•witness
+  bannedKeys: <cid>dvergrkiller 1
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>>
+    > 0 AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>'))) AND ('<globalkey_enigma•world•id=unbound>' != '' AND
+    '<globalkey_enigma•world•id=unbound>' != 'unbound') AND 'w•<par4>' = 'w•<enigmaWorldId>' AND 'cid•<cid>' = 'cid•<par2>' AND <owner> = <par3> AND <distance_<x>,<z>,0_<par5>,<par6>,0>
+    <= 6 AND <abs_<sub_<y>_<par7>>> <= 4
+  poke:
+  - target: <par1>
+    pars: enigma•apology4874•apply, <zdo>, <cid>, <owner>, <enigmaWorldId>
+- prefab: Dverger,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerMage
+  type: poke, enigma•apology4874•apply
+  filterLimit: 1
+  filters:
+  - int, aggravated, 1
+  - enigma•apology4874•angryFish
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - enigma•plague21•terminalCrazed
+  - int, enigma•plague21•deathPending, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, dead, 1
+  bannedKeys: <par2>dvergrkiller 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND 'w•<par4>' = 'w•<enigmaWorldId>' AND '<par2>'
+    != '' AND '<par2>' != '0' AND <par3> != 0 AND <float_health=<float_max_health=<float_Humanoid.m_health=0>>> > 0
+  data: enigma•apology4874•calm
+  injectData: true
+  triggerRules: false
+  objectRpc:
+  - name: SetAggravated
+    1: bool, false
+    2: int, 0
+  spawn:
+  - prefab: vfx_creature_soothed
+    triggerRules: false
+- name: enigma•apology4874•angryFish
+  ints:
+  - angry, 1
+  - fishmonger, 1
+- name: enigma•apology4874•calm
+  ints:
+  - aggravated, 0
+  - alert, 0
+  - haveTarget, 0
+  - angry, 0

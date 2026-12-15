@@ -1,0 +1,197 @@
+# Stop automatic looping poses only after movement; one-shot emotes finish naturally.
+- prefab: Player
+  type: state, resetcloth
+  condition: <owner> != 0 AND <int_dead> = 0 AND 'body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•afkBody>' = 'body•<zdo>' AND <distance_<pos>_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•<enigma•idleVibe•anchorField<eq_body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•moveLife=none>_body•<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>>>>> > 0.10
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•afkBody>
+  objectRpc:
+  - name: SetTrigger
+    target: all
+    1: string, emote_stop
+- prefab: Player
+  type: say, moonwalk
+  condition: '''<trim_<par>>'' = ''moonwalk'' AND (''<pid>'' != '''' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>>
+    > 0)'
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•afkBody>
+  objectRpc:
+  - name: SetTrigger
+    target: all
+    1: string, emote_vibe
+- prefab: Player
+  types:
+  - create
+  - state, join
+  - state, respawn
+  - state, death
+  - state, leave
+  data: enigma•idleVibe•newLife
+  injectData: true
+- prefab: Player
+  type: state, resetcloth
+  condition: '''w•<globalkey_enigma•world•id=unbound>'' != ''w•'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND <long_playerID> != 0 AND ''<pid>'' != '''' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND (<distance_<pos>_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•<enigma•idleVibe•anchorField<eq_body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•moveLife=none>_body•<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>>>>> > 0.10 OR <load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•<enigma•idleVibe•generationField<eq_body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•moveLife=none>_body•<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>>>> = 0)'
+  exec: <save_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•movePos_<pos>> <save_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•moveTicks_<ticks>> <save_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•moveLife_<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>>
+  poke:
+  - self: <ne_<eq_body•<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>_body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•first•body=none>>•<gt_<sublong_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•first•due=0>_<ticks>>_0>_true•true>
+    pars: enigma•idleVibe•reserveFirst, <ticks>
+# One first-idle callback per current body. Movement still refreshes the anchor.
+- prefab: Player
+  type: poke, enigma•idleVibe•reserveFirst *
+  condition: >-
+    'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND '<pid>' != '' AND <long_playerID> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <par1> > 0 AND <sublong_<ticks>_<par1>> >= 0
+    AND ('body•<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>' != 'body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•first•body=none>' OR <load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•first•due=0> <= 0 OR <sublong_<ticks>_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•first•due=0>> > 20000000)
+  exec: <save_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•first•body_<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>> <save_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•first•due_<addlong_<par1>_600000000>>
+  poke:
+  - self: true
+    pars: enigma•idleVibe•firstDue, <load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>, <addlong_<par1>_600000000>
+    delay: <max_0.05_<div_<sublong_<addlong_<par1>_600000000>_<ticks>>_10000000>>
+- prefab: Player
+  type: poke, enigma•idleVibe•firstDue * *
+  condition: '''w•<globalkey_enigma•world•id=unbound>'' != ''w•'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND ''<pid>'' != '''' AND <long_playerID> != 0 AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''body•<par1>'' = ''body•<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>'' AND ''body•<par1>'' = ''body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•first•body=none>'' AND <par2> > 0 AND <sublong_<par2>_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•first•due=0>> = 0 AND <load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•<enigma•idleVibe•generationField<eq_body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•moveLife=none>_body•<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>>>> > 0 AND <sublong_<ticks>_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•<enigma•idleVibe•generationField<eq_body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•moveLife=none>_body•<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>>>>> >= 0'
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•first•due>
+  poke:
+  - self: true
+    pars: <enigma•idleVibe•firstDueLane4980•<ge_<sublong_<sublong_<ticks>_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•<enigma•idleVibe•generationField<eq_body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•moveLife=none>_body•<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>>>>>_600000000>_0>>, <load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•<enigma•idleVibe•generationField<eq_body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•moveLife=none>_body•<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>>>>
+- value: enigma•idleVibe•firstDueLane4980•true, enigma•idleVibe•brief
+- value: enigma•idleVibe•firstDueLane4980•false, enigma•idleVibe•reserveFirst
+
+- prefab: Player
+  type: poke, enigma•idleVibe•brief
+  condition: '''<pid>'' != '''' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>>
+    > 0 AND <sublong_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•<enigma•idleVibe•generationField<eq_body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•moveLife=none>_body•<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>>>>_<par_1>> = 0 AND <distance_<pos>_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•<enigma•idleVibe•anchorField<eq_body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•moveLife=none>_body•<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>>>>> <= 0.10'
+  poke:
+  - self: true
+    pars: enigma•idleVibe•emitBrief, <par_1>
+  - self: true
+    pars: enigma•idleVibe•pose, <par_1>
+    delay: 60
+
+- prefab: Player
+  type: poke, enigma•idleVibe•pose
+  condition: '''<pid>'' != '''' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>>
+    > 0 AND <sublong_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•<enigma•idleVibe•generationField<eq_body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•moveLife=none>_body•<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>>>>_<par_1>> = 0 AND <distance_<pos>_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•<enigma•idleVibe•anchorField<eq_body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•moveLife=none>_body•<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>>>>> <= 0.10'
+  poke:
+  - self: true
+    pars: enigma•idleVibe•emitPose, <par_1>
+  - self: true
+    pars: enigma•idleVibe•settled, <par_1>
+    delay: 480
+
+- prefab: Player
+  type: poke, enigma•idleVibe•settled
+  condition: '''<pid>'' != '''' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>>
+    > 0 AND <sublong_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•<enigma•idleVibe•generationField<eq_body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•moveLife=none>_body•<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>>>>_<par_1>> = 0 AND <distance_<pos>_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•<enigma•idleVibe•anchorField<eq_body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•moveLife=none>_body•<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>>>>> <= 0.10'
+  poke:
+  - self: true
+    pars: enigma•idleVibe•emitSettled, <par_1>
+
+- prefab: Player
+  types:
+  - poke, enigma•idleVibe•brief
+  - poke, enigma•idleVibe•pose
+  - poke, enigma•idleVibe•settled
+  condition: '''w•<globalkey_enigma•world•id=unbound>'' != ''w•'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''<pid>'' != '''' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>>
+    > 0 AND <sublong_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•<enigma•idleVibe•generationField<eq_body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•moveLife=none>_body•<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>>>>_<par_1>> = 0 AND NOT (<distance_<pos>_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•<enigma•idleVibe•anchorField<eq_body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•moveLife=none>_body•<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>>>>> <= 0.10)'
+  exec: <save_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•movePos_<pos>> <save_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•moveTicks_<ticks>> <save_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•moveLife_<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>>
+  poke:
+  - self: <ne_<eq_body•<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>_body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•first•body=none>>•<gt_<sublong_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•first•due=0>_<ticks>>_0>_true•true>
+    pars: enigma•idleVibe•reserveFirst, <ticks>
+
+- prefab: Player
+  type: state, resetcloth
+  maxY: 3999.99
+  condition: <rank_<sublong_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleWave•nextSurvey=0>_<ticks>>_1_7500001> != 1 AND '<pid>' != '' AND <long_playerID> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound'
+  poke:
+  - prefab: Player
+    self: false
+    maxDistance: 12
+    maxHeight: 12
+    pars: enigma•idleWave•offer, <zdo>, <long_ewp_idleWave_life>, <long_playerID>, <x>, <z>, <y>
+  exec: <save_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleWave•nextSurvey_<addlong_<ticks>_7500000>>
+- prefab: Player
+  type: poke, enigma•idleWave•offer
+  maxY: 3999.99
+  condition: '''<pid>'' != '''' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''<zdo>'' != ''<par_1>'' AND ''cid•<long_playerID>'' != ''cid•<par_3>'' AND (<realtime> >= <addlong_0_<load_<globalkey_enigma•world•id=unbound>•idleWave•0•<long_playerID>•<par_3>>> AND <realtime> >= <addlong_0_<load_<globalkey_enigma•world•id=unbound>•idleWave•1•<long_playerID>•<par_3>>> AND <realtime> >= <addlong_0_<load_<globalkey_enigma•world•id=unbound>•idleWave•2•<long_playerID>•<par_3>>>) AND <distance_<pos>_<par_4>,<par_5>,<par_6>> <= 12 AND (<int_emote_oneshot> = 1 OR ''<string_emote>'' = '''') AND <int_inBed> = 0 AND <int_$attach_chair> = 0 AND <int_$attach_bed> = 0'
+  objectRpc:
+  - name: SetTrigger
+    target: all
+    1: string, emote_wave
+  exec: <save_<globalkey_enigma•world•id=unbound>•idleWave•<modlong_<divlong_<realtime>_3600>_3>•<long_playerID>•<par_3>_<addlong_<realtime>_3600>> <save_<globalkey_enigma•world•id=unbound>•idleWave•<modlong_<divlong_<realtime>_3600>_3>•hour_<max_<load_<globalkey_enigma•world•id=unbound>•idleWave•<modlong_<divlong_<realtime>_3600>_3>•hour=0>_<divlong_<realtime>_3600>>>
+  poke:
+  - target: <par_1>
+    pars: enigma•idleWave•reply, <zdo>, <long_ewp_idleWave_life>, <long_playerID>, <x>, <z>, <y>, <par_2>
+    delay: 0.01
+- prefab: Player
+  type: poke, enigma•idleWave•reply
+  maxY: 3999.99
+  condition: '''<pid>'' != '''' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <sublong_<long_ewp_idleWave_life>_<par_7>> = 0 AND <int_dead>
+    = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''<zdo>'' != ''<par_1>'' AND ''cid•<long_playerID>'' != ''cid•<par_3>'' AND (<realtime>
+    >= <addlong_0_<load_<globalkey_enigma•world•id=unbound>•idleWave•0•<long_playerID>•<par_3>>> AND <realtime> >= <addlong_0_<load_<globalkey_enigma•world•id=unbound>•idleWave•1•<long_playerID>•<par_3>>>
+    AND <realtime> >= <addlong_0_<load_<globalkey_enigma•world•id=unbound>•idleWave•2•<long_playerID>•<par_3>>>) AND <distance_<pos>_<par_4>,<par_5>,<par_6>>
+    <= 12 AND (<int_emote_oneshot> = 1 OR ''<string_emote>'' = '''') AND <int_inBed> = 0 AND <int_$attach_chair> = 0 AND <int_$attach_bed> = 0'
+  objectRpc:
+  - name: SetTrigger
+    target: all
+    1: string, emote_wave
+  exec: <save_<globalkey_enigma•world•id=unbound>•idleWave•<modlong_<divlong_<realtime>_3600>_3>•<long_playerID>•<par_3>_<addlong_<realtime>_3600>> <save_<globalkey_enigma•world•id=unbound>•idleWave•<modlong_<divlong_<realtime>_3600>_3>•hour_<max_<load_<globalkey_enigma•world•id=unbound>•idleWave•<modlong_<divlong_<realtime>_3600>_3>•hour=0>_<divlong_<realtime>_3600>>>
+
+
+- value: enigma•idleVibe•anchorFieldtrue, movePos=<vec_ewp_idleStages_anchor>
+- value: enigma•idleVibe•anchorFieldfalse, unusedPos=<vec_ewp_idleStages_anchor>
+- value: enigma•idleVibe•generationFieldtrue, moveTicks=0
+- value: enigma•idleVibe•generationFieldfalse, unusedTicks=<long_ewp_idleStages_generation>
+
+- valueGroup: enigma•idleVibe•briefEmotes
+  values:
+  - shrug
+  - blowkiss
+  - laugh
+- valueGroup: enigma•idleVibe•poseEmotes
+  values:
+  - vibe
+  - dance
+  - kneel
+- valueGroup: enigma•idleVibe•settledEmotes
+  values:
+  - rest
+  - relax
+- name: enigma•idleVibe•newLife
+  longs:
+  - ewp_idleWave_life, <ticks>
+  - ewp_idleStages_generation, 0
+- prefab: Player
+  type: poke, enigma•idleVibe•emitBrief
+  condition: '''<pid>'' != '''' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>>
+    > 0 AND <sublong_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•<enigma•idleVibe•generationField<eq_body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•moveLife=none>_body•<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>>>>_<par_1>> = 0 AND <distance_<pos>_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•<enigma•idleVibe•anchorField<eq_body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•moveLife=none>_body•<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>>>>> <= 0.10 AND (<int_emote_oneshot> = 1 OR ''<string_emote>''
+    = '''') AND <int_inBed> = 0 AND <int_$attach_chair> = 0 AND <int_$attach_bed> = 0'
+  objectRpc:
+  - name: SetTrigger
+    target: all
+    1: string, emote_<enigma•idleVibe•briefEmotes>
+
+- prefab: Player
+  type: poke, enigma•idleVibe•emitPose
+  condition: '''<pid>'' != '''' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>>
+    > 0 AND <sublong_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•<enigma•idleVibe•generationField<eq_body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•moveLife=none>_body•<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>>>>_<par_1>> = 0 AND <distance_<pos>_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•<enigma•idleVibe•anchorField<eq_body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•moveLife=none>_body•<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>>>>> <= 0.10 AND (<int_emote_oneshot> = 1 OR ''<string_emote>''
+    = '''') AND <int_inBed> = 0 AND <int_$attach_chair> = 0 AND <int_$attach_bed> = 0'
+  exec: <save_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•afkBody_<zdo>>
+  objectRpc:
+  - name: SetTrigger
+    target: all
+    1: string, emote_<enigma•idleVibe•poseEmotes>
+
+- prefab: Player
+  type: poke, enigma•idleVibe•emitSettled
+  condition: '''<pid>'' != '''' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>>
+    > 0 AND <sublong_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•<enigma•idleVibe•generationField<eq_body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•moveLife=none>_body•<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>>>>_<par_1>> = 0 AND <distance_<pos>_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•<enigma•idleVibe•anchorField<eq_body•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•moveLife=none>_body•<load_enigma•journey•runId=none>•<zdo>•<long_ewp_idleWave_life>>>>> <= 0.10 AND (<int_emote_oneshot> = 1 OR ''<string_emote>''
+    = '''') AND <int_inBed> = 0 AND <int_$attach_chair> = 0 AND <int_$attach_bed> = 0'
+  exec: <save_<globalkey_enigma•world•id=unbound>•<long_playerID>•idleVibe•afkBody_<zdo>>
+  objectRpc:
+  - name: SetTrigger
+    target: all
+    1: string, emote_<enigma•idleVibe•settledEmotes>
+
+# Three hourly buckets retain exact cooldown timestamps across respawns.
+# The next slot was last used at least two hours ago; no live cooldown is erased.
+# One hourly storage cleanup, not one timer/watcher per player pair.
+- type: realtime, minute 0
+  condition: <addlong_0_<load_<globalkey_enigma•world•id=unbound>•idleWave•<modlong_<addlong_<divlong_<realtime>_3600>_1>_3>•hour>> <= <sublong_<divlong_<realtime>_3600>_2>
+  exec: <clear_<globalkey_enigma•world•id=unbound>•idleWave•<modlong_<addlong_<divlong_<realtime>_3600>_1>_3>•*>

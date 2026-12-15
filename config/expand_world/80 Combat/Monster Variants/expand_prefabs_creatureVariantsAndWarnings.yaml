@@ -1,0 +1,1211 @@
+- prefab: Greyling,Greydwarf,Greydwarf_Elite,Greydwarf_Shaman,Skeleton,Skeleton_NoArcher,Skeleton_Poison,Draugr,Draugr_Elite,Blob,BlobElite,BlobFrost,BlobLava,BlobTar,Leech,Abomination,Wolf,Ulv,Fenring,Fenring_Cultist,StoneGolem,Goblin,GoblinBrute,GoblinShaman,Lox,Seeker,SeekerBrute,Tick,Morgen,Morgen_NonSleeping,Asksvin,Charred_Melee,Charred_Twitcher
+  type: poke, firstVariantBiomeBehaviorPass
+  weight: 0.002
+  maxY: 999
+  bannedBiomes: Meadows,Ocean
+  bannedLocations: Crypt2,Crypt3,Crypt4,Crypt4:BlackForest,SunkenCrypt4,TrollCave02,MountainCave02,Hildir_cave,Hildir_crypt,PlaceofMystery3,MorgenHole1,MorgenHole2,MorgenHole3
+  bannedFilters:
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  - int, enigma•primaryBehavior•locked, 1
+  - int, hasMonsterVariantName, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - int, isUberMonster, 1
+  - int, townfall•variantLocked, 1
+  - int, isRaidMonster, 1
+  - int, questMonster, 1
+  data: enigma•nemesis•data
+  injectData: false
+- prefab: Greyling,Greydwarf,Greydwarf_Elite,Greydwarf_Shaman,Skeleton,Skeleton_NoArcher,Skeleton_Poison,Draugr,Draugr_Elite,Blob,BlobElite,BlobFrost,BlobLava,BlobTar,Leech,Abomination,Wolf,Ulv,Fenring,Fenring_Cultist,StoneGolem,Goblin,GoblinBrute,GoblinShaman,Lox,Seeker,SeekerBrute,Tick,Morgen,Morgen_NonSleeping,Asksvin,Charred_Melee,Charred_Twitcher
+  types:
+  - create
+  - state, action *
+  filter: enigma•nemesis•check
+  bannedFilters:
+  - int, tamed, 1
+  - int, dead, 1
+  condition: "(<realtime> >= <long_enigma•nemesis•auraNextCheck>)"
+  poke:
+  - self: true
+    parameter: enigma•nemesis•identifyAura
+  - self: true
+    parameter: enigma•nemesis•ensureAura
+- prefab: Greyling,Greydwarf,Greydwarf_Elite,Greydwarf_Shaman,Skeleton,Skeleton_NoArcher,Skeleton_Poison,Draugr,Draugr_Elite,Blob,BlobElite,BlobFrost,BlobLava,BlobTar,Leech,Abomination,Wolf,Ulv,Fenring,Fenring_Cultist,StoneGolem,Goblin,GoblinBrute,GoblinShaman,Lox,Seeker,SeekerBrute,Tick,Morgen,Morgen_NonSleeping,Asksvin,Charred_Melee,Charred_Twitcher
+  type: state, action *
+  filter: enigma•nemesis•check
+  poke:
+  - prefab: Player
+    limit: 10
+    maxDistance: 40
+    maxHeight: 30
+    parameter: enigma•nemesis•warningRequest <zdo>
+- prefab: Player
+  type: poke, enigma•nemesis•warningRequest
+  poke:
+  - target: <par1>
+    parameter: enigma•nemesis•warningCommit <cid> <zdo>
+- prefab: Greyling,Greydwarf,Greydwarf_Elite,Greydwarf_Shaman,Skeleton,Skeleton_NoArcher,Skeleton_Poison,Draugr,Draugr_Elite,Blob,BlobElite,BlobFrost,BlobLava,BlobTar,Leech,Abomination,Wolf,Ulv,Fenring,Fenring_Cultist,StoneGolem,Goblin,GoblinBrute,GoblinShaman,Lox,Seeker,SeekerBrute,Tick,Morgen,Morgen_NonSleeping,Asksvin,Charred_Melee,Charred_Twitcher
+  type: poke, enigma•nemesis•warningCommit
+  filter: enigma•nemesis•check
+  bannedFilter: int, enigma•nemesis•warned•<par1>, 1
+  data: enigma•nemesis•warnCommitted
+  injectData: true
+  poke:
+  - target: <par2>
+    parameter: enigma•nemesis•warningShow <prefab>
+- prefab: Player
+  type: poke, enigma•nemesis•warningShow
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.EnigmaChunk3VariantsAndNaming.ANemesisIsHuntingNearbyItIs>
+- prefab: Greyling,Greydwarf,Greydwarf_Elite,Greydwarf_Shaman,Skeleton,Skeleton_NoArcher,Skeleton_Poison,Draugr,Draugr_Elite,Blob,BlobElite,BlobFrost,BlobLava,BlobTar,Leech,Abomination,Wolf,Ulv,Fenring,Fenring_Cultist,StoneGolem,Goblin,GoblinBrute,GoblinShaman,Lox,Seeker,SeekerBrute,Tick,Morgen,Morgen_NonSleeping,Asksvin,Charred_Melee,Charred_Twitcher
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  filters:
+  - enigma•nemesis•check
+  - int, enigma•nemesis•rewardCommitted, 0
+  condition: "((<float_health=1> <= 0 OR (<int_EventCreature> = 0 AND <int_DespawnInDay> = 0)))"
+  bannedFilters:
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•behavior•test, 1
+  spawn:
+  - prefab: Chest
+    data: <enigma•lootI19•boxRoller•chest130>
+    triggerRules: true
+  poke:
+  - self: true
+    parameter: enigma•destroyData180•enigmaChunk3VariantsAndNaming•6
+- prefab: Greydwarf
+  type: poke, firstVariantBiomeBehaviorPass
+  biomes: BlackForest
+  maxY: 999
+  weight: 0.02
+  bannedFilters:
+  - int, tamed, 1
+  - int, enigma•primaryBehavior•locked, 1
+  - int, hasMonsterVariantName, 1
+  - int, isSlayerLord, 1
+  - int, townfall•variantLocked, 1
+  - int, questMonster, 1
+  data: enigma•sniperGreydwarf•data
+  injectData: false
+- prefab: Greyling,Greydwarf,Greydwarf_Elite,Greydwarf_Shaman,Skeleton,Skeleton_NoArcher,Skeleton_Poison,Draugr,Draugr_Elite,Draugr_Ranged,Blob,BlobElite,BlobFrost,BlobLava,BlobTar,Leech,Abomination,Wolf,Ulv,Fenring,Fenring_Cultist,StoneGolem,Goblin,GoblinArcher,GoblinBrute,GoblinShaman,Lox,Seeker,SeekerBrute,Tick,Gjall,Morgen,Morgen_NonSleeping,Asksvin,Charred_Archer,Charred_Mage,Charred_Melee,Charred_Twitcher
+  condition: "((<int_enigma•bosstest33•owned> != 1)) AND (<int_bf132•owned> != 1)"
+  type: state, action *
+  chance: 1.0e-05
+  bannedFilters:
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  - int, enigma•spontaneousExplosion•committed, 1
+  - int, enigma•primaryBehavior•locked, 1
+  - int, hasMonsterVariantName, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - int, isUberMonster, 1
+  - int, townfall•variantLocked, 1
+  - int, isRaidMonster, 1
+  - int, questMonster, 1
+  data: enigma•spontaneousExplosion•commit
+  injectData: true
+  spawn:
+  - prefab: vfx_Burning
+    attach: <zdo>
+    pos: 0,0,1
+    data: enigma219•attach•enigma•spontaneousExplosion•armingAura
+    triggerRules: true
+  poke:
+  - self: true
+    pars: enigma•birthReceipt24•register, 2, 1, enigma•spontaneousExplosion•execute, <addlong_<ticks>_20000000>
+- prefab: MonsterAI
+  type: poke, enigma•spontaneousExplosion•execute
+  filter: int, enigma•spontaneousExplosion•committed, 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•spontaneousExplosion•detonated, 1
+  - int, dead, 1
+  - int, tamed, 1
+  condition: <float_health=1> > 0 AND <ticks> >= <long_enigma•spontaneousExplosion•dueTicks> AND <sublong_<long_enigma•spontaneousExplosion•dueTicks>_<par1>>
+    = 0
+  poke:
+  - self: true
+    parameter: enigma•spontaneousExplosion•markDetonated
+  - self: true
+    parameter: enigma•spontaneousExplosion•release
+
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•spontaneousExplosion•markDetonated
+  filter: int, enigma•spontaneousExplosion•committed, 1
+  data: int, enigma•spontaneousExplosion•detonated, 1
+  injectData: true
+- prefab: MonsterAI
+  type: poke, enigma•spontaneousExplosion•release
+  filters:
+  - int, enigma•spontaneousExplosion•committed, 1
+  - int, enigma•spontaneousExplosion•detonated, 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, dead, 1
+  - int, tamed, 1
+  condition: <float_health=1> > 0 AND <ticks> >= <long_enigma•spontaneousExplosion•dueTicks>
+  spawn:
+  - prefab: bilebomb_explosion
+    triggerRules: true
+  objectRpc:
+  - name: RPC_Damage
+    1: hit, damage=9999999
+    delay: 0.05
+- prefab: LocationProxy
+  type: create
+  filter: hash, location, GoblinCamp2,GoblinCamp2:BlackForest,GoblinCamp2_1,GoblinCamp2_1:BlackForest,StoneTower1,StoneTower3,StoneHenge1,StoneHenge2,StoneHenge3,StoneHenge4,StoneHenge5,StoneHenge6,Hildir_plainsfortress
+  bannedFilter: int, enigma•fulingClan•schema, 2
+  data: enigma•fulingClan•root
+  injectData: true
+- prefab: Goblin,GoblinArcher,GoblinBrute,GoblinShaman
+  type: create
+  bannedFilters:
+  - int, tamed, 1
+  - int, enigma•fulingName•schema, 1
+  - int, questMonster, 1
+  - int, enigma•ruintaker•guard, 1
+  data: enigma•fulingName•createScheduled
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•birthReceipt24•register, 2, 0, enigma•fulingClan•begin
+  - self: true
+    pars: enigma•birthReceipt24•register, 5, 0, enigma•fulingName•forceFallback
+- prefab: Goblin,GoblinArcher,GoblinBrute,GoblinShaman
+  types:
+  - state, action *
+  - state, step
+  bannedFilters:
+  - int, tamed, 1
+  - int, enigma•fulingName•schema, 1
+  - int, enigma•fulingName•createScheduled, 1
+  - int, enigma•fulingName•activityFallbackStarted, 1
+  - int, questMonster, 1
+  data: enigma•fulingName•activityFallbackStarted
+  injectData: true
+  poke:
+  - self: true
+    delay: 0.1
+    parameter: enigma•fulingClan•begin
+  - self: true
+    delay: 3
+    parameter: enigma•fulingName•forceFallback
+- prefab: Goblin,GoblinArcher,GoblinBrute,GoblinShaman
+  type: poke, enigma•fulingClan•begin
+  bannedFilters:
+  - int, tamed, 1
+  - int, enigma•fulingName•schema, 1
+  - int, enigma•fulingClan•territorySchema, 1
+  - int, questMonster, 1
+  data: enigma•fulingClan•spawnZone
+  injectData: true
+  poke:
+  - self: true
+    delay: 0.1
+    parameter: enigma•fulingClan•begin
+- prefab: Goblin,GoblinArcher,GoblinBrute,GoblinShaman
+  type: poke, enigma•fulingClan•begin
+  filter: int, enigma•fulingClan•territorySchema, 1
+  bannedFilters:
+  - int, tamed, 1
+  - int, enigma•fulingName•schema, 1
+  - int, questMonster, 1
+  poke:
+  - prefab: LocationProxy
+    limit: 1
+    maxDistance: 120
+    filters:
+    - hash, location, GoblinCamp2,GoblinCamp2:BlackForest,GoblinCamp2_1,GoblinCamp2_1:BlackForest,StoneTower1,StoneTower3,StoneHenge1,StoneHenge2,StoneHenge3,StoneHenge4,StoneHenge5,StoneHenge6,Hildir_plainsfortress
+    parameter: enigma•fulingClan•request <zdo> <enigmaFulingPersonalNames>
+  - self: <ne_<int_enigma•fulingName•schema=0>_1>
+    delay: 1
+    parameter: enigma•fulingClan•zoneFallback
+- prefab: GoblinDeepNorth
+  type: create
+  separate: true
+  locations: GoblinCamp2:BlackForest,GoblinCamp2_1:BlackForest
+  locationDistance: 30
+  bannedFilters:
+  - int, tamed, 1
+  - int, dead, 1
+  - int, questMonster, 1
+  - int, enigma•ruintaker•guard, 1
+  - int, enigma•fulingName•schema, 1
+  - int, hasMonsterVariantName, 1
+  condition: "'<string_i22•respawn•birthToken>' = ''"
+  poke:
+  - self: true
+    delay: 2
+    pars: enigma•fulingClan•forestBegin6019
+- prefab: GoblinDeepNorth
+  type: poke, e335•respawn•arrivalChild *
+  separate: true
+  locations: GoblinCamp2:BlackForest,GoblinCamp2_1:BlackForest
+  locationDistance: 30
+  bannedFilters:
+  - int, tamed, 1
+  - int, dead, 1
+  - int, questMonster, 1
+  - int, enigma•ruintaker•guard, 1
+  - int, enigma•fulingName•schema, 1
+  - int, hasMonsterVariantName, 1
+  condition: "'token•<par1>' != 'token•' AND 'token•<par1>' = 'token•<string_i22•respawn•birthToken>'"
+  poke:
+  - self: true
+    pars: enigma•fulingClan•forestBegin6019
+- prefab: GoblinDeepNorth
+  type: poke, enigma•fulingClan•forestBegin6019
+  locations: GoblinCamp2:BlackForest,GoblinCamp2_1:BlackForest
+  locationDistance: 30
+  bannedFilters:
+  - int, tamed, 1
+  - int, dead, 1
+  - int, questMonster, 1
+  - int, enigma•ruintaker•guard, 1
+  - int, enigma•fulingName•schema, 1
+  - int, hasMonsterVariantName, 1
+  poke:
+  - prefab: LocationProxy
+    limit: 1
+    maxDistance: 36
+    filter: enigma•fulingClan•forestCampReferences
+    parameter: enigma•fulingClan•request <zdo> <enigmaFulingPersonalNames>
+- prefab: GoblinDeepNorth
+  type: poke, enigma•fulingClan•result
+  locations: GoblinCamp2:BlackForest,GoblinCamp2_1:BlackForest
+  locationDistance: 30
+  bannedFilters:
+  - int, tamed, 1
+  - int, dead, 1
+  - int, questMonster, 1
+  - int, enigma•ruintaker•guard, 1
+  - int, enigma•fulingName•schema, 1
+  - int, hasMonsterVariantName, 1
+  data: enigma•fulingName•goblin
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•identity•behaviorResume
+    delay: 0.2
+  - self: true
+    pars: enigma•fulingName•refreshVisibleName
+    delay: 0.8
+- prefab: LocationProxy
+  type: poke, enigma•fulingClan•request
+  filter: hash, location, GoblinCamp2,GoblinCamp2:BlackForest,GoblinCamp2_1,GoblinCamp2_1:BlackForest,StoneTower1,StoneTower3,StoneHenge1,StoneHenge2,StoneHenge3,StoneHenge4,StoneHenge5,StoneHenge6,Hildir_plainsfortress
+  bannedFilter: int, enigma•fulingClan•schema, 2
+  data: enigma•fulingClan•root
+  injectData: true
+  poke:
+  - self: true
+    delay: 0.1
+    parameter: enigma•fulingClan•request <par1> <par2>
+- prefab: LocationProxy
+  type: poke, enigma•fulingClan•request
+  filters:
+  - hash, location, GoblinCamp2,GoblinCamp2:BlackForest,GoblinCamp2_1,GoblinCamp2_1:BlackForest,StoneTower1,StoneTower3,StoneHenge1,StoneHenge2,StoneHenge3,StoneHenge4,StoneHenge5,StoneHenge6,Hildir_plainsfortress
+  - int, enigma•fulingClan•schema, 2
+  - int, enigma•fulingClan•territorySchema, 1
+  poke:
+  - target: <par1>
+    parameter: enigma•fulingClan•result <par2> <enigmaFulingClan<int_enigma•fulingClan•index>> <int_enigma•fulingClan•index> <int_enigma•fulingClan•zoneX> <int_enigma•fulingClan•zoneZ>
+  bannedFilter: enigma•fulingClan•forestCampReferences
+- prefab: LocationProxy
+  type: poke, enigma•fulingClan•request
+  filters:
+  - hash, location, GoblinCamp2,GoblinCamp2:BlackForest,GoblinCamp2_1,GoblinCamp2_1:BlackForest,StoneTower1,StoneTower3,StoneHenge1,StoneHenge2,StoneHenge3,StoneHenge4,StoneHenge5,StoneHenge6,Hildir_plainsfortress
+  - int, enigma•fulingClan•schema, 2
+  - int, enigma•fulingClan•territorySchema, 1
+  - enigma•fulingClan•forestCampReferences
+  poke:
+  - target: <par1>
+    parameter: enigma•fulingClan•result <par2> <enigmaForestFulingClan5239•<modlong_<int_enigma•fulingClan•index=0>_16>> <int_enigma•fulingClan•index> <int_enigma•fulingClan•zoneX> <int_enigma•fulingClan•zoneZ>
+- prefab: Goblin,GoblinArcher,GoblinBrute,GoblinShaman
+  type: poke, enigma•fulingClan•zoneFallback
+  filter: int, enigma•fulingClan•territorySchema, 1
+  bannedFilter: int, enigma•fulingName•schema, 1
+  poke:
+  - self: true
+    parameter: enigma•fulingClan•result <enigmaFulingPersonalNames> <enigmaFulingClan<int_enigma•fulingClan•index>> <int_enigma•fulingClan•index> <int_enigma•fulingClan•zoneX> <int_enigma•fulingClan•zoneZ>
+- prefab: Goblin,GoblinArcher,GoblinBrute,GoblinShaman
+  type: poke, enigma•fulingName•forceFallback
+  filters:
+  - int, enigma•fulingClan•territorySchema, 1
+  bannedFilters:
+  - int, tamed, 1
+  - int, enigma•fulingName•schema, 1
+  - int, questMonster, 1
+  poke:
+  - self: true
+    parameter: enigma•fulingClan•result <enigmaFulingPersonalNames> <enigmaFulingClan<int_enigma•fulingClan•index>> <int_enigma•fulingClan•index> <int_enigma•fulingClan•zoneX> <int_enigma•fulingClan•zoneZ>
+- prefab: Goblin,GoblinArcher,GoblinBrute,GoblinShaman
+  type: poke, enigma•fulingClan•route
+  filter: int, enigma•fulingClan•territorySchema, 1
+  poke:
+  - parameter: enigma•fulingClan•result <par2> <enigmaFulingClan<int_enigma•fulingClan•index>> <int_enigma•fulingClan•index> <int_enigma•fulingClan•zoneX> <int_enigma•fulingClan•zoneZ>
+    self: true
+- prefab: Goblin
+  type: poke, enigma•fulingClan•result
+  bannedFilter: int, enigma•fulingName•schema, 1
+  data: enigma•fulingName•goblin
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•identity•behaviorResume
+    delay: 0.2
+  - self: true
+    parameter: enigma•fulingName•refreshVisibleName
+    delay: 0.8
+- prefab: GoblinArcher
+  type: poke, enigma•fulingClan•result
+  bannedFilter: int, enigma•fulingName•schema, 1
+  data: enigma•fulingName•archer
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•identity•behaviorResume
+    delay: 0.2
+  - self: true
+    parameter: enigma•fulingName•refreshVisibleName
+    delay: 0.8
+- prefab: GoblinBrute
+  type: poke, enigma•fulingClan•result
+  bannedFilter: int, enigma•fulingName•schema, 1
+  data: enigma•fulingName•berserker
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•identity•behaviorResume
+    delay: 0.2
+  - self: true
+    parameter: enigma•fulingName•refreshVisibleName
+    delay: 0.8
+- prefab: GoblinShaman
+  type: poke, enigma•fulingClan•result
+  bannedFilter: int, enigma•fulingName•schema, 1
+  data: enigma•fulingName•shaman
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•identity•behaviorResume
+    delay: 0.2
+  - self: true
+    parameter: enigma•fulingName•refreshVisibleName
+    delay: 0.8
+- prefab: Goblin,GoblinArcher,GoblinBrute,GoblinShaman,GoblinDeepNorth
+  type: poke, enigma•fulingName•refreshVisibleName
+  filters:
+  - int, enigma•fulingName•schema, 1
+  - int, enigma•identity•baseSchema, 1
+  - int, isTough, 1
+  bannedFilter: int, enigma•fulingName•visibleRefreshed, 1
+  data: enigma•fulingName•refreshStrengthDisplay
+  injectData: false
+- prefab: Goblin,GoblinArcher,GoblinBrute,GoblinShaman,GoblinDeepNorth
+  type: poke, enigma•fulingName•refreshVisibleName
+  filter: int, enigma•fulingName•schema, 1
+  bannedFilters:
+  - int, isTough, 1
+  - int, enigma•fulingName•visibleRefreshed, 1
+  data: enigma•fulingName•refreshCurrentDisplay
+  injectData: false
+- prefab: Dverger,DvergerAshlands,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, CoinTrader, 1
+  type: create
+  poke:
+  - self: true
+    pars: enigma•birthReceipt24•register, 12, 1, enigma•dvergrToker•roll, preRolled3293
+    chance: 0.001
+  condition: <globalkey_enigma•pioneer•enabled> != 1 OR '<biome>' != 'DeepNorth'
+- prefab: Dverger,DvergerAshlands,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport
+  type: poke, enigma•dvergrToker•roll
+  chance: <dvergrToker3293•chance•<eq_<par1=legacy>_preRolled3293>>
+  filter: int, enigma•dvergr•nameSchema, 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•dvergrToker•identity, 1
+  - int, fishmonger, 1
+  - checkDvergrSmith
+  - int, CoinTrader, 1
+  - int, isSwapTrader, 1
+  - int, isBankTeller, 1
+  - int, isFloorTrader, 1
+  - int, isWanderingDvergr, 1
+  - int, isDvergrScrapper, 1
+  - isKonar
+  - int, enigma•dvergr•summoned, 1
+  data: enigma•dvergrToker•data
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•dvergr•promoteToker
+    delay: 0.1
+- prefab: Dverger,DvergerAshlands,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, CoinTrader, 1
+  type: poke, enigma•dvergr•promoteToker
+  filter: int, enigma•dvergrClan•territoryCommitted, 1
+  poke:
+  - self: true
+    pars: enigma•dvergr•applySpecialist, <string_enigma•dvergr•territoryClan>, Toker, <dvergrFirstNamesChefs>, <string_Humanoid.m_name>
+- prefab: Dverger,DvergerAshlands,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport
+  type: poke, enigma•dvergr•promoteToker
+  bannedFilters:
+  - int, CoinTrader, 1
+  - int, enigma•summer•ally, 1
+  - int, enigma•dvergrClan•territoryCommitted, 1
+  poke:
+  - self: true
+    parameter: enigma•dvergrClan•begin
+- prefab: Dverger,DvergerAshlands,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, CoinTrader, 1
+  type: state, action step
+  chance: 0.08
+  filter: enigma•dvergrToker•check
+  condition: <long_enigma•toker279•nextProbe> <= <realtime> OR <long_enigma•toker279•nextProbe> > <addlong_<realtime>_30>
+  data: long, enigma•toker279•nextProbe, <addlong_<realtime>_30>
+  injectData: true
+  poke:
+  - self: true
+    delay: 1
+    pars: enigma•dvergrToker•speak, <zdo>•<ticks>
+- prefab: Skull1
+  type: create
+  filter: int, enigma•dvergrToker•areaLock, 1
+  remove: true
+  removeDelay: 8
+- prefab: Dverger,DvergerAshlands,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, CoinTrader, 1
+  type: poke, enigma•dvergrToker•speak
+  filter: enigma•dvergrToker•check
+  condition: '''<par1>'' != '''''
+  objects:
+  - prefab: Player
+    maxDistance: 20
+    maxHeight: 10
+    filter: p293•enigma•toker279•listenerReady
+  spawn:
+  - prefab: vfx_Smoked
+    data: enigma•dvergrToker•smoke
+    triggerRules: false
+  poke:
+  - prefab: Player
+    maxDistance: 20
+    maxHeight: 10
+    filter: p293•enigma•toker279•listenerReady
+    pars: enigma•toker279•heard, <string_enigma•dvergr•plainName>, <dvergrTokerSentiments>, <par1>
+  - prefab: enigmaOrdinaryDvergrPrefabs
+    limit: 1
+    minDistance: 2
+    maxDistance: 16
+    chance: 0.35
+    delay: 2.733333
+    bannedFilters:
+    - int, enigma•dvergrToker•identity, 1
+    - int, enigma•summer•ally, 1
+    pars: enigma•dvergrToker•reply, <par1>
+- prefab: Dverger,DvergerAshlands,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•dvergrToker•reply
+  condition: '''<par1>'' != '''''
+  poke:
+  - prefab: Player
+    maxDistance: 20
+    maxHeight: 10
+    filters:
+    - string, ewp_enigma•toker279•token, <par1>
+    - int, ewp_enigma•toker279•replied, 0
+    pars: enigma•toker279•replyHeard, <string_enigma•dvergr•plainName>, <dvergrTokerReplies>, <par1>
+- prefab: Dverger,DvergerAshlands,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•dvergrToker•unlock
+  filter: enigma•dvergrToker•check
+  data: enigma•dvergrToker•unlock
+  injectData: true
+- prefab: Player
+  type: poke, enigma•toker279•heard
+  condition: '''<zdo>'' = ''<zdo>'' AND <owner> != 0 AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''<par3>'' != '''' AND (<long_ewp_enigma•toker279•nextLine=<long_enigma•toker279•nextLine>>
+    <= <realtime> OR <long_ewp_enigma•toker279•nextLine=<long_enigma•toker279•nextLine>> > <addlong_<realtime>_30>)'
+  poke:
+  - self: true
+    pars: enigma•toker279•claim, <par3>
+  - self: true
+    pars: enigma•toker279•send, <par1>, <par2>, <par3>
+- prefab: Player
+  type: poke, enigma•toker279•claim
+  data: p293•enigma•toker279•claim
+  injectData: true
+  triggerRules: false
+- prefab: Player
+  type: poke, enigma•toker279•send
+  condition: '''<zdo>'' = ''<zdo>'' AND <owner> != 0 AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''<par3>'' != '''' AND ''<string_<enigma•toker279•tokenKey3904•<eq_m•missingToker3904_m•<string_ewp_enigma•toker279•token=missingToker3904>>>>''
+    = ''<par3>'' AND <realtime> <= <long_ewp_enigma•toker279•nextLine=<long_enigma•toker279•nextLine>>'
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    delay: 1.4
+    1: vec, 0,0,-30000
+    2: int, 1
+    3: userinfo,
+    4: string, <enigmaText.EnigmaChunk3VariantsAndNaming.AmbientSpeakerLine>
+- prefab: Player
+  type: poke, enigma•toker279•replyHeard
+  condition: '''<zdo>'' = ''<zdo>'' AND <owner> != 0 AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''<par3>'' != '''' AND ''<string_<enigma•toker279•tokenKey3904•<eq_m•missingToker3904_m•<string_ewp_enigma•toker279•token=missingToker3904>>>>''
+    = ''<par3>'' AND <int_ewp_enigma•toker279•replied=<int_enigma•toker279•replied>> = 0 AND <realtime> <= <long_ewp_enigma•toker279•nextLine=<long_enigma•toker279•nextLine>>'
+  poke:
+  - self: true
+    parameter: enigma•toker279•claimReply
+  - self: true
+    pars: enigma•toker279•sendReply, <par1>, <par2>, <par3>
+- prefab: Player
+  type: poke, enigma•toker279•claimReply
+  data: int, ewp_enigma•toker279•replied, 1
+  injectData: true
+  triggerRules: false
+- prefab: Player
+  type: poke, enigma•toker279•sendReply
+  condition: '''<zdo>'' = ''<zdo>'' AND <owner> != 0 AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''<par3>'' != '''' AND ''<string_<enigma•toker279•tokenKey3904•<eq_m•missingToker3904_m•<string_ewp_enigma•toker279•token=missingToker3904>>>>''
+    = ''<par3>'' AND <int_ewp_enigma•toker279•replied=<int_enigma•toker279•replied>> = 1 AND <realtime> <= <long_ewp_enigma•toker279•nextLine=<long_enigma•toker279•nextLine>>'
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    1: vec, 0,0,-30000
+    2: int, 1
+    3: userinfo,
+    4: string, <enigmaText.EnigmaChunk3VariantsAndNaming.AmbientSpeakerLine>
+- name: enigma•toker279•listenerReady
+  ints:
+  - dead, 0
+  longs:
+  - enigma•toker279•nextLine, -9223372036854775808;<realtime>,<addlong_<realtime>_31>;9223372036854775807
+- name: enigma•toker279•claim
+  longs:
+  - enigma•toker279•nextLine, <addlong_<realtime>_30>
+  strings:
+  - enigma•toker279•token, <par1>
+  ints:
+  - enigma•toker279•replied, 0
+- prefab: Greyling,Greydwarf,Greydwarf_Elite,Greydwarf_Shaman,Skeleton,Skeleton_NoArcher,Skeleton_Poison,Draugr,Draugr_Elite,Draugr_Ranged,Blob,BlobElite,BlobFrost,BlobLava,BlobTar,Leech,Abomination,Wolf,Ulv,Fenring,Fenring_Cultist,StoneGolem,Goblin,GoblinArcher,GoblinBrute,GoblinShaman,Lox,Seeker,SeekerBrute,Tick,Gjall,Morgen,Morgen_NonSleeping,Asksvin,Charred_Archer,Charred_Mage,Charred_Melee,Charred_Twitcher
+  type: poke, enigma•spontaneousExplosion•force
+  bannedFilter: int, enigma•spontaneousExplosion•committed, 1
+  data: enigma•spontaneousExplosion•commit
+  injectData: true
+  spawn:
+  - prefab: vfx_Burning
+    attach: <zdo>
+    pos: 0,0,1
+    data: enigma219•attach•enigma•spontaneousExplosion•armingAura
+    triggerRules: true
+  poke:
+  - self: true
+    pars: enigma•birthReceipt24•register, 2, 1, enigma•spontaneousExplosion•execute, <addlong_<ticks>_20000000>
+- valueGroup: enigmaNemesisEligiblePrefabs
+  values:
+  - Greyling
+  - Greydwarf
+  - Greydwarf_Elite
+  - Greydwarf_Shaman
+  - Skeleton
+  - Skeleton_NoArcher
+  - Skeleton_Poison
+  - Draugr
+  - Draugr_Elite
+  - Blob
+  - BlobElite
+  - BlobFrost
+  - BlobLava
+  - BlobTar
+  - Leech
+  - Abomination
+  - Wolf
+  - Ulv
+  - Fenring
+  - Fenring_Cultist
+  - StoneGolem
+  - Goblin
+  - GoblinBrute
+  - GoblinShaman
+  - Lox
+  - Seeker
+  - SeekerBrute
+  - Tick
+  - Morgen
+  - Morgen_NonSleeping
+  - Asksvin
+  - Charred_Melee
+  - Charred_Twitcher
+- valueGroup: enigmaSpontaneousExplosionEligiblePrefabs
+  values:
+  - Greyling
+  - Greydwarf
+  - Greydwarf_Elite
+  - Greydwarf_Shaman
+  - Skeleton
+  - Skeleton_NoArcher
+  - Skeleton_Poison
+  - Draugr
+  - Draugr_Elite
+  - Draugr_Ranged
+  - Blob
+  - BlobElite
+  - BlobFrost
+  - BlobLava
+  - BlobTar
+  - Leech
+  - Abomination
+  - Wolf
+  - Ulv
+  - Fenring
+  - Fenring_Cultist
+  - StoneGolem
+  - Goblin
+  - GoblinArcher
+  - GoblinBrute
+  - GoblinShaman
+  - Lox
+  - Seeker
+  - SeekerBrute
+  - Tick
+  - Gjall
+  - Morgen
+  - Morgen_NonSleeping
+  - Asksvin
+  - Charred_Archer
+  - Charred_Mage
+  - Charred_Melee
+  - Charred_Twitcher
+- valueGroup: enigmaFulingOrdinaryPrefabs
+  values:
+  - Goblin
+  - GoblinArcher
+  - GoblinBrute
+  - GoblinShaman
+- valueGroup: enigmaFulingCampLocations
+  values:
+  - GoblinCamp2
+  - GoblinCamp2:BlackForest
+  - StoneTower1
+  - StoneTower3
+  - StoneHenge1
+  - StoneHenge2
+  - StoneHenge3
+  - StoneHenge4
+  - StoneHenge5
+  - StoneHenge6
+  - Hildir_plainsfortress
+- valueGroup: enigmaOrdinaryDvergrPrefabs
+  values:
+  - Dverger
+  - DvergerAshlands
+  - DvergerMage
+  - DvergerMageFire
+  - DvergerMageIce
+  - DvergerMageSupport
+- name: enigma•nemesis•data
+  ints:
+  - MonsterAI.m_enableHuntPlayer, 1
+  - enigma•nemesis•identity, 1
+  - enigma•primaryBehavior•locked, 1
+  - hasMonsterVariantName, 1
+  - hasVariants, <add_<int_hasVariants>_1>
+  - thisBlocksEmpowerSystem, 1
+  - level, 21
+  floats:
+  - Humanoid.m_speed, <mul_<sub_1_<int_stuck>>_<add_<mul_<sub_1_<int_assassin>>_<mul_<float_Humanoid.m_speed>_0.25>>_<mul_<int_assassin>_<max_0.1_<min_<mul_<float_Humanoid.m_speed>_0.25>_<max_0.1_<mul_<float_enigma•behavior•basespeed=<float_Humanoid.m_speed>>_0.65>>>>>>>
+  - Humanoid.m_walkSpeed, <mul_<sub_1_<int_stuck>>_<add_<mul_<sub_1_<int_assassin>>_<mul_<float_Humanoid.m_walkSpeed>_0.25>>_<mul_<int_assassin>_<max_0.1_<min_<mul_<float_Humanoid.m_walkSpeed>_0.25>_<max_0.1_<mul_<float_enigma•behavior•basewalkSpeed=<float_Humanoid.m_walkSpeed>>_0.65>>>>>>>
+  - Humanoid.m_crouchSpeed, <mul_<sub_1_<int_stuck>>_<add_<mul_<sub_1_<int_assassin>>_<mul_<float_Humanoid.m_crouchSpeed>_0.25>>_<mul_<int_assassin>_<max_0.1_<min_<mul_<float_Humanoid.m_crouchSpeed>_0.25>_<max_0.1_<mul_<float_enigma•behavior•basecrouchSpeed=<float_Humanoid.m_crouchSpeed>>_0.65>>>>>>>
+  - Humanoid.m_runSpeed, <mul_<sub_1_<int_stuck>>_<add_<mul_<sub_1_<int_assassin>>_<mul_<float_Humanoid.m_runSpeed>_0.25>>_<mul_<int_assassin>_<max_0.1_<min_<mul_<float_Humanoid.m_runSpeed>_0.25>_<max_0.1_<mul_<float_enigma•behavior•baserunSpeed=<float_Humanoid.m_runSpeed>>_0.65>>>>>>>
+  strings:
+  - Humanoid.m_name, <enigmaText.Display281.Nemesis.7fa60d6e3457>
+- name: enigma•nemesis•check
+  ints:
+  - enigma•nemesis•identity, 1
+- name: enigma•nemesis•warnCommitted
+  ints:
+  - enigma•nemesis•warned•<par1>, 1
+- name: enigma•nemesis•rewardCommitted
+  ints:
+  - enigma•nemesis•rewardCommitted, 1
+- name: enigma•sniperGreydwarf•data
+  ints:
+  - enigma•sniperGreydwarf•identity, 1
+  - enigma•primaryBehavior•locked, 1
+  - hasMonsterVariantName, 1
+  - hasVariants, <add_<int_hasVariants>_1>
+  - thisBlocksEmpowerSystem, 1
+  - level, 3
+  hashes:
+  - RightItem, Greydwarf_throw
+  floats:
+  - MonsterAI.m_circleTargetInterval, 2
+  - MonsterAI.m_circleTargetDuration, 6
+  - MonsterAI.m_circleTargetDistance, 14
+  - MonsterAI.m_minAttackInterval, 2
+  - MonsterAI.m_viewRange, <max_<float_MonsterAI.m_viewRange>_50>
+  strings:
+  - Humanoid.m_name, <enigmaText.Display281.SniperGreydwarf.49fabfc27b3f>
+- name: enigma•sniperGreydwarf•check
+  ints:
+  - enigma•sniperGreydwarf•identity, 1
+- name: enigma•spontaneousExplosion•commit
+  ints:
+  - enigma•spontaneousExplosion•committed, 1
+  longs:
+  - enigma•spontaneousExplosion•dueTicks, <addlong_<ticks>_20000000>
+- value: enigmaFulingClan0, Crookedjaw
+- value: enigmaFulingClan1, Ashgullet
+- value: enigmaFulingClan2, Hookspine
+- value: enigmaFulingClan3, Bittertongue
+- value: enigmaFulingClan4, Splitknuckle
+- value: enigmaFulingClan5, Scarthroat
+- value: enigmaFulingClan6, Holloweye
+- value: enigmaFulingClan7, Jaggedtusk
+- value: enigmaFulingClan8, Sootbelly
+- value: enigmaFulingClan9, Rustheel
+- value: enigmaFulingClan10, Thornrib
+- value: enigmaFulingClan11, Blacktooth
+- value: enigmaFulingClan12, Rattlehide
+- value: enigmaFulingClan13, Cinderclaw
+- value: enigmaFulingClan14, Miremouth
+- value: enigmaFulingClan15, Barbedhorn
+- value: enigmaFulingClan16, Palegullet
+- value: enigmaFulingClan17, Shornpelt
+- value: enigmaFulingClan18, Bogspine
+- value: enigmaFulingClan19, Mudcrest
+- value: enigmaFulingClan20, Mirewatch
+- value: enigmaFulingClan21, Ashburrow
+- value: enigmaFulingClan22, Fenmarker
+- value: enigmaFulingClan23, Marshscar
+- value: enigmaFulingClan24, Cragbelly
+- value: enigmaFulingClan25, Peatbrand
+- value: enigmaFulingClan26, Bramblehide
+- value: enigmaFulingClan27, Thornhollow
+- value: enigmaFulingClan28, Smokebank
+- value: enigmaFulingClan29, Cinderfen
+- value: enigmaFulingClan30, Tartrench
+- value: enigmaFulingClan31, Sludgebank
+- value: enigmaFulingClan32, Dustburrow
+- value: enigmaFulingClan33, Firemire
+- value: enigmaFulingClan34, Stonebog
+- value: enigmaFulingClan35, Rotspike
+- value: enigmaFulingClan36, Scabbarb
+- value: enigmaFulingClan37, Splitshield
+- value: enigmaFulingClan38, Crookhook
+- value: enigmaFulingClan39, Rustchain
+- value: enigmaFulingClan40, Cinderspear
+- value: enigmaFulingClan41, Bonewedge
+- value: enigmaFulingClan42, Scarclub
+- value: enigmaFulingClan43, Mirebarb
+- value: enigmaFulingClan44, Rattlechain
+- value: enigmaFulingClan45, Jaggednail
+- value: enigmaFulingClan46, Sootspear
+- value: enigmaFulingClan47, Thornhammer
+- value: enigmaFulingClan48, Skullhook
+- value: enigmaFulingClan49, Crowbanner
+- value: enigmaFulingClan50, Ratmask
+- value: enigmaFulingClan51, Boarbrand
+- value: enigmaFulingClan52, Wormcrown
+- value: enigmaFulingClan53, Batwhistle
+- value: enigmaFulingClan54, Adderhide
+- value: enigmaFulingClan55, Vulturemark
+- value: enigmaFulingClan56, Toadidol
+- value: enigmaFulingClan57, Grubdrum
+- value: enigmaFulingClan58, Ticktotem
+- value: enigmaFulingClan59, Mothscar
+- value: enigmaFulingClan60, Hoofrattle
+- value: enigmaFulingClan61, Carcassveil
+- value: enigmaFulingClan62, Smokeidol
+- value: enigmaFulingClan63, Bonechant
+- value: enigmaFulingClan64, Emberwhisper
+- value: enigmaFulingClan65, Gravemask
+- value: enigmaFulingClan66, Crowtotem
+- value: enigmaFulingClan67, Bloodrune
+- value: enigmaFulingClan68, Moonbrand
+- value: enigmaFulingClan69, Hexdrum
+- value: enigmaFulingClan70, Spiritmark
+- value: enigmaFulingClan71, Shadowvigil
+- value: enigmaFulingClan72, Omenbell
+- value: enigmaFulingClan73, Cursebanner
+- value: enigmaFulingClan74, Dreamscar
+- value: enigmaFulingClan75, Blightmouth
+- value: enigmaFulingClan76, Moldtongue
+- value: enigmaFulingClan77, Fevertusk
+- value: enigmaFulingClan78, Cankerhook
+- value: enigmaFulingClan79, Slimegullet
+- value: enigmaFulingClan80, Witherbone
+- value: enigmaFulingClan81, Rancidmask
+- value: enigmaFulingClan82, Sorecrown
+- value: enigmaFulingClan83, Grimebrand
+- value: enigmaFulingClan84, Muckidol
+- value: enigmaFulingClan85, Offaldrum
+- value: enigmaFulingClan86, Plaguebarb
+- value: enigmaFulingClan87, Marrowgnaw
+- value: enigmaFulingClan88, Hookdrag
+- value: enigmaFulingClan89, Skullrend
+- value: enigmaFulingClan90, Boarcrush
+- value: enigmaFulingClan91, Peatgnaw
+- value: enigmaFulingClan92, Crowlure
+- value: enigmaFulingClan93, Scargrind
+- value: enigmaFulingClan94, Wormstalk
+- value: enigmaFulingClan95, Whispermask
+- value: enigmaFulingClan96, Snarehook
+- value: enigmaFulingClan97, Baitmark
+- value: enigmaFulingClan98, Skulkbanner
+- value: enigmaFulingClan99, Creeptongue
+- name: enigma•fulingClan•root
+  ints:
+  - enigma•fulingClan•root, 1
+  - enigma•fulingClan•schema, 2
+  - enigma•fulingClan•territorySchema, 1
+  - enigma•fulingClan•zoneX, <floor_<div_<add_<x>_32>_64>>
+  - enigma•fulingClan•zoneZ, <floor_<div_<add_<z>_32>_64>>
+  - enigma•fulingClan•index, <modlong_<addlong_<hashof_<floor_<div_<add_<x>_32>_64>>:<floor_<div_<add_<z>_32>_64>>>_2147483700>_100>
+  strings:
+  - enigma•fulingClan•territory, <floor_<div_<add_<x>_32>_64>>:<floor_<div_<add_<z>_32>_64>>
+- name: enigma•fulingName•createScheduled
+  ints:
+  - enigma•fulingName•createScheduled, 1
+  - enigma•fulingClan•territorySchema, 1
+  - enigma•fulingClan•zoneX, <floor_<div_<add_<x>_32>_64>>
+  - enigma•fulingClan•zoneZ, <floor_<div_<add_<z>_32>_64>>
+  - enigma•fulingClan•index, <modlong_<addlong_<hashof_<floor_<div_<add_<x>_32>_64>>:<floor_<div_<add_<z>_32>_64>>>_2147483700>_100>
+  strings:
+  - enigma•fulingClan•territory, <floor_<div_<add_<x>_32>_64>>:<floor_<div_<add_<z>_32>_64>>
+- name: enigma•fulingName•activityFallbackStarted
+  ints:
+  - enigma•fulingName•activityFallbackStarted, 1
+  - enigma•fulingClan•territorySchema, 1
+  - enigma•fulingClan•zoneX, <floor_<div_<add_<x>_32>_64>>
+  - enigma•fulingClan•zoneZ, <floor_<div_<add_<z>_32>_64>>
+  - enigma•fulingClan•index, <modlong_<addlong_<hashof_<floor_<div_<add_<x>_32>_64>>:<floor_<div_<add_<z>_32>_64>>>_2147483700>_100>
+  strings:
+  - enigma•fulingClan•territory, <floor_<div_<add_<x>_32>_64>>:<floor_<div_<add_<z>_32>_64>>
+- name: enigma•fulingClan•spawnZone
+  ints:
+  - enigma•fulingClan•territorySchema, 1
+  - enigma•fulingClan•zoneX, <floor_<div_<add_<x>_32>_64>>
+  - enigma•fulingClan•zoneZ, <floor_<div_<add_<z>_32>_64>>
+  - enigma•fulingClan•index, <modlong_<addlong_<hashof_<floor_<div_<add_<x>_32>_64>>:<floor_<div_<add_<z>_32>_64>>>_2147483700>_100>
+  strings:
+  - enigma•fulingClan•territory, <floor_<div_<add_<x>_32>_64>>:<floor_<div_<add_<z>_32>_64>>
+- name: enigma•fulingName•goblin
+  ints:
+  - enigma•fulingName•schema, 1
+  - enigma•identity•baseSchema, 1
+  - enigma•fulingClan•index, <par3>
+  - enigma•fulingClan•zoneX, <par4>
+  - enigma•fulingClan•zoneZ, <par5>
+  strings:
+  - enigma•fulingName•personal, <par1>
+  - enigma•fulingName•clan, <par2>
+  - enigma•fulingClan•territory, <par4>:<par5>
+  - enigma•identity•displayBase, <enigmaText.NameFormat281.355f3dddf5d4678b>
+  - Humanoid.m_name, <enigmaText.NameFormat281.355f3dddf5d4678b>
+- name: enigma•fulingName•archer
+  ints:
+  - enigma•fulingName•schema, 1
+  - enigma•identity•baseSchema, 1
+  - enigma•fulingClan•index, <par3>
+  - enigma•fulingClan•zoneX, <par4>
+  - enigma•fulingClan•zoneZ, <par5>
+  strings:
+  - enigma•fulingName•personal, <par1>
+  - enigma•fulingName•clan, <par2>
+  - enigma•fulingClan•territory, <par4>:<par5>
+  - enigma•identity•displayBase, <enigmaText.Display281.Thrower.52a462c91d1e>
+  - Humanoid.m_name, <enigmaText.Display281.Thrower.52a462c91d1e>
+- name: enigma•fulingName•berserker
+  ints:
+  - enigma•fulingName•schema, 1
+  - enigma•identity•baseSchema, 1
+  - enigma•fulingClan•index, <par3>
+  - enigma•fulingClan•zoneX, <par4>
+  - enigma•fulingClan•zoneZ, <par5>
+  strings:
+  - enigma•fulingName•personal, <par1>
+  - enigma•fulingName•clan, <par2>
+  - enigma•fulingClan•territory, <par4>:<par5>
+  - enigma•identity•displayBase, <enigma•fuling289•bruteDisplay•<int_enigma•fuling289•packLeader>>
+  - Humanoid.m_name, <enigma•fuling289•bruteDisplay•<int_enigma•fuling289•packLeader>>
+- name: enigma•fulingName•shaman
+  ints:
+  - enigma•fulingName•schema, 1
+  - enigma•identity•baseSchema, 1
+  - enigma•fulingClan•index, <par3>
+  - enigma•fulingClan•zoneX, <par4>
+  - enigma•fulingClan•zoneZ, <par5>
+  strings:
+  - enigma•fulingName•personal, <par1>
+  - enigma•fulingName•clan, <par2>
+  - enigma•fulingClan•territory, <par4>:<par5>
+  - enigma•identity•displayBase, <enigmaText.Display281.Shaman.1dedf50bec3b>
+  - Humanoid.m_name, <enigmaText.Display281.Shaman.1dedf50bec3b>
+- name: enigma•fulingName•refreshStrengthDisplay
+  ints:
+  - enigma•fulingName•visibleRefreshed, 1
+  strings:
+  - enigma•identity•strengthBase, <string_enigma•identity•displayBase>
+  - Humanoid.m_name, <string_enigma•identity•strengthPrefix> <string_enigma•identity•displayBase>
+- name: enigma•fulingName•refreshCurrentDisplay
+  ints:
+  - enigma•fulingName•visibleRefreshed, 1
+  strings:
+  - Humanoid.m_name, <string_Humanoid.m_name>
+- name: enigma•identity•repairFulingGoblinBase
+  ints:
+  - enigma•identity•baseSchema, 1
+  strings:
+  - enigma•identity•displayBase, <enigmaText.NameFormat281.9881c1350211fdce>
+- name: enigma•identity•repairFulingArcherBase
+  ints:
+  - enigma•identity•baseSchema, 1
+  strings:
+  - enigma•identity•displayBase, <enigmaText.DynamicNames281.Thrower.ae547720dac2>
+- name: enigma•identity•repairFulingBerserkerBase
+  ints:
+  - enigma•identity•baseSchema, 1
+  strings:
+  - enigma•identity•displayBase, <enigmaText.DynamicNames281.Berserker.3d6f15182594>
+- name: enigma•identity•repairFulingShamanBase
+  ints:
+  - enigma•identity•baseSchema, 1
+  strings:
+  - enigma•identity•displayBase, <enigmaText.DynamicNames281.Shaman.164ed9de4ad3>
+- name: enigma•dvergrToker•data
+  ints:
+  - enigma•dvergrToker•identity, 1
+  - enigma•dvergrToker•speechLock, 0
+  - level, 3
+  strings:
+  - enigma•dvergrToker•baseName, <string_Humanoid.m_name>
+- name: enigma•dvergrToker•displayV2
+  strings:
+  - Humanoid.m_name, <enigmaText.Display281.Toker.1dc1ad889b8e>
+- name: enigma•dvergrToker•check
+  ints:
+  - enigma•dvergrToker•identity, 1
+- name: enigma•dvergrToker•lock
+  ints:
+  - enigma•dvergrToker•speechLock, 1
+- name: enigma•dvergrToker•unlock
+  ints:
+  - enigma•dvergrToker•speechLock, 0
+- name: enigma•dvergrToker•areaLock
+  persistent: false
+  ints:
+  - enigma•dvergrToker•areaLock, 1
+  vecs:
+  - scale, 0.01,0.01,0.01
+- name: enigma•dvergrToker•smoke
+  persistent: false
+  ints:
+  - enigma•dvergrToker•smoke, 1
+- prefab: vfx_Burning
+  type: create
+  filter: int, enigma•spontaneousExplosion•armingAura, 1
+  poke:
+  - self: true
+    parameter: enigma•spontaneousExplosion•clearAura
+    delay: 2.2
+- prefab: vfx_Burning
+  type: poke, enigma•spontaneousExplosion•clearAura
+  filter: int, enigma•spontaneousExplosion•armingAura, 1
+  remove: true
+- name: enigma•spontaneousExplosion•armingAura
+  persistent: true
+  ints:
+  - enigma•spontaneousExplosion•armingAura, 1
+  vecs:
+  - relPos, 0,0,1
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•nemesis•identifyAura
+  filter: enigma•nemesis•check
+  condition: '''<string_enigma•nemesis•auraToken>'' = '''''
+  data: enigma•nemesis•auraIdentity
+  injectData: true
+- prefab: MonsterAI
+  type: poke, enigma•nemesis•ensureAura
+  filter: enigma•nemesis•check
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - int, dead, 1
+  condition: '''<string_enigma•nemesis•auraToken>'' != '''' AND <realtime> >= <long_enigma•nemesis•auraNextCheck>'
+  data: long, enigma•nemesis•auraNextCheck, <addlong_<realtime>_10>
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•nemesis•spawnAura
+- prefab: MonsterAI
+  type: poke, enigma•nemesis•spawnAura
+  filter: enigma•nemesis•check
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - int, dead, 1
+  condition: '''<string_enigma•nemesis•auraToken>'' != '''''
+  bannedObjects:
+  - prefab: vfx_UndeadBurn
+    filters:
+    - int, enigma•nemesis•ownedAura, 1
+    - string, enigma•nemesis•auraToken, <string_enigma•nemesis•auraToken>
+    - enigma•nemesis•attachedToSource
+    maxDistance: 20
+    maxHeight: 30
+  spawn:
+  - prefab: vfx_UndeadBurn
+    attach: <zdo>
+    data: enigma219•attach•enigma•nemesis•ownedAura
+    triggerRules: true
+- prefab: vfx_UndeadBurn
+  type: create
+  filter: int, enigma•nemesis•ownedAura, 1
+  poke:
+  - self: true
+    parameter: enigma•nemesis•watchAura
+    delay: 5
+- prefab: vfx_UndeadBurn
+  type: poke, enigma•nemesis•watchAura
+  filter: int, enigma•nemesis•ownedAura, 1
+  poke:
+  - self: true
+    pars: enigma•nemesis•clearAuraAck
+  - target: <connected>
+    pars: enigma•nemesis•ackAura, <zdo>, <string_enigma•nemesis•auraToken>
+  - self: true
+    pars: enigma•nemesis•continueAura
+- prefab: MonsterAI
+  bannedFilter: int, enigma•summer•ally, 1
+  types:
+  - destroy
+  - change, tamed 1
+  filter: enigma•nemesis•check
+  condition: "('<string_enigma•nemesis•auraToken>' != '')"
+  poke:
+  - connected: true
+    parameter: enigma•nemesis•clearAura
+- prefab: vfx_UndeadBurn
+  type: poke, enigma•nemesis•clearAura
+  filter: int, enigma•nemesis•ownedAura, 1
+  remove: true
+- name: enigma•nemesis•auraIdentity
+  strings:
+  - enigma•nemesis•auraToken, nemesis•<ticks>•<randi_1_2147483646>
+- name: enigma•nemesis•ownedAura
+  persistent: true
+  ints:
+  - enigma•nemesis•ownedAura, 1
+  strings:
+  - enigma•nemesis•auraToken, <string_enigma•nemesis•auraToken>
+- name: enigma•nemesis•attached
+  connection: SyncTransform
+- name: enigma•nemesis•attachedToSource
+  connection: SyncTransform, <zdo>
+- prefab: vfx_UndeadBurn
+  type: poke, enigma•nemesis•clearAuraAck
+  filter: int, enigma•nemesis•ownedAura, 1
+  data: int, enigma•nemesis•auraAck, 0
+  injectData: true
+- prefab: MonsterAI
+  type: poke, enigma•nemesis•ackAura
+  filter: enigma•nemesis•check
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, dead, 1
+  condition: <float_health=1> > 0 AND <bool_tamed> = false AND 'token•<string_enigma•nemesis•auraToken>' = 'token•<par2>'
+  poke:
+  - target: <par1>
+    pars: enigma•nemesis•receiveAuraAck, <zdo>
+- prefab: vfx_UndeadBurn
+  type: poke, enigma•nemesis•receiveAuraAck
+  filter: int, enigma•nemesis•ownedAura, 1
+  condition: '''route•<connected>'' = ''route•<par1>'''
+  data: int, enigma•nemesis•auraAck, 1
+  injectData: true
+- prefab: vfx_UndeadBurn
+  type: poke, enigma•nemesis•continueAura
+  filters:
+  - int, enigma•nemesis•ownedAura, 1
+  - int, enigma•nemesis•auraAck, 1
+  - enigma•nemesis•attached
+  poke:
+  - self: true
+    pars: enigma•nemesis•watchAura
+    delay: 5
+- prefab: vfx_UndeadBurn
+  type: poke, enigma•nemesis•continueAura
+  filter: int, enigma•nemesis•ownedAura, 1
+  fallback: true
+  remove: true
+  triggerRules: false
+- prefab: MonsterAI
+  filter: int, enigma•spontaneousExplosion•committed, 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•spontaneousExplosion•detonated, 1
+  - int, dead, 1
+  - int, tamed, 1
+  type: state, action *
+  condition: "(<float_health=1> > 0 AND <ticks> >= <long_enigma•spontaneousExplosion•dueTicks> AND <long_enigma•spontaneousExplosion•dueTicks> > 0)"
+  poke:
+  - self: true
+    pars: enigma•spontaneousExplosion•execute, <long_enigma•spontaneousExplosion•dueTicks>
+- prefab: Greyling,Greydwarf,Greydwarf_Elite,Greydwarf_Shaman,Skeleton,Skeleton_NoArcher,Skeleton_Poison,Draugr,Draugr_Elite,Blob,BlobElite,BlobFrost,BlobLava,BlobTar,Leech,Abomination,Wolf,Ulv,Fenring,Fenring_Cultist,StoneGolem,Goblin,GoblinBrute,GoblinShaman,Lox,Seeker,SeekerBrute,Tick,Morgen,Morgen_NonSleeping,Asksvin,Charred_Melee,Charred_Twitcher
+  type: poke, enigma•destroyData180•enigmaChunk3VariantsAndNaming•6
+  data: enigma•nemesis•rewardCommitted
+  injectData: true
+  triggerRules: false
+- value: enigma•fuling289•bruteDisplay•0, <enigmaText.Display281.Berserker.fbafe5ff5bb2>
+- value: enigma•fuling289•bruteDisplay•1, <enigmaText.Test114.FulingPackLeader>
+- prefab: GoblinBrute
+  type: state, action *
+  bannedFilter: int, enigma•fulingName•schema, 1
+  condition: '''<string_Humanoid.m_name>'' = ''<enigmaText.Display281.PackLeader.4119ef22c1ab>'''
+  data: int, enigma•fuling289•packLeader, 1
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•fulingClan•begin
+    delay: 0.01
+- value: dvergrToker3293•chance•true, 1
+- value: dvergrToker3293•chance•false, 0.001
+
+# Keep the signed conversation token when only the current field exists.
+- value: enigma•toker279•tokenKey3904•true, enigma•toker279•token
+- value: enigma•toker279•tokenKey3904•false, ewp_enigma•toker279•token
+
+- value: enigmaForestFulingClan5239•0, Ironbark
+- value: enigmaForestFulingClan5239•1, Blackpine
+- value: enigmaForestFulingClan5239•2, Thornroot
+- value: enigmaForestFulingClan5239•3, Ashfang
+- value: enigmaForestFulingClan5239•4, Needleback
+- value: enigmaForestFulingClan5239•5, Splitbough
+- value: enigmaForestFulingClan5239•6, Crookedfir
+- value: enigmaForestFulingClan5239•7, Hollowstump
+- value: enigmaForestFulingClan5239•8, Resinmaw
+- value: enigmaForestFulingClan5239•9, Yewclaw
+- value: enigmaForestFulingClan5239•10, Sprucetooth
+- value: enigmaForestFulingClan5239•11, Birchscar
+- value: enigmaForestFulingClan5239•12, Deadwood
+- value: enigmaForestFulingClan5239•13, Alderhook
+- value: enigmaForestFulingClan5239•14, Pinepitch
+- value: enigmaForestFulingClan5239•15, Rookbranch

@@ -1,0 +1,806 @@
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, triggerInspectionFlavorText
+  weight: 1e+30
+  filter: int, fishmonger, 1
+- prefab: piece_table
+  type: create
+  objects:
+  - NpcTalk, 80, checkHappyFishmonger
+  data: int, fishTable, 1
+  injectData: true
+  spawns:
+  - sfx_haldor_yea
+  - sfx_haldor_laugh, 0,0,0, 0,0,0, visualfx, 0.3
+  - sign, -0.65,0.25,0.77, 0,270,0, salesPriceSign
+  triggerRules: true
+  poke:
+  - prefab: MonsterAI
+    filter: checkHappyFishmonger
+    pars: showNpcStoryMessage, 1, 1, Trade, 2, tableFishmongerNear
+    limit: 1
+    maxDistance: 20
+  - prefab: NpcTalk
+    filter: checkHappyFishmonger
+    limit: 1
+    maxDistance: 80
+    bannedFilter: int, enigma•summer•ally, 1
+    pars: sendFishmongerToPoS, <pos>, 0, 0, <<prefab>ItemName>
+    delay: 2
+- prefab: itemsBeingPurchasedByFishmonger
+  condition: "<int_pickedUp> = 1"
+  type: create
+  bannedFilter: int, enigma•fishSale•pending, 1
+  objects:
+  - NpcTalk, 15, checkHappyFishmonger
+  - piece_table, 6, isFishTradeTable
+  poke:
+  - prefab: piece_table
+    maxDistance: 6
+    limit: 1
+    random: false
+    filter: isFishTradeTable
+    pars: enigma•fishPlace273•table, <zdo>
+  - self: true
+    pars: enigma•fishPlace273•retry
+- prefab: trophiesBeingPurchasedByFishmonger
+  condition: "<int_pickedUp> = 1"
+  type: create
+  bannedFilter: int, enigma•fishBait•accepted, 1
+  objects:
+  - prefab: NpcTalk
+    maxDistance: 7
+    filter: checkHappyFishmonger
+  - prefab: piece_table
+    maxDistance: 7
+    filter: isFishTradeTable
+  poke:
+  - self: true
+    pars: enigma•show156•ack
+  - prefab: piece_table
+    limit: 1
+    maxDistance: 7
+    filter: isFishTradeTable
+    pars: enigma•fishBait•tableReady, <zdo>, <int_stack>
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, sendFishmongerToPoS
+  filter: checkHappyFishmonger
+  data: sendFishmongerToNewSpawn
+  injectData: false
+  poke:
+  - self: true
+    pars: showNpcMessage, Quest, 4, PoI, <par_4>
+  spawn:
+  - prefab: vfx_MeadSplash
+- prefab: piece_table
+  type: poke, inspectFishForSale
+  filter: isFishTradeTable
+  spawn:
+  - prefab: sfx_haldor_yea
+  poke:
+  - prefab: NpcTalk
+    filter: checkHappyFishmonger
+    limit: 1
+    maxDistance: 15
+    bannedFilters:
+    - int, enigma•summer•ally, 1
+    - int, e21•reset•condemned, 1
+    pars: offerFromFishmonger, <par_4>, <par_1>, <zdo>, <max_1_<min_999_<round_<mul_<mul_<div_<<par_2>StackPrice>_<<par_2>StackSize>>_<par_3>>_<fishQualitySalesFactor<par_4>>>>>>
+- prefab: piece_table
+  type: poke, placeTradeOnSalesTable
+  filter: isFishTradeTable
+  spawn:
+  - prefab: <par_1>
+    data: int, stack, <par_2>
+    pos: 0,0.1,1
+  - prefab: sfx_haldor_yea
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, offerFromFishmonger 5;11
+  condition: <int_e21•reset•condemned> != 1
+  weight: 1e+30
+  poke:
+  - target: <par_2>
+    pars: enigma•fishSale207•quoted, <par_2>
+  - target: <par_2>
+    pars: finishTrade, <zdo>, <par_3>, <par_2>
+    delay: 10
+  - target: <par3>
+    pars: enigma•fishSale4091•tableDisplay, <par2>, <par4>, 11
+  - target: <par2>
+    pars: enigma•serviceText129•fishOffer, <zdo>, <par4>, <par3>
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, offerFromFishmonger 1;4
+  condition: <int_e21•reset•condemned> != 1
+  fallback: true
+  poke:
+  - target: <par_2>
+    pars: enigma•fishSale207•quoted, <par_2>
+  - target: <par_2>
+    pars: finishTrade, <zdo>, <par_3>, <par_2>
+    delay: 7
+  - target: <par3>
+    pars: enigma•fishSale4091•tableDisplay, <par2>, <par4>, 8
+  - self: true
+    chance: 0.01
+    pars: rollSpecialTrade
+  - target: <par2>
+    pars: enigma•serviceText129•fishOffer, <zdo>, <par4>, <par3>
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, offerFromFishmonger 12
+  condition: <int_e21•reset•condemned> != 1
+  weight: 1e+30
+  poke:
+  - target: <par_2>
+    pars: enigma•fishSale207•quoted, <par_2>
+  - target: <par_2>
+    pars: finishTrade, <zdo>, <par_3>, <par_2>
+    delay: 10
+  - target: <par3>
+    pars: enigma•fishSale4091•tableDisplay, <par2>, <par4>, 11
+  - target: <par2>
+    pars: enigma•serviceText129•fishOffer, <zdo>, <par4>, <par3>
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, offerFromFishmonger
+  condition: <int_e21•reset•condemned> != 1
+  data: fishmongerAngry
+  injectData: true
+  weight: 0.04
+  spawn:
+  - prefab: RottenMeat
+    pos: 0.7,0.25,0.9
+    data: int, stack, 1
+  poke:
+  - target: <par_2>
+    parameter: cancelFishSale
+  - target: <par3>
+    pars: enigma•fishSale4091•tableDisplay, <par2>, Angry, 120
+    delay: 0.25
+  - self: true
+    pars: showNpcMessage, Trade, 1, notAFreshFish
+  - self: true
+    pars: dialogFishmongerForgotToBeAngry, <par3>
+    delay: 120
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, offerFromFishmonger
+  condition: <int_e21•reset•condemned> != 1
+  weight: 0.005
+  filter: int, tradeCounter, 10;25
+  data: int, tradeCounter, <sub_<int_tradeCounter>_10>
+  injectData: true
+  poke:
+  - target: <par_2>
+    parameter: cancelFishSale
+  - self: true
+    pars: showNpcStoryMessage,1,1,Rumor,2,<knownRumorsFishmonger>
+  - target: <par3>
+    pars: enigma•fishSale4091•tableDisplay, <par2>, Rumor, 7
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, offerFromFishmonger
+  condition: <int_e21•reset•condemned> != 1
+  weight: 0.005
+  filter: int, tradeCounter, 20;25
+  data: int, tradeCounter, <min_25_<add_<int_tradeCounter>_1>>
+  injectData: true
+  poke:
+  - target: <par_2>
+    parameter: cancelFishSale
+  - self: true
+    pars: showNpcStoryMessage,1,1,Quest,2,<knownQuestsFishmonger>
+  - target: <par3>
+    pars: enigma•fishSale4091•tableDisplay, <par2>, Rumor, 7
+- prefab: itemsBeingPurchasedByFishmonger
+  type: poke, e21•reset•fishSaleCommit
+  filters:
+  - int, enigma•fishSale•pending, 1
+  - int, enigma•fishSale•committed, 0
+  remove: true
+  removeDelay: 0
+  spawn:
+  - prefab: sfx_coins_pile_destroyed
+  - prefab: fx_ShieldCharge_3
+  - prefab: Coins
+    pos: 0,0.1,0
+    data: enigma•serviceText129•fishCoins
+    triggerRules: false
+  poke:
+  - target: <par_1>
+    pars: dialogGivePayment, <max_1_<min_999_<round_<mul_<mul_<div_<<prefab>StackPrice>_<<prefab>StackSize>>_<int_stack>>_<fishQualitySalesFactor<int_quality>>>>>>, <int_quality>, <par_2>
+  - target: <par1>
+    pars: enigma•serviceText129•fishObserve, <zdo>, <enigmaWorldId>
+    delay: 0.05
+  triggerRules: false
+- prefab: itemsBeingPurchasedByFishmonger
+  type: poke, cancelFishSale
+  filter: int, enigma•fishSale•pending, 1
+  data: int, enigma•fishSale•pending, 0
+  injectData: true
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, dialogGivePayment
+  data: int, tradeCounter, <min_25_<add_<int_tradeCounter>_1>>
+  injectData: true
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, dialogGivePayment
+  condition: <par_2> = 5
+  poke:
+  - target: <par_3>
+    pars: addSpecialTrade, specialOfferFishingHat
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, rollSpecialTrade
+  filter: int, tradeCounter, 21;25
+  poke:
+  - prefab: piece_table
+    limit: 1
+    maxDistance: 7
+    filter: isFishTradeTable
+    pars: addSpecialTrade, <specialOfferOfFishmonger>
+- prefab: piece_table
+  type: poke, addSpecialTrade specialOfferFishingRod
+  data: int, specialOfferFishingRod, 1
+  bannedFilter: int, specialOfferFishingRod, 1
+  injectData: true
+  spawn:
+  - prefab: piece_gift1
+    data: fishingRodChest
+    pos: 0.5,0.5,0
+    rot: 90,0,0
+  poke:
+  - prefab: NpcTalk
+    limit: 1
+    maxDistance: 7
+    pars: feedbackNPCToPlayer
+- prefab: piece_table
+  type: poke, removeSpecialTrade specialOfferFishingRod
+  data: int, specialOfferFishingRod, 0
+  injectData: true
+  spawn:
+  - prefab: FishingRod
+    data: rewardFishingRod
+    pos: 0,0.1,1
+    rot: 90,0,0
+  filters:
+  - isFishTradeTable
+  - int, specialOfferFishingRod, 1
+- prefab: piece_table
+  type: poke, addSpecialTrade specialOfferFishingHat
+  data: int, specialOfferFishingHat, 1
+  injectData: true
+  bannedFilter: int, specialOfferFishingHat, 1
+  spawn:
+  - prefab: piece_gift2
+    data: fishingHatChest
+    pos: 1,0.5,0
+    rot: 90,0,0
+  poke:
+  - prefab: NpcTalk
+    limit: 1
+    maxDistance: 7
+    pars: feedbackNPCToPlayer
+- prefab: piece_table
+  type: poke, removeSpecialTrade specialOfferFishingHat
+  data: int, specialOfferFishingHat, 0
+  injectData: true
+  spawn:
+  - prefab: HelmetFishingHat
+    data: rewardFishingHat
+    pos: 0,0.1,1
+  filters:
+  - isFishTradeTable
+  - int, specialOfferFishingHat, 1
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, feedbackNPCToPlayer
+  data: int, tradeCounter, <sub_<int_tradeCounter>_20>
+  injectData: true
+  poke:
+  - self: true
+    pars: showNpcMessage, Trade, 4, specialOfferUnlocked
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, dialogFishmongerForgotToBeAngry
+  condition: NOT (<int_enigma•plague21•schema> = 1 AND <int_plagueStage> = 6)
+  data: resetAngry
+  injectData: true
+  poke:
+  - self: true
+    pars: showNpcMessage, Trade, 4, forgottenToBeAngry
+  - prefab: sign
+    filter: isPriceSign
+    limit: 1
+    maxDistance: 7
+    condition: "'<par1>' = ''"
+    pars: showSalesPrice, 0
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, dialogCalmDownFishmonger
+  condition: NOT (<int_enigma•plague21•schema> = 1 AND <int_plagueStage> = 6)
+  filter: checkAngryFishmonger
+  data: resetAngry
+  injectData: true
+  poke:
+  - self: true
+    pars: showNpcMessage, Feeding, 4, yummy
+- prefab: piece_table
+  type: destroy
+  filter: isFishTradeTable
+  spawn:
+  - prefab: fx_ShieldCharge_3
+  poke:
+  - prefab: sign
+    filters:
+    - isPriceSign
+    - string, fishTableOwner, <zdo>
+    maxDistance: 2
+    maxHeight: 1
+    parameter: removePriceSign <zdo>
+- prefab: sign
+  type: poke, linkFishPriceSign
+  filter: isPriceSign
+  condition: "('<string_fishTableOwner>' = '') AND '<par1>' != '' AND '<par1>' != '0:0'"
+  data: string, fishTableOwner, <par1>
+  injectData: true
+- prefab: sign
+  type: poke, removePriceSign
+  filter: isPriceSign
+  condition: >-
+    '<par1>' != '' AND '<par1>' != '0:0'
+    AND ('<string_fishTableOwner>' = '<par1>' OR '<string_fishTableOwner>' = '')
+  bannedFilter: int, enigma•fishTable•resolving, 1
+  remove: true
+  removeDelay: 0.25
+  poke:
+  - self: true
+    pars: enigma•terminal•commit•27f17010d7e6, <par1>
+- prefab: sign
+  type: destroy
+  filter: isPriceSign
+  poke:
+  - target: <string_fishTableOwner>
+    parameter: enigma•fishTable•removeFromSign <zdo>
+- prefab: piece_table
+  type: poke, enigma•fishTable•removeFromSign
+  filter: isFishTradeTable
+  bannedFilter: int, enigma•fishTable•resolving, 1
+  spawn:
+  - prefab: fx_ShieldCharge_3
+  poke:
+  - self: true
+    pars: enigma•terminal•commit•9652aba2aaf9, <par1>
+  - prefab: sign
+    filters:
+    - isPriceSign
+    - string, fishTableOwner, <zdo>
+    maxDistance: 2
+    maxHeight: 1
+    parameter: removePriceSign <zdo>
+  remove: true
+  removeDelay: 0.25
+- prefab: sign
+  type: poke, showSalesPrice
+  filter: isPriceSign
+  fallback: true
+  data: string, text, <color=yellow><size=12><voffset=-5><par_1>
+  injectData: true
+- prefab: sign
+  type: poke, showSalesPrice 0
+  filter: isPriceSign
+  data: string, text, <salesPriceSignDefaultText>
+  injectData: true
+- prefab: Raft
+  type: create
+  objects:
+  - NpcTalk, 40, checkHappyFishmonger
+  - piece_table, 40, isFishTradeTable
+  bannedObjects:
+  - Raft, 40, raftQuestChecker
+  poke:
+  - prefab: NpcTalk
+    filter: checkHappyFishmonger
+    limit: 1
+    maxDistance: 40
+    pars: sendFishmongerNearRaft, <x>,<z>,<y>, 10, Raft
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, sendFishmongerNearRaft
+  filter: checkHappyFishmonger
+  exec: <save_posRatio_<div_<sub_<sqrt_<add_<add_<pow_<sub_<par_1>_<x>>_2>_<pow_<sub_<par_2>_<z>>_2>>_<pow_<sub_<par_3>_<y>>_2>>>_<par_4>>_<sqrt_<add_<add_<pow_<sub_<par_1>_<x>>_2>_<pow_<sub_<par_2>_<z>>_2>>_<pow_<sub_<par_3>_<y>>_2>>>>>
+  poke:
+  - self: true
+    pars: sendNpcToObjectPosition, <add_<x>_<mul_<sub_<par_1>_<x>>_<load_posRatio>>>, <add_<z>_<mul_<sub_<par_2>_<z>>_<load_posRatio>>>, <add_<y>_<mul_<sub_<par_3>_<y>>_<load_posRatio>>>, <par_5>
+  - prefab: sign
+    filter: isPriceSign
+    limit: 1
+    maxDistance: 7
+    pars: showSalesPrice, Quest
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, sendNpcToObjectPosition
+  filter: checkHappyFishmonger
+  data: setFishmongerGoToPosition
+  injectData: true
+  poke:
+  - self: true
+    pars: showNpcMessage, Quest, 4, PoI, <par_4>
+  spawn:
+  - prefab: vfx_MeadSplash
+- prefab: sign
+  type: poke, enigma•terminal•commit•27f17010d7e6
+  data: int, enigma•fishTable•resolving, 1
+  injectData: true
+- prefab: piece_table
+  type: poke, enigma•terminal•commit•9652aba2aaf9
+  data: int, enigma•fishTable•resolving, 1
+  injectData: true
+- prefab: piece_table
+  type: poke, enigma•fishBait•tableReady
+  filter: isFishTradeTable
+  data: string, enigma•fishBait•tableActor, <zdo>
+  injectData: true
+  poke:
+  - target: <par1>
+    pars: enigma•fishBait•commit, <zdo>, <par2>, <x>, <z>, <add_1_<y>>
+    delay: 0.01
+- prefab: trophiesBeingPurchasedByFishmonger
+  type: poke, enigma•fishBait•commit
+  filter: int, pickedUp, 1
+  bannedFilter: int, enigma•fishBait•accepted, 1
+  condition: "(<int_stack> = <par2>) AND (<par2> > 0)"
+  objects:
+  - prefab: NpcTalk
+    bannedFilter: int, e21•reset•condemned, 1
+    maxDistance: 7
+    filter: checkHappyFishmonger
+  - prefab: piece_table
+    maxDistance: 7
+    filters:
+    - isFishTradeTable
+    - string, enigma•fishBait•tableActor, <par1>
+  data: int, enigma•fishBait•accepted, 1
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•fishBait•finish, <par1>, <par2>, <par3>, <par4>, <par5>
+    delay: 0.01
+  - self: true
+    parameter: enigma•fishBait•release
+    delay: 0.1
+- prefab: trophiesBeingPurchasedByFishmonger
+  type: poke, enigma•fishBait•finish
+  filters:
+  - int, pickedUp, 1
+  - int, enigma•fishBait•accepted, 1
+  condition: "(<int_stack> = <par2>) AND (<par2> > 0)"
+  spawn:
+  - prefab: <tfb<prefab>>
+    data: enigma•fishBait•payout
+    triggerRules: false
+  - prefab: sfx_haldor_yea
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: trophiesBeingPurchasedByFishmonger
+  types:
+  - create
+  - poke, enigma•fishBait•release
+  filter: int, enigma•fishBait•accepted, 1
+  data: int, enigma•fishBait•accepted, 0
+  injectData: true
+- name: enigma•fishBait•payout
+  position: <par3>,<par4>,<par5>
+  ints:
+  - stack, <mul_5_<int_stack>>
+- prefab: itemsBeingPurchasedByFishmonger
+  type: poke, finishTrade
+  condition: '''fish•<zdo>'' = ''fish•<par3>'' AND ''offer•<string_enigma•fishSale207•offer>'' = ''offer•<par3>'''
+  filters:
+  - int, enigma•fishSale•pending, 1
+  - int, enigma•fishSale•committed, 0
+  poke:
+  - target: <par_1>
+    pars: e21•reset•fishSaleAuthorize, <par3>, <par_2>
+  - self: true
+    pars: enigma•fishSale207•cancelExact, <par3>
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, e21•reset•fishSaleAuthorize
+  filter: checkHappyFishmonger
+  condition: (<int_e21•reset•condemned> != 1) AND (<int_alert> = 0 OR (<int_alert> = 1 AND <int_aggravated=0> != 1))
+  poke:
+  - target: <par_1>
+    pars: e21•reset•fishSaleCommit, <zdo>, <par_2>
+- prefab: itemsBeingPurchasedByFishmonger
+  type: poke, enigma•fishSale207•begin
+  condition: '''fish•<zdo>'' = ''fish•<par1>'''
+  bannedFilter: int, enigma•fishSale•pending, 1
+  poke:
+  - self: true
+    pars: enigma•fishSale207•stamp, <par1>
+  - target: <string_enigma•fishPlace273•table>
+    pars: inspectFishForSale, <par1>, <par2>, <par3>, <par4>
+  - self: true
+    pars: enigma•fishSale207•releaseUnquoted, <par1>
+  filters:
+  - int, enigma•feedNext•intent, 0
+- prefab: itemsBeingPurchasedByFishmonger
+  type: poke, enigma•fishSale207•stamp
+  condition: '''fish•<zdo>'' = ''fish•<par1>'''
+  bannedFilter: int, enigma•fishSale•pending, 1
+  data: enigma•fishSale207•pending
+  injectData: true
+  filters:
+  - int, enigma•feedNext•intent, 0
+- name: enigma•fishSale207•pending
+  ints:
+  - enigma•fishSale•pending, 1
+  - enigma•fishSale207•quoted, 0
+  strings:
+  - enigma•fishSale207•offer, <par1>
+- prefab: itemsBeingPurchasedByFishmonger
+  type: poke, enigma•fishSale207•quoted
+  condition: '''fish•<zdo>'' = ''fish•<par1>'''
+  data: int, enigma•fishSale207•quoted, 1
+  injectData: true
+  filters:
+  - int, enigma•fishSale•pending, 1
+  - int, enigma•feedNext•intent, 0
+- prefab: itemsBeingPurchasedByFishmonger
+  type: poke, enigma•fishSale207•releaseUnquoted
+  condition: '''fish•<zdo>'' = ''fish•<par1>'''
+  filters:
+  - int, enigma•fishSale•pending, 1
+  - int, enigma•fishSale207•quoted, 0
+  - int, enigma•feedNext•intent, 0
+  poke:
+  - self: true
+    pars: enigma•fishSale207•cancelExact, <par1>
+- prefab: itemsBeingPurchasedByFishmonger
+  type: poke, enigma•fishSale207•cancelExact
+  condition: '''fish•<zdo>'' = ''fish•<par1>'''
+  filters:
+  - int, enigma•fishSale•pending, 1
+  - int, enigma•fishSale•committed, 0
+  - int, enigma•feedNext•intent, 0
+  data: int, enigma•fishSale•pending, 0
+  injectData: true
+- prefab: itemsBeingPurchasedByFishmonger
+  type: poke, finishTrade
+  condition: '''fish•<zdo>'' != ''fish•<par3>'' AND ''offer•<par3>'' != ''offer•'' AND ''offer•<string_enigma•fishSale207•offer>'' = ''offer•<par3>'''
+  filters:
+  - int, enigma•fishSale•pending, 1
+  - int, enigma•fishSale•committed, 0
+  - int, enigma•itemOperation•uncertain, 0
+  - int, enigma•itemOperation•restoredHold68, 0
+  data: int, enigma•fishSale•pending, 0
+  injectData: true
+- prefab: piece_table
+  type: poke, enigma•fishPlace273•table
+  filter: isFishTradeTable
+  data: string, enigma•fishPlace273•tableId, <zdo>
+  injectData: true
+  poke:
+  - target: <par1>
+    pars: enigma•fishPlace273•prepare, <x>, <z>, <add_<y>_1>, <zdo>
+- prefab: itemsBeingPurchasedByFishmonger
+  type: poke, enigma•fishPlace273•move
+  filter: int, pickedUp, 1
+  bannedFilter: int, enigma•fishSale•pending, 1
+  condition: (<int_enigma•fishPlace273•arrived> = 0) AND (<int_enigma•fishPlace273•sourceState> = 1)
+  data: enigma•fishPlace273•position
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: itemsBeingPurchasedByFishmonger
+    maxDistance: 16
+    filter: string, enigma•fishPlace273•source, <zdo>
+    pars: enigma•fishPlace273•arrive, <zdo>
+- name: enigma•fishPlace273•position
+  position: <par1>,<par2>,<add_<par3>_<mul_<int_quality>_0.15>>
+  rotation: 90,0,270
+  strings:
+  - enigma•fishPlace273•source, <zdo>
+  - enigma•fishPlace273•table, <par4>
+  ints:
+  - enigma•fishPlace273•arrived, 0
+- prefab: itemsBeingPurchasedByFishmonger
+  type: poke, enigma•fishPlace273•arrive
+  filter: string, enigma•fishPlace273•source, <par1>
+  condition: '''uid•<zdo>'' != ''uid•<par1>'' AND <int_enigma•fishPlace273•arrived> = 0'
+  poke:
+  - self: true
+    pars: enigma•fishPlace273•claim, <par1>
+  - self: true
+    pars: enigma•fishSale207•begin, <zdo>, <prefab>, <int_stack>, <int_quality>
+- prefab: itemsBeingPurchasedByFishmonger
+  type: poke, enigma•fishPlace273•claim
+  filter: string, enigma•fishPlace273•source, <par1>
+  condition: '''uid•<zdo>'' != ''uid•<par1>'' AND <int_enigma•fishPlace273•arrived> = 0'
+  data: int, enigma•fishPlace273•arrived, 1
+  injectData: true
+- prefab: itemsBeingPurchasedByFishmonger
+  type: poke, enigma•fishPlace273•retry
+  objects:
+  - prefab: piece_table
+    maxDistance: 6
+    maxHeight: 4
+    filters:
+    - isFishTradeTable
+    - string, enigma•fishPlace273•tableId, <string_enigma•fishPlace273•table>
+  bannedFilter: int, enigma•fishSale•pending, 1
+  condition: "<int_enigma•fishPlace273•arrived> = 1 AND ((<int_enigma•fishSale•committed> != 1))"
+  poke:
+  - self: true
+    pars: enigma•fishSale207•begin, <zdo>, <prefab>, <int_stack>, <int_quality>
+- prefab: itemsBeingPurchasedByFishmonger
+  type: poke, enigma•fishPlace273•prepare
+  filter: int, pickedUp, 1
+  bannedFilter: int, enigma•fishSale•pending, 1
+  condition: (<int_enigma•fishPlace273•arrived> = 0) AND (<int_enigma•fishPlace273•sourceState> = 0)
+  poke:
+  - self: true
+    pars: enigma•fishPlace273•sourceClaim
+  - self: true
+    pars: enigma•fishPlace273•move, <par1>, <par2>, <par3>, <par4>
+  - self: true
+    pars: enigma•fishPlace273•sourceRetire
+- prefab: itemsBeingPurchasedByFishmonger
+  type: poke, enigma•fishPlace273•sourceClaim
+  condition: <int_enigma•fishPlace273•sourceState> = 0
+  data: int, enigma•fishPlace273•sourceState, 1
+  injectData: true
+- prefab: itemsBeingPurchasedByFishmonger
+  type: poke, enigma•fishPlace273•sourceRetire
+  condition: <int_enigma•fishPlace273•sourceState> = 1
+  data: int, enigma•fishPlace273•sourceState, 2
+  injectData: true
+
+- prefab: sign
+  type: poke, enigma•fishSale207•storySign
+  filter: isPriceSign
+  data: string, text, <color=yellow><size=12><voffset=-5>Rumor
+  injectData: true
+  poke:
+  - self: true
+    pars: showSalesPrice, 0
+    delay: 7
+
+
+# Sale outcomes publish only to the sign owned by their exact trade table.
+- prefab: piece_table
+  type: poke, enigma•fishSale4091•tableDisplay * * *
+  filter: isFishTradeTable
+  condition: "'<par1>' != '' AND '<par1>' != '0:0' AND <par3> > 0"
+  poke:
+  - prefab: sign
+    maxDistance: 2
+    maxHeight: 1
+    limit: 1
+    filters:
+    - isPriceSign
+    - string, fishTableOwner, <zdo>
+    pars: enigma•fishSale4091•display, <par1>, <par2>, <par3>
+  - self: <eq_<pokecount_1=0>_0>
+    pars: enigma•fishSale4092•findLegacy, <par1>, <par2>, <par3>
+
+- prefab: sign
+  type: poke, enigma•fishSale4091•display * * *
+  filter: isPriceSign
+  condition: "'<par1>' != '' AND <par3> > 0 AND <par3> <= 120"
+  data: enigma•fishSale4091•display
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•fishSale4091•clear, <par1>
+    delay: <par3>
+
+- name: enigma•fishSale4091•display
+  strings:
+  - ewp_enigma•fishSale4091•displayToken, <par1>
+  - text, <color=yellow><size=12><voffset=-5><par2>
+
+- prefab: sign
+  type: poke, enigma•fishSale4091•clear *
+  filter: isPriceSign
+  condition: "'<par1>' != '' AND '<par1>' = '<string_ewp_enigma•fishSale4091•displayToken>'"
+  data: enigma•fishSale4091•clear
+  injectData: true
+  triggerRules: false
+
+- name: enigma•fishSale4091•clear
+  strings:
+  - 'ewp_enigma•fishSale4091•displayToken, '
+  - text, <salesPriceSignDefaultText>
+
+# Old tables used a delayed nearest-sign link, with a 0.60 m height cap.
+# Only recover a unique unbound sign at the exact original placement footprint.
+- prefab: piece_table
+  type: poke, enigma•fishSale4092•findLegacy * * *
+  filter: isFishTradeTable
+  condition: "'<par1>' != '' AND <par3> > 0 AND <par3> <= 120"
+  bannedObjects:
+  - prefab: piece_table
+    filter: isFishTradeTable
+    maxDistance: 1.3
+    maxHeight: 1.3
+  objectsLimit: 1;1
+  objects:
+  - prefab: sign
+    filters:
+    - isPriceSign
+    - enigma•fishSale4092•unboundSign
+    offset: -0.65,0.25,0.77
+    maxDistance: 0.12
+    maxHeight: 0.12
+  poke:
+  - prefab: sign
+    filters:
+    - isPriceSign
+    - enigma•fishSale4092•unboundSign
+    offset: -0.65,0.25,0.77
+    maxDistance: 0.12
+    maxHeight: 0.12
+    limit: 1
+    pars: enigma•fishSale4092•linkThenDisplay, <zdo>, <par1>, <par2>, <par3>
+
+- prefab: sign
+  type: poke, enigma•fishSale4092•linkThenDisplay * * * *
+  filter: isPriceSign
+  condition: "'<string_fishTableOwner>' = '' AND '<par1>' != '' AND '<par1>' != '0:0' AND '<par2>' != '' AND <par4> > 0 AND <par4> <= 120"
+  triggerRules: false
+  poke:
+  - self: true
+    pars: linkFishPriceSign, <par1>
+  - self: true
+    pars: enigma•fishSale4091•display, <par2>, <par3>, <par4>
+
+# A legacy sign may never have been signed. On dismantle, only remove a unique
+# unbound sign at the original spawn offset with no competing fish table.
+- prefab: piece_table
+  type: destroy
+  filter: isFishTradeTable
+  separate: true
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: piece_table
+    filter: isFishTradeTable
+    maxDistance: 1.3
+    maxHeight: 1.3
+  - prefab: sign
+    filters:
+    - isPriceSign
+    - string, fishTableOwner, <zdo>
+    maxDistance: 2
+    maxHeight: 1
+  objectsLimit: 1;1
+  objects:
+  - prefab: sign
+    filters:
+    - isPriceSign
+    - enigma•fishSale4092•unboundSign
+    offset: -0.65,0.25,0.77
+    maxDistance: 0.12
+    maxHeight: 0.12
+  poke:
+  - prefab: sign
+    filters:
+    - isPriceSign
+    - enigma•fishSale4092•unboundSign
+    offset: -0.65,0.25,0.77
+    maxDistance: 0.12
+    maxHeight: 0.12
+    limit: 1
+    pars: removePriceSign, <zdo>
+
+# Exact empty string: a missing owner also reads as the empty string.
+- name: enigma•fishSale4092•unboundSign
+  strings:
+  - 'fishTableOwner, '

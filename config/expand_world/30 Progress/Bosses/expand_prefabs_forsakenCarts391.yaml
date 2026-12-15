@@ -1,0 +1,878 @@
+# First production victory reserves one shared cart per species/world.
+# Exact commands always report admission or why a cart cannot be claimed.
+- prefab: Skull1
+  type: poke, enigma•bossRaid•issueCache
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 3
+  - int, bossRaidVictory, 1
+  - int, enigma•rewardTxn•schema, 1
+  - int, enigma•rewardTxn•state, 2
+  - int, enigma•bossRaid•cashEligible, 1
+  - int, enigma•bossRaid•cacheAck, 0
+  condition: ('<string_bossRaidBossSlug>' = 'eikthyr' OR '<string_bossRaidBossSlug>' = 'elder' OR '<string_bossRaidBossSlug>' = 'bonemass' OR '<string_bossRaidBossSlug>' = 'fader') AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<string_bossRaidAttemptZdo>' != '' AND '<string_enigma•rewardTxn•quote>' = 'bossRaidHaul391_<string_bossRaidBossSlug>_<string_enigma•bossRaid•tier>' AND <load_fr390•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•test=0> != 1 AND (<load_fr391•<globalkey_enigma•world•id=unbound>•<string_bossRaidBossSlug>•reserved=0> != 1 OR '<load_fr391•<globalkey_enigma•world•id=unbound>•<string_bossRaidBossSlug>•attempt>' = '<string_bossRaidAttemptZdo>')
+  exec: <save_fr391•<globalkey_enigma•world•id=unbound>•<string_bossRaidBossSlug>•reserved_1> <save_fr391•<globalkey_enigma•world•id=unbound>•<string_bossRaidBossSlug>•attempt_<string_bossRaidAttemptZdo>> <save_fr391•<globalkey_enigma•world•id=unbound>•<string_bossRaidBossSlug>•coins_<int_enigma•bossRaid•cash>> <save_fr391•<globalkey_enigma•world•id=unbound>•<string_bossRaidBossSlug>•x_<float_bossRaidOriginX>> <save_fr391•<globalkey_enigma•world•id=unbound>•<string_bossRaidBossSlug>•z_<float_bossRaidOriginZ>> <save_fr391•<globalkey_enigma•world•id=unbound>•<string_bossRaidBossSlug>•y_<float_bossRaidOriginY>>
+  data: fr391CartReserved
+  injectData: true
+  spawn:
+  - prefab: Chest
+    data: <string_enigma•rewardTxn•quote>
+    triggerRules: true
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 30000
+    maxHeight: 30000
+    parameter: fr391CartReady <string_bossRaidBossSlug>
+    delay: 0.1
+    filterLimit: 2
+  filterLimit: 7
+- name: fr391CartReserved
+  ints:
+  - enigma•rewardTxn•state, 4
+  - enigma•bossRaid•cashEligible, 0
+  - bossRaidState, 4
+  - bossRaidRewarded, 1
+  - fr391CartReservation, 1
+- prefab: Skull1
+  type: poke, fr391CartReady
+  filter: int, bossRaidParticipant, 1
+  poke:
+  - target: <string_bossRaidParticipantPlayerZdo>
+    parameter: fr391CartNotice
+  condition: <load_fr390•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•<par1>•<string_bossRaidParticipantCid>•accepted=0> = 1
+- prefab: Player
+  type: poke, fr391CartNotice
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.Ready>
+    '3': int, 0
+- prefab: Player
+  type: say, spoils cart eikthyr
+  condition: '''<trim_<lower_<par>>>'' = ''spoils cart eikthyr'' AND (''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•issued=0> = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•attempt>•eikthyr•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•y>> <= 30)'
+  exec: <save_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•requested_1>
+  spawn:
+  - prefab: Cart
+    data: fr391Cart.eikthyr
+    pos: 0,0.5,0.25
+    triggerRules: true
+  - prefab: fx_GP_Activation
+    triggerRules: false
+    removeDelay: 3
+  - prefab: sfx_coins_placed
+    triggerRules: false
+    removeDelay: 3
+  weight: 1
+- name: fr391Cart.eikthyr
+  ints:
+  - Container.m_height, 4
+  - Container.m_width, 7
+  - HasFields, 1
+  - WearNTear.m_noRoofWear, 1
+  - WearNTear.m_burnable, 0
+  - InUse, 0
+  - Piece.m_primaryTarget, 0
+  - Piece.m_randomTarget, 0
+  - Piece.m_canBeRemoved, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - HasFieldsStaticTarget, 1
+  - HasFieldsWearNTear, 1
+  - dataAdjusted, 1
+  - fr391Cart, 1
+  longs:
+  - creator, -123412
+  floats:
+  - Vagon.m_itemWeightMassFactor, 0.001
+  - WearNTear.m_health, -1
+  - health, -1
+  strings:
+  - Container.m_name, <enigmaText.Display281.sAntlerhornCartStormboundburdenbearer.8e17fb4b717a>
+  - Vagon.m_name, <enigmaText.Display281.sAntlerhornCart.88f35492e600>
+  - fr391World, <globalkey_enigma•world•id=unbound>
+  - fr391Boss, eikthyr
+  - fr391Attempt, <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•attempt>
+  items:
+  - prefab: Coins
+    stack: <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•coins>
+    pos: 0,0
+    crafterID: 181910
+    crafterName: <enigmaText.ItemLore.EnigmaForsakenRaid>
+  - prefab: Wood
+    stack: 25
+    pos: 1,0
+    crafterID: 181910
+    crafterName: <enigmaText.ItemLore.EnigmaForsakenRaid>
+  - prefab: Resin
+    stack: 10
+    pos: 2,0
+    crafterID: 181910
+    crafterName: <enigmaText.ItemLore.EnigmaForsakenRaid>
+  - prefab: Tar
+    stack: 10
+    pos: 3,0
+    crafterID: 181910
+    crafterName: <enigmaText.ItemLore.EnigmaForsakenRaid>
+- prefab: Player
+  type: say, spoils cart elder
+  condition: '''<trim_<lower_<par>>>'' = ''spoils cart elder'' AND (''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•issued=0> = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•elder•attempt>•elder•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•elder•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•elder•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•elder•y>> <= 30)'
+  exec: <save_fr391•<globalkey_enigma•world•id=unbound>•elder•requested_1>
+  spawn:
+  - prefab: Cart
+    data: fr391Cart.elder
+    pos: 0,0.5,0.25
+    triggerRules: true
+  - prefab: fx_GP_Activation
+    triggerRules: false
+    removeDelay: 3
+  - prefab: sfx_coins_placed
+    triggerRules: false
+    removeDelay: 3
+  weight: 1
+- name: fr391Cart.elder
+  ints:
+  - Container.m_height, 4
+  - Container.m_width, 7
+  - HasFields, 1
+  - WearNTear.m_noRoofWear, 1
+  - WearNTear.m_burnable, 0
+  - InUse, 0
+  - Piece.m_primaryTarget, 0
+  - Piece.m_randomTarget, 0
+  - Piece.m_canBeRemoved, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - HasFieldsStaticTarget, 1
+  - HasFieldsWearNTear, 1
+  - dataAdjusted, 1
+  - fr391Cart, 1
+  longs:
+  - creator, -123412
+  floats:
+  - Vagon.m_itemWeightMassFactor, 0.001
+  - WearNTear.m_health, -1
+  - health, -1
+  strings:
+  - Container.m_name, <enigmaText.Display281.sElderwoodCartTheoldforestcarries.8da1b0eb7989>
+  - Vagon.m_name, <enigmaText.Display281.sElderwoodCart.83e9f3f3d809>
+  - fr391World, <globalkey_enigma•world•id=unbound>
+  - fr391Boss, elder
+  - fr391Attempt, <load_fr391•<globalkey_enigma•world•id=unbound>•elder•attempt>
+  items:
+  - prefab: Coins
+    stack: <load_fr391•<globalkey_enigma•world•id=unbound>•elder•coins>
+    pos: 0,0
+    crafterID: 181910
+    crafterName: <enigmaText.ItemLore.EnigmaForsakenRaid>
+  - prefab: FineWood
+    stack: 25
+    pos: 1,0
+    crafterID: 181910
+    crafterName: <enigmaText.ItemLore.EnigmaForsakenRaid>
+  - prefab: RoundLog
+    stack: 15
+    pos: 2,0
+    crafterID: 181910
+    crafterName: <enigmaText.ItemLore.EnigmaForsakenRaid>
+  - prefab: YggdrasilWood
+    stack: 10
+    pos: 3,0
+    crafterID: 181910
+    crafterName: <enigmaText.ItemLore.EnigmaForsakenRaid>
+- prefab: Player
+  type: say, spoils cart bonemass
+  condition: '''<trim_<lower_<par>>>'' = ''spoils cart bonemass'' AND (''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•issued=0> = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•attempt>•bonemass•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•y>> <= 30)'
+  exec: <save_fr391•<globalkey_enigma•world•id=unbound>•bonemass•requested_1>
+  spawn:
+  - prefab: Cart
+    data: fr391Cart.bonemass
+    pos: 0,0.5,0.25
+    triggerRules: true
+  - prefab: fx_GP_Activation
+    triggerRules: false
+    removeDelay: 3
+  - prefab: sfx_coins_placed
+    triggerRules: false
+    removeDelay: 3
+  weight: 1
+- name: fr391Cart.bonemass
+  ints:
+  - Container.m_height, 4
+  - Container.m_width, 8
+  - HasFields, 1
+  - WearNTear.m_noRoofWear, 1
+  - WearNTear.m_burnable, 0
+  - InUse, 0
+  - Piece.m_primaryTarget, 0
+  - Piece.m_randomTarget, 0
+  - Piece.m_canBeRemoved, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - HasFieldsStaticTarget, 1
+  - HasFieldsWearNTear, 1
+  - dataAdjusted, 1
+  - fr391Cart, 1
+  longs:
+  - creator, -123412
+  floats:
+  - Vagon.m_itemWeightMassFactor, 0.001
+  - WearNTear.m_health, -1
+  - health, -1
+  strings:
+  - Container.m_name, <enigmaText.Display281.sGrandIronboneCartNoburdensinks.8fc648bb7741>
+  - Vagon.m_name, <enigmaText.Display281.sGrandIronboneCart.b53bdfaec6d0>
+  - fr391World, <globalkey_enigma•world•id=unbound>
+  - fr391Boss, bonemass
+  - fr391Attempt, <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•attempt>
+  items:
+  - prefab: Coins
+    stack: <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•coins>
+    pos: 0,0
+    crafterID: 181910
+    crafterName: <enigmaText.ItemLore.EnigmaForsakenRaid>
+  - prefab: Iron
+    stack: 12
+    pos: 1,0
+    crafterID: 181910
+    crafterName: <enigmaText.ItemLore.EnigmaForsakenRaid>
+  - prefab: Chain
+    stack: 4
+    pos: 2,0
+    crafterID: 181910
+    crafterName: <enigmaText.ItemLore.EnigmaForsakenRaid>
+- prefab: Player
+  type: say, spoils cart fader
+  condition: '''<trim_<lower_<par>>>'' = ''spoils cart fader'' AND (''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•issued=0> = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•fader•attempt>•fader•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•fader•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•fader•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•fader•y>> <= 30)'
+  exec: <save_fr391•<globalkey_enigma•world•id=unbound>•fader•requested_1>
+  spawn:
+  - prefab: Cart
+    data: fr391Cart.fader
+    pos: 0,0.5,0.25
+    triggerRules: true
+  - prefab: fx_GP_Activation
+    triggerRules: false
+    removeDelay: 3
+  - prefab: sfx_coins_placed
+    triggerRules: false
+    removeDelay: 3
+  weight: 1
+- name: fr391Cart.fader
+  ints:
+  - Container.m_height, 4
+  - Container.m_width, 7
+  - HasFields, 1
+  - WearNTear.m_noRoofWear, 1
+  - WearNTear.m_burnable, 0
+  - InUse, 0
+  - Piece.m_primaryTarget, 0
+  - Piece.m_randomTarget, 0
+  - Piece.m_canBeRemoved, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - HasFieldsStaticTarget, 1
+  - HasFieldsWearNTear, 1
+  - dataAdjusted, 1
+  - fr391Cart, 1
+  longs:
+  - creator, -123412
+  floats:
+  - Vagon.m_itemWeightMassFactor, 0.001
+  - WearNTear.m_health, -1
+  - health, -1
+  strings:
+  - fr391World, <globalkey_enigma•world•id=unbound>
+  - fr391Boss, fader
+  - fr391Attempt, <load_fr391•<globalkey_enigma•world•id=unbound>•fader•attempt>
+  - Container.m_name, <fr391Text.AshwoodCart>
+  - Vagon.m_name, <fr391Text.AshwoodCart>
+  items:
+  - prefab: Coins
+    stack: <load_fr391•<globalkey_enigma•world•id=unbound>•fader•coins>
+    pos: 0,0
+    crafterID: 181910
+    crafterName: <enigmaText.ItemLore.EnigmaForsakenRaid>
+  - prefab: Blackwood
+    stack: 25
+    pos: 1,0
+    crafterID: 181910
+    crafterName: <enigmaText.ItemLore.EnigmaForsakenRaid>
+  - prefab: Grausten
+    stack: 25
+    pos: 2,0
+    crafterID: 181910
+    crafterName: <enigmaText.ItemLore.EnigmaForsakenRaid>
+  - prefab: FlametalNew
+    stack: 4
+    pos: 3,0
+    crafterID: 181910
+    crafterName: <enigmaText.ItemLore.EnigmaForsakenRaid>
+- prefab: Cart
+  type: create
+  filter: int, fr391Cart, 1
+  condition: '''<string_fr391Attempt>'' = ''<load_fr391•<string_fr391World>•<string_fr391Boss>•attempt>'' AND ''<string_fr391World>'' = ''<globalkey_enigma•world•id=unbound>'' AND <load_fr391•<string_fr391World>•<string_fr391Boss>•reserved=0> = 1 AND <load_fr391•<string_fr391World>•<string_fr391Boss>•requested=0> = 1 AND <load_fr391•<string_fr391World>•<string_fr391Boss>•issued=0> != 1'
+  exec: <save_fr391•<string_fr391World>•<string_fr391Boss>•issued_1> <save_fr391•<string_fr391World>•<string_fr391Boss>•receipt_<zdo>>
+- prefab: Player
+  type: say, spoils cart
+  condition: '''<trim_<lower_<par>>>'' = ''spoils cart'' AND (''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•issued=0> = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•attempt>•eikthyr•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•y>> <= 30)'
+  exec: <save_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•requested_1>
+  spawn:
+  - prefab: Cart
+    data: fr391Cart.eikthyr
+    pos: 0,0.5,0.25
+    triggerRules: true
+  - prefab: fx_GP_Activation
+    triggerRules: false
+    removeDelay: 3
+  - prefab: sfx_coins_placed
+    triggerRules: false
+    removeDelay: 3
+  weight: 1
+- prefab: Player
+  type: say, spoils cart
+  condition: '''<trim_<lower_<par>>>'' = ''spoils cart'' AND (''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•issued=0> = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•elder•attempt>•elder•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•elder•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•elder•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•elder•y>> <= 30)'
+  exec: <save_fr391•<globalkey_enigma•world•id=unbound>•elder•requested_1>
+  spawn:
+  - prefab: Cart
+    data: fr391Cart.elder
+    pos: 0,0.5,0.25
+    triggerRules: true
+  - prefab: fx_GP_Activation
+    triggerRules: false
+    removeDelay: 3
+  - prefab: sfx_coins_placed
+    triggerRules: false
+    removeDelay: 3
+  weight: 1
+- prefab: Player
+  type: say, spoils cart
+  condition: '''<trim_<lower_<par>>>'' = ''spoils cart'' AND (''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•issued=0> = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•attempt>•bonemass•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•y>> <= 30)'
+  exec: <save_fr391•<globalkey_enigma•world•id=unbound>•bonemass•requested_1>
+  spawn:
+  - prefab: Cart
+    data: fr391Cart.bonemass
+    pos: 0,0.5,0.25
+    triggerRules: true
+  - prefab: fx_GP_Activation
+    triggerRules: false
+    removeDelay: 3
+  - prefab: sfx_coins_placed
+    triggerRules: false
+    removeDelay: 3
+  weight: 1
+- prefab: Player
+  type: say, spoils cart
+  condition: '''<trim_<lower_<par>>>'' = ''spoils cart'' AND (''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•issued=0> = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•fader•attempt>•fader•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•fader•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•fader•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•fader•y>> <= 30)'
+  exec: <save_fr391•<globalkey_enigma•world•id=unbound>•fader•requested_1>
+  spawn:
+  - prefab: Cart
+    data: fr391Cart.fader
+    pos: 0,0.5,0.25
+    triggerRules: true
+  - prefab: fx_GP_Activation
+    triggerRules: false
+    removeDelay: 3
+  - prefab: sfx_coins_placed
+    triggerRules: false
+    removeDelay: 3
+  weight: 1
+- prefab: Player
+  type: say, spoils cart
+  weight: 1
+  condition: '''<trim_<lower_<par>>>'' = ''spoils cart'' AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•requested=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•issued=0> != 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•attempt>•eikthyr•<cid>•accepted=0> = 1'
+  poke:
+  - prefab: Cart
+    filters:
+    - int, fr391Cart, 1
+    - string, fr391World, <globalkey_enigma•world•id=unbound>
+    - string, fr391Boss, eikthyr
+    - string, fr391Attempt, <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•attempt>
+    filterLimit: 4
+    maxDistance: 30000
+    maxHeight: 30000
+    limit: 1
+    parameter: fr391Reconcile <zdo>
+  - self: <eq_<pokecount_1=0>_0>
+    parameter: fr391CartMissing
+- prefab: Player
+  type: say, spoils cart eikthyr
+  weight: 1
+  condition: '''<trim_<lower_<par>>>'' = ''spoils cart eikthyr'' AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•requested=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•issued=0> != 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•attempt>•eikthyr•<cid>•accepted=0> = 1'
+  poke:
+  - prefab: Cart
+    filters:
+    - int, fr391Cart, 1
+    - string, fr391World, <globalkey_enigma•world•id=unbound>
+    - string, fr391Boss, eikthyr
+    - string, fr391Attempt, <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•attempt>
+    filterLimit: 4
+    maxDistance: 30000
+    maxHeight: 30000
+    limit: 1
+    parameter: fr391Reconcile <zdo>
+  - self: <eq_<pokecount_1=0>_0>
+    parameter: fr391CartMissing
+- prefab: Player
+  type: say, spoils cart
+  weight: 1
+  condition: '''<trim_<lower_<par>>>'' = ''spoils cart'' AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•requested=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•issued=0> != 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•elder•attempt>•elder•<cid>•accepted=0> = 1'
+  poke:
+  - prefab: Cart
+    filters:
+    - int, fr391Cart, 1
+    - string, fr391World, <globalkey_enigma•world•id=unbound>
+    - string, fr391Boss, elder
+    - string, fr391Attempt, <load_fr391•<globalkey_enigma•world•id=unbound>•elder•attempt>
+    filterLimit: 4
+    maxDistance: 30000
+    maxHeight: 30000
+    limit: 1
+    parameter: fr391Reconcile <zdo>
+  - self: <eq_<pokecount_1=0>_0>
+    parameter: fr391CartMissing
+- prefab: Player
+  type: say, spoils cart elder
+  weight: 1
+  condition: '''<trim_<lower_<par>>>'' = ''spoils cart elder'' AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•requested=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•issued=0> != 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•elder•attempt>•elder•<cid>•accepted=0> = 1'
+  poke:
+  - prefab: Cart
+    filters:
+    - int, fr391Cart, 1
+    - string, fr391World, <globalkey_enigma•world•id=unbound>
+    - string, fr391Boss, elder
+    - string, fr391Attempt, <load_fr391•<globalkey_enigma•world•id=unbound>•elder•attempt>
+    filterLimit: 4
+    maxDistance: 30000
+    maxHeight: 30000
+    limit: 1
+    parameter: fr391Reconcile <zdo>
+  - self: <eq_<pokecount_1=0>_0>
+    parameter: fr391CartMissing
+- prefab: Player
+  type: say, spoils cart
+  weight: 1
+  condition: '''<trim_<lower_<par>>>'' = ''spoils cart'' AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•requested=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•issued=0> != 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•attempt>•bonemass•<cid>•accepted=0> = 1'
+  poke:
+  - prefab: Cart
+    filters:
+    - int, fr391Cart, 1
+    - string, fr391World, <globalkey_enigma•world•id=unbound>
+    - string, fr391Boss, bonemass
+    - string, fr391Attempt, <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•attempt>
+    filterLimit: 4
+    maxDistance: 30000
+    maxHeight: 30000
+    limit: 1
+    parameter: fr391Reconcile <zdo>
+  - self: <eq_<pokecount_1=0>_0>
+    parameter: fr391CartMissing
+- prefab: Player
+  type: say, spoils cart bonemass
+  weight: 1
+  condition: '''<trim_<lower_<par>>>'' = ''spoils cart bonemass'' AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•requested=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•issued=0> != 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•attempt>•bonemass•<cid>•accepted=0> = 1'
+  poke:
+  - prefab: Cart
+    filters:
+    - int, fr391Cart, 1
+    - string, fr391World, <globalkey_enigma•world•id=unbound>
+    - string, fr391Boss, bonemass
+    - string, fr391Attempt, <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•attempt>
+    filterLimit: 4
+    maxDistance: 30000
+    maxHeight: 30000
+    limit: 1
+    parameter: fr391Reconcile <zdo>
+  - self: <eq_<pokecount_1=0>_0>
+    parameter: fr391CartMissing
+- prefab: Player
+  type: say, spoils cart
+  weight: 1
+  condition: '''<trim_<lower_<par>>>'' = ''spoils cart'' AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•requested=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•issued=0> != 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•fader•attempt>•fader•<cid>•accepted=0> = 1'
+  poke:
+  - prefab: Cart
+    filters:
+    - int, fr391Cart, 1
+    - string, fr391World, <globalkey_enigma•world•id=unbound>
+    - string, fr391Boss, fader
+    - string, fr391Attempt, <load_fr391•<globalkey_enigma•world•id=unbound>•fader•attempt>
+    filterLimit: 4
+    maxDistance: 30000
+    maxHeight: 30000
+    limit: 1
+    parameter: fr391Reconcile <zdo>
+  - self: <eq_<pokecount_1=0>_0>
+    parameter: fr391CartMissing
+- prefab: Player
+  type: say, spoils cart fader
+  weight: 1
+  condition: '''<trim_<lower_<par>>>'' = ''spoils cart fader'' AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•requested=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•issued=0> != 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•fader•attempt>•fader•<cid>•accepted=0> = 1'
+  poke:
+  - prefab: Cart
+    filters:
+    - int, fr391Cart, 1
+    - string, fr391World, <globalkey_enigma•world•id=unbound>
+    - string, fr391Boss, fader
+    - string, fr391Attempt, <load_fr391•<globalkey_enigma•world•id=unbound>•fader•attempt>
+    filterLimit: 4
+    maxDistance: 30000
+    maxHeight: 30000
+    limit: 1
+    parameter: fr391Reconcile <zdo>
+  - self: <eq_<pokecount_1=0>_0>
+    parameter: fr391CartMissing
+- prefab: Cart
+  type: poke, fr391Reconcile
+  filter: int, fr391Cart, 1
+  condition: '''<string_fr391Attempt>'' = ''<load_fr391•<string_fr391World>•<string_fr391Boss>•attempt>'' AND ''<string_fr391World>'' = ''<globalkey_enigma•world•id=unbound>'' AND <load_fr391•<string_fr391World>•<string_fr391Boss>•reserved=0> = 1 AND <load_fr391•<string_fr391World>•<string_fr391Boss>•requested=0> = 1 AND <load_fr391•<string_fr391World>•<string_fr391Boss>•issued=0> != 1'
+  exec: <save_fr391•<string_fr391World>•<string_fr391Boss>•issued_1> <save_fr391•<string_fr391World>•<string_fr391Boss>•receipt_<zdo>>
+  poke:
+  - target: <par1>
+    parameter: fr391CartRecovered
+- prefab: Player
+  type: poke, fr391CartMissing
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.Missing>
+    '3': int, 0
+- prefab: Player
+  type: poke, fr391CartRecovered
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 2
+    '2': "string, <color=white><fr391Text.Recovered></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    '3': int, 0
+- prefab: Player
+  type: say, spoils cart
+  weight: 1
+  condition: '''<trim_<lower_<par>>>'' = ''spoils cart'' AND NOT ((''<trim_<lower_<par>>>'' = ''spoils cart'' AND (''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•issued=0> = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•attempt>•eikthyr•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•y>> <= 30)) OR (''<trim_<lower_<par>>>'' = ''spoils cart'' AND (''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•issued=0> = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•elder•attempt>•elder•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•elder•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•elder•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•elder•y>> <= 30)) OR (''<trim_<lower_<par>>>'' = ''spoils cart'' AND (''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•issued=0> = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•attempt>•bonemass•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•y>> <= 30)) OR (''<trim_<lower_<par>>>'' = ''spoils cart'' AND (''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•issued=0> = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•fader•attempt>•fader•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•fader•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•fader•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•fader•y>> <= 30)) OR (''<trim_<lower_<par>>>'' = ''spoils cart'' AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•requested=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•issued=0> != 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•attempt>•eikthyr•<cid>•accepted=0> = 1) OR (''<trim_<lower_<par>>>'' = ''spoils cart'' AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•requested=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•issued=0> != 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•elder•attempt>•elder•<cid>•accepted=0> = 1) OR (''<trim_<lower_<par>>>'' = ''spoils cart'' AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•requested=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•issued=0> != 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•attempt>•bonemass•<cid>•accepted=0> = 1) OR (''<trim_<lower_<par>>>'' = ''spoils cart'' AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•requested=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•issued=0> != 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•fader•attempt>•fader•<cid>•accepted=0> = 1))'
+  poke:
+  - self: true
+    parameter: fr391ExplainCart any
+- prefab: Player
+  type: poke, fr391ExplainCart any
+  condition: (NOT ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0'))
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.Unavailable>
+    '3': int, 0
+- prefab: Player
+  type: poke, fr391ExplainCart any
+  condition: ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND ((<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•reserved=0> = 1 AND
+    <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•issued=0> = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•attempt>•eikthyr•<cid>•accepted=0>
+    = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•y>>
+    > 30) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•elder•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•issued=0>
+    = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•elder•attempt>•elder•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•elder•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•elder•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•elder•y>>
+    > 30) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•issued=0>
+    = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•attempt>•bonemass•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•y>>
+    > 30) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•fader•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•issued=0>
+    = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•fader•attempt>•fader•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•fader•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•fader•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•fader•y>>
+    > 30)))
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.ReturnEntrance>
+    '3': int, 0
+- prefab: Player
+  type: poke, fr391ExplainCart any
+  condition: ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND ((<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•reserved=0> = 1 AND
+    <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•issued=0> = 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•attempt>•eikthyr•<cid>•accepted=0>
+    = 1) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•elder•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•issued=0> = 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•elder•attempt>•elder•<cid>•accepted=0>
+    = 1) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•issued=0> = 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•attempt>•bonemass•<cid>•accepted=0>
+    = 1) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•fader•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•issued=0> = 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•fader•attempt>•fader•<cid>•accepted=0>
+    = 1)) AND NOT (((<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•issued=0>
+    = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•attempt>•eikthyr•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•y>>
+    > 30) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•elder•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•issued=0>
+    = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•elder•attempt>•elder•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•elder•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•elder•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•elder•y>>
+    > 30) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•issued=0>
+    = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•attempt>•bonemass•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•y>>
+    > 30) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•fader•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•issued=0>
+    = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•fader•attempt>•fader•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•fader•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•fader•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•fader•y>>
+    > 30))))
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.AlreadyClaimed>
+    '3': int, 0
+- prefab: Player
+  type: poke, fr391ExplainCart any
+  condition: ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND ((<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•reserved=0> = 1 AND
+    <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•issued=0> != 1 AND NOT (<load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•attempt>•eikthyr•<cid>•accepted=0>
+    = 1)) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•elder•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•issued=0> != 1 AND NOT (<load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•elder•attempt>•elder•<cid>•accepted=0>
+    = 1)) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•issued=0> != 1 AND NOT (<load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•attempt>•bonemass•<cid>•accepted=0>
+    = 1)) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•fader•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•issued=0> != 1 AND NOT (<load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•fader•attempt>•fader•<cid>•accepted=0>
+    = 1))) AND NOT ((((<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•issued=0>
+    = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•attempt>•eikthyr•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•y>>
+    > 30) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•elder•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•issued=0>
+    = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•elder•attempt>•elder•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•elder•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•elder•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•elder•y>>
+    > 30) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•issued=0>
+    = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•attempt>•bonemass•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•y>>
+    > 30) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•fader•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•issued=0>
+    = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•fader•attempt>•fader•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•fader•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•fader•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•fader•y>>
+    > 30)) OR ((<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•issued=0> = 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•attempt>•eikthyr•<cid>•accepted=0>
+    = 1) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•elder•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•issued=0> = 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•elder•attempt>•elder•<cid>•accepted=0>
+    = 1) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•issued=0> = 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•attempt>•bonemass•<cid>•accepted=0>
+    = 1) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•fader•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•issued=0> = 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•fader•attempt>•fader•<cid>•accepted=0>
+    = 1)))))
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.NotParticipant>
+    '3': int, 0
+- prefab: Player
+  type: poke, fr391ExplainCart any
+  condition: NOT ((NOT ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0')) OR ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND ((<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•issued=0> = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•attempt>•eikthyr•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•y>> > 30) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•elder•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•issued=0> = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•elder•attempt>•elder•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•elder•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•elder•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•elder•y>> > 30) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•issued=0> = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•attempt>•bonemass•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•y>> > 30) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•fader•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•issued=0> = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•fader•attempt>•fader•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•fader•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•fader•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•fader•y>> > 30))) OR ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND ((<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•issued=0> = 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•attempt>•eikthyr•<cid>•accepted=0> = 1) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•elder•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•issued=0> = 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•elder•attempt>•elder•<cid>•accepted=0> = 1) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•issued=0> = 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•attempt>•bonemass•<cid>•accepted=0> = 1) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•fader•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•issued=0> = 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•fader•attempt>•fader•<cid>•accepted=0> = 1))) OR ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND ((<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•issued=0> != 1 AND NOT (<load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•attempt>•eikthyr•<cid>•accepted=0> = 1)) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•elder•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•issued=0> != 1 AND NOT (<load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•elder•attempt>•elder•<cid>•accepted=0> = 1)) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•issued=0> != 1 AND NOT (<load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•attempt>•bonemass•<cid>•accepted=0> = 1)) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•fader•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•issued=0> != 1 AND NOT (<load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•fader•attempt>•fader•<cid>•accepted=0> = 1)))))
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.NoneEarned>
+    '3': int, 0
+- prefab: Player
+  type: say, spoils cart eikthyr
+  weight: 1
+  condition: "'<trim_<lower_<par>>>' = 'spoils cart eikthyr' AND NOT ((<load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•attempt>•eikthyr•<cid>•accepted=0> = 1) AND (('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•issued=0> = 0 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•y>> <= 30) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•requested=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•issued=0> != 1)))"
+  poke:
+  - self: true
+    parameter: fr391ExplainCart eikthyr
+- prefab: Player
+  type: poke, fr391ExplainCart eikthyr
+  condition: (NOT ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0'))
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.Unavailable>
+    '3': int, 0
+- prefab: Player
+  type: poke, fr391ExplainCart eikthyr
+  condition: ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•reserved=0> = 1 AND
+    <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•issued=0> = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•attempt>•eikthyr•<cid>•accepted=0>
+    = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•y>>
+    > 30)
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.ReturnEntrance>
+    '3': int, 0
+- prefab: Player
+  type: poke, fr391ExplainCart eikthyr
+  condition: ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•reserved=0> = 1 AND
+    <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•issued=0> = 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•attempt>•eikthyr•<cid>•accepted=0>
+    = 1 AND NOT ((<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•issued=0> = 0 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•y>>
+    > 30)))
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.AlreadyClaimed>
+    '3': int, 0
+- prefab: Player
+  type: poke, fr391ExplainCart eikthyr
+  condition: ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•reserved=0> = 1 AND
+    <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•issued=0> != 1 AND NOT (<load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•attempt>•eikthyr•<cid>•accepted=0>
+    = 1))
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.NotParticipant>
+    '3': int, 0
+- prefab: Player
+  type: poke, fr391ExplainCart eikthyr
+  condition: NOT ((NOT ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0')) OR ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND ((<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•issued=0> = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•attempt>•eikthyr•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•y>> > 30))) OR ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND ((<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•issued=0> = 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•attempt>•eikthyr•<cid>•accepted=0> = 1))) OR ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND ((<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•issued=0> != 1 AND NOT (<load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•eikthyr•attempt>•eikthyr•<cid>•accepted=0> = 1)))))
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.NoneEarned>
+    '3': int, 0
+- prefab: Player
+  type: say, spoils cart elder
+  weight: 1
+  condition: "'<trim_<lower_<par>>>' = 'spoils cart elder' AND NOT ((<load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•elder•attempt>•elder•<cid>•accepted=0> = 1) AND (('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•issued=0> = 0 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•elder•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•elder•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•elder•y>> <= 30) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•elder•requested=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•issued=0> != 1)))"
+  poke:
+  - self: true
+    parameter: fr391ExplainCart elder
+- prefab: Player
+  type: poke, fr391ExplainCart elder
+  condition: (NOT ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0'))
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.Unavailable>
+    '3': int, 0
+- prefab: Player
+  type: poke, fr391ExplainCart elder
+  condition: ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•requested=0>
+    = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•issued=0> = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•elder•attempt>•elder•<cid>•accepted=0>
+    = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•elder•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•elder•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•elder•y>>
+    > 30)
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.ReturnEntrance>
+    '3': int, 0
+- prefab: Player
+  type: poke, fr391ExplainCart elder
+  condition: ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•issued=0>
+    = 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•elder•attempt>•elder•<cid>•accepted=0> = 1 AND NOT ((<load_fr391•<globalkey_enigma•world•id=unbound>•elder•requested=0>
+    = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•issued=0> = 0 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•elder•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•elder•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•elder•y>>
+    > 30)))
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.AlreadyClaimed>
+    '3': int, 0
+- prefab: Player
+  type: poke, fr391ExplainCart elder
+  condition: ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•issued=0>
+    != 1 AND NOT (<load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•elder•attempt>•elder•<cid>•accepted=0> = 1))
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.NotParticipant>
+    '3': int, 0
+- prefab: Player
+  type: poke, fr391ExplainCart elder
+  condition: NOT ((NOT ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0')) OR ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND ((<load_fr391•<globalkey_enigma•world•id=unbound>•elder•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•issued=0> = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•elder•attempt>•elder•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•elder•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•elder•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•elder•y>> > 30))) OR ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND ((<load_fr391•<globalkey_enigma•world•id=unbound>•elder•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•issued=0> = 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•elder•attempt>•elder•<cid>•accepted=0> = 1))) OR ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND ((<load_fr391•<globalkey_enigma•world•id=unbound>•elder•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•elder•issued=0> != 1 AND NOT (<load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•elder•attempt>•elder•<cid>•accepted=0> = 1)))))
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.NoneEarned>
+    '3': int, 0
+- prefab: Player
+  type: say, spoils cart bonemass
+  weight: 1
+  condition: "'<trim_<lower_<par>>>' = 'spoils cart bonemass' AND NOT ((<load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•attempt>•bonemass•<cid>•accepted=0> = 1) AND (('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•issued=0> = 0 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•y>> <= 30) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•requested=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•issued=0> != 1)))"
+  poke:
+  - self: true
+    parameter: fr391ExplainCart bonemass
+- prefab: Player
+  type: poke, fr391ExplainCart bonemass
+  condition: (NOT ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0'))
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.Unavailable>
+    '3': int, 0
+- prefab: Player
+  type: poke, fr391ExplainCart bonemass
+  condition: ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•reserved=0> = 1 AND
+    <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•issued=0> = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•attempt>•bonemass•<cid>•accepted=0>
+    = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•y>>
+    > 30)
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.ReturnEntrance>
+    '3': int, 0
+- prefab: Player
+  type: poke, fr391ExplainCart bonemass
+  condition: ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•reserved=0> = 1 AND
+    <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•issued=0> = 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•attempt>•bonemass•<cid>•accepted=0>
+    = 1 AND NOT ((<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•issued=0> = 0 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•y>>
+    > 30)))
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.AlreadyClaimed>
+    '3': int, 0
+- prefab: Player
+  type: poke, fr391ExplainCart bonemass
+  condition: ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•reserved=0> = 1 AND
+    <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•issued=0> != 1 AND NOT (<load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•attempt>•bonemass•<cid>•accepted=0>
+    = 1))
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.NotParticipant>
+    '3': int, 0
+- prefab: Player
+  type: poke, fr391ExplainCart bonemass
+  condition: NOT ((NOT ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0')) OR ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND ((<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•issued=0> = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•attempt>•bonemass•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•y>> > 30))) OR ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND ((<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•issued=0> = 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•attempt>•bonemass•<cid>•accepted=0> = 1))) OR ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND ((<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•issued=0> != 1 AND NOT (<load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•bonemass•attempt>•bonemass•<cid>•accepted=0> = 1)))))
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.NoneEarned>
+    '3': int, 0
+- prefab: Player
+  type: say, spoils cart fader
+  weight: 1
+  condition: "'<trim_<lower_<par>>>' = 'spoils cart fader' AND NOT ((<load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•fader•attempt>•fader•<cid>•accepted=0> = 1) AND (('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•issued=0> = 0 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•fader•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•fader•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•fader•y>> <= 30) OR (<load_fr391•<globalkey_enigma•world•id=unbound>•fader•requested=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•issued=0> != 1)))"
+  poke:
+  - self: true
+    parameter: fr391ExplainCart fader
+- prefab: Player
+  type: poke, fr391ExplainCart fader
+  condition: (NOT ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0'))
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.Unavailable>
+    '3': int, 0
+- prefab: Player
+  type: poke, fr391ExplainCart fader
+  condition: ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•requested=0>
+    = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•issued=0> = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•fader•attempt>•fader•<cid>•accepted=0>
+    = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•fader•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•fader•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•fader•y>>
+    > 30)
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.ReturnEntrance>
+    '3': int, 0
+- prefab: Player
+  type: poke, fr391ExplainCart fader
+  condition: ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•issued=0>
+    = 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•fader•attempt>•fader•<cid>•accepted=0> = 1 AND NOT ((<load_fr391•<globalkey_enigma•world•id=unbound>•fader•requested=0>
+    = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•issued=0> = 0 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•fader•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•fader•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•fader•y>>
+    > 30)))
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.AlreadyClaimed>
+    '3': int, 0
+- prefab: Player
+  type: poke, fr391ExplainCart fader
+  condition: ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•issued=0>
+    != 1 AND NOT (<load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•fader•attempt>•fader•<cid>•accepted=0> = 1))
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.NotParticipant>
+    '3': int, 0
+- prefab: Player
+  type: poke, fr391ExplainCart fader
+  condition: NOT ((NOT ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0')) OR ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND ((<load_fr391•<globalkey_enigma•world•id=unbound>•fader•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•requested=0> = 0 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•issued=0> = 0 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•fader•attempt>•fader•<cid>•accepted=0> = 1 AND <distance_<x>,<z>,<y>_<load_fr391•<globalkey_enigma•world•id=unbound>•fader•x>,<load_fr391•<globalkey_enigma•world•id=unbound>•fader•z>,<load_fr391•<globalkey_enigma•world•id=unbound>•fader•y>> > 30))) OR ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND ((<load_fr391•<globalkey_enigma•world•id=unbound>•fader•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•issued=0> = 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•fader•attempt>•fader•<cid>•accepted=0> = 1))) OR ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND ((<load_fr391•<globalkey_enigma•world•id=unbound>•fader•reserved=0> = 1 AND <load_fr391•<globalkey_enigma•world•id=unbound>•fader•issued=0> != 1 AND NOT (<load_fr390•<globalkey_enigma•world•id=unbound>•<load_fr391•<globalkey_enigma•world•id=unbound>•fader•attempt>•fader•<cid>•accepted=0> = 1)))))
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <fr391Text.NoneEarned>
+    '3': int, 0

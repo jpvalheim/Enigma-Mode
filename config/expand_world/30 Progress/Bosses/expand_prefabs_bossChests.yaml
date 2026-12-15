@@ -1,0 +1,1577 @@
+# Townfall hostile bosses keep native drops and Townfall rewards, not ordinary Forsaken completion.
+# This guard does not change genuine Karl full-Forsaken stage receipts or native drop consumers.
+- prefab: Player
+  type: state, resetcloth
+  chance: 0.2
+  poke:
+  - prefab: piece_chest_blackmetal
+    filters:
+    - isBossChest
+    - int, isLatestBosschest, 1
+    maxDistance: 15
+    maxHeight: 10
+    parameter: triggerBossChestTelegrapher
+- prefab: Container
+  type: poke, triggerBossChestTelegrapher
+  weight: 1
+  filter: int, isLatestBosschest, 1
+  poke:
+  - self: true
+    pars: 'enigma•positionedChat•relay, 0, 0, -0.4, nearby, <enigmaWorldId>, <enigmaText.BossChests.SeeFullRewardsWithSayChest>'
+    delay: "3"
+- prefab: piece_chest_blackmetal
+  type: create
+  locations: Eikthyrnir,Eikthyrnir:TempleBlue,Eikthyrnir:TempleRed,Eikthyrnir:TempleGreen,Eikthyrnir:CentralMeadows
+  locationDistance: 20
+  bannedFilter: int, enigma•eikthyrGuardian•homeSchema, 1
+  data: enigma•eikthyrGuardian•home
+  injectData: true
+  spawn:
+  - prefab: Dverger
+    owner: 0
+    data: enigma•eikthyrGuardian
+    pos: 3,0,snap
+    snap: true
+    triggerRules: true
+  filters:
+  - enigma•eikthyrGuardian•modernChest4488
+  - enigma•eikthyrGuardian•legacyChest4488
+  filterLimit: 1
+- prefab: Eikthyr
+  condition: <int_bf132•owned> != 1
+  type: create
+  locations: Eikthyrnir,Eikthyrnir:TempleBlue,Eikthyrnir:TempleRed,Eikthyrnir:TempleGreen,Eikthyrnir:CentralMeadows
+  locationDistance: 30
+  poke:
+  - prefab: Skull1
+    filter: int, enigma•eikthyrFollower•controller, 1
+    limit: 1
+    maxDistance: 30
+    maxHeight: 30
+    parameter: enigma•eikthyrFollower•summoned
+- prefab: Skull1
+  type: poke, enigma•eikthyrFollower•summoned
+  filter: int, enigma•eikthyrFollower•controller, 1
+  bannedFilter: int, enigma•eikthyrFollower•dismissed, 1
+  data: enigma•eikthyrFollower•dismiss
+  injectData: true
+  poke:
+  - prefab: Dverger
+    filter: int, enigma•eikthyrFollower, 1
+    limit: 1
+    maxDistance: 30
+    maxHeight: 30
+    parameter: enigma•eikthyrFollower•rant
+- prefab: Dverger
+  type: poke, enigma•eikthyrFollower•rant
+  filter: int, enigma•eikthyrFollower, 1
+  poke:
+  - self: true
+    pars: enigma•positionedChat•relay, 0, 0, 0, nearby, <enigmaWorldId>, <enigmaText.BossChests.YouFoolDoYouKnowWhatYou> <enigmaText.BossChests.EikthyrWillTrampleEveryShelterYouTrust> <enigmaText.BossChests.YouAreReallyGoingToGetIt>
+    delay: '2'
+
+- prefab: Player
+  type: state, resetcloth
+  locations: Eikthyrnir,Eikthyrnir:TempleBlue,Eikthyrnir:TempleRed,Eikthyrnir:TempleGreen,Eikthyrnir:CentralMeadows
+  locationDistance: 30
+  poke:
+  - prefab: Container
+    limit: 1
+    maxDistance: 24
+    maxHeight: 24
+    parameter: enigma•eikthyrGuardian•audit
+    filters:
+    - enigma•eikthyrGuardian•modernChest4488
+    - enigma•eikthyrGuardian•legacyChest4488
+    filterLimit: 1
+- name: enigma•eikthyrGuardian•modernChest4488
+  ints:
+  - Bosschest, 1
+  strings:
+  - enigma•bossChest•serviceId, eikthyr
+- name: enigma•eikthyrGuardian•legacyChest4488
+  ints:
+  - Bosschest, 1
+  strings:
+  - enigma•bossChest•serviceId,
+- prefab: Container
+  type: poke, enigma•eikthyrGuardian•audit
+  bannedFilter: int, enigma•eikthyrGuardian•homeSchema, 1
+  objectsLimit: 1
+  objects:
+  - prefab: Dverger
+    filter: int, enigma•eikthyrFollower, 1
+    maxDistance: 30
+    maxHeight: 30
+  data: enigma•eikthyrGuardian•home
+  injectData: true
+  poke:
+  - prefab: Dverger
+    filter: int, enigma•eikthyrFollower, 1
+    limit: 1
+    maxDistance: 30
+    maxHeight: 30
+    parameter: enigma•eikthyrGuardian•adopt <zdo> <x> <z> <y>
+- prefab: Container
+  type: poke, enigma•eikthyrGuardian•audit
+  bannedFilter: int, enigma•eikthyrGuardian•homeSchema, 1
+  data: enigma•eikthyrGuardian•home
+  injectData: true
+  spawn:
+  - prefab: Dverger
+    owner: 0
+    data: enigma•eikthyrGuardian
+    pos: 3,0,snap
+    snap: true
+    triggerRules: true
+  fallback: true
+- prefab: Container
+  type: poke, enigma•eikthyrGuardian•audit
+  condition: <int_enigma•eikthyrGuardian•homeSchema> = 1 AND <addlong_0_<load_enigma•eikthyrGuardian•miss•<globalkey_enigma•world•id=unbound>•<zdo>=0>> <= <realtime>
+  bannedObjects:
+  - prefab: Dverger
+    filterLimit: 11
+    filters:
+    - int, enigma•eikthyrGuardian, 1, 10
+    - string, enigma•eikthyrGuardian•homeZdo, <zdo>
+    - enigma•eikthyrGuardian•sameHomePose
+    maxDistance: 79.9
+    maxHeight: 80
+  exec:
+  - function: <save_enigma•eikthyrGuardian•miss•<globalkey_enigma•world•id=unbound>•<zdo>_<addlong_<realtime>_10>>
+    condition: "'<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != ''"
+  poke:
+  - prefab: Dverger
+    filterLimit: 11
+    filters:
+    - int, enigma•eikthyrGuardian, 1, 10
+    - string, enigma•eikthyrGuardian•homeZdo, <zdo>
+    - enigma•eikthyrGuardian•sameHomePose
+    limit: 1
+    maxDistance: 10000
+    maxHeight: 10000
+    parameter: enigma•eikthyrGuardian•return <x> <z> <y>
+    delay: 0.001
+# A nearby Guardian already satisfied the weighted audit; defer the next routine check.
+- prefab: Container
+  type: poke, enigma•eikthyrGuardian•audit
+  fallback: true
+  condition: "'<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '' AND <int_enigma•eikthyrGuardian•homeSchema> = 1 AND <addlong_0_<load_enigma•eikthyrGuardian•miss•<globalkey_enigma•world•id=unbound>•<zdo>=0>> <= <realtime>"
+  exec: <save_enigma•eikthyrGuardian•miss•<globalkey_enigma•world•id=unbound>•<zdo>_<addlong_<realtime>_300>>
+- name: enigma•eikthyrGuardian•sameHomePose
+  strings:
+  - enigma•eikthyrGuardian•homeX, <x>
+  - enigma•eikthyrGuardian•homeZ, <z>
+  - enigma•eikthyrGuardian•homeY, <y>
+- prefab: Dverger
+  type: poke, enigma•eikthyrGuardian•adopt
+  filter: int, enigma•eikthyrFollower, 1
+  data: enigma•eikthyrGuardian•adopt
+  injectData: true
+- prefab: Dverger
+  type: poke, enigma•eikthyrGuardian•return
+  filter: int, enigma•eikthyrGuardian, 1
+  data: enigma•eikthyrGuardian•returnHome
+  injectData: false
+- prefab: Player
+  type: say, chest
+  condition: "('<trim_<par>>' = 'chest')"
+  cancel: true
+  locations: Eikthyrnir,Eikthyrnir:TempleBlue,Eikthyrnir:TempleRed,Eikthyrnir:TempleGreen,Eikthyrnir:CentralMeadows
+  locationDistance: 80
+  spawn:
+  - prefab: sfx_eikthyr_alert
+  weight: 1e+30
+  poke:
+  - self: true
+    parameter: enigma•bossHelp•Eikthyr
+    delay: 0.2
+- prefab: Player
+  type: say, chest
+  condition: "('<trim_<par>>' = 'chest')"
+  cancel: true
+  locations: GDKing
+  locationDistance: 80
+  spawn:
+  - prefab: sfx_gdking_alert
+  weight: 1e+30
+  poke:
+  - self: true
+    pars: "enigma•hud•enqueue, <color=white><enigmaHudIII.enigma•hud•text0002></color>, <max_4_<add_<mul_64_0.5>_3>>, 64, 0.5"
+    delay: 0.2
+- prefab: Player
+  type: say, chest
+  condition: "('<trim_<par>>' = 'chest')"
+  cancel: true
+  locations: Bonemass
+  locationDistance: 80
+  spawn:
+  - prefab: sfx_Bonemass_alert
+  weight: 1e+30
+  poke:
+  - self: true
+    pars: "enigma•hud•enqueue, <color=white><enigmaHudIII.enigma•hud•text0003></color>, <max_4_<add_<mul_64_0.5>_3>>, 64, 0.5"
+    delay: 0.2
+- prefab: Player
+  type: say, chest
+  condition: "('<trim_<par>>' = 'chest')"
+  cancel: true
+  locations: Dragonqueen
+  locationDistance: 80
+  spawn:
+  - prefab: sfx_dragon_alerted
+  weight: 1e+30
+  poke:
+  - self: true
+    pars: "enigma•hud•enqueue, <color=white><enigmaHudIII.enigma•hud•text0004></color>, <max_4_<add_<mul_64_0.5>_3>>, 64, 0.5"
+    delay: 0.2
+- prefab: Player
+  type: say, chest
+  condition: "('<trim_<par>>' = 'chest')"
+  cancel: true
+  locations: GoblinKing
+  locationDistance: 80
+  spawn:
+  - prefab: sfx_goblinking_taunt
+  weight: 1e+30
+  poke:
+  - self: true
+    pars: "enigma•hud•enqueue, <color=white><enigmaHudIII.enigma•hud•text0005></color>, <max_4_<add_<mul_64_0.5>_3>>, 64, 0.5"
+    delay: 0.2
+- prefab: Player
+  type: say, chest
+  condition: "('<trim_<par>>' = 'chest')"
+  cancel: true
+  locations: Mistlands_DvergrBossEntrance1
+  locationDistance: 80
+  spawn:
+  - prefab: fx_seeker_melee_hit
+  weight: 1e+30
+  poke:
+  - self: true
+    pars: "enigma•hud•enqueue, <color=white><enigmaHudIII.enigma•hud•text0006></color>, <max_4_<add_<mul_64_0.5>_3>>, 64, 0.5"
+    delay: 0.2
+- prefab: Player
+  type: say, chest
+  condition: "('<trim_<par>>' = 'chest')"
+  cancel: true
+  locations: FaderLocation,FaderLocation:Plains
+  locationDistance: 80
+  spawn:
+  - prefab: sfx_fader_bite_pre
+  weight: 1e+30
+  poke:
+  - self: true
+    pars: "enigma•hud•enqueue, <color=white><enigmaHudIII.enigma•hud•text0007></color>, <max_4_<add_<mul_64_0.5>_3>>, 64, 0.5"
+    delay: 0.2
+- prefab: Player
+  type: say, chest
+  condition: "('<trim_<par>>' = 'chest')"
+  cancel: true
+  weight: 1
+  poke:
+  - self: true
+    pars: "enigma•hud•enqueue, <color=white><enigmaHudIII.enigma•hud•text0008></color>, <max_4_<add_<mul_64_0.5>_3>>, 64, 0.5"
+    delay: 0.2
+- prefab: Eikthyr
+  condition: <float_health=1> <= 0 AND (<int_townfall•hostile> != 1 AND (<int_bossRaidSourceUntouchable> != 1 AND <int_bossRaidBeginnerEikthyr> != 1 AND <int_bf132•owned> != 1 AND <int_bossNemesis> != 1 AND <int_karlIntro> != 1 AND <int_enigma•nonKillDeparture> != 1))
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•cleanup
+  bannedFilter: shapeShifterCheck
+  commands:
+  - s            <enigmaText.BossChests.AnEikthyrWasSlainNear>
+  spawns:
+  - TrophyEikthyr, 0,0,snap, 0,0,0, serverRewardGear, 0
+  - vfx_spawn_small, 0,0,snap
+  objects:
+  - prefab: Eikthyr
+    maxDistance: 200
+    bannedFilters:
+    - int, enigma•wildShape•role, 1
+  - prefab: Player
+    maxDistance: 200
+- prefab: Eikthyr
+  condition: <float_health=1> <= 0 AND (<int_townfall•hostile> != 1 AND (<int_bossRaidSourceUntouchable> != 1 AND <int_bossRaidBeginnerEikthyr> != 1 AND <int_bf132•owned> != 1 AND <int_bossNemesis> != 1 AND <int_karlIntro> != 1 AND <int_enigma•nonKillDeparture> != 1))
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•cleanup
+  bannedFilter: shapeShifterCheck
+  commands:
+  - s            <enigmaText.BossChests.BothEikthyrWereSlainNear>
+  bannedObjects:
+  - prefab: Eikthyr
+    maxDistance: 200
+    bannedFilters:
+    - int, enigma•wildShape•role, 1
+  objects:
+  - Player, 200
+  spawns:
+  - Cart, 0,0,snap, 0,0,0, EikthyrsCart, 14.4
+  - fx_himminafl_hit, 0,0,0
+  - vfx_GodExplosion, 0,0,0, 0,0,0, notPersistant, 14.4
+  poke:
+  - prefab: Player
+    limit: 10
+    maxDistance: 90
+    maxHeight: 200
+    parameter: creditKillEikthyrs
+- prefab: Player
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'') AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬eikthyr=0>> < 3'
+  type: poke, creditKillEikthyrs
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬eikthyr_3>
+  poke:
+  - self: true
+    parameter: triggerPlayerProgressionVisualEikthyr
+    delay: 0.15
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•bosschest, eikthyr, 3, <x>, <z>, <y>, <biome>, <realtime>, <cid>, <zdo>, <ticks>
+    delay: 0.01
+- prefab: gd_king
+  condition: <float_health=1> <= 0 AND (<int_townfall•hostile> != 1 AND (<int_bf132•owned> != 1 AND <int_bossNemesis> != 1 AND <int_karlIntro> != 1 AND <int_enigma•nonKillDeparture> != 1))
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•cleanup
+  bannedFilter: shapeShifterCheck
+  objects:
+  - Player, 200
+  commands:
+  - s            <enigmaText.BossChests.TheElderWasSlainNear>
+  spawns:
+  - TrophyTheElder, 0,0,snap, 0,0,0, serverRewardGear, 0
+  - Cart, 0,0,snap, 0,0,0, TheEldersCart, 14.4
+  - vfx_spawn_small, 0,0,snap
+  - fx_himminafl_hit, 0,0,0
+  - vfx_GodExplosion, 0,0,0, 0,0,0, notPersistant, 14.4
+  poke:
+  - prefab: Player
+    limit: 10
+    maxDistance: 90
+    maxHeight: 200
+    parameter: creditKillElder
+- prefab: Player
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'') AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬elder=0>> < 3'
+  type: poke, creditKillElder
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬elder_3>
+  poke:
+  - self: true
+    parameter: triggerPlayerProgressionVisualElder
+    delay: 0.15
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•bosschest, elder, 3, <x>, <z>, <y>, <biome>, <realtime>, <cid>, <zdo>, <ticks>
+    delay: 0.01
+- prefab: Bonemass
+  condition: <float_health=1> <= 0 AND (<int_townfall•hostile> != 1 AND (<int_bf132•owned> != 1 AND <int_bossNemesis> != 1 AND <int_karlIntro> != 1 AND <int_enigma•nonKillDeparture> != 1))
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•cleanup
+  bannedFilter: shapeShifterCheck
+  objects:
+  - Player, 200
+  commands:
+  - s            <enigmaText.BossChests.TheBonemassWasSlainNear>
+  spawns:
+  - Cart, 0,0,snap, 0,0,0, BonemassCart, 14.4
+  - TrophyBonemass, 0,0,snap, 0,0,0, serverRewardGear, 14.4
+  - fx_himminafl_hit, 0,0,0
+  - vfx_GodExplosion, 0,0,0, 0,0,0, notPersistant, 14.4
+  poke:
+  - prefab: Player
+    limit: 10
+    maxDistance: 90
+    maxHeight: 200
+    parameter: creditKillBonemass
+- prefab: Player
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'') AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬bonemass=0>> < 3'
+  type: poke, creditKillBonemass
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬bonemass_3>
+  poke:
+  - self: true
+    parameter: triggerPlayerProgressionVisualBonemass
+    delay: 0.15
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•bosschest, bonemass, 3, <x>, <z>, <y>, <biome>, <realtime>, <cid>, <zdo>, <ticks>
+    delay: 0.01
+- prefab: Dragon
+  condition: <float_health=1> <= 0 AND (<int_townfall•hostile> != 1 AND (<int_bf132•owned> != 1 AND <int_bossNemesis> != 1 AND <int_karlIntro> != 1 AND <int_enigma•nonKillDeparture> != 1))
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•cleanup
+  bannedFilters:
+  - shapeShifterCheck
+  - int, townfall•moder, 1
+  objects:
+  - Player, 200
+  commands:
+  - s            <enigmaText.BossChests.ModerWasSlainNear>
+  spawns:
+  - TrophyDragonQueen, 0,0,snap, 0,0,0, serverRewardGear, 14.4
+  - fx_himminafl_hit, 0,0,0
+  - vfx_GodExplosion, 0,0,snap, 0,0,0, visualfx, 14.4
+  poke:
+  - prefab: Player
+    limit: 10
+    maxDistance: 90
+    maxHeight: 200
+    parameter: creditKillModer
+- prefab: Player
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'') AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬moder=0>> < 3'
+  type: poke, creditKillModer
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬moder_3>
+  poke:
+  - self: true
+    parameter: triggerPlayerProgressionVisualModer
+    delay: 0.15
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•bosschest, moder, 3, <x>, <z>, <y>, <biome>, <realtime>, <cid>, <zdo>, <ticks>
+    delay: 0.01
+- prefab: GoblinKing
+  condition: <float_health=1> <= 0 AND (<int_townfall•hostile> != 1 AND (<int_bf132•owned> != 1 AND <int_bossNemesis> != 1 AND <int_karlIntro> != 1 AND <int_enigma•nonKillDeparture> != 1))
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•cleanup
+  bannedFilter: shapeShifterCheck
+  objects:
+  - Player, 200
+  commands:
+  - s            <enigmaText.BossChests.YagluthWasSlainNear>
+  spawns:
+  - TrophyGoblinKing, 0,0,snap, 0,0,0, serverRewardGear, 14.4
+  - fx_himminafl_hit, 0,0,0
+  - vfx_GodExplosion, 0,0,snap, 0,0,0, visualfx, 14.4
+  poke:
+  - prefab: Player
+    limit: 10
+    maxDistance: 90
+    maxHeight: 200
+    parameter: creditKillYagluth
+- prefab: Player
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'') AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬yagluth=0>> < 3'
+  type: poke, creditKillYagluth
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬yagluth_3>
+  poke:
+  - self: true
+    parameter: triggerPlayerProgressionVisualYagluth
+    delay: 0.15
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•bosschest, yagluth, 3, <x>, <z>, <y>, <biome>, <realtime>, <cid>, <zdo>, <ticks>
+    delay: 0.01
+- prefab: SeekerQueen
+  condition: <float_health=1> <= 0 AND (<int_townfall•hostile> != 1 AND (<int_bf132•owned> != 1 AND <int_bossNemesis> != 1 AND <int_karlIntro> != 1 AND <int_enigma•nonKillDeparture> != 1))
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•cleanup
+  bannedFilter: shapeShifterCheck
+  objects:
+  - Player, 200
+  commands:
+  - s            <enigmaText.BossChests.TheQueenWasSlainNear>
+  spawns:
+  - TrophySeekerQueen, 0,0,snap, 0,0,0, serverRewardGear, 14.4
+  - fx_himminafl_hit, 0,0,0
+  - vfx_GodExplosion, 0,0,snap, 0,0,0, visualfx, 14.4
+  poke:
+  - prefab: Player
+    limit: 10
+    maxDistance: 90
+    maxHeight: 200
+    parameter: creditKillQueen
+- prefab: Player
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'') AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬queen=0>> < 3'
+  type: poke, creditKillQueen
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬queen_3>
+  poke:
+  - self: true
+    parameter: triggerPlayerProgressionVisualQueen
+    delay: 0.15
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•bosschest, queen, 3, <x>, <z>, <y>, <biome>, <realtime>, <cid>, <zdo>, <ticks>
+    delay: 0.01
+- prefab: Fader
+  condition: <float_health=1> <= 0 AND (<int_townfall•hostile> != 1 AND (<int_bf132•owned> != 1 AND <int_bossNemesis> != 1 AND <int_karlIntro> != 1 AND <int_enigma•nonKillDeparture> != 1))
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•cleanup
+  bannedFilter: shapeShifterCheck
+  objects:
+  - Player, 200
+  commands:
+  - s            <enigmaText.BossChests.FaderWasSlainNear>
+  spawns:
+  - TrophyFader, 0,0,snap, 0,0,0, serverRewardGear, 0
+  - vfx_spawn_small, 0,0,snap
+  poke:
+  - prefab: Player
+    limit: 10
+    maxDistance: 90
+    maxHeight: 200
+    parameter: creditKillFader
+- prefab: Player
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'') AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬fader=0>> < 3'
+  type: poke, creditKillFader
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬fader_3>
+  poke:
+  - self: true
+    parameter: triggerPlayerProgressionVisualFader
+    delay: 0.15
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•bosschest, fader, 3, <x>, <z>, <y>, <biome>, <realtime>, <cid>, <zdo>, <ticks>
+    delay: 0.01
+- prefab: guard_stone
+  type: create
+  objects:
+  - prefab: Container
+    filter: isBossChest
+    maxDistance: 35
+  remove: true
+  removeDelay: 0.3
+  weight: 1e+30
+  spawns:
+  - vfx_Place_charcoalkiln
+  - fx_lightningstaffprojectile_hit
+  commands:
+  - s            <enigmaText.BossChests.NoWardsNearBossChests>
+- prefab: guard_stone
+  type: poke, clearWards
+  remove: true
+- prefab: Player
+  maxY: 3000
+  type: state, step
+  locations: Eikthyrnir,Eikthyrnir:TempleBlue,Eikthyrnir:TempleRed,Eikthyrnir:TempleGreen,Eikthyrnir:CentralMeadows,GDKing,Bonemass,Dragonqueen,GoblinKing,Mistlands_DvergrBossEntrance1,FaderLocation,FaderLocation:Plains
+  locationDistance: 15
+  poke:
+  - self: true
+    pars: enigma•bossChest•atAltar2626
+- prefab: Player
+  type: poke, enigma•bossChest•atAltar2626
+  locations: Eikthyrnir,Eikthyrnir:TempleBlue,Eikthyrnir:TempleRed,Eikthyrnir:TempleGreen,Eikthyrnir:CentralMeadows
+  locationDistance: 7
+  poke:
+  - self: true
+    pars: enigma•bossChest•place38, EikthyrChest, 1, creditBossChestEikFound, 20, 0
+
+- prefab: Player
+  type: poke, enigma•bossChest•atAltar2626
+  locations: GDKing
+  locationDistance: 9
+  poke:
+  - self: true
+    pars: enigma•bossChest•place38, ElderChest, 2, creditBossChestElderFound, 20, 0
+
+- prefab: Player
+  type: poke, enigma•bossChest•atAltar2626
+  locations: Bonemass
+  locationDistance: 9
+  poke:
+  - self: true
+    pars: enigma•bossChest•place38, BonemassChest, 3, creditBossChestBonemassFound, 20, 180
+
+- prefab: Player
+  type: poke, enigma•bossChest•atAltar2626
+  locations: Dragonqueen
+  locationDistance: 2
+  poke:
+  - self: true
+    pars: enigma•bossChest•place38, ModerChest, 4, creditBossChestModerFound, 20, 0
+
+- prefab: Player
+  type: poke, enigma•bossChest•atAltar2626
+  locations: GoblinKing
+  locationDistance: 14
+  poke:
+  - self: true
+    pars: enigma•bossChest•place38, YagluthChest, 5, creditBossChestYagluthFound, 20, 0
+
+- prefab: Player
+  type: poke, enigma•bossChest•atAltar2626
+  locations: Mistlands_DvergrBossEntrance1
+  locationDistance: 5
+  poke:
+  - self: true
+    pars: enigma•bossChest•place38, QueenChest, 6, creditBossChestQueenFound, 20, 180
+
+- prefab: Player
+  type: poke, enigma•bossChest•atAltar2626
+  locations: FaderLocation,FaderLocation:Plains
+  locationDistance: 15
+  poke:
+  - self: true
+    pars: enigma•bossChest•place38, FaderChest, 7, creditBossChestFaderFound, 60, 0
+
+- prefab: Player
+  type: poke, enigma•bossChest•place38 * * * * *
+  maxY: 3000
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Container
+    filter: isBossChest
+    maxDistance: <par4>
+    maxHeight: 100
+  - prefab: vfx_Place_charcoalkiln
+    filter: int, enigma•bossChest•pending, 1
+    maxDistance: 40
+    maxHeight: 30
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 4
+    maxHeight: 4
+    filter: int, pomPath, 1
+    condition: <par2> = 1
+  spawn:
+  - prefab: vfx_Place_charcoalkiln
+    data: int, enigma•bossChest•pending, 1
+    removeDelay: 3
+    triggerRules: false
+  - prefab: fx_Fader_CorpseExplosion
+  - prefab: fx_lightningstaffprojectile_hit
+  - prefab: piece_chest_blackmetal
+    data: <par1>
+    delay: 0.4
+    pos: 0,0,-0.4
+    rot: <par5>,0,0
+  terrain:
+  # Keep the chest spawn height; counter EWP 1.66's fixed -0.5m world X/Z paint offset.
+  - paint: Dirt
+    pos: <mul_0.5_<sub_<cos_<a>deg>_<sin_<a>deg>>>,<mul_0.5_<add_<sin_<a>deg>_<cos_<a>deg>>>,-0.4
+    paintRadius: 3
+    delay: 0.5
+  poke:
+  - self: true
+    pars: br366•chestSeed, <par2>
+  - prefab: guard_stone
+    limit: 999
+    maxDistance: 34
+    parameter: clearWards
+  - self: true
+    pars: <par3>
+- prefab: Player
+  type: state, resetcloth
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬eikthyr
+  locations: Eikthyrnir,Eikthyrnir:TempleBlue,Eikthyrnir:TempleRed,Eikthyrnir:TempleGreen,Eikthyrnir:CentralMeadows
+  maxY: 3000
+  poke:
+  - self: true
+    parameter: enigma•bossChest•localEikFound
+- prefab: Player
+  type: poke, enigma•bossChest•localEikFound
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬eikthyr
+  objects:
+  - prefab: Container
+    maxDistance: 12
+    maxHeight: 100
+    filter: isBossChest
+  poke:
+  - self: true
+    parameter: creditBossChestEikFound
+- prefab: Player
+  type: poke, validatePlayerAttemptsEikthyrBosschest
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND (<addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•gotfirstdragontear>> < 1 AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•gotseconddragontear>> < 1 AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬eikthyr>> != 2)'
+  weight: 1
+  poke:
+  - target: <par1>
+    parameter: EikthyrChestPaymentPoke <cid> <zdo> <par2> <par3>
+- prefab: Player
+  type: poke, validatePlayerAttemptsEikthyrBosschest
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND (<addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•gotseconddragontear>> < 1 AND (<addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•gotfirstdragontear>> >= 1 OR <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬eikthyr>> = 2))'
+  weight: 1
+  poke:
+  - target: <par1>
+    parameter: EikthyrChestPaymentNoTearPoke1 <cid> <zdo> <par2> <par3>
+- prefab: Player
+  type: poke, validatePlayerAttemptsEikthyrBosschest
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND (<addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•gotseconddragontear>> >= 1 AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬eikthyr>> < 3)'
+  weight: 1
+  poke:
+  - target: <par1>
+    parameter: EikthyrChestPaymentNoTearPoke2 <cid> <zdo> <par2> <par3>
+- prefab: Player
+  type: poke, validatePlayerAttemptsEikthyrBosschest
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND (<addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•gotseconddragontear>> >= 1 AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬eikthyr>> >= 3)'
+  weight: 1e+30
+  poke:
+  - target: <par1>
+    parameter: EikthyrChestPaymentNoTearPoke3 <cid> <zdo> <par2> <par3>
+- prefab: Container
+  chance: -1 # New admissions use versioned bc884; legacy recovery remains.
+  type: poke, EikthyrChestPaymentPoke
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND ((<addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<par1>•gotfirstdragontear>> < 1 AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<par1>•gotseconddragontear>>
+    < 1 AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<par1>•bosschest▬eikthyr>> != 2) AND (<int_enigma•eikQuote116•ready> = 1 AND <int_enigma•eikQuote116•tier> = 0 AND ''cid•<string_enigma•eikQuote116•cid>'' =
+    ''cid•<par1>'' AND ''<string_enigma•eikQuote116•actor>'' = ''<par2>'' AND <long_enigma•eikQuote116•tick> = <par3> AND ''world•<string_enigma•eikQuote116•world>'' = ''world•<par4>'' AND ''world•<par4>'' = ''world•<globalkey_enigma•world•id=unbound>''
+    AND <int_enigma•eikQuote116•first> = <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<par1>•gotfirstdragontear>> AND <int_enigma•eikQuote116•second> = <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<par1>•gotseconddragontear>>
+    AND <int_enigma•eikQuote116•credit> = <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<par1>•bosschest▬eikthyr>>))'
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<par1>•gotfirstdragontear_1>
+  filters:
+  - EikthyrChestInput
+  - int, InUse, 0
+  data: EikthyrChestOutput
+  injectData: false
+  poke:
+  - prefab: Container
+    filter: int, enigma•eikthyrGuardian•homeSchema, 1
+    maxDistance: 0.01
+    maxHeight: 0.01
+    limit: 1
+    parameter: enigma•bossChest•rebindGuardian <zdo>
+  - self: true
+    parameter: enigma•bossChest•tripleCompletionEffect
+  - pars: enigma•hud•enqueue, <color=white><enigmaHudIII.enigma•hud•bossText9dcb6bdce7></color>, 5, 0, 0.3
+    prefab: Player
+    maxDistance: 15
+    maxHeight: 30
+    limit: 10
+  - prefab: Player
+    limit: 0
+    maxDistance: 15
+    maxHeight: 11000
+    parameter: creditBossChestEik
+  spawns:
+  - fx_himminafl_hit, 0,0,0, 0,0,0, notPersistant, 2
+  - vfx_WishbonePing, 0,0,-0.3, 0,0,0, notPersistant, 0
+  - sfx_WishbonePing_closer, 0,0,0, 0,0,0, notPersistant, 0
+  - sfx_WishbonePing_closer, 0,0,0, 0,0,0, notPersistant, 0.4
+  - vfx_WishbonePing, 0,0,-0.3, 0,0,0, notPersistant, 1
+  - sfx_WishbonePing_near, 0,0,0, 0,0,0, notPersistant, 1.2
+  - vfx_WishbonePing, 0,0,-0.3, 0,0,0, notPersistant, 1.4
+- prefab: Container
+  chance: -1 # New admissions use versioned bc884; legacy recovery remains.
+  type: poke, EikthyrChestPaymentNoTearPoke1
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND ((<addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<par1>•gotseconddragontear>> < 1 AND (<addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<par1>•gotfirstdragontear>>
+    >= 1 OR <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<par1>•bosschest▬eikthyr>> = 2)) AND (<int_enigma•eikQuote116•ready> = 1 AND <int_enigma•eikQuote116•tier> = 1 AND ''cid•<string_enigma•eikQuote116•cid>'' =
+    ''cid•<par1>'' AND ''<string_enigma•eikQuote116•actor>'' = ''<par2>'' AND <long_enigma•eikQuote116•tick> = <par3> AND ''world•<string_enigma•eikQuote116•world>'' = ''world•<par4>'' AND ''world•<par4>'' = ''world•<globalkey_enigma•world•id=unbound>''
+    AND <int_enigma•eikQuote116•first> = <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<par1>•gotfirstdragontear>> AND <int_enigma•eikQuote116•second> = <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<par1>•gotseconddragontear>>
+    AND <int_enigma•eikQuote116•credit> = <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<par1>•bosschest▬eikthyr>>))'
+  filters:
+  - EikthyrChestInput
+  - int, InUse, 0
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<par1>•gotfirstdragontear_1> <save_enigma•worldProgress•<enigmaWorldId>•<par1>•gotseconddragontear_1>
+  data: EikthyrChestOutput
+  injectData: false
+  poke:
+  - prefab: Container
+    filter: int, enigma•eikthyrGuardian•homeSchema, 1
+    maxDistance: 0.01
+    maxHeight: 0.01
+    limit: 1
+    parameter: enigma•bossChest•rebindGuardian <zdo>
+  - self: true
+    parameter: enigma•bossChest•tripleCompletionEffect
+  - pars: enigma•hud•enqueue, <color=white><enigmaHudIII.enigma•hud•bossText88ea66fed2></color>, 5, 16, 0.3
+    prefab: Player
+    maxDistance: 15
+    maxHeight: 30
+    limit: 10
+  - prefab: Player
+    limit: 0
+    maxDistance: 15
+    maxHeight: 11000
+    parameter: creditBossChestEik
+  spawns:
+  - fx_himminafl_hit, 0,0,0, 0,0,0, notPersistant, 2
+  - vfx_WishbonePing, 0,0,-0.3, 0,0,0, notPersistant, 0
+  - sfx_WishbonePing_closer, 0,0,0, 0,0,0, notPersistant, 0
+  - sfx_WishbonePing_closer, 0,0,0, 0,0,0, notPersistant, 0.4
+  - vfx_WishbonePing, 0,0,-0.3, 0,0,0, notPersistant, 1
+  - sfx_WishbonePing_near, 0,0,0, 0,0,0, notPersistant, 1.2
+  - vfx_WishbonePing, 0,0,-0.3, 0,0,0, notPersistant, 1.4
+- prefab: Container
+  chance: -1 # New admissions use versioned bc884; legacy recovery remains.
+  type: poke, EikthyrChestPaymentNoTearPoke2
+  condition: <int_enigma•eikQuote116•ready> = 1 AND <int_enigma•eikQuote116•tier> = 2 AND 'cid•<string_enigma•eikQuote116•cid>' = 'cid•<par1>' AND '<string_enigma•eikQuote116•actor>' = '<par2>' AND <long_enigma•eikQuote116•tick> = <par3> AND 'world•<string_enigma•eikQuote116•world>' = 'world•<par4>' AND 'world•<par4>' = 'world•<globalkey_enigma•world•id=unbound>' AND <int_enigma•eikQuote116•first> = <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<par1>•gotfirstdragontear>> AND <int_enigma•eikQuote116•second> = <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<par1>•gotseconddragontear>> AND <int_enigma•eikQuote116•credit> = <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<par1>•bosschest▬eikthyr>>
+  filters:
+  - EikthyrChestInput
+  - int, InUse, 0
+  data: EikthyrChestOutputNoTear
+  injectData: false
+  poke:
+  - prefab: Container
+    filter: int, enigma•eikthyrGuardian•homeSchema, 1
+    maxDistance: 0.01
+    maxHeight: 0.01
+    limit: 1
+    parameter: enigma•bossChest•rebindGuardian <zdo>
+  - self: true
+    parameter: enigma•bossChest•tripleCompletionEffect
+  - pars: enigma•hud•enqueue, <color=white><enigmaHudIII.enigma•hud•bossText6981c31acd></color>, 5, 0, 0.3
+    prefab: Player
+    maxDistance: 15
+    maxHeight: 30
+    limit: 10
+  - prefab: Player
+    limit: 0
+    maxDistance: 15
+    maxHeight: 11000
+    parameter: creditBossChestEik
+  spawns:
+  - fx_himminafl_hit, 0,0,0, 0,0,0, notPersistant, 2
+  - vfx_WishbonePing, 0,0,-0.3, 0,0,0, notPersistant, 0
+  - sfx_WishbonePing_closer, 0,0,0, 0,0,0, notPersistant, 0
+  - sfx_WishbonePing_closer, 0,0,0, 0,0,0, notPersistant, 0.4
+  - vfx_WishbonePing, 0,0,-0.3, 0,0,0, notPersistant, 1
+  - sfx_WishbonePing_near, 0,0,0, 0,0,0, notPersistant, 1.2
+  - vfx_WishbonePing, 0,0,-0.3, 0,0,0, notPersistant, 1.4
+
+- prefab: Container
+  chance: -1 # New admissions use versioned bc884; legacy recovery remains.
+  type: poke, EikthyrChestPaymentNoTearPoke3
+  condition: <int_enigma•eikQuote116•ready> = 1 AND <int_enigma•eikQuote116•tier> = 3 AND 'cid•<string_enigma•eikQuote116•cid>' = 'cid•<par1>' AND '<string_enigma•eikQuote116•actor>' = '<par2>' AND <long_enigma•eikQuote116•tick> = <par3> AND 'world•<string_enigma•eikQuote116•world>' = 'world•<par4>' AND 'world•<par4>' = 'world•<globalkey_enigma•world•id=unbound>' AND <int_enigma•eikQuote116•first> = <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<par1>•gotfirstdragontear>> AND <int_enigma•eikQuote116•second> = <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<par1>•gotseconddragontear>> AND <int_enigma•eikQuote116•credit> = <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<par1>•bosschest▬eikthyr>>
+  filters:
+  - EikthyrChestInput
+  - int, InUse, 0
+  data: EikthyrChestOutputNoTear
+  injectData: false
+  poke:
+  - prefab: Container
+    filter: int, enigma•eikthyrGuardian•homeSchema, 1
+    maxDistance: 0.01
+    maxHeight: 0.01
+    limit: 1
+    parameter: enigma•bossChest•rebindGuardian <zdo>
+  - self: true
+    parameter: enigma•bossChest•tripleCompletionEffect
+  - pars: "enigma•hud•enqueue, <color=white><enigmaHudIII.enigma•hud•bossText6981c31acd></color>, 5, 0, 0.3"
+    prefab: Player
+    maxDistance: 15
+    maxHeight: 30
+    limit: 10
+  - prefab: Player
+    limit: 0
+    maxDistance: 15
+    maxHeight: 11000
+    parameter: creditBossChestEik
+  spawns:
+  - fx_himminafl_hit, 0,0,0, 0,0,0, notPersistant, 2
+  - vfx_WishbonePing, 0,0,-0.3, 0,0,0, notPersistant, 0
+  - sfx_WishbonePing_closer, 0,0,0, 0,0,0, notPersistant, 0
+  - sfx_WishbonePing_closer, 0,0,0, 0,0,0, notPersistant, 0.4
+  - vfx_WishbonePing, 0,0,-0.3, 0,0,0, notPersistant, 1
+  - sfx_WishbonePing_near, 0,0,0, 0,0,0, notPersistant, 1.2
+  - vfx_WishbonePing, 0,0,-0.3, 0,0,0, notPersistant, 1.4
+
+- prefab: Player
+  type: state, resetcloth
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬elder
+  locations: GDKing
+  maxY: 3000
+  poke:
+  - self: true
+    parameter: enigma•bossChest•localElderFound
+- prefab: Player
+  type: poke, enigma•bossChest•localElderFound
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬elder
+  objects:
+  - prefab: Container
+    maxDistance: 12
+    maxHeight: 100
+    filter: isBossChest
+  poke:
+  - self: true
+    parameter: creditBossChestElderFound
+- prefab: Player
+  type: state, resetcloth
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬bonemass 1
+  locations: Bonemass
+  maxY: 3000
+  poke:
+  - self: true
+    parameter: enigma•bossChest•localBonemassFound
+- prefab: Player
+  type: poke, enigma•bossChest•localBonemassFound
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬bonemass 1
+  objects:
+  - prefab: Container
+    maxDistance: 12
+    maxHeight: 100
+    filter: isBossChest
+  poke:
+  - self: true
+    parameter: creditBossChestBonemassFound
+- prefab: Player
+  type: state, resetcloth
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬moder 1
+  locations: Dragonqueen
+  maxY: 3000
+  poke:
+  - self: true
+    parameter: enigma•bossChest•localModerFound
+- prefab: Player
+  type: poke, enigma•bossChest•localModerFound
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬moder 1
+  objects:
+  - prefab: Container
+    maxDistance: 12
+    maxHeight: 100
+    filter: isBossChest
+  poke:
+  - self: true
+    parameter: creditBossChestModerFound
+- prefab: Player
+  condition: ('<trim_<par>>' = 'fireworks')
+  type: say, fireworks
+  poke:
+  - self: true
+    parameter: rollFireworks
+- prefab: Player
+  type: state, resetcloth
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬yagluth 1
+  locations: GoblinKing
+  maxY: 3000
+  poke:
+  - self: true
+    parameter: enigma•bossChest•localYagluthFound
+- prefab: Player
+  type: poke, enigma•bossChest•localYagluthFound
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬yagluth 1
+  objects:
+  - prefab: Container
+    maxDistance: 12
+    maxHeight: 100
+    filter: isBossChest
+  poke:
+  - self: true
+    parameter: creditBossChestYagluthFound
+- prefab: Player
+  type: state, resetcloth
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬queen 1
+  locations: Mistlands_DvergrBossEntrance1
+  maxY: 3000
+  poke:
+  - self: true
+    parameter: enigma•bossChest•localQueenFound
+- prefab: Player
+  type: poke, enigma•bossChest•localQueenFound
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬queen 1
+  objects:
+  - prefab: Container
+    maxDistance: 12
+    maxHeight: 100
+    filter: isBossChest
+  poke:
+  - self: true
+    parameter: creditBossChestQueenFound
+- prefab: Player
+  type: state, resetcloth
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬fader 1
+  locations: FaderLocation,FaderLocation:Plains
+  maxY: 3000
+  poke:
+  - self: true
+    parameter: enigma•bossChest•localFaderFound
+- prefab: Player
+  type: poke, enigma•bossChest•localFaderFound
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬fader 1
+  objects:
+  - prefab: Container
+    maxDistance: 12
+    maxHeight: 100
+    filter: isBossChest
+  poke:
+  - self: true
+    parameter: creditBossChestFaderFound
+- prefab: Container
+  type: poke, enigma•bossChest•clearPayment
+  filter: isBossChest
+  data: enigma•bossChest•clearPayment
+  injectData: false
+
+
+
+
+
+
+
+
+- prefab: Chest
+  type: create
+  filter: int, enigma•bossChest•rewardShell•EikthyrChestOutput, 1
+  data: EikthyrChestOutput
+  injectData: true
+  condition: <int_tfAFK•fixture> != 1
+- prefab: Chest
+  type: create
+  filter: int, enigma•bossChest•rewardShell•EikthyrChestOutputNoTear, 1
+  data: EikthyrChestOutputNoTear
+  injectData: true
+  condition: <int_tfAFK•fixture> != 1
+- prefab: Chest
+  type: create
+  filter: int, enigma•bossChest•rewardShell•ElderChestOutput, 1
+  data: ElderChestOutput
+  injectData: true
+  condition: <int_tfAFK•fixture> != 1
+- prefab: Chest
+  type: create
+  filter: int, enigma•bossChest•rewardShell•BonemassChestOutput, 1
+  data: BonemassChestOutput
+  injectData: true
+  condition: <int_tfAFK•fixture> != 1
+- prefab: Chest
+  type: create
+  filter: int, enigma•bossChest•rewardShell•ModerChestOutput, 1
+  data: ModerChestOutput
+  injectData: true
+  condition: <int_tfAFK•fixture> != 1
+- prefab: Chest
+  type: create
+  filter: int, enigma•bossChest•rewardShell•YagluthChestOutput, 1
+  data: YagluthChestOutput
+  injectData: true
+  condition: <int_tfAFK•fixture> != 1
+- prefab: Chest
+  type: create
+  filter: int, enigma•bossChest•rewardShell•QueenChestOutput, 1
+  data: QueenChestOutput
+  injectData: true
+  condition: <int_tfAFK•fixture> != 1
+- prefab: Chest
+  type: create
+  filter: int, enigma•bossChest•rewardShell•FaderChestOutput, 1
+  data: FaderChestOutput
+  injectData: true
+  condition: <int_tfAFK•fixture> != 1
+- prefab: Container
+  type: poke, enigma•bossChest•tripleCompletionEffect
+  spawn:
+  - prefab: fx_ShieldCharge_5
+    rot: <randi_0_359>,<randi_0_359>,<randi_0_359>
+    triggerRules: false
+    pos: 0,0,0.8
+  - prefab: fx_ShieldCharge_5
+    rot: <randi_0_359>,<randi_0_359>,<randi_0_359>
+    triggerRules: false
+    pos: 0,0,0.8
+  - prefab: fx_ShieldCharge_5
+    rot: <randi_0_359>,<randi_0_359>,<randi_0_359>
+    triggerRules: false
+    pos: 0,0,0.8
+- prefab: Container,Player
+  type: poke, rollFireworks
+  spawn:
+  - prefab: <fireworksRoller>
+    pos: <randi_-5_5>,<randi_-5_5>,-24
+    rot: <randi_-20_20>,<randi_-20_20>,0
+    delay: 0.3
+  - prefab: <fireworksRoller>
+    pos: <randi_-5_5>,<randi_-5_5>,-24
+    rot: <randi_-20_20>,<randi_-20_20>,0
+    delay: 0
+  - prefab: <fireworksRoller>
+    pos: <randi_-5_5>,<randi_-5_5>,-21
+    rot: <randi_-20_20>,<randi_-20_20>,0
+    delay: 0.6
+  - prefab: <fireworksRoller>
+    pos: <randi_-5_5>,<randi_-5_5>,-26
+    rot: <randi_-20_20>,<randi_-20_20>,0
+    delay: 1
+  - prefab: <fireworksRoller>
+    pos: <randi_-5_5>,<randi_-5_5>,-22
+    rot: <randi_-20_20>,<randi_-20_20>,0
+    delay: 0.8
+- prefab: Player
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'')'
+  type: poke, creditBossChestEikFound
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬eikthyr
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬eikthyr_1>
+  poke:
+  - self: true
+    parameter: triggerPlayerProgressionVisualEikthyr
+    delay: 0.15
+  - pars: enigma•bossChest291•foundShout, <enigma•hud•bossTexta108c030af>
+    delay: 6
+    self: true
+  - self: true
+    pars: enigma•bossChest296•findDiscoveryBelt, <globalkey_enigma•world•id=unbound>, <cid>, <zdo>
+    delay: 1
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•bosschest, eikthyr, 1, <x>, <z>, <y>, <biome>, <realtime>, <cid>, <zdo>, <ticks>
+    delay: 0.01
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.9
+  - prefab: fx_ShieldCharge_4
+    delay: 0.9
+- prefab: piece_chest_blackmetal
+  type: poke, enigma•bossChest•giveDiscoveryBelt
+  filter: isBossChest
+  locations: Eikthyrnir,Eikthyrnir:TempleBlue,Eikthyrnir:TempleRed,Eikthyrnir:TempleGreen,Eikthyrnir:CentralMeadows
+  locationDistance: 20
+  poke:
+  - target: <par1>
+    pars: enigma•bossChest•receiveDiscoveryBelt, <zdo>, <par2>, <par3>
+- prefab: BeltStrength
+  type: create
+  filter: int, enigma•bossChest•eikBeltReward, 1
+  condition: <int_pickedUp=0> = 0
+  spawn:
+  - prefab: fx_BonusYield
+  poke:
+  - self: true
+    parameter: enigma•bossChest•beltAnnounceIfPresent
+    delay: 0.2
+  - self: true
+    parameter: enigma•bossChest•beltStillOnGround
+    delay: 1.4
+    repeat: 4
+    repeatInterval: 2
+- prefab: BeltStrength
+  type: poke, enigma•bossChest•beltStillOnGround
+  filter: int, enigma•bossChest•eikBeltReward, 1
+  condition: <int_pickedUp=0> = 0
+  clientRpc:
+  - name: RPC_DamageText
+    packaged: true
+    target: all
+    1: enum_damagetext, 0
+    2: vec, <x>,<z>,<add_<y>_0.5>
+    3: string, <enigmaText.BossChests.HaldorSBelt>
+    4: bool, false
+- prefab: BeltStrength
+  type: poke, enigma•bossChest•beltAnnounceIfPresent
+  filter: int, enigma•bossChest•eikBeltReward, 1
+  condition: <int_pickedUp=0> = 0
+  poke:
+  - target: <string_enigma•bossChest•beltRecipientZdo>
+    parameter: enigma•bossChest•announceEikthyrBelt
+- prefab: Player
+  type: poke, enigma•bossChest•announceEikthyrBelt
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.BossChests.HaldorSBeltIsBesideYouLook>
+- prefab: Player
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'')'
+  type: poke, creditBossChestEik
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬eikthyrs 1
+  exec: <enigma•earned347•captureCapabilities> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬eikthyr_<max_2_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬eikthyr=0>>> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•completedbosschest▬eikthyr_1>
+    <save_enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬eikthyrs_1>
+  poke:
+  - self: true
+    pars: triggerPlayerProgressionVisualEikthyr, reward
+    delay: <enigma•bc884•eikProgressDelay•<par1=false>>
+  - prefab: Bed,ashwood_bed,piece_bed02
+    filter: long, creator, <cid>
+    parameter: retroactiveInvincibleBeds
+    maxDistance: 20000
+    maxHeight: 2000
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•bosschest, eikthyr, 2, <x>, <z>, <y>, <biome>, <realtime>, <cid>, <zdo>, <ticks>
+    delay: 0.01
+- prefab: Bed,ashwood_bed,piece_bed02
+  type: poke, retroactiveInvincibleBeds
+  keys: enigma•worldProgress•<enigmaWorldId>•<long_creator>•hasperk▬eikthyrs 1
+  bannedFilters:
+  - int, mastercraftedUnit, 1
+  - int, invincibleBedding, 1
+  injectData: true
+  data: invincibleBedding
+- prefab: Player
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'')'
+  type: poke, creditBossChestElderFound
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬elder
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬elder_1>
+  poke:
+  - self: true
+    parameter: triggerPlayerProgressionVisualElder
+    delay: 0.15
+  - pars: enigma•bossChest291•foundShout, <enigma•hud•bossTextbe12f33fc6>
+    delay: 6
+    self: true
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•bosschest, elder, 1, <x>, <z>, <y>, <biome>, <realtime>, <cid>, <zdo>, <ticks>
+    delay: 0.01
+- prefab: Player
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'')'
+  type: poke, creditBossChestElder
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬elder 1
+  exec: <enigma•earned347•captureCapabilities> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬elder_<max_2_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬elder=0>>> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•completedbosschest▬elder_1>
+    <save_enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬elder_1>
+  poke:
+  - self: true
+    pars: triggerPlayerProgressionVisualElder, reward
+    delay: 0.15
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•bosschest, elder, 2, <x>, <z>, <y>, <biome>, <realtime>, <cid>, <zdo>, <ticks>
+    delay: 0.01
+- prefab: Player
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'')'
+  type: poke, creditBossChestBonemassFound
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬bonemass
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬bonemass_1>
+  poke:
+  - self: true
+    parameter: triggerPlayerProgressionVisualBonemass
+    delay: 0.15
+  - pars: enigma•bossChest291•foundShout, <enigma•hud•bossText4be8bd7f30>
+    delay: 6
+    self: true
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•bosschest, bonemass, 1, <x>, <z>, <y>, <biome>, <realtime>, <cid>, <zdo>, <ticks>
+    delay: 0.01
+- prefab: Player
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'')'
+  type: poke, creditBossChestBonemass
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬bonemass 1
+  exec: <enigma•earned347•captureCapabilities> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬bonemass_<max_2_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬bonemass=0>>> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•completedbosschest▬bonemass_1>
+    <save_enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬bonemass_1>
+  poke:
+  - self: true
+    parameter: enigma•earned347•firstRested
+    delay: 0.05
+  - self: true
+    pars: triggerPlayerProgressionVisualBonemass, reward
+    delay: 0.15
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•bosschest, bonemass, 2, <x>, <z>, <y>, <biome>, <realtime>, <cid>, <zdo>, <ticks>
+    delay: 0.01
+- prefab: Player
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'')'
+  type: poke, creditBossChestModerFound
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬moder
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬moder_1>
+  poke:
+  - self: true
+    parameter: triggerPlayerProgressionVisualModer
+    delay: 0.15
+  - pars: enigma•bossChest291•foundShout, <enigma•hud•bossText693179d46b>
+    delay: 6
+    self: true
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•bosschest, moder, 1, <x>, <z>, <y>, <biome>, <realtime>, <cid>, <zdo>, <ticks>
+    delay: 0.01
+- prefab: Player
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'')'
+  type: poke, creditBossChestModer
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬moder 1
+  exec: <enigma•earned347•captureCapabilities> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬moder_<max_2_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬moder=0>>> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•completedbosschest▬moder_1>
+    <save_enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬moder_1>
+  poke:
+  - self: true
+    parameter: unlockedForkingInformer
+    delay: 13
+  - self: true
+    pars: triggerPlayerProgressionVisualModer, reward
+    delay: 0.15
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•bosschest, moder, 2, <x>, <z>, <y>, <biome>, <realtime>, <cid>, <zdo>, <ticks>
+    delay: 0.01
+- prefab: Player
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'')'
+  type: poke, creditBossChestYagluthFound
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬yagluth
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬yagluth_1>
+  poke:
+  - self: true
+    parameter: triggerPlayerProgressionVisualYagluth
+    delay: 0.15
+  - pars: enigma•bossChest291•foundShout, <enigma•hud•bossText73fd5137c7>
+    delay: 6
+    self: true
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•bosschest, yagluth, 1, <x>, <z>, <y>, <biome>, <realtime>, <cid>, <zdo>, <ticks>
+    delay: 0.01
+- prefab: Player
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'')'
+  type: poke, creditBossChestYagluth
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬yagluth 1
+  exec: <enigma•earned347•captureCapabilities> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬yagluth_<max_2_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬yagluth=0>>> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•completedbosschest▬yagluth_1>
+    <save_enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬yagluth_1>
+  poke:
+  - self: true
+    pars: triggerPlayerProgressionVisualYagluth, reward
+    delay: 0.15
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•bosschest, yagluth, 2, <x>, <z>, <y>, <biome>, <realtime>, <cid>, <zdo>, <ticks>
+    delay: 0.01
+- prefab: Player
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'')'
+  type: poke, creditBossChestQueenFound
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬queen
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬queen_1>
+  poke:
+  - self: true
+    parameter: triggerPlayerProgressionVisualQueen
+    delay: 0.15
+  - pars: enigma•bossChest291•foundShout, <enigma•hud•bossText345e6c04e6>
+    delay: 6
+    self: true
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•bosschest, queen, 1, <x>, <z>, <y>, <biome>, <realtime>, <cid>, <zdo>, <ticks>
+    delay: 0.01
+- prefab: Player
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'')'
+  type: poke, creditBossChestQueen
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬queen 1
+  exec: <enigma•earned347•captureCapabilities> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬queen_<max_2_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬queen=0>>> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•completedbosschest▬queen_1>
+    <save_enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬queen_1>
+  poke:
+  - self: true
+    pars: triggerPlayerProgressionVisualQueen, reward
+    delay: 0.15
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•bosschest, queen, 2, <x>, <z>, <y>, <biome>, <realtime>, <cid>, <zdo>, <ticks>
+    delay: 0.01
+- prefab: Player
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'')'
+  type: poke, creditBossChestFaderFound
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬fader
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬fader_1>
+  spawn:
+  - prefab: lightningAOE
+    pos: 0,1,0
+    data: visualfx
+    triggerRules: false
+  - prefab: FaderDrop
+    pos: 0,1,0
+    data: int, stack, 1
+    delay: 0.6
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: triggerPlayerProgressionVisualFader
+    delay: 0.15
+  - pars: enigma•bossChest291•foundShout, <enigma•hud•bossText30f1630846>
+    delay: 6
+    self: true
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•bosschest, fader, 1, <x>, <z>, <y>, <biome>, <realtime>, <cid>, <zdo>, <ticks>
+    delay: 0.01
+- prefab: Player
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'')'
+  type: poke, creditBossChestFader
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬fader 1
+  exec: <enigma•earned347•captureCapabilities> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬fader_<max_2_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬fader=0>>> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•completedbosschest▬fader_1>
+    <save_enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬fader_1>
+  poke:
+  - self: true
+    pars: triggerPlayerProgressionVisualFader, reward
+    delay: 0.15
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•bosschest, fader, 2, <x>, <z>, <y>, <biome>, <realtime>, <cid>, <zdo>, <ticks>
+    delay: 0.01
+- prefab: Player
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<cid>'' = ''cid•<par3>''
+    AND ''w•<par2>'' = ''w•<globalkey_enigma•world•id=unbound>'' AND ''<par2>'' != ''unbound'' AND ''<par2>'' != '''' AND <int_dead> = 0)'
+  type: poke, enigma•bossChest•receiveDiscoveryBelt
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•enigma•bossChest•beltIssued 1
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•enigma•bossChest•beltIssued_1>
+  spawn:
+  - prefab: BeltStrength
+    data: uniqueHaldorsBelt
+    pos: 0,1,0.4
+    triggerRules: true
+- prefab: Player
+  type: state, resetcloth
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  locations: Eikthyrnir,Eikthyrnir:TempleBlue,Eikthyrnir:TempleRed,Eikthyrnir:TempleGreen,Eikthyrnir:CentralMeadows
+  locationDistance: 80
+  poke:
+  - prefab: Container
+    filter: int, enigma•bossChest•isEik, 1
+    bannedFilter: int, enigma•bossChest•eikCostVersion, 2
+    maxDistance: 30
+    maxHeight: 30
+    limit: 4
+    parameter: enigma•bossChest•refreshEikCost
+- prefab: Container
+  types:
+  - create
+  - poke, enigma•bossChest•refreshEikCost
+  filter: int, enigma•bossChest•isEik, 1
+  bannedFilter: int, enigma•bossChest•eikCostVersion, 2
+  data: enigma•bossChest•eikCostV2
+  injectData: true
+  condition: <int_tfAFK•fixture> != 1
+- name: enigma•bossChest•eikCostV2
+  ints:
+  - enigma•bossChest•eikCostVersion, 2
+  strings:
+  - Container.m_name, <enigmaText.Display281.BosschestofEikthyrs1BoarTrophy1.9a89e3144a5b>
+- prefab: Container
+  type: poke, enigma•bossChest•rebindGuardian
+  filter: int, enigma•eikthyrGuardian•homeSchema, 1
+  poke:
+  - prefab: Dverger
+    filterLimit: 2
+    filters:
+    - int, enigma•eikthyrGuardian, 1
+    - string, enigma•eikthyrGuardian•homeZdo, <par1>
+    maxDistance: 10000
+    maxHeight: 10000
+    limit: 1
+    parameter: enigma•bossChest•guardianHomeReplaced <zdo>
+- prefab: Dverger
+  type: poke, enigma•bossChest•guardianHomeReplaced
+  filter: int, enigma•eikthyrGuardian, 1
+  data: string, enigma•eikthyrGuardian•homeZdo, <par1>
+  injectData: true
+- prefab: Container
+  type: poke, enigma•bossChest•scheduleFireworks
+  spawn:
+  - prefab: <fireworksRoller>
+    pos: <randi_-5_5>,<randi_-5_5>,-24
+    rot: <randi_-20_20>,<randi_-20_20>,0
+    delay: 0.3
+    repeat: <par1>
+    repeatInterval: 3
+  - prefab: <fireworksRoller>
+    pos: <randi_-5_5>,<randi_-5_5>,-24
+    rot: <randi_-20_20>,<randi_-20_20>,0
+    delay: 0
+    repeat: <par1>
+    repeatInterval: 3
+  - prefab: <fireworksRoller>
+    pos: <randi_-5_5>,<randi_-5_5>,-21
+    rot: <randi_-20_20>,<randi_-20_20>,0
+    delay: 0.6
+    repeat: <par1>
+    repeatInterval: 3
+  - prefab: <fireworksRoller>
+    pos: <randi_-5_5>,<randi_-5_5>,-26
+    rot: <randi_-20_20>,<randi_-20_20>,0
+    delay: 1
+    repeat: <par1>
+    repeatInterval: 3
+  - prefab: <fireworksRoller>
+    pos: <randi_-5_5>,<randi_-5_5>,-22
+    rot: <randi_-20_20>,<randi_-20_20>,0
+    delay: 0.8
+    repeat: <par1>
+    repeatInterval: 3
+- prefab: Player
+  type: poke, enigma•bossChest291•foundShout
+  commands:
+  - s            <par1>
+
+# Discovery lookup must run after delayed chest creation, not delay a preselected empty set.
+# No recurring timer: one delayed self call plus existing local resetcloth recovery.
+- prefab: Player
+  type: poke, enigma•bossChest296•findDiscoveryBelt
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<cid>'' = ''cid•<par2>'' AND ''zdo•<zdo>'' = ''zdo•<par3>'' AND ''w•<par1>'' = ''w•<globalkey_enigma•world•id=unbound>''
+    AND ''<par1>'' != ''unbound'' AND ''<par1>'' != '''' AND <int_dead> = 0 AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬eikthyr>> >= 1'
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•enigma•bossChest•beltIssued 1
+  locations: Eikthyrnir,Eikthyrnir:TempleBlue,Eikthyrnir:TempleRed,Eikthyrnir:TempleGreen,Eikthyrnir:CentralMeadows
+  locationDistance: 30
+  poke:
+  - prefab: piece_chest_blackmetal
+    maxDistance: 16
+    maxHeight: 16
+    limit: 1
+    pars: enigma•bossChest•giveDiscoveryBelt, <zdo>, <par1>, <cid>
+    filters:
+    - int, enigma•bossChest•isEik, 1
+    - isBossChest
+- prefab: Player
+  type: state, resetcloth
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬eikthyr>> >= 1"
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•enigma•bossChest•beltIssued 1
+  locations: Eikthyrnir,Eikthyrnir:TempleBlue,Eikthyrnir:TempleRed,Eikthyrnir:TempleGreen,Eikthyrnir:CentralMeadows
+  locationDistance: 30
+  poke:
+  - self: true
+    pars: enigma•bossChest296•findDiscoveryBelt, <globalkey_enigma•world•id=unbound>, <cid>, <zdo>
+
+# Record explicit completion for legacy perk holders only on an ordinary chest
+# completion event. Never infer chest completion from victory (aggregate tier 3).
+# Replays after either route are no-ops; material output remains container-owned.
+- prefab: Player
+  type: poke, creditBossChestEik
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'')'
+  keys: enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬eikthyrs 1
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•completedbosschest▬eikthyr 1
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬eikthyr_<max_2_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬eikthyr=0>>> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•completedbosschest▬eikthyr_1>
+  poke:
+  - self: true
+    parameter: enigma•progress•refreshDisplay
+    delay: 0.15
+- prefab: Player
+  type: poke, creditBossChestElder
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'')'
+  keys: enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬elder 1
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•completedbosschest▬elder 1
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬elder_<max_2_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬elder=0>>> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•completedbosschest▬elder_1>
+  poke:
+  - self: true
+    parameter: enigma•progress•refreshDisplay
+    delay: 0.15
+- prefab: Player
+  type: poke, creditBossChestBonemass
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'')'
+  keys: enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬bonemass 1
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•completedbosschest▬bonemass 1
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬bonemass_<max_2_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬bonemass=0>>> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•completedbosschest▬bonemass_1>
+  poke:
+  - self: true
+    parameter: enigma•progress•refreshDisplay
+    delay: 0.15
+- prefab: Player
+  type: poke, creditBossChestModer
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'')'
+  keys: enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬moder 1
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•completedbosschest▬moder 1
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬moder_<max_2_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬moder=0>>> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•completedbosschest▬moder_1>
+  poke:
+  - self: true
+    parameter: enigma•progress•refreshDisplay
+    delay: 0.15
+- prefab: Player
+  type: poke, creditBossChestYagluth
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'')'
+  keys: enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬yagluth 1
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•completedbosschest▬yagluth 1
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬yagluth_<max_2_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬yagluth=0>>> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•completedbosschest▬yagluth_1>
+  poke:
+  - self: true
+    parameter: enigma•progress•refreshDisplay
+    delay: 0.15
+- prefab: Player
+  type: poke, creditBossChestQueen
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'')'
+  keys: enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬queen 1
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•completedbosschest▬queen 1
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬queen_<max_2_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬queen=0>>> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•completedbosschest▬queen_1>
+  poke:
+  - self: true
+    parameter: enigma•progress•refreshDisplay
+    delay: 0.15
+- prefab: Player
+  type: poke, creditBossChestFader
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'')'
+  keys: enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬fader 1
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•completedbosschest▬fader 1
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬fader_<max_2_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬fader=0>>> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•completedbosschest▬fader_1>
+  poke:
+  - self: true
+    parameter: enigma•progress•refreshDisplay
+    delay: 0.15
+
+# Eikthyr settlement cue: local light and embedded native sound, no reward mutation.
+- prefab: Container
+  type: poke, enigma•bc884•eikthyrSettledCue
+  condition: ('v•<load_enigma•bc884•<globalkey_enigma•world•id=unbound>•source•<string_enigma•bc884•id>•token=none>' = 'v•<par1>') AND ('v•<string_enigma•bc884•appliedToken>' = 'v•<par1>')
+    AND ('v•<load_enigma•bc884•<globalkey_enigma•world•id=unbound>•source•<string_enigma•bc884•id>•state=none>' = 'v•done') AND ('v•<load_enigma•bc884•<globalkey_enigma•world•id=unbound>•source•<string_enigma•bc884•id>•service=none>'
+    = 'v•eikthyr') AND ('v•<load_enigma•bc884•<globalkey_enigma•world•id=unbound>•source•<string_enigma•bc884•id>•branch=none>' = 'v•first') AND ('v•<load_enigma•bc884•<globalkey_enigma•world•id=unbound>•source•<string_enigma•bc884•id>•cueToken=none>'
+    != 'v•<par1>')
+  exec: <save_enigma•bc884•<globalkey_enigma•world•id=unbound>•source•<string_enigma•bc884•id>•cueToken_<par1>>
+  spawn:
+  - prefab: fx_himminafl_hit
+    pos: 0,0,0.8
+    delay: 0
+    triggerRules: false
+  - prefab: fx_himminafl_hit
+    pos: 0,0,0.8
+    delay: 0.3
+    triggerRules: false
+  - prefab: fx_himminafl_hit
+    pos: 0,0,0.8
+    delay: 0.6
+    triggerRules: false
+- prefab: Container
+  type: poke, enigma•bc884•eikthyrSettledCue
+  condition: ('v•<load_enigma•bc884•<globalkey_enigma•world•id=unbound>•source•<string_enigma•bc884•id>•token=none>' = 'v•<par1>') AND ('v•<string_enigma•bc884•appliedToken>' = 'v•<par1>')
+    AND ('v•<load_enigma•bc884•<globalkey_enigma•world•id=unbound>•source•<string_enigma•bc884•id>•state=none>' = 'v•done') AND ('v•<load_enigma•bc884•<globalkey_enigma•world•id=unbound>•source•<string_enigma•bc884•id>•service=none>'
+    = 'v•eikthyr') AND ('v•<load_enigma•bc884•<globalkey_enigma•world•id=unbound>•source•<string_enigma•bc884•id>•branch=none>' = 'v•repeat') AND ('v•<load_enigma•bc884•<globalkey_enigma•world•id=unbound>•source•<string_enigma•bc884•id>•cueToken=none>'
+    != 'v•<par1>')
+  exec: <save_enigma•bc884•<globalkey_enigma•world•id=unbound>•source•<string_enigma•bc884•id>•cueToken_<par1>>
+  spawn:
+  - prefab: fx_himminafl_hit
+    pos: 0,0,0.8
+    delay: 0
+    triggerRules: false
+
+
+- value: enigma•bc884•eikProgressDelay•false, 0.15
+- value: enigma•bc884•eikProgressDelay•true, 6.2

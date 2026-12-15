@@ -1,0 +1,228 @@
+# ╭─ Record when a workbench was created so older benches keep their existing reach.
+- prefab: piece_workbench
+  type: create
+  condition: <long_enigma•fort30bench•bornAt> = 0
+  data: long, enigma•fort30bench•bornAt, <ticks>
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•fort30bench•probe
+    delay: 0.05
+- prefab: piece_workbench
+  type: poke, enigma•fort30bench•probe
+  condition: <long_enigma•fort30bench•bornAt> > 0 AND <int_enigma•fort30bench•active> = 0
+  objects:
+  - prefab: LocationProxy
+    maxDistance: 230
+    maxHeight: 30000
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 30
+    - enigma•fort30bench•activeRootState
+    - long, enigma•fort30•createdAt, 1;<long_enigma•fort30bench•bornAt>
+  objectsLimit: 1
+  data: enigma•fort30bench•admit
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•fort30bench•clamp
+    delay: 0.05
+# ├─ Save both range settings before the first clamp near a newer fortress layout.
+- name: enigma•fort30bench•admit
+  ints:
+  - enigma•fort30bench•active, 1
+  floats:
+  - enigma•fort30bench•priorRange, <float_CraftingStation.m_rangeBuild=20>
+  - enigma•fort30bench•priorExtra, <float_CraftingStation.m_extraRangePerLevel=4>
+- prefab: piece_workbench
+  type: poke, enigma•fort30bench•probe
+  condition: <int_enigma•fort30bench•active> = 1 AND (<float_CraftingStation.m_rangeBuild=20> != 20) AND (<float_CraftingStation.m_extraRangePerLevel=4> = 0)
+  objects:
+  - prefab: LocationProxy
+    maxDistance: 230
+    maxHeight: 30000
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 30
+    - enigma•fort30bench•activeRootState
+    - long, enigma•fort30•createdAt, 1;<long_enigma•fort30bench•bornAt>
+  objectsLimit: 1
+  data: float, enigma•fort30bench•priorRange, <float_CraftingStation.m_rangeBuild=20>
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•fort30bench•clamp
+    delay: 0.05
+- prefab: piece_workbench
+  type: poke, enigma•fort30bench•probe
+  condition: <int_enigma•fort30bench•active> = 1 AND (<float_CraftingStation.m_extraRangePerLevel=4> != 0) AND (<float_CraftingStation.m_rangeBuild=20> = 20)
+  objects:
+  - prefab: LocationProxy
+    maxDistance: 230
+    maxHeight: 30000
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 30
+    - enigma•fort30bench•activeRootState
+    - long, enigma•fort30•createdAt, 1;<long_enigma•fort30bench•bornAt>
+  objectsLimit: 1
+  data: float, enigma•fort30bench•priorExtra, <float_CraftingStation.m_extraRangePerLevel=4>
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•fort30bench•clamp
+    delay: 0.05
+- prefab: piece_workbench
+  type: poke, enigma•fort30bench•probe
+  condition: <int_enigma•fort30bench•active> = 1 AND (<float_CraftingStation.m_rangeBuild=20> != 20) AND (<float_CraftingStation.m_extraRangePerLevel=4> != 0)
+  objects:
+  - prefab: LocationProxy
+    maxDistance: 230
+    maxHeight: 30000
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 30
+    - enigma•fort30bench•activeRootState
+    - long, enigma•fort30•createdAt, 1;<long_enigma•fort30bench•bornAt>
+  objectsLimit: 1
+  data: enigma•fort30bench•preserveBoth5126
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•fort30bench•clamp
+    delay: 0.05
+- name: enigma•fort30bench•preserveBoth5126
+  floats:
+  - enigma•fort30bench•priorRange, <float_CraftingStation.m_rangeBuild=20>
+  - enigma•fort30bench•priorExtra, <float_CraftingStation.m_extraRangePerLevel=4>
+- prefab: piece_workbench
+  type: poke, enigma•fort30bench•clamp
+  condition: <int_enigma•fort30bench•active> = 1 AND (<float_CraftingStation.m_rangeBuild=20> != 20 OR <float_CraftingStation.m_extraRangePerLevel=4> != 0)
+  objects:
+  - prefab: LocationProxy
+    maxDistance: 230
+    maxHeight: 30000
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 30
+    - enigma•fort30bench•activeRootState
+    - long, enigma•fort30•createdAt, 1;<long_enigma•fort30bench•bornAt>
+  objectsLimit: 1
+  data: enigma•fort30bench•clamped
+  injectData: false
+  triggerRules: false
+- name: enigma•fort30bench•clamped
+  ints:
+  - HasFields, 1
+  - HasFieldsCraftingStation, 1
+  floats:
+  - CraftingStation.m_rangeBuild, 20
+  - CraftingStation.m_extraRangePerLevel, 0
+# ╰─ Restore both saved settings once the matching fortress is gone or no longer active.
+- prefab: piece_workbench
+  type: poke, enigma•fort30bench•probe
+  bannedObjects:
+  - prefab: LocationProxy
+    maxDistance: 230
+    maxHeight: 30000
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 30
+    - enigma•fort30bench•activeRootState
+    - long, enigma•fort30•createdAt, 1;<long_enigma•fort30bench•bornAt>
+  bannedObjectsLimit: 1
+  data: enigma•fort30bench•restored
+  injectData: false
+  triggerRules: false
+  condition: <int_enigma•fort30bench•active> = 1
+- name: enigma•fort30bench•restored
+  ints:
+  - HasFields, 1
+  - HasFieldsCraftingStation, 1
+  - enigma•fort30bench•active, 0
+  floats:
+  - CraftingStation.m_rangeBuild, <float_enigma•fort30bench•priorRange=20>
+  - CraftingStation.m_extraRangePerLevel, <float_enigma•fort30bench•priorExtra=4>
+- prefab: LocationProxy
+  type: poke, enigma•skyAuto•recover
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 30
+  poke:
+  - prefab: piece_workbench
+    maxDistance: 230
+    maxHeight: 30000
+    filters:
+    - long, enigma•fort30bench•bornAt, <long_enigma•fort30•createdAt>;9223372036854775807
+    limit: 16
+    random: true
+    pars: enigma•fort30bench•probe
+- prefab: piece_workbench
+  types:
+  - poke, perkApplierStepQueen
+  - poke, perkApplierStepElder
+  condition: <long_enigma•fort30bench•bornAt> > 0
+  poke:
+  - self: true
+    pars: enigma•fort30bench•probe
+    delay: 0.1
+- prefab: Player
+  type: poke, enigmaRamOperatorPoll
+  poke:
+  - prefab: piece_workbench
+    maxDistance: 32
+    maxHeight: 30000
+    filter: int, enigma•fort30bench•active, 1
+    limit: 4
+    pars: enigma•fort30bench•probe
+- prefab: LocationProxy
+  types:
+  - poke, enigma•skyStarter•clearStep
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 30
+  - enigma•fort30bench•closingRootState
+  poke:
+  - prefab: piece_workbench
+    maxDistance: 230
+    maxHeight: 30000
+    filter: int, enigma•fort30bench•active, 1
+    limit: 32
+    pars: enigma•fort30bench•probe
+- prefab: LocationProxy
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 30
+  - enigma•fort30bench•closingRootState
+  poke:
+  - prefab: piece_workbench
+    maxDistance: 230
+    maxHeight: 30000
+    filter: int, enigma•fort30bench•active, 1
+    limit: 32
+    pars: enigma•fort30bench•probe
+  type: poke, enigma•fort30•collapseWake
+  condition: (<int_enigma•skyStarter•state> = 7 AND <int_enigma•fort30•band> >= 0 AND <int_enigma•fort30•band> <= 25) AND (<long_ewp_enigma•fort4963•benchScanAfter=0> <= <ticks> OR <long_ewp_enigma•fort4963•benchScanAfter=0> > <addlong_<ticks>_10000000>)
+  data: long, ewp_enigma•fort4963•benchScanAfter, <addlong_<ticks>_10000000>
+  injectData: true
+  triggerRules: false
+- prefab: LocationProxy
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 30
+  - enigma•fort30bench•closingRootState
+  poke:
+  - prefab: piece_workbench
+    maxDistance: 230
+    maxHeight: 30000
+    filter: int, enigma•fort30bench•active, 1
+    limit: 32
+    pars: enigma•fort30bench•probe
+  type: poke, enigma•fort30•collapseWake
+  condition: NOT (<int_enigma•skyStarter•state> = 7 AND <int_enigma•fort30•band> >= 0 AND <int_enigma•fort30•band> <= 25)
+- name: enigma•fort30bench•activeRootState
+  ints:
+  - enigma•skyStarter•state, 0,1,2,4,6
+- name: enigma•fort30bench•closingRootState
+  ints:
+  - enigma•skyStarter•state, 3,5,7,9

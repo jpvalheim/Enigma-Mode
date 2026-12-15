@@ -1,0 +1,162 @@
+# Equipment changes and due renewals are checked on resetcloth, not footsteps.
+- prefab: Player
+  types:
+  - create
+  - state, join
+  - state, resetcloth
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND (''<load_<cid>enigma•carry•journal•actor>'' != ''<zdo>'')'
+  exec: <save_<cid>enigma•carry•journal•actor_<zdo>> <save_<cid>enigma•carry•journal•generation_0> <save_<cid>enigma•carry•journal•pending_0> <save_<cid>enigma•carry•journal•pendingUntil_0> <save_<cid>enigma•carry•journal•active_0> <save_<cid>enigma•carry•journal•dueAt_0> <save_<cid>enigma•carry•journal•nextCloth_0> <save_<cid>enigma•carry•journal•probeCount_0> <save_<cid>enigma•carry•journal•helmet_<int_HelmetItem>> <save_<cid>enigma•carry•journal•chest_<int_ChestItem>> <save_<cid>enigma•carry•journal•legs_<int_LegItem>>
+  poke:
+  - self: true
+    parameter: enigma•carry•queue
+    delay: 1
+- prefab: Player
+  type: state, resetcloth
+  condition: "<realtime> >= <addlong_0_<load_<cid>enigma•carry•journal•nextCloth>> AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND ((<addlong_0_<load_<cid>enigma•carry•journal•helmet>> != <int_HelmetItem> OR <addlong_0_<load_<cid>enigma•carry•journal•chest>> != <int_ChestItem> OR <addlong_0_<load_<cid>enigma•carry•journal•legs>> != <int_LegItem> OR (<load_<cid>enigma•carry•journal•active> = 1 AND <realtime> >= <addlong_0_<load_<cid>enigma•carry•journal•dueAt>>)))"
+
+  exec: <save_<cid>enigma•carry•journal•dueAt_0> <save_<cid>enigma•carry•journal•nextCloth_<addlong_<realtime>_2>> <save_<cid>enigma•carry•journal•helmet_<int_HelmetItem>> <save_<cid>enigma•carry•journal•chest_<int_ChestItem>> <save_<cid>enigma•carry•journal•legs_<int_LegItem>>
+  poke:
+  - self: true
+    parameter: enigma•carry•queue
+    delay: 0.2
+  - self: true
+    parameter: enigma•carry•queue
+    delay: 1.5
+- prefab: Player
+  type: poke, enigma•carry•queue
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND (''<load_<cid>enigma•carry•journal•actor>'' = ''<zdo>'' AND (<load_<cid>enigma•carry•journal•pending> != 1 OR <realtime> >= <addlong_0_<load_<cid>enigma•carry•journal•pendingUntil>>))'
+  exec: <save_<cid>enigma•carry•journal•pending_1> <save_<cid>enigma•carry•journal•pendingUntil_<addlong_<realtime>_4>> <save_<cid>enigma•carry•journal•generation_<addlong_<load_<cid>enigma•carry•journal•generation>_1>> <save_<cid>enigma•carry•journal•probeCount_<addlong_<load_<cid>enigma•carry•journal•probeCount>_1>>
+  poke:
+  - self: true
+    parameter: enigma•carry•reconcile <zdo> <cid> <load_<cid>enigma•carry•journal•generation>
+    delay: 0.5
+- prefab: Player
+  type: poke, enigma•carry•reconcile
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND (''<zdo>'' = ''<par1>'' AND ''cid•<cid>'' = ''cid•<par2>'' AND ''<load_<cid>enigma•carry•journal•actor>'' = ''<zdo>'' AND <load_<cid>enigma•carry•journal•generation> = <par3> AND <load_<cid>enigma•carry•journal•pending> = 1)'
+  exec: <save_<cid>enigma•carry•journal•pending_0> <save_<cid>enigma•carry•journal•pendingUntil_0>
+  poke:
+  - self: true
+    parameter: enigma•carry•apply <par1> <par2> <par3>
+    delay: 0.05
+- prefab: Player
+  type: poke, enigma•carry•apply
+  filters:
+  - bronzeSet
+  - ironSet
+  - wolfSet
+  - paddedSet
+  - carapaceSet
+  - flametalSet
+  - deepNorthHeavySet
+  filterLimit: 1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND (''<zdo>'' = ''<par1>'' AND ''cid•<cid>'' = ''cid•<par2>'' AND ''<load_<cid>enigma•carry•journal•actor>'' = ''<zdo>'' AND <load_<cid>enigma•carry•journal•generation> = <par3> AND <load_<cid>enigma•carry•journal•pending> = 0 AND (<load_<cid>enigma•carry•journal•active> != 1 OR <realtime> >= <addlong_0_<load_<cid>enigma•carry•journal•dueAt>>))'
+  exec: <save_<cid>enigma•carry•journal•active_1> <save_<cid>enigma•carry•journal•dueAt_<addlong_<realtime>_60>>
+  objectRpc:
+  - name: RPC_AddStatusEffect
+    target: owner
+    1: hash, Potion_strength
+    2: bool, true
+    3: int, 0
+    4: float, 0
+    5: int, 0
+  poke:
+  - self: true
+    pars: enigma•carry•due4234, <zdo>, <cid>, <load_<cid>enigma•carry•journal•dueAt=0>
+    delay: 60.1
+- prefab: Player
+  type: poke, enigma•carry•apply
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND (''<zdo>'' = ''<par1>'' AND ''cid•<cid>'' = ''cid•<par2>'' AND ''<load_<cid>enigma•carry•journal•actor>'' = ''<zdo>'' AND <load_<cid>enigma•carry•journal•generation> = <par3> AND <load_<cid>enigma•carry•journal•pending> = 0 AND <load_<cid>enigma•carry•journal•active> = 1)'
+  bannedFilters:
+  - bronzeSet
+  - ironSet
+  - wolfSet
+  - paddedSet
+  - carapaceSet
+  - flametalSet
+  - deepNorthHeavySet
+  exec: <save_<cid>enigma•carry•journal•active_0> <save_<cid>enigma•carry•journal•dueAt_0>
+- prefab: fx_perfectdodge
+  types:
+  - create
+  - change, ownerZDOUserId *
+  - change, ownerZDOId *
+  separate: true
+  condition: <int_ewp_enigma•bearTrap•defenseEffectClaimed=0> = 0 AND <long_ownerZDOUserId=0> != 0 AND <long_ownerZDOId=0> > 0
+  data: int, ewp_enigma•bearTrap•defenseEffectClaimed, 1
+  injectData: true
+  triggerRules: false
+  poke:
+  - target: <long_ownerZDOUserId>:<long_ownerZDOId>
+    pars: trap_check, <long_ownerZDOUserId>:<long_ownerZDOId>
+- prefab: Player
+  type: poke, trap_check *
+  filter: bearSet
+  condition: >-
+    'actor•<par1>' = 'actor•<zdo>' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> = 0
+    AND ('actor•<pchar>' = 'actor•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>'))
+  spawn:
+  - prefab: fuling_trap
+    data: int, Trap.m_triggeredByEnemies, 1
+    pos: 0,0,0
+    delay: 0.3
+    removeDelay: 5
+    triggerRules: false
+  - prefab: vfx_catapult_load
+    pos: 0,0,0
+    delay: 0.3
+  - prefab: vfx_catapult_load
+    pos: 0,0,0
+    delay: 5.3
+- prefab: Player
+  types:
+  - create
+  - state, join
+  condition: '''<cid>'' = '''' OR ''<cid>'' = ''0'' OR ''<long_playerID>'' = ''0'''
+  poke:
+  - self: true
+    pars: enigma•carry•identityRetry, 1, <zdo>
+    delay: 1
+- prefab: Player
+  type: poke, enigma•carry•identityRetry
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<zdo>'' = ''<par2>'' AND ''<load_<cid>enigma•carry•journal•actor>'' != ''<zdo>'''
+  exec: <save_<cid>enigma•carry•journal•actor_<zdo>> <save_<cid>enigma•carry•journal•generation_0> <save_<cid>enigma•carry•journal•pending_0> <save_<cid>enigma•carry•journal•pendingUntil_0> <save_<cid>enigma•carry•journal•active_0> <save_<cid>enigma•carry•journal•dueAt_0> <save_<cid>enigma•carry•journal•nextCloth_0> <save_<cid>enigma•carry•journal•probeCount_0> <save_<cid>enigma•carry•journal•helmet_<int_HelmetItem>> <save_<cid>enigma•carry•journal•chest_<int_ChestItem>> <save_<cid>enigma•carry•journal•legs_<int_LegItem>>
+  poke:
+  - self: true
+    parameter: enigma•carry•queue
+    delay: 0.1
+- prefab: Player
+  type: poke, enigma•carry•identityRetry
+  condition: NOT ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND '<zdo>' = '<par2>' AND <par1> < 5
+  poke:
+  - self: true
+    pars: enigma•carry•identityRetry, <add_<par1>_1>, <par2>
+    delay: 2
+
+# A worn set renews through one actor-local deadline, even standing still.
+# Equipment probes can change the generation without refreshing the buff, so fence by the deadline.
+- prefab: Player
+  type: poke, enigma•carry•due4234 * * *
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND <int_dead=0> = 0 AND
+    <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND (''body•<pchar>'' = ''body•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))
+    AND ''body•<load_<cid>enigma•carry•journal•actor>'' = ''body•<zdo>'' AND <load_<cid>enigma•carry•journal•active=0> = 1 AND ''body•<par1>'' = ''body•<zdo>'' AND
+    ''cid•<par2>'' = ''cid•<cid>'' AND <par3> = <load_<cid>enigma•carry•journal•dueAt=0> AND <par3> > 0 AND <realtime> >= <par3>'
+  poke:
+  - self: true
+    pars: enigma•carry•queue
+- prefab: Player
+  type: state, join
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND <int_dead=0> = 0 AND
+    <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND (''body•<pchar>'' = ''body•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))
+    AND ''body•<load_<cid>enigma•carry•journal•actor>'' = ''body•<zdo>'' AND <load_<cid>enigma•carry•journal•active=0> = 1 AND <realtime> >= <load_<cid>enigma•carry•journal•dueAt=0>'
+  poke:
+  - self: true
+    pars: enigma•carry•rejoin4234
+    delay: 1
+- prefab: Player
+  type: poke, enigma•carry•rejoin4234
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND <int_dead=0> = 0 AND
+    <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND (''body•<pchar>'' = ''body•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))
+    AND ''body•<load_<cid>enigma•carry•journal•actor>'' = ''body•<zdo>'' AND <load_<cid>enigma•carry•journal•active=0> = 1 AND <realtime> >= <load_<cid>enigma•carry•journal•dueAt=0>'
+  poke:
+  - self: true
+    pars: enigma•carry•queue

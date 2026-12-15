@@ -1,0 +1,43 @@
+# ╭─ Joining checks nearby AI that still carry a legacy ownership mark.
+- prefab: Player
+  type: state, join
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>''
+    = ''cid•<long_playerID>'' AND <owner> != 0'
+  exec: <save_enigma•ownership291•<globalkey_enigma•world•id=unbound>•<cid>•next_<addlong_<realtime>_10>> <save_enigma•ownership291•<globalkey_enigma•world•id=unbound>•<cid>•cell_<floor_<div_<x>_16>>•<floor_<div_<z>_16>>>
+  poke:
+  - prefab: MonsterAI,AnimalAI
+    filter: int, ewp_server_owned, 1
+    bannedFilters:
+    - int, br329ExteriorSource, 1
+    - int, bossRaidSourceAccepted, 1
+    - int, enigma•fortXIV•dormant, 1
+    - int, enigma•fort5617•greataxe, 1
+    maxDistance: 100
+    maxHeight: 100
+    pars: enigma•ownership291•release
+    delay: 1
+# ├─ Movement can check a new cell without keeping a repair timer on an idle player.
+- prefab: Player
+  type: poke, enigma•observation•accepted
+  separate: true
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <long_playerID> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0) AND <realtime> >= <addlong_0_<load_enigma•ownership291•<globalkey_enigma•world•id=unbound>•<long_playerID>•next=0>> AND 'cell•<floor_<div_<x>_16>>•<floor_<div_<z>_16>>' != 'cell•<load_enigma•ownership291•<globalkey_enigma•world•id=unbound>•<long_playerID>•cell=unseen>'
+  exec: <save_enigma•ownership291•<globalkey_enigma•world•id=unbound>•<long_playerID>•next_<addlong_<realtime>_10>> <save_enigma•ownership291•<globalkey_enigma•world•id=unbound>•<long_playerID>•cell_<floor_<div_<x>_16>>•<floor_<div_<z>_16>>>
+  poke:
+  - prefab: MonsterAI,AnimalAI
+    filter: int, ewp_server_owned, 1
+    bannedFilters:
+    - int, br329ExteriorSource, 1
+    - int, bossRaidSourceAccepted, 1
+    - int, enigma•fortXIV•dormant, 1
+    - int, enigma•fort5617•greataxe, 1
+    maxDistance: 100
+    maxHeight: 100
+    pars: enigma•ownership291•release
+    delay: 1
+# ╰─ Recheck the actor before release so a queued repair cannot take a boss source out of server custody.
+- prefab: MonsterAI,AnimalAI
+  type: poke, enigma•ownership291•release
+  condition: <int_br329ExteriorSource> != 1 AND <int_bossRaidSourceAccepted> != 1 AND <int_enigma•fortXIV•dormant> != 1 AND <int_enigma•fort5617•greataxe> != 1
+  filter: int, ewp_server_owned, 1
+  owner: 0
+  triggerRules: false

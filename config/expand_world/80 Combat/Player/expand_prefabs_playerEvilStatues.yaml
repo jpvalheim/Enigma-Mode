@@ -1,0 +1,1037 @@
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: state, resetcloth
+  bannedKeys: <cid>enigma•evilStatue•discovered 1
+  objects:
+  - prefab: StatueEvil
+    maxDistance: 5
+    maxHeight: 6
+    bannedFilters:
+    - int, enigma•evilStatue•playerBuilt, 1
+    - int, ewp_es365•provisional, 1
+  exec: <save_<cid>enigma•evilStatue•discovered_1>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.PlayerEvilStatues.TheStatueSettlesYourBreathItsShape>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•evilStatue•wardClue
+  keys: <cid>enigma•evilStatue•discovered 1
+  bannedKeys: <cid>enigma•evilStatue•wardClue 1
+  exec: <save_<cid>enigma•evilStatue•wardClue_1>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.PlayerEvilStatues.TheWardEchoesTheStatueBuildTwo>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•evilStatue•firstFireClue
+  bannedKeys: <cid>enigma•evilStatue•firstFireClue 1
+  exec: <save_<cid>enigma•evilStatue•firstFireClue_1>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.PlayerEvilStatues.TheFlameBendsTowardTheWardIt>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''<par1>'' != '''' AND ''<load_<cid>es365•builtReceipt>'' != ''<par1>'''
+  type: poke, enigma•evilStatue•builtLesson
+  exec: <save_<cid>es365•builtReceipt_<par1>> <save_<cid>enigma•evilStatue•builtLesson_1>
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.PlayerEvilStatues.BuiltReceipt>
+- prefab: Player
+  condition: (('<trim_<par>>' = 'removestatue')) AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')))
+  type: say, removestatue
+  cancel: true
+  poke:
+  - prefab: StatueEvil
+    filters:
+    - int, enigma•evilStatue•playerBuilt, 1
+    - long, enigma•evilStatue•owner, <cid>
+    - int, ewp_es365•provisional, 0
+    - int, ewp_es365•retired, 0
+    limit: 1
+    maxDistance: 6
+    maxHeight: 8
+    pars: enigma•evilStatue•removeOwned, <cid>, <zdo>
+  - self: <eq_<pokecount_1=0>_0>
+    parameter: enigma•evilStatue•removeMissing2971
+- prefab: Player
+  type: poke, enigma•evilStatue•removeMissing2971
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.PlayerEvilStatues.NoPlayerBuiltEvilStatueOfYours>
+- prefab: StatueEvil
+  type: poke, enigma•evilStatue•removeOwned
+  filters:
+  - int, enigma•evilStatue•playerBuilt, 1
+  - long, enigma•evilStatue•owner, <par1>
+  triggerRules: false
+  condition: <int_ewp_es365•retired=0> = 0 AND <int_ewp_es365•provisional=0> = 0
+  objects:
+  - prefab: Player
+    maxDistance: 6
+    maxHeight: 8
+    filter: long, playerID, <par1>
+  data: es365•retired
+  injectData: true
+  poke:
+  - self: true
+    pars: es365•remove
+    delay: 0.15
+- prefab: Player
+  type: state, resetcloth
+  objects:
+  - prefab: StatueEvil
+    maxDistance: 5
+    maxHeight: 6
+    bannedFilters:
+    - int, ewp_es365•provisional, 1
+  objectRpc:
+  - name: RPC_AddStatusEffect
+    target: owner
+    '1': hash, Rested
+    '2': bool, true
+    '3': int, 0
+    '4': float, 0
+    '5': int, -1
+  condition: '<long_playerID> != 0 AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<long_playerID>''))'
+- prefab: bonfire
+  type: create
+  data: es365•fireKey
+  injectData: true
+  poke:
+  - self: true
+    pars: es365•findWard
+    delay: 0.05
+  condition: (<long_creator> != 0 AND <long_creator> != -123412)
+- prefab: bonfire
+  type: poke, es365•findWard
+  poke:
+  - prefab: guard_stone
+    maxDistance: 3
+    maxHeight: 4
+    filters:
+    - long, creator, <long_creator>
+    - bool, enabled, false
+    - int, enigma•ward•inert, 0
+    - int, enigma•paws344•ward, 0
+    - long, ewp_es365•claimUntil, 0;<realtime>
+    bannedFilter: int, ewp_es365•phase, 2;2147483647
+    limit: 1
+    pars: es365•begin, <string_ewp_es365•fireKey>, <long_creator>
+  condition: (<long_creator> != 0 AND <long_creator> != -123412)
+- prefab: guard_stone
+  type: poke, es365•begin
+  commands:
+  - setkey enigma•evilStatue•constructionStarted
+  filters:
+  - long, creator, <par2>
+  - bool, enabled, false
+  - int, enigma•ward•inert, 0
+  - int, enigma•paws344•ward, 0
+  condition: (<long_creator> != 0 AND <long_creator> != -123412) AND <int_ewp_es365•phase=0> < 2 AND <long_ewp_es365•claimUntil=0> <= <realtime>
+  bannedObjects:
+  - Container, 35, isBossChest
+  objects:
+  - prefab: bonfire
+    maxDistance: 3
+    maxHeight: 4
+    filters:
+    - long, creator, <par2>
+    - string, ewp_es365•fireKey, <par1>
+    bannedFilter: int, ewp_es365•phase, 2;2147483647
+  data: es365•claimWard
+  injectData: true
+  poke:
+  - self: true
+    pars: es365•claimPair
+    delay: 0.05
+  - self: true
+    pars: es365•abort
+    delay: 2.1
+- prefab: guard_stone
+  type: poke, es365•claimPair
+  filter: int, ewp_es365•phase, 1
+  condition: (<realtime> < <long_ewp_es365•claimUntil>) AND (<int_ewp_es365•pairRequested=0> = 0)
+  poke:
+  - prefab: bonfire
+    maxDistance: 3
+    maxHeight: 4
+    filters:
+    - long, creator, <long_creator>
+    - long, ewp_es365•claimUntil, 0;<realtime>
+    - string, ewp_es365•fireKey, <string_ewp_es365•firstKey>
+    bannedFilter: int, ewp_es365•phase, 2;2147483647
+    limit: 1
+    pars: es365•claimFire, <string_ewp_es365•token>, <long_creator>, A
+  - prefab: bonfire
+    maxDistance: 3
+    maxHeight: 4
+    filters:
+    - long, creator, <long_creator>
+    - long, ewp_es365•claimUntil, 0;<realtime>
+    bannedFilters:
+    - int, ewp_es365•phase, 2;2147483647
+    - string, ewp_es365•fireKey, <string_ewp_es365•firstKey>
+    limit: 1
+    pars: es365•claimFire, <string_ewp_es365•token>, <long_creator>, B
+  - self: true
+    pars: es365•verifyPair
+    delay: 0.2
+  data: int, ewp_es365•pairRequested, 1
+  injectData: true
+- prefab: bonfire
+  type: poke, es365•claimFire
+  filter: long, creator, <par2>
+  condition: <int_ewp_es365•phase=0> < 2 AND <long_ewp_es365•claimUntil=0> <= <realtime>
+  objects:
+  - prefab: guard_stone
+    maxDistance: 3
+    maxHeight: 4
+    filters:
+    - string, ewp_es365•token, <par1>
+    - int, ewp_es365•phase, 1
+    - long, creator, <par2>
+  bannedObjects:
+  - prefab: guard_stone
+    maxDistance: <es365•signedLocalRadius•<ne_src•_src•<string_ewp_es365•token>>>
+    maxHeight: 4
+    filters:
+    - string, ewp_es365•token, <string_ewp_es365•token>
+    - int, ewp_es365•phase, 2;2147483647
+  data: es365•claimFire
+  injectData: true
+  poke:
+  - prefab: guard_stone
+    maxDistance: 3
+    maxHeight: 4
+    limit: 1
+    filter: string, ewp_es365•token, <par1>
+    pars: es365•fireReceipt, <par1>, <par2>, <string_ewp_es365•fireKey>, <par3>
+    delay: 0.05
+- prefab: guard_stone
+  type: poke, es365•fireReceipt
+  filters:
+  - int, ewp_es365•phase, 1
+  - string, ewp_es365•token, <par1>
+  - long, creator, <par2>
+  condition: '''<par4>'' = ''A'' AND <realtime> < <long_ewp_es365•claimUntil>'
+  data: es365•receiptA
+  injectData: true
+- prefab: guard_stone
+  type: poke, es365•fireReceipt
+  filters:
+  - int, ewp_es365•phase, 1
+  - string, ewp_es365•token, <par1>
+  - long, creator, <par2>
+  condition: '''<par4>'' = ''B'' AND <realtime> < <long_ewp_es365•claimUntil>'
+  data: es365•receiptB
+  injectData: true
+- prefab: guard_stone
+  type: poke, es365•verifyPair
+  filters:
+  - int, ewp_es365•phase, 1
+  - bool, enabled, false
+  - int, enigma•ward•inert, 0
+  - int, enigma•paws344•ward, 0
+  condition: (<realtime> < <long_ewp_es365•claimUntil> AND '<string_ewp_es365•fireA>' != '' AND '<string_ewp_es365•fireB>' != '' AND '<string_ewp_es365•fireA>' != '<string_ewp_es365•fireB>') AND (<int_ewp_es365•birthIssued=0> = 0)
+  objects:
+  - prefab: bonfire
+    maxDistance: 3
+    maxHeight: 4
+    filters:
+    - long, creator, <long_creator>
+    - string, ewp_es365•token, <string_ewp_es365•token>
+    - string, ewp_es365•role, A
+    - string, ewp_es365•fireKey, <string_ewp_es365•fireA>
+  - prefab: bonfire
+    maxDistance: 3
+    maxHeight: 4
+    filters:
+    - long, creator, <long_creator>
+    - string, ewp_es365•token, <string_ewp_es365•token>
+    - string, ewp_es365•role, B
+    - string, ewp_es365•fireKey, <string_ewp_es365•fireB>
+  bannedObjects:
+  - Container, 35, isBossChest
+  spawn:
+  - prefab: StatueEvil
+    pos: 0,0,-0.5
+    rot: 180,0,0
+    data: es365•provisional
+    triggerRules: false
+  poke:
+  - self: true
+    pars: es365•birthReadback
+    delay: 0.05
+  data: int, ewp_es365•birthIssued, 1
+  injectData: true
+- prefab: guard_stone
+  type: poke, es365•birthReadback
+  filters:
+  - int, ewp_es365•phase, 1
+  - bool, enabled, false
+  - int, enigma•ward•inert, 0
+  - int, enigma•paws344•ward, 0
+  condition: <realtime> < <long_ewp_es365•claimUntil>
+  objects:
+  - prefab: bonfire
+    maxDistance: 3
+    maxHeight: 4
+    filters:
+    - long, creator, <long_creator>
+    - string, ewp_es365•token, <string_ewp_es365•token>
+    - string, ewp_es365•role, A
+    - string, ewp_es365•fireKey, <string_ewp_es365•fireA>
+  - prefab: bonfire
+    maxDistance: 3
+    maxHeight: 4
+    filters:
+    - long, creator, <long_creator>
+    - string, ewp_es365•token, <string_ewp_es365•token>
+    - string, ewp_es365•role, B
+    - string, ewp_es365•fireKey, <string_ewp_es365•fireB>
+  - prefab: StatueEvil
+    maxDistance: 1
+    maxHeight: 1
+    filters:
+    - string, ewp_es365•token, <string_ewp_es365•token>
+    - long, enigma•evilStatue•owner, <long_creator>
+  bannedObjects:
+  - Container, 35, isBossChest
+  data: es365•settlement
+  injectData: true
+  poke:
+  - self: true
+    pars: es365•settle
+    delay: 0.05
+- prefab: guard_stone
+  type: poke, es365•settle
+  filter: int, ewp_es365•phase, 2
+  separate: true
+  objects:
+  - prefab: StatueEvil
+    maxDistance: 1
+    maxHeight: 1
+    filters:
+    - string, ewp_es365•token, <string_ewp_es365•token>
+    - long, enigma•evilStatue•owner, <long_creator>
+  poke:
+  - prefab: bonfire
+    maxDistance: 3
+    maxHeight: 4
+    filters:
+    - long, creator, <long_creator>
+    - string, ewp_es365•token, <string_ewp_es365•token>
+    - string, ewp_es365•role, A
+    - string, ewp_es365•fireKey, <string_ewp_es365•fireA>
+    limit: 1
+    pars: es365•consumeFire, <string_ewp_es365•token>, <long_creator>, A
+  - prefab: bonfire
+    maxDistance: 3
+    maxHeight: 4
+    filters:
+    - long, creator, <long_creator>
+    - string, ewp_es365•token, <string_ewp_es365•token>
+    - string, ewp_es365•role, B
+    - string, ewp_es365•fireKey, <string_ewp_es365•fireB>
+    limit: 1
+    pars: es365•consumeFire, <string_ewp_es365•token>, <long_creator>, B
+- prefab: bonfire
+  type: poke, es365•consumeFire
+  filters:
+  - string, ewp_es365•token, <par1>
+  - string, ewp_es365•role, A
+  - long, creator, <par2>
+  condition: '''<par3>'' = ''A'''
+  objects:
+  - prefab: guard_stone
+    maxDistance: 3
+    maxHeight: 4
+    filters:
+    - string, ewp_es365•token, <par1>
+    - int, ewp_es365•phase, 2
+    - long, creator, <par2>
+  - prefab: StatueEvil
+    maxDistance: 4
+    maxHeight: 5
+    filters:
+    - string, ewp_es365•token, <par1>
+    - int, ewp_es365•provisional, 1
+    - long, enigma•evilStatue•owner, <par2>
+  remove: true
+  drops: false
+  triggerRules: false
+  spawn:
+  - prefab: vfx_Place_raise
+    triggerRules: false
+- prefab: guard_stone
+  type: poke, es365•settledReadback
+  filter: int, ewp_es365•phase, 2
+  separate: true
+  bannedObjects:
+  - prefab: bonfire
+    maxDistance: 3
+    maxHeight: 4
+    filters:
+    - long, creator, <long_creator>
+    - string, ewp_es365•token, <string_ewp_es365•token>
+    - string, ewp_es365•role, A
+    - string, ewp_es365•fireKey, <string_ewp_es365•fireA>
+  data: es365•paidA
+  injectData: true
+- prefab: bonfire
+  type: poke, es365•consumeFire
+  filters:
+  - string, ewp_es365•token, <par1>
+  - string, ewp_es365•role, B
+  - long, creator, <par2>
+  condition: '''<par3>'' = ''B'''
+  objects:
+  - prefab: guard_stone
+    maxDistance: 3
+    maxHeight: 4
+    filters:
+    - string, ewp_es365•token, <par1>
+    - int, ewp_es365•phase, 2
+    - long, creator, <par2>
+  - prefab: StatueEvil
+    maxDistance: 4
+    maxHeight: 5
+    filters:
+    - string, ewp_es365•token, <par1>
+    - int, ewp_es365•provisional, 1
+    - long, enigma•evilStatue•owner, <par2>
+  remove: true
+  drops: false
+  triggerRules: false
+  spawn:
+  - prefab: vfx_Place_raise
+    triggerRules: false
+- prefab: guard_stone
+  type: poke, es365•settledReadback
+  filter: int, ewp_es365•phase, 2
+  separate: true
+  bannedObjects:
+  - prefab: bonfire
+    maxDistance: 3
+    maxHeight: 4
+    filters:
+    - long, creator, <long_creator>
+    - string, ewp_es365•token, <string_ewp_es365•token>
+    - string, ewp_es365•role, B
+    - string, ewp_es365•fireKey, <string_ewp_es365•fireB>
+  data: es365•paidB
+  injectData: true
+- prefab: guard_stone
+  type: poke, es365•settle
+  filter: int, ewp_es365•phase, 2
+  separate: true
+  poke:
+  - self: true
+    pars: es365•settledReadback
+    delay: 0.05
+  - self: true
+    pars: es365•publish
+    delay: 0.1
+- prefab: guard_stone
+  type: poke, es365•publish
+  filters:
+  - int, ewp_es365•phase, 2
+  - int, ewp_es365•paidA, 1
+  - int, ewp_es365•paidB, 1
+  objects:
+  - prefab: StatueEvil
+    maxDistance: 1
+    maxHeight: 1
+    filters:
+    - string, ewp_es365•token, <string_ewp_es365•token>
+    - long, enigma•evilStatue•owner, <long_creator>
+  data: es365•paidWard
+  injectData: true
+  poke:
+  - prefab: StatueEvil
+    maxDistance: 1
+    maxHeight: 1
+    filters:
+    - string, ewp_es365•token, <string_ewp_es365•token>
+    - long, enigma•evilStatue•owner, <long_creator>
+    limit: 1
+    pars: es365•publishStatue, <string_ewp_es365•token>, <long_creator>
+    delay: 0.05
+  - self: true
+    pars: es365•finish
+    delay: 0.15
+- prefab: StatueEvil
+  type: poke, es365•publishStatue
+  filters:
+  - int, ewp_es365•provisional, 1
+  - string, ewp_es365•token, <par1>
+  - long, enigma•evilStatue•owner, <par2>
+  objects:
+  - prefab: guard_stone
+    maxDistance: 1
+    maxHeight: 1
+    filters:
+    - int, ewp_es365•phase, 3
+    - string, ewp_es365•token, <par1>
+    - long, creator, <par2>
+  data: es365•published
+  injectData: true
+  poke:
+  - self: true
+    pars: es365•enroll
+    delay: 0.05
+  - prefab: Player
+    maxDistance: 30
+    maxHeight: 30
+    limit: 1
+    filter: long, playerID, <par2>
+    pars: enigma•evilStatue•builtLesson, <par1>
+    delay: 0.05
+  spawn:
+  - prefab: fx_Fader_CorpseExplosion
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    triggerRules: false
+  - prefab: sfx_fader_bell
+    triggerRules: false
+- prefab: guard_stone
+  type: poke, es365•finish
+  filter: int, ewp_es365•phase, 3
+  objects:
+  - prefab: StatueEvil
+    maxDistance: 1
+    maxHeight: 1
+    filters:
+    - string, ewp_es365•token, <string_ewp_es365•token>
+    - long, enigma•evilStatue•owner, <long_creator>
+    - int, ewp_es365•provisional, 0
+  remove: true
+  drops: false
+  triggerRules: false
+- prefab: guard_stone
+  type: poke, es365•abort
+  filter: int, ewp_es365•phase, 1
+  condition: <realtime> >= <long_ewp_es365•claimUntil>
+  poke:
+  - prefab: StatueEvil
+    maxDistance: 1
+    maxHeight: 1
+    filters:
+    - string, ewp_es365•token, <string_ewp_es365•token>
+    - long, enigma•evilStatue•owner, <long_creator>
+    limit: 1
+    parameter: es365•abortStatue
+  data: es365•aborted
+  injectData: true
+- prefab: StatueEvil
+  type: poke, es365•abortStatue
+  filter: int, ewp_es365•provisional, 1
+  remove: true
+  drops: false
+  triggerRules: false
+- prefab: Player
+  type: poke, enigma•observation•accepted
+  globalKeys: enigma•evilStatue•constructionStarted
+  separate: true
+  poke:
+  - prefab: guard_stone
+    maxDistance: 45
+    maxHeight: 35
+    limit: 100
+    filter: int, ewp_es365•phase, 1;3
+    parameter: es365•recover
+- prefab: guard_stone
+  type: poke, es365•recover
+  filter: int, ewp_es365•phase, 1
+  poke:
+  - self: true
+    pars: es365•abort
+    delay: 0.05
+- prefab: guard_stone
+  type: poke, es365•recover
+  filter: int, ewp_es365•phase, 2
+  poke:
+  - self: true
+    pars: es365•settle
+    delay: 0.05
+- prefab: guard_stone
+  type: poke, es365•recover
+  filter: int, ewp_es365•phase, 3
+  poke:
+  - prefab: StatueEvil
+    maxDistance: 1
+    maxHeight: 1
+    limit: 1
+    filters:
+    - string, ewp_es365•token, <string_ewp_es365•token>
+    - long, enigma•evilStatue•owner, <long_creator>
+    pars: es365•publishStatue, <string_ewp_es365•token>, <long_creator>
+  - self: true
+    parameter: es365•finish
+    delay: 0.1
+- prefab: guard_stone
+  type: poke, es365•settle
+  filter: int, ewp_es365•phase, 2
+  bannedObjects:
+  - prefab: StatueEvil
+    maxDistance: 1
+    maxHeight: 1
+    filters:
+    - string, ewp_es365•token, <string_ewp_es365•token>
+    - long, enigma•evilStatue•owner, <long_creator>
+  spawn:
+  - prefab: StatueEvil
+    pos: 0,0,-0.5
+    rot: 180,0,0
+    data: es365•provisional
+    triggerRules: false
+  poke:
+  - self: true
+    pars: es365•settle
+    delay: 0.05
+  condition: <int_ewp_es365•outputRebuilt=0> = 0
+  data: int, ewp_es365•outputRebuilt, 1
+  injectData: true
+- prefab: StatueEvil
+  type: create
+  bannedFilter: int, ewp_es365•provisional, 1
+  separate: true
+  poke:
+  - self: true
+    pars: es365•enroll
+    delay: 0.05
+- prefab: StatueEvil
+  type: poke, es365•enroll
+  condition: <int_ewp_es365•provisional=0> = 0 AND <int_ewp_es365•retired=0> = 0
+  data: es365•identity
+  injectData: true
+  poke:
+  - self: true
+    pars: es365•receiver
+    delay: 0.05
+- prefab: StatueEvil
+  type: poke, es365•receiver
+  filter: int, ewp_es365•enrolled, 1
+  condition: <int_ewp_es365•retired=0> = 0 AND <int_ewp_es365•provisional=0> = 0
+  bannedObjects:
+  - prefab: bar_iron_stack
+    maxDistance: <es365•signedLocalRadius•<ne_src•_src•<string_ewp_es365•identity>>>
+    maxHeight: 6
+    filters:
+    - int, ewp_es365•receiver, 1
+    - string, ewp_es365•identity, <string_ewp_es365•identity>
+  spawn:
+  - prefab: bar_iron_stack
+    pos: 0,0,0.4
+    data: es365•receiver
+    triggerRules: false
+    owner: server
+- prefab: bar_iron_stack
+  type: clientstate, damage
+  filter: int, ewp_es365•receiver, 1
+  cancel: true
+  poke:
+  - prefab: StatueEvil
+    maxDistance: 3
+    maxHeight: 6
+    limit: 1
+    filters:
+    - string, ewp_es365•identity, <string_ewp_es365•identity>
+    - int, ewp_es365•provisional, 0
+    - int, ewp_es365•retired, 0
+    parameter: es365•acceptStrike
+- prefab: bar_iron_stack
+  type: clientstate, remove
+  filter: int, ewp_es365•receiver, 1
+  cancel: true
+- prefab: Player
+  type: state, join
+  separate: true
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))'
+  bannedGlobalKeys: enigma•evilStatue•census
+  commands:
+  - setkey enigma•evilStatue•census
+  poke:
+  - prefab: StatueEvil
+    maxDistance: 50000
+    maxHeight: 20000
+    limit: 1000
+    bannedFilter: int, ewp_es365•provisional, 1
+    parameter: es365•enroll
+  - prefab: bar_iron_stack
+    maxDistance: 50000
+    maxHeight: 20000
+    limit: 1000
+    filter: int, ewp_es365•receiver, 1
+    parameter: es365•auditPart
+    delay: 1
+- prefab: Player
+  type: create
+  separate: true
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''<pid>'' = ''Server'''
+  bannedGlobalKeys: enigma•evilStatue•census
+  commands:
+  - setkey enigma•evilStatue•census
+  poke:
+  - prefab: StatueEvil
+    maxDistance: 50000
+    maxHeight: 20000
+    limit: 1000
+    bannedFilter: int, ewp_es365•provisional, 1
+    parameter: es365•enroll
+  - prefab: bar_iron_stack
+    maxDistance: 50000
+    maxHeight: 20000
+    limit: 1000
+    filter: int, ewp_es365•receiver, 1
+    parameter: es365•auditPart
+    delay: 1
+- prefab: StatueEvil
+  type: poke, es365•acceptStrike
+  condition: <int_ewp_es365•provisional=0> = 0 AND <int_ewp_es365•retired=0> = 0 AND <realtime> >= <long_ewp_es365•readyAt=0>
+  data: es365•activated
+  injectData: true
+  spawn:
+  - prefab: fx_Fader_Roar
+    triggerRules: false
+  - prefab: sfx_fader_bell
+    triggerRules: false
+  poke:
+  - self: true
+    pars: es365•chooseRecipient, <addlong_<long_ewp_es365•activation>_1>
+    delay: 0.05
+- prefab: StatueEvil
+  type: poke, es365•chooseRecipient
+  condition: (<int_ewp_es365•retired=0> = 0) AND (<long_ewp_es365•activation> = <par1>)
+  poke:
+  - prefab: Player
+    maxDistance: 100
+    limit: 1
+    filters:
+    - int, dead, 0
+    - long, ewp_enigma•online•seenUntil, <realtime>;9223372036854775807
+    pars: es365•captureRecipient, <zdo>, <long_ewp_es365•activation>, <string_ewp_es365•identity>
+    bannedFilters:
+    - long, playerID, 0
+- prefab: Player
+  type: poke, es365•captureRecipient
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>'''
+  poke:
+  - target: <par1>
+    pars: es365•bindRecipient, <par2>, <zdo>, <cid>, <par3>
+- prefab: StatueEvil
+  type: poke, es365•bindRecipient
+  condition: <int_ewp_es365•retired=0> = 0 AND <long_ewp_es365•activation> = <par1> AND '<string_ewp_es365•identity>' = '<par4>' AND '<string_ewp_es365•recipient>' = ''
+  data: es365•recipient
+  injectData: true
+  poke:
+  - self: true
+    pars: es365•pulse, <par1>, 0
+    delay: 0.05
+  - self: true
+    pars: es365•pulse, <par1>, 1
+    delay: 10
+  - self: true
+    pars: es365•pulse, <par1>, 2
+    delay: 20
+  - self: true
+    pars: es365•pulse, <par1>, 3
+    delay: 30
+# Preserve a finite pulse that wakes before its UTC window during accelerated game time.
+- prefab: StatueEvil
+  type: poke, es365•pulse
+  condition: <int_ewp_es365•retired=0> = 0 AND <long_ewp_es365•activation> = <par1> AND <par2> >= 0 AND <par2> <= 3 AND <int_ewp_es365•lastPulse=-1> < <par2> AND <realtime> < <addlong_<long_ewp_es365•startedAt>_<mullong_<par2>_10>>
+  poke:
+  - self: true
+    pars: es365•pulse, <par1>, <par2>
+    delay: <max_1_<sublong_<addlong_<long_ewp_es365•startedAt>_<mullong_<par2>_10>>_<realtime>>>
+- prefab: StatueEvil
+  type: poke, es365•pulse
+  condition: <int_ewp_es365•retired=0> = 0 AND <long_ewp_es365•activation> = <par1> AND <par2> = 0 AND <int_ewp_es365•lastPulse=-1> < 0 AND <realtime> >= <long_ewp_es365•startedAt> AND <realtime> < <addlong_<long_ewp_es365•startedAt>_3>
+  poke:
+  - target: <string_ewp_es365•recipient>
+    pars: es365•pulseCheck, <zdo>, <par1>, 0, <long_ewp_es365•recipientCID>, <string_ewp_es365•identity>
+- prefab: StatueEvil
+  type: poke, es365•pulse
+  condition: <int_ewp_es365•retired=0> = 0 AND <long_ewp_es365•activation> = <par1> AND <par2> = 1 AND <int_ewp_es365•lastPulse=-1> < 1 AND <realtime> >= <addlong_<long_ewp_es365•startedAt>_10> AND <realtime> < <addlong_<long_ewp_es365•startedAt>_13>
+  poke:
+  - target: <string_ewp_es365•recipient>
+    pars: es365•pulseCheck, <zdo>, <par1>, 1, <long_ewp_es365•recipientCID>, <string_ewp_es365•identity>
+- prefab: StatueEvil
+  type: poke, es365•pulse
+  condition: <int_ewp_es365•retired=0> = 0 AND <long_ewp_es365•activation> = <par1> AND <par2> = 2 AND <int_ewp_es365•lastPulse=-1> < 2 AND <realtime> >= <addlong_<long_ewp_es365•startedAt>_20> AND <realtime> < <addlong_<long_ewp_es365•startedAt>_23>
+  poke:
+  - target: <string_ewp_es365•recipient>
+    pars: es365•pulseCheck, <zdo>, <par1>, 2, <long_ewp_es365•recipientCID>, <string_ewp_es365•identity>
+- prefab: StatueEvil
+  type: poke, es365•pulse
+  condition: <int_ewp_es365•retired=0> = 0 AND <long_ewp_es365•activation> = <par1> AND <par2> = 3 AND <int_ewp_es365•lastPulse=-1> < 3 AND <realtime> >= <addlong_<long_ewp_es365•startedAt>_30> AND <realtime> < <addlong_<long_ewp_es365•startedAt>_33>
+  poke:
+  - target: <string_ewp_es365•recipient>
+    pars: es365•pulseCheck, <zdo>, <par1>, 3, <long_ewp_es365•recipientCID>, <string_ewp_es365•identity>
+- prefab: Player
+  type: poke, es365•pulseCheck
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''cid•<cid>'' = ''cid•<par4>'' AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>'''
+  poke:
+  - target: <par1>
+    pars: es365•pulseReserve, <par2>, <par3>, <zdo>, <cid>, <par5>
+- prefab: StatueEvil
+  type: poke, es365•pulseReserve
+  condition: <int_ewp_es365•retired=0> = 0 AND <long_ewp_es365•activation> = <par1> AND <int_ewp_es365•lastPulse=-1> < <par2> AND '<string_ewp_es365•recipient>' = '<par3>' AND 'cid•<long_ewp_es365•recipientCID>' = 'cid•<par4>' AND '<string_ewp_es365•identity>' = '<par5>'
+  data: es365•pulseReserved
+  injectData: true
+  poke:
+  - self: true
+    pars: es365•pulseEmit, <par1>, <par2>
+    delay: 0.05
+- prefab: StatueEvil
+  type: poke, es365•pulseEmit
+  condition: <int_ewp_es365•retired=0> = 0 AND <long_ewp_es365•activation> = <par1> AND <int_ewp_es365•lastPulse> = <par2> AND <int_ewp_es365•issued=-1> < <par2>
+  poke:
+  - target: <string_ewp_es365•recipient>
+    pars: es365•noise, <long_ewp_es365•recipientCID>, <zdo>, <par1>, <par2>
+  data: es365•pulseIssued
+  injectData: true
+- prefab: Player
+  type: poke, es365•noise
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''cid•<cid>'' = ''cid•<par1>'' AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>'''
+  objectRpc:
+  - name: RPC_AddNoise
+    target: owner
+    '1': float, 189
+  poke:
+  - target: <par2>
+    pars: es365•pulseCue, <par3>, <par4>
+- prefab: StatueEvil
+  type: poke, es365•remove
+  filter: int, ewp_es365•retired, 1
+  poke:
+  - prefab: bar_iron_stack
+    maxDistance: <es365•signedLocalRadius•<ne_src•_src•<string_ewp_es365•identity>>>
+    maxHeight: 6
+    filters:
+    - int, ewp_es365•receiver, 1
+    - string, ewp_es365•identity, <string_ewp_es365•identity>
+    parameter: es365•removePart
+  spawn:
+  - prefab: fx_Fader_CorpseExplosion
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    triggerRules: false
+  remove: true
+  drops: false
+  triggerRules: false
+- prefab: StatueEvil
+  type: destroy
+  separate: true
+  poke:
+  - prefab: bar_iron_stack
+    maxDistance: <es365•signedLocalRadius•<ne_src•_src•<string_ewp_es365•identity>>>
+    maxHeight: 6
+    filters:
+    - int, ewp_es365•receiver, 1
+    - string, ewp_es365•identity, <string_ewp_es365•identity>
+    parameter: es365•removePart
+- prefab: bar_iron_stack
+  type: poke, es365•removePart
+  filter: int, ewp_es365•receiver, 1
+  remove: true
+  drops: false
+  triggerRules: false
+- prefab: guard_stone
+  type: create
+  separate: true
+  poke:
+  - self: true
+    pars: es365•wardSurvived
+    delay: 2
+  condition: (<long_creator> != 0 AND <long_creator> != -123412)
+- prefab: guard_stone
+  type: poke, es365•wardSurvived
+  poke:
+  - prefab: Player
+    maxDistance: 30
+    maxHeight: 30
+    limit: 1
+    filter: long, playerID, <long_creator>
+    parameter: enigma•evilStatue•wardClue
+  condition: (<long_creator> != 0 AND <long_creator> != -123412)
+- name: es365•fireKey
+  strings:
+  - ewp_es365•fireKey, <string_ewp_es365•fireKey=<zdo>>
+- name: es365•claimWard
+  persistent: true
+  ints:
+  - ewp_es365•phase, 1
+  - enigma•evilStatue•transforming, 0
+  - ewp_es365•pairRequested, 0
+  - ewp_es365•birthIssued, 0
+  longs:
+  - ewp_es365•claimUntil, <addlong_<realtime>_2>
+  strings:
+  - ewp_es365•token, <zdo>•<ticks>
+  - ewp_es365•firstKey, <par1>
+  - ewp_es365•fireA,
+  - ewp_es365•fireB,
+- name: es365•claimFire
+  persistent: true
+  ints:
+  - ewp_es365•phase, 1
+  longs:
+  - ewp_es365•claimUntil, <addlong_<realtime>_2>
+  strings:
+  - ewp_es365•token, <par1>
+  - ewp_es365•role, <par3>
+- name: es365•receiptA
+  strings:
+  - ewp_es365•fireA, <par3>
+- name: es365•receiptB
+  strings:
+  - ewp_es365•fireB, <par3>
+- name: es365•provisional
+  persistent: true
+  ints:
+  - ewp_es365•provisional, 1
+  - enigma•evilStatue•playerBuilt, 1
+  longs:
+  - enigma•evilStatue•owner, <long_creator>
+  strings:
+  - ewp_es365•token, <string_ewp_es365•token>
+  - ewp_es365•identity, <string_ewp_es365•token>
+- name: es365•settlement
+  ints:
+  - ewp_es365•phase, 2
+- name: es365•paidA
+  ints:
+  - ewp_es365•paidA, 1
+- name: es365•paidB
+  ints:
+  - ewp_es365•paidB, 1
+- name: es365•paidWard
+  ints:
+  - ewp_es365•phase, 3
+- name: es365•published
+  ints:
+  - ewp_es365•provisional, 0
+- name: es365•aborted
+  ints:
+  - ewp_es365•phase, 0
+  - enigma•evilStatue•transforming, 0
+  longs:
+  - ewp_es365•claimUntil, 0
+  strings:
+  - ewp_es365•token,
+- name: es365•identity
+  persistent: true
+  ints:
+  - ewp_es365•enrolled, 1
+  strings:
+  - ewp_es365•identity, <string_ewp_es365•identity=<zdo>>
+- name: es365•receiver
+  persistent: true
+  ints:
+  - ewp_es365•receiver, 1
+  - enigma•resources•noBonus, 1
+  - HasFields, 1
+  - HasFieldsWearNTear, 1
+  strings:
+  - ewp_es365•identity, <string_ewp_es365•identity>
+  floats:
+  - health, 1000000
+  - WearNTear.m_health, 1000000
+  bools:
+  - WearNTear.m_noSupportWear, true
+  - WearNTear.m_noRoofWear, true
+  - ZSyncTransform.m_syncScale, true
+  vecs:
+  - scale, <enigma•es4020•statueScale>
+- name: es365•activated
+  longs:
+  - ewp_es365•readyAt, <addlong_<realtime>_31>
+  - ewp_es365•startedAt, <realtime>
+  - ewp_es365•activation, <addlong_<long_ewp_es365•activation>_1>
+  ints:
+  - ewp_es365•lastPulse, -1
+  - ewp_es365•issued, -1
+  strings:
+  - ewp_es365•recipient,
+- name: es365•recipient
+  strings:
+  - ewp_es365•recipient, <par2>
+  longs:
+  - ewp_es365•recipientCID, <par3>
+- name: es365•pulseReserved
+  ints:
+  - ewp_es365•lastPulse, <par2>
+- name: es365•retired
+  ints:
+  - ewp_es365•retired, 1
+- name: es365•pulseIssued
+  ints:
+  - ewp_es365•issued, <par2>
+- prefab: StatueEvil
+  type: poke, es365•pulseCue
+  condition: <int_ewp_es365•retired=0> = 0 AND <long_ewp_es365•activation> = <par1> AND <int_ewp_es365•lastPulse> = <par2> AND <par2> > 0
+  spawn:
+  - prefab: fx_Fader_Roar
+    triggerRules: false
+  - prefab: sfx_fader_bell
+    triggerRules: false
+- prefab: guard_stone
+  type: poke, es365•verifyPair
+  filter: int, ewp_es365•phase, 1
+  condition: '''<string_ewp_es365•fireA>'' != '''' AND ''<string_ewp_es365•fireB>'' = '''' AND <realtime> < <long_ewp_es365•claimUntil>'
+  bannedObjects:
+  - prefab: Container
+    maxDistance: 35
+    filter: isBossChest
+  spawn:
+  - prefab: fx_Fader_Roar
+    triggerRules: false
+  - prefab: sfx_fader_bell
+    triggerRules: false
+  poke:
+  - prefab: Player
+    maxDistance: 30
+    maxHeight: 30
+    limit: 1
+    filter: long, playerID, <long_creator>
+    parameter: enigma•evilStatue•firstFireClue
+- prefab: bar_iron_stack
+  type: poke, es365•auditPart
+  filter: int, ewp_es365•receiver, 1
+  bannedObjects:
+  - prefab: StatueEvil
+    maxDistance: 3
+    maxHeight: 6
+    filter: string, ewp_es365•identity, <string_ewp_es365•identity>
+  remove: true
+  drops: false
+  triggerRules: false
+- value: es365•signedLocalRadius•true, 3
+- value: es365•signedLocalRadius•false, -64

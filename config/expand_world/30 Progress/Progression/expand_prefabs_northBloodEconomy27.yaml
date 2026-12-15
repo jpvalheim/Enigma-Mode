@@ -1,0 +1,38 @@
+# Hateful Blood is paid once for a destroyed fortress heart, with bonuses for recorded miniboss defeats.
+- name: enigma•north27•coreBlood
+  ints:
+  - stack, <add_10_<add_<mul_4_<min_1_<max_0_<load_enigma•fort30blood•defeated•<globalkey_enigma•world•id=unbound>•<string_enigma•blackIce•run>•gammelfather=0>>>>_<mul_6_<min_1_<max_0_<load_enigma•fort30blood•defeated•<globalkey_enigma•world•id=unbound>•<string_enigma•blackIce•run>•matriarch=0>>>>>>
+  strings:
+  - enigma•north27•bloodCore, <zdo>
+  - enigma•fort30•bloodRun, <string_enigma•blackIce•run>
+# ◆ Allow marked fortress blood and picked-up redrops. This also blocks the core’s extra native drop.
+- prefab: HatefulBlood
+  type: create
+  separate: true
+  bannedFilter: playerPickedUp
+  condition: '''<string_enigma•north27•bloodCore>'' = '''' AND ''<string_enigma•fort29•bloodBoss>'' = '''''
+  remove: true
+  triggerRules: false
+# ◆ Use the heart’s destruction receipt because the final health update can arrive late.
+# │ The payout is claimed before items appear so a repeated receipt cannot pay twice.
+- prefab: BlackIce_Core
+  type: destroy
+  separate: true
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, tfAFK•fixture, 1
+  - int, enigma•publicShip•original, 1
+  - int, enigma•publicShip•slotLedger, 1
+  spawn:
+  - prefab: HatefulBlood
+    data: enigma•north27•coreBlood
+    triggerRules: false
+    condition: (<int_enigma•fort30named•version=0> != 1 OR <int_enigma•blackIce•heart=0> != 1 OR '<globalkey_enigma•world•id=unbound>' = 'unbound' OR '<globalkey_enigma•world•id=unbound>' = '' OR '<string_enigma•blackIce•run>' = '0:0' OR '<string_enigma•skyStarter•liftRun>' = '' OR '<string_enigma•skyStarter•liftRun>' = '0:0')
+  condition: '''<string_enigma•blackIce•run>'' != '''' AND <load_enigma•fort29•corePaid•<string_enigma•blackIce•run>=0> = 0'
+  exec: <save_enigma•fort29•corePaid•<string_enigma•blackIce•run>_1>
+  poke:
+  - self: true
+    pars: enigma•fort30named•settle, <string_enigma•blackIce•run>, <string_enigma•skyStarter•liftRun>

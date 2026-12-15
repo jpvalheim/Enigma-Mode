@@ -1,0 +1,139 @@
+- prefab: Player
+  separate: true
+  types:
+  - state, join
+  - state, respawn
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<pid>'' != '''' AND <owner> != 0'
+  exec: <save_<cid>enigma•online•actor_<zdo>> <save_enigma•online361•audienceUntil•<globalkey_enigma•world•id=unbound>_<addlong_<realtime>_90>>
+  # Reserve returns with private data committed before the next heartbeat is published.
+  poke:
+  - self: true
+    pars: enigma•online361•reserve
+  - self: true
+    pars: enigma•online•heartbeat, <zdo>, <cid>, <long_ewp_enigma•online361•generation>
+    delay: 30
+  - self: true
+    pars: pocket•rebindPendingTrip
+    delay: 3.2
+- prefab: Player
+  separate: true
+  type: state, resetcloth
+  condition: (<long_ewp_enigma•online•seenUntil> <= <addlong_<realtime>_75>) AND <long_playerID> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND
+    ('<pid>' != '') AND (<owner> != 0) AND ('<load_<long_playerID>enigma•online•actor>' = '<zdo>')
+  exec: <save_enigma•online361•audienceUntil•<globalkey_enigma•world•id=unbound>_<addlong_<realtime>_90>>
+  data: enigma•online361•seenClock4767
+  injectData: true
+  # Presence refresh alone cannot keep a lost heartbeat alive. Re-enter the same lease.
+  poke:
+  - self: <eq_<gt_<long_ewp_enigma•online361•generation>_0>•<ge_<sublong_<ticks>_<long_ewp_enigma•online361•due>>_600000000>_true•true>
+    pars: enigma•online•heartbeat, <zdo>, <long_playerID>, <long_ewp_enigma•online361•generation>
+    delay: 0.001
+- prefab: Player
+  separate: true
+  type: state, leave
+  condition: '''<load_<long_playerID>enigma•online•actor>'' = ''<zdo>'''
+  exec: <clear_<long_playerID>enigma•online•actor>
+  data: long, ewp_enigma•online•seenUntil, 0
+  injectData: true
+# One continuing heartbeat per live body. Join/respawn supersedes the old generation;
+# delivery consumes it through reserve before publishing the successor. Duplicate,
+# early and old callbacks do no writes and publish nothing. Legacy callbacks may
+# bootstrap once only if this body's new generation is still zero. No polling added.
+# One accepted cycle per 30s: receiver + one local helper, with no area selector.
+- prefab: Player
+  type: poke, enigma•online•heartbeat
+  condition: >-
+    '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<pid>' != '' AND <owner> != 0 AND '<par1>' = '<zdo>' AND 'cid•<par2>' = 'cid•<cid>' AND '<load_<cid>enigma•online•actor>' = '<zdo>' AND ((<par3=0> > 0 AND 'lease•<par3>' = 'lease•<long_ewp_enigma•online361•generation>' AND <sublong_<ticks>_<long_ewp_enigma•online361•due>> >= 0) OR ('<par3>' = '' AND
+    <long_ewp_enigma•online361•generation> = 0))
+  exec: <save_enigma•online361•audienceUntil•<globalkey_enigma•world•id=unbound>_<addlong_<realtime>_90>>
+  poke:
+  - self: true
+    pars: enigma•online361•reserve
+  - self: true
+    pars: enigma•online•heartbeat, <zdo>, <cid>, <long_ewp_enigma•online361•generation>
+    delay: 30
+  - self: <le_<sublong_<load_enigma•online361•workAfter•<globalkey_enigma•world•id=unbound>•<cid>=0>_<realtime>>_1>
+    pars: enigma•online361•minuteWork
+    delay: 0.000001
+- prefab: Player
+  type: poke, enigma•online361•reserve
+  condition: >-
+    '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<pid>' != '' AND <owner> != 0 AND 'actor•<load_<cid>enigma•online•actor>' = 'actor•<zdo>'
+  data: enigma•online361•reserved
+  injectData: true
+- name: enigma•online361•reserved
+  longs:
+  - ewp_enigma•online•seenUntil, <addlong_<realtime>_90>
+  - ewp_enigma•online361•generation, <addlong_<long_ewp_enigma•online361•generation>_1>
+  - ewp_enigma•online361•due, <addlong_<ticks>_300000000>
+
+# Local hosts/SP have no remote peer, so public EWP emits create but no join/respawn.
+# Native Game.SpawnPlayer sets the local Player and character ID before EWP's
+# deferred LateUpdate create. Existing player input repairs an expired/lost lease.
+# Admission is Player-only and checks native character identity; no receiver gate
+# or account key is relaxed. Repeated create/step/resetcloth do nothing while the
+# current receipt and lease are healthy. Use the one existing fenced heartbeat.
+- prefab: Player
+  types:
+  - create
+  - state, step
+  - state, resetcloth
+  separate: true
+  condition: ('<pid>' = 'Server') AND ('<cid>' != '') AND ('<cid>' != '0') AND ('cid•<cid>' = 'cid•<long_playerID>') AND ('cid•<pchar>' = 'cid•<cid>') AND (<owner>
+    != 0) AND (<int_dead> = 0) AND (('actor•<load_<cid>enigma•online•actor>' != 'actor•<zdo>' OR <long_ewp_enigma•online361•generation> = 0 OR <long_ewp_enigma•online•seenUntil>
+    <= <realtime>)) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0)
+  exec: <save_<cid>enigma•online•actor_<zdo>> <save_enigma•online361•audienceUntil•<globalkey_enigma•world•id=unbound>_<addlong_<realtime>_90>>
+  poke:
+  - self: <eq_<long_ewp_enigma•online361•generation=0>_0>
+    pars: enigma•online361•hostWakeLanes, <cid>, <zdo>
+    delay: 2
+  - self: true
+    pars: enigma•online361•reserve
+  - self: true
+    pars: enigma•online•heartbeat, <zdo>, <cid>, <long_ewp_enigma•online361•generation>
+    delay: 30
+  - self: true
+    pars: pocket•rebindPendingTrip
+    delay: 3.2
+  - self: true
+    parameter: enigma•serpentTrade•recoverLocal
+    delay: 3.1
+- prefab: Player
+  type: state, death
+  separate: true
+  condition: >-
+    <long_playerID> != 0 AND 'actor•<load_<long_playerID>enigma•online•actor>' = 'actor•<zdo>'
+  exec: <clear_<long_playerID>enigma•online•actor>
+  data: long, ewp_enigma•online•seenUntil, 0
+  injectData: true
+
+- prefab: Player
+  type: poke, enigma•online361•minuteWork
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<pid>'' != '''' AND <owner> != 0 AND <int_dead>
+    = 0 AND ''actor•<load_<cid>enigma•online•actor>'' = ''actor•<zdo>'' AND <long_ewp_enigma•online•seenUntil> > <realtime> AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖"
+    IN "‖w•‖,‖w•unbound‖") AND <realtime> >= <load_enigma•online361•workAfter•<globalkey_enigma•world•id=unbound>•<cid>=0>'
+  exec: <save_enigma•online361•workAfter•<globalkey_enigma•world•id=unbound>•<cid>_<addlong_<realtime>_55>>
+  poke:
+  - self: true
+    pars: enigma•bossNemesis•roll344
+  - self: true
+    pars: enigma•audit•minuteRecovery
+  - self: <le_<abs_<y>>_5000>
+    pars: fc123•nearbyRecovery
+  - self: true
+    pars: enigma•patient•activeMinute
+  - self: true
+    pars: e7•kin•recheckNearby
+  - self: <eq_<ge_<realtime_HHmm_-6>_300>•<gt_<sublong_<realtime_yyyyMMdd_-6>_<addlong_0_<load_enigma•treeLogSweep•date•<globalkey_enigma•world•id>>>>_0>_true•true>
+    parameter: enigma•maintenance•dailySweep
+- prefab: Player
+  type: poke, enigma•online361•hostWakeLanes
+  condition: '''cid•<cid>'' != ''cid•'' AND ''cid•<cid>'' != ''cid•0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<par1>'' = ''cid•<cid>'' AND ''id•<par2>'' = ''id•<zdo>''
+    AND ''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'' AND <owner> != 0 AND <int_dead=0> = 0 AND ''id•<load_<cid>enigma•online•actor>'' = ''id•<zdo>'''
+  poke:
+  - self: true
+    parameter: enigma•online361•hostJoined
+
+- name: enigma•online361•seenClock4767
+  longs:
+  - ewp_enigma•online•seenUntil, <addlong_<realtime>_90>

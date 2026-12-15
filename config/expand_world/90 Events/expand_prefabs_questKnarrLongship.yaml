@@ -1,0 +1,215 @@
+- prefab: shipwreck_karve_bottomboards,shipwreck_karve_bow,shipwreck_karve_stern
+  type: create
+  biomes: Swamp,Plains
+  locations: ShipWreck01,ShipWreck02,ShipWreck03,ShipWreck04
+  locationDistance: 25
+  minTerrainHeight: 30.3
+  maxTerrainHeight: 36
+  bannedObjects:
+  - prefab: NpcTalk
+    maxDistance: 160
+    filter: int, enigma•boat•master, 2
+  spawn:
+  - prefab: DvergerMageIce
+    owner: 0
+    data: traderDvergrHaulerQuest
+    pos: 0,0,0.5
+    snap: true
+    triggerRules: false
+- prefab: Deathsquito
+  type: create
+  biomes: Swamp,Plains
+  minTerrainHeight: 30.5
+  maxTerrainHeight: 34
+  minAltitude: 0.5
+  maxAltitude: 5
+  chance: 0.008
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: NpcTalk
+    maxDistance: 200
+    filter: int, enigma•boat•master, 2
+  - prefab: Player
+    maxDistance: 12
+  spawn:
+  - prefab: DvergerMageIce
+    owner: 0
+    data: traderDvergrHaulerQuest
+    snap: true
+    pos: 0,0,0.3
+    triggerRules: false
+  - prefab: sign
+    data: e21•boat•knarr•chart
+    snap: true
+    pos: 2,0,0.05
+    triggerRules: false
+- prefab: NpcTalk
+  type: destroy
+  filter: int, enigma•boat•master, 2
+  poke:
+  - prefab: sign
+    maxDistance: 30
+    filterLimit: 2
+    filters:
+    - int, e21boatChart, 2
+    - string, e21boatStation, "<string_e21boatStation>"
+    pars: e21•boat•knarr•removeChart
+  condition: "'station•<string_e21boatStation>' != 'station•'"
+- prefab: sign
+  type: poke, e21•boat•knarr•removeChart
+  filter: int, e21boatChart, 2
+  remove: true
+  triggerRules: false
+- prefab: NpcTalk
+  filter: int, enigma•boat•master, 2
+  condition: <realtime> >= <long_e21boatBeaconAfter>
+  data: enigma•boat•clock4705•beacon
+  injectData: true
+  poke:
+  - self: true
+    pars: e21•boat•knarr•greet
+  types:
+  - poke, e21•boat•knarr•beacon
+  - poke, e21•boat•beaconCandidate2618 1
+
+- prefab: NpcTalk
+  type: poke, e21•boat•knarr•greet
+  filter: int, enigma•boat•master, 2
+  condition: <realtime> >= <long_e21boatGreetingAfter>
+  data: enigma•boat•clock4705•greeting
+  injectData: true
+  poke:
+  - self: true
+    pars: 'enigma•positionedChat•relay, 0, 0, 2, nearby, <enigmaWorldId>, <enigma•boat07•knarr•greeting>'
+    delay: "2"
+# Closing the hold cannot commission a hull until the settlement port can
+# prove native delivery and custody. Older pending records stay available for review.
+- prefab: VikingShip
+  type: change, InUse 0
+  bannedFilters:
+  - enigma•boat07•knarr
+  - haulerShipCheck
+  - int, isDvergrTradership, 1
+  condition: "<int_InUse> = 0 AND <int_e21boatPhase> != 2 AND <realtime> >= <long_ewp_enigma•boat07•holdCueAfter> AND (<int_e21boatPhase> = 1 OR (<item_Iron> >= 120 AND <item_Silver> >= 60 AND <item_ElderBark> >= 200 AND <item_FineWood> >= 100 AND <item_Chain> >= 20))"
+  objects:
+  - prefab: NpcTalk
+    maxDistance: 40
+    filter: int, enigma•boat•master, 2
+    maxHeight: 20
+  poke:
+  - self: true
+    pars: enigma•boat07•commissionHeld
+
+# The shared hull cycle has already accepted current crew and committed its
+# generation. Read the same generation, reserve local volley space and preserve
+# native Stormguard AI. An actor birth alone cannot establish a damaging hit.
+- prefab: VikingShip
+  type: poke, enigma•boat07•volley
+  filter: enigma•boat07•knarr
+  condition: >-
+    <par1> > 0 AND <long_ewp_enigma•boat07•generation> = <par1> AND <long_ewp_enigma•boat07•cycleAt> = <par2>
+    AND <realtime> <= <addlong_<par2>_1> AND <long_ewp_enigma•boat07•lastVolley> < <par1>
+    AND 'hull•<string_ewp_enigma•boat07•hull>' != 'hull•'
+  objects:
+  - prefab: enigma•boat07•threats
+    maxDistance: 45
+    maxHeight: 30
+    bannedFilters:
+    - int, dead, 1
+    - isFriendly
+    - int, enigma•summer•ally, 1
+  bannedObjectsLimit: 4
+  bannedObjects:
+  - prefab: Mistile
+    maxDistance: 60
+    filters:
+    - int, e21boatDefender, 1
+    - string, ewp_enigma•boat07•hull, <string_ewp_enigma•boat07•hull>
+  data: long, ewp_enigma•boat07•lastVolley, <par1>
+  injectData: true
+  triggerRules: false
+  spawn:
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: -2,0,3
+    data: visualfx
+    delay: 0.05
+    triggerRules: false
+  - prefab: Mistile
+    pos: -2,0,3
+    data: e21•boat•knarr•defender
+    removeDelay: 12
+    delay: 0.05
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 2,0,3
+    data: visualfx
+    delay: 0.05
+    triggerRules: false
+  - prefab: Mistile
+    pos: 2,0,3
+    data: e21•boat•knarr•defender
+    removeDelay: 12
+    delay: 0.05
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: -2,3,3
+    data: visualfx
+    delay: 0.05
+    triggerRules: false
+  - prefab: Mistile
+    pos: -2,3,3
+    data: e21•boat•knarr•defender
+    removeDelay: 12
+    delay: 0.05
+    triggerRules: false
+- name: e21•boat•knarr•cost
+  items:
+  - prefab: Iron
+    stack: 120
+  - prefab: Silver
+    stack: 60
+  - prefab: ElderBark
+    stack: 200
+  - prefab: FineWood
+    stack: 100
+  - prefab: Chain
+    stack: 20
+- name: e21•boat•knarr•defender
+  persistent: false
+  ints:
+  - tamed, 1
+  - level, 2
+  - e21boatDefender, 1
+  - thisBlocksEmpowerSystem, 1
+  - hasName, 1
+  - HasFields, 1
+  - HasFieldsHumanoid, 1
+  - HasFieldsMonsterAI, 1
+  - HasFieldsCharacterTimedDestruction, 1
+  bools:
+  - MonsterAI.m_attackPlayerObjects, false
+  - MonsterAI.m_enableHuntPlayer, false
+  floats:
+  - CharacterTimedDestruction.m_timeoutMin, 12
+  - CharacterTimedDestruction.m_timeoutMax, 12
+  - MonsterAI.m_viewRange, 60
+  - MonsterAI.m_viewAngle, 360
+  - MonsterAI.m_maxChaseDistance, 80
+  strings:
+  - ewp_enigma•boat07•hull, <string_ewp_enigma•boat07•hull>
+  - Humanoid.m_name, <enigmaText.Display281.KnarrStormguard.9b55680d1602>
+- name: e21•boat•knarr•chart
+  ints:
+  - HasFields, 1
+  - HasFieldsWearNTear, 1
+  - e21boatChart, 2
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  strings:
+  - e21boatStation, <ticks>|<pos>
+  - text, <enigmaText.Label.Text.Knarr120Iron60Silver200AncientBark>
+
+- valueGroup: enigma•boat07•knarr•greeting
+  values:
+  - Knarr freighter · 120 Iron · 60 Silver · 200 Ancient Bark · 100 Fine Wood · 20 Chain

@@ -1,0 +1,192 @@
+# Normal Dvergr bind once to the room-authored entrance barrel, not the deep crystal.
+# Native home/patrol updates do not teleport prisoners or guarantee pathfinding upstairs.
+# Cointraders/Pioneers retain their previous home policy and all actor exclusions.
+# No actor watcher, reward publication, removal, or renewed offers are introduced.
+- prefab: DvergerDeepNorth,Dverger,DvergerMage,DvergerAshlands,DvergerMageFire,DvergerMageIce,DvergerMageSupport
+  type: poke, enigma•mork20Home•offer
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  bannedFilters:
+  - int, tamed, 1
+  - int, EventCreature, 1
+  - int, DespawnInDay, 1
+  - int, summoned, 1
+  - int, minion, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, nonKillDeparture, 1
+  - int, e21•reset•condemned, 1
+  - int, arena•entity, 1
+  - int, enigma•behavior•test, 1
+  - int, tfAFK•fixture, 1
+  condition: <i> = <par_3> AND <j> = <par_4> AND '<string_ewp_mork20•homeGeneration>' = '' AND '<string_e6•reset•clearOperation>' = '' AND <int_CoinTrader> != 1 AND <int_enigma•pioneer> != 1
+  # No new timer: the existing crystal controller retries actors still unbound.
+  poke:
+  - prefab: piece_chest_barrel
+    filter: int, enigma•morkHome•entrance, 1
+    maxDistance: 96
+    maxHeight: 1000
+    limit: 8
+    pars: enigma•morkHome•resolve, <par_1>, <par_2>, <par_3>, <par_4>, <zdo>
+- prefab: DvergerDeepNorth,Dverger,DvergerMage,DvergerAshlands,DvergerMageFire,DvergerMageIce,DvergerMageSupport
+  type: poke, enigma•mork20Home•offer
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  bannedFilters:
+  - int, tamed, 1
+  - int, EventCreature, 1
+  - int, DespawnInDay, 1
+  - int, summoned, 1
+  - int, minion, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, nonKillDeparture, 1
+  - int, e21•reset•condemned, 1
+  - int, arena•entity, 1
+  - int, enigma•behavior•test, 1
+  - int, tfAFK•fixture, 1
+  condition: <i> = <par_3> AND <j> = <par_4> AND '<string_ewp_mork20•homeGeneration>' = '' AND '<string_e6•reset•clearOperation>' = '' AND (<int_CoinTrader> = 1 OR <int_enigma•pioneer> = 1)
+  poke:
+  - self: true
+    pars: enigma•mork20Home•apply, <par_1>, <par_2>, <par_3>, <par_4>
+    delay: 1
+# Only room-authored interior entrance barrels may reply; ordinary/player barrels cannot.
+# Same dungeon cell, active own crystal, and exact actor reply prevent nearby-site reassignment.
+- prefab: piece_chest_barrel
+  type: poke, enigma•morkHome•resolve
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  filter: int, enigma•morkHome•entrance, 1
+  condition: <i> = <par_3> AND <j> = <par_4> AND '<string_e6•reset•clearOperation>' = ''
+  objects:
+  - prefab: BlackIce_Start
+    maxDistance: 96
+    maxHeight: 1000
+    filters:
+    - string, ewp_mork20•generation, <par_1>
+    - int, ewp_mork20•active, 1
+    - int, ewp_mork20•siteI, <par_3>
+    - int, ewp_mork20•siteJ, <par_4>
+  poke:
+  - target: <par_5>
+    pars: enigma•morkHome•entranceApply, <par_1>, <pos>, <par_3>, <par_4>, <zdo>, <par_2>
+- prefab: DvergerDeepNorth,Dverger,DvergerMage,DvergerAshlands,DvergerMageFire,DvergerMageIce,DvergerMageSupport
+  type: poke, enigma•morkHome•entranceApply
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  bannedFilters:
+  - int, tamed, 1
+  - int, EventCreature, 1
+  - int, DespawnInDay, 1
+  - int, summoned, 1
+  - int, minion, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, nonKillDeparture, 1
+  - int, e21•reset•condemned, 1
+  - int, arena•entity, 1
+  - int, enigma•behavior•test, 1
+  - int, tfAFK•fixture, 1
+  condition: <i> = <par_3> AND <j> = <par_4> AND '<string_ewp_mork20•homeGeneration>' = '' AND '<string_e6•reset•clearOperation>' = '' AND <int_CoinTrader> != 1 AND <int_enigma•pioneer>
+    != 1
+  objects:
+  - prefab: BlackIce_Start
+    maxDistance: 96
+    maxHeight: 1000
+    filters:
+    - string, ewp_mork20•generation, <par_1>
+    - int, ewp_mork20•active, 1
+    - int, ewp_mork20•siteI, <par_3>
+    - int, ewp_mork20•siteJ, <par_4>
+  data: enigma•mork20Home•live
+  injectData: true
+  triggerRules: false
+- prefab: DvergerDeepNorth,Dverger,DvergerMage,DvergerAshlands,DvergerMageFire,DvergerMageIce,DvergerMageSupport
+  type: poke, enigma•mork20Home•apply
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  bannedFilters:
+  - int, tamed, 1
+  - int, EventCreature, 1
+  - int, DespawnInDay, 1
+  - int, summoned, 1
+  - int, minion, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, nonKillDeparture, 1
+  - int, e21•reset•condemned, 1
+  - int, arena•entity, 1
+  - int, enigma•behavior•test, 1
+  - int, tfAFK•fixture, 1
+  condition: <i> = <par_3> AND <j> = <par_4> AND '<string_ewp_mork20•homeGeneration>' = '' AND '<string_e6•reset•clearOperation>' = '' AND (<int_CoinTrader> = 1 OR <int_enigma•pioneer>
+    = 1) AND <int_changedCoinTraderSpawn> != 1
+  objects:
+  - prefab: BlackIce_Start
+    maxDistance: 96
+    maxHeight: 1000
+    filters:
+    - string, ewp_mork20•generation, <par_1>
+    - int, ewp_mork20•active, 1
+    - int, ewp_mork20•siteI, <par_3>
+    - int, ewp_mork20•siteJ, <par_4>
+  data: enigma•mork20Home•saved
+  injectData: true
+  triggerRules: false
+- prefab: DvergerDeepNorth,Dverger,DvergerMage,DvergerAshlands,DvergerMageFire,DvergerMageIce,DvergerMageSupport
+  type: poke, enigma•mork20Home•apply
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  bannedFilters:
+  - int, tamed, 1
+  - int, EventCreature, 1
+  - int, DespawnInDay, 1
+  - int, summoned, 1
+  - int, minion, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, nonKillDeparture, 1
+  - int, e21•reset•condemned, 1
+  - int, arena•entity, 1
+  - int, enigma•behavior•test, 1
+  - int, tfAFK•fixture, 1
+  condition: <i> = <par_3> AND <j> = <par_4> AND '<string_ewp_mork20•homeGeneration>' = '' AND '<string_e6•reset•clearOperation>' = '' AND (<int_CoinTrader> = 1 OR <int_enigma•pioneer>
+    = 1) AND <int_changedCoinTraderSpawn> = 1
+  objects:
+  - prefab: BlackIce_Start
+    maxDistance: 96
+    maxHeight: 1000
+    filters:
+    - string, ewp_mork20•generation, <par_1>
+    - int, ewp_mork20•active, 1
+    - int, ewp_mork20•siteI, <par_3>
+    - int, ewp_mork20•siteJ, <par_4>
+  data: enigma•mork20Home•metadata
+  injectData: true
+  triggerRules: false
+- name: enigma•mork20Home•live
+  persistent: true
+  strings:
+  - ewp_mork20•homeGeneration, <par_1>
+  - ewp_mork20•homeEntrance, <par_5>
+  vecs:
+  - ewp_mork20•crystalHome, <par_6>
+  - ewp_mork20•entranceHome, <par_2>
+  - spawnpoint, <par_2>
+  - patrolPoint, <par_2>
+  ints:
+  - patrol, 1
+  - ewp_mork20•homePatrol, 1
+- name: enigma•mork20Home•saved
+  persistent: true
+  strings:
+  - ewp_mork20•homeGeneration, <par_1>
+  vecs:
+  - ewp_mork20•crystalHome, <par_2>
+  - spawnpoint, <par_2>
+- name: enigma•mork20Home•metadata
+  persistent: true
+  strings:
+  - ewp_mork20•homeGeneration, <par_1>
+  vecs:
+  - ewp_mork20•crystalHome, <par_2>

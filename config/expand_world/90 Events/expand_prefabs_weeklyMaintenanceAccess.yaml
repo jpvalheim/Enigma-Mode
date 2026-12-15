@@ -1,0 +1,112 @@
+# Weekly maintenance remains opt-in; the pointy-hat exception is intentional.
+# Friday 01:30 UTC warning start, 03:30 close, 15:36 reopen; configure the host separately.
+# Countdown stages and late-join notices are independent of the maintenance job progression.
+- prefab: Player
+  globalKeys: enigma•host•weeklyMaintenance, enigma•maintenance144•joinBlock
+  type: poke, kick0
+  bannedFilter: hasPointyHat
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.KickerFridayBreak.TheServerIsEnteringMaintenance.2>
+    delay: 0
+  - name: ShowMessage
+    target: owner
+    '1': enum_message, Center
+    '2': "string, <color=white><enigmaHudIII.enigmaText.KickerFridayBreak.TheServerIsEnteringMaintenance.2></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+  poke:
+  - self: true
+    pars: kick1, <zdo>, <cid>, <globalkey_enigma•maintenance•run>
+    delay: 2
+  condition: "'<config_Enigma_weeklyMaintenanceEnabled>' = 'true' AND <globalkey_enigma•maintenance•run=0> > 0 AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760> AND <owner> != 0 AND '<pid>' != '' AND '<load_<cid>enigma•online•actor>' = '<zdo>'"
+  log: ENIGMA_KICK|event=scheduled|reason=weekly-maintenance|utc=<realtime>|name=<pname>|pid=<pid>|cid=<cid>|delay=2
+  logFile: player_log
+- prefab: Player
+  globalKeys: enigma•host•weeklyMaintenance, enigma•maintenance144•joinBlock
+  type: poke, kick1
+  bannedFilter: hasPointyHat
+  commands:
+  - kick <pid>
+  condition: "'<config_Enigma_weeklyMaintenanceEnabled>' = 'true' AND '<par1>' = '<zdo>' AND 'cid•<par2>' = 'cid•<cid>' AND <par3> = <globalkey_enigma•maintenance•run> AND '<load_<cid>enigma•online•actor>' = '<zdo>' AND <owner> != 0 AND '<pid>' != '' AND <globalkey_enigma•maintenance•run=0> > 0 AND <realtime> < <addlong_<globalkey_enigma•maintenance•run>_50760>"
+  log: ENIGMA_KICK|event=dispatch-attempt|reason=weekly-maintenance|utc=<realtime>|world=<globalkey_enigma•world•id>|name=<pname>|cid=<cid>|pid=<pid>|outcome=unverified
+  logFile: player_log
+- prefab: Player
+  type: state, join
+  globalKeys: enigma•maintenance144•joinBlock,enigma•host•weeklyMaintenance
+  bannedFilter: hasPointyHat
+  condition: "'<config_Enigma_weeklyMaintenanceEnabled>' = 'true'"
+  poke:
+  - self: true
+    parameter: kick0
+    delay: 1
+- type: realtime, second
+  condition: '''<config_Enigma_weeklyMaintenanceEnabled>'' = ''true'' AND (<modlong_<divlong_<par1>_86400>_7> = 1) AND ''|<divlong_<modlong_<par1>_86400>_10>|'' IN ''|540|,|900|,|1080|,|1200|,|1230|,|1242|,|1248|,|1254|,|1257|''
+    AND <load_enigma•restartNext•<globalkey_enigma•world•id>•weekly<sublong_12600_<mullong_<divlong_<modlong_<par1>_86400>_10>_10>>=-1> != <divlong_<par1>_86400>'
+  exec: <save_enigma•restartNext•<globalkey_enigma•world•id>•weekly<sublong_12600_<mullong_<divlong_<modlong_<par1>_86400>_10>_10>>_<divlong_<par1>_86400>>
+  clientRpc:
+  - name: ShowMessage
+    target: all
+    '1': enum_message, Center
+    '2': string, <color=white><enigma•restart2870•weekly•hud•<sublong_12600_<mullong_<divlong_<modlong_<par1>_86400>_10>_10>>></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>
+  log: ENIGMA_RESTART|event=warning-dispatch|reason=weekly-maintenance|utc=<par1>|remaining=<sublong_12600_<mullong_<divlong_<modlong_<par1>_86400>_10>_10>>|outcome=unverified
+  logFile: player_log
+  commands:
+  - s            <enigma•restart2870•weekly•chat•<sublong_12600_<mullong_<divlong_<modlong_<par1>_86400>_10>_10>>>
+- value: enigma•restart2870•weekly•chat•7200, <enigmaText.RestartNext.Weekly7200>
+- value: enigma•restart2870•weekly•hud•7200, <enigmaHudIII.enigmaText.RestartNext.Weekly7200>
+- value: enigma•restart2870•weekly•chat•3600, <enigmaText.RestartNext.Weekly3600>
+- value: enigma•restart2870•weekly•hud•3600, <enigmaHudIII.enigmaText.RestartNext.Weekly3600>
+- value: enigma•restart2870•weekly•chat•1800, <enigmaText.RestartNext.Weekly1800>
+- value: enigma•restart2870•weekly•hud•1800, <enigmaHudIII.enigmaText.RestartNext.Weekly1800>
+- value: enigma•restart2870•weekly•chat•600, <enigmaText.RestartNext.Weekly600>
+- value: enigma•restart2870•weekly•hud•600, <enigmaHudIII.enigmaText.RestartNext.Weekly600>
+- value: enigma•restart2870•weekly•chat•300, <enigmaText.RestartNext.Weekly300>
+- value: enigma•restart2870•weekly•hud•300, <enigmaHudIII.enigmaText.RestartNext.Weekly300>
+- value: enigma•restart2870•weekly•chat•180, <enigmaText.RestartNext.Weekly180>
+- value: enigma•restart2870•weekly•hud•180, <enigmaHudIII.enigmaText.RestartNext.Weekly180>
+- value: enigma•restart2870•weekly•chat•120, <enigmaText.RestartNext.Weekly120>
+- value: enigma•restart2870•weekly•hud•120, <enigmaHudIII.enigmaText.RestartNext.Weekly120>
+- value: enigma•restart2870•weekly•chat•60, <enigmaText.RestartNext.Weekly60>
+- value: enigma•restart2870•weekly•hud•60, <enigmaHudIII.enigmaText.RestartNext.Weekly60>
+- value: enigma•restart2870•weekly•chat•30, <enigmaText.RestartNext.Weekly30>
+- value: enigma•restart2870•weekly•hud•30, <enigmaHudIII.enigmaText.RestartNext.Weekly30>
+
+# Late arrivals see minutes until the final minute, rather than a large seconds count.
+- prefab: Player
+  types:
+  - state, join
+  - state, respawn
+  condition: '''<config_Enigma_weeklyMaintenanceEnabled>'' = ''true'' AND (<modlong_<divlong_<realtime>_86400>_7> = 1) AND <modlong_<realtime>_86400> >= 5400
+    AND <modlong_<realtime>_86400> < 12540 AND ''<pid>'' != '''' AND <owner> != 0'
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.MaintenanceJoin.Minutes>
+  - name: ShowMessage
+    target: owner
+    '1': enum_message, Center
+    '2': "string, <color=white><enigmaHudIII.enigmaText.MaintenanceJoin.Minutes></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+- prefab: Player
+  types:
+  - state, join
+  - state, respawn
+  condition: '''<config_Enigma_weeklyMaintenanceEnabled>'' = ''true'' AND (<modlong_<divlong_<realtime>_86400>_7> = 1) AND <modlong_<realtime>_86400> >= 12540
+    AND <modlong_<realtime>_86400> < 12600 AND ''<pid>'' != '''' AND <owner> != 0'
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.RestartNext.WeeklyJoin>
+  - name: ShowMessage
+    target: owner
+    '1': enum_message, Center
+    '2': "string, <color=white><enigmaHudIII.enigmaText.RestartNext.WeeklyJoin></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"

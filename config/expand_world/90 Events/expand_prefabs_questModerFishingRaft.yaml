@@ -1,0 +1,126 @@
+# Public EWP source candidate: retained-source paid boat commissioning. Native playtest required.
+- prefab: NpcTalk
+  type: poke, dialogGivePayment
+  filter: int, tradeCounter, 24;25
+  filterLimit: 1
+  poke:
+  - prefab: piece_table
+    filter: isFishTradeTable
+    limit: 1
+    maxDistance: 7
+    maxHeight: 10
+    parameter: addSpecialTrade specialOfferFishingRaft
+- prefab: piece_table
+  type: poke, addSpecialTrade specialOfferFishingRaft
+  filter: isFishTradeTable
+  bannedFilter: int, specialOfferFishingRaft, 1
+  data: int, specialOfferFishingRaft, 1
+  injectData: true
+  spawn:
+  - prefab: piece_gift3
+    data: boat339b•raftPayChest
+    pos: 1.5,0.5,0
+    rot: 90,0,0
+  - prefab: fx_DvergerMage_MistileSpawn
+    pos: 1.5,0.5,1
+    data: visualfx
+    triggerRules: false
+  poke:
+  - prefab: NpcTalk
+    filter: checkHappyFishmonger
+    limit: 1
+    maxDistance: 7
+    maxHeight: 20
+    parameter: feedbackNPCToPlayer
+  - self: true
+    pars: enigma•positionedChat•relay, 0, 0, 2, nearby, <enigmaWorldId>, <enigmaText.QuestModerFishingRaft.80RawFishBringYourRaft>
+    delay: '2'
+- prefab: Container
+  condition: <int_fishingRodChest> = 1 AND <int_InUse> = 0 AND <item_Coins> = 180 AND <item_*> = 180
+  type: change, InUse 0
+  filter: depositoryFishingRodChest
+  objects:
+  - prefab: NpcTalk
+    filter: checkHappyFishmonger
+    maxDistance: 7
+    maxHeight: 20
+  - prefab: piece_table
+    maxDistance: 7
+    maxHeight: 10
+    filters:
+    - isFishTradeTable
+    - int, specialOfferFishingRod, 1
+  remove: true
+  removeDelay: 0
+  poke:
+  - prefab: piece_table
+    limit: 1
+    maxDistance: 7
+    maxHeight: 10
+    parameter: removeSpecialTrade specialOfferFishingRod
+    filters:
+    - isFishTradeTable
+    - int, specialOfferFishingRod, 1
+- prefab: Container
+  condition: <int_fishingHatChest> = 1 AND <int_InUse> = 0 AND <item_Coins> = 999 AND <item_*> = 1000
+  type: change, InUse 0
+  filter: depositoryFishingHatChest
+  objects:
+  - prefab: NpcTalk
+    filter: checkHappyFishmonger
+    maxDistance: 7
+    maxHeight: 20
+  - prefab: piece_table
+    maxDistance: 7
+    maxHeight: 10
+    filters:
+    - isFishTradeTable
+    - int, specialOfferFishingHat, 1
+  remove: true
+  removeDelay: 0
+  poke:
+  - prefab: piece_table
+    limit: 1
+    maxDistance: 7
+    maxHeight: 10
+    parameter: removeSpecialTrade specialOfferFishingHat
+    filters:
+    - isFishTradeTable
+    - int, specialOfferFishingHat, 1
+- prefab: Player
+  type: poke, explainFishmongerRaftRequirements
+  poke:
+  - self: true
+    pars: 'enigma•positionedChat•relay, 0, 0, 2, nearby, <globalkey_enigma•world•id=unbound>, Put 80 Raw Fish in the offered chest. Board your nearby plain raft and say raft then step ashore. Board the empty upgraded raft to finish.'
+    delay: '2'
+- prefab: piece_gift3
+  type: destroy
+  filter: int, fishingRaftOfferChest, 1
+  poke:
+  - prefab: piece_table
+    filter: isFishTradeTable
+    limit: 1
+    maxDistance: 7
+    maxHeight: 10
+    parameter: cancelSpecialTrade specialOfferFishingRaft
+  condition: <int_e21raftPhase> != 2
+- prefab: piece_table
+  type: poke, cancelSpecialTrade specialOfferFishingRaft
+  filter: isFishTradeTable
+  data: int, specialOfferFishingRaft, 0
+  injectData: true
+  poke:
+  - prefab: sign
+    filter: isPriceSign
+    limit: 1
+    maxDistance: 7
+    maxHeight: 10
+    parameter: showSalesPrice 0
+- prefab: Container
+  type: change, InUse 0
+  filter: int, fishingRaftOfferChest, 1
+  condition: "<int_InUse> = 0 AND <int_e21raftPhase> != 2 AND <realtime> >= <long_ewp_enigma•boat07•holdCueAfter>"
+  poke:
+  - self: true
+    pars: enigma•boat07•commissionHeld
+

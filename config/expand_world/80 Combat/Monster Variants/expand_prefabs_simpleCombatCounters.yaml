@@ -1,0 +1,446 @@
+- prefab: Player
+  types:
+  - state, action bow_fire
+  - state, action crossbow_fire
+  poke:
+  - prefab: MonsterAI
+    maxDistance: 20
+    maxHeight: 20
+    filter: int, bowstriker, 1
+    bannedFilters:
+    - int, tamed, 1
+    - int, enigma•summer•ally, 1
+    - bool, MonsterAI.m_aggravatable, true
+    pars: enigma•counter•bow, <zdo>, <pos>, <ticks>, <cid>
+  condition: <long_playerID> != 0 AND 'cid:<cid>' = 'cid:<long_playerID>'
+- prefab: Player
+  poke:
+  - prefab: MonsterAI
+    maxDistance: 20
+    maxHeight: 20
+    filters:
+    - int, echostriker, 1
+    - int, magebait, 1
+    filterLimit: 1
+    bannedFilters:
+    - int, tamed, 1, 2
+    - int, enigma•summer•ally, 1, 2
+    - bool, MonsterAI.m_aggravatable, true, 2
+    pars: enigma•counter•spell, <zdo>, <pos>, <ticks>, <cid>
+  types:
+  - state, action staff_fireball0
+  - state, action staff_fireball1
+  - state, action staff_rapidfire
+  - state, action staff_lightningshot
+  - state, action staff_shield
+  - state, action staff_summon
+  - state, action staff_trollsummon
+  - state, action staff_frostorb
+  - state, action staff_thrust
+  - state, action staff_thunder
+  condition: <long_playerID> != 0 AND 'cid:<cid>' = 'cid:<long_playerID>'
+- prefab: MonsterAI
+  type: poke, enigma•counter•bow
+  filter: int, bowstriker, 1
+  bannedFilters:
+  - int, tamed, 1
+  - int, enigma•summer•ally, 1
+  - bool, MonsterAI.m_aggravatable, true
+  condition: <float_health=1> > 0
+  poke:
+  - target: <par1>
+    pars: enigma•visualLink•triggerRequest, <zdo>, bow-warning:<par1>:<par3>, Bow
+  - self: true
+    pars: enigma•counter•bowStrike, <par1>, <par2>, <par3>
+    delay: 2
+- prefab: MonsterAI
+  type: poke, enigma•counter•bowStrike
+  filter: int, bowstriker, 1
+  bannedFilters:
+  - int, tamed, 1
+  - int, enigma•summer•ally, 1
+  - bool, MonsterAI.m_aggravatable, true
+  condition: <float_health=1> > 0
+  spawn:
+  - prefab: fx_himminafl_hit
+    pos: 0,0,2
+    triggerRules: false
+  - prefab: lightningAOE
+    data: enigma•counter•atCastPosition
+    triggerRules: false
+  poke:
+  - target: <par1>
+    pars: enigma•visualLink•powerRequest, <zdo>, lightning:<par1>:<par3>, Bow
+- prefab: MonsterAI
+  type: poke, enigma•counter•spell
+  filter: int, echostriker, 1
+  bannedFilters:
+  - int, tamed, 1
+  - int, enigma•summer•ally, 1
+  - bool, MonsterAI.m_aggravatable, true
+  condition: <float_health=1> > 0
+  data: enigma•counter•echoPrevious
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•counter•echoCheck, <par1>, <par2>, <par3>, <par4>
+- prefab: MonsterAI
+  type: poke, enigma•counter•echoCheck
+  filter: int, echostriker, 1
+  bannedFilters:
+  - int, tamed, 1
+  - int, enigma•summer•ally, 1
+  - bool, MonsterAI.m_aggravatable, true
+  condition: "<float_health=1> > 0 AND 'live:<string_ewp_enigma•counter•echoActor•<par4>>' = 'live:<par1>' AND <long_ewp_enigma•counter•echoAt•<par4>=0> > 0 AND <divlong_<addlong_<sublong_<par3>_<long_ewp_enigma•counter•echoAt•<par4>>>_50000001>_50000001> = 1 AND <distance_<par2>_<vec_ewp_enigma•counter•echoPos•<par4>>> <= 3"
+  spawn:
+  - prefab: lightningAOE
+    data: enigma•counter•atCastPosition
+    triggerRules: false
+  poke:
+  - target: <par1>
+    pars: enigma•visualLink•powerRequest, <zdo>, lightning:<par1>:<par3>
+- prefab: MonsterAI
+  type: poke, enigma•counter•spell
+  filter: int, magebait, 1
+  bannedFilters:
+  - int, tamed, 1
+  - int, enigma•summer•ally, 1
+  - bool, MonsterAI.m_aggravatable, true
+  condition: <float_health=1> > 0
+  poke:
+  - target: <par1>
+    pars: enigma•visualLink•blueRequest, <zdo>, magebait:<par1>:<par3>
+  - target: <par1>
+    pars: enigma•counter•magebaitTeleport, <add_<pos>_<mul_<deg2vec_<sub_90_<a>>>_2>>, <rot>
+    delay: 0.15
+- prefab: Player
+  type: poke, enigma•counter•magebaitTeleport
+  objectRpc:
+  - name: RPC_TeleportTo
+    target: owner
+    1: vec, <par1>
+    2: quat, <par2>
+    3: bool, false
+  condition: <long_playerID> != 0 AND 'cid:<cid>' = 'cid:<long_playerID>'
+- prefab: bow_projectile,bow_projectile_bloodgold,bow_projectile_bronze,bow_projectile_carapace,bow_projectile_charred,bow_projectile_fire,bow_projectile_flint,bow_projectile_frost,bow_projectile_iron,bow_projectile_needle,bow_projectile_obsidian,bow_projectile_poison,bow_projectile_silver,arbalest_projectile_iron,arbalest_projectile_blackmetal,arbalest_projectile_carapace,arbalest_projectile_charred,arbalest_projectile_bone,arbalest_projectile_bloodgold
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  poke:
+  - prefab: MonsterAI
+    maxDistance: 20
+    maxHeight: 20
+    filter: int, arroweater, 1
+    bannedFilters:
+    - int, tamed, 1
+    - int, enigma•summer•ally, 1
+    - bool, MonsterAI.m_aggravatable, true
+    pars: enigma•counter•arroweaterHeal, <pos>, <zdo>
+- prefab: MonsterAI
+  type: poke, enigma•counter•arroweaterHeal
+  filter: int, arroweater, 1
+  bannedFilters:
+  - int, tamed, 1
+  - int, enigma•summer•ally, 1
+  - bool, MonsterAI.m_aggravatable, true
+  condition: <float_health=1> > 0
+  objectRpc:
+  - name: RPC_Heal
+    target: owner
+    1: float, 200
+    2: bool, true
+  spawn:
+  - prefab: vfx_FallenWarrior_death
+    pos: 0,0,2
+    triggerRules: false
+  poke:
+  - target: <par2>
+    pars: enigma•counter•impactClaim, <zdo>, <par1>
+- prefab: staff_fireball_projectile,staff_clusterbombstaff_projectile,staff_clusterbombstaff_splinter_projectile,staff_greenroots_projectile,staff_iceshard_projectile,staff_lightning_projectile,staff_OrbofAhri_projectile,staff_OrbofAhri_projectile_return,staff_thunderblood_projectile,staff_FrostOrbs_projectile
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  poke:
+  - prefab: MonsterAI
+    maxDistance: 20
+    maxHeight: 20
+    filter: int, spelleater, 1
+    bannedFilters:
+    - int, tamed, 1
+    - int, enigma•summer•ally, 1
+    - bool, MonsterAI.m_aggravatable, true
+    pars: enigma•counter•spelleaterHeal, <pos>, <zdo>
+- prefab: MonsterAI
+  type: poke, enigma•counter•spelleaterHeal
+  filter: int, spelleater, 1
+  bannedFilters:
+  - int, tamed, 1
+  - int, enigma•summer•ally, 1
+  - bool, MonsterAI.m_aggravatable, true
+  condition: <float_health=1> > 0
+  objectRpc:
+  - name: RPC_Heal
+    target: owner
+    1: float, 500
+    2: bool, true
+  spawn:
+  - prefab: vfx_FallenWarrior_death
+    pos: 0,0,2
+    triggerRules: false
+  poke:
+  - target: <par2>
+    pars: enigma•counter•impactClaim, <zdo>, <par1>
+# Before native projectile destruction, first accepted healer keeps its original cue owner/rotation.
+- prefab: bow_projectile,bow_projectile_bloodgold,bow_projectile_bronze,bow_projectile_carapace,bow_projectile_charred,bow_projectile_fire,bow_projectile_flint,bow_projectile_frost,bow_projectile_iron,bow_projectile_needle,bow_projectile_obsidian,bow_projectile_poison,bow_projectile_silver,arbalest_projectile_iron,arbalest_projectile_blackmetal,arbalest_projectile_carapace,arbalest_projectile_charred,arbalest_projectile_bone,arbalest_projectile_bloodgold,staff_fireball_projectile,staff_clusterbombstaff_projectile,staff_clusterbombstaff_splinter_projectile,staff_greenroots_projectile,staff_iceshard_projectile,staff_lightning_projectile,staff_OrbofAhri_projectile,staff_OrbofAhri_projectile_return,staff_thunderblood_projectile,staff_FrostOrbs_projectile
+  type: poke, enigma•counter•impactClaim * *
+  condition: <int_ewp_enigma•counter•impactClaimed> = 0
+  data: int, ewp_enigma•counter•impactClaimed, 1
+  injectData: true
+  triggerRules: false
+  poke:
+  - target: <par1>
+    pars: enigma•counter•sharedImpactCue, <par2>
+- prefab: MonsterAI
+  type: poke, enigma•counter•sharedImpactCue *
+  spawn:
+  - prefab: vfx_FallenWarrior_death
+    data: enigma•counter•atImpactCue
+    triggerRules: false
+- prefab: MonsterAI
+  bannedFilters:
+  - bool, MonsterAI.m_aggravatable, true
+  condition: (<int_enigma•counter•role> = 1) AND <int_tamed> != 1 AND <int_enigma•summer•ally> != 1 AND <bool_MonsterAI.m_aggravatable> != true AND
+    (<float_health=1> > 0 AND <realtime> >= <long_enigma•aura•nextCheck>)
+  poke:
+  - self: true
+    pars: enigma•aura•identify
+  - self: true
+    pars: enigma•counter•ensureAura
+  types:
+  - create
+  - state, action *
+  objects:
+  - prefab: Player
+    maxDistance: 40
+    maxHeight: 30
+- prefab: MonsterAI
+  type: poke, enigma•counter•ensureAura
+  bannedFilters:
+  - bool, MonsterAI.m_aggravatable, true
+  condition: "(<int_enigma•counter•role> = 1) AND <int_tamed> != 1 AND <int_enigma•summer•ally> != 1 AND <bool_MonsterAI.m_aggravatable> != true AND (<float_health=1> > 0)"
+  bannedObjects:
+  - prefab: vfx_Frost
+    maxDistance: 20
+    maxHeight: 30
+    filters:
+    - int, enigma•aura•owned, 1
+    - enigma•aura•attachedToSource
+  spawn:
+  - prefab: vfx_Frost
+    attach: <zdo>
+    pos: 0,0,1.6
+    data: enigma•counter•aura
+    triggerRules: true
+- prefab: vfx_Frost
+  type: poke, enigma•aura•remove
+  filter: int, enigma•aura•owned, 1
+  remove: true
+- prefab: vfx_Frost
+  type: create
+  filter: int, enigma•aura•owned, 1
+  poke:
+  - self: true
+    pars: enigma•aura•watch
+    delay: 5
+- prefab: vfx_Frost
+  type: poke, enigma•aura•watch
+  filter: int, enigma•aura•owned, 1
+  condition: <realtime> < <long_ewp_enigma•aura•expiresAt=<long_enigma•aura•expiresAt>> AND <realtime> < <long_ewp_enigma•aura•watchAfter=<long_enigma•aura•watchAfter>> AND 'watch•<par1>' = 'watch•<long_ewp_enigma•aura•watchSequenceXXI=<long_enigma•aura•watchSequenceXXI>>'
+    AND <long_ewp_enigma•aura•watchSequenceXXI=<long_enigma•aura•watchSequenceXXI>> > 0
+  poke:
+  - self: true
+    pars: enigma•aura•watch, <par1>
+    delay: <max_1_<sublong_<long_ewp_enigma•aura•watchAfter=<long_enigma•aura•watchAfter>>_<realtime>>>
+- prefab: vfx_Frost
+  type: poke, enigma•aura•watch
+  filter: int, enigma•aura•owned, 1
+  bannedFilter: enigma•aura•attached
+  remove: true
+  condition: <realtime> < <long_ewp_enigma•aura•expiresAt=<long_enigma•aura•expiresAt>> AND <realtime> >= <long_ewp_enigma•aura•watchAfter=<long_enigma•aura•watchAfter>>
+- prefab: vfx_Frost
+  type: poke, enigma•aura•watch
+  filters:
+  - int, enigma•aura•owned, 1
+  - enigma•aura•attached
+  poke:
+  - target: <connected>
+    pars: enigma•aura•ack, <zdo>, <string_enigma•aura•kind>
+  - self: true
+    pars: enigma•aura•watch, <addlong_<long_ewp_enigma•aura•watchSequenceXXI=<long_enigma•aura•watchSequenceXXI>>_1>
+    delay: 5
+  condition: <realtime> < <long_ewp_enigma•aura•expiresAt=<long_enigma•aura•expiresAt>> AND <realtime> >= <long_ewp_enigma•aura•watchAfter=<long_enigma•aura•watchAfter>>
+  data: enigma•aura•watchClockXXI
+  injectData: true
+- prefab: vfx_Frost
+  type: poke, enigma•aura•watch
+  filter: int, enigma•aura•owned, 1
+  condition: <realtime> >= <long_ewp_enigma•aura•expiresAt=<long_enigma•aura•expiresAt>>
+  poke:
+  - self: true
+    pars: enigma•aura•expireCheckXXIII
+- prefab: vfx_Frost
+  type: poke, enigma•aura•renew
+  filter: int, enigma•aura•owned, 1
+  condition: '''route•<connected>'' = ''route•<par1>'''
+  data: enigma•aura•lease
+  injectData: true
+- prefab: vfx_Frost
+  type: poke, enigma•aura•reject
+  filter: int, enigma•aura•owned, 1
+  condition: '''route•<connected>'' = ''route•<par1>'''
+  remove: true
+  triggerRules: false
+- prefab: MonsterAI
+  type: poke, enigma•aura•ack
+  bannedFilters:
+  - bool, MonsterAI.m_aggravatable, true
+  condition: <int_tamed> != 1 AND <int_enigma•summer•ally> != 1 AND <bool_MonsterAI.m_aggravatable> != true AND (<float_health=1> > 0 AND '<par2>' = 'counter' AND <int_enigma•counter•role>
+    = 1)
+  poke:
+  - target: <par1>
+    pars: enigma•aura•renew, <zdo>
+  objects:
+  - prefab: Player
+    maxDistance: 40
+    maxHeight: 30
+- name: enigma•counter•atCastPosition
+  position: <par2>
+- name: enigma•counter•atImpactCue
+  position: <add_<par1>_0,0,2>
+- name: enigma•counter•echoPrevious
+  strings:
+  - ewp_enigma•counter•echoActor•<par4>, <par1>
+  longs:
+  - ewp_enigma•counter•echoAt•<par4>, <par3>
+  vecs:
+  - ewp_enigma•counter•echoPos•<par4>, <par2>
+- name: enigma•counter•aura
+  persistent: true
+  ints:
+  - enigma•aura•owned, 1
+  longs:
+  - ewp_enigma•aura•expiresAt, <addlong_<realtime>_30>
+  strings:
+  - enigma•aura•kind, counter
+  vecs:
+  - relPos, 0,0,1.6
+  floats:
+  - scaleScalar, 0.6
+- name: bowstrikerData
+  ints:
+  - bowstriker, 1
+  - enigma•counter•role, 1
+  - hasMonsterVariantName, 1
+  - hasVariants, <add_<int_hasVariants>_1>
+  - thisBlocksEmpowerSystem, 1
+  strings:
+  - Humanoid.m_name, <enigmaText.Counter301.Bowstriker>
+- value: enigma•behavior•marker•bowstrikerData, bowstriker
+- name: bowstrikerDataSecond
+  ints:
+  - bowstriker, 1
+  - enigma•counter•role, 1
+  - hasMonsterVariantName, 1
+  - hasVariants, <add_<int_hasVariants>_1>
+  - thisBlocksEmpowerSystem, 1
+  - hasMonsterSecondVariantName, 1
+  strings:
+  - Humanoid.m_name, <enigmaText.Counter301.BowstrikerSecond>
+- value: enigma•behavior•marker•bowstrikerDataSecond, bowstriker
+- name: arroweaterData
+  ints:
+  - arroweater, 1
+  - enigma•counter•role, 1
+  - hasMonsterVariantName, 1
+  - hasVariants, <add_<int_hasVariants>_1>
+  - thisBlocksEmpowerSystem, 1
+  strings:
+  - Humanoid.m_name, <enigmaText.Counter301.Arroweater>
+- value: enigma•behavior•marker•arroweaterData, arroweater
+- name: arroweaterDataSecond
+  ints:
+  - arroweater, 1
+  - enigma•counter•role, 1
+  - hasMonsterVariantName, 1
+  - hasVariants, <add_<int_hasVariants>_1>
+  - thisBlocksEmpowerSystem, 1
+  - hasMonsterSecondVariantName, 1
+  strings:
+  - Humanoid.m_name, <enigmaText.Counter301.ArroweaterSecond>
+- value: enigma•behavior•marker•arroweaterDataSecond, arroweater
+- name: spelleaterData
+  ints:
+  - spelleater, 1
+  - enigma•counter•role, 1
+  - hasMonsterVariantName, 1
+  - hasVariants, <add_<int_hasVariants>_1>
+  - thisBlocksEmpowerSystem, 1
+  strings:
+  - Humanoid.m_name, <enigmaText.Counter301.Spelleater>
+- value: enigma•behavior•marker•spelleaterData, spelleater
+- name: spelleaterDataSecond
+  ints:
+  - spelleater, 1
+  - enigma•counter•role, 1
+  - hasMonsterVariantName, 1
+  - hasVariants, <add_<int_hasVariants>_1>
+  - thisBlocksEmpowerSystem, 1
+  - hasMonsterSecondVariantName, 1
+  strings:
+  - Humanoid.m_name, <enigmaText.Counter301.SpelleaterSecond>
+- value: enigma•behavior•marker•spelleaterDataSecond, spelleater
+- name: echostrikerData
+  ints:
+  - echostriker, 1
+  - enigma•counter•role, 1
+  - hasMonsterVariantName, 1
+  - hasVariants, <add_<int_hasVariants>_1>
+  - thisBlocksEmpowerSystem, 1
+  strings:
+  - Humanoid.m_name, <enigmaText.Counter301.Echostriker>
+- value: enigma•behavior•marker•echostrikerData, echostriker
+- name: echostrikerDataSecond
+  ints:
+  - echostriker, 1
+  - enigma•counter•role, 1
+  - hasMonsterVariantName, 1
+  - hasVariants, <add_<int_hasVariants>_1>
+  - thisBlocksEmpowerSystem, 1
+  - hasMonsterSecondVariantName, 1
+  strings:
+  - Humanoid.m_name, <enigmaText.Counter301.EchostrikerSecond>
+- value: enigma•behavior•marker•echostrikerDataSecond, echostriker
+- name: magebaitData
+  ints:
+  - magebait, 1
+  - enigma•counter•role, 1
+  - hasMonsterVariantName, 1
+  - hasVariants, <add_<int_hasVariants>_1>
+  - thisBlocksEmpowerSystem, 1
+  strings:
+  - Humanoid.m_name, <enigmaText.Counter301.Magebait>
+- value: enigma•behavior•marker•magebaitData, magebait
+- name: magebaitDataSecond
+  ints:
+  - magebait, 1
+  - enigma•counter•role, 1
+  - hasMonsterVariantName, 1
+  - hasVariants, <add_<int_hasVariants>_1>
+  - thisBlocksEmpowerSystem, 1
+  - hasMonsterSecondVariantName, 1
+  strings:
+  - Humanoid.m_name, <enigmaText.Counter301.MagebaitSecond>
+- value: enigma•behavior•marker•magebaitDataSecond, magebait
+- prefab: vfx_Frost
+  type: poke, enigma•aura•expireCheckXXIII
+  filter: int, enigma•aura•owned, 1
+  condition: <realtime> >= <long_ewp_enigma•aura•expiresAt=<long_enigma•aura•expiresAt>>
+  remove: true

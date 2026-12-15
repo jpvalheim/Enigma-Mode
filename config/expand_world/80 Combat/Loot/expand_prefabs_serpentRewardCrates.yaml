@@ -1,0 +1,71 @@
+# Roll native biome loot once. The terminal swap inherits the full inventory.
+# CargoCrate has a native Floating component; ordinary chests retain their old behavior.
+- name: enigma•serpentReward•roll
+  ints:
+  - addedDefaultItems, 0
+  - InUse, 0
+  - enigma•serpentReward•rolling, 1
+  - Container.m_autoDestroyEmpty, 0
+- name: enigma•serpentReward•float
+  ints:
+  - addedDefaultItems, 1
+  - InUse, 0
+  - enigma•serpentReward•rolling, 0
+  - enigma•serpentReward•delivered, 1
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_width, 8
+  - Container.m_height, 4
+  strings:
+  - "Container.m_name, <enigmaText.Display281.EmpoweredSerpentRewards.65dbc13af574>"
+  floats:
+  - health, -1
+- prefab: TreasureChest_blackforest,TreasureChest_forestcrypt,TreasureChest_sunkencrypt,TreasureChest_mountaincave_hildir,TreasureChest_heath_hildir,TreasureChest_dvergrtower,TreasureChest_charredfortress
+  type: create
+  filter: int, enigma•serpentReward•rolling, 1
+  poke:
+  - self: true
+    pars: enigma•serpentReward•convertTick, 0
+    delay: 1
+- prefab: TreasureChest_blackforest,TreasureChest_forestcrypt,TreasureChest_sunkencrypt,TreasureChest_mountaincave_hildir,TreasureChest_heath_hildir,TreasureChest_dvergrtower,TreasureChest_charredfortress
+  type: poke, enigma•serpentReward•convert
+  filters:
+  - int, enigma•serpentReward•rolling, 1
+  - int, addedDefaultItems, 1
+  - int, InUse, 0
+  condition: '''<byte_items>'' != '''' AND ''<byte_items>'' != ''0'''
+  swap:
+  - prefab: CargoCrate
+    data: enigma•serpentReward•float
+    triggerRules: false
+  triggerRules: false
+# Native readiness gets its own attempt, but cannot start a second polling chain.
+# A native integer write emits both numeric and boolean forms; watch only exact 1.
+- prefab: TreasureChest_blackforest,TreasureChest_forestcrypt,TreasureChest_sunkencrypt,TreasureChest_mountaincave_hildir,TreasureChest_heath_hildir,TreasureChest_dvergrtower,TreasureChest_charredfortress
+  type: change, addedDefaultItems 1
+  filter: int, enigma•serpentReward•rolling, 1
+  poke:
+  - self: true
+    parameter: enigma•serpentReward•convert
+    delay: 1
+# Inventory readiness and closing wake only this reward chest.
+- prefab: TreasureChest_blackforest,TreasureChest_forestcrypt,TreasureChest_sunkencrypt,TreasureChest_mountaincave_hildir,TreasureChest_heath_hildir,TreasureChest_dvergrtower,TreasureChest_charredfortress
+  types:
+  - change, items
+  - change, InUse 0
+  filter: int, enigma•serpentReward•rolling, 1
+  poke:
+  - self: true
+    parameter: enigma•serpentReward•convert
+    delay: 0.05
+
+# Finite native-loot readiness recovery; original create/change origins remain independent.
+- prefab: TreasureChest_blackforest,TreasureChest_forestcrypt,TreasureChest_sunkencrypt,TreasureChest_mountaincave_hildir,TreasureChest_heath_hildir,TreasureChest_dvergrtower,TreasureChest_charredfortress
+  type: poke, enigma•serpentReward•convertTick
+  filter: int, enigma•serpentReward•rolling, 1
+  condition: <par1> >= 0 AND <par1> < 16 AND <par1> = <floor_<par1>>
+  poke:
+  - self: <lt_<par1>_15>
+    pars: enigma•serpentReward•convertTick, <add_<par1>_1>
+    delay: 2
+  - self: true
+    parameter: enigma•serpentReward•convert

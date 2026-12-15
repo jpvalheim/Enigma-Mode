@@ -1,0 +1,1361 @@
+- valueGroup: enigma•pioneer•rewards
+  values:
+  - MoldArmorGoldChest
+  - MoldArmorGoldHelmet
+  - MoldArmorGoldLegs
+  - MoldArmorMageChest
+  - MoldArmorMageHelmet
+  - MoldArmorMageLegs
+  - MoldArmorMediumHelmet
+  - MoldArmorMediumLegs
+  - MoldArmormediumChest
+  - MoldAtgeir
+  - MoldAxe
+  - MoldAxe2H
+  - MoldBow
+  - MoldCrossbow
+  - MoldFistweapon
+  - MoldKeys
+  - MoldKnife
+  - MoldMace
+  - MoldMace2H
+  - MoldShieldBuckler
+  - MoldShieldRound
+  - MoldShieldTower
+  - MoldSpear
+  - MoldStaffOrbofAhri
+  - MoldStafffrostorbs
+  - MoldStaffspiritcaller
+  - MoldStaffthunderblood
+  - MoldSword
+  - MoldSword2H
+  - MoldSmallParts
+- name: enigma•pioneer•new
+  ints:
+  - enigma•pioneer•rewardAmount, <enigma•pioneer67•coalAmounts>
+  - enigma•pioneer, 1
+  - enigma•dvergr•nameExempt, 1
+  - thisBlocksEmpowerSystem, 1
+  - CoinTrader, 0
+  - isSwapTrader, 0
+  - level, 1
+  - enigma•dvergr•ordinarySaleBuyer, 0
+  - ewp_pioneer162•schema, 1
+  - ewp_pioneer162•legacyHold, 0
+  strings:
+  - enigma•pioneer•id, <enigmaWorldId>•<zdo>
+  - enigma•pioneer•reward, <enigma•pioneer•rewards>
+  - enigma•pioneer•first, <enigmaDwarfFirstNames>
+  - enigma•pioneer•clan, <enigmaDwarfClans>
+  - ewp_e6•pioneer•world, <enigmaWorldId>
+  longs:
+  - enigma•pioneer•initialPrice, <mullong_<randi_5_51>_10>
+  persistent: true
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  type: create
+  globalKeys: enigma•pioneer•enabled 1
+  biomes: DeepNorth
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•pioneer, 1
+  - int, enigma•deepnorth•researcher, 1
+  poke:
+  - self: <ne_<int_CoinTrader=0>_1>
+    parameter: enigma•pioneer•draw
+  - self: true
+    parameter: enigma•pioneer•resolve
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pioneer•draw
+  data: int, enigma•pioneer•draw, <randi_0_5>
+  injectData: true
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pioneer•resolve
+  filter: int, enigma•pioneer•draw, 0
+  remove: true
+  triggerRules: false
+  spawn:
+  - prefab: DvergerMageSupport
+    owner: 0
+    data: enigma•pioneer•new
+    triggerRules: false
+  poke:
+  - prefab: DvergerMageSupport
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, enigma•pioneer, 1
+    - string, enigma•pioneer•id, <enigmaWorldId>•<zdo>
+    limit: 1
+    parameter: enigma•pioneer•ensure
+  condition: <int_CoinTrader=0> != 1 AND NOT (<magnitude_<x>,<z>,0> >= 9900 AND <y> >= 110)
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pioneer•resolve
+  poke:
+  - self: true
+    parameter: enigma•pioneer•ordinaryCreate
+  condition: <int_CoinTrader=0> = 1 OR (<int_enigma•pioneer•draw> >= 1 AND <int_enigma•pioneer•draw> <= 4)
+- prefab: Player
+  type: state, resetcloth
+  globalKeys: enigma•pioneer•enabled 1
+  poke:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+    maxDistance: 32
+    maxHeight: 32
+    filter: int, enigma•pioneer, 1
+    parameter: enigma•pioneer•ensure
+    limit: 12
+    bannedFilters:
+    - int, enigma•summer•ally, 1
+    - enigma•pioneer4604•modernHeld
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pioneer•ensure
+  filter: int, enigma•pioneer, 1
+  condition: ('<load_enigma•pioneer•balance•<string_enigma•pioneer•id>>' = '') AND <int_ewp_pioneer162•schema> = 1 AND <int_ewp_pioneer162•legacyHold> =
+    0
+  exec: <save_enigma•pioneer•balance•<string_enigma•pioneer•id>_<long_enigma•pioneer•initialPrice>>
+  poke:
+  - self: true
+    pars: enigma•dvergrClan•begin
+  - self: true
+    parameter: enigma•pioneer•inheritClan
+    delay: 0.2
+  - self: true
+    parameter: enigma•pioneer•render
+  - self: true
+    parameter: enigma•pioneer•reconcile
+  - self: true
+    pars: e6•pioneer•recoverInput
+    delay: 0.02
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pioneer•ensure
+  filter: int, enigma•pioneer, 1
+  condition: ('<load_enigma•pioneer•balance•<string_enigma•pioneer•id>>' != '' AND <long_enigma•pioneer•rendered> != <load_enigma•pioneer•balance•<string_enigma•pioneer•id>>)
+    AND <int_ewp_pioneer162•schema> = 1 AND <int_ewp_pioneer162•legacyHold> = 0
+  poke:
+  - self: true
+    pars: enigma•dvergrClan•begin
+  - self: true
+    parameter: enigma•pioneer•inheritClan
+    delay: 0.2
+  - self: true
+    parameter: enigma•pioneer•render
+  - self: true
+    parameter: enigma•pioneer•reconcile
+  - self: true
+    pars: e6•pioneer•recoverInput
+    delay: 0.02
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pioneer•render
+  filter: int, enigma•pioneer, 1
+  condition: <addlong_0_<load_enigma•pioneer•issued•<string_enigma•pioneer•id>>> = 0 AND <load_enigma•pioneer•balance•<string_enigma•pioneer•id>> > 0
+  poke:
+  - self: true
+    parameter: enigma•pioneer•renderCommit
+  - self: true
+    parameter: enigma•pioneer•renderFinal
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pioneer•renderCommit
+  data: enigma•pioneer•panel
+  injectData: true
+- name: enigma•pioneer•panel
+  strings:
+  - Humanoid.m_name, <enigmaText.Display281.PioneerAncientCoins.976289dc6c29>
+  longs:
+  - enigma•pioneer•rendered, <load_enigma•pioneer•balance•<string_enigma•pioneer•id>>
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pioneer•renderFinal
+  data: string, Humanoid.m_name, <string_Humanoid.m_name>
+  injectData: false
+- prefab: AncientCoin
+  type: create
+  globalKeys: enigma•pioneer•enabled 1
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  condition: <int_pickedUp=0> = 1 AND (((<int_stack> > 0 AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <max_0_<sub_1_<min_1_<max_<int_enigma•itemOperation•restoredHold68>_<int_enigma•itemOperation•uncertain>>>>> = 1) AND '<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND '<pid>' != '' AND '<load_enigma•public282•body•<cid>>' != '' AND <len_<byte_itemData>> >= 12) AND <int_stack> != 999)
+  poke:
+  - self: true
+    parameter: enigma•pioneer•coinIdentity
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+    maxDistance: 4
+    maxHeight: 4
+    filter: int, enigma•pioneer, 1
+    random: false
+    limit: 1
+    pars: enigma•pioneer•accept, <zdo>, <int_stack>, <byte_itemData>, <load_enigma•public282•body•<cid>>, <cid>, <pid>, <owner>, <enigmaWorldId>, <string_ewp_e6•pioneer•operation>
+    delay: 0.02
+- prefab: AncientCoin
+  type: create
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  condition: ('<config_Enigma_mode>' = 'Development') AND (<int_pickedUp=0> = 1 AND (((<int_stack> > 0 AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <max_0_<sub_1_<min_1_<max_<int_enigma•itemOperation•restoredHold68>_<int_enigma•itemOperation•uncertain>>>>>
+    = 1) AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND '<pid>' != '' AND '<load_enigma•public282•body•<cid>>' != '' AND <len_<byte_itemData>> >= 12) AND
+    <int_stack> != 999))
+  poke:
+  - self: true
+    parameter: enigma•pioneer•coinIdentity
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+    maxDistance: 4
+    maxHeight: 4
+    random: false
+    limit: 1
+    pars: enigma•pioneer•accept, <zdo>, <int_stack>, <byte_itemData>, <load_enigma•public282•body•<cid>>, <cid>, <pid>, <owner>, <enigmaWorldId>, <string_ewp_e6•pioneer•operation>
+    delay: 0.02
+    filters: &id001
+    - int, enigma•pioneer, 1
+    - int, enigma•testTradersX•actor, 1
+    - int, enigma•testTradersX•initialized, 1
+    - string, enigma•testTradersX•role, pioneer
+    - string, enigma•testTradersX•caller, <cid>
+    bannedFilters: &id002
+    - int, dead, 1
+    - int, e21•reset•condemned, 1
+  bannedGlobalKeys: enigma•pioneer•enabled 1
+  objects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+    maxDistance: 4
+    maxHeight: 4
+    filters: *id001
+    bannedFilters: *id002
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pioneer•accept
+  filter: int, enigma•pioneer, 1
+  condition: (('<load_enigma•pioneer•coin•<par1>>' = '' AND <addlong_0_<load_enigma•pioneer•issued•<string_enigma•pioneer•id>>> = 0 AND '<load_enigma•pioneer•balance•<string_enigma•pioneer•id>>'
+    != '' AND <load_enigma•pioneer•balance•<string_enigma•pioneer•id>> > 0 AND <int_ewp_e6•pioneer•phase> = 0 AND 'world•<par8>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'world•<string_ewp_e6•pioneer•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<par9>' != '') AND (<int_e21•reset•condemned> != 1)) AND
+    <int_ewp_pioneer162•schema> = 1 AND <int_ewp_pioneer162•legacyHold> = 0
+  objects:
+  - prefab: AncientCoin
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, stack, <par2>
+    - string, enigma•pioneer•coinId, <par1>
+    - enigma•itemService•restoredFree
+    - bytes, itemData, <par3>
+    - string, ewp_e6•pioneer•operation, <par9>
+    - string, ewp_e6•pioneer•cid, <par5>
+    bannedFilters:
+    - int, enigma•itemOperation•accepted, 1
+    - int, enigma•itemOperation•restoredHold68, 1
+    - int, enigma•transaction•state, 1;2147483647
+  - prefab: Player
+    maxDistance: 4
+    maxHeight: 4
+    filter: long, playerID, <par5>
+  exec: <save_enigma•pioneer•coin•<par1>_<string_enigma•pioneer•id>>
+  poke:
+  - target: <par1>
+    pars: enigma•itemService•adopt68, Pioneer, <par9>, <par5>, <zdo>
+  - target: <par4>
+    pars: e6•pioneer•ownerReady, <zdo>, <string_enigma•pioneer•id>, <par9>, <par3>, <par4>, <par5>, <par6>, <par7>, <par2>, <par1>, <par8>
+    delay: 0.03
+  - self: true
+    pars: e6•pioneer•intakeTimeout, <par9>
+    delay: 16
+  data: e6•pioneer•reserved
+  injectData: true
+- prefab: AncientCoin
+  type: poke, enigma•pioneer•consume
+  condition: '''<load_enigma•pioneer•coin•<zdo>>'' = ''<par2>'' AND ''<string_ewp_e6•pioneer•operation>'' = ''<par3>'' AND ''world•<string_ewp_e6•pioneer•world>''
+    = ''world•<par_11>'' AND ''world•<par_11>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND <int_stack> = <par9> AND <int_pickedUp> = 1 AND <addlong_0_<load_e6•pioneer•consume•<par3>>>
+    = 0'
+  remove: true
+  triggerRules: false
+  spawn:
+  - prefab: vfx_Place_charcoalkiln
+    data: enigma•trade64•smallVanish
+    triggerRules: false
+  filters:
+  - enigma•itemService•snapshotMatches
+  - int, enigma•itemOperation•accepted, 1
+  - string, enigma•itemOperation•id, <par3>
+  - string, enigma•itemOperation•owner, <par6>
+  - string, enigma•itemOperation•kind, Pioneer
+  - bytes, itemData, <par4>
+  objects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+    bannedFilter: int, e21•reset•condemned, 1
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, enigma•pioneer, 1
+    - int, ewp_e6•pioneer•phase, 1
+    - string, enigma•pioneer•id, <par2>
+    - string, ewp_e6•pioneer•operation, <par3>
+    - string, ewp_e6•pioneer•merchant, <par1>
+  exec: <save_e6•pioneer•consume•<par3>_1>
+  poke:
+  - target: <par1>
+    pars: e6•pioneer•inputRetryXXVIII, <par3>, 0
+    delay: 0.1
+  objectsLimit: 1;1
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pioneer•issue
+  filter: int, enigma•pioneer, 1
+  condition: (<load_enigma•pioneer•balance•<string_enigma•pioneer•id>> = 0 AND <addlong_0_<load_enigma•pioneer•issued•<string_enigma•pioneer•id>>> = 0 AND
+    '<string_enigma•pioneer•id>' != '' AND '<string_enigma•pioneer•reward>' != '' AND <int_ewp_e6•pioneer•issued> = 0 AND <int_ewp_e6•pioneer•phase> = 0
+    AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<string_ewp_e6•pioneer•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND '<load_enigma•pioneer•balance•<string_enigma•pioneer•id>>' != '') AND <int_ewp_pioneer162•schema> = 1 AND <int_ewp_pioneer162•legacyHold> = 0
+  exec: <save_enigma•pioneer•issued•<string_enigma•pioneer•id>_1>
+  spawn:
+  - prefab: <string_enigma•pioneer•reward>
+    triggerRules: true
+    data: <enigma•moldEducation216•pioneerData•<string_enigma•pioneer•reward>>
+    condition: <addlong_0_<load_enigma•pioneer•rewardObserved•<string_enigma•pioneer•id>>> != 1
+  - prefab: AncientCoin
+    pos: 0.6,0,0.2
+    data: enigma•pioneer•changeReceipt
+    condition: <load_enigma•pioneer•over•<string_enigma•pioneer•id>> > 0 AND <addlong_0_<load_enigma•pioneer•changeObserved•<string_enigma•pioneer•id>>>
+      != 1
+    triggerRules: true
+  poke:
+  - self: true
+    parameter: enigma•pioneer•reconcile
+    delay: 0.05
+  - self: true
+    parameter: enigma•pioneer•reconcile
+    delay: 2
+  data: e6•pioneer•issuedState
+  injectData: true
+- prefab: Player
+  type: poke, enigma•pioneer•credit
+  exec: <save++_<cid>•pioneer•offers>
+  log:
+  - logFile: heatmap
+    log: ENIGMA_LOG_ROUTE|to=heatmap|EJ4|schema=4|event=pioneer_reward_observed|event_id=pioneer-observed:<par1>:<cid>:<zdo>:<ticks>|correlation_id=pioneer:<par1>|cid=<cid>|player_name=<pname>|reward=<par2>|utc=<realtime>|evidence=closest-one-player-credit|pickup=unverified
+  condition: '''identity•<cid>'' = ''identity•<par3>'' AND ''identity•<long_playerID>'' = ''identity•<par3>'' AND ''world•<par4>'' = ''world•<globalkey_enigma•world•id=unbound>'''
+- prefab: NpcTalk
+  type: poke, enigma•pioneer•ordinaryCreate
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - isBankTeller
+  locations: DvergrBank1
+  locationDistance: 30
+  data: dvergrBankTeller
+  injectData: false
+  weight: 1e+30
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 20
+  biomes: DeepNorth
+  condition: <int_CoinTrader=0> != 1 AND ('<biome>' = 'DeepNorth')
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pioneer•ordinaryCreate
+  filter: traderDvergrDrakkarQuestNoDrakkar
+  remove: true
+  removeDelay: 12.3
+  weight: 1e+30
+  spawns:
+  - vfx_Place_charcoalkiln, 0,0,0, 0,0,0, notPersistant, 11.9
+  - fx_Fader_Roar_Projectile_Hit, 0,0,0, 0,0,0, notPersistant, 12
+  - fx_Fader_Roar, 0,0,0, 0,0,0, notPersistant, 11.7
+  biomes: DeepNorth
+  condition: '''<biome>'' = ''DeepNorth'''
+- prefab: Dverger,DvergerAshlands,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pioneer•ordinaryCreate
+  poke:
+  - self: true
+    delay: 12
+    parameter: enigma•dvergrToker•roll
+  biomes: DeepNorth
+  condition: '''<biome>'' = ''DeepNorth'''
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pioneer•ordinaryCreate
+  filter: int, townfall•utilityDvergr, 1
+  poke:
+  - self: true
+    pars: townfall•routeController1, <string_townfall•controllerZdo>, townfall•utilityDvergrRegistered, <zdo>, 0
+  biomes: DeepNorth
+  condition: ('<biome>' = 'DeepNorth') AND ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  globalKeys: allowspicers
+  type: poke, enigma•pioneer•ordinaryCreate
+  filter: isSiegeMember
+  remove: true
+  removeDelay: 600
+  biomes: DeepNorth
+  condition: '''<biome>'' = ''DeepNorth'''
+- prefab: NpcTalk
+  type: poke, enigma•pioneer•ordinaryCreate
+  filter: int, isSwapTrader, 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•swapTrader•claimCandidate, 1
+  data: int, enigma•swapTrader•claimCandidate, 1
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•swapTrader•claimActive
+    delay: 0.05
+  biomes: DeepNorth
+  condition: '''<biome>'' = ''DeepNorth'''
+- prefab: NpcTalk
+  excludePrefab: ShadowPerson
+  type: poke, enigma•pioneer•ordinaryCreate
+  filter: int, isSwapTrader, 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, swapTraderIsReady, 1
+  poke:
+  - self: true
+    parameter: updateSwapTrader
+  biomes: DeepNorth
+  condition: '''<biome>'' = ''DeepNorth'''
+- prefab: NpcTalk
+  excludePrefab: ShadowPerson
+  globalKeys: allowspicers
+  bannedGlobalKeys: dvergrPlagueActive,dvergrPlagueWinter,dvergrPlagueCull
+  type: poke, enigma•pioneer•ordinaryCreate
+  remove: true
+  removeDelay: 2
+  triggerRules: true
+  poke:
+  - self: true
+    pars: enigma•creatureBirth24•depart, 2, 1
+  locations: Mistlands_Harbour1,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth,Mistlands_Harbour1:Extras,Mistlands_Harbour1:BankSettlement346,Mistlands_Harbour1:Meadows
+  locationDistance: 30
+  chance: 0.6
+  spawn:
+  - prefab: <coinTraderTypeRoller>
+    owner: 0
+    data: <<spawnAnyCoinTrader>>
+    pos: <randi_-2_2>,<randi_-2_2>,0
+    delay: <veryShortRandomizedDelays>
+  - prefab: <coinTraderTypeRoller>
+    owner: 0
+    data: <<spawnAnyCoinTrader>>
+    pos: <randi_-2_2>,<randi_-2_2>,0
+    delay: <veryShortRandomizedDelays>
+  bannedObjectsLimit: 3
+  bannedObjects:
+  - prefab: NpcTalk
+    maxDistance: 40
+  bannedFilters:
+  - isWanderingDvergr
+  - isDvergrScrapper
+  - checkDvergrGemologist
+  - int, enigma•summer•ally, 1
+  - int, isSwapTrader, 1
+  - isCoinTrader
+  biomes: DeepNorth
+  condition: '''<biome>'' = ''DeepNorth'''
+- prefab: NpcTalk
+  excludePrefab: ShadowPerson
+  globalKeys: allowspicers
+  bannedGlobalKeys: dvergrPlagueActive,dvergrPlagueWinter,dvergrPlagueCull
+  type: poke, enigma•pioneer•ordinaryCreate
+  remove: true
+  removeDelay: 2
+  triggerRules: true
+  poke:
+  - self: true
+    pars: enigma•creatureBirth24•depart, 2, 1
+  locations: CharredTowerRuins1_dvergr
+  locationDistance: 30
+  chance: 0.6
+  spawn:
+  - prefab: <coinTraderTypeRoller>
+    owner: 0
+    data: <<spawnAnyCoinTrader>>
+    pos: <randi_-6_6>,<randi_-6_6>,0
+    delay: <veryShortRandomizedDelays>
+  - prefab: <coinTraderTypeRoller>
+    owner: 0
+    data: <<spawnAnyCoinTrader>>
+    pos: <randi_-6_6>,<randi_-6_6>,0
+    delay: <veryShortRandomizedDelays>
+  bannedObjectsLimit: 5
+  bannedObjects:
+  - prefab: NpcTalk
+    maxDistance: 40
+  bannedFilters:
+  - isWanderingDvergr
+  - isDvergrScrapper
+  - checkDvergrGemologist
+  - int, enigma•summer•ally, 1
+  - int, isSwapTrader, 1
+  - isCoinTrader
+  biomes: DeepNorth
+  condition: '''<biome>'' = ''DeepNorth'''
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  excludePrefab: ShadowPerson
+  globalKeys: allowspicers
+  type: poke, enigma•pioneer•ordinaryCreate
+  filter: isCoinTrader
+  maxDistance: 9960
+  poke:
+  - self: true
+    pars: enigma•coinTrader•ensureOfferDisplay
+    delay: 4
+  spawn:
+  - prefab: vfx_LightFoot
+    data: int, specialSpawnerData, 1
+    triggerRules: true
+    pos: 0,0,-15
+  biomes: DeepNorth
+  condition: '''<biome>'' = ''DeepNorth'''
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  excludePrefab: ShadowPerson
+  type: poke, enigma•pioneer•ordinaryCreate
+  filter: isCoinTrader
+  minDistance: 9960
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, enigma•worldSerpent•traderNode, 1
+    - int, enigma•worldSerpent•schema, 1
+    bannedFilter: int, enigma•worldSerpent•traderBound, 1
+    limit: 1
+    maxDistance: 60
+    maxHeight: 2500
+    pars: enigma•worldSerpent•bindTrader, <zdo>
+    delay: 0
+  biomes: DeepNorth
+  condition: '''<biome>'' = ''DeepNorth'''
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  excludePrefab: ShadowPerson
+  globalKeys: allowspicers
+  type: poke, enigma•pioneer•ordinaryCreate
+  filter: isCoinTrader
+  minDistance: 9960
+  poke:
+  - self: true
+    pars: enigma•coinTrader•ensureOfferDisplay
+    delay: 4
+  biomes: DeepNorth
+  condition: '''<biome>'' = ''DeepNorth'''
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pioneer•ordinaryCreate
+  filters:
+  - int, enigma•meadowsAvenger•identity, 1
+  - int, enigma•meadowsAvenger•relocationPending, 0
+  poke:
+  - self: true
+    pars: enigma•meadowsAvenger•arrival, <string_enigma•meadowsAvenger•assignmentToken>
+    delay: 0.15
+  biomes: DeepNorth
+  condition: '''<biome>'' = ''DeepNorth'''
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pioneer•ordinaryCreate
+  poke:
+  - self: true
+    pars: enigma•dvergr•assignOrdinarySaleCapability
+    delay: 3
+  biomes: DeepNorth
+  condition: '''<biome>'' = ''DeepNorth'''
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  type: poke, enigma•pioneer•ordinaryCreate
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•dvergr•clanSchema, 2
+  data: enigma•dvergrClan•entrySnapshot
+  injectData: true
+  poke:
+  - self: true
+    delay: 2
+    pars: enigma•dvergrClan•begin
+  biomes: DeepNorth
+  condition: '''<biome>'' = ''DeepNorth'''
+- prefab: NpcTalk
+  excludePrefab: ShadowPerson
+  globalKeys: allowspicers
+  type: poke, enigma•pioneer•ordinaryCreate
+  injectData: true
+  data: <rollWanderingDvergr>
+  bannedFilters:
+  - int, CoinTrader, 1
+  - int, enigma•summer•ally, 1
+  - checkDvergrGemologist
+  - int, isSwapTrader, 1
+  spawnDelay: 2.8
+  spawns:
+  - vfx_Place_charcoalkiln
+  - fx_DvergerMage_Mistile_die
+  - vfx_MeadStrength, 0,0,0, 0,0,0, specialCoinTraderSpawner, true
+  poke:
+  - self: true
+    parameter: spawnDvergrData
+    delay: 3
+  bannedLocations: DvergrBank1,TheFloorTradeHQ,FinalKonarSlayerTower,FinalOceanKonarSlayerTower:MeadowUnique,FinalOceanKonarSlayerTower
+  bannedLocationDistance: 100
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - Player, 10
+  - NpcTalk, 7, isWanderingDvergr
+  objects:
+  - Player, 128
+  chance: 0.6
+  biomes: DeepNorth
+  locationDistance: 100
+  condition: '''<biome>'' = ''DeepNorth'''
+- prefab: NpcTalk
+  excludePrefab: ShadowPerson
+  globalKeys: allowspicers
+  type: poke, enigma•pioneer•ordinaryCreate
+  minY: 2000
+  injectData: true
+  data: <rollWanderingDvergr>
+  bannedFilters:
+  - int, CoinTrader, 1
+  - int, enigma•summer•ally, 1
+  - checkDvergrGemologist
+  - int, isSwapTrader, 1
+  spawnDelay: 2.8
+  spawns:
+  - vfx_Place_charcoalkiln
+  - fx_DvergerMage_Mistile_die
+  poke:
+  - self: true
+    parameter: spawnDvergrData
+    delay: 3
+  bannedLocations: DvergrBank1,TheFloorTradeHQ,FinalKonarSlayerTower,FinalOceanKonarSlayerTower:MeadowUnique,FinalOceanKonarSlayerTower
+  bannedLocationDistance: 100
+  bannedObjectsLimit: 2
+  bannedObjects:
+  - prefab: Player
+    maxHeight: 4
+    maxDistance: 10
+  - prefab: NpcTalk
+    maxHeight: 20
+    maxDistance: 10
+    data: isWanderingDvergr
+  objects:
+  - Player, 128
+  chance: 0.2
+  locationDistance: 100
+  biomes: DeepNorth
+  condition: '''<biome>'' = ''DeepNorth'''
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  type: poke, enigma•pioneer•ordinaryCreate
+  poke:
+  - self: true
+    parameter: enigma•dvergr•renameV3
+    delay: 6
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•dvergr•namingEdition, 1
+  - int, enigma•dvergr•nameExempt, 1
+  - int, plagueStage, 1;2
+  - int, enigma•plague•visibleStage, 3
+  - int, hasMonsterVariantName, 1
+  - int, enigma•primaryBehavior•locked, 1
+  biomes: DeepNorth
+  condition: '''<biome>'' = ''DeepNorth'''
+- prefab: AncientCoin
+  type: poke, enigma•pioneer•coinIdentity
+  data: e6•pioneer•coinIdentity
+  injectData: true
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  type: poke, enigma•pioneer•inheritClan
+  filters:
+  - int, enigma•pioneer, 1
+  - int, enigma•dvergrClan•territoryCommitted, 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•pioneer•clanInherited, 1
+  condition: '''<string_enigma•dvergr•territoryClan>'' != '''''
+  data: enigma•pioneer•inheritedClan
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•pioneer•render
+    delay: 0.05
+- name: enigma•pioneer•inheritedClan
+  ints:
+  - enigma•pioneer•clanInherited, 1
+  strings:
+  - enigma•pioneer•clan, <string_enigma•dvergr•territoryClan>
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  type: poke, enigma•pioneer•ensure
+  filter: int, enigma•pioneer, 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•pioneer•clanInherited, 1
+  poke:
+  - self: true
+    pars: enigma•dvergrClan•begin
+  - self: true
+    parameter: enigma•pioneer•inheritClan
+    delay: 0.2
+  - self: true
+    parameter: enigma•pioneer•reconcile
+  - self: true
+    pars: e6•pioneer•recoverInput
+    delay: 0.02
+  condition: <int_ewp_pioneer162•schema> = 1 AND <int_ewp_pioneer162•legacyHold> = 0
+- prefab: Player
+  type: state, join
+  bannedGlobalKeys: enigma•pioneer•enabled 1
+  commands:
+  - setkey enigma•pioneer•enabled 1
+- name: enigma•pioneer•rewardReceipt
+  strings:
+  - enigma•pioneer•contract, <string_enigma•pioneer•id>
+  - enigma•pioneer•issuer, <zdo>
+  - enigma•pioneer•expectedReward, <string_enigma•pioneer•reward>
+  - ewp_e6•pioneer•world, <string_ewp_e6•pioneer•world>
+  - ewp_e6•pioneer•operation, <string_ewp_e6•pioneer•operation>
+  - ewp_e6•pioneer•cid, <string_ewp_e6•pioneer•cid>
+  ints:
+  - enigma•pioneer•outputKind, 1
+  - enigma•pioneer•expectedAmount, <enigma•pioneer67•amount•<string_enigma•pioneer•reward>>
+  - stack, <enigma•pioneer67•amount•<string_enigma•pioneer•reward>>
+- name: enigma•pioneer•changeReceipt
+  strings:
+  - enigma•pioneer•contract, <string_enigma•pioneer•id>
+  - enigma•pioneer•issuer, <zdo>
+  - ewp_e6•pioneer•world, <string_ewp_e6•pioneer•world>
+  - ewp_e6•pioneer•operation, <string_ewp_e6•pioneer•operation>
+  - ewp_e6•pioneer•cid, <string_ewp_e6•pioneer•cid>
+  ints:
+  - enigma•pioneer•outputKind, 2
+  - stack, <load_enigma•pioneer•over•<string_enigma•pioneer•id>>
+- prefab: ItemDrop
+  type: poke, enigma•pioneer•outputReadback
+  filter: int, enigma•pioneer•outputKind, 1
+  condition: ('<prefab>' = '<string_enigma•pioneer•expectedReward>' AND <int_stack> = <max_1_<int_enigma•pioneer•expectedAmount>> AND <addlong_0_<load_enigma•pioneer•rewardObserved•<string_enigma•pioneer•contract>>>
+    != 1) AND 'world•<string_ewp_e6•pioneer•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_ewp_e6•pioneer•operation>' != '' AND <addlong_0_<load_enigma•pioneer•issued•<string_enigma•pioneer•contract>>>
+    = 1
+  exec: <save_enigma•pioneer•rewardObserved•<string_enigma•pioneer•contract>_1> <save_enigma•pioneer•rewardZdo•<string_enigma•pioneer•contract>_<zdo>>
+  poke:
+  - prefab: NpcTalk
+    maxDistance: 16
+    maxHeight: 16
+    limit: 1
+    filters:
+    - string, enigma•pioneer•id, <string_enigma•pioneer•contract>
+    - int, enigma•pioneer, 1
+    bannedFilter: int, enigma•summer•ally, 1
+    pars: enigma•pioneer•outputConfirmed, <string_enigma•pioneer•contract>, 1, <zdo>
+  - target: <string_enigma•pioneer•issuer>
+    parameter: enigma•pioneer•settle
+    delay: 0.01
+- prefab: AncientCoin
+  type: poke, enigma•pioneer•outputReadback
+  filter: int, enigma•pioneer•outputKind, 2
+  condition: (<int_stack> = <load_enigma•pioneer•over•<string_enigma•pioneer•contract>> AND <int_stack> > 0) AND 'world•<string_ewp_e6•pioneer•world>' =
+    'world•<globalkey_enigma•world•id=unbound>' AND '<string_ewp_e6•pioneer•operation>' != '' AND <addlong_0_<load_enigma•pioneer•issued•<string_enigma•pioneer•contract>>>
+    = 1
+  exec: <save_enigma•pioneer•changeObserved•<string_enigma•pioneer•contract>_1>
+  poke:
+  - prefab: NpcTalk
+    maxDistance: 16
+    maxHeight: 16
+    limit: 1
+    filters:
+    - string, enigma•pioneer•id, <string_enigma•pioneer•contract>
+    - int, enigma•pioneer, 1
+    bannedFilter: int, enigma•summer•ally, 1
+    pars: enigma•pioneer•outputConfirmed, <string_enigma•pioneer•contract>, 2, <zdo>
+  - target: <string_enigma•pioneer•issuer>
+    parameter: enigma•pioneer•settle
+    delay: 0.01
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pioneer•settle
+  filter: int, enigma•pioneer, 1
+  condition: <addlong_0_<load_enigma•pioneer•rewardObserved•<string_enigma•pioneer•id>>> = 1 AND (<load_enigma•pioneer•over•<string_enigma•pioneer•id>>
+    = 0 OR <addlong_0_<load_enigma•pioneer•changeObserved•<string_enigma•pioneer•id>>> = 1) AND <load_enigma•pioneer•issued•<string_enigma•pioneer•id>>
+    != 2 AND 'world•<string_ewp_e6•pioneer•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+  exec: <save_enigma•pioneer•issued•<string_enigma•pioneer•id>_2>
+  poke:
+  - prefab: Player
+    maxDistance: 12
+    maxHeight: 12
+    limit: 1
+    random: false
+    pars: enigma•pioneer•credit, <string_enigma•pioneer•id>, <string_enigma•pioneer•reward>, <string_ewp_e6•pioneer•cid>, <enigmaWorldId>
+    filter: long, playerID, <string_ewp_e6•pioneer•cid>
+  remove: true
+  triggerRules: false
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pioneer•reconcile
+  filter: int, enigma•pioneer, 1
+  condition: ((<load_enigma•pioneer•issued•<string_enigma•pioneer•id>> = 1) AND 'world•<string_ewp_e6•pioneer•world>' = 'world•<globalkey_enigma•world•id=unbound>')
+    AND <int_ewp_pioneer162•schema> = 1 AND <int_ewp_pioneer162•legacyHold> = 0
+  poke:
+  - prefab: ItemDrop
+    maxDistance: 12
+    maxHeight: 12
+    limit: 2
+    filter: string, enigma•pioneer•contract, <string_enigma•pioneer•id>
+    parameter: enigma•pioneer•outputReadback
+  - self: true
+    parameter: enigma•pioneer•settle
+  - self: true
+    parameter: enigma•pioneer•resumeMissing
+    delay: 0.5
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pioneer•reconcile
+  filter: int, enigma•pioneer, 1
+  condition: ((<load_enigma•pioneer•balance•<string_enigma•pioneer•id>> = 0 AND <addlong_0_<load_enigma•pioneer•issued•<string_enigma•pioneer•id>>> = 0
+    AND '<load_enigma•pioneer•balance•<string_enigma•pioneer•id>>' != '') AND 'world•<string_ewp_e6•pioneer•world>' = 'world•<globalkey_enigma•world•id=unbound>')
+    AND <int_ewp_pioneer162•schema> = 1 AND <int_ewp_pioneer162•legacyHold> = 0
+  poke:
+  - prefab: ItemDrop
+    maxDistance: 64
+    maxHeight: 64
+    limit: 4
+    filter: string, enigma•pioneer•contract, <string_enigma•pioneer•id>
+    parameter: enigma•pioneer•outputReadback
+  - self: true
+    parameter: enigma•pioneer•settle
+  - self: true
+    parameter: enigma•pioneer•issue
+    delay: 0.05
+- prefab: ItemDrop
+  type: create
+  filter: int, enigma•pioneer•outputKind, 1
+  weight: 1.0e+30
+  poke:
+  - self: true
+    parameter: enigma•pioneer•outputReadback
+- prefab: AncientCoin
+  type: create
+  filter: int, enigma•pioneer•outputKind, 2
+  weight: 1.0e+30
+  poke:
+  - self: true
+    parameter: enigma•pioneer•outputReadback
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pioneer•outputConfirmed
+  filters:
+  - int, enigma•pioneer, 1
+  - string, enigma•pioneer•id, <par1>
+  condition: (<par2> = 1) AND 'world•<string_ewp_e6•pioneer•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+  data: int, enigma•pioneer•rewardObserved, 1
+  injectData: true
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pioneer•resumeMissing
+  filter: int, enigma•pioneer, 1
+  condition: (<int_enigma•pioneer•rewardObserved> = 1) AND 'world•<string_ewp_e6•pioneer•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+  exec: <save_enigma•pioneer•rewardObserved•<string_enigma•pioneer•id>_1>
+  poke:
+  - self: true
+    parameter: enigma•pioneer•settle
+    delay: 0.01
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pioneer•resumeMissing
+  filter: int, enigma•pioneer, 1
+  condition: (<load_enigma•pioneer•issued•<string_enigma•pioneer•id>> = 1 AND <addlong_0_<load_enigma•pioneer•rewardObserved•<string_enigma•pioneer•id>>>
+    = 0 AND <int_enigma•pioneer•rewardObserved> = 0 AND <realtime> >= <addlong_<long_enigma•pioneer•issuedAt>_2>) AND 'world•<string_ewp_e6•pioneer•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>'
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: ItemDrop
+    maxDistance: 64
+    maxHeight: 64
+    filters:
+    - string, enigma•pioneer•contract, <string_enigma•pioneer•id>
+    - int, enigma•pioneer•outputKind, 1
+  poke:
+  - self: true
+    pars: e6•pioneer•held, <string_ewp_e6•pioneer•operation>
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pioneer•outputConfirmed
+  filters:
+  - int, enigma•pioneer, 1
+  - string, enigma•pioneer•id, <par1>
+  condition: (<par2> = 2) AND 'world•<string_ewp_e6•pioneer•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+  data: int, enigma•pioneer•changeObserved, 1
+  injectData: true
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pioneer•resumeMissing
+  filter: int, enigma•pioneer, 1
+  condition: (<int_enigma•pioneer•changeObserved> = 1) AND 'world•<string_ewp_e6•pioneer•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+  exec: <save_enigma•pioneer•changeObserved•<string_enigma•pioneer•id>_1>
+  poke:
+  - self: true
+    parameter: enigma•pioneer•settle
+    delay: 0.01
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pioneer•resumeMissing
+  filter: int, enigma•pioneer, 1
+  condition: (<load_enigma•pioneer•issued•<string_enigma•pioneer•id>> = 1 AND <addlong_0_<load_enigma•pioneer•changeObserved•<string_enigma•pioneer•id>>>
+    = 0 AND <int_enigma•pioneer•changeObserved> = 0 AND <realtime> >= <addlong_<long_enigma•pioneer•issuedAt>_2> AND <load_enigma•pioneer•over•<string_enigma•pioneer•id>>
+    > 0) AND 'world•<string_ewp_e6•pioneer•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: ItemDrop
+    maxDistance: 64
+    maxHeight: 64
+    filters:
+    - string, enigma•pioneer•contract, <string_enigma•pioneer•id>
+    - int, enigma•pioneer•outputKind, 2
+  poke:
+  - self: true
+    pars: e6•pioneer•held, <string_ewp_e6•pioneer•operation>
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•pioneer•ensure
+  filter: int, enigma•pioneer, 1
+  condition: ('<load_enigma•pioneer•balance•<string_enigma•pioneer•id>>' != '' AND <load_enigma•pioneer•balance•<string_enigma•pioneer•id>> = 0 AND <addlong_0_<load_enigma•pioneer•issued•<string_enigma•pioneer•id>>>
+    = 0) AND <int_ewp_pioneer162•schema> = 1 AND <int_ewp_pioneer162•legacyHold> = 0
+  poke:
+  - self: true
+    parameter: enigma•pioneer•reconcile
+  - self: true
+    pars: e6•pioneer•recoverInput
+    delay: 0.02
+- valueGroup: enigma•pioneer67•coalAmounts
+  values:
+  - 3
+  - 5
+  - 10
+- value: enigma•pioneer67•amount•BloodGoldKey, 1
+- value: enigma•pioneer67•amount•MemorialCoal, <max_1_<int_enigma•pioneer•rewardAmount>>
+- value: enigma•pioneer67•amount•MoldArmorGoldChest, 1
+- value: enigma•pioneer67•amount•MoldArmorGoldHelmet, 1
+- value: enigma•pioneer67•amount•MoldArmorGoldLegs, 1
+- value: enigma•pioneer67•amount•MoldArmorMageChest, 1
+- value: enigma•pioneer67•amount•MoldArmorMageHelmet, 1
+- value: enigma•pioneer67•amount•MoldArmorMageLegs, 1
+- value: enigma•pioneer67•amount•MoldArmorMediumHelmet, 1
+- value: enigma•pioneer67•amount•MoldArmorMediumLegs, 1
+- value: enigma•pioneer67•amount•MoldArmormediumChest, 1
+- value: enigma•pioneer67•amount•MoldAtgeir, 1
+- value: enigma•pioneer67•amount•MoldAxe, 1
+- value: enigma•pioneer67•amount•MoldAxe2H, 1
+- value: enigma•pioneer67•amount•MoldBow, 1
+- value: enigma•pioneer67•amount•MoldCrossbow, 1
+- value: enigma•pioneer67•amount•MoldFistweapon, 1
+- value: enigma•pioneer67•amount•MoldKeys, 1
+- value: enigma•pioneer67•amount•MoldKnife, 1
+- value: enigma•pioneer67•amount•MoldMace, 1
+- value: enigma•pioneer67•amount•MoldMace2H, 1
+- value: enigma•pioneer67•amount•MoldShieldBuckler, 1
+- value: enigma•pioneer67•amount•MoldShieldRound, 1
+- value: enigma•pioneer67•amount•MoldShieldTower, 1
+- value: enigma•pioneer67•amount•MoldSmallParts, 1
+- value: enigma•pioneer67•amount•MoldSpear, 1
+- value: enigma•pioneer67•amount•MoldStaffOrbofAhri, 1
+- value: enigma•pioneer67•amount•MoldStafffrostorbs, 1
+- value: enigma•pioneer67•amount•MoldStaffspiritcaller, 1
+- value: enigma•pioneer67•amount•MoldStaffthunderblood, 1
+- value: enigma•pioneer67•amount•MoldSword, 1
+- value: enigma•pioneer67•amount•MoldSword2H, 1
+- name: e6•pioneer•coinIdentity
+  persistent: true
+  strings:
+  - enigma•pioneer•coinId, <zdo>
+  - ewp_e6•pioneer•operation, <enigmaWorldId>•<cid>•<ticks>•<zdo>
+  - ewp_e6•pioneer•world, <enigmaWorldId>
+  - ewp_e6•pioneer•cid, <cid>
+- name: e6•pioneer•reserved
+  persistent: true
+  ints:
+  - ewp_e6•pioneer•phase, 1
+  - ewp_e6•pioneer•amount, <par2>
+  strings:
+  - ewp_e6•pioneer•operation, <par9>
+  - ewp_e6•pioneer•source, <par1>
+  - ewp_e6•pioneer•merchant, <zdo>
+  - ewp_e6•pioneer•player, <par4>
+  - ewp_e6•pioneer•cid, <par5>
+  - ewp_e6•pioneer•pid, <par6>
+  - ewp_e6•pioneer•world, <par8>
+  longs:
+  - ewp_e6•pioneer•owner, <par7>
+  - ewp_e6•pioneer•before, <load_enigma•pioneer•balance•<string_enigma•pioneer•id>>
+  bytes:
+  - ewp_e6•pioneer•snapshot, <par3>
+- name: e6•pioneer•issuedState
+  persistent: true
+  ints:
+  - ewp_e6•pioneer•issued, 1
+  longs:
+  - enigma•pioneer•issuedAt, <realtime>
+- prefab: Player
+  type: poke, e6•pioneer•ownerReady
+  condition: '''<zdo>'' = ''<par5>'' AND ''identity•<cid>'' = ''identity•<par6>'' AND ''identity•<long_playerID>'' = ''identity•<par6>'' AND ''identity•<pid>''
+    = ''identity•<par7>'' AND ''identity•<owner>'' = ''identity•<par8>'' AND ''world•<par_11>'' = ''world•<globalkey_enigma•world•id=unbound>'''
+  objects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+    maxDistance: 8
+    maxHeight: 6
+    filters:
+    - int, enigma•pioneer, 1
+    - int, ewp_e6•pioneer•phase, 1
+    - string, enigma•pioneer•id, <par2>
+    - string, ewp_e6•pioneer•operation, <par3>
+    - string, ewp_e6•pioneer•merchant, <par1>
+  - prefab: AncientCoin
+    maxDistance: 8
+    maxHeight: 6
+    filters:
+    - int, enigma•itemOperation•accepted, 1
+    - string, enigma•itemOperation•id, <par3>
+    - string, enigma•itemOperation•owner, <par6>
+    - string, enigma•itemOperation•kind, Pioneer
+    - bytes, itemData, <par4>
+    - int, stack, <par9>
+  poke:
+  - target: <par_10>
+    pars: enigma•pioneer•consume, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>, <par9>, <par_10>, <par_11>
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, e6•pioneer•inputAbsent
+  filter: int, enigma•pioneer, 1
+  condition: (<int_ewp_e6•pioneer•phase> = 1 AND '<string_ewp_e6•pioneer•operation>' = '<par1>' AND 'world•<string_ewp_e6•pioneer•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND <addlong_0_<load_e6•pioneer•consume•<par1>>> = 1 AND <load_enigma•pioneer•balance•<string_enigma•pioneer•id>> = <long_ewp_e6•pioneer•before>) AND <int_ewp_pioneer162•schema>
+    = 1 AND <int_ewp_pioneer162•legacyHold> = 0 AND <load_ewp•pioneer162•credited•<par1>=0> = 0
+  bannedObjects:
+  - prefab: AncientCoin
+    maxDistance: 30000
+    maxHeight: 30000
+    filters:
+    - string, ewp_e6•pioneer•operation, <par1>
+    - string, enigma•pioneer•coinId, <string_ewp_e6•pioneer•source>
+    - int, enigma•pioneer•outputKind, 0
+  exec: <save_enigma•pioneer•over•<string_enigma•pioneer•id>_<max_0_<sub_<int_ewp_e6•pioneer•amount>_<long_ewp_e6•pioneer•before>>>> <save_enigma•pioneer•balance•<string_enigma•pioneer•id>_<max_0_<sub_<long_ewp_e6•pioneer•before>_<int_ewp_e6•pioneer•amount>>>>
+    <save_ewp•pioneer162•credited•<par1>_1>
+  data: int, ewp_e6•pioneer•phase, 0
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•pioneer•reconcile
+    delay: 0.02
+  - self: true
+    parameter: enigma•pioneer•render
+    delay: 0.03
+  clientRpc:
+  - name: RPC_DamageText
+    delay: 1.4
+    target: all
+    packaged: true
+    '1': enum_damagetext, 0
+    '2': vec, <x>,<z>,<add_1.5_<y>>
+    '3': string, <enigmaText.DeepNorthPioneer.AncientCoinsRemaining>
+    '4': bool, false
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_PIONEER|event=intake-timeout|disposition=unconsumed-release-request|operation=<string_ewp_e6•pioneer•operation>|payer_cid=<string_ewp_e6•pioneer•cid>|contract=<string_enigma•pioneer•id>|actor=<zdo>|evidence=handler_entry|native_refund=unverified|utc=<realtime>
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, e6•pioneer•intakeTimeout
+  condition: (<int_ewp_e6•pioneer•phase> = 1 AND '<string_ewp_e6•pioneer•operation>' = '<par1>' AND 'world•<string_ewp_e6•pioneer•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND <addlong_0_<load_e6•pioneer•consume•<par1>>> = 0) AND <int_ewp_pioneer162•schema> = 1 AND <int_ewp_pioneer162•legacyHold> = 0
+  objects:
+  - prefab: AncientCoin
+    maxDistance: 30000
+    maxHeight: 30000
+    filters:
+    - string, ewp_e6•pioneer•operation, <par1>
+    - string, enigma•pioneer•coinId, <string_ewp_e6•pioneer•source>
+    - bytes, itemData, <byte_ewp_e6•pioneer•snapshot>
+  exec: <clear_enigma•pioneer•coin•<string_ewp_e6•pioneer•source>>
+  data: int, ewp_e6•pioneer•phase, 0
+  injectData: true
+  poke:
+  - target: <string_ewp_e6•pioneer•source>
+    pars: e6•pioneer•release, <par1>
+  - target: <load_<string_ewp_e6•pioneer•cid>enigma•online•actor=0:0>
+    pars: e6•pioneer•unissued, <par1>, <enigmaWorldId>, <string_ewp_e6•pioneer•cid>
+  objectsLimit: 1;1
+- prefab: AncientCoin
+  type: poke, e6•pioneer•release
+  condition: '''<string_ewp_e6•pioneer•operation>'' = ''<par1>'' AND <addlong_0_<load_e6•pioneer•consume•<par1>>> = 0'
+  filters:
+  - enigma•itemService•snapshotMatches
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 0
+  - int, enigma•itemOperation•uncertain, 0
+  - string, enigma•itemOperation•kind, Pioneer
+  - string, enigma•itemOperation•id, <par1>
+  - string, enigma•itemOperation•owner, <string_ewp_e6•pioneer•cid>
+  data: int, enigma•itemOperation•accepted, 0
+  injectData: true
+  owner: '0'
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_PIONEER|event=intake-timeout|disposition=consumed-hold-request|operation=<string_ewp_e6•pioneer•operation>|payer_cid=<string_ewp_e6•pioneer•cid>|contract=<string_enigma•pioneer•id>|actor=<zdo>|evidence=handler_entry|native_refund=unverified|utc=<realtime>
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, e6•pioneer•intakeTimeout
+  condition: (<int_ewp_e6•pioneer•phase> = 1 AND '<string_ewp_e6•pioneer•operation>' = '<par1>' AND <addlong_0_<load_e6•pioneer•consume•<par1>>> = 1) AND
+    <int_ewp_pioneer162•schema> = 1 AND <int_ewp_pioneer162•legacyHold> = 0
+  poke:
+  - self: true
+    pars: e6•pioneer•held, <par1>
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, e6•pioneer•held
+  condition: '''world•<string_ewp_e6•pioneer•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''<string_ewp_e6•pioneer•operation>'' = ''<par1>'''
+  bannedKeys: e6•pioneer•held•<par1>
+  exec: <save_e6•pioneer•held•<par1>_1>
+  data: int, ewp_e6•pioneer•held, 1
+  injectData: true
+  poke:
+  - target: <load_<string_ewp_e6•pioneer•cid>enigma•online•actor=0:0>
+    pars: e6•pioneer•heldNotice, <par1>, <enigmaWorldId>, <string_ewp_e6•pioneer•cid>
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, e6•pioneer•recoverInput
+  condition: (<int_ewp_e6•pioneer•phase> = 1 AND 'world•<string_ewp_e6•pioneer•world>' = 'world•<globalkey_enigma•world•id=unbound>') AND <int_ewp_pioneer162•schema>
+    = 1 AND <int_ewp_pioneer162•legacyHold> = 0
+  poke:
+  - self: true
+    pars: e6•pioneer•inputRetryXXVIII, <string_ewp_e6•pioneer•operation>, 0
+    delay: 0.02
+  - self: true
+    pars: e6•pioneer•intakeTimeout, <string_ewp_e6•pioneer•operation>
+    delay: 16
+- prefab: Player
+  type: poke, e6•pioneer•heldNotice
+  condition: >-
+    ('identity•<cid>' = 'identity•<par3>' AND 'identity•<long_playerID>' = 'identity•<par3>' AND 'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>') AND (<owner> != 0 AND '<load_<cid>enigma•online•actor>' = '<zdo>' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<par3>' = 'cid•<cid>' AND 'cid•<cid>' = 'cid•<long_playerID>')
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.DeepNorthPioneer.PioneerTradeNeedsRecoveryCheckForYour>
+- prefab: Player
+  type: poke, e6•pioneer•unissued
+  condition: >-
+    ('identity•<cid>' = 'identity•<par3>' AND 'identity•<long_playerID>' = 'identity•<par3>' AND 'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>') AND (<owner> != 0 AND '<load_<cid>enigma•online•actor>' = '<zdo>' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<par3>' = 'cid•<cid>' AND 'cid•<cid>' = 'cid•<long_playerID>')
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.DeepNorthPioneer.PioneerPaymentDidNotStartYourCoins>
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  type: poke, enigma•pioneer•resolve
+  filter: int, enigma•pioneer•draw, 0
+  bannedFilter: int, enigma•summer•ally, 1
+  minDistance: 9900
+  minY: 110
+  poke:
+  - self: true
+    parameter: enigma•pioneer•ordinaryCreate
+  condition: <int_CoinTrader=0> != 1
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  type: poke, enigma•pioneer•ensure
+  filter: int, enigma•pioneer, 1
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: <int_ewp_pioneer162•schema> = 0 AND (<int_e6•pioneer•phase> = 0 AND 'op•<string_e6•pioneer•operation>' = 'op•' AND <int_e6•pioneer•held> =
+    0 AND <addlong_0_<load_enigma•pioneer•issued•<string_enigma•pioneer•id>>> = 0 AND <int_e6•pioneer•issued> = 0 AND <long_enigma•pioneer•initialPrice>
+    > 0 AND <load_enigma•pioneer•balance•<string_enigma•pioneer•id>=<long_enigma•pioneer•initialPrice>> = <long_enigma•pioneer•initialPrice> AND <load_enigma•pioneer•over•<string_enigma•pioneer•id>=0>
+    = 0 AND <load_enigma•pioneer•rewardObserved•<string_enigma•pioneer•id>=0> = 0 AND <load_enigma•pioneer•changeObserved•<string_enigma•pioneer•id>=0>
+    = 0)
+  data: ewp•pioneer162•migrateIdle
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•pioneer•ensure
+    delay: 0.01
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  type: poke, enigma•pioneer•ensure
+  filter: int, enigma•pioneer, 1
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: <int_ewp_pioneer162•schema> = 0 AND NOT (<int_e6•pioneer•phase> = 0 AND 'op•<string_e6•pioneer•operation>' = 'op•' AND <int_e6•pioneer•held>
+    = 0 AND <addlong_0_<load_enigma•pioneer•issued•<string_enigma•pioneer•id>>> = 0 AND <int_e6•pioneer•issued> = 0 AND <long_enigma•pioneer•initialPrice>
+    > 0 AND <load_enigma•pioneer•balance•<string_enigma•pioneer•id>=<long_enigma•pioneer•initialPrice>> = <long_enigma•pioneer•initialPrice> AND <load_enigma•pioneer•over•<string_enigma•pioneer•id>=0>
+    = 0 AND <load_enigma•pioneer•rewardObserved•<string_enigma•pioneer•id>=0> = 0 AND <load_enigma•pioneer•changeObserved•<string_enigma•pioneer•id>=0>
+    = 0)
+  data: ewp•pioneer162•migrateHeld
+  injectData: true
+  poke:
+  - prefab: Player
+    maxDistance: 4
+    maxHeight: 4
+    limit: 1
+    delay: 0.01
+    pars: ewp•pioneer162•legacyNotice, <zdo>, <string_enigma•pioneer•id>
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  type: poke, enigma•pioneer•accept
+  filter: int, enigma•pioneer, 1
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: <int_ewp_pioneer162•schema> = 0 AND (<int_e6•pioneer•phase> = 0 AND 'op•<string_e6•pioneer•operation>' = 'op•' AND <int_e6•pioneer•held> =
+    0 AND <addlong_0_<load_enigma•pioneer•issued•<string_enigma•pioneer•id>>> = 0 AND <int_e6•pioneer•issued> = 0 AND <long_enigma•pioneer•initialPrice>
+    > 0 AND <load_enigma•pioneer•balance•<string_enigma•pioneer•id>=<long_enigma•pioneer•initialPrice>> = <long_enigma•pioneer•initialPrice> AND <load_enigma•pioneer•over•<string_enigma•pioneer•id>=0>
+    = 0 AND <load_enigma•pioneer•rewardObserved•<string_enigma•pioneer•id>=0> = 0 AND <load_enigma•pioneer•changeObserved•<string_enigma•pioneer•id>=0>
+    = 0)
+  data: ewp•pioneer162•migrateIdle
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•pioneer•accept, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>, <par9>
+    delay: 0.01
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  type: poke, enigma•pioneer•accept
+  filter: int, enigma•pioneer, 1
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: <int_ewp_pioneer162•schema> = 0 AND NOT (<int_e6•pioneer•phase> = 0 AND 'op•<string_e6•pioneer•operation>' = 'op•' AND <int_e6•pioneer•held>
+    = 0 AND <addlong_0_<load_enigma•pioneer•issued•<string_enigma•pioneer•id>>> = 0 AND <int_e6•pioneer•issued> = 0 AND <long_enigma•pioneer•initialPrice>
+    > 0 AND <load_enigma•pioneer•balance•<string_enigma•pioneer•id>=<long_enigma•pioneer•initialPrice>> = <long_enigma•pioneer•initialPrice> AND <load_enigma•pioneer•over•<string_enigma•pioneer•id>=0>
+    = 0 AND <load_enigma•pioneer•rewardObserved•<string_enigma•pioneer•id>=0> = 0 AND <load_enigma•pioneer•changeObserved•<string_enigma•pioneer•id>=0>
+    = 0)
+  data: ewp•pioneer162•migrateHeld
+  injectData: true
+  poke:
+  - prefab: Player
+    maxDistance: 4
+    maxHeight: 4
+    limit: 1
+    delay: 0.01
+    pars: ewp•pioneer162•legacyNotice, <zdo>, <string_enigma•pioneer•id>
+- name: ewp•pioneer162•migrateIdle
+  ints:
+  - ewp_pioneer162•schema, 1
+  - ewp_pioneer162•legacyHold, 0
+  - ewp_e6•pioneer•phase, <int_e6•pioneer•phase>
+  - ewp_e6•pioneer•amount, <int_e6•pioneer•amount>
+  - ewp_e6•pioneer•issued, <int_e6•pioneer•issued>
+  - ewp_e6•pioneer•held, <int_e6•pioneer•held>
+  strings:
+  - ewp_e6•pioneer•world, <string_e6•pioneer•world>
+  - ewp_e6•pioneer•operation, <string_e6•pioneer•operation>
+  - ewp_e6•pioneer•cid, <string_e6•pioneer•cid>
+  - ewp_e6•pioneer•source, <string_e6•pioneer•source>
+  - ewp_e6•pioneer•merchant, <string_e6•pioneer•merchant>
+  - ewp_e6•pioneer•player, <string_e6•pioneer•player>
+  - ewp_e6•pioneer•pid, <string_e6•pioneer•pid>
+  longs:
+  - ewp_e6•pioneer•owner, <long_e6•pioneer•owner>
+  - ewp_e6•pioneer•before, <long_e6•pioneer•before>
+  bytes:
+  - ewp_e6•pioneer•snapshot, <byte_e6•pioneer•snapshot>
+- name: ewp•pioneer162•migrateHeld
+  ints:
+  - ewp_pioneer162•schema, 1
+  - ewp_pioneer162•legacyHold, 1
+  - ewp_e6•pioneer•phase, <int_e6•pioneer•phase>
+  - ewp_e6•pioneer•amount, <int_e6•pioneer•amount>
+  - ewp_e6•pioneer•issued, <int_e6•pioneer•issued>
+  - ewp_e6•pioneer•held, <int_e6•pioneer•held>
+  strings:
+  - ewp_e6•pioneer•world, <string_e6•pioneer•world>
+  - ewp_e6•pioneer•operation, <string_e6•pioneer•operation>
+  - ewp_e6•pioneer•cid, <string_e6•pioneer•cid>
+  - ewp_e6•pioneer•source, <string_e6•pioneer•source>
+  - ewp_e6•pioneer•merchant, <string_e6•pioneer•merchant>
+  - ewp_e6•pioneer•player, <string_e6•pioneer•player>
+  - ewp_e6•pioneer•pid, <string_e6•pioneer•pid>
+  longs:
+  - ewp_e6•pioneer•owner, <long_e6•pioneer•owner>
+  - ewp_e6•pioneer•before, <long_e6•pioneer•before>
+  bytes:
+  - ewp_e6•pioneer•snapshot, <byte_e6•pioneer•snapshot>
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  type: poke, enigma•pioneer•accept
+  filter: int, enigma•pioneer, 1
+  condition: <int_ewp_pioneer162•legacyHold> = 1
+  poke:
+  - target: <par4>
+    pars: ewp•pioneer162•legacyNotice, <zdo>, <string_enigma•pioneer•id>
+- prefab: Player
+  type: poke, ewp•pioneer162•legacyNotice
+  objects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+    maxDistance: 5
+    maxHeight: 5
+    filters:
+    - int, enigma•pioneer, 1
+    - int, ewp_pioneer162•legacyHold, 1
+    - string, enigma•pioneer•id, <par2>
+  objectsLimit: 1;1
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.DeepNorthPioneer.ThisPioneerHasAnOlderPaymentAwaiting>
+- name: enigma•moldEducation216•pioneerReceipt
+  strings:
+  - crafterName, <enigmaText.Label.CrafterName.EnigmaModeForgeNorthernGearForYourselforOfferThe></color>
+  - enigma•pioneer•contract, <string_enigma•pioneer•id>
+  - enigma•pioneer•issuer, <zdo>
+  - enigma•pioneer•expectedReward, <string_enigma•pioneer•reward>
+  - ewp_e6•pioneer•world, <string_ewp_e6•pioneer•world>
+  - ewp_e6•pioneer•operation, <string_ewp_e6•pioneer•operation>
+  - ewp_e6•pioneer•cid, <string_ewp_e6•pioneer•cid>
+  ints:
+  - enigma•pioneer•outputKind, 1
+  - enigma•pioneer•expectedAmount, <enigma•pioneer67•amount•<string_enigma•pioneer•reward>>
+  - stack, <enigma•pioneer67•amount•<string_enigma•pioneer•reward>>
+  longs:
+  - crafterID, 1
+- value: enigma•moldEducation216•pioneerData•MoldArmorGoldChest, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldArmorGoldHelmet, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldArmorGoldLegs, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldArmorMageChest, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldArmorMageHelmet, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldArmorMageLegs, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldArmorMediumHelmet, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldArmorMediumLegs, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldArmormediumChest, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldAtgeir, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldAxe, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldAxe2H, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldBow, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldCrossbow, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldFistweapon, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldKnife, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldMace, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldMace2H, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldShieldBuckler, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldShieldRound, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldShieldTower, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldSpear, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldStaffOrbofAhri, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldStafffrostorbs, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldStaffspiritcaller, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldStaffthunderblood, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldSword, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldSword2H, enigma•moldEducation216•pioneerReceipt
+- value: enigma•moldEducation216•pioneerData•MoldKeys, enigma•pioneer•rewardReceipt
+- value: enigma•moldEducation216•pioneerData•MoldSmallParts, enigma•pioneer•rewardReceipt
+- value: enigma•moldEducation216•pioneerData•BloodGoldKey, enigma•pioneer•rewardReceipt
+- value: enigma•moldEducation216•pioneerData•MemorialCoal, enigma•pioneer•rewardReceipt
+
+# Each pre-existing retry origin stays independent; only future scheduling is bounded.
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  type: poke, e6•pioneer•inputRetryXXVIII
+  condition: "<int_ewp_e6•pioneer•phase> = 1 AND '<string_ewp_e6•pioneer•operation>' = '<par1>' AND <par2> >= 0 AND <par2> < 30"
+  poke:
+  - self: true
+    pars: e6•pioneer•inputRetryXXVIII, <par1>, <add_1_<par2>>
+    delay: 0.5
+  - self: true
+    pars: e6•pioneer•inputAbsent, <par1>
+
+- name: enigma•pioneer4604•modernHeld
+  ints:
+  - ewp_pioneer162•schema, 1
+  - ewp_pioneer162•legacyHold, 1

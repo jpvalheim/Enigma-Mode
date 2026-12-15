@@ -1,0 +1,267 @@
+# Durable accepted-box destination; existing inventory transaction owns the eventual relocation.
+- prefab: Player
+  separate: true
+  types:
+  - poke, enigma•cargoLIV•detachPrevious
+  - poke, enigma•boxLIV•commitAcceptedTrip
+  condition: '''<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•convoy21•box>'' != '''' AND ''<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•convoy21•token>''
+    != '''' AND <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•convoy21•arrived=0> = 1'
+  poke:
+  - target: <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•convoy21•box>
+    pars: enigma•boxLIV•capture, <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•convoy21•token>, <cid>, <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•convoy21•boxGeneration>,
+      <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•convoy21•targetX>, <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•convoy21•targetZ>, <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•convoy21•targetY>,
+      <zdo>, <globalkey_enigma•world•id=unbound>
+- prefab: Chest,CargoCrate,piece_chest
+  type: poke, enigma•boxLIV•capture
+  filters:
+  - int, enigma•box•schema, 20
+  - int, enigma•box•chestMarker, 1
+  - int, enigma•box•configured, 1
+  - int, enigma•box•active, 1
+  - int, enigma•box•parking, 0
+  - string, enigma•box•character, <par2>
+  condition: '''<par1>'' != '''' AND ''<par8>'' = ''<globalkey_enigma•world•id=unbound>'' AND (<int_enigma•boxLIV•pending> != 1 OR ''<string_enigma•boxLIV•source>'' != ''<zdo>'')
+    AND ''token•<par1>'' = ''token•<load_<globalkey_enigma•world•id=unbound>•<par2>enigma•convoy21•token>'' AND ''source•<zdo>'' = ''source•<load_<globalkey_enigma•world•id=unbound>•<par2>enigma•convoy21•box>''
+    AND <sublong_<long_enigma•box•v21•snapshotGeneration>_<par3>> = 0 AND <load_<globalkey_enigma•world•id=unbound>•<par2>enigma•convoy21•arrived=0> = 1'
+  commands:
+  - setkey enigma•boxTravel•used
+  exec: <clear_enigma•boxLIV•fallbackEmptyUntil3381•<globalkey_enigma•world•id=unbound>>
+  data: enigma•boxLIV•captured
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•boxLIV•tryCommit
+    delay: 0.1
+- name: enigma•boxLIV•captured
+  ints:
+  - enigma•boxLIV•rekeySchema, 1
+  - enigma•boxLIV•pending, 1
+  - enigma•boxLIV•arrivalProved, 1
+  floats:
+  - enigma•boxLIV•x, <add_<par4>_1>
+  - enigma•boxLIV•z, <par5>
+  - enigma•boxLIV•y, <add_<par6>_1>
+  strings:
+  - enigma•boxLIV•source, <zdo>
+  - enigma•boxLIV•token, <par1>
+  - enigma•boxLIV•requester, <par7>
+  - enigma•boxLIV•world, <par8>
+  longs:
+  - enigma•boxLIV•capturedGeneration, <long_enigma•box•v21•snapshotGeneration>
+  - enigma•boxLIV•capturedReset, <load_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•box•reset144•epoch=0>
+- prefab: Chest,CargoCrate,piece_chest
+  type: poke, enigma•boxLIV•tryCommit
+  filters:
+  - int, enigma•box•parking, 0
+  - int, InUse, 0
+  condition: "('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<int_enigma•box•schema> = 20 AND <int_enigma•box•chestMarker> = 1 AND <int_enigma•box•configured> = 1 AND <int_enigma•box•active> = 1 AND <int_enigma•boxLIV•pending> = 1 AND ('<string_enigma•boxLIV•source>' = '<zdo>' AND '<string_enigma•boxLIV•world>' = '<globalkey_enigma•world•id=unbound>' AND <load_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•box•reset144•pending=0> = 0 AND '<string_enigma•box•registryZdo>' = '<load_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•box•v21•canonicalRegistry>' AND <len_<byte_items>> >= 8 AND (<int_enigma•boxLIV•arrivalProved> = 1 OR ('trip•<string_enigma•boxLIV•token>' != 'trip•' AND 'trip•<string_enigma•boxLIV•token>' = 'trip•<load_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•convoy21•token>' AND 'source•<zdo>' = 'source•<load_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•convoy21•box>' AND <load_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•convoy21•arrived=0> = 1))))"
+  bannedObjects:
+  - prefab: Flies
+    position: 0,0,0
+    maxDistance: 50000
+    maxHeight: 30000
+    filters:
+    - int, enigma•box•v20•requestHelper, 1
+    - int, enigma•box•v20•active, 1
+    - string, enigma•box•character, <string_enigma•box•character>
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: Flies
+    data: enigma•boxLIV•durableHelper
+    triggerRules: true
+- name: enigma•boxLIV•durableHelper
+  persistent: false
+  position: <float_enigma•boxLIV•x>,<float_enigma•boxLIV•z>,<float_enigma•boxLIV•y>
+  ints:
+  - enigma•box•v20•requestHelper, 1
+  - enigma•box•v20•active, 1
+  - enigma•box•v20•phase, 0
+  - enigma•boxLIV•independent, 1
+  strings:
+  - enigma•box•character, <string_enigma•box•character>
+  - enigma•box•playerName, <string_enigma•box•playerName>
+  - enigma•box•requester, <string_enigma•boxLIV•requester>
+  - enigma•box•v21•canonicalRegistry, <string_enigma•box•registryZdo>
+  - enigma•box•i21•expectedSource, <zdo>
+  - enigma•box•i21•travelWorld, <string_enigma•boxLIV•world>
+  - enigma•box•feedbackWorld, <string_enigma•boxLIV•world>
+  - enigma•box•i21•travelToken,
+  - enigma•boxLIV•tripToken, <string_enigma•boxLIV•token>
+  longs:
+  - enigma•box•v21•requestUntil, <addlong_<realtime>_25>
+  - enigma•box•i21•expectedGeneration, <long_enigma•box•v21•snapshotGeneration>
+  - enigma•box•reset144•epoch, <load_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•box•reset144•epoch=0>
+- prefab: Flies
+  type: poke, enigma•box•v20•registryActive
+  filters:
+  - int, enigma•box•v20•requestHelper, 1
+  - int, enigma•box•v20•active, 1
+  - int, enigma•box•v20•phase, 0
+  - string, enigma•box•character, <par2>
+  - int, enigma•boxLIV•independent, 1
+  data: enigma•box•v20•helperResolving
+  injectData: true
+  poke:
+  - target: <par3>
+    delay: 0.05
+    pars: enigma•boxLIV•travelRelocate, <zdo>, <par2>, <x>, <z>, <y>, <par1>, <long_enigma•box•i21•expectedGeneration>, <string_enigma•box•i21•travelWorld>, <string_enigma•boxLIV•tripToken>
+  - self: true
+    parameter: enigma•box•v20•verifyActiveChest
+    delay: 0.5
+    repeat: 10
+    repeatInterval: 0.75
+  condition: '''identity•<load_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•box•v43•helper>'' = ''identity•<zdo>'' AND ''<string_enigma•box•i21•expectedSource>'' = ''<par3>'' AND ''<par3>'' != '''' AND ''<string_enigma•box•i21•travelWorld>'' = ''<globalkey_enigma•world•id=unbound>'' AND <load_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•box•reset144•pending=0> = 0 AND <long_enigma•box•reset144•epoch> = <load_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•box•reset144•epoch=0>'
+- prefab: Chest,CargoCrate,piece_chest
+  type: poke, enigma•boxLIV•travelRelocate
+  filters:
+  - string, enigma•box•character, <par2>
+  - string, enigma•box•registryZdo, <par6>
+  - int, InUse, 0
+  - int, enigma•box•parking, 0
+  - long, enigma•box•v21•snapshotGeneration, <par7>
+  exec: <save_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•box•closeRegistry•edge•<zdo>_0> <save_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•box•closeRegistry•generation•<zdo>_0>
+    <save_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•box•closeRegistry•due•<zdo>_0>
+  data: enigma•boxLIV•relocated
+  injectData: false
+  condition: '<int_enigma•box•schema> = 20 AND <int_enigma•box•chestMarker> = 1 AND <int_enigma•box•configured> = 1 AND <int_enigma•box•active> = 1 AND (''<par1>'' != '''' AND ''<load_<globalkey_enigma•world•id=unbound>•<par2>enigma•box•v43•helper>'' = ''<par1>'' AND ''<load_<globalkey_enigma•world•id=unbound>•<par2>enigma•box•v21•canonicalRegistry>'' = ''<par6>'' AND <len_<byte_items>> >= 8 AND ''<par8>'' = ''<globalkey_enigma•world•id=unbound>'' AND <int_enigma•boxLIV•pending> = 1 AND ''<string_enigma•boxLIV•source>'' = ''<zdo>'' AND ''<string_enigma•boxLIV•token>'' = ''<par9>'' AND (<int_enigma•boxLIV•arrivalProved> = 1 OR (''trip•<string_enigma•boxLIV•token>'' != ''trip•'' AND ''trip•<string_enigma•boxLIV•token>'' = ''trip•<load_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•convoy21•token>'' AND ''source•<zdo>'' = ''source•<load_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•convoy21•box>'' AND <load_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•convoy21•arrived=0> = 1)))'
+  bannedObjects:
+  - prefab: Chest,CargoCrate,piece_chest
+    position: 0,0,0
+    maxDistance: 50000
+    maxHeight: 30000
+    self: true
+    filters:
+    - int, enigma•box•chestMarker, 1
+    - string, enigma•box•character, <par2>
+  bannedObjectsLimit: 2
+  objects:
+  - prefab: Flies
+    position: <par3>,<par4>,<par5>
+    maxDistance: 0.02
+    maxHeight: 0.02
+    filters:
+    - int, enigma•boxLIV•independent, 1
+    - string, enigma•box•character, <par2>
+    - string, enigma•box•i21•expectedSource, <zdo>
+    - long, enigma•box•i21•expectedGeneration, <par7>
+    - string, enigma•boxLIV•tripToken, <par9>
+    - int, enigma•box•v20•phase, 1
+  objectsLimit: 1;1
+- name: enigma•boxLIV•relocated
+  position: <par3>,<par4>,<par5>
+  ints:
+  - enigma•box•active, 1
+  - enigma•box•parking, 0
+  - enigma•boxLIV•pending, 0
+  strings:
+  - enigma•box•state, active
+  - enigma•box•v21•deliveryHelper, <par1>
+  - enigma•box•v21•relocateFrom, <zdo>
+  - enigma•box•convoyArrivalToken, <par9=none>
+  longs:
+  - enigma•box•v21•snapshotGeneration, <addlong_<long_enigma•box•v21•snapshotGeneration>_1>
+  - enigma•box•closeLX•due, 0
+
+- type: realtime, minute
+  condition: "('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound')"
+  globalKeys: enigma•boxTravel•used
+  exec: <clear_enigma•boxLIV•minuteAnchor•<globalkey_enigma•world•id=unbound>>
+  poke:
+  - prefab: Skull1
+    position: 7360,7420,5100
+    maxDistance: 2
+    maxHeight: 2
+    limit: 1
+    filter: int, enigma•maintenance•controller, 1
+    parameter: enigma•boxLIV•commitOnController
+  - prefab: Chest,CargoCrate,piece_chest
+    position: 0,0,0
+    maxDistance: 50000
+    maxHeight: 30000
+    filter: int, enigma•boxLIV•pending, 1
+    random: false
+    pars: enigma•boxLIV•tryCommit, fallbackScan3383, <save_enigma•boxLIV•fallbackEmptyUntil3381•<globalkey_enigma•world•id=unbound>_<addlong_<realtime>_300>>
+    chance: <sub_<mul_2_<enigmaPublic282Bool•<ge_<sublong_<realtime>_<load_enigma•boxLIV•fallbackEmptyUntil3381•<globalkey_enigma•world•id=unbound>=0>>_0>>>_<add_1_<mul_2_<min_1_<load_enigma•boxLIV•minuteAnchor•<globalkey_enigma•world•id=unbound>=0>>>>>
+- prefab: Skull1
+  type: poke, enigma•boxLIV•commitOnController
+  condition: "('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound')"
+  filter: int, enigma•maintenance•controller, 1
+  globalKeys: enigma•boxTravel•used
+  triggerRules: false
+  exec: <save_enigma•boxLIV•minuteAnchor•<globalkey_enigma•world•id=unbound>_1>
+  poke:
+  - prefab: Chest,CargoCrate,piece_chest
+    position: 0,0,0
+    maxDistance: 50000
+    maxHeight: 30000
+    filter: int, enigma•boxLIV•pending, 1
+    random: false
+    parameter: enigma•boxLIV•tryCommit
+  - self: <eq_<pokecount_1=0>_0>
+    pars: enigma•boxLIV•commitScanned, <pokecount_1=0>
+- prefab: Skull1
+  type: poke, enigma•boxLIV•commitScanned *
+  filter: int, enigma•maintenance•controller, 1
+  globalKeys: enigma•boxTravel•used
+  condition: "('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<par1> = 0)"
+  commands:
+  - removekey enigma•boxTravel•used
+- prefab: Chest,CargoCrate,piece_chest
+  type: poke, enigma•boxLIV•tryCommit
+  filter: int, enigma•boxLIV•pending, 1
+  triggerRules: false
+  condition: "('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<string_enigma•boxLIV•source>' != '<zdo>' AND NOT ('<string_enigma•boxLIV•world>' = '<globalkey_enigma•world•id=unbound>' AND '<string_enigma•box•character>' != '' AND '<string_enigma•box•character>' != '0' AND '<string_enigma•box•registryZdo>' != '' AND '<string_enigma•box•registryZdo>' != '0:0' AND '<string_enigma•box•registryZdo>' = '<load_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•box•v21•canonicalRegistry>' AND '<string_enigma•boxLIV•token>' != '' AND '<string_enigma•boxLIV•token>' != 'none' AND '<string_enigma•boxLIV•source>' != '' AND '<string_enigma•boxLIV•source>' != '0:0' AND <int_enigma•boxLIV•arrivalProved> = 1 AND <int_enigma•boxLIV•rekeySchema> = 1 AND <sublong_<long_enigma•box•v21•snapshotGeneration>_<long_enigma•boxLIV•capturedGeneration>> = 0 AND <sublong_<load_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•box•reset144•epoch=0>_<long_enigma•boxLIV•capturedReset>> = 0 AND <load_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•box•reset144•pending=0> = 0 AND <int_enigma•box•schema> = 20 AND <int_enigma•box•active> = 1 AND <int_enigma•box•configured> = 1 AND <int_enigma•box•chestMarker> = 1 AND <int_enigma•box•parking> = 0))"
+  data: int, enigma•boxLIV•pending, 0
+  injectData: true
+- prefab: Chest,CargoCrate,piece_chest
+  type: poke, enigma•boxLIV•tryCommit
+  filter: int, enigma•boxLIV•pending, 1
+  triggerRules: false
+  condition: >-
+    '<string_enigma•boxLIV•source>' != '<zdo>' AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<string_enigma•boxLIV•world>' = '<globalkey_enigma•world•id=unbound>' AND '<string_enigma•box•character>' != '' AND '<string_enigma•box•character>' != '0' AND '<string_enigma•box•registryZdo>' != '' AND '<string_enigma•box•registryZdo>' != '0:0' AND '<string_enigma•box•registryZdo>' = '<load_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•box•v21•canonicalRegistry>' AND '<string_enigma•boxLIV•token>' != '' AND '<string_enigma•boxLIV•token>' != 'none' AND '<string_enigma•boxLIV•source>' != '' AND '<string_enigma•boxLIV•source>' != '0:0' AND <int_enigma•boxLIV•arrivalProved> = 1 AND <int_enigma•boxLIV•rekeySchema> = 1 AND <sublong_<long_enigma•box•v21•snapshotGeneration>_<long_enigma•boxLIV•capturedGeneration>> = 0 AND <sublong_<load_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•box•reset144•epoch=0>_<long_enigma•boxLIV•capturedReset>> = 0 AND <load_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•box•reset144•pending=0> = 0 AND <int_enigma•box•schema> = 20 AND <int_enigma•box•active> = 1 AND <int_enigma•box•configured> = 1 AND <int_enigma•box•chestMarker> = 1 AND <int_enigma•box•parking> = 0)
+  poke:
+  - target: <string_enigma•boxLIV•source>
+    parameter: enigma•boxLIV•savedSourceProbe1992
+  - self: <eq_<pokecount_1=0>_0>
+    pars: enigma•boxLIV•rekeyPending1992, <string_enigma•boxLIV•source>, <pokecount_1=0>
+- prefab: Chest,CargoCrate,piece_chest
+  type: poke, enigma•boxLIV•rekeyPending1992
+  filter: int, enigma•boxLIV•pending, 1
+  triggerRules: false
+  condition: >-
+    '<string_enigma•boxLIV•source>' != '<zdo>' AND '<par1>' = '<string_enigma•boxLIV•source>' AND <par2> = 0 AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<string_enigma•boxLIV•world>' = '<globalkey_enigma•world•id=unbound>' AND '<string_enigma•box•character>' != '' AND '<string_enigma•box•character>' != '0' AND '<string_enigma•box•registryZdo>' != '' AND '<string_enigma•box•registryZdo>' != '0:0' AND '<string_enigma•box•registryZdo>' = '<load_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•box•v21•canonicalRegistry>' AND '<string_enigma•boxLIV•token>' != '' AND '<string_enigma•boxLIV•token>' != 'none' AND '<string_enigma•boxLIV•source>' != '' AND '<string_enigma•boxLIV•source>' != '0:0' AND <int_enigma•boxLIV•arrivalProved> = 1 AND <int_enigma•boxLIV•rekeySchema> = 1 AND <sublong_<long_enigma•box•v21•snapshotGeneration>_<long_enigma•boxLIV•capturedGeneration>> = 0 AND <sublong_<load_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•box•reset144•epoch=0>_<long_enigma•boxLIV•capturedReset>> = 0 AND <load_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•box•reset144•pending=0> = 0 AND <int_enigma•box•schema> = 20 AND <int_enigma•box•active> = 1 AND <int_enigma•box•configured> = 1 AND <int_enigma•box•chestMarker> = 1 AND <int_enigma•box•parking> = 0)
+  data: string, enigma•boxLIV•source, <zdo>
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•boxLIV•tryCommit
+    delay: 0.1
+- prefab: Chest,CargoCrate,piece_chest
+  type: change, InUse 0
+  condition: "('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound')"
+  separate: true
+  filters:
+  - int, enigma•box•schema, 20
+  - int, enigma•box•chestMarker, 1
+  - int, enigma•boxLIV•pending, 1
+  poke:
+  - self: true
+    parameter: enigma•boxLIV•tryCommit
+    delay: 0.1
+- prefab: Chest,CargoCrate,piece_chest
+  type: poke, enigma•boxLIV•tryCommit
+  filters:
+  - int, enigma•box•schema, 20
+  - int, enigma•box•chestMarker, 1
+  - int, enigma•boxLIV•pending, 1
+  condition: "('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<string_enigma•boxLIV•source>' = '<zdo>' AND '<string_enigma•boxLIV•world>' = '<globalkey_enigma•world•id=unbound>' AND <int_enigma•boxLIV•arrivalProved> != 1 AND NOT ('trip•<string_enigma•boxLIV•token>' != 'trip•' AND 'trip•<string_enigma•boxLIV•token>' = 'trip•<load_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•convoy21•token>' AND 'source•<zdo>' = 'source•<load_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•convoy21•box>' AND <load_<globalkey_enigma•world•id=unbound>•<string_enigma•box•character>enigma•convoy21•arrived=0> = 1))"
+  data: int, enigma•boxLIV•pending, 0
+  injectData: true
+  triggerRules: false
+
+# Clear the empty fallback backoff only on a freshly selected target.
+- prefab: Chest,CargoCrate,piece_chest
+  type: poke, enigma•boxLIV•tryCommit fallbackScan3383
+  condition: "('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound')"
+  triggerRules: false
+  exec: <clear_enigma•boxLIV•fallbackEmptyUntil3381•<globalkey_enigma•world•id=unbound>>

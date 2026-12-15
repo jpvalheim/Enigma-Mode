@@ -1,0 +1,224 @@
+# A two-metre spark trail points from the fallen Jotun to its heart, through walls.
+# Finite per kill: one short-lived carrier and one visible strike per two metres.
+# Flies carries the route independently of FX lifetime; no watcher or saved queue.
+# Visual continuation never controls credit, rewards, or the heart's destruction.
+# Show the strike at every carrier, including the arrival point.
+# Route the positioned words only to nearby players, never to the spark's network owner.
+# Arrival reports each live revision once; final100 keeps its independent visual snapshot.
+- prefab: Flies
+  type: create
+  filter: int, enigma•crystalLinkVI•spark, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: <float_enigma•crystalLinkVI•step> < <float_enigma•crystalLinkVI•length>
+  spawn:
+  - prefab: Flies
+    data: enigma•crystalLinkVI•next
+    removeDelay: 1
+    delay: 0.03
+    triggerRules: true
+- prefab: Flies
+  type: create
+  filter: int, enigma•crystalLinkVI•mork, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: <float_enigma•crystalLinkVI•step> >= <float_enigma•crystalLinkVI•length> AND <int_enigma•crystalLinkVI•count> >= 1 AND <int_enigma•crystalLinkVI•count> < 100 AND '<string_enigma•crystalLinkVI•core>'
+    != '' AND '<string_enigma•crystalLinkVI•generation>' != ''
+  poke:
+  - target: <string_enigma•crystalLinkVI•core>
+    pars: enigma•crystalLinkXXXII•arrival, <string_enigma•crystalLinkVI•generation>
+- prefab: Flies
+  type: create
+  filter: int, enigma•crystalLinkVI•mork, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: <float_enigma•crystalLinkVI•step> >= <float_enigma•crystalLinkVI•length> AND <int_enigma•crystalLinkVI•count> = 100
+  poke:
+  - prefab: Player
+    maxDistance: 96
+    maxHeight: 512
+    position: <x>,<z>,<add_<y>_2>
+    pars: enigma•crystalLinkVI•progressText, <int_enigma•crystalLinkVI•count>, <x>, <z>, <sub_<y>_1>
+- prefab: Flies
+  type: create
+  filter: int, enigma•crystalLinkVI•spark, 1
+  separate: true
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  spawn:
+  - prefab: fx_Lightning
+    removeDelay: 2
+    triggerRules: false
+- prefab: Player
+  type: poke, enigma•crystalLinkVI•progressText
+  separate: true
+  condition: <owner> != 0 AND '<cid>' != '' AND <par1> >= 1 AND <par1> <= 100
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, <par2>,<par3>,<par4>
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.CrystalLinkVI.PositionedProgress>
+- name: enigma•crystalLinkVI•morkStart
+  persistent: false
+  position: <vecx_<par4>>,<vecz_<par4>>,<vecy_<par4>>
+  ints:
+  - enigma•crystalLinkVI•spark, 1
+  - enigma•crystalLinkVI•mork, 1
+  - enigma•crystalLinkVI•count, <par2>
+  floats:
+  - enigma•crystalLinkVI•step, 0
+  - enigma•crystalLinkVI•length, <distance_<par4>_<pos>>
+  vecs:
+  - scale, 0,0,0
+  - enigma•crystalLinkVI•from, <par4>
+  - enigma•crystalLinkVI•to, <pos>
+  strings:
+  - enigma•crystalLinkVI•core, <zdo>
+  - enigma•crystalLinkVI•generation, <string_ewp_mork20•generation>
+- name: enigma•crystalLinkVI•fortStart
+  persistent: false
+  position: <vecx_<par2>>,<vecz_<par2>>,<add_<vecy_<par2>>_2>
+  ints:
+  - enigma•crystalLinkVI•spark, 1
+  - enigma•crystalLinkVI•mork, 0
+  - enigma•crystalLinkVI•count, 0
+  floats:
+  - enigma•crystalLinkVI•step, 0
+  - enigma•crystalLinkVI•length, <distance_<par2>_<pos>>
+  vecs:
+  - scale, 0,0,0
+  - enigma•crystalLinkVI•from, <par2>
+  - enigma•crystalLinkVI•to, <pos>
+- name: enigma•crystalLinkVI•next
+  persistent: false
+  position: <add_<lerp_<vec_enigma•crystalLinkVI•from>_<vec_enigma•crystalLinkVI•to>_<div_<min_<add_<float_enigma•crystalLinkVI•step>_2>_<float_enigma•crystalLinkVI•length>>_<max_0.001_<float_enigma•crystalLinkVI•length>>>>_0,0,<mul_2_<sub_1_<int_enigma•crystalLinkVI•mork>>>>
+  ints:
+  - enigma•crystalLinkVI•spark, 1
+  - enigma•crystalLinkVI•mork, <int_enigma•crystalLinkVI•mork>
+  - enigma•crystalLinkVI•count, <int_enigma•crystalLinkVI•count>
+  floats:
+  - enigma•crystalLinkVI•step, <min_<add_<float_enigma•crystalLinkVI•step>_2>_<float_enigma•crystalLinkVI•length>>
+  - enigma•crystalLinkVI•length, <float_enigma•crystalLinkVI•length>
+  vecs:
+  - scale, 0,0,0
+  - enigma•crystalLinkVI•from, <vec_enigma•crystalLinkVI•from>
+  - enigma•crystalLinkVI•to, <vec_enigma•crystalLinkVI•to>
+  strings:
+  - enigma•crystalLinkVI•core, <string_enigma•crystalLinkVI•core>
+  - enigma•crystalLinkVI•generation, <string_enigma•crystalLinkVI•generation>
+- prefab: BlackIce_Start
+  type: poke, enigma•crystalLinkXXXII•arrival
+  minY: 4000
+  filter: int, ewp_mork20•active, 1
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_ewp_mork20•generation>'' AND <int_ewp_mork20•kills> >= 1 AND <int_ewp_mork20•kills> < 100 AND ''<string_e6•reset•clearOperation>''
+    = '''' AND <int_e21•reset•condemned> != 1 AND ''<string_enigma•morkXLVII•arrivalShown>'' != ''<string_ewp_mork20•generation>•<int_ewp_mork20•revision>'''
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  data: string, enigma•morkXLVII•arrivalShown, <string_ewp_mork20•generation>•<int_ewp_mork20•revision>
+  injectData: true
+  triggerRules: false
+  poke:
+  - prefab: Player
+    position: <x>,<z>,<add_<y>_2>
+    maxDistance: 96
+    maxHeight: 512
+    pars: enigma•crystalLinkVI•progressText, <int_ewp_mork20•kills>, <x>, <z>, <sub_<y>_1>
+
+# Keep one carrier; the immutable route advances by a private distance argument.
+- name: enigma•mork3804•runner
+  persistent: false
+  position: <vecx_<par4>>,<vecz_<par4>>,<vecy_<par4>>
+  ints:
+  - enigma•crystalLinkVI•count, <par2>
+  - enigma•mork3804•runner, 1
+  floats:
+  - enigma•crystalLinkVI•length, <distance_<par4>_<pos>>
+  vecs:
+  - scale, 0,0,0
+  - enigma•crystalLinkVI•from, <par4>
+  - enigma•crystalLinkVI•to, <pos>
+  strings:
+  - enigma•crystalLinkVI•core, <zdo>
+  - enigma•crystalLinkVI•generation, <string_ewp_mork20•generation>
+- name: enigma•mork3804•sparkPose
+  position: <lerp_<vec_enigma•crystalLinkVI•from>_<vec_enigma•crystalLinkVI•to>_<div_<par1>_<max_0.001_<float_enigma•crystalLinkVI•length>>>>
+- prefab: Flies
+  filter: int, enigma•mork3804•runner, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  type: create
+  separate: true
+  poke:
+  - self: true
+    pars: enigma•mork3804•lightningRun, 0
+- prefab: Flies
+  filter: int, enigma•mork3804•runner, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  type: poke, enigma•mork3804•lightningRun *
+  condition: <par1> < <float_enigma•crystalLinkVI•length>
+  spawn:
+  - prefab: fx_Lightning
+    removeDelay: 2
+    triggerRules: false
+    data: enigma•mork3804•sparkPose
+  poke:
+  - self: true
+    pars: enigma•mork3804•lightningRun, <min_<add_<par1>_2>_<float_enigma•crystalLinkVI•length>>
+    delay: 0.03
+- prefab: Flies
+  filter: int, enigma•mork3804•runner, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  type: poke, enigma•mork3804•lightningRun *
+  remove: true
+  triggerRules: false
+  spawn:
+  - prefab: fx_Lightning
+    removeDelay: 2
+    triggerRules: false
+    data: enigma•mork3804•sparkPose
+  condition: <par1> >= <float_enigma•crystalLinkVI•length> AND <int_enigma•crystalLinkVI•count> >= 1 AND <int_enigma•crystalLinkVI•count> < 100 AND '<string_enigma•crystalLinkVI•core>'
+    != '' AND '<string_enigma•crystalLinkVI•generation>' != ''
+  poke:
+  - target: <string_enigma•crystalLinkVI•core>
+    pars: enigma•crystalLinkXXXII•arrival, <string_enigma•crystalLinkVI•generation>
+- prefab: Flies
+  filter: int, enigma•mork3804•runner, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  type: poke, enigma•mork3804•lightningRun *
+  remove: true
+  triggerRules: false
+  spawn:
+  - prefab: fx_Lightning
+    removeDelay: 2
+    triggerRules: false
+    data: enigma•mork3804•sparkPose
+  condition: <par1> >= <float_enigma•crystalLinkVI•length> AND <int_enigma•crystalLinkVI•count> = 100
+  poke:
+  - prefab: Player
+    maxDistance: 96
+    maxHeight: 512
+    position: <add_<lerp_<vec_enigma•crystalLinkVI•from>_<vec_enigma•crystalLinkVI•to>_<div_<par1>_<max_0.001_<float_enigma•crystalLinkVI•length>>>>_0,0,2>
+    pars: enigma•crystalLinkVI•progressText, <int_enigma•crystalLinkVI•count>, <vecx_<lerp_<vec_enigma•crystalLinkVI•from>_<vec_enigma•crystalLinkVI•to>_<div_<par1>_<max_0.001_<float_enigma•crystalLinkVI•length>>>>>,
+      <vecz_<lerp_<vec_enigma•crystalLinkVI•from>_<vec_enigma•crystalLinkVI•to>_<div_<par1>_<max_0.001_<float_enigma•crystalLinkVI•length>>>>>, <sub_<vecy_<lerp_<vec_enigma•crystalLinkVI•from>_<vec_enigma•crystalLinkVI•to>_<div_<par1>_<max_0.001_<float_enigma•crystalLinkVI•length>>>>>_1>
+- prefab: Flies
+  filter: int, enigma•mork3804•runner, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  type: poke, enigma•mork3804•lightningRun *
+  remove: true
+  triggerRules: false
+  spawn:
+  - prefab: fx_Lightning
+    removeDelay: 2
+    triggerRules: false
+    data: enigma•mork3804•sparkPose
+  condition: <par1> >= <float_enigma•crystalLinkVI•length>
+  fallback: true
+
+- name: enigma•crystalLink4710•fortRunner
+  persistent: false
+  position: <vecx_<par2>>,<vecz_<par2>>,<add_<vecy_<par2>>_2>
+  ints:
+  - enigma•crystalLinkVI•count, 0
+  - enigma•mork3804•runner, 1
+  floats:
+  - enigma•crystalLinkVI•length, <distance_<par2>_<pos>>
+  vecs:
+  - scale, 0,0,0
+  - enigma•crystalLinkVI•from, <add_<par2>_0,0,2>
+  - enigma•crystalLinkVI•to, <add_<pos>_0,0,2>

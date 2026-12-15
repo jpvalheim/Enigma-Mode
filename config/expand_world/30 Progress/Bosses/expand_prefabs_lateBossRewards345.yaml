@@ -1,0 +1,561 @@
+# Enabled playtest prototype: server ownership is NOT a native Container UI lock.
+# Closed/input/receipt guards do not eliminate reopen or stale-client inventory races.
+# Late Bosschest rewards: one exact close-actor route; no nearest-player payer.
+# Lifecycle: closed exact input -> reserved/server routing -> submitted once -> two
+# output observations -> done/restore owner. Queen counter commits only at done.
+# No recurring watchers. One apply/readback/verify chain and a 3s terminal check.
+# Interruption wakes only on deliberate close of the same chest by its payer.
+# Held/submitted work may be observed but never mutates again. Saved dictionaries
+# own receipt/counter state; Player objects are selected, never written.
+# Random start plus a coprime stride samples distinct pool members without retries.
+# This is a random cyclic subset, not a promise of uniform subset probabilities.
+- prefab: sfx_chest_close
+  type: create
+  separate: true
+  condition: (<int_enigma•seq53•schema> != 53) AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•' AND 'v•<globalkey_enigma•world•id=unbound>' != 'v•unbound' AND <long_ownerZDOUserId>
+    != 0 AND <long_ownerZDOId> != 0)
+  triggerRules: false
+  poke:
+  - prefab: Container
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - enigma•reward345•lateCloseKinds4257
+    limit: 2
+    pars: enigma•reward345•closeSingle3362, <long_ownerZDOUserId>:<long_ownerZDOId>, <ticks>, <globalkey_enigma•world•id=unbound>, <pokecount_1=0>
+  - self: <ge_<pokecount_1=0>_2>
+    parameter: enigma•reward345•resolveOverlap3362
+- prefab: Container
+  type: poke, enigma•reward345•closeSingle3362 * * * 1
+  filters:
+  - enigma•reward345•lateCloseKinds4257
+  triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•reward345•close, <par1>, <par2>, <par3>
+    delay: 0.1
+- prefab: sfx_chest_close
+  separate: true
+  condition: (<int_enigma•seq53•schema> = 53 OR '<par0>' = 'enigma•reward345•resolveOverlap3362') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•' AND 'v•<globalkey_enigma•world•id=unbound>'
+    != 'v•unbound' AND <long_ownerZDOUserId> != 0 AND <long_ownerZDOId> != 0)
+  objects:
+  - prefab: Container
+    filter: string, enigma•bossChest•serviceId, queen
+    maxDistance: 10
+    maxHeight: 10
+  objectsLimit: 1;1
+  poke:
+  - prefab: Container
+    filter: string, enigma•bossChest•serviceId, queen
+    maxDistance: 10
+    maxHeight: 10
+    limit: 1
+    pars: enigma•reward345•close, <long_ownerZDOUserId>:<long_ownerZDOId>, <ticks>, <globalkey_enigma•world•id=unbound>
+    delay: 0.1
+  types:
+  - create
+  - poke, enigma•reward345•resolveOverlap3362
+- prefab: Container
+  type: poke, enigma•reward345•close
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<par3>'' = ''v•<globalkey_enigma•world•id=unbound>''
+    AND <ticks> >= <par2> AND <ticks> <= <addlong_<par2>_300000000> AND <int_InUse> = 0 AND ("v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>" =
+    "v•reserved" OR "v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>" = "v•submitted" OR "v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>"
+    = "v•held" OR "v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>" = "v•observed")'
+  filter: string, enigma•bossChest•serviceId, queen
+  poke:
+  - pars: enigma•reward345•actor, <zdo>, <par2>, <par3>, queen
+    target: <par1>
+- prefab: sfx_chest_close
+  separate: true
+  condition: (<int_enigma•seq53•schema> = 53 OR '<par0>' = 'enigma•reward345•resolveOverlap3362') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•' AND 'v•<globalkey_enigma•world•id=unbound>'
+    != 'v•unbound' AND <long_ownerZDOUserId> != 0 AND <long_ownerZDOId> != 0)
+  objects:
+  - prefab: Container
+    filter: string, enigma•bossChest•serviceId, fader
+    maxDistance: 10
+    maxHeight: 10
+  objectsLimit: 1;1
+  poke:
+  - prefab: Container
+    filter: string, enigma•bossChest•serviceId, fader
+    maxDistance: 10
+    maxHeight: 10
+    limit: 1
+    pars: enigma•reward345•close, <long_ownerZDOUserId>:<long_ownerZDOId>, <ticks>, <globalkey_enigma•world•id=unbound>
+    delay: 0.1
+  types:
+  - create
+  - poke, enigma•reward345•resolveOverlap3362
+- prefab: Container
+  type: poke, enigma•reward345•close
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<par3>'' = ''v•<globalkey_enigma•world•id=unbound>''
+    AND <ticks> >= <par2> AND <ticks> <= <addlong_<par2>_300000000> AND <int_InUse> = 0 AND ("v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>" =
+    "v•reserved" OR "v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>" = "v•submitted" OR "v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>"
+    = "v•held" OR "v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>" = "v•observed")'
+  filter: string, enigma•bossChest•serviceId, fader
+  poke:
+  - pars: enigma•reward345•actor, <zdo>, <par2>, <par3>, fader
+    target: <par1>
+- prefab: sfx_chest_close
+  separate: true
+  condition: (<int_enigma•seq53•schema> = 53 OR '<par0>' = 'enigma•reward345•resolveOverlap3362') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•' AND 'v•<globalkey_enigma•world•id=unbound>'
+    != 'v•unbound' AND <long_ownerZDOUserId> != 0 AND <long_ownerZDOId> != 0)
+  objects:
+  - prefab: Container
+    filter: string, enigma•bossChest•serviceId, deepnorth
+    maxDistance: 10
+    maxHeight: 10
+  objectsLimit: 1;1
+  poke:
+  - prefab: Container
+    filter: string, enigma•bossChest•serviceId, deepnorth
+    maxDistance: 10
+    maxHeight: 10
+    limit: 1
+    pars: enigma•reward345•close, <long_ownerZDOUserId>:<long_ownerZDOId>, <ticks>, <globalkey_enigma•world•id=unbound>
+    delay: 0.1
+  types:
+  - create
+  - poke, enigma•reward345•resolveOverlap3362
+- prefab: Container
+  type: poke, enigma•reward345•close
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<par3>'' = ''v•<globalkey_enigma•world•id=unbound>''
+    AND <ticks> >= <par2> AND <ticks> <= <addlong_<par2>_300000000> AND <int_InUse> = 0 AND ("v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>" =
+    "v•reserved" OR "v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>" = "v•submitted" OR "v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>"
+    = "v•held" OR "v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>" = "v•observed")'
+  filter: string, enigma•bossChest•serviceId, deepnorth
+  poke:
+  - pars: enigma•reward345•actor, <zdo>, <par2>, <par3>, deepnorth
+    target: <par1>
+- prefab: Player
+  type: poke, enigma•reward345•actor
+  condition: "'v•<cid>' != 'v•' AND 'v•<cid>' != 'v•0' AND 'v•cid•<cid>' = 'v•cid•<long_playerID>' AND 'v•<load_<cid>enigma•online•actor=none>' = 'v•<zdo>' AND <long_ewp_enigma•online•seenUntil> >= <realtime> AND <int_dead> = 0 AND 'v•<globalkey_enigma•world•id=unbound>' != 'v•' AND 'v•<globalkey_enigma•world•id=unbound>' != 'v•unbound' AND 'v•<par3>' = 'v•<globalkey_enigma•world•id=unbound>' AND <ticks> <= <addlong_<par2>_300000000>"
+  poke:
+  - pars: enigma•reward345•reserve, <zdo>, <cid>, <par2>, <par3>, <par4>
+    target: <par1>
+- prefab: Container
+  type: poke, enigma•reward345•apply
+  condition: '''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•service=none>'' = ''v•queen'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>''
+    = ''v•<par1>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•payer•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cid=none>•pending=none>''
+    = ''v•<par1>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>'' = ''v•reserved'' AND <int_InUse> = 0'
+  filters:
+  - QueenChestInput
+  - bytes, items, <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•input=missing>, 2
+  filterLimit: 3
+  exec: <save_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state_submitted>
+  data: er345•output•queen
+  injectData: true
+  triggerRules: false
+  owner: server
+  poke:
+  - pars: enigma•reward345•readback, <par1>
+    self: true
+    delay: 0.1
+- prefab: Container
+  type: poke, enigma•reward345•readback
+  condition: '''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•service=none>'' = ''v•queen'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>''
+    = ''v•<par1>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•payer•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cid=none>•pending=none>''
+    = ''v•<par1>'' AND (''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>'' = ''v•submitted'' OR ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>''
+    = ''v•held'') AND <int_InUse> = 0'
+  filter: er345•check•queen
+  exec: <save_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•output_<byte_items>> <save_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state_observed>
+  poke:
+  - pars: enigma•reward345•verify, <par1>
+    self: true
+    delay: 0.1
+- prefab: Container
+  type: poke, enigma•reward345•finalize
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•service=none>''
+    = ''v•queen'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>'' = ''v•<par1>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•payer•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cid=none>•pending=none>''
+    = ''v•<par1>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>'' = ''v•observed'' AND <int_InUse> = 0 AND ''v•<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cid=none>•enigma•bossChest•queenPayout345=0>''
+    = ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•before=0>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•cacheProven•<par1>=none>''
+    != ''v•none'')'
+  exec: <save_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state_done> <save_enigma•reward345•<globalkey_enigma•world•id=unbound>•paid•<par1>_queen> <clear_enigma•reward345•<globalkey_enigma•world•id=unbound>•payer•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cid=none>•pending>
+    <save_enigma•worldProgress•<enigmaWorldId>•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cid=none>•enigma•bossChest•queenPayout345_<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•quality=1>>
+  owner: <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•owner=0>
+  poke:
+  - pars: enigma•reward345•notice, queen, <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•quality=1>
+    target: <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•actor=none>
+  - prefab: Player
+    maxDistance: 15
+    maxHeight: 11000
+    limit: 0
+    pars: enigma•reward345•credit, <par1>, queen
+  - self: true
+    parameter: enigma•bossChest•tripleCompletionEffect
+  - self: true
+    parameter: enigma•bossChest•scheduleFireworks 2
+  - target: <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•actor=none>
+    parameter: enigma•odinBribe•bossChest•queen
+  spawns:
+  - fx_himminafl_hit, 0,0,0, 0,0,0, notPersistant, 2
+  - vfx_WishbonePing, 0,0,-0.3, 0,0,0, notPersistant, 0
+  - sfx_WishbonePing_closer, 0,0,0, 0,0,0, notPersistant, 0
+  - sfx_WishbonePing_closer, 0,0,0, 0,0,0, notPersistant, 0.4
+  - vfx_WishbonePing, 0,0,-0.3, 0,0,0, notPersistant, 1
+  - sfx_WishbonePing_near, 0,0,0, 0,0,0, notPersistant, 1.2
+  - vfx_WishbonePing, 0,0,-0.3, 0,0,0, notPersistant, 1.4
+  filters:
+  - er345•check•queen
+  - bytes, items, <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•output=missing>
+- prefab: Player
+  type: poke, enigma•reward345•credit
+  condition: "'v•<cid>' != 'v•' AND 'v•<cid>' != 'v•0' AND 'v•cid•<cid>' = 'v•cid•<long_playerID>' AND 'v•<load_<cid>enigma•online•actor=none>' = 'v•<zdo>' AND <long_ewp_enigma•online•seenUntil> >= <realtime> AND <int_dead> = 0 AND 'v•<par2>' = 'v•queen' AND 'v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•paid•<par1>=none>' = 'v•queen'"
+  poke:
+  - self: true
+    parameter: creditBossChestQueen
+- prefab: Container
+  type: poke, enigma•reward345•apply
+  condition: '''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•service=none>'' = ''v•fader'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>''
+    = ''v•<par1>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•payer•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cid=none>•pending=none>''
+    = ''v•<par1>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>'' = ''v•reserved'' AND <int_InUse> = 0'
+  filters:
+  - FaderChestInput
+  - bytes, items, <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•input=missing>, 2
+  filterLimit: 3
+  exec: <save_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state_submitted>
+  data: er345•output•fader
+  injectData: true
+  triggerRules: false
+  owner: server
+  poke:
+  - pars: enigma•reward345•readback, <par1>
+    self: true
+    delay: 0.1
+- prefab: Container
+  type: poke, enigma•reward345•readback
+  condition: '''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•service=none>'' = ''v•fader'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>''
+    = ''v•<par1>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•payer•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cid=none>•pending=none>''
+    = ''v•<par1>'' AND (''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>'' = ''v•submitted'' OR ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>''
+    = ''v•held'') AND <int_InUse> = 0'
+  filter: er345•check•fader
+  exec: <save_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•output_<byte_items>> <save_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state_observed>
+  poke:
+  - pars: enigma•reward345•verify, <par1>
+    self: true
+    delay: 0.1
+- prefab: Container
+  type: poke, enigma•reward345•finalize
+  condition: '''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•service=none>'' = ''v•fader'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>''
+    = ''v•<par1>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•payer•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cid=none>•pending=none>''
+    = ''v•<par1>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>'' = ''v•observed'' AND <int_InUse> = 0 AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•cacheProven•<par1>=none>''
+    != ''v•none'''
+  exec: <save_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state_done> <save_enigma•reward345•<globalkey_enigma•world•id=unbound>•paid•<par1>_fader> <clear_enigma•reward345•<globalkey_enigma•world•id=unbound>•payer•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cid=none>•pending>
+  owner: <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•owner=0>
+  poke:
+  - pars: enigma•reward345•notice, fader, <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•quality=1>
+    target: <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•actor=none>
+  - prefab: Player
+    maxDistance: 15
+    maxHeight: 11000
+    limit: 0
+    pars: enigma•reward345•credit, <par1>, fader
+  - self: true
+    parameter: enigma•bossChest•tripleCompletionEffect
+  - self: true
+    parameter: enigma•bossChest•scheduleFireworks 3
+  - target: <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•actor=none>
+    parameter: enigma•odinBribe•bossChest•fader
+  spawns:
+  - fx_himminafl_hit, 0,0,0, 0,0,0, notPersistant, 2
+  - vfx_WishbonePing, 0,0,-0.3, 0,0,0, notPersistant, 0
+  - sfx_WishbonePing_closer, 0,0,0, 0,0,0, notPersistant, 0
+  - sfx_WishbonePing_closer, 0,0,0, 0,0,0, notPersistant, 0.4
+  - vfx_WishbonePing, 0,0,-0.3, 0,0,0, notPersistant, 1
+  - sfx_WishbonePing_near, 0,0,0, 0,0,0, notPersistant, 1.2
+  - vfx_WishbonePing, 0,0,-0.3, 0,0,0, notPersistant, 1.4
+  filters:
+  - er345•check•fader
+  - bytes, items, <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•output=missing>
+- prefab: Player
+  type: poke, enigma•reward345•credit
+  condition: "'v•<cid>' != 'v•' AND 'v•<cid>' != 'v•0' AND 'v•cid•<cid>' = 'v•cid•<long_playerID>' AND 'v•<load_<cid>enigma•online•actor=none>' = 'v•<zdo>' AND <long_ewp_enigma•online•seenUntil> >= <realtime> AND <int_dead> = 0 AND 'v•<par2>' = 'v•fader' AND 'v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•paid•<par1>=none>' = 'v•fader'"
+  poke:
+  - self: true
+    parameter: creditBossChestFader
+- prefab: Container
+  type: poke, enigma•reward345•apply
+  condition: '''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•service=none>'' = ''v•deepnorth'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>''
+    = ''v•<par1>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•payer•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cid=none>•pending=none>''
+    = ''v•<par1>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>'' = ''v•reserved'' AND <int_InUse> = 0'
+  filters:
+  - enigma•deepNorth•exactOfferPair4197
+  - bytes, items, <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•input=missing>
+  exec: <save_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state_submitted>
+  data: er345•output•deepnorth
+  injectData: true
+  triggerRules: false
+  owner: server
+  poke:
+  - pars: enigma•reward345•readback, <par1>
+    self: true
+    delay: 0.1
+- prefab: Container
+  type: poke, enigma•reward345•readback
+  condition: '''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•service=none>'' = ''v•deepnorth'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>''
+    = ''v•<par1>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•payer•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cid=none>•pending=none>''
+    = ''v•<par1>'' AND (''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>'' = ''v•submitted'' OR ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>''
+    = ''v•held'') AND <int_InUse> = 0'
+  filter: er345•check•deepnorth
+  exec: <save_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•output_<byte_items>> <save_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state_observed>
+  poke:
+  - pars: enigma•reward345•verify, <par1>
+    self: true
+    delay: 0.1
+- prefab: Container
+  type: poke, enigma•reward345•verify
+  condition: '''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•service=none>'' = ''v•deepnorth'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>''
+    = ''v•<par1>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•payer•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cid=none>•pending=none>''
+    = ''v•<par1>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>'' = ''v•observed'' AND <int_InUse> = 0'
+  exec: <save_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state_done> <save_enigma•reward345•<globalkey_enigma•world•id=unbound>•paid•<par1>_deepnorth> <clear_enigma•reward345•<globalkey_enigma•world•id=unbound>•payer•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cid=none>•pending>
+  owner: <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•owner=0>
+  poke:
+  - pars: enigma•reward345•notice, deepnorth, <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•quality=1>
+    target: <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•actor=none>
+  - prefab: Player
+    maxDistance: 15
+    maxHeight: 15
+    limit: 0
+    pars: enigma•reward345•credit, <par1>, deepnorth
+  - self: true
+    parameter: enigma•bossChest•tripleCompletionEffect
+  filters:
+  - er345•check•deepnorth
+  - bytes, items, <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•output=missing>
+- prefab: Player
+  type: poke, enigma•reward345•credit
+  condition: "'v•<cid>' != 'v•' AND 'v•<cid>' != 'v•0' AND 'v•cid•<cid>' = 'v•cid•<long_playerID>' AND 'v•<load_<cid>enigma•online•actor=none>' = 'v•<zdo>' AND <long_ewp_enigma•online•seenUntil> >= <realtime> AND <int_dead> = 0 AND 'v•<par2>' = 'v•deepnorth' AND 'v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•paid•<par1>=none>' = 'v•deepnorth'"
+  poke:
+  - self: true
+    parameter: enigma•reward345•deepnorthCredit
+- prefab: Container
+  type: poke, enigma•reward345•reserve
+  condition: '''v•<par4>'' = ''v•<globalkey_enigma•world•id=unbound>'' AND ''v•<load_<par2>enigma•online•actor=none>'' = ''v•<par1>'' AND ''v•<par2>'' != ''v•'' AND ''v•<par2>'' != ''v•0''
+    AND <int_InUse> = 0 AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cid=none>'' = ''v•<par2>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•service=none>''
+    = ''v•<par5>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•payer•<par2>•pending=none>'' = ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>''
+    AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>'' = ''v•reserved'''
+  poke:
+  - pars: enigma•reward345•apply, <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>
+    self: true
+    delay: 0.1
+  - pars: enigma•reward345•timeout, <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>
+    self: true
+    delay: 3
+- prefab: Container
+  type: poke, enigma•reward345•reserve
+  condition: '''v•<par4>'' = ''v•<globalkey_enigma•world•id=unbound>'' AND ''v•<load_<par2>enigma•online•actor=none>'' = ''v•<par1>'' AND ''v•<par2>'' != ''v•'' AND ''v•<par2>'' != ''v•0''
+    AND <int_InUse> = 0 AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cid=none>'' = ''v•<par2>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•service=none>''
+    = ''v•<par5>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•payer•<par2>•pending=none>'' = ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>''
+    AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>'' = ''v•submitted'''
+  poke:
+  - pars: enigma•reward345•readback, <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>
+    self: true
+    delay: 0.1
+  - pars: enigma•reward345•timeout, <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>
+    self: true
+    delay: 3
+- prefab: Container
+  type: poke, enigma•reward345•reserve
+  condition: '''v•<par4>'' = ''v•<globalkey_enigma•world•id=unbound>'' AND ''v•<load_<par2>enigma•online•actor=none>'' = ''v•<par1>'' AND ''v•<par2>'' != ''v•'' AND ''v•<par2>'' != ''v•0''
+    AND <int_InUse> = 0 AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cid=none>'' = ''v•<par2>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•service=none>''
+    = ''v•<par5>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•payer•<par2>•pending=none>'' = ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>''
+    AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>'' = ''v•held'''
+  poke:
+  - pars: enigma•reward345•readback, <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>
+    self: true
+    delay: 0.1
+  - pars: enigma•reward345•timeout, <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>
+    self: true
+    delay: 3
+- prefab: Container
+  type: poke, enigma•reward345•reserve
+  condition: '''v•<par4>'' = ''v•<globalkey_enigma•world•id=unbound>'' AND ''v•<load_<par2>enigma•online•actor=none>'' = ''v•<par1>'' AND ''v•<par2>'' != ''v•'' AND ''v•<par2>'' != ''v•0''
+    AND <int_InUse> = 0 AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cid=none>'' = ''v•<par2>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•service=none>''
+    = ''v•<par5>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•payer•<par2>•pending=none>'' = ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>''
+    AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>'' = ''v•observed'''
+  poke:
+  - pars: enigma•reward345•verify, <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>
+    self: true
+    delay: 0.1
+  - pars: enigma•reward345•timeout, <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>
+    self: true
+    delay: 3
+- prefab: Container
+  type: poke, enigma•reward345•reserve
+  condition: '''v•<par4>'' = ''v•<globalkey_enigma•world•id=unbound>'' AND ''v•<load_<par2>enigma•online•actor=none>'' = ''v•<par1>'' AND ''v•<par2>'' != ''v•'' AND ''v•<par2>'' != ''v•0''
+    AND <int_InUse> = 0'
+  fallback: true
+  poke:
+  - pars: enigma•reward345•refused
+    target: <par1>
+- prefab: Container
+  type: poke, enigma•reward345•timeout
+  condition: '''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>'' = ''v•<par1>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>''
+    = ''v•reserved'''
+  exec: <save_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state_idle> <clear_enigma•reward345•<globalkey_enigma•world•id=unbound>•payer•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cid=none>•pending>
+  owner: <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•owner=0>
+  poke:
+  - pars: enigma•reward345•refused
+    target: <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•actor=none>
+- prefab: Container
+  type: poke, enigma•reward345•timeout
+  condition: '''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>'' = ''v•<par1>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>''
+    != ''v•done'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>'' != ''v•idle'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>''
+    != ''v•reserved'''
+  exec: <save_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state_held>
+  owner: <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•owner=0>
+  poke:
+  - pars: enigma•reward345•held
+    target: <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•actor=none>
+- prefab: Player
+  type: poke, enigma•reward345•refused
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo, Bosschest
+    '4': "string, Nothing was taken. Put only the required items in the matching Bosschest and close it yourself. If an earlier reward is still pending check its original chest first."
+- prefab: Player
+  type: poke, enigma•reward345•held
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo, Bosschest
+    '4': "string, Leave the pending reward untouched and close this chest again to check it; report it if still held."
+- prefab: Player
+  type: poke, enigma•reward345•notice
+  condition: '''v•<par1>'' = ''v•queen'''
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo, Bosschest
+    '4': "string, Seven quality-<par2> weapons and materials inside."
+- prefab: Player
+  type: poke, enigma•reward345•notice
+  condition: '''v•<par1>'' = ''v•fader'''
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo, Bosschest
+    '4': 'string, Seven quality-2 elemental weapons inside.'
+- prefab: Player
+  type: poke, enigma•reward345•notice
+  condition: '''v•<par1>'' = ''v•deepnorth'''
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo, Bosschest
+    '4': "string, Ten molds and Grand Empowering Cache materials inside."
+- prefab: Player
+  type: poke, enigma•reward345•deepnorthCredit
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''v•<cid>'' != ''v•'' AND ''v•<cid>'' != ''v•0'' AND ''v•cid•<cid>'' = ''v•cid•<long_playerID>'' AND ''v•<load_<cid>enigma•online•actor=none>''
+    = ''v•<zdo>'' AND <long_ewp_enigma•online•seenUntil> >= <realtime> AND <int_dead> = 0 AND <load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•hasperk▬deepnorth=0> != 1)'
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬deepnorth_1> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•completedbosschest▬deepnorth_1> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•enigma•bossChest•milestone•deepnorth_1>
+    <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬deepnorth_<max_2_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬deepnorth=0>>>
+  poke:
+  - self: true
+    parameter: enigma•deepNorth•completionNotice
+    delay: 0.1
+- prefab: Container
+  type: poke, enigma•reward345•verify
+  condition: '''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•service=none>'' = ''v•queen'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>''
+    = ''v•<par1>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>'' = ''v•observed'' AND <int_InUse> = 0 AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cacheIssued=0>''
+    = ''v•0'''
+  exec: <save_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cacheIssued_1>
+  spawn:
+  - prefab: Chest
+    pos: 0,0,0.8
+    data: er345•bonusCache
+    triggerRules: true
+  poke:
+  - pars: enigma•reward345•cacheAudit, <par1>
+    self: true
+    delay: 0.2
+  filters:
+  - er345•check•queen
+  - bytes, items, <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•output=missing>
+- prefab: Container
+  type: poke, enigma•reward345•verify
+  condition: '''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•service=none>'' = ''v•queen'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>''
+    = ''v•<par1>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>'' = ''v•observed'' AND <int_InUse> = 0 AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cacheIssued=0>''
+    = ''v•1'''
+  poke:
+  - pars: enigma•reward345•cacheAudit, <par1>
+    self: true
+    delay: 0.1
+  filters:
+  - er345•check•queen
+  - bytes, items, <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•output=missing>
+- prefab: Container
+  type: poke, enigma•reward345•verify
+  condition: '''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•service=none>'' = ''v•fader'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>''
+    = ''v•<par1>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>'' = ''v•observed'' AND <int_InUse> = 0 AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cacheIssued=0>''
+    = ''v•0'''
+  exec: <save_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cacheIssued_1>
+  spawn:
+  - prefab: Chest
+    pos: 0,0,0.8
+    data: er345•bonusCache
+    triggerRules: true
+  poke:
+  - pars: enigma•reward345•cacheAudit, <par1>
+    self: true
+    delay: 0.2
+  filters:
+  - er345•check•fader
+  - bytes, items, <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•output=missing>
+- prefab: Container
+  type: poke, enigma•reward345•verify
+  condition: '''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•service=none>'' = ''v•fader'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>''
+    = ''v•<par1>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>'' = ''v•observed'' AND <int_InUse> = 0 AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cacheIssued=0>''
+    = ''v•1'''
+  poke:
+  - pars: enigma•reward345•cacheAudit, <par1>
+    self: true
+    delay: 0.1
+  filters:
+  - er345•check•fader
+  - bytes, items, <load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•output=missing>
+- prefab: Container
+  type: poke, enigma•reward345•cacheAudit
+  condition: '''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•token=none>'' = ''v•<par1>'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•state=idle>''
+    = ''v•observed'' AND ''v•<load_enigma•reward345•<globalkey_enigma•world•id=unbound>•source•<zdo>•cacheIssued=0>'' = ''v•1'''
+  poke:
+  - prefab: Chest
+    maxDistance: 20
+    maxHeight: 20
+    limit: 1
+    filters:
+    - int, er345•bonusCache, 1
+    - string, er345•source, <zdo>
+    - string, er345•token, <par1>
+    pars: enigma•reward345•cacheProof
+  - pars: enigma•reward345•finalize, <par1>
+    self: true
+    delay: 0.1
+- prefab: Chest
+  types:
+  - create
+  - poke, enigma•reward345•cacheProof
+  filters:
+  - int, er345•bonusCache, 1
+  - er345•bonusCacheCheck
+  condition: '''v•<string_er345•world>'' = ''v•<globalkey_enigma•world•id=unbound>'' AND ''v•<string_er345•token>'' != ''v•'' AND ''v•<string_er345•source>'' != ''v•'''
+  exec: <save_enigma•reward345•<globalkey_enigma•world•id=unbound>•cacheProven•<string_er345•token>_<zdo>>
+  poke:
+  - pars: enigma•reward345•finalize, <string_er345•token>
+    target: <string_er345•source>
+    delay: 0.1
+
+- name: enigma•reward345•lateCloseKinds4257
+  strings:
+  - enigma•bossChest•serviceId, queen,fader,deepnorth

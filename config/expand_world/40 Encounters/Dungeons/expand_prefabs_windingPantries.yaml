@@ -1,0 +1,84 @@
+# Quiet utility caches at 40% of fresh native trashpile anchors.
+# No destruction/open/step loop: one attempt per pantry; no respawning service actors.
+# triggerRules:false on conversion prevents trashpile destruction salvage/refinement.
+- prefab: elaking_trashpile
+  type: create
+  separate: true
+  globalKeys: allowspicers
+  locations: TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 120
+  minY: 4000
+  chance: 0.4
+  remove: true
+  triggerRules: false
+  # EWP rot is yaw,pitch,roll; vecy reads roll and vecz reads pitch here.
+  spawn:
+  - prefab: piece_chest_warderobe
+    data: <enigma•winding•pantryThemes>
+    condition: (<abs_<vecy_<rot>>> <= 1 OR <abs_<sub_<vecy_<rot>>_360>> <= 1) AND (<abs_<vecz_<rot>>> <= 1 OR <abs_<sub_<vecz_<rot>>_360>> <= 1)
+    rot: 90,0,0
+    triggerRules: false
+  - prefab: piece_chest_warderobe
+    data: <enigma•winding•pantryThemes>
+    condition: NOT ((<abs_<vecy_<rot>>> <= 1 OR <abs_<sub_<vecy_<rot>>_360>> <= 1) AND (<abs_<vecz_<rot>>> <= 1 OR <abs_<sub_<vecz_<rot>>_360>> <= 1))
+    triggerRules: false
+  poke:
+  - prefab: piece_chest_warderobe
+    filter: int, enigma•winding•pantry, 1
+    maxDistance: 0.5
+    maxHeight: 0.5
+    limit: 1
+    bannedFilter: int, enigma•winding•refugeTried, 1
+    pars: enigma•winding•refugeAttempt
+- prefab: piece_chest_warderobe
+  type: poke, enigma•winding•refugeAttempt
+  filter: int, enigma•winding•pantry, 1
+  bannedFilter: int, enigma•winding•refugeTried, 1
+  data: int, enigma•winding•refugeTried, 1
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•winding•refugeRoll, preRolled3295
+    chance: 0.08
+    delay: 0.01
+- prefab: piece_chest_warderobe
+  type: poke, enigma•winding•refugeRoll
+  globalKeys: allowspicers
+  bannedGlobalKeys: dvergrPlagueActive,dvergrPlagueWinter,dvergrPlagueCull
+  chance: <max_0.08_<enigmaPublic282Bool•<eq_<par1=legacy>_preRolled3295>>>
+  bannedObjects:
+  - prefab: NpcTalk
+    maxDistance: 35
+    maxHeight: 15
+  poke:
+  - self: true
+    pars: enigma•winding•refugeChoose
+  condition: <int_enigma•winding•pantry> = 1
+- prefab: piece_chest_warderobe
+  type: poke, enigma•winding•refugeChoose
+  filter: int, enigma•winding•pantry, 1
+  globalKeys: enigma•pioneer•enabled 1
+  weight: 1
+  spawn:
+  - prefab: DvergerMageSupport
+    owner: 0
+    pos: 2,0,0
+    data: enigma•pioneer•new
+    triggerRules: false
+  poke:
+  - prefab: DvergerMageSupport
+    filter: int, enigma•pioneer, 1
+    maxDistance: 3
+    maxHeight: 3
+    limit: 1
+    pars: enigma•pioneer•ensure
+- prefab: piece_chest_warderobe
+  type: poke, enigma•winding•refugeChoose
+  filter: int, enigma•winding•pantry, 1
+  weight: 1
+  spawn:
+  - prefab: <coinTraderTypeRoller>
+    owner: 0
+    pos: 2,0,0
+    data: <<spawnAnyCoinTraderLateTier>>
+    triggerRules: false

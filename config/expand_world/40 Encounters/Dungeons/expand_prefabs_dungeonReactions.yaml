@@ -1,0 +1,138 @@
+# Useful ingress only; no successor is published by an unsuccessful population check.
+# Wake queries are source-centered; spawn admission is birth-offset-centered.
+# The largest authored offset has length sqrt(3^2 + 0.5^2) < 3.05m.
+# This conservative envelope covers all rotations without changing the actual
+# 12–30m / height5 claim and commit guards. Limit8 caps deliveries, not scan visits.
+- prefab: Player
+  type: poke, enigma•session3•adoptNearby
+  separate: true
+  globalKeys: allowspicers
+  minY: 4000
+  poke:
+  - self: <le_<sublong_<load_e158•north•visit•<globalkey_enigma•world•id=unbound>•<zdo>•due=0>_<realtime>>_1>
+    pars: e158•north•admitVisit
+  # Source-local recovery also covers players just outside the site's visit radius.
+  - prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+    filters:
+    - int, e158•north•source, 1
+    - int, e158•north•phase, 1;2
+    - long, e158•north•due, 0;<ticks>
+    minDistance: 8
+    maxDistance: 34
+    maxHeight: 9
+    pars: e158•north•wake
+
+# Only registered native objects can wake this reaction; missing Hole doors are omitted.
+- prefab: elaking_trashpile,HoleRock_rootWall1
+  type: destroy
+  separate: true
+  globalKeys: allowspicers
+  minY: 4000
+  locations: TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 120
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, nonKillDeparture, 1
+  - int, arena•entity, 1
+  - int, enigma•winding•pantryAnchor, 1
+  poke:
+  - prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+    filters:
+    - int, e158•north•source, 1
+    - int, e158•north•phase, 0;2
+    - long, e158•north•due, 0;<ticks>
+    minDistance: 8
+    maxDistance: 34
+    maxHeight: 9
+    limit: 8
+    pars: e158•north•wake
+    delay: 20
+
+# TheHole arrivals had no Player bind/freezeProfile ingress. Bound sources then
+# waited forever on a missing site quota. Reuse the current encounter contract.
+# Work is owned by world + live Player actor, coalesced before any object query.
+# Walking and the existing session-adoption event wake it; no timer successor.
+# At most one admission per actor/10s: one unique-site query, one site poke,
+# one finite binding receipt and one wake of at most 8 due matching sources.
+# Duplicate/ambiguous sites, absent players, stale worlds and suspended sites stop.
+# No source quota, issued receipt, episode, birth cap or spawn exclusion is reset.
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+- prefab: Player
+  type: state, step
+  globalKeys: allowspicers
+  minY: 4000
+  locations: TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 120
+  poke:
+  - self: <le_<sublong_<load_e158•north•visit•<globalkey_enigma•world•id=unbound>•<zdo>•due=0>_<realtime>>_1>
+    pars: e158•north•admitVisit
+- prefab: Player
+  type: poke, e158•north•admitVisit
+  globalKeys: allowspicers
+  minY: 4000
+  locations: TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 120
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '' AND <realtime> >= <load_e158•north•visit•<globalkey_enigma•world•id=unbound>•<zdo>•due=0>"
+  exec: <save_e158•north•visit•<globalkey_enigma•world•id=unbound>•<zdo>•due_<addlong_<realtime>_10>>
+  poke:
+  - self: true
+    pars: e158•north•bindVisit, <globalkey_enigma•world•id=unbound>, <zdo>
+- prefab: Player
+  type: poke, e158•north•bindVisit
+  condition: "'world•<par1>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'actor•<par2>' = 'actor•<zdo>'"
+  poke:
+  - prefab: LocationProxy
+    filter: enigma•filter199•locationPair10
+    maxDistance: 120
+    maxHeight: 12000
+    limit: 2
+    pars: e158•north•bindUnique, <zdo>, <pokecount_1=0>
+  # This is a finite receipt after the bound rule has injected its server-only data.
+  - self: <eq_<pokecount_1=0>_1>
+    pars: e6•encounter•rememberBinding
+    delay: 0.05
+  - self: <eq_<pokecount_1=0>_1>
+    pars: e158•north•wakeVisit, <par1>, <par2>
+    delay: 0.2
+- prefab: LocationProxy
+  type: poke, e158•north•bindUnique
+  condition: <par2=0> = 1
+  poke:
+  - self: true
+    pars: e6•encounter•bindSource, <par1>
+- prefab: Player
+  type: poke, e158•north•wakeVisit
+  globalKeys: allowspicers
+  minY: 4000
+  locations: TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 120
+  condition: "'world•<par1>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'actor•<par2>' = 'actor•<zdo>' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'world•<string_<e6•stringKey3881•world•<eq_m•e6missing3881_m•<string_ewp_e6•encounter•world=e6missing3881>>>>' = 'world•<par1>' AND '<string_<e6•stringKey3881•family•<eq_m•e6missing3881_m•<string_ewp_enigma•encounter•family=e6missing3881>>>>' = 'hole' AND '<string_<e6•stringKey3881•site•<eq_m•e6missing3881_m•<string_ewp_enigma•encounter•site=e6missing3881>>>>' != '' AND <int_ewp_enigma•encounter•generation=<int_enigma•encounter•generation>> >= 1 AND <int_ewp_enigma•encounter•generation=<int_enigma•encounter•generation>> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_<e6•stringKey3881•site•<eq_m•e6missing3881_m•<string_ewp_enigma•encounter•site=e6missing3881>>>>>>> AND <addlong_0_<load_e6•encounter•suspended•<string_<e6•stringKey3881•site•<eq_m•e6missing3881_m•<string_ewp_enigma•encounter•site=e6missing3881>>>>>> = 0 AND <addlong_0_<load_e6•encounter•quota•<string_<e6•stringKey3881•site•<eq_m•e6missing3881_m•<string_ewp_enigma•encounter•site=e6missing3881>>>>•<int_ewp_enigma•encounter•generation=<int_enigma•encounter•generation>>>> > 0"
+  poke:
+  - prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+    filters:
+    - int, e158•north•source, 1
+    - int, e158•north•phase, 0;2
+    - long, e158•north•due, 0;<ticks>
+    - string, e6•encounter•world, <par1>
+    - string, enigma•encounter•site, <string_<e6•stringKey3881•site•<eq_m•e6missing3881_m•<string_ewp_enigma•encounter•site=e6missing3881>>>>
+    - int, enigma•encounter•generation, <int_ewp_enigma•encounter•generation=<int_enigma•encounter•generation>>
+    minDistance: 8
+    maxDistance: 34
+    maxHeight: 9
+    limit: 8
+    pars: e158•north•wake
+  - prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+    filters:
+    - int, e158•north•source, 1
+    - int, e158•north•phase, 0
+    - long, e158•north•bindSeq, 12
+    - int, e158•north•bindingHeld, 1
+    - int, e158•north•episode, 0
+    - int, e158•north•born, 0
+    - int, e158•north•observed, 0
+    - long, e158•north•recoverAfter81, 0;<realtime>
+    minDistance: 8
+    maxDistance: 34
+    maxHeight: 9
+    pars: e158•north•recoverHeld81, <par1>, <string_<e6•stringKey3881•site•<eq_m•e6missing3881_m•<string_ewp_enigma•encounter•site=e6missing3881>>>>, <int_ewp_enigma•encounter•generation=<int_enigma•encounter•generation>>

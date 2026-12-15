@@ -1,0 +1,494 @@
+# Guaranteed Empower: explicitly say "guarantee" while Roar-armed, then use the ordinary paid service.
+# The two original weighted rolls are behind exclusive routers. An elected operation cannot fall back to failure.
+# Identity: exact admitted item + fee + original account; no nearest-player attribution and no Player writes.
+# One-shot work: no new watcher/timer. Existing paid-service recovery and one bounded chat retry drive recovery.
+# Native success receipts come from the actual upgraded item before presentation/replacement; then one bank charge is spent.
+
+- prefab: Player
+  type: say, guarantee
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<cid>'' != ''v•'' AND ''v•<cid>'' != ''v•0''
+    AND ''v•<cid>'' = ''v•<long_playerID>'' AND <owner> != 0 AND ''v•<pid>'' != ''v•'' AND (''v•<pchar>'' = ''v•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''v•<load_<cid>enigma•online•actor=none>'' = ''v•<zdo>'' AND
+    ''v•<load_<cid>enigma•death•liveActor=none>'' = ''v•<zdo>'' AND ''v•<load_<cid>enigma•journey•connection=none>'' != ''v•none'' AND ''v•<load_<cid>enigma•death•liveId=none>'' != ''v•none''
+    AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armed=off>'' = ''v•<load_<cid>enigma•journey•connection=none>|<load_<cid>enigma•death•liveId=none>|<owner>''
+    AND ''v•<par>'' = ''v•guarantee'' AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•balance•empower=0> > 0 AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•empower=0>''
+    != ''v•native'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•empower=0>'' != ''v•held'''
+  exec: <save_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•empowerChoice_<zdo>|<load_<cid>enigma•journey•connection=none>|<load_<cid>enigma•death•liveId=none>|<owner>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armSequence=0>>
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, Center
+    '2': string, <color=white>Guaranteed Empower selected.</color><enigma•commandHud•upper>
+    '3': int, 0
+  poke:
+  - prefab: ItemDrop
+    maxDistance: 4
+    maxHeight: 4
+    filterLimit: 1
+    filters:
+    - enigma•magic•retryPaidSmith
+    - enigma•magic•retryPreparedForge
+    pars: enigma•magic•empowerRetry, <cid>, <zdo>
+- prefab: Player
+  type: say, guarantee
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<cid>'' != ''v•'' AND ''v•<cid>'' != ''v•0''
+    AND ''v•<cid>'' = ''v•<long_playerID>'' AND <owner> != 0 AND ''v•<pid>'' != ''v•'' AND (''v•<pchar>'' = ''v•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''v•<load_<cid>enigma•online•actor=none>'' = ''v•<zdo>'' AND
+    ''v•<load_<cid>enigma•death•liveActor=none>'' = ''v•<zdo>'' AND ''v•<load_<cid>enigma•journey•connection=none>'' != ''v•none'' AND ''v•<load_<cid>enigma•death•liveId=none>'' != ''v•none''
+    AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''v•<par>'' = ''v•guarantee'' AND (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•empower=0>'' = ''v•native''
+    OR ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•empower=0>'' = ''v•held'')'
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, TopLeft
+    '2': string, Wait for your current guaranteed upgrade.
+    '3': int, 0
+  poke:
+  - target: <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•target•empower=none>
+    pars: enigma•magic•empowerBoundRetry, <cid>, <zdo>, <x>, <z>, <y>
+- prefab: ItemDrop
+  type: poke, enigma•magic•empowerBoundRetry * * * * *
+  condition: >-
+    'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par1>•target•empower=none>' = 'v•<zdo>'
+    AND 'v•<load_<par1>enigma•online•actor=none>' = 'v•<par2>'
+    AND ('v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par1>•phase•empower=0>' = 'v•native'
+    OR 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par1>•phase•empower=0>' = 'v•held')
+    AND <add_<pow_<sub_<x>_<par3>>_2>_<pow_<sub_<z>_<par4>>_2>> <= 16
+    AND <abs_<sub_<y>_<par5>>> <= 4
+  poke:
+  - self: true
+    parameter: enigma•magic•empowerProofSmith
+  - self: true
+    parameter: enigma•magic•empowerProofForge
+  - self: true
+    pars: enigma•magic•empowerRetry, <par1>, <par2>
+- prefab: Player
+  type: say, guarantee
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<cid>'' != ''v•'' AND ''v•<cid>'' != ''v•0''
+    AND ''v•<cid>'' = ''v•<long_playerID>'' AND <owner> != 0 AND ''v•<pid>'' != ''v•'' AND (''v•<pchar>'' = ''v•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''v•<load_<cid>enigma•online•actor=none>'' = ''v•<zdo>'' AND
+    ''v•<load_<cid>enigma•death•liveActor=none>'' = ''v•<zdo>'' AND ''v•<load_<cid>enigma•journey•connection=none>'' != ''v•none'' AND ''v•<load_<cid>enigma•death•liveId=none>'' != ''v•none''
+    AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''v•<par>'' = ''v•guarantee'''
+  fallback: true
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, TopLeft
+    '2': string, <enigma•magic•guaranteeHint<eq_<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armed=off>_<load_<cid>enigma•journey•connection=none>|<load_<cid>enigma•death•liveId=none>|<owner>>>
+    '3': int, 0
+- prefab: Player
+  type: say, guarantee cancel
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<cid>'' != ''v•'' AND ''v•<cid>'' != ''v•0'' AND ''v•<cid>'' = ''v•<long_playerID>''
+    AND <owner> != 0 AND ''v•<pid>'' != ''v•'' AND (''v•<pchar>'' = ''v•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''v•<load_<cid>enigma•online•actor=none>'' = ''v•<zdo>'' AND ''v•<load_<cid>enigma•death•liveActor=none>''
+    = ''v•<zdo>'' AND ''v•<load_<cid>enigma•journey•connection=none>'' != ''v•none'' AND ''v•<load_<cid>enigma•death•liveId=none>'' != ''v•none'' AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>>
+    > 0 AND ''v•<par>'' = ''v•guarantee cancel'' AND ''choice•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•empowerChoice>'' != ''choice•'''
+  exec: <clear_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•empowerChoice>
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, Center
+    '2': string, <color=white>Guarantee selection cleared.</color><enigma•commandHud•upper>
+    '3': int, 0
+- prefab: ItemDrop
+  type: poke, enigma•magic•empowerSmithGate
+  condition: <int_enigma•smith•phase> = 3 AND 'v•<string_enigma•itemOperation•kind>' = 'v•Empower' AND 'v•<string_enigma•itemOperation•id>' = 'v•<par1>' AND <int_quality> >= 1 AND <int_quality>
+    <= 95 AND <int_quality> < <int_enigma•smith•cap> AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>' = 'v•none' AND NOT ('v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<string_enigma•itemOperation•owner>•armed=off>'
+    != 'v•off' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<string_enigma•itemOperation•owner>•empowerChoice=none>' = 'v•<load_<string_enigma•itemOperation•owner>enigma•online•actor=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<string_enigma•itemOperation•owner>•armed=off>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<string_enigma•itemOperation•owner>•armSequence=0>'
+    AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<string_enigma•itemOperation•owner>•balance•empower=0> > 0)
+  filters:
+  - enigma•itemService•snapshotMatches
+  - int, enigma•itemOperation•accepted, 1
+  - int, stack, 1
+  poke:
+  - self: true
+    pars: enigma•smith•freeze, <par1>
+- prefab: ItemDrop
+  type: poke, enigma•magic•empowerSmithGate
+  condition: <int_enigma•smith•phase> = 3 AND 'v•<string_enigma•itemOperation•kind>' = 'v•Empower' AND 'v•<string_enigma•itemOperation•id>' = 'v•<par1>' AND <int_quality> >= 1 AND <int_quality>
+    <= 95 AND <int_quality> < <int_enigma•smith•cap> AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>' = 'v•none' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<string_enigma•itemOperation•owner>•armed=off>'
+    != 'v•off' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<string_enigma•itemOperation•owner>•empowerChoice=none>' = 'v•<load_<string_enigma•itemOperation•owner>enigma•online•actor=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<string_enigma•itemOperation•owner>•armed=off>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<string_enigma•itemOperation•owner>•armSequence=0>'
+    AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<string_enigma•itemOperation•owner>•balance•empower=0> > 0
+  filters:
+  - enigma•itemService•snapshotMatches
+  - int, enigma•itemOperation•accepted, 1
+  - int, stack, 1
+  objects:
+  - prefab: Player
+    maxDistance: 3
+    maxHeight: 3
+    filters:
+    - long, playerID, <string_enigma•itemOperation•owner>
+  objectsLimit: 1;1
+  exec: <save_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>_<string_enigma•itemOperation•id>> <save_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<string_enigma•itemOperation•id>_<string_enigma•itemOperation•owner>>
+    <save_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerRoute•<string_enigma•itemOperation•id>_smith> <save_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerInput•<string_enigma•itemOperation•id>_<string_enigma•itemOperation•payment>•<int_quality>•<int_enigma•smith•cap>•<hashof_<byte_enigma•itemOperation•snapshot>>>
+    <save_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerSnapshot•<string_enigma•itemOperation•id>_<byte_enigma•itemOperation•snapshot>> <save_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerItem•<string_enigma•itemOperation•id>_<zdo>>
+  poke:
+  - self: true
+    pars: enigma•magic•empowerContinue, <string_enigma•itemOperation•id>, <string_enigma•itemOperation•owner>, smith
+- prefab: ItemDrop
+  type: poke, enigma•magic•empowerSmithGate
+  condition: <int_enigma•smith•phase> = 3 AND 'v•<string_enigma•itemOperation•kind>' = 'v•Empower' AND 'v•<string_enigma•itemOperation•id>' = 'v•<par1>' AND <int_quality> >= 1 AND <int_quality>
+    <= 95 AND <int_quality> < <int_enigma•smith•cap> AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>' != 'v•none' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>'
+    = 'v•<string_enigma•itemOperation•id>'
+  filters:
+  - enigma•itemService•snapshotMatches
+  - int, enigma•itemOperation•accepted, 1
+  - int, stack, 1
+  poke:
+  - self: true
+    pars: enigma•magic•empowerContinue, <string_enigma•itemOperation•id>, <string_enigma•itemOperation•owner>, smith
+- prefab: ItemDrop
+  type: poke, enigma•magic•empowerContinue
+  condition: <int_enigma•smith•phase> = 3 AND 'v•<string_enigma•itemOperation•kind>' = 'v•Empower' AND <int_quality> >= 1 AND <int_quality> <= 95 AND <int_quality> < <int_enigma•smith•cap>
+    AND 'v•<par_1>' = 'v•<string_enigma•itemOperation•id>' AND 'v•<par_2>' = 'v•<string_enigma•itemOperation•owner>' AND 'v•<par_3>' = 'v•smith' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>'
+    = 'v•<par_1>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerInput•<par_1>=none>' = 'v•<string_enigma•itemOperation•payment>•<int_quality>•<int_enigma•smith•cap>•<hashof_<byte_enigma•itemOperation•snapshot>>'
+    AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerSnapshot•<par_1>=none>' = 'v•<byte_enigma•itemOperation•snapshot>'
+  filters:
+  - enigma•itemService•snapshotMatches
+  - int, enigma•itemOperation•accepted, 1
+  - int, stack, 1
+  - bytes, itemData, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerSnapshot•<par_1>=none>
+  poke:
+  - target: <load_<string_enigma•itemOperation•owner>enigma•online•actor=none>
+    pars: enigma•magic•empowerAuthenticate, <par_1>, <par_2>, <par_3>, <string_enigma•itemOperation•payment>•<int_quality>•<int_enigma•smith•cap>•<hashof_<byte_enigma•itemOperation•snapshot>>,
+      <zdo>
+  - self: true
+    pars: enigma•magic•empowerDispatchSaved, <par_1>, <par_2>, <par_3>
+- prefab: ItemDrop
+  type: poke, enigma•magic•empowerRetry
+  condition: '''v•<par_1>'' = ''v•<string_enigma•itemOperation•owner>'' AND ''v•<par_2>'' = ''v•<load_<string_enigma•itemOperation•owner>enigma•online•actor=none>'' AND <int_enigma•smith•phase>
+    = 3 AND ''v•<string_enigma•itemOperation•kind>'' = ''v•Empower'' AND <int_quality> >= 1 AND <int_quality> <= 95 AND <int_quality> < <int_enigma•smith•cap>'
+  filters:
+  - enigma•itemService•snapshotMatches
+  - int, enigma•itemOperation•accepted, 1
+  - int, stack, 1
+  poke:
+  - self: true
+    pars: enigma•magic•empowerSmithGate, <string_enigma•itemOperation•id>
+- prefab: ItemDrop
+  type: poke, enigma•magic•empowerForgeGate
+  condition: <int_quality> >= 1 AND <int_quality> <= 95 AND <int_quality> < <int_enigma•power•cap> AND <load_enigma•power•spent•<zdo>=0> = 0 AND 'v•<load_enigma•power•paid•<zdo>=none>'
+    != 'v•none' AND <load_enigma•power•result•<zdo>=0> = 0 AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>' = 'v•none' AND NOT ('v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<load_enigma•fop•cid•<zdo>=0>•armed=off>'
+    != 'v•off' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<load_enigma•fop•cid•<zdo>=0>•empowerChoice=none>' = 'v•<load_<load_enigma•fop•cid•<zdo>=0>enigma•online•actor=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<load_enigma•fop•cid•<zdo>=0>•armed=off>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<load_enigma•fop•cid•<zdo>=0>•armSequence=0>'
+    AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<load_enigma•fop•cid•<zdo>=0>•balance•empower=0> > 0)
+  filters:
+  - playerPickedUp
+  - int, stack, 1
+  - string, enigma•power•physical, <zdo>
+  poke:
+  - self: true
+    pars: enigma•power•roll, <load_enigma•power•paid•<zdo>>
+- prefab: ItemDrop
+  type: poke, enigma•magic•empowerForgeGate
+  condition: <int_quality> >= 1 AND <int_quality> <= 95 AND <int_quality> < <int_enigma•power•cap> AND <load_enigma•power•spent•<zdo>=0> = 0 AND 'v•<load_enigma•power•paid•<zdo>=none>'
+    != 'v•none' AND <load_enigma•power•result•<zdo>=0> = 0 AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>' = 'v•none' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<load_enigma•fop•cid•<zdo>=0>•armed=off>'
+    != 'v•off' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<load_enigma•fop•cid•<zdo>=0>•empowerChoice=none>' = 'v•<load_<load_enigma•fop•cid•<zdo>=0>enigma•online•actor=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<load_enigma•fop•cid•<zdo>=0>•armed=off>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<load_enigma•fop•cid•<zdo>=0>•armSequence=0>'
+    AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<load_enigma•fop•cid•<zdo>=0>•balance•empower=0> > 0
+  filters:
+  - playerPickedUp
+  - int, stack, 1
+  - string, enigma•power•physical, <zdo>
+  exec: <save_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>_fop•<zdo>•<load_enigma•fop•generation•<zdo>>> <save_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•fop•<zdo>•<load_enigma•fop•generation•<zdo>>_<load_enigma•fop•cid•<zdo>=0>>
+    <save_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerRoute•fop•<zdo>•<load_enigma•fop•generation•<zdo>>_forge> <save_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerInput•fop•<zdo>•<load_enigma•fop•generation•<zdo>>_<load_enigma•power•paid•<zdo>>•<int_quality>•<int_enigma•power•cap>•<hashof_<byte_itemData>>>
+    <save_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerSnapshot•fop•<zdo>•<load_enigma•fop•generation•<zdo>>_<byte_itemData>> <save_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerItem•fop•<zdo>•<load_enigma•fop•generation•<zdo>>_<zdo>>
+  poke:
+  - self: true
+    pars: enigma•magic•empowerContinue, fop•<zdo>•<load_enigma•fop•generation•<zdo>>, <load_enigma•fop•cid•<zdo>=0>, forge
+- prefab: ItemDrop
+  type: poke, enigma•magic•empowerForgeGate
+  condition: <int_quality> >= 1 AND <int_quality> <= 95 AND <int_quality> < <int_enigma•power•cap> AND <load_enigma•power•spent•<zdo>=0> = 0 AND 'v•<load_enigma•power•paid•<zdo>=none>'
+    != 'v•none' AND <load_enigma•power•result•<zdo>=0> = 0 AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>' != 'v•none' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>'
+    = 'v•fop•<zdo>•<load_enigma•fop•generation•<zdo>>'
+  filters:
+  - playerPickedUp
+  - int, stack, 1
+  - string, enigma•power•physical, <zdo>
+  poke:
+  - self: true
+    pars: enigma•magic•empowerContinue, fop•<zdo>•<load_enigma•fop•generation•<zdo>>, <load_enigma•fop•cid•<zdo>=0>, forge
+- prefab: ItemDrop
+  type: poke, enigma•magic•empowerContinue
+  condition: <int_quality> >= 1 AND <int_quality> <= 95 AND <int_quality> < <int_enigma•power•cap> AND <load_enigma•power•spent•<zdo>=0> = 0 AND 'v•<load_enigma•power•paid•<zdo>=none>'
+    != 'v•none' AND <load_enigma•power•result•<zdo>=0> = 0 AND 'v•<par_1>' = 'v•fop•<zdo>•<load_enigma•fop•generation•<zdo>>' AND 'v•<par_2>' = 'v•<load_enigma•fop•cid•<zdo>=0>' AND
+    'v•<par_3>' = 'v•forge' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>' = 'v•<par_1>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerInput•<par_1>=none>'
+    = 'v•<load_enigma•power•paid•<zdo>>•<int_quality>•<int_enigma•power•cap>•<hashof_<byte_itemData>>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerSnapshot•<par_1>=none>'
+    = 'v•<byte_itemData>'
+  filters:
+  - playerPickedUp
+  - int, stack, 1
+  - string, enigma•power•physical, <zdo>
+  - bytes, itemData, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerSnapshot•<par_1>=none>
+  poke:
+  - target: <load_<load_enigma•fop•cid•<zdo>=0>enigma•online•actor=none>
+    pars: enigma•magic•empowerAuthenticate, <par_1>, <par_2>, <par_3>, <load_enigma•power•paid•<zdo>>•<int_quality>•<int_enigma•power•cap>•<hashof_<byte_itemData>>, <zdo>
+  - self: true
+    pars: enigma•magic•empowerDispatchSaved, <par_1>, <par_2>, <par_3>
+- prefab: ItemDrop
+  type: poke, enigma•magic•empowerRetry
+  condition: '''v•<par_1>'' = ''v•<load_enigma•fop•cid•<zdo>=0>'' AND ''v•<par_2>'' = ''v•<load_<load_enigma•fop•cid•<zdo>=0>enigma•online•actor=none>'' AND <int_quality> >= 1 AND <int_quality>
+    <= 95 AND <int_quality> < <int_enigma•power•cap> AND <load_enigma•power•spent•<zdo>=0> = 0 AND ''v•<load_enigma•power•paid•<zdo>=none>'' != ''v•none'' AND <load_enigma•power•result•<zdo>=0>
+    = 0'
+  filters:
+  - playerPickedUp
+  - int, stack, 1
+  - string, enigma•power•physical, <zdo>
+  poke:
+  - self: true
+    pars: enigma•magic•empowerForgeGate
+- prefab: ItemDrop
+  type: poke, enigma•magic•empowerSmithGate
+  condition: '''v•<string_enigma•itemOperation•kind>'' != ''v•Empower'' AND ''v•<string_enigma•itemOperation•id>'' = ''v•<par1>'''
+  poke:
+  - self: true
+    pars: enigma•smith•freeze, <par1>
+- prefab: Player
+  type: poke, enigma•magic•empowerAuthenticate
+  condition: ('v•<globalkey_enigma•world•id=unbound>' != 'v•' AND 'v•<globalkey_enigma•world•id=unbound>' != 'v•unbound' AND 'v•<cid>' != 'v•' AND 'v•<cid>' != 'v•0' AND 'v•<cid>'
+    = 'v•<long_playerID>' AND <owner> != 0 AND 'v•<pid>' != 'v•' AND ('v•<pchar>' = 'v•<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND 'v•<load_<cid>enigma•online•actor=none>'
+    = 'v•<zdo>' AND 'v•<load_<cid>enigma•death•liveActor=none>' = 'v•<zdo>' AND 'v•<load_<cid>enigma•journey•connection=none>' != 'v•none' AND 'v•<load_<cid>enigma•death•liveId=none>'
+    != 'v•none' AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armed=off>'
+    = 'v•<load_<cid>enigma•journey•connection=none>|<load_<cid>enigma•death•liveId=none>|<owner>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armed=off>' !=
+    'v•off' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•empowerChoice=none>' = 'v•<load_<cid>enigma•online•actor=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armed=off>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armSequence=0>'
+    AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•balance•empower=0> > 0 AND 'v•<par_2>' = 'v•<cid>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<par_1>=none>'
+    = 'v•<cid>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerRoute•<par_1>=none>' = 'v•<par_3>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerInput•<par_1>=none>'
+    = 'v•<par_4>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerItem•<par_1>=none>' = 'v•<par_5>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<par_5>=none>'
+    = 'v•<par_1>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•workReceipt•<par_1>=none>' = 'v•none' AND ('v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•empower=idle>'
+    = 'v•idle' OR 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•empower=idle>' = 'v•done' OR ('v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•empower=idle>'
+    = 'v•probe' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•arm•empower=0>' != 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armSequence=0>')
+    OR ('v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•empower=idle>' != 'v•native' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•empower=idle>'
+    != 'v•held' AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•until•empower=0> < <realtime>)))
+  exec: <save_enigma•magic•<globalkey_enigma•world•id=unbound>•workReady•<par_1>_<cid>|empower|<par_5>|<zdo>|<load_<cid>enigma•journey•connection=none>|<load_<cid>enigma•death•liveId=none>|<owner>|<par_4>>
+  poke:
+  - self: true
+    pars: enigma•magic•serviceReserve, empower, <par_1>, <par_5>, <par_4>
+  - target: <par_5>
+    pars: enigma•magic•empowerBind, <par_1>, <cid>, <zdo>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•op•empower=0>, <par_3>, <par_4>
+- prefab: Player
+  type: poke, enigma•magic•empowerAuthenticate
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<cid>'' != ''v•'' AND ''v•<cid>'' != ''v•0''
+    AND ''v•<cid>'' = ''v•<long_playerID>'' AND <owner> != 0 AND ''v•<pid>'' != ''v•'' AND (''v•<pchar>'' = ''v•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''v•<load_<cid>enigma•online•actor=none>'' = ''v•<zdo>'' AND
+    ''v•<load_<cid>enigma•death•liveActor=none>'' = ''v•<zdo>'' AND ''v•<load_<cid>enigma•journey•connection=none>'' != ''v•none'' AND ''v•<load_<cid>enigma•death•liveId=none>'' != ''v•none''
+    AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armed=off>'' = ''v•<load_<cid>enigma•journey•connection=none>|<load_<cid>enigma•death•liveId=none>|<owner>''
+    AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armed=off>'' != ''v•off'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•empowerChoice=none>''
+    = ''v•<load_<cid>enigma•online•actor=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armed=off>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armSequence=0>''
+    AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•balance•empower=0> > 0 AND ''v•<par_2>'' = ''v•<cid>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<par_1>=none>''
+    = ''v•<cid>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerRoute•<par_1>=none>'' = ''v•<par_3>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerInput•<par_1>=none>''
+    = ''v•<par_4>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerItem•<par_1>=none>'' = ''v•<par_5>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<par_5>=none>''
+    = ''v•<par_1>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•empower=0>'' = ''v•prepared'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•source•empower=0>''
+    = ''v•<par_1>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•target•empower=0>'' = ''v•<par_5>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•actor•empower=0>''
+    = ''v•<zdo>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•life•empower=0>'' = ''v•<load_<cid>enigma•journey•connection=none>|<load_<cid>enigma•death•liveId=none>|<owner>''
+    AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•arm•empower=0>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armSequence=0>'''
+  poke:
+  - target: <par_5>
+    pars: enigma•magic•empowerBind, <par_1>, <cid>, <zdo>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•op•empower=0>, <par_3>, <par_4>
+- prefab: Player
+  type: poke, enigma•magic•empowerAuthenticate
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<cid>'' != ''v•'' AND ''v•<cid>'' != ''v•0''
+    AND ''v•<cid>'' = ''v•<long_playerID>'' AND <owner> != 0 AND ''v•<pid>'' != ''v•'' AND (''v•<pchar>'' = ''v•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''v•<load_<cid>enigma•online•actor=none>'' = ''v•<zdo>'' AND
+    ''v•<load_<cid>enigma•death•liveActor=none>'' = ''v•<zdo>'' AND ''v•<load_<cid>enigma•journey•connection=none>'' != ''v•none'' AND ''v•<load_<cid>enigma•death•liveId=none>'' != ''v•none''
+    AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armed=off>'' = ''v•<load_<cid>enigma•journey•connection=none>|<load_<cid>enigma•death•liveId=none>|<owner>''
+    AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armed=off>'' != ''v•off'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•empowerChoice=none>''
+    = ''v•<load_<cid>enigma•online•actor=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armed=off>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armSequence=0>''
+    AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•balance•empower=0> > 0 AND ''v•<par_2>'' = ''v•<cid>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<par_1>=none>''
+    = ''v•<cid>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerRoute•<par_1>=none>'' = ''v•<par_3>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerInput•<par_1>=none>''
+    = ''v•<par_4>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerItem•<par_1>=none>'' = ''v•<par_5>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<par_5>=none>''
+    = ''v•<par_1>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•phase•empower=0>'' = ''v•prepared'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•source•empower=0>''
+    = ''v•<par_1>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•target•empower=0>'' = ''v•<par_5>'' AND (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•actor•empower=0>''
+    != ''v•<zdo>'' OR ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•life•empower=0>'' != ''v•<load_<cid>enigma•journey•connection=none>|<load_<cid>enigma•death•liveId=none>|<owner>''
+    OR ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•arm•empower=0>'' != ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•armSequence=0>'') AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•workReceipt•<par_1>=none>''
+    = ''v•prepared|<cid>|empower|<par_5>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•actor•empower=0>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•life•empower=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•fingerprint•empower=none>'''
+  exec: <save_enigma•magic•<globalkey_enigma•world•id=unbound>•workCancelled•<par_1>_<cid>|empower|<par_5>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•actor•empower=0>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•life•empower=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•fingerprint•empower=none>>
+  poke:
+  - target: <par_5>
+    pars: enigma•magic•empowerCancelPrepared, <par_1>, <cid>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•actor•empower=0>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•op•empower=0>,
+      <zdo>
+- prefab: ItemDrop
+  type: poke, enigma•magic•empowerBind
+  condition: <int_enigma•smith•phase> = 3 AND 'v•<string_enigma•itemOperation•kind>' = 'v•Empower' AND <int_quality> >= 1 AND <int_quality> <= 95 AND <int_quality> < <int_enigma•smith•cap>
+    AND 'v•<par_5>' = 'v•smith' AND 'v•<string_enigma•itemOperation•owner>' = 'v•<par_2>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>' = 'v•<par_1>'
+    AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerItem•<par_1>=none>' = 'v•<zdo>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerInput•<par_1>=none>'
+    = 'v•<par_6>' AND 'v•<string_enigma•itemOperation•payment>•<int_quality>•<int_enigma•smith•cap>•<hashof_<byte_enigma•itemOperation•snapshot>>' = 'v•<par_6>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerSnapshot•<par_1>=none>'
+    = 'v•<byte_enigma•itemOperation•snapshot>' AND 'v•<globalkey_enigma•world•id=unbound>' != 'v•' AND 'v•<globalkey_enigma•world•id=unbound>' != 'v•unbound' AND <par_4> > 0 AND <par_4>
+    = <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•op•empower=0> AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•actor•empower=none>' = 'v•<par_3>'
+    AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•source•empower=0>' = 'v•<par_1>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•target•empower=0>'
+    = 'v•<zdo>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•phase•empower=0>' = 'v•prepared'
+  filters:
+  - enigma•itemService•snapshotMatches
+  - int, enigma•itemOperation•accepted, 1
+  - int, stack, 1
+  - bytes, itemData, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerSnapshot•<par_1>=none>
+  exec: <save_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerActor•<par_1>_<par_3>> <save_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerNonce•<par_1>_<par_4>>
+  poke:
+  - self: true
+    pars: enigma•magic•serviceDispatch, <globalkey_enigma•world•id=unbound>, <par_2>, empower, <par_1>, <par_3>, <par_4>, <par_6>
+  - self: true
+    pars: enigma•magic•empowerDispatchSaved, <par_1>, <par_2>, smith
+- prefab: ItemDrop
+  type: poke, enigma•magic•empowerBind
+  condition: <int_quality> >= 1 AND <int_quality> <= 95 AND <int_quality> < <int_enigma•power•cap> AND <load_enigma•power•spent•<zdo>=0> = 0 AND 'v•<load_enigma•power•paid•<zdo>=none>'
+    != 'v•none' AND <load_enigma•power•result•<zdo>=0> = 0 AND 'v•<par_5>' = 'v•forge' AND 'v•<load_enigma•fop•cid•<zdo>=0>' = 'v•<par_2>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>'
+    = 'v•<par_1>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerItem•<par_1>=none>' = 'v•<zdo>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerInput•<par_1>=none>'
+    = 'v•<par_6>' AND 'v•<load_enigma•power•paid•<zdo>>•<int_quality>•<int_enigma•power•cap>•<hashof_<byte_itemData>>' = 'v•<par_6>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerSnapshot•<par_1>=none>'
+    = 'v•<byte_itemData>' AND 'v•<globalkey_enigma•world•id=unbound>' != 'v•' AND 'v•<globalkey_enigma•world•id=unbound>' != 'v•unbound' AND <par_4> > 0 AND <par_4> = <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•op•empower=0>
+    AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•actor•empower=none>' = 'v•<par_3>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•source•empower=0>'
+    = 'v•<par_1>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•target•empower=0>' = 'v•<zdo>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•phase•empower=0>'
+    = 'v•prepared'
+  filters:
+  - playerPickedUp
+  - int, stack, 1
+  - string, enigma•power•physical, <zdo>
+  - bytes, itemData, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerSnapshot•<par_1>=none>
+  exec: <save_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerActor•<par_1>_<par_3>> <save_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerNonce•<par_1>_<par_4>>
+  poke:
+  - self: true
+    pars: enigma•magic•serviceDispatch, <globalkey_enigma•world•id=unbound>, <par_2>, empower, <par_1>, <par_3>, <par_4>, <par_6>
+  - self: true
+    pars: enigma•magic•empowerDispatchSaved, <par_1>, <par_2>, forge
+- prefab: ItemDrop
+  type: poke, enigma•magic•empowerDispatchSaved
+  condition: '''v•<par_3>'' = ''v•smith'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>'' = ''v•<par_1>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerItem•<par_1>=none>''
+    = ''v•<zdo>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<par_1>=none>'' = ''v•<par_2>'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND
+    ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerNonce•<par_1>=0> > 0 AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerNonce•<par_1>=0>
+    = <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•op•empower=0> AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•actor•empower=none>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerActor•<par_1>=none>''
+    AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•source•empower=0>'' = ''v•<par_1>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•target•empower=0>''
+    = ''v•<zdo>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•phase•empower=0>'' = ''v•native'' AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•balance•empower=0>
+    > 0'
+  poke:
+  - self: true
+    pars: enigma•magic•empowerClearChoice, <par_2>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerActor•<par_1>=none>, <par_1>
+  - self: true
+    pars: enigma•magic•blacksmithGuarantee, <par_2>, <par_1>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerActor•<par_1>=none>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerNonce•<par_1>=0>
+- prefab: ItemDrop
+  type: poke, enigma•magic•empowerDispatchSaved
+  condition: '''v•<par_3>'' = ''v•forge'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>'' = ''v•<par_1>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerItem•<par_1>=none>''
+    = ''v•<zdo>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<par_1>=none>'' = ''v•<par_2>'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND
+    ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerNonce•<par_1>=0> > 0 AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerNonce•<par_1>=0>
+    = <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•op•empower=0> AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•actor•empower=none>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerActor•<par_1>=none>''
+    AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•source•empower=0>'' = ''v•<par_1>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•target•empower=0>''
+    = ''v•<zdo>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•phase•empower=0>'' = ''v•native'' AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•balance•empower=0>
+    > 0'
+  poke:
+  - self: true
+    pars: enigma•magic•empowerClearChoice, <par_2>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerActor•<par_1>=none>, <par_1>
+  - self: true
+    pars: enigma•magic•forgeGuarantee, <par_2>, <par_1>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerActor•<par_1>=none>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerNonce•<par_1>=0>,
+      <load_enigma•power•paid•<zdo>>
+- prefab: ItemDrop
+  type: poke, enigma•magic•empowerCancelPrepared
+  condition: '''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>'' = ''v•<par_1>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<par_1>=none>''
+    = ''v•<par_2>'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND <par_4> > 0 AND <par_4> = <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•op•empower=0>
+    AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•actor•empower=none>'' = ''v•<par_3>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•source•empower=0>''
+    = ''v•<par_1>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•target•empower=0>'' = ''v•<zdo>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•phase•empower=0>''
+    = ''v•prepared'''
+  poke:
+  - self: true
+    pars: enigma•magic•serviceCancel, <globalkey_enigma•world•id=unbound>, <par_2>, empower, <par_1>, <par_3>, <par_4>, cancel-before-dispatch
+  - self: true
+    pars: enigma•magic•empowerReopen, <par_1>, <par_2>, <par_5>, <par_4>
+- prefab: ItemDrop
+  type: poke, enigma•magic•empowerReopen
+  condition: '''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>'' = ''v•<par_1>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•source•empower=0>''
+    = ''v•<par_1>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•phase•empower=0>'' = ''v•done'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•workReceipt•<par_1>=none>''
+    = ''v•cancelled|<par_2>|empower|<zdo>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•actor•empower=0>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•life•empower=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_2>•fingerprint•empower=none>'''
+  exec: <save_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCancelled•<par_1>•<par_4>_<load_enigma•magic•<globalkey_enigma•world•id=unbound>•workReceipt•<par_1>=none>> <clear_enigma•magic•<globalkey_enigma•world•id=unbound>•workReceipt•<par_1>>
+    <clear_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerNonce•<par_1>> <clear_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerActor•<par_1>>
+  poke:
+  - target: <par_3>
+    pars: enigma•magic•empowerAuthenticate, <par_1>, <par_2>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerRoute•<par_1>=none>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerInput•<par_1>=none>,
+      <zdo>
+- prefab: ItemDrop
+  type: poke, enigma•magic•empowerProofSmith
+  condition: '''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>'' != ''v•none'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerRoute•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>''
+    = ''v•smith'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerItem•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>'' =
+    ''v•<zdo>'' AND ''v•<string_enigma•itemOperation•id>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>'' AND ''v•<string_enigma•itemOperation•kind>''
+    = ''v•Empower'' AND ''v•<string_enigma•itemOperation•owner>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>''
+    AND <int_enigma•smith•phase> >= 6 AND <int_enigma•smith•phase> <= 7 AND <int_enigma•smith•outcome> = 1 AND <int_quality> = <int_enigma•smith•to> AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•workReceipt•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>''
+    = ''v•native|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>|empower|<zdo>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerActor•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>•life•empower=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>•fingerprint•empower=none>''
+    AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerNonce•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=0>
+    > 0 AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerNonce•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=0> = <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>•op•empower=0>
+    AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>•actor•empower=none>''
+    = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerActor•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>•source•empower=0>''
+    = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>'''
+  filters:
+  - enigma•smith•expectedMatches
+  - int, enigma•itemOperation•accepted, 1
+  exec: <save_enigma•magic•<globalkey_enigma•world•id=unbound>•workProven•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>_<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>|empower|<zdo>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerActor•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>•life•empower=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>•fingerprint•empower=none>|<zdo>|quality•<int_quality>•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>>
+  poke:
+  - self: true
+    pars: enigma•magic•serviceProven, <globalkey_enigma•world•id=unbound>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>,
+      empower, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerActor•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>,
+      <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerNonce•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=0>, quality•<int_quality>•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>
+  - self: true
+    pars: enigma•magic•empowerClearChoice, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>,
+      <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerActor•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>
+- prefab: ItemDrop
+  type: poke, enigma•magic•empowerProofForge
+  condition: '''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>'' != ''v•none'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerRoute•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>''
+    = ''v•forge'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerItem•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>'' =
+    ''v•<zdo>'' AND <load_enigma•power•consumed•<zdo>=0> = 1 AND <load_enigma•power•result•<zdo>=0> = 1 AND <load_enigma•power•spent•<zdo>=0> = 1 AND <int_quality> = <load_enigma•power•to•<zdo>>
+    AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•workReceipt•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>'' = ''v•native|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>|empower|<zdo>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerActor•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>•life•empower=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>•fingerprint•empower=none>''
+    AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerNonce•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=0>
+    > 0 AND <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerNonce•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=0> = <load_enigma•magic•<globalkey_enigma•world•id=unbound>•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>•op•empower=0>
+    AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>•actor•empower=none>''
+    = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerActor•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>•source•empower=0>''
+    = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>'''
+  filters:
+  - int, stack, 1
+  - string, enigma•power•physical, <zdo>
+  exec: <save_enigma•magic•<globalkey_enigma•world•id=unbound>•workProven•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>_<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>|empower|<zdo>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerActor•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>•life•empower=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>•fingerprint•empower=none>|<zdo>|quality•<int_quality>•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>>
+  poke:
+  - self: true
+    pars: enigma•magic•serviceProven, <globalkey_enigma•world•id=unbound>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>,
+      empower, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerActor•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>,
+      <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerNonce•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=0>, quality•<int_quality>•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>
+  - self: true
+    pars: enigma•magic•empowerClearChoice, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerCid•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>,
+      <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerActor•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>
+- prefab: ItemDrop
+  type: poke, enigma•power•resume
+  condition: <load_enigma•power•consumed•<zdo>=0> = 1 AND <load_enigma•power•result•<zdo>=0> = 1 AND <load_enigma•power•spent•<zdo>=0> = 1 AND <int_quality> = <load_enigma•power•to•<zdo>>
+    AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>' != 'v•none' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerRoute•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>=none>'
+    = 'v•forge'
+  filters:
+  - int, stack, 1
+  - string, enigma•power•physical, <zdo>
+  poke:
+  - self: true
+    pars: enigma•magic•empowerProofForge
+  - self: true
+    pars: enigma•power•refresh
+    delay: 0.02
+- prefab: ItemDrop
+  type: poke, enigma•magic•empowerClearChoice
+  condition: '''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•empowerWork•<zdo>=none>'' = ''v•<par_3>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•source•empower=0>''
+    = ''v•<par_3>'' AND (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•phase•empower=0>'' = ''v•native'' OR ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•phase•empower=0>''
+    = ''v•done'') AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•actor•empower=0>'' = ''v•<par_2>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•empowerChoice=none>''
+    = ''v•<par_2>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•life•empower=0>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•arm•empower=0>'''
+  exec: <clear_enigma•magic•<globalkey_enigma•world•id=unbound>•<par_1>•empowerChoice>
+- value: enigma•magic•guaranteeHinttrue, No Guaranteed Empower charges.
+- value: enigma•magic•guaranteeHintfalse, Roar to arm magic first.
+- prefab: Player
+  type: say, guarantee cancel
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<cid>'' != ''v•'' AND ''v•<cid>'' != ''v•0'' AND ''v•<cid>'' = ''v•<long_playerID>''
+    AND <owner> != 0 AND ''v•<pid>'' != ''v•'' AND (''v•<pchar>'' = ''v•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''v•<load_<cid>enigma•online•actor=none>'' = ''v•<zdo>'' AND ''v•<load_<cid>enigma•death•liveActor=none>''
+    = ''v•<zdo>'' AND ''v•<load_<cid>enigma•journey•connection=none>'' != ''v•none'' AND ''v•<load_<cid>enigma•death•liveId=none>'' != ''v•none'' AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>>
+    > 0 AND ''v•<par>'' = ''v•guarantee cancel'' AND ''choice•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•<cid>•empowerChoice>'' = ''choice•'''
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, No Guarantee selection to clear.
+    '3': int, 0
+- name: enigma•magic•retryPaidSmith
+  ints:
+  - stack, 1
+  - quality, 1;95
+  - enigma•smith•phase, 3
+  - enigma•itemOperation•accepted, 1
+  strings:
+  - enigma•itemOperation•owner, <cid>
+  - enigma•itemOperation•kind, Empower
+- name: enigma•magic•retryPreparedForge
+  ints:
+  - stack, 1
+  - quality, 1;95
+  - pickedUp, 1
+  strings:
+  - enigma•power•physical, *:*

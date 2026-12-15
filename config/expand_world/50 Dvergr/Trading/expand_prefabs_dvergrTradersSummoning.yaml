@@ -1,0 +1,1199 @@
+- prefab: treasure_stack
+  type: create
+  weight: 0.1
+  fallback: true
+  bannedObjects:
+  - NpcTalk, 10
+  objects:
+  - prefab: Player
+    maxDistance: 20
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 40
+    parameter: rollTeaseIntroduceTradersStackCoins
+  condition: <realtime> >= <load_enigma•dvergrNotice•longUntil•<globalkey_enigma•world•id=unbound>=0>
+  exec: <save_enigma•dvergrNotice•longUntil•<globalkey_enigma•world•id=unbound>_<addlong_<realtime>_60>>
+- prefab: Player
+  type: poke, rollTeaseIntroduceTradersStackCoins
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.DvergrTradersSummoning.AFineStackOfCoinsADvergr>
+- prefab: piece_chest_treasure
+  type: create
+  weight: 0.1
+  fallback: true
+  objects:
+  - prefab: Player
+    maxDistance: 20
+  bannedObjects:
+  - NpcTalk, 10
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 40
+    parameter: rollTeaseIntroduceTradersTreasureChest
+  condition: <realtime> >= <load_enigma•dvergrNotice•longUntil•<globalkey_enigma•world•id=unbound>=0>
+  exec: <save_enigma•dvergrNotice•longUntil•<globalkey_enigma•world•id=unbound>_<addlong_<realtime>_60>>
+- prefab: Player
+  type: poke, rollTeaseIntroduceTradersTreasureChest
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.DvergrTradersSummoning.ATreasureChestTheBlacksmithCouldUse>
+- prefab: Player
+  type: poke, summon371•requestForeman
+  cancel: true
+  fallback: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Put a full pile of 999 coins within 10 m.
+    3: int, 0
+    delay: 1
+- prefab: Player
+  type: poke, summon371•requestForeman
+  cancel: true
+  objectsLimit: 3
+  objects:
+  - NpcTalk, 30, dvergrForemanCheck
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, There are already three Foremen within 30 m.
+    3: int, 0
+    delay: 1
+- prefab: Player
+  type: poke, summon371•requestForeman
+  cancel: true
+  objects:
+  - prefab: treasure_pile
+    maxHeight: 5
+    maxDistance: 10
+    filter: enigma•pile141•available
+  bannedObjects:
+  - prefab: charcoal_kiln
+    maxHeight: 5
+    maxDistance: 10
+    weight: 3
+  - prefab: NpcTalk
+    maxDistance: 30
+    filter: dvergrForemanCheck
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Put a charcoal kiln within 10 m.
+    3: int, 0
+    delay: 1
+  bannedObjectsLimit: 3
+- prefab: Player
+  type: poke, summon371•requestForeman
+  cancel: true
+  weight: 1e+30
+  objects:
+  - prefab: treasure_pile
+    filter: enigma•pile141•available
+    maxHeight: 5
+    maxDistance: 10
+  - prefab: charcoal_kiln
+    maxHeight: 5
+    maxDistance: 10
+  bannedObjectsLimit: 3
+  bannedObjects:
+  - NpcTalk, 30, dvergrForemanCheck
+  poke:
+  - prefab: treasure_pile
+    filter: enigma•pile141•available
+    limit: 1
+    maxDistance: 10
+    pars: dvergrForemanSpawner, <cid>, <zdo>, <globalkey_enigma•world•id=unbound>
+    maxHeight: 5
+- prefab: treasure_pile
+  type: poke, dvergrForemanSpawner
+  filter: enigma•pile141•available
+  spawns:
+  - fx_GP_Activation
+  - vfx_Place_chest, 0,0,0, 0,0,0, notPersistant, 0.1
+  - Dverger, 0,0,1, 0,0,0, dvergrForeman, 0.3
+  remove: true
+  poke:
+  - target: <par2>
+    pars: foremanGreetingMessage, <par1>, <par2>, <par3>
+    delay: 1
+- prefab: Player
+  type: poke, foremanGreetingMessage
+  spawns:
+  - sfx_haldor_yea
+  spawnDelay: 1
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Calling a Dvergr Foreman.</color><enigma•commandHud•upper>
+    3: int, 0
+    delay: 1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<par1>'' = ''cid•<cid>'' AND ''<par2>'' = ''<zdo>'' AND ''<par3>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<par3>''
+    != '''' AND ''<par3>'' != ''unbound'' AND <owner> != 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''<pchar>'' = ''<cid>''))'
+  commands:
+  - s            <enigmaText.DvergrTradersSummoning.SummonedAConveyorForeman>
+- prefab: Player
+  condition: ('<trim_<par>>' = 'fishmonger')
+  type: say, fishmonger
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Put a full pile of 999 coins within 10 m.
+    3: int, 0
+  bannedObjects:
+  - prefab: treasure_pile
+    filter: enigma•pile141•available
+    maxDistance: 10
+    maxHeight: 5
+    weight: 3
+  - prefab: NpcTalk
+    maxDistance: 30
+    filter: checkFishMonger
+  bannedObjectsLimit: 3
+- prefab: Player
+  condition: ('<trim_<par>>' = 'fishmonger')
+  type: say, fishmonger
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, There are already three Fishmongers nearby.
+    3: int, 0
+  objects:
+  - prefab: NpcTalk
+    maxDistance: 30
+    filter: checkFishMonger
+  objectsLimit: 3
+  logFile: player_chat
+  log: '[<realtime_yyyy-MM-dd HH:mm:ss_0> UTC] <pname> [cid:<cid>]: <par>'
+- prefab: Player
+  condition: ('<trim_<par>>' = 'fishmonger')
+  type: say, fishmonger
+  objects:
+  - prefab: treasure_pile
+    filter: enigma•pile141•available
+    maxHeight: 5
+    maxDistance: 10
+  bannedObjectsLimit: 3
+  bannedObjects:
+  - NpcTalk, 30, checkFishMonger
+  poke:
+  - prefab: treasure_pile
+    filter: enigma•pile141•available
+    limit: 1
+    maxDistance: 10
+    pars: dvergrFishmongerSpawner, <cid>, <zdo>, <globalkey_enigma•world•id=unbound>
+    maxHeight: 5
+- prefab: treasure_pile
+  type: poke, dvergrFishmongerSpawner
+  filter: enigma•pile141•available
+  spawns:
+  - fx_GP_Activation
+  - vfx_Place_chest, 0,0,0, 0,0,0, notPersistant, 0
+  - Dverger, 0,0,1, 0,0,0, traderDvergrOcean, 0.3
+  remove: true
+  poke:
+  - target: <par2>
+    pars: buildATable, <par1>, <par2>, <par3>
+- prefab: Player
+  fallback: true
+  type: poke, buildATable
+  spawns:
+  - sfx_haldor_yea
+  spawnDelay: 1
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Fishmonger called; build a table within 15 m.</color><enigma•commandHud•upper>
+    3: int, 0
+  poke:
+  - delay: 4
+    self: true
+    pars: commandDelayFishmonger, <par1>, <par2>, <par3>
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<par1>'' = ''cid•<cid>'' AND ''<par2>'' = ''<zdo>'' AND ''<par3>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<par3>''
+    != '''' AND ''<par3>'' != ''unbound'' AND <owner> != 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''<pchar>'' = ''<cid>''))'
+- prefab: Player
+  type: poke, buildATable
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<par1>'' = ''cid•<cid>'' AND ''<par2>'' = ''<zdo>'' AND ''<par3>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<par3>''
+    != '''' AND ''<par3>'' != ''unbound'' AND <owner> != 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''<pchar>'' = ''<cid>''))'
+  objects:
+  - piece_table, 15
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Calling a Fishmonger.</color><enigma•commandHud•upper>
+    3: int, 0
+- prefab: Player
+  type: poke, commandDelayFishmonger
+  commands:
+  - s            <enigmaText.DvergrTradersSummoning.SummonedADvergrFishmonger>
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<par1>'' = ''cid•<cid>'' AND ''<par2>'' = ''<zdo>'' AND ''<par3>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<par3>'' != '''' AND ''<par3>'' != ''unbound'' AND <owner> != 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''<pchar>'' = ''<cid>''))'
+- prefab: Player
+  type: poke, summon371•requestBlacksmith
+  cancel: true
+  fallback: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Put a full pile of 999 coins within 10 m.
+    3: int, 0
+    delay: 1
+- prefab: Player
+  type: poke, summon371•requestBlacksmith
+  cancel: true
+  objectsLimit: 3
+  objects:
+  - NpcTalk, 30, checkDvergrSmith
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, There are already three Blacksmiths within 30 m.
+    3: int, 0
+    delay: 1
+- prefab: Player
+  type: poke, summon371•requestBlacksmith
+  cancel: true
+  objects:
+  - prefab: treasure_pile
+    maxHeight: 5
+    maxDistance: 10
+    filter: enigma•pile141•available
+  bannedObjects:
+  - prefab: forge
+    maxHeight: 5
+    maxDistance: 4
+    weight: 3
+  - prefab: NpcTalk
+    maxDistance: 30
+    filter: checkDvergrSmith
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Put a forge within 4 m.
+    3: int, 0
+    delay: 1
+  bannedObjectsLimit: 3
+- prefab: Player
+  type: poke, summon371•requestBlacksmith
+  cancel: true
+  objects:
+  - prefab: forge
+    maxDistance: 4
+    maxHeight: 5
+  - prefab: treasure_pile
+    filter: enigma•pile141•available
+    maxHeight: 5
+    maxDistance: 10
+  poke:
+  - prefab: treasure_pile
+    filter: enigma•pile141•available
+    limit: 1
+    maxDistance: 10
+    maxHeight: 5
+    pars: dvergrBlackSmithSpawner, <cid>, <zdo>, <globalkey_enigma•world•id=unbound>
+  bannedObjectsLimit: 3
+  bannedObjects:
+  - NpcTalk, 30, checkDvergrSmith
+- prefab: treasure_pile
+  type: poke, dvergrBlackSmithSpawner
+  filter: enigma•pile141•available
+  data: enigma•pile141•blacksmithClaim
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•pile141•blacksmithDeliver, <ticks>•<zdo>, <zdo>
+    delay: 0.03
+  - self: true
+    pars: enigma•pile141•blacksmithHold, <ticks>•<zdo>, <zdo>
+    delay: 31
+- prefab: treasure_pile
+  type: poke, enigma•pile141•blacksmithDeliver
+  spawns:
+  - fx_GP_Activation
+  - vfx_Place_chest, 0,0,0, 0,0,0, notPersistant, 0
+  - DvergerMageFire, 0,0,0, 0,0,0, dvergrSmith, 0.4
+  triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•pile141•blacksmithObserve, <par1>, <par2>
+    delay: 0.6
+  - self: true
+    pars: enigma•pile141•blacksmithObserve, <par1>, <par2>
+    delay: 2
+  - self: true
+    pars: enigma•pile141•blacksmithObserve, <par1>, <par2>
+    delay: 5
+  - self: true
+    pars: enigma•pile141•blacksmithObserve, <par1>, <par2>
+    delay: 10
+  - self: true
+    pars: enigma•pile141•blacksmithObserve, <par1>, <par2>
+    delay: 20
+  - self: true
+    pars: enigma•pile141•blacksmithObserve, <par1>, <par2>
+    delay: 28
+  filters:
+  - int, enigma•pile141•blacksmithPhase, 1
+  - int, enigma•pile141•schema, 141
+  - string, enigma•pile141•token, <par1>
+  - string, enigma•pile141•source, <par2>
+  filterLimit: 4
+  condition: '''source•<par2>'' = ''source•<zdo>'' AND <realtime> <= <long_enigma•pile141•until>'
+  data: enigma•pile141•blacksmithDispatched
+  injectData: true
+- prefab: treasure_pile
+  type: poke, enigma•pile141•blacksmithObserve
+  filters:
+  - int, enigma•pile141•blacksmithPhase, 2
+  - int, enigma•pile141•schema, 141
+  - string, enigma•pile141•token, <par1>
+  - string, enigma•pile141•source, <par2>
+  filterLimit: 4
+  condition: '''source•<par2>'' = ''source•<zdo>'' AND <realtime> <= <long_enigma•pile141•until>'
+  triggerRules: false
+  objects:
+  - prefab: DvergerMageFire
+    filters:
+    - int, enigma•dvergr•blacksmith, 1
+    - int, enigma•pile141•npcReceiptSchema, 141
+    - string, enigma•pile141•npcReceiptSource, <par2>
+    - string, enigma•pile141•npcReceiptToken, <par1>
+    maxDistance: 20
+    maxHeight: 20
+  objectsLimit: 1;1
+  poke:
+  - prefab: DvergerMageFire
+    filters:
+    - int, enigma•dvergr•blacksmith, 1
+    - int, enigma•pile141•npcReceiptSchema, 141
+    - string, enigma•pile141•npcReceiptSource, <par2>
+    - string, enigma•pile141•npcReceiptToken, <par1>
+    maxDistance: 20
+    maxHeight: 20
+    pars: enigma•pile141•blacksmithObserveNpc, <par1>, <par2>, <long_enigma•pile141•until>
+- prefab: DvergerMageFire
+  type: poke, enigma•pile141•blacksmithObserveNpc
+  filters:
+  - int, enigma•dvergr•blacksmith, 1
+  - int, enigma•pile141•npcReceiptSchema, 141
+  - string, enigma•pile141•npcReceiptSource, <par2>
+  - string, enigma•pile141•npcReceiptToken, <par1>
+  filterLimit: 4
+  condition: <float_health=1> > 0 AND <realtime> <= <par3>
+  data: enigma•pile141•blacksmithNpcActor
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•pile141•blacksmithAcknowledge, <par1>, <par2>, <zdo>, <par3>
+    delay: 0.03
+- prefab: DvergerMageFire
+  type: poke, enigma•pile141•blacksmithAcknowledge
+  filters:
+  - int, enigma•dvergr•blacksmith, 1
+  - int, enigma•pile141•npcReceiptSchema, 141
+  - string, enigma•pile141•npcReceiptSource, <par2>
+  - string, enigma•pile141•npcReceiptToken, <par1>
+  - string, enigma•pile141•npcReceiptActor, <par3>
+  filterLimit: 5
+  condition: '''actor•<par3>'' = ''actor•<zdo>'' AND <float_health=1> > 0 AND <realtime> <= <par4>'
+  triggerRules: false
+  poke:
+  - target: <par2>
+    pars: enigma•pile141•blacksmithCleanup, <par1>, <par2>, <zdo>
+- prefab: treasure_pile
+  type: poke, enigma•pile141•blacksmithCleanup
+  filters:
+  - int, enigma•pile141•blacksmithPhase, 2
+  - int, enigma•pile141•schema, 141
+  - string, enigma•pile141•token, <par1>
+  - string, enigma•pile141•source, <par2>
+  filterLimit: 4
+  condition: '''source•<par2>'' = ''source•<zdo>'' AND <realtime> <= <long_enigma•pile141•until>'
+  remove: true
+  triggerRules: false
+  objects:
+  - prefab: DvergerMageFire
+    filters:
+    - int, enigma•dvergr•blacksmith, 1
+    - int, enigma•pile141•npcReceiptSchema, 141
+    - string, enigma•pile141•npcReceiptSource, <par2>
+    - string, enigma•pile141•npcReceiptToken, <par1>
+    - string, enigma•pile141•npcReceiptActor, <par3>
+    maxDistance: 20
+    maxHeight: 20
+    filterLimit: 5
+  objectsLimit: 1;1
+  poke:
+  - target: <string_enigma•summon371•actor>
+    pars: blackSmithGreetingMessage, <string_enigma•summon371•cid>, <string_enigma•summon371•actor>, <string_enigma•summon371•world>
+  bannedObjects:
+  - prefab: DvergerMageFire
+    filters:
+    - int, enigma•dvergr•blacksmith, 1
+    - int, enigma•pile141•npcReceiptSchema, 141
+    - string, enigma•pile141•npcReceiptSource, <par2>
+    - string, enigma•pile141•npcReceiptToken, <par1>
+    maxDistance: 20
+    maxHeight: 20
+    filterLimit: 4
+    bannedFilters:
+    - string, enigma•pile141•npcReceiptActor, <par3>
+- prefab: Player
+  type: poke, blackSmithGreetingMessage
+  spawns:
+  - sfx_haldor_laugh
+  - sfx_haldor_greet, 0,0,0, 0,0,0, visualfx, 1
+  - sfx_haldor_laugh, 0,0,0, 0,0,0, notPersistant, 2
+  - sfx_haldor_laugh, 0,0,0, 0,0,0, notPersistant, 4
+  - sfx_haldor_greet, 0,0,0, 0,0,0, visualfx, 6
+  spawnDelay: 2
+  commands:
+  - s            <enigmaText.DvergrTradersSummoning.SummonedADvergrBlacksmith>
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Your Dvergr Blacksmith has arrived.</color><enigma•commandHud•upper>
+    3: int, 0
+    delay: 1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<par1>'' = ''cid•<cid>'' AND ''<par2>'' = ''<zdo>'' AND ''<par3>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<par3>''
+    != '''' AND ''<par3>'' != ''unbound'' AND <owner> != 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''<pchar>'' = ''<cid>''))'
+- prefab: Player
+  type: say, trader
+  condition: "('<trim_<par>>' = 'trader')"
+  cancel: true
+  biomes: Ocean
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, A Dvergr trader can’t be summoned in the Ocean.
+    3: int, 0
+- prefab: Player
+  type: say, trader
+  condition: "('<trim_<par>>' = 'trader')"
+  cancel: true
+  bannedBiomes: Ocean
+  objects:
+  - prefab: woodiron_pole
+    filter: blockerpole
+    maxDistance: 110
+    weight: 1
+  spawns:
+  - sfx_imp_fireball_explode
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, A Dvergr trader can’t be summoned in this biome.
+    3: int, 0
+  objectsLimit: 1
+- prefab: Player
+  type: poke, traderGreetingMessage
+  spawns:
+  - sfx_haldor_yea
+  spawnDelay: 1
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.DvergrTradersSummoning.HelloThere></color>"
+    3: int, 0
+    delay: 1
+    repeat: 10
+    repeatInterval: 0.3
+- prefab: Player
+  type: say, trader
+  condition: "('<trim_<par>>' = 'trader')"
+  cancel: true
+  bannedBiomes: Ocean
+  objectsLimit: 4
+  objects:
+  - prefab: NpcTalk
+    maxHeight: 3
+    maxDistance: 10
+  spawns:
+  - sfx_imp_fireball_explode
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Too many Dvergr within 10 m.
+    3: int, 0
+  bannedObjects:
+  - prefab: woodiron_pole
+    filter: blockerpole
+    maxDistance: 110
+    weight: 1
+  bannedObjectsLimit: 1
+- prefab: Player
+  type: poke, rollInstructionShout
+  poke:
+  - prefab: Player
+    limit: 20
+    maxDistance: 1000
+    parameter: targetAllPlayersTraderMessage
+    delay: 4
+- prefab: Player
+  type: poke, targetAllPlayersTraderMessage
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.DvergrTradersSummoning.TossAnItemBesideADvergrTo>
+- prefab: Player
+  type: say, trader
+  condition: "('<trim_<par>>' = 'trader')"
+  cancel: true
+  objects:
+  - prefab: treasure_pile
+    filter: enigma•pile141•available
+    maxHeight: 5
+    maxDistance: 10
+  biomes: Meadows
+  bannedObjectsLimit: 4
+  bannedObjects:
+  - prefab: woodiron_pole
+    filter: blockerpole
+    maxDistance: 110
+    weight: 4
+  - prefab: NpcTalk
+    maxDistance: 10
+    maxHeight: 3
+  poke:
+  - prefab: treasure_pile
+    filter: enigma•pile141•available
+    limit: 1
+    maxDistance: 10
+    pars: dvergrTraderSpawnerMeadows, <cid>, <zdo>, <globalkey_enigma•world•id=unbound>
+    maxHeight: 5
+  spawns:
+  - vfx_Place_chest
+  - sfx_haldor_yea
+- prefab: treasure_pile
+  type: poke, dvergrTraderSpawnerMeadows
+  filter: enigma•pile141•available
+  spawns:
+  - fx_GP_Activation
+  - vfx_Place_chest, 0,0,0, 0,0,0, notPersistant, 0.1
+  - Dverger, 0,0,1, 0,0,0, traderDvergrMeadows, 0.15
+  remove: true
+  triggerRules: false
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 40
+    parameter: rollInstructionShout
+  - target: <par2>
+    pars: summon371•announceTrader, <par1>, <par2>, <par3>, EnticedATraderIntoTheMeadowsFor
+  - prefab: Dverger,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    filter: int, enigma•hungerNext•ordinary, 1
+    maxDistance: 3
+    maxHeight: 4
+    limit: 1
+    pars: enigma•hungerNext•enroll
+    delay: 0.3
+- prefab: Player
+  type: say, trader
+  condition: "('<trim_<par>>' = 'trader')"
+  cancel: true
+  objects:
+  - prefab: treasure_pile
+    filter: enigma•pile141•available
+    maxDistance: 10
+    maxHeight: 5
+  biomes: BlackForest
+  bannedObjectsLimit: 4
+  bannedObjects:
+  - prefab: woodiron_pole
+    filter: blockerpole
+    maxDistance: 110
+    weight: 4
+  - prefab: NpcTalk
+    maxDistance: 10
+    maxHeight: 3
+  poke:
+  - prefab: treasure_pile
+    filter: enigma•pile141•available
+    limit: 1
+    maxDistance: 10
+    pars: dvergrTraderSpawnerBlackForest, <cid>, <zdo>, <globalkey_enigma•world•id=unbound>
+    maxHeight: 5
+  spawns:
+  - vfx_Place_chest
+  - sfx_haldor_yea
+- prefab: treasure_pile
+  type: poke, dvergrTraderSpawnerBlackForest
+  filter: enigma•pile141•available
+  spawns:
+  - fx_GP_Activation
+  - vfx_Place_chest, 0,0,0, 0,0,0, notPersistant, 0.1
+  - DvergerMageSupport, 0,0,1, 0,0,0, traderDvergrBlackForest, 0.15
+  remove: true
+  triggerRules: false
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 40
+    parameter: rollInstructionShout
+  - target: <par2>
+    pars: summon371•announceTrader, <par1>, <par2>, <par3>, EnticedATraderIntoTheBlackForest
+  - prefab: Dverger,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    filter: int, enigma•hungerNext•ordinary, 1
+    maxDistance: 3
+    maxHeight: 4
+    limit: 1
+    pars: enigma•hungerNext•enroll
+    delay: 0.3
+- prefab: Player
+  type: say, trader
+  condition: "('<trim_<par>>' = 'trader')"
+  cancel: true
+  objects:
+  - prefab: treasure_pile
+    filter: enigma•pile141•available
+    maxDistance: 10
+    maxHeight: 5
+  biomes: Swamp
+  bannedObjectsLimit: 4
+  bannedObjects:
+  - prefab: woodiron_pole
+    filter: blockerpole
+    maxDistance: 110
+    weight: 4
+  - prefab: NpcTalk
+    maxDistance: 10
+    maxHeight: 3
+  poke:
+  - prefab: treasure_pile
+    filter: enigma•pile141•available
+    limit: 1
+    maxDistance: 10
+    pars: dvergrTraderSpawnerSwamp, <cid>, <zdo>, <globalkey_enigma•world•id=unbound>
+    maxHeight: 5
+  spawns:
+  - vfx_Place_chest
+  - sfx_haldor_yea
+- prefab: treasure_pile
+  type: poke, dvergrTraderSpawnerSwamp
+  filter: enigma•pile141•available
+  spawns:
+  - fx_GP_Activation
+  - vfx_Place_chest, 0,0,0, 0,0,0, notPersistant, 0.1
+  - DvergerMageIce, 0,0,1, 0,0,0, traderDvergrSwamp, 0.15
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 40
+    parameter: rollInstructionShout
+  - target: <par2>
+    pars: summon371•announceTrader, <par1>, <par2>, <par3>, EnticedATraderIntoTheSwampFor
+  - prefab: Dverger,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    filter: int, enigma•hungerNext•ordinary, 1
+    maxDistance: 3
+    maxHeight: 4
+    limit: 1
+    pars: enigma•hungerNext•enroll
+    delay: 0.3
+  remove: true
+  triggerRules: false
+- prefab: Player
+  type: say, trader
+  condition: "('<trim_<par>>' = 'trader')"
+  cancel: true
+  objects:
+  - prefab: treasure_pile
+    filter: enigma•pile141•available
+    maxDistance: 10
+    maxHeight: 5
+  biomes: Mountain
+  bannedObjectsLimit: 4
+  bannedObjects:
+  - prefab: woodiron_pole
+    filter: blockerpole
+    maxDistance: 110
+    weight: 4
+  - prefab: NpcTalk
+    maxDistance: 10
+    maxHeight: 3
+  poke:
+  - prefab: treasure_pile
+    filter: enigma•pile141•available
+    limit: 1
+    maxDistance: 10
+    pars: dvergrTraderSpawnerMountain, <cid>, <zdo>, <globalkey_enigma•world•id=unbound>
+    maxHeight: 5
+  spawns:
+  - vfx_Place_chest
+  - sfx_haldor_yea
+- prefab: treasure_pile
+  type: poke, dvergrTraderSpawnerMountain
+  filter: enigma•pile141•available
+  spawns:
+  - fx_GP_Activation
+  - vfx_Place_chest, 0,0,0, 0,0,0, notPersistant, 0.1
+  - DvergerMageFire, 0,0,1, 0,0,0, traderDvergrMountain, 0.15
+  remove: true
+  triggerRules: false
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 40
+    parameter: rollInstructionShout
+  - target: <par2>
+    pars: summon371•announceTrader, <par1>, <par2>, <par3>, EnticedATraderIntoTheMountainsFor
+  - prefab: Dverger,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    filter: int, enigma•hungerNext•ordinary, 1
+    maxDistance: 3
+    maxHeight: 4
+    limit: 1
+    pars: enigma•hungerNext•enroll
+    delay: 0.3
+- prefab: Player
+  type: say, trader
+  condition: "('<trim_<par>>' = 'trader')"
+  cancel: true
+  objects:
+  - prefab: treasure_pile
+    filter: enigma•pile141•available
+    maxDistance: 10
+    maxHeight: 5
+  biomes: Plains
+  poke:
+  - prefab: treasure_pile
+    filter: enigma•pile141•available
+    limit: 1
+    maxDistance: 10
+    pars: dvergrTraderSpawnerPlains, <cid>, <zdo>, <globalkey_enigma•world•id=unbound>
+    maxHeight: 5
+  bannedObjects:
+  - prefab: woodiron_pole
+    filter: blockerpole
+    maxDistance: 110
+    weight: 4
+  - prefab: NpcTalk
+    maxDistance: 10
+    maxHeight: 3
+  bannedObjectsLimit: 4
+  spawns:
+  - vfx_Place_chest
+  - sfx_haldor_yea
+- prefab: treasure_pile
+  type: poke, dvergrTraderSpawnerPlains
+  filter: enigma•pile141•available
+  spawns:
+  - fx_GP_Activation
+  - vfx_Place_chest, 0,0,0, 0,0,0, notPersistant, 0.1
+  - DvergerAshlands, 0,0,1, 0,0,0, traderDvergrPlains, 0.15
+  remove: true
+  triggerRules: false
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 40
+    parameter: rollInstructionShout
+  - target: <par2>
+    pars: summon371•announceTrader, <par1>, <par2>, <par3>, EnticedATraderIntoThePlainsFor
+  - prefab: Dverger,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    filter: int, enigma•hungerNext•ordinary, 1
+    maxDistance: 3
+    maxHeight: 4
+    limit: 1
+    pars: enigma•hungerNext•enroll
+    delay: 0.3
+- prefab: Player
+  type: say, trader
+  condition: "('<trim_<par>>' = 'trader')"
+  cancel: true
+  objects:
+  - prefab: treasure_pile
+    filter: enigma•pile141•available
+    maxDistance: 10
+    maxHeight: 5
+  biomes: Mistlands
+  bannedObjectsLimit: 4
+  bannedObjects:
+  - prefab: woodiron_pole
+    filter: blockerpole
+    maxDistance: 110
+    weight: 4
+  - prefab: NpcTalk
+    maxDistance: 10
+    maxHeight: 3
+  weight: 1e+30
+  poke:
+  - prefab: treasure_pile
+    filter: enigma•pile141•available
+    limit: 1
+    maxDistance: 10
+    pars: dvergrTraderSpawnerMistlands, <cid>, <zdo>, <globalkey_enigma•world•id=unbound>
+    maxHeight: 5
+  spawns:
+  - vfx_Place_chest
+  - sfx_haldor_yea
+- prefab: treasure_pile
+  type: poke, dvergrTraderSpawnerMistlands
+  filter: enigma•pile141•available
+  spawns:
+  - fx_GP_Activation
+  - vfx_Place_chest, 0,0,0, 0,0,0, notPersistant, 0.1
+  - DvergerAshlands, 0,0,0, 0,0,0, traderDvergrMistlands, 0.15
+  remove: true
+  triggerRules: false
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 40
+    parameter: rollInstructionShout
+  - target: <par2>
+    pars: summon371•announceTrader, <par1>, <par2>, <par3>, EnticedATraderIntoTheMistlandsFor
+  - prefab: Dverger,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    filter: int, enigma•hungerNext•ordinary, 1
+    maxDistance: 3
+    maxHeight: 4
+    limit: 1
+    pars: enigma•hungerNext•enroll
+    delay: 0.3
+- prefab: Player
+  type: say, trader
+  condition: "('<trim_<par>>' = 'trader')"
+  cancel: true
+  objects:
+  - prefab: treasure_pile
+    filter: enigma•pile141•available
+    maxDistance: 10
+    maxHeight: 5
+  biomes: AshLands,DeepNorth
+  bannedObjectsLimit: 4
+  bannedObjects:
+  - prefab: woodiron_pole
+    filter: blockerpole
+    maxDistance: 110
+    weight: 4
+  - prefab: NpcTalk
+    maxDistance: 10
+    maxHeight: 3
+  weight: 1e+30
+  poke:
+  - prefab: treasure_pile
+    filter: enigma•pile141•available
+    limit: 1
+    maxDistance: 10
+    pars: dvergrTraderSpawnerAshLands, <cid>, <zdo>, <globalkey_enigma•world•id=unbound>, <biome>
+    maxHeight: 5
+  spawns:
+  - vfx_Place_chest
+  - sfx_haldor_yea
+- prefab: treasure_pile
+  type: poke, dvergrTraderSpawnerAshLands
+  filter: enigma•pile141•available
+  spawns:
+  - fx_GP_Activation
+  - vfx_Place_chest, 0,0,0, 0,0,0, notPersistant, 0.1
+  - DvergerMageIce, 0,0,0, 0,0,0, traderDvergrAshLands, 0.15
+  remove: true
+  triggerRules: false
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 40
+    parameter: rollInstructionShout
+  - target: <par2>
+    pars: summon371•announceTrader, <par1>, <par2>, <par3>, <summon371•traderMessage•<eq_<par4>_DeepNorth>>
+  - prefab: Dverger,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    filter: int, enigma•hungerNext•ordinary, 1
+    maxDistance: 3
+    maxHeight: 4
+    limit: 1
+    pars: enigma•hungerNext•enroll
+    delay: 0.3
+- prefab: Player
+  type: poke, summon371•announceTrader
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<par1>'' = ''cid•<cid>'' AND ''<par2>'' = ''<zdo>'' AND ''<par3>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<par3>''
+    != '''' AND ''<par3>'' != ''unbound'' AND <owner> != 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''<pchar>'' = ''<cid>''))'
+  commands:
+  - s            <enigmaText.DvergrTradersSummoning.<par4>>
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Calling a Dvergr trader.</color><enigma•commandHud•upper>
+    3: int, 0
+- prefab: Player
+  type: say, foreman
+  condition: "('<trim_<par>>' = 'foreman')"
+  cancel: true
+  poke:
+  - self: true
+    pars: summon371•requestForeman
+- prefab: Player
+  type: say, blacksmith
+  condition: "('<trim_<par>>' = 'blacksmith')"
+  cancel: true
+  poke:
+  - self: true
+    pars: summon371•requestBlacksmith
+
+- prefab: Player
+  type: say, trader
+  condition: '''<trim_<par>>'' = ''trader'''
+  fallback: true
+  bannedObjects:
+  - prefab: treasure_pile
+    filter: enigma•pile141•available
+    maxDistance: 10
+    maxHeight: 5
+    weight: 4
+  - prefab: woodiron_pole
+    filter: blockerpole
+    maxDistance: 110
+    weight: 4
+  - prefab: NpcTalk
+    maxDistance: 10
+    maxHeight: 3
+    weight: 1
+  bannedObjectsLimit: 4
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Put one full coin pile within 10 m.
+    3: int, 0
+
+- value: summon371•traderMessage•true, EnticedATraderIntoTheDeepNorthFor
+- value: summon371•traderMessage•false, EnticedATraderIntoTheAshlandsFor
+
+- prefab: treasure_pile
+  type: create
+  filter: enigma•pile141•available
+  condition: <long_creator> != 0 AND <int_notDepositable=0> = 0 AND <int_pickedUp=0> = 0 AND <int_tfAFK•fixture> != 1 AND 'world•<globalkey_enigma•world•id=unbound>'
+    != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•'
+  bannedLocations: DvergrBank1,FinalKonarSlayerTower,FinalOceanKonarSlayerTower
+  bannedLocationDistance: 30
+  objects:
+  - prefab: charcoal_kiln,forge
+    maxDistance: 10
+    maxHeight: 4
+  poke:
+  - pars: enigma•summon4536•findBuilder, <zdo>, <long_creator>, <globalkey_enigma•world•id=unbound>
+    self: true
+    delay: 0.35
+- prefab: treasure_pile
+  type: poke, enigma•summon4536•findBuilder * * *
+  filter: enigma•pile141•available
+  condition: <long_creator> != 0 AND <int_notDepositable=0> = 0 AND <int_pickedUp=0> = 0 AND <int_tfAFK•fixture> != 1 AND 'world•<globalkey_enigma•world•id=unbound>'
+    != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND 'source•<par1>' = 'source•<zdo>' AND 'creator•<par2>'
+    = 'creator•<long_creator>' AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>'
+  poke:
+  - pars: enigma•summon4536•builder, <par1>, <par2>, <par3>
+    prefab: Player
+    limit: 1
+    random: false
+    maxDistance: 13
+    maxHeight: 8
+    filter: long, playerID, <par2>
+- prefab: Player
+  type: poke, enigma•summon4536•builder * * *
+  condition: <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND '<cid>'
+    != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<cid>' = 'cid•<par2>' AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'world•<par3>' != 'world•unbound' AND 'world•<par3>' != 'world•'
+  poke:
+  - pars: enigma•summon4536•try, <par1>, <par2>, <par3>, <zdo>
+    target: <par1>
+- prefab: treasure_pile
+  type: poke, enigma•summon4536•try * * * *
+  filter: enigma•pile141•available
+  condition: <long_creator> != 0 AND <int_notDepositable=0> = 0 AND <int_pickedUp=0> = 0 AND <int_tfAFK•fixture> != 1 AND 'world•<globalkey_enigma•world•id=unbound>'
+    != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND 'source•<par1>' = 'source•<zdo>' AND 'creator•<par2>'
+    = 'creator•<long_creator>' AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'body•<par4>' != 'body•' AND
+    'body•<par4>' != 'body•0:0'
+  bannedLocations: DvergrBank1,FinalKonarSlayerTower,FinalOceanKonarSlayerTower
+  bannedLocationDistance: 30
+  objects:
+  - prefab: charcoal_kiln
+    maxDistance: 10
+    maxHeight: 4
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: forge
+    maxDistance: 10
+    maxHeight: 4
+  - prefab: NpcTalk
+    maxDistance: 30
+    maxHeight: 8
+    filter: dvergrForemanCheck
+  - prefab: treasure_pile
+    maxDistance: 30
+    maxHeight: 8
+    filter: int, enigma•summon4536•phase, 1;2
+  - prefab: NpcTalk
+    maxDistance: 6
+    maxHeight: 4
+    filter: isCoinTrader
+  - prefab: NpcTalk
+    maxDistance: 15
+    maxHeight: 15
+    filter: isKonar
+  - prefab: stone_floor_2x2
+    maxDistance: 20
+    maxHeight: 20
+    filter: tributeReceiverChecker
+  - prefab: Container
+    maxDistance: 15
+    maxHeight: 15
+    filter: isBossChest
+  data: enigma•summon4536•foremanClaim
+  injectData: true
+  triggerRules: false
+  poke:
+  - pars: enigma•summon4536•deliver, <ticks>•<zdo>, <par3>
+    self: true
+    delay: 0.03
+  - pars: enigma•summon4536•expire, <ticks>•<zdo>, <par3>
+    self: true
+    delay: 31
+- prefab: treasure_pile
+  type: poke, enigma•summon4536•try * * * *
+  filter: enigma•pile141•available
+  condition: <long_creator> != 0 AND <int_notDepositable=0> = 0 AND <int_pickedUp=0> = 0 AND <int_tfAFK•fixture> != 1 AND 'world•<globalkey_enigma•world•id=unbound>'
+    != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND 'source•<par1>' = 'source•<zdo>' AND 'creator•<par2>'
+    = 'creator•<long_creator>' AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'body•<par4>' != 'body•' AND
+    'body•<par4>' != 'body•0:0'
+  bannedLocations: DvergrBank1,FinalKonarSlayerTower,FinalOceanKonarSlayerTower
+  bannedLocationDistance: 30
+  objects:
+  - prefab: forge
+    maxDistance: 10
+    maxHeight: 4
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: charcoal_kiln
+    maxDistance: 10
+    maxHeight: 4
+  - prefab: NpcTalk
+    maxDistance: 30
+    maxHeight: 8
+    filter: checkDvergrSmith
+  - prefab: treasure_pile
+    maxDistance: 30
+    maxHeight: 8
+    filter: int, enigma•pile141•blacksmithPhase, 1;2
+  - prefab: NpcTalk
+    maxDistance: 6
+    maxHeight: 4
+    filter: isCoinTrader
+  - prefab: NpcTalk
+    maxDistance: 15
+    maxHeight: 15
+    filter: isKonar
+  - prefab: stone_floor_2x2
+    maxDistance: 20
+    maxHeight: 20
+    filter: tributeReceiverChecker
+  - prefab: Container
+    maxDistance: 15
+    maxHeight: 15
+    filter: isBossChest
+  poke:
+  - pars: dvergrBlackSmithSpawner, <par2>, 0:0, <par3>
+    self: true
+- prefab: treasure_pile
+  type: poke, enigma•summon4536•deliver * *
+  filters:
+  - int, enigma•summon4536•phase, 1
+  - string, enigma•summon4536•token, <par1>
+  - string, enigma•summon4536•world, <par2>
+  condition: '''world•<par2>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''world•<par2>'' != ''world•unbound'' AND ''world•<par2>''
+    != ''world•'' AND ''token•<par1>'' != ''token•'' AND <realtime> <= <long_enigma•summon4536•until>'
+  data: enigma•summon4536•foremanSpawned
+  injectData: true
+  triggerRules: false
+  spawn:
+  - prefab: fx_GP_Activation
+    triggerRules: false
+  - prefab: Dverger
+    pos: 0,0,1
+    data: enigma•summon4536•foreman
+    delay: 0.3
+    triggerRules: true
+  poke:
+  - pars: enigma•summon4536•observe, <par1>, <par2>
+    self: true
+    delay: 0.8
+  - pars: enigma•summon4536•observe, <par1>, <par2>
+    self: true
+    delay: 3
+  - pars: enigma•summon4536•observe, <par1>, <par2>
+    self: true
+    delay: 8
+  - pars: enigma•summon4536•observe, <par1>, <par2>
+    self: true
+    delay: 25
+- prefab: treasure_pile
+  type: poke, enigma•summon4536•observe * *
+  filters:
+  - int, enigma•summon4536•phase, 2
+  - string, enigma•summon4536•token, <par1>
+  - string, enigma•summon4536•world, <par2>
+  condition: '''world•<par2>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''world•<par2>'' != ''world•unbound'' AND ''world•<par2>''
+    != ''world•'' AND ''token•<par1>'' != ''token•'''
+  objects:
+  - prefab: Dverger
+    maxDistance: 20
+    maxHeight: 12
+    filters:
+    - string, enigma•summon4536•foremanReceipt, <par1>
+    - string, enigma•summon4536•foremanWorld, <par2>
+    - int, dead, 0
+  objectsLimit: 1;1
+  remove: true
+  triggerRules: false
+- prefab: treasure_pile
+  type: poke, enigma•summon4536•expire * *
+  filters:
+  - int, enigma•summon4536•phase, 1
+  - string, enigma•summon4536•token, <par1>
+  - string, enigma•summon4536•world, <par2>
+  condition: '''world•<par2>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''world•<par2>'' != ''world•unbound'' AND ''world•<par2>''
+    != ''world•'' AND ''token•<par1>'' != ''token•'' AND <realtime> >= <long_enigma•summon4536•until>'
+  data: enigma•summon4536•release
+  injectData: true
+  triggerRules: false
+- prefab: treasure_pile
+  type: create
+  filter: int, enigma•summon4536•phase, 1;2
+  condition: '''world•<string_enigma•summon4536•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''world•<globalkey_enigma•world•id=unbound>''
+    != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'''
+  poke:
+  - pars: enigma•summon4536•observe, <string_enigma•summon4536•token>, <string_enigma•summon4536•world>
+    self: true
+    delay: 0.8
+  - pars: enigma•summon4536•expire, <string_enigma•summon4536•token>, <string_enigma•summon4536•world>
+    self: true
+    delay: <max_1_<add_1_<sublong_<long_enigma•summon4536•until>_<realtime>>>>

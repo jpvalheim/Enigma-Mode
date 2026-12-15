@@ -1,0 +1,156 @@
+- prefab: Player
+  type: say
+  condition: "('<trim_<par>>' = 'help?' OR '<trim_<par>>' = 'help')"
+  cancel: true
+  weight: 1e31
+  poke:
+  - self: true
+    pars: enigma•help•open, <enigma•help•firstActionsText>, <enigmaChat.HelpIntro.FirstActions>
+- prefab: Player
+  condition: "\"gesture•<string_emote>\" = \"gesture•shrug\""
+  type: change, emoteID true
+  filter: string, emote, shrug
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: vfx_LightFoot
+    filters:
+    - int, enigma•help•emoteDebounce, 1
+    - string, enigma•help•emoteActor, <zdo>
+    maxDistance: 3
+    maxHeight: 5
+  spawn:
+  - prefab: vfx_LightFoot
+    data: enigma•help•emoteDebounceData
+    triggerRules: true
+  poke:
+  - self: true
+    parameter: enigma•help•toggle
+- prefab: vfx_LightFoot
+  type: create
+  filter: int, enigma•help•emoteDebounce, 1
+  remove: true
+  removeDelay: 3
+- prefab: Player
+  type: say, help all
+  condition: "'<trim_<par>>' = 'help all'"
+  cancel: true
+  weight: 1e31
+  poke:
+  - self: true
+    pars: enigma•help•open, <enigma•hud•text0040>, <enigmaChat.HelpIntro.All>
+- prefab: Player
+  type: say, help close
+  condition: "'<trim_<par>>' = 'help close'"
+  cancel: true
+  weight: 1e31
+  poke:
+  - self: true
+    parameter: enigma•help•dismiss
+- prefab: Player
+  type: poke, enigma•help•toggle
+  poke:
+  - self: true
+    pars: enigma•help•toggleChoice, <int_ewp_enigma•help•active>
+- prefab: Player
+  type: poke, enigma•help•toggleChoice
+  condition: <par1> = 1
+  poke:
+  - self: true
+    parameter: enigma•help•dismiss
+- prefab: Player
+  type: poke, enigma•help•toggleChoice
+  condition: <par1> != 1
+  poke:
+  - self: true
+    pars: enigma•help•open, <enigma•help•firstActionsText>, <enigmaChat.HelpIntro.FirstActions>
+- prefab: Player
+  type: poke, enigma•help•open
+  data: enigma•help•openData
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•help•tick, <long_ewp_enigma•hud•session>, <addlong_<long_ewp_enigma•help•generation>_1>, <par1>
+    delay: 0.01
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    1: vec, 0,0,-30000
+    2: int, 1
+    3: userinfo,
+    4: string, <par2>
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><par1></color><size=28><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+- name: enigma•help•openData
+  ints:
+  - ewp_enigma•help•active, 1
+  - ewp_enigma•help•traceCount, 0
+  - ewp_enigma•help•paused, 0
+  longs:
+  - ewp_enigma•help•generation, <addlong_<long_ewp_enigma•help•generation>_1>
+  - ewp_enigma•requestedHelp129•generation, <addlong_<long_ewp_enigma•requestedHelp129•generation>_1>
+  floats:
+  - ewp_enigma•help•until, <add_<time>_45>
+  - ewp_enigma•help•leaseUntil, <max_<max_<time>_<float_ewp_enigma•help•leaseUntil>>_<float_ewp_enigma•hud•manualUntil>>
+- prefab: Player
+  type: poke, enigma•help•tick
+  condition: "('session•<par1>' = 'session•<long_ewp_enigma•hud•session>') AND ((<int_ewp_enigma•help•active> = 1) AND ('help•<par2>' = 'help•<long_ewp_enigma•help•generation>') AND (<time> < <float_ewp_enigma•help•until>) AND (<float_ewp_enigma•hud•manualUntil> <= <float_ewp_enigma•help•leaseUntil>) AND ((<int_ewp_enigma•help•paused> = 0) OR (<time> >= <float_ewp_enigma•hud•manualUntil>)))"
+  data: enigma•help•refresh
+  injectData: true
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><par3></color><size=28><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: false
+  poke:
+  - self: true
+    pars: enigma•help•tick, <par1>, <par2>, <par3>
+    delay: 0.3
+- prefab: Player
+  type: poke, enigma•help•tick
+  condition: "('session•<par1>' = 'session•<long_ewp_enigma•hud•session>') AND ((<int_ewp_enigma•help•active> = 1) AND ('help•<par2>' = 'help•<long_ewp_enigma•help•generation>') AND (<time> < <float_ewp_enigma•help•until>) AND ((<float_ewp_enigma•hud•manualUntil> > <float_ewp_enigma•help•leaseUntil>) OR ((<int_ewp_enigma•help•paused> != 0) AND (<time> < <float_ewp_enigma•hud•manualUntil>))))"
+  data: enigma•help•pauseData
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•help•tick, <par1>, <par2>, <par3>
+    delay: <max_0.3_<min_5_<sub_<float_ewp_enigma•hud•manualUntil>_<time>>>>
+- name: enigma•help•pauseData
+  ints:
+  - ewp_enigma•help•paused, 1
+  floats:
+  - ewp_enigma•help•leaseUntil, <float_ewp_enigma•hud•manualUntil>
+- prefab: Player
+  type: poke, enigma•help•tick
+  condition: ('session•<par1>' = 'session•<long_ewp_enigma•hud•session>') AND ((<int_ewp_enigma•help•active> = 1) AND ('help•<par2>' = 'help•<long_ewp_enigma•help•generation>') AND (<time> >= <float_ewp_enigma•help•until>))
+  poke:
+  - self: true
+    parameter: enigma•help•dismiss
+- prefab: Player
+  type: poke, enigma•help•dismiss
+  condition: <int_ewp_enigma•help•active> = 1
+  data: enigma•help•closeData
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 0
+    delay: 0.02
+- name: enigma•help•closeData
+  ints:
+  - ewp_enigma•help•active, 0
+  longs:
+  - ewp_enigma•help•generation, <addlong_<long_ewp_enigma•help•generation>_1>
+  - ewp_enigma•requestedHelp129•generation, <addlong_<long_ewp_enigma•requestedHelp129•generation>_1>
+# Retain a harmless sink for already-scheduled legacy clears. Internal revision
+# and slot tokens cannot prove ownership over native/external center messages.
+# Close/jump retire the producer; the last issued help text fades normally.
+- name: enigma•help•emoteDebounceData
+  ints:
+  - enigma•help•emoteDebounce, 1
+  strings:
+  - enigma•help•emoteActor, <zdo>

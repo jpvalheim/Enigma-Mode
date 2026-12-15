@@ -1,0 +1,364 @@
+- prefab: Player
+  type: state, resetcloth
+  condition: "(<realtime> >= <load_enigma•serverCadence2065•<globalkey_enigma•world•id=unbound>•<long_playerID=0>•enigma•coinFollowup•scanAfter=0> AND <realtime> >= <long_ewp_enigma•coinFollowup•scanAfter> AND <realtime> >= <long_enigma•coinFollowup•scanAfter>)"
+  exec: <save_enigma•serverCadence2065•<globalkey_enigma•world•id=unbound>•<long_playerID=0>•enigma•coinFollowup•scanAfter_<addlong_<realtime>_5>>
+  poke:
+  - prefab: NpcTalk
+    maxDistance: 64
+    maxHeight: 64
+    limit: 8
+    filter: isCoinTrader
+    bannedFilters:
+    - int, enigma•summer•ally, 1
+    - enigma•coinFollowup•noContract4330
+    parameter: enigma•coinFollowup•bind
+- name: enigma•coinFollowup•noContract4330
+  strings:
+  - 'enigma•coinDeal•id,'
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•coinFollowup•bind
+  filter: isCoinTrader
+  condition: '''<string_enigma•coinDeal•id>'' != '''''
+  exec:
+  - function: <save_enigma•coinFollowup•actor•<string_enigma•coinDeal•id>_<zdo>>
+    condition: '''actor•<load_enigma•coinFollowup•actor•<string_enigma•coinDeal•id>>'' != ''actor•<zdo>'''
+  poke:
+  - self: <ne_<string_enigma•coinDeal•actor=0:0>_<zdo>>
+    parameter: enigma•coinFollowup•repairActorBinding
+  - self: true
+    parameter: enigma•coinFollowup•recover
+    delay: 0.01
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•coinFollowup•repairActorBinding
+  filter: isCoinTrader
+  condition: '''<string_enigma•coinDeal•id>'' != '''' AND ''actor•<string_enigma•coinDeal•actor>'' != ''actor•<zdo>'''
+  data: string, enigma•coinDeal•actor, <zdo>
+  injectData: true
+  triggerRules: false
+- prefab: NpcTalk
+  type: poke, enigma•coinFollowup•outputConfirmed
+  filter: string, enigma•coinDeal•id, <par1>
+  condition: <addlong_0_<load_enigma•coinRewardReceipt•<par1>>> = 1
+  data: enigma•coinFollowup•merchantReceipt
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•coin44•finish, <par1>
+    delay: 0.01
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•magic•schema, 1
+- name: enigma•coinFollowup•merchantReceipt
+  ints:
+  - enigma•coinFollowup•rewardObserved, 1
+  strings:
+  - enigma•coinFollowup•rewardZdo, <par2>
+- prefab: NpcTalk
+  type: poke, enigma•coinFollowup•recover
+  filter: isCoinTrader
+  condition: <int_enigma•coinFollowup•rewardObserved> = 1 OR <addlong_0_<load_enigma•coinRewardReceipt•<string_enigma•coinDeal•id>>> = 1
+  exec:
+  - function: <save_enigma•coinRewardReceipt•<string_enigma•coinDeal•id>_1>
+    condition: "'flag•<load_enigma•coinRewardReceipt•<string_enigma•coinDeal•id>=none>' != 'flag•1'"
+  - function: <save_enigma•coinContractDone•<string_enigma•coinDeal•id>_1>
+    condition: "'flag•<load_enigma•coinContractDone•<string_enigma•coinDeal•id>=none>' != 'flag•1'"
+  poke:
+  - self: true
+    pars: enigma•coin44•finish, <string_enigma•coinDeal•id>
+    delay: 0.01
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•magic•schema, 1
+- prefab: NpcTalk
+  type: poke, enigma•coinFollowup•recover
+  keys: enigma•coinBalance•<string_enigma•coinDeal•id> 0
+  filter: isCoinTrader
+  condition: <realtime> >= <long_ewp_coinRecovery275•after> AND <int_playerTradedOnce> = 1 AND <addlong_0_<load_enigma•coinIssue•<string_enigma•coinDeal•id>>>
+    = 1 AND <int_enigma•coinFollowup•rewardObserved> = 0 AND <addlong_0_<load_enigma•coinRewardReceipt•<string_enigma•coinDeal•id>>> = 0
+  data: long, ewp_coinRecovery275•after, <addlong_<realtime>_<addlong_5_<mullong_115_<min_1_<max_0_<int_e6•coin•held>>>>>>
+  injectData: true
+  poke:
+  - prefab: Chest,CargoCrate
+    maxDistance: 24
+    maxHeight: 20
+    limit: 2
+    filter: string, enigma•coinDeal•contract, <string_enigma•coinDeal•id>
+    parameter: enigma•coinDeal•rewardReadback
+  - self: true
+    parameter: enigma•coinFollowup•resumeMissing
+    delay: 0.5
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•magic•schema, 1
+- prefab: NpcTalk
+  type: poke, enigma•coinFollowup•resumeMissing
+  keys: enigma•coinBalance•<string_enigma•coinDeal•id> 0
+  filter: isCoinTrader
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•magic•schema, 1
+  condition: <int_playerTradedOnce> = 1 AND <int_enigma•coinFollowup•rewardObserved> = 0 AND <addlong_0_<load_enigma•coinIssue•<string_enigma•coinDeal•id>>> = 1 AND <addlong_0_<load_enigma•coinRewardReceipt•<string_enigma•coinDeal•id>>>
+    = 0
+  triggerRules: false
+  poke:
+  - prefab: Chest,CargoCrate
+    position: 0,0,0
+    maxDistance: 50000
+    maxHeight: 30000
+    limit: 2
+    filter: string, enigma•coinDeal•contract, <string_enigma•coinDeal•id>
+    parameter: enigma•coinDeal•rewardReadback
+  - self: <eq_<pokecount_1=0>_0>
+    pars: enigma•coinFollowup•holdIfMissing2311, <pokecount_1=0>
+- prefab: NpcTalk
+  type: poke, enigma•coinFollowup•holdIfMissing2311 *
+  keys: enigma•coinBalance•<string_enigma•coinDeal•id> 0
+  filter: isCoinTrader
+  condition: <int_playerTradedOnce> = 1 AND <int_enigma•coinFollowup•rewardObserved> = 0 AND <addlong_0_<load_enigma•coinIssue•<string_enigma•coinDeal•id>>>
+    = 1 AND <addlong_0_<load_enigma•coinRewardReceipt•<string_enigma•coinDeal•id>>> = 0 AND <realtime> >= <addlong_<long_enigma•coinFollowup•issuedAt>_2> AND <par1> = 0
+  bannedKeys: e6•coin•held•<string_enigma•coinDeal•id>
+  exec: <save_e6•coin•held•<string_enigma•coinDeal•id>_1>
+  data: int, e6•coin•held, 1
+  injectData: true
+  poke:
+  - target: <load_<string_enigma•coinDeal•payerCid>enigma•online•actor=0:0>
+    pars: e6•coin•heldNotice, <string_enigma•coinDeal•id>, <string_enigma•coinDeal•payerCid>, <enigmaWorldId>
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•magic•schema, 1
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•coin44•finish
+  filter: isCoinTrader
+  condition: ('<par1>' != '' AND '<string_enigma•coinDeal•id>' = '<par1>' AND '<string_enigma•coinDeal•actor>' = '<zdo>' AND <int_enigma•coinDeal•schema> = 1 AND ((<int_playerTradedOnce> = 1 AND <int_enigma•coinDeal•paid> = 1) OR (<int_enigma•magic•schema> != 1 AND 'payer•<load_enigma•coinFinalPayerCMLXX•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>' != 'payer•none' AND 'payer•<load_enigma•coinFinalPayerCMLXX•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>' != 'payer•0' AND 'payer•<load_enigma•coinFinalPayerCMLXX•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>' != 'payer•')) AND (<int_enigma•magic•schema> != 1 OR <int_wantsCoinPiles> = 0) AND '<load_enigma•coinBalance•<par1>>' = '0' AND <addlong_0_<load_enigma•coinRewardReceipt•<par1>>> = 1 AND <addlong_0_<load_enigma•coinContractDone•<par1>>> = 1) AND (<int_enigma•magic•schema> != 1 OR ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound' AND 'v•<globalkey_enigma•world•id=unbound>' != 'v•' AND 'v•<string_enigma•coinDeal•id>' != 'v•' AND 'v•<string_enigma•coinDeal•payerCid>' != 'v•' AND 'v•<string_enigma•coinDeal•payerCid>' != 'v•0' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>' != 'v•none' AND ('|' NOT IN '<string_enigma•magic•offer>' AND '|<string_enigma•magic•offer>|' IN <enigma•magic•exact•readyStock>) AND ('v•<string_coinTraderRewardDataName>' = 'v•<enigma•magic•sku•<string_enigma•magic•offer>>' OR ('v•<string_coinTraderRewardDataName>' = 'v•enigma•magic•sku•<string_enigma•magic•offer>•v1' AND '|<string_enigma•magic•offer>~<int_enigma•magic•price>~<int_enigma•magic•pack>|' IN <enigma•magic•exact•retainedV1Quotes3555>)) AND <int_enigma•magic•price> >= 4 AND <int_enigma•magic•price> <= 7 AND <int_enigma•magic•pack> > 0 AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>=none>' = 'v•<string_enigma•coinDeal•payerCid>|<string_enigma•magic•offer>|<int_enigma•magic•pack>|<string_coinTraderRewardDataName>|<int_enigma•magic•price>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>' AND 'v•<string_enigma•coinDeal•actor>' = 'v•<zdo>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•grant•<string_enigma•coinDeal•id>=none>' = 'v•<string_enigma•coinDeal•payerCid>|<string_enigma•magic•offer>|<int_enigma•magic•pack>|<string_coinTraderRewardDataName>|<int_enigma•magic•price>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•paid•<string_enigma•coinDeal•id>=none>' = 'v•<string_enigma•coinDeal•payerCid>|<string_enigma•magic•offer>|<int_enigma•magic•pack>|<string_coinTraderRewardDataName>|<int_enigma•magic•price>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>'))
+  poke:
+  - self: true
+    pars: enigma•coin44•finishCommit, <par1>, <zdo>
+    delay: 0.05
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•coin44•finishCommit
+  filter: isCoinTrader
+  condition: (('<par1>' != '' AND '<string_enigma•coinDeal•id>' = '<par1>' AND '<string_enigma•coinDeal•actor>' = '<zdo>' AND <int_enigma•coinDeal•schema> = 1 AND ((<int_playerTradedOnce> = 1 AND <int_enigma•coinDeal•paid> = 1) OR (<int_enigma•magic•schema> != 1 AND 'payer•<load_enigma•coinFinalPayerCMLXX•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>' != 'payer•none' AND 'payer•<load_enigma•coinFinalPayerCMLXX•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>' != 'payer•0' AND 'payer•<load_enigma•coinFinalPayerCMLXX•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>' != 'payer•')) AND (<int_enigma•magic•schema> != 1 OR <int_wantsCoinPiles> = 0) AND '<load_enigma•coinBalance•<par1>>' = '0' AND <addlong_0_<load_enigma•coinRewardReceipt•<par1>>> = 1 AND <addlong_0_<load_enigma•coinContractDone•<par1>>> = 1 AND '<zdo>' = '<par2>') AND (<int_enigma•magic•schema> != 1 OR ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound' AND 'v•<globalkey_enigma•world•id=unbound>' != 'v•' AND 'v•<string_enigma•coinDeal•id>' != 'v•' AND 'v•<string_enigma•coinDeal•payerCid>' != 'v•' AND 'v•<string_enigma•coinDeal•payerCid>' != 'v•0' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>' != 'v•none' AND ('|' NOT IN '<string_enigma•magic•offer>' AND '|<string_enigma•magic•offer>|' IN <enigma•magic•exact•readyStock>) AND ('v•<string_coinTraderRewardDataName>' = 'v•<enigma•magic•sku•<string_enigma•magic•offer>>' OR ('v•<string_coinTraderRewardDataName>' = 'v•enigma•magic•sku•<string_enigma•magic•offer>•v1' AND '|<string_enigma•magic•offer>~<int_enigma•magic•price>~<int_enigma•magic•pack>|' IN <enigma•magic•exact•retainedV1Quotes3555>)) AND <int_enigma•magic•price> >= 4 AND <int_enigma•magic•price> <= 7 AND <int_enigma•magic•pack> > 0 AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>=none>' = 'v•<string_enigma•coinDeal•payerCid>|<string_enigma•magic•offer>|<int_enigma•magic•pack>|<string_coinTraderRewardDataName>|<int_enigma•magic•price>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>' AND 'v•<string_enigma•coinDeal•actor>' = 'v•<zdo>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•grant•<string_enigma•coinDeal•id>=none>' = 'v•<string_enigma•coinDeal•payerCid>|<string_enigma•magic•offer>|<int_enigma•magic•pack>|<string_coinTraderRewardDataName>|<int_enigma•magic•price>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•paid•<string_enigma•coinDeal•id>=none>' = 'v•<string_enigma•coinDeal•payerCid>|<string_enigma•magic•offer>|<int_enigma•magic•pack>|<string_coinTraderRewardDataName>|<int_enigma•magic•price>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>'))) AND NOT (<int_enigma•magic•schema> != 1 AND "w•<globalkey_enigma•world•id=unbound>" != "w•" AND "w•<globalkey_enigma•world•id=unbound>" != "w•unbound" AND "id•<string_enigma•coinDeal•payerCid>" != "id•" AND "id•<string_enigma•coinDeal•payerCid>" != "id•0" AND "c•<string_enigma•coinDeal•id>" != "c•" AND "id•<load_enigma•serpentTrade•eligible•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>" = "id•<string_enigma•coinDeal•payerCid>" AND <addlong_0_<load_enigma•coinRewardReceipt•<string_enigma•coinDeal•id>>> = 1 AND <addlong_0_<load_enigma•coinContractDone•<string_enigma•coinDeal•id>>> = 1 AND <addlong_0_<load_enigma•serpentTrade•completed•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>>> = 0)
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  filter: isCoinTrader
+  type: poke, enigma•coin44•finishCommit
+  condition: <int_enigma•magic•schema> != 1 AND ('<par1>' != '' AND '<string_enigma•coinDeal•id>' = '<par1>' AND '<string_enigma•coinDeal•actor>' = '<zdo>' AND <int_enigma•coinDeal•schema> = 1 AND ((<int_playerTradedOnce> = 1 AND <int_enigma•coinDeal•paid> = 1) OR ('payer•<load_enigma•coinFinalPayerCMLXX•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>' != 'payer•none' AND 'payer•<load_enigma•coinFinalPayerCMLXX•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>' != 'payer•0' AND 'payer•<load_enigma•coinFinalPayerCMLXX•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>' != 'payer•')) AND '<load_enigma•coinBalance•<par1>>' = '0' AND <addlong_0_<load_enigma•coinRewardReceipt•<par1>>> = 1 AND <addlong_0_<load_enigma•coinContractDone•<par1>>> = 1 AND '<zdo>' = '<par2>' AND "w•<globalkey_enigma•world•id=unbound>" != "w•" AND "w•<globalkey_enigma•world•id=unbound>" != "w•unbound" AND "id•<string_enigma•coinDeal•payerCid>" != "id•" AND "id•<string_enigma•coinDeal•payerCid>" != "id•0" AND "c•<string_enigma•coinDeal•id>" != "c•" AND "id•<load_enigma•serpentTrade•eligible•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>" = "id•<string_enigma•coinDeal•payerCid>" AND <addlong_0_<load_enigma•coinRewardReceipt•<string_enigma•coinDeal•id>>> = 1 AND <addlong_0_<load_enigma•coinContractDone•<string_enigma•coinDeal•id>>> = 1 AND <addlong_0_<load_enigma•serpentTrade•completed•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>>> = 0)
+  bannedObjects:
+  - prefab: Skull2
+    position: <x>,<z>,-250
+    maxDistance: 16
+    maxHeight: 0.1
+    filters:
+    - int, enigma•serpentTrade•prespawn, 1
+    - int, enigma•serpentTrade•phase, 3;4
+    - string, enigma•serpentTrade•world, <globalkey_enigma•world•id=unbound>
+    - string, enigma•serpentTrade•contract, <string_enigma•coinDeal•id>
+    - string, enigma•serpentTrade•payer, <string_enigma•coinDeal•payerCid>
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: Skull2
+    data: enigma•serpentTrade•owed
+    owner: server
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•serpentTrade•verifyOwed, <par1>, <par2>
+    delay: 0.02
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  filter: isCoinTrader
+  type: poke, enigma•coin44•finishCommit
+  condition: <int_enigma•magic•schema> != 1 AND ('<par1>' != '' AND '<string_enigma•coinDeal•id>' = '<par1>' AND '<string_enigma•coinDeal•actor>' = '<zdo>' AND <int_enigma•coinDeal•schema> = 1 AND ((<int_playerTradedOnce> = 1 AND <int_enigma•coinDeal•paid> = 1) OR ('payer•<load_enigma•coinFinalPayerCMLXX•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>' != 'payer•none' AND 'payer•<load_enigma•coinFinalPayerCMLXX•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>' != 'payer•0' AND 'payer•<load_enigma•coinFinalPayerCMLXX•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>' != 'payer•')) AND '<load_enigma•coinBalance•<par1>>' = '0' AND <addlong_0_<load_enigma•coinRewardReceipt•<par1>>> = 1 AND <addlong_0_<load_enigma•coinContractDone•<par1>>> = 1 AND '<zdo>' = '<par2>' AND "w•<globalkey_enigma•world•id=unbound>" != "w•" AND "w•<globalkey_enigma•world•id=unbound>" != "w•unbound" AND "id•<string_enigma•coinDeal•payerCid>" != "id•" AND "id•<string_enigma•coinDeal•payerCid>" != "id•0" AND "c•<string_enigma•coinDeal•id>" != "c•" AND "id•<load_enigma•serpentTrade•eligible•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>" = "id•<string_enigma•coinDeal•payerCid>" AND <addlong_0_<load_enigma•coinRewardReceipt•<string_enigma•coinDeal•id>>> = 1 AND <addlong_0_<load_enigma•coinContractDone•<string_enigma•coinDeal•id>>> = 1 AND <addlong_0_<load_enigma•serpentTrade•completed•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>>> = 0)
+  objects:
+  - prefab: Skull2
+    position: <x>,<z>,-250
+    maxDistance: 16
+    maxHeight: 0.1
+    filters:
+    - int, enigma•serpentTrade•prespawn, 1
+    - int, enigma•serpentTrade•phase, 3;4
+    - string, enigma•serpentTrade•world, <globalkey_enigma•world•id=unbound>
+    - string, enigma•serpentTrade•contract, <string_enigma•coinDeal•id>
+    - string, enigma•serpentTrade•payer, <string_enigma•coinDeal•payerCid>
+  objectsLimit: 1
+  poke:
+  - self: true
+    pars: enigma•serpentTrade•verifyOwed, <par1>, <par2>
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  filter: isCoinTrader
+  type: poke, enigma•serpentTrade•verifyOwed * *
+  condition: ('<par1>' != '' AND '<string_enigma•coinDeal•id>' = '<par1>' AND '<string_enigma•coinDeal•actor>' = '<zdo>' AND <int_enigma•coinDeal•schema> = 1 AND ((<int_playerTradedOnce>
+    = 1 AND <int_enigma•coinDeal•paid> = 1) OR ('payer•<load_enigma•coinFinalPayerCMLXX•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>' != 'payer•none' AND 'payer•<load_enigma•coinFinalPayerCMLXX•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>'
+    != 'payer•0' AND 'payer•<load_enigma•coinFinalPayerCMLXX•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>' != 'payer•')) AND '<load_enigma•coinBalance•<par1>>'
+    != '' AND '<load_enigma•coinBalance•<par1>>' = '0' AND <addlong_0_<load_enigma•coinRewardReceipt•<par1>>> = 1 AND <addlong_0_<load_enigma•coinContractDone•<par1>>> = 1 AND '<zdo>'
+    = '<par2>' AND "w•<globalkey_enigma•world•id=unbound>" != "w•" AND "w•<globalkey_enigma•world•id=unbound>" != "w•unbound" AND "id•<string_enigma•coinDeal•payerCid>" != "id•" AND
+    "id•<string_enigma•coinDeal•payerCid>" != "id•0" AND "c•<string_enigma•coinDeal•id>" != "c•" AND "id•<load_enigma•serpentTrade•eligible•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>"
+    = "id•<string_enigma•coinDeal•payerCid>" AND <addlong_0_<load_enigma•coinRewardReceipt•<string_enigma•coinDeal•id>>> = 1 AND <addlong_0_<load_enigma•coinContractDone•<string_enigma•coinDeal•id>>>
+    = 1 AND <int_enigma•magic•schema> != 1 AND <addlong_0_<load_enigma•serpentTrade•completed•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>>> = 0)
+  objects:
+  - prefab: Skull2
+    position: <x>,<z>,-250
+    maxDistance: 16
+    maxHeight: 0.1
+    filters:
+    - int, enigma•serpentTrade•prespawn, 1
+    - int, enigma•serpentTrade•phase, 3;4
+    - string, enigma•serpentTrade•world, <globalkey_enigma•world•id=unbound>
+    - string, enigma•serpentTrade•contract, <string_enigma•coinDeal•id>
+    - string, enigma•serpentTrade•payer, <string_enigma•coinDeal•payerCid>
+  objectsLimit: 1
+  poke:
+  - prefab: Skull2
+    position: <x>,<z>,-250
+    maxDistance: 16
+    maxHeight: 0.1
+    filters:
+    - int, enigma•serpentTrade•prespawn, 1
+    - int, enigma•serpentTrade•phase, 4
+    - string, enigma•serpentTrade•world, <globalkey_enigma•world•id=unbound>
+    - string, enigma•serpentTrade•contract, <string_enigma•coinDeal•id>
+    - string, enigma•serpentTrade•payer, <string_enigma•coinDeal•payerCid>
+    limit: 1
+    parameter: enigma•serpentTrade•activateOwed
+  - self: true
+    pars: enigma•serpentTrade•retireOwed, <par1>, <par2>
+    delay: 0.03
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  filter: isCoinTrader
+  type: poke, enigma•serpentTrade•retireOwed * *
+  condition: <int_enigma•magic•schema> != 1 AND ('<par1>' != '' AND '<string_enigma•coinDeal•id>' = '<par1>' AND '<string_enigma•coinDeal•actor>' = '<zdo>' AND <int_enigma•coinDeal•schema> = 1 AND ((<int_playerTradedOnce> = 1 AND <int_enigma•coinDeal•paid> = 1) OR ('payer•<load_enigma•coinFinalPayerCMLXX•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>' != 'payer•none' AND 'payer•<load_enigma•coinFinalPayerCMLXX•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>' != 'payer•0' AND 'payer•<load_enigma•coinFinalPayerCMLXX•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>' != 'payer•')) AND '<load_enigma•coinBalance•<par1>>' = '0' AND <addlong_0_<load_enigma•coinRewardReceipt•<par1>>> = 1 AND <addlong_0_<load_enigma•coinContractDone•<par1>>> = 1 AND '<zdo>' = '<par2>' AND "w•<globalkey_enigma•world•id=unbound>" != "w•" AND "w•<globalkey_enigma•world•id=unbound>" != "w•unbound" AND "id•<string_enigma•coinDeal•payerCid>" != "id•" AND "id•<string_enigma•coinDeal•payerCid>" != "id•0" AND "c•<string_enigma•coinDeal•id>" != "c•" AND "id•<load_enigma•serpentTrade•eligible•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>" = "id•<string_enigma•coinDeal•payerCid>" AND <addlong_0_<load_enigma•coinRewardReceipt•<string_enigma•coinDeal•id>>> = 1 AND <addlong_0_<load_enigma•coinContractDone•<string_enigma•coinDeal•id>>> = 1 AND <addlong_0_<load_enigma•serpentTrade•completed•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>>> = 0)
+  objects:
+  - prefab: Skull2
+    position: <x>,<z>,-250
+    maxDistance: 16
+    maxHeight: 0.1
+    filters:
+    - int, enigma•serpentTrade•prespawn, 1
+    - int, enigma•serpentTrade•phase, 3
+    - string, enigma•serpentTrade•world, <globalkey_enigma•world•id=unbound>
+    - string, enigma•serpentTrade•contract, <string_enigma•coinDeal•id>
+    - string, enigma•serpentTrade•payer, <string_enigma•coinDeal•payerCid>
+  objectsLimit: 1
+  poke:
+  - prefab: Skull2
+    position: <x>,<z>,-250
+    maxDistance: 16
+    maxHeight: 0.1
+    filters:
+    - int, enigma•serpentTrade•prespawn, 1
+    - int, enigma•serpentTrade•phase, 3
+    - string, enigma•serpentTrade•world, <globalkey_enigma•world•id=unbound>
+    - string, enigma•serpentTrade•contract, <string_enigma•coinDeal•id>
+    - string, enigma•serpentTrade•payer, <string_enigma•coinDeal•payerCid>
+    limit: 1
+    parameter: enigma•serpentTrade•wakeOwed
+    delay: 0.02
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  filter: isCoinTrader
+  type: poke, enigma•serpentTrade•repairOwed * * *
+  condition: "\"w•<par3>\" != \"w•\" AND \"w•<par3>\" != \"w•unbound\" AND \"w•<par3>\" = \"w•<globalkey_enigma•world•id=unbound>\" AND \"id•<par2>\" != \"id•\" AND \"id•<par2>\" != \"id•0\" AND \"id•<par2>\" = \"id•<string_enigma•coinDeal•payerCid>\" AND \"c•<par1>\" = \"c•<string_enigma•coinDeal•id>\" AND \"c•<par1>\" != \"c•\" AND \"id•<load_enigma•serpentTrade•eligible•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>\" = \"id•<string_enigma•coinDeal•payerCid>\" AND <addlong_0_<load_enigma•coinRewardReceipt•<string_enigma•coinDeal•id>>> = 1 AND <addlong_0_<load_enigma•coinContractDone•<string_enigma•coinDeal•id>>> = 1 AND <int_enigma•coinDeal•schema> = 1 AND <int_playerTradedOnce> = 1 AND <int_enigma•coinDeal•paid> = 1 AND <int_wantsCoinPiles> = 0 AND \"bal•<load_enigma•coinBalance•<par1>=none>\" = \"bal•0\" AND <int_enigma•magic•schema> != 1"
+  data: string, enigma•coinDeal•actor, <zdo>
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•coin44•finishCommit, <par1>, <zdo>
+    delay: 0.01
+- prefab: NpcTalk
+  type: poke, enigma•coinFollowup•recover
+  filters:
+  - isCoinTrader
+  - int, enigma•coinDeal•schema, 1
+  - int, coinTraderIsReady, 1
+  - string, enigma•coinDeal•actor, <zdo>
+  keys: enigma•coinBalance•<string_enigma•coinDeal•id> 0
+  condition: >-
+    '<string_enigma•coinDeal•id>' != '' AND '<load_enigma•coinFinalRecipeCMLXI•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=<string_coinTraderRewardDataName>>' != '' AND (('recipe•<load_enigma•coinFinalRecipeCMLXI•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>' != 'recipe•none' AND 'recipe•<load_enigma•coinFinalRecipeCMLXI•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>' != 'recipe•') OR (<int_enigma•coinDeal•paid> = 1 AND <int_playerTradedOnce> = 1 AND <int_wantsCoinPiles> = 0)) AND <addlong_0_<load_enigma•coinIssue•<string_enigma•coinDeal•id>>> = 0 AND <addlong_0_<load_enigma•coinRewardReceipt•<string_enigma•coinDeal•id>>> = 0 AND <addlong_0_<load_enigma•coinContractDone•<string_enigma•coinDeal•id>>> = 0 AND <int_enigma•coinFollowup•rewardObserved> = 0
+  poke:
+  - self: true
+    parameter: checkForCompletionCoinPileCountCoinTraders
+    delay: 0.01
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•magic•schema, 1
+- prefab: Player
+  type: poke, e6•coin•heldNotice
+  condition: >-
+    ('identity•<cid>' = 'identity•<par2>' AND 'identity•<long_playerID>' = 'identity•<par2>' AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>') AND (<owner> != 0 AND '<load_<cid>enigma•online•actor>' = '<zdo>' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<par2>' = 'cid•<cid>' AND 'cid•<cid>' = 'cid•<long_playerID>')
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.CoinTraderRecoveryContinuations.CointraderRewardNeedsRecoveryYourPaidOffer>
+
+# A name refresh replaces the native NPC but preserves its contract and payment ledger.
+# Bind the new actor immediately instead of waiting for player movement to recover it.
+- prefab: NpcTalk
+  type: poke, enigma•coinFollowup•renamed
+  filter: isCoinTrader
+  condition: "'contract•<par1>' != 'contract•' AND 'contract•<string_enigma•coinDeal•id>' = 'contract•<par1>' AND 'actor•<string_enigma•coinDeal•actor>' = 'actor•<par2>' AND 'actor•<zdo>' != 'actor•<par2>' AND <long_enigma•coinDeal•leaseUntil> <= <realtime> AND <addlong_0_<load_enigma•coinTraderLease•<par2>•until>> <= <realtime>"
+  exec: <save_enigma•coinFollowup•actor•<par1>_<zdo>>
+  data: string, enigma•coinDeal•actor, <zdo>
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•coinFollowup•nameHealth, <par1>, <par2>
+    delay: 0.2
+  - self: true
+    parameter: enigma•coinFollowup•recover
+    delay: 0.01
+  - prefab: treasure_pile
+    maxDistance: 6
+    maxHeight: 4
+    limit: 1
+    random: false
+    filters:
+    - long, enigma•coinPay•freshUntil, <realtime>;9223372036854775807
+    - int, enigma•transaction•state, 0
+    bannedFilters:
+    - int, notDepositable, 1
+    - int, bp4•schema, 4
+    - string, bp4•kind, piece
+    - int, bp143•schema, 143
+    - int, blockDepositAttempt, 1
+    parameter: enigma•coinPay•begin
+    delay: 0.02
+
+- prefab: NpcTalk
+  type: poke, enigma•coinFollowup•nameHealth
+  filter: isCoinTrader
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: '''<string_enigma•coinDeal•id>'' = ''<par1>'' AND ''<string_enigma•coinDeal•actor>'' = ''<zdo>'' AND ''<load_enigma•coinFollowup•actor•<par1>>'' = ''<zdo>'' AND ''<config_Enigma_mode>''
+    = ''Development'''
+  logFile: heatmap
+  log: COIN_TRADER_HEALTH|stage=after-name-refresh|contract=<par1>|oldActor=<par2>|actor=<zdo>|health=<float_health>|max=<float_max_health>|base=<float_Humanoid.m_health>|paid=<int_enigma•coinDeal•paid>|credited=<int_playerTradedOnce>|weak=<int_WeakenedCointrader>
+  fallback: true
+- prefab: NpcTalk
+  type: poke, enigma•coinFollowup•nameHealth
+  filter: isCoinTrader
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: '''<string_enigma•coinDeal•id>'' = ''<par1>'' AND ''<string_enigma•coinDeal•actor>'' = ''<zdo>'' AND ''<load_enigma•coinFollowup•actor•<par1>>'' = ''<zdo>'' AND (<int_playerTradedOnce>
+    = 1 OR <addlong_0_<load_enigma•coinBalance•<par1>=-1>> >= 0) AND (<int_playerTradedOnce> != 1 OR <int_enigma•coinDeal•paid> != 1 OR <int_WeakenedCointrader> = 1 OR <float_health=0> <
+    1000000000 OR <float_max_health=0> < 1000000000 OR <float_health=0> < <mul_<float_max_health=0>_0.99>)'
+  data: enigma•coinDeal•restorePaid
+  injectData: true
+  log:
+  - condition: '''<config_Enigma_mode>'' = ''Development'''
+    logFile: heatmap
+    log: COIN_TRADER_HEALTH|stage=after-name-refresh|contract=<par1>|oldActor=<par2>|actor=<zdo>|health=<float_health>|max=<float_max_health>|base=<float_Humanoid.m_health>|paid=<int_enigma•coinDeal•paid>|credited=<int_playerTradedOnce>|weak=<int_WeakenedCointrader>

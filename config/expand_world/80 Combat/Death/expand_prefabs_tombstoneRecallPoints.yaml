@@ -1,0 +1,3445 @@
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  globalKeys: allowspicers
+  types:
+  - create
+  - state, join
+  minY: 4000
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.TombstoneRecallPoints.LeaveTheDungeonBeforeLoggingOutTo>
+    delay: 5
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•recall•exteriorReady_0> <save_<cid>enigma•recall•deathReady_0>
+- prefab: Player
+  globalKeys: allowspicers
+  type: create
+  maxY: 1000
+  locations: Crypt2,Crypt3,Crypt4,Crypt4:BlackForest,SunkenCrypt4,MountainCave02,Mistlands_DvergrTownEntrance1,Mistlands_DvergrTownEntrance2,TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium,MorkBorg,MorkBorg:MountainHeights,TheDarkestHole,TheDarkestHole:Mountain,TheDarkestHole:BlackForest
+  locationDistance: 32
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.TombstoneRecallPoints.MoveAwayFromTheDungeonBeforeLogging>
+    delay: 5
+- prefab: Ghost_Void,BogWitchKvastur,Ghost
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•clear
+  filter: int, enigma•graveWarden•identity, 1
+  remove: true
+  triggerRules: false
+- prefab: Player_tombstone
+  globalKeys: allowspicers
+  type: create
+  poke:
+  - self: true
+    parameter: enigma•recall•captureDeath
+    delay: 0.25
+    repeat: 3
+    repeatInterval: 0.25
+  - self: true
+    parameter: enigma•graveWarden•routeFirst
+    delay: 4
+- prefab: Player_tombstone
+  type: destroy
+- prefab: Player_tombstone
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•routeFirst
+  condition: <long_owner> != 0
+  data: enigma•recall•routingPending
+  injectData: true
+  poke:
+  - self: true
+    parameter: findTombstoneRecallPosition
+    delay: 0.1
+  - self: true
+    parameter: enigma•recall•routeFailed
+    delay: 6
+  bannedFilters:
+  - int, enigma•recall•routingPending, 1
+  - int, enigma•magic•graveV2Lock, 1
+  - int, enigma•magic•graveV2Handled, 1
+- prefab: Player_tombstone
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•routeSelectedAnchor
+  filter: int, InUse, 0
+  condition: <long_owner> != 0 AND 'cid•<long_owner>' = 'cid•<par_2>'
+  data: enigma•recall•routingPending
+  injectData: true
+  poke:
+  - target: <par_1>
+    pars: findTombstoneApproachPosition, <zdo>, <long_owner>
+    delay: 0.1
+  - self: true
+    parameter: enigma•recall•routeFailed
+    delay: 6
+  bannedFilters:
+  - int, enigma•recall•routingPending, 1
+  - int, enigma•magic•graveV2Lock, 1
+  - int, enigma•magic•graveV2Handled, 1
+- prefab: Player_tombstone
+  globalKeys: allowspicers
+  type: poke, enigma•recall•routeRestricted
+  filter: int, enigma•recall•routingPending, 1
+  data: enigma•recall•routeRestrictedReceipt
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•recall•indexFailedExterior
+    delay: 0.05
+# Release only this failed route's lock if Spicers was turned off while it was queued.
+- prefab: Player_tombstone
+  bannedGlobalKeys: allowspicers
+  type: poke, enigma•recall•routeFailed
+  filter: int, enigma•recall•routingPending, 1
+  data: int, enigma•recall•routingPending, 0
+  injectData: true
+- prefab: Player_tombstone
+  globalKeys: allowspicers
+  type: poke, enigma•recall•routeFailed
+  filter: int, enigma•recall•routingPending, 1
+  data: enigma•recall•routeFailureReceipt
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•recall•queueDungeonWarning
+    delay: 0.1
+  - self: true
+    parameter: enigma•recall•indexFailedExterior
+    delay: 0.05
+- prefab: Skull1
+  globalKeys: allowspicers
+  condition: <int_isRecallGravePoint> = 1
+  type: poke, findTombstoneApproachPosition
+  poke:
+  - target: <par_1>
+    pars: enigma•graveWarden•prepareRecallMove, <pos>, <rot>, <x>, <z>, <y>, <zdo>, <par_1>|<zdo>, <long_enigma•recall•ownerCid>
+    delay: 0.1
+  filters:
+  - long, enigma•recall•ownerCid, <par_2>
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    filter: int, pocket•anchor, 1
+    maxDistance: 205
+    maxHeight: 200
+- prefab: Player_tombstone
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•prepareRecallMove
+  filter: int, InUse, 0
+  data: enigma•graveWarden•tagRecallMove
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•graveWarden•selectRecallMove, <par_1>, <par_2>, <par_3>, <par_4>, <par_5>, <par_6>, <par_7>, <par_8>, <addlong_1_<long_enigma•graveWarden•moveEpoch>>
+    delay: 0.1
+  - target: <par_6>
+    pars: enigma•graveWarden•watchRecallArrival, <par_7>, <par_8>, <addlong_1_<long_enigma•graveWarden•moveEpoch>>
+    delay: 1.4
+    repeat: 6
+    repeatInterval: 0.7
+  condition: <long_owner> != 0 AND 'cid•<long_owner>' = 'cid•<par_8>'
+  bannedFilters:
+  - int, enigma•magic•graveV2Lock, 1
+  - int, enigma•magic•graveV2Handled, 1
+- prefab: Skull1
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•watchRecallArrival
+  filter: int, isRecallGravePoint, 1
+  condition: <par3=0> <= 0 OR 'arrival•<par1>|<par2>|<par3>' != 'arrival•<string_ewp_enigma•graveWarden•verifiedArrival4844>'
+  poke:
+  - prefab: Player_tombstone
+    limit: 2
+    maxDistance: 8
+    maxHeight: 20
+    filters:
+    - int, enigma•graveWarden•movePending, 1
+    - long, owner, <par_2>
+    - int, InUse, 0
+    - string, enigma•graveWarden•recallToken, <par_1>
+    - string, enigma•graveWarden•anchorZdo, <zdo>
+    - long, enigma•graveWarden•moveEpoch, <enigma•graveWarden•arrivalEpoch4982•<gt_<par3=0>_0>>
+    pars: enigma•graveWarden•recallVerified, <par_1>, <zdo>, <par_2>, <par3=0>
+- prefab: Ghost_Void,BogWitchKvastur,Ghost
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•graveArrived
+  filters:
+  - int, enigma•graveWarden•identity, 1
+  - string, enigma•graveWarden•anchorZdo, <par_2>
+  condition: "'anchor•<par2>' != 'anchor•' AND 'anchor•<par2>' != 'anchor•0:0' AND 'anchor•<par2>' != 'anchor•none'"
+  bannedFilter: string, enigma•graveWarden•lastArrivalToken, <par_1>
+  data: enigma•graveWarden•arrivalReceipt
+  injectData: true
+  spawn:
+  - prefab: vfx_ShadowPerson_death
+    triggerRules: false
+- prefab: Player_tombstone
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•selectRecallMove
+  condition: <par9> > 0 AND <long_enigma•graveWarden•moveEpoch> = <par9> AND <long_owner> != 0 AND 'cid•<long_owner>' = 'cid•<par8>'
+  filters:
+  - int, enigma•graveWarden•movePending, 1
+  - string, enigma•graveWarden•anchorZdo, <par6>
+  - string, enigma•graveWarden•recallToken, <par7>
+  - int, InUse, 0
+  locations: Greydwarf_camp1
+  locationDistance: 24
+  maxY: 3999.99
+  commands:
+  - s            <enigmaText.TombstoneRecallPoints.TheGreydwarvesDumpSTombstoneOutsideTheir>
+  data: moveTombStoneDungeon
+  injectData: false
+  weight: 1e+30
+  bannedFilters:
+  - int, enigma•magic•graveV2Lock, 1
+  - int, enigma•magic•graveV2Handled, 1
+- prefab: Player_tombstone
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•selectRecallMove
+  condition: <par9> > 0 AND <long_enigma•graveWarden•moveEpoch> = <par9> AND <long_owner> != 0 AND 'cid•<long_owner>' = 'cid•<par8>'
+  filters:
+  - int, enigma•graveWarden•movePending, 1
+  - string, enigma•graveWarden•anchorZdo, <par6>
+  - string, enigma•graveWarden•recallToken, <par7>
+  - int, InUse, 0
+  maxY: 3999.99
+  fallback: true
+  data: moveTombStoneDungeon
+  injectData: false
+  bannedFilters:
+  - int, enigma•magic•graveV2Lock, 1
+  - int, enigma•magic•graveV2Handled, 1
+- prefab: Player_tombstone
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•selectRecallMove
+  condition: <par9> > 0 AND <long_enigma•graveWarden•moveEpoch> = <par9> AND <long_owner> != 0 AND 'cid•<long_owner>' = 'cid•<par8>'
+  filters:
+  - int, enigma•graveWarden•movePending, 1
+  - string, enigma•graveWarden•anchorZdo, <par6>
+  - string, enigma•graveWarden•recallToken, <par7>
+  - int, InUse, 0
+  maxY: 3999.99
+  locations: TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium,MorkBorg,MorkBorg:MountainHeights,TheDarkestHole,TheDarkestHole:Mountain,TheDarkestHole:BlackForest
+  locationDistance: 70
+  commands:
+  - s            <enigmaText.TombstoneRecallPoints.TheTombstoneOfWasMovedAwayFrom>
+  data: moveTombStoneDungeon
+  injectData: false
+  weight: 1e+30
+  bannedFilters:
+  - int, enigma•magic•graveV2Lock, 1
+  - int, enigma•magic•graveV2Handled, 1
+- prefab: Player_tombstone
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•selectRecallMove
+  condition: <par9> > 0 AND <long_enigma•graveWarden•moveEpoch> = <par9> AND <long_owner> != 0 AND 'cid•<long_owner>' = 'cid•<par8>'
+  filters:
+  - int, enigma•graveWarden•movePending, 1
+  - string, enigma•graveWarden•anchorZdo, <par6>
+  - string, enigma•graveWarden•recallToken, <par7>
+  - int, InUse, 0
+  locations: CharredFortress,CharredFortress:Plains,CharredFortress:Mountains
+  locationDistance: 34
+  maxY: 3999.99
+  commands:
+  - s            <enigmaText.TombstoneRecallPoints.TheCharredDumpSTombstoneOutsideThe>
+  data: moveTombStoneDungeon
+  injectData: false
+  weight: 1e+30
+  bannedFilters:
+  - int, enigma•magic•graveV2Lock, 1
+  - int, enigma•magic•graveV2Handled, 1
+- prefab: Player_tombstone
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•selectRecallMove
+  condition: <par9> > 0 AND <long_enigma•graveWarden•moveEpoch> = <par9> AND <long_owner> != 0 AND 'cid•<long_owner>' = 'cid•<par8>'
+  filters:
+  - int, enigma•graveWarden•movePending, 1
+  - string, enigma•graveWarden•anchorZdo, <par6>
+  - string, enigma•graveWarden•recallToken, <par7>
+  - int, InUse, 0
+  locations: WoodVillage1,WoodVillage1:StartTemple,WoodVillage1:BlackForest,WoodVillage1:Swamp,WoodVillage1:HutSwamp
+  locationDistance: 34
+  maxY: 3999.99
+  commands:
+  - s            <enigmaText.TombstoneRecallPoints.TheDraugrDumpSTombstoneOutsideTheir>
+  data: moveTombStoneDungeon
+  injectData: false
+  weight: 1e+30
+  bannedFilters:
+  - int, enigma•magic•graveV2Lock, 1
+  - int, enigma•magic•graveV2Handled, 1
+- prefab: Player_tombstone
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•selectRecallMove
+  condition: <par9> > 0 AND <long_enigma•graveWarden•moveEpoch> = <par9> AND <long_owner> != 0 AND 'cid•<long_owner>' = 'cid•<par8>'
+  filters:
+  - int, enigma•graveWarden•movePending, 1
+  - string, enigma•graveWarden•anchorZdo, <par6>
+  - string, enigma•graveWarden•recallToken, <par7>
+  - int, InUse, 0
+  locations: GoblinCamp2,GoblinCamp2:BlackForest,GoblinCamp2_1,GoblinCamp2_1:BlackForest,NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+  locationDistance: 34
+  maxY: 3999.99
+  commands:
+  - s            <enigmaText.TombstoneRecallPoints.TheGoblinDumpSTombstoneOutsideTheir>
+  data: moveTombStoneDungeon
+  injectData: false
+  weight: 1e+30
+  bannedFilters:
+  - int, enigma•magic•graveV2Lock, 1
+  - int, enigma•magic•graveV2Handled, 1
+- prefab: Player_tombstone
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•selectRecallMove
+  condition: <par9> > 0 AND <long_enigma•graveWarden•moveEpoch> = <par9> AND <long_owner> != 0 AND 'cid•<long_owner>' = 'cid•<par8>'
+  filters:
+  - int, enigma•graveWarden•movePending, 1
+  - string, enigma•graveWarden•anchorZdo, <par6>
+  - string, enigma•graveWarden•recallToken, <par7>
+  - int, InUse, 0
+  minY: 4000
+  commands:
+  - s            <enigmaText.TombstoneRecallPoints.TheTombstoneOfWasMovedToA>
+  data: moveTombStoneDungeon
+  injectData: false
+  bannedFilters:
+  - int, enigma•magic•graveV2Lock, 1
+  - int, enigma•magic•graveV2Handled, 1
+- prefab: Player_tombstone
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•selectRecallMove
+  condition: <par9> > 0 AND <long_enigma•graveWarden•moveEpoch> = <par9> AND <long_owner> != 0 AND 'cid•<long_owner>' = 'cid•<par8>'
+  filters:
+  - int, enigma•graveWarden•movePending, 1
+  - string, enigma•graveWarden•anchorZdo, <par6>
+  - string, enigma•graveWarden•recallToken, <par7>
+  - int, InUse, 0
+  maxY: 3999.99
+  locations: Crypt2,Crypt3,Crypt4,Crypt4:BlackForest,SunkenCrypt4,MountainCave02,Mistlands_DvergrTownEntrance1,Mistlands_DvergrTownEntrance2
+  locationDistance: 42
+  commands:
+  - s            <enigmaText.TombstoneRecallPoints.TheTombstoneOfWasMovedAwayFrom.2>
+  data: moveTombStoneDungeon
+  injectData: false
+  weight: 1e+30
+  bannedFilters:
+  - int, enigma•magic•graveV2Lock, 1
+  - int, enigma•magic•graveV2Handled, 1
+- prefab: Player
+  globalKeys: allowspicers
+  type: poke, resetTimerDungeonWarning
+  data: int, ewp_dungeonWarning, 0
+  injectData: true
+- prefab: Player
+  globalKeys: allowspicers
+  condition: (<long_playerID> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>') AND (<addlong_0_<load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0>> = 0)
+  maxY: 3000
+  separate: true
+  type: state, step
+  locations: Crypt2,Crypt3,Crypt4,Crypt4:BlackForest,TrollCave02,SunkenCrypt4,Hildir_crypt,Hildir_cave,MountainCave02,MorgenHole1,MorgenHole2,MorgenHole3,MorgenHole1:Extras,MorgenHole2:Extras,MorgenHole3:Extras,PlaceofMystery3,PlaceofMystery3:Extras,PlaceofMystery3:ExtrasSwamp,PlaceofMystery3:ExtrasBlackForest,PlaceofMystery3:ExtrasMistlands,TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium,MorkBorg,TheDarkestHole,TheDarkestHole:Mountain,TheDarkestHole:BlackForest,MorkBorg:MountainHeights,Mistlands_DvergrTownEntrance1,Mistlands_DvergrTownEntrance2,CharredTowerRuins1_dvergr,StoneHenge1,StoneHenge2,StoneHenge3,StoneHenge4,StoneHenge5,StoneHenge6,PlaceofMystery2,PlaceofMystery1,StoneTower3,StoneTower1,Ruin3,Mistlands_Excavation1,Mistlands_Excavation2,Mistlands_Excavation3,Mistlands_Lighthouse1_new,Mistlands_GuardTower1_new,Mistlands_GuardTower2_new,Mistlands_GuardTower3_new,Greydwarf_camp1,Grave1,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2:ExtrasSwamp,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery1:ExtrasMistlands,PlaceofMystery2:ExtrasMistlands,Mistlands_GuardTower2_new:Extras,Mistlands_GuardTower1_new:Extras,Mistlands_GuardTower3_new:Extras,Mistlands_Lighthouse1_new:Extras,Mistlands_Lighthouse1_new:DeepNorth,Mistlands_GuardTower1_new:DeepNorth,Ruin3:Extras,StoneTower1:Extras,StoneTower3:Extras,WoodVillage1,WoodVillage1:StartTemple,WoodVillage1:BlackForest,WoodVillage1:Swamp,WoodVillage1:HutSwamp,WoodVillage2,WoodVillage2:MixedBlackForest,WoodVillage2:BlackForest,WoodVillage2:Swamp,WoodVillage2:HutSwamp,GoblinCamp2,GoblinCamp2_1,GoblinCamp2_1:BlackForest,CharredFortress,CharredFortress:Mountains,CharredFortress:Plains,TarPit1,TarPit2,TarPit3,TarPit1_1,TarPit2_1,TarPit3_1,GoblinCamp2:BlackForest,Hildir_plainsfortress,OceanCharredFortress,NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+  locationDistance: 70
+  poke:
+  - self: true
+    pars: enigma•recall•approach2625
+- prefab: Player
+  type: poke, enigma•recall•approach2625
+  locations: Crypt2,Crypt3,Crypt4,Crypt4:BlackForest,TrollCave02,SunkenCrypt4,Hildir_crypt,Hildir_cave,MountainCave02,MorgenHole1,MorgenHole2,MorgenHole3,MorgenHole1:Extras,MorgenHole2:Extras,MorgenHole3:Extras,PlaceofMystery3,PlaceofMystery3:Extras,PlaceofMystery3:ExtrasSwamp,PlaceofMystery3:ExtrasBlackForest,PlaceofMystery3:ExtrasMistlands
+  locationDistance: 30
+  minY: 28
+  separate: true
+  poke:
+  - self: true
+    pars: enigma•recall•approachShipCheckDungeon
+- prefab: Player
+  type: poke, enigma•recall•approachShipCheckDungeon
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Raft,Karve
+    maxDistance: 5
+    maxHeight: 15
+  - prefab: VikingShip
+    maxDistance: 8
+    maxHeight: 15
+  - prefab: VikingShip_Ashlands
+    maxDistance: 12
+    maxHeight: 15
+  poke:
+  - prefab: LocationProxy
+    filter: hash, locationreference, Crypt2,Crypt3,Crypt4,Crypt4:BlackForest,TrollCave02,SunkenCrypt4,Hildir_crypt,Hildir_cave,MountainCave02,MorgenHole1,MorgenHole2,MorgenHole3,MorgenHole1:Extras,MorgenHole2:Extras,MorgenHole3:Extras,PlaceofMystery3,PlaceofMystery3:Extras,PlaceofMystery3:ExtrasSwamp,PlaceofMystery3:ExtrasBlackForest,PlaceofMystery3:ExtrasMistlands
+    maxDistance: 30
+    maxHeight: 6000
+    limit: 1
+    pars: createDungeonApproachPoint, <zdo>, <cid>
+- prefab: LocationProxy
+  globalKeys: allowspicers
+  type: poke, createDungeonApproachPoint
+  bannedObjects:
+  - prefab: Skull1
+    maxDistance: 2
+    maxHeight: 6000
+    filters:
+    - int, blocksDungeonApproachWarning, 1
+    - long, enigma•recall•ownerCid, <par_2>
+  spawn:
+  - prefab: Skull1
+    data: dungeonApproachCenterBlockerPersistant
+    pos: 0,0,-100
+  poke:
+  - prefab: Skull1
+    offset: 0,0,-100
+    maxDistance: 0.25
+    maxHeight: 0.25
+    filters:
+    - int, blocksDungeonApproachWarning, 1
+    - long, enigma•recall•ownerCid, <par_2>
+    parameter: enigma•recallSweep•register
+  - target: <par1>
+    parameter: createApproachRecallPoint
+  condition: <addlong_0_<load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0>> = 0
+- prefab: Player
+  type: poke, enigma•recall•approach2625
+  locations: TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium,MorkBorg,TheDarkestHole,TheDarkestHole:Mountain,TheDarkestHole:BlackForest,MorkBorg:MountainHeights
+  locationDistance: 60
+  separate: true
+  poke:
+  - self: true
+    parameter: enigma•recall•approachShipCheckDeepGround
+
+- prefab: Player
+  type: poke, enigma•recall•approachShipCheckDeepGround
+  bannedObjects:
+  - prefab: Raft,Karve,VikingShip,VikingShip_Ashlands
+    maxDistance: 12
+    maxHeight: 15
+  poke:
+  - prefab: LocationProxy
+    filter: hash, locationreference, TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium,MorkBorg,TheDarkestHole,TheDarkestHole:Mountain,TheDarkestHole:BlackForest,MorkBorg:MountainHeights
+    maxDistance: 60
+    maxHeight: 6000
+    limit: 1
+    pars: createGroundApproachPoint, <zdo>, <cid>
+- prefab: Player
+  type: poke, enigma•recall•approach2625
+  locations: Mistlands_DvergrTownEntrance1,Mistlands_DvergrTownEntrance2,CharredTowerRuins1_dvergr,StoneHenge1,StoneHenge2,StoneHenge3,StoneHenge4,StoneHenge5,StoneHenge6,PlaceofMystery2,PlaceofMystery1,StoneTower3,StoneTower1,Ruin3,Mistlands_Excavation1,Mistlands_Excavation2,Mistlands_Excavation3,Mistlands_Lighthouse1_new,Mistlands_GuardTower1_new,Mistlands_GuardTower2_new,Mistlands_GuardTower3_new,Greydwarf_camp1,Grave1,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2:ExtrasSwamp,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery1:ExtrasMistlands,PlaceofMystery2:ExtrasMistlands,Mistlands_GuardTower2_new:Extras,Mistlands_GuardTower1_new:Extras,Mistlands_GuardTower3_new:Extras,Mistlands_Lighthouse1_new:Extras,Mistlands_Lighthouse1_new:DeepNorth,Mistlands_GuardTower1_new:DeepNorth,Ruin3:Extras,StoneTower1:Extras,StoneTower3:Extras
+  locationDistance: 35
+  separate: true
+  poke:
+  - self: true
+    parameter: enigma•recall•approachShipCheckGround
+- prefab: Player
+  type: poke, enigma•recall•approachShipCheckGround
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Raft,Karve
+    maxDistance: 5
+    maxHeight: 15
+  - prefab: VikingShip
+    maxDistance: 8
+    maxHeight: 15
+  - prefab: VikingShip_Ashlands
+    maxDistance: 12
+    maxHeight: 15
+  poke:
+  - prefab: LocationProxy
+    filter: hash, locationreference, Mistlands_DvergrTownEntrance1,Mistlands_DvergrTownEntrance2,CharredTowerRuins1_dvergr,StoneHenge1,StoneHenge2,StoneHenge3,StoneHenge4,StoneHenge5,StoneHenge6,PlaceofMystery2,PlaceofMystery1,StoneTower3,StoneTower1,Ruin3,Mistlands_Excavation1,Mistlands_Excavation2,Mistlands_Excavation3,Mistlands_Lighthouse1_new,Mistlands_GuardTower1_new,Mistlands_GuardTower2_new,Mistlands_GuardTower3_new,Greydwarf_camp1,Grave1,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2:ExtrasSwamp,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery1:ExtrasMistlands,PlaceofMystery2:ExtrasMistlands,Mistlands_GuardTower2_new:Extras,Mistlands_GuardTower1_new:Extras,Mistlands_GuardTower3_new:Extras,Mistlands_Lighthouse1_new:Extras,Mistlands_Lighthouse1_new:DeepNorth,Mistlands_GuardTower1_new:DeepNorth,Ruin3:Extras,StoneTower1:Extras,StoneTower3:Extras
+    maxDistance: 35
+    maxHeight: 6000
+    limit: 1
+    pars: createGroundApproachPoint, <zdo>, <cid>
+- prefab: LocationProxy
+  globalKeys: allowspicers
+  type: poke, createGroundApproachPoint
+  bannedObjects:
+  - prefab: Skull1
+    maxDistance: 2
+    maxHeight: 6000
+    filters:
+    - int, blocksGroundApproachWarning, 1
+    - long, enigma•recall•ownerCid, <par_2>
+  spawn:
+  - prefab: Skull1
+    data: groundApproachCenterBlockerPersistant
+    pos: 0,0,-100
+  poke:
+  - prefab: Skull1
+    offset: 0,0,-100
+    maxDistance: 0.25
+    maxHeight: 0.25
+    filters:
+    - int, blocksGroundApproachWarning, 1
+    - long, enigma•recall•ownerCid, <par_2>
+    parameter: enigma•recallSweep•register
+  - target: <par1>
+    parameter: createApproachRecallPoint
+  condition: <addlong_0_<load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0>> = 0
+- prefab: Player
+  type: poke, enigma•recall•approach2625
+  locations: WoodVillage1,WoodVillage1:StartTemple,WoodVillage1:BlackForest,WoodVillage1:Swamp,WoodVillage1:HutSwamp,WoodVillage2,WoodVillage2:MixedBlackForest,WoodVillage2:BlackForest,WoodVillage2:Swamp,WoodVillage2:HutSwamp,GoblinCamp2,GoblinCamp2_1,GoblinCamp2_1:BlackForest,CharredFortress,CharredFortress:Mountains,CharredFortress:Plains,TarPit1,TarPit2,TarPit3,TarPit1_1,TarPit2_1,TarPit3_1,GoblinCamp2:BlackForest,Hildir_plainsfortress,OceanCharredFortress,NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+  locationDistance: 70
+  separate: true
+  poke:
+  - self: true
+    pars: enigma•recall•approachShipCheckLarge
+  bannedLocations: StartTemple:Red,StartTemple:Main,StartTemple
+  bannedLocationDistance: 100
+
+- prefab: Player
+  type: poke, enigma•recall•approachShipCheckLarge
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Raft,Karve
+    maxDistance: 5
+    maxHeight: 15
+  - prefab: VikingShip
+    maxDistance: 8
+    maxHeight: 15
+  - prefab: VikingShip_Ashlands
+    maxDistance: 12
+    maxHeight: 15
+  poke:
+  - prefab: LocationProxy
+    filter: hash, locationreference, WoodVillage1,WoodVillage1:StartTemple,WoodVillage1:BlackForest,WoodVillage1:Swamp,WoodVillage1:HutSwamp,WoodVillage2,WoodVillage2:MixedBlackForest,WoodVillage2:BlackForest,WoodVillage2:Swamp,WoodVillage2:HutSwamp,GoblinCamp2,GoblinCamp2_1,GoblinCamp2_1:BlackForest,CharredFortress,CharredFortress:Mountains,CharredFortress:Plains,TarPit1,TarPit2,TarPit3,TarPit1_1,TarPit2_1,TarPit3_1,GoblinCamp2:BlackForest,Hildir_plainsfortress,OceanCharredFortress,NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+    maxDistance: 70
+    maxHeight: 6000
+    limit: 1
+    pars: createLargeApproachPoint, <zdo>, <cid>
+
+- prefab: LocationProxy
+  globalKeys: allowspicers
+  type: poke, createLargeApproachPoint
+  bannedObjects:
+  - prefab: Skull1
+    maxDistance: 2
+    maxHeight: 6000
+    filters:
+    - int, blocksLargeApproachWarning, 1
+    - long, enigma•recall•ownerCid, <par_2>
+  spawn:
+  - prefab: Skull1
+    data: largeApproachCenterBlockerPersistant
+    pos: 0,0,-100
+  poke:
+  - prefab: Skull1
+    offset: 0,0,-100
+    maxDistance: 0.25
+    maxHeight: 0.25
+    filters:
+    - int, blocksLargeApproachWarning, 1
+    - long, enigma•recall•ownerCid, <par_2>
+    parameter: enigma•recallSweep•register
+  - target: <par1>
+    parameter: createApproachRecallPoint
+  condition: <addlong_0_<load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0>> = 0
+- prefab: Player
+  globalKeys: allowspicers
+  type: poke, createApproachRecallPoint
+  exec: <save_<cid>enigma•secret•recallPointReady_1>
+  poke:
+  - prefab: Skull1
+    limit: 1
+    maxDistance: 35
+    maxHeight: 30
+    filters:
+    - int, isRecallGravePoint, 1
+    - long, enigma•recall•ownerCid, <cid>
+    parameter: enigma•graveWarden•ensure
+  - self: true
+    parameter: warnPlayerMarkRespawnPoint
+    delay: 0.5
+  - self: <eq_<pokecount_1=0>_0>
+    parameter: enigma•recall•createApproachPointIfMissing
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND (<addlong_0_<load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0>> = 0)'
+- prefab: Player
+  globalKeys: allowspicers
+  type: poke, enigma•recall•createApproachPointIfMissing
+  spawn:
+  - prefab: Skull1
+    data: approachRecallPointPersistant
+    delay: 0
+    triggerRules: true
+    pos: 0,0,-1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND (<addlong_0_<load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0>> = 0)'
+- prefab: Player
+  globalKeys: allowspicers
+  condition: <int_ewp_harbourWarning> = 0
+  types:
+  - state, join
+  - state, resetcloth
+  locations: Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:DeepNorth,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:BankSettlement346,Mistlands_Harbour1:Meadows
+  locationDistance: 20
+  maxY: 3000
+  data: int, ewp_harbourWarning, 1
+  injectData: true
+  poke:
+  - self: true
+    parameter: warnPlayerMarkRespawnPoint
+  - self: true
+    parameter: resetTimerHarbourWarning
+    delay: 300
+- prefab: Player
+  globalKeys: allowspicers
+  type: poke, resetTimerHarbourWarning
+  data: int, ewp_harbourWarning, 0
+  injectData: true
+- prefab: Player
+  globalKeys: allowspicers
+  type: poke, warnPlayerMarkRespawnPoint
+  locations: WoodVillage1,WoodVillage1:StartTemple,WoodVillage1:BlackForest,WoodVillage1:Swamp,WoodVillage1:HutSwamp
+  locationDistance: 70
+  poke:
+  - self: true
+    parameter: enigma•villageWarning5339 <enigmaVillageWarning5241>
+    delay: 4
+- prefab: Player
+  globalKeys: allowspicers
+  type: poke, warnPlayerMarkRespawnPoint
+  locations: Mistlands_Harbour1,Mistlands_Harbour1:BankSettlement346,Mistlands_Harbour1:Meadows
+  locationDistance: 20
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.TombstoneRecallPoints.YouAreNearATradingHarbor>
+- prefab: Player
+  condition: ('<trim_<par>>' = 'showrecall')
+  globalKeys: allowspicers
+  type: say, showrecall
+  poke:
+  - self: true
+    parameter: enigma•recall•locateCueMCLXXX
+- prefab: Skull1
+  globalKeys: allowspicers
+  type: poke, lightUpRecallPoint
+  filter: int, isRecallGravePoint, 1
+  condition: ('<par1>' != '' AND '<par2>' != '' AND '<par2>' != '0' AND 'cid•<long_enigma•recall•ownerCid>' = 'cid•<par2>')
+  spawn:
+  - prefab: fx_Fader_CorpseExplosion
+  - prefab: fx_Fader_CorpseExplosion
+    delay: 3
+  - prefab: fx_Fader_CorpseExplosion
+    delay: 6
+  - prefab: fx_Fader_CorpseExplosion
+    delay: 9
+  poke:
+  - target: <par1>
+    pars: enigma•recall•marked2264, <par2>
+  - target: <par1>
+    pars: enigma•recall•showPointLabel, <par2>, <x>, <z>, <add_1_<y>>
+    delay: 4.6
+  - target: <par1>
+    pars: enigma•recall•showPointLabel, <par2>, <x>, <z>, <add_1_<y>>
+    delay: 5.933333
+  - target: <par1>
+    pars: enigma•recall•showPointLabel, <par2>, <x>, <z>, <add_1_<y>>
+    delay: 7.266667
+  - prefab: Ghost_Void,BogWitchKvastur,Ghost
+    limit: 1
+    maxDistance: 8
+    maxHeight: 20
+    filters:
+    - int, enigma•graveWarden•identity, 1
+    - string, enigma•graveWarden•anchorZdo, <zdo>
+    parameter: enigma•graveWarden•speakRecall
+# Resolve the recipient from the caller's current Player, not the skull's peer.
+- prefab: Player
+  globalKeys: allowspicers
+  type: poke, enigma•recall•marked2264
+  condition: ('<par1>' != '' AND '<par1>' != '0' AND <owner> != 0 AND 'cid•<long_playerID>' = 'cid•<par1>' AND 'cid•<cid>'
+    = 'cid•<par1>' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')))
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, Center
+    2: string, <color=white>Recall point marked.</color><enigma•commandHud•upper>
+    3: int, 0
+- prefab: Player
+  globalKeys: allowspicers
+  type: poke, enigma•recall•showPointLabel
+  condition: ('<par1>' != '' AND '<par1>' != '0' AND <owner> != 0 AND 'cid•<long_playerID>' = 'cid•<par1>' AND 'cid•<cid>' = 'cid•<par1>' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')))
+  clientRpc:
+  - name: RPC_DamageText
+    target: owner
+    packaged: true
+    1: enum_damagetext, 0
+    2: vec, <par2>,<par3>,<par4>
+    3: string, <enigmaText.TombstoneRecallPoints.RecallPoint.2>
+    4: bool, false
+- prefab: Player
+  globalKeys: allowspicers
+  type: poke, enigma•recall•locateCueMCLXXX
+  poke:
+  - prefab: Skull1
+    limit: 1
+    maxDistance: 120
+    maxHeight: 120
+    filters:
+    - int, isRecallGravePoint, 1
+    - long, enigma•recall•ownerCid, <cid>
+    pars: lightUpRecallPoint, <zdo>, <cid>
+    delay: 1
+  - self: <eq_<pokecount_1=0>_0>
+    parameter: noRecallPointHereMessage
+    delay: 1
+- prefab: Player
+  globalKeys: allowspicers
+  type: poke, noRecallPointHereMessage
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, No recall point nearby.
+    '3': int, 0
+- prefab: Skull1
+  globalKeys: allowspicers
+  type: create
+  filter: int, isRecallGravePoint, 1
+  spawn:
+  - prefab: vfx_ShadowPerson_death
+    pos: 2,0,0
+    delay: 0.2
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: enigma•graveWarden•ensure
+    delay: 0.2
+    repeat: 3
+    repeatInterval: 0.5
+- prefab: Skull1
+  globalKeys: allowspicers
+  condition: <int_isRecallGravePoint> = 1
+  types:
+  - create
+  - poke, enigma•graveWarden•ensure
+  locations: Crypt2,Crypt3,Crypt4,Crypt4:BlackForest
+  locationDistance: 80
+  data: string, enigma•recall•locationName, <enigmaText.Location.BurialChamber>
+  injectData: true
+- prefab: Skull1
+  globalKeys: allowspicers
+  condition: <int_isRecallGravePoint> = 1
+  types:
+  - create
+  - poke, enigma•graveWarden•ensure
+  locations: TrollCave02
+  locationDistance: 80
+  data: string, enigma•recall•locationName, <enigmaText.Location.TrollCave>
+  injectData: true
+- prefab: Skull1
+  globalKeys: allowspicers
+  condition: <int_isRecallGravePoint> = 1
+  types:
+  - create
+  - poke, enigma•graveWarden•ensure
+  locations: SunkenCrypt4
+  locationDistance: 80
+  data: string, enigma•recall•locationName, <enigmaText.Location.SunkenCrypt>
+  injectData: true
+- prefab: Skull1
+  globalKeys: allowspicers
+  condition: <int_isRecallGravePoint> = 1
+  types:
+  - create
+  - poke, enigma•graveWarden•ensure
+  locations: Hildir_crypt
+  locationDistance: 80
+  data: string, enigma•recall•locationName, <enigmaText.Location.SmoulderingTomb>
+  injectData: true
+- prefab: Skull1
+  globalKeys: allowspicers
+  condition: <int_isRecallGravePoint> = 1
+  types:
+  - create
+  - poke, enigma•graveWarden•ensure
+  locations: Hildir_cave,MountainCave02
+  locationDistance: 80
+  data: string, enigma•recall•locationName, <enigmaText.Location.FrostCave>
+  injectData: true
+- prefab: Skull1
+  globalKeys: allowspicers
+  condition: <int_isRecallGravePoint> = 1
+  types:
+  - create
+  - poke, enigma•graveWarden•ensure
+  locations: MorgenHole1,MorgenHole2,MorgenHole3,MorgenHole1:Extras,MorgenHole2:Extras,MorgenHole3:Extras
+  locationDistance: 100
+  data: string, enigma•recall•locationName, <enigmaText.Location.MorgenHole>
+  injectData: true
+- prefab: Skull1
+  globalKeys: allowspicers
+  condition: <int_isRecallGravePoint> = 1
+  types:
+  - create
+  - poke, enigma•graveWarden•ensure
+  locations: PlaceofMystery1,PlaceofMystery2,PlaceofMystery3,PlaceofMystery3:Extras,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery1:ExtrasMistlands,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery2:ExtrasMistlands,PlaceofMystery2:ExtrasSwamp,PlaceofMystery3:ExtrasBlackForest,PlaceofMystery3:ExtrasMistlands,PlaceofMystery3:ExtrasSwamp
+  locationDistance: 100
+  data: string, enigma•recall•locationName, <enigmaText.Location.PlaceOfMystery>
+  injectData: true
+- prefab: Skull1
+  globalKeys: allowspicers
+  condition: <int_isRecallGravePoint> = 1
+  types:
+  - create
+  - poke, enigma•graveWarden•ensure
+  locations: TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 120
+  data: string, enigma•recall•locationName, <enigmaText.Location.TheHole>
+  injectData: true
+- prefab: Skull1
+  globalKeys: allowspicers
+  condition: <int_isRecallGravePoint> = 1
+  types:
+  - create
+  - poke, enigma•graveWarden•ensure
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 120
+  data: string, enigma•recall•locationName, <enigmaText.Location.MorkBorg>
+  injectData: true
+- prefab: Skull1
+  globalKeys: allowspicers
+  condition: <int_isRecallGravePoint> = 1
+  types:
+  - create
+  - poke, enigma•graveWarden•ensure
+  locations: TheDarkestHole,TheDarkestHole:Mountain,TheDarkestHole:BlackForest
+  locationDistance: 120
+  data: string, enigma•recall•locationName, <enigmaText.Location.TheDarkestHole>
+  injectData: true
+- prefab: Skull1
+  globalKeys: allowspicers
+  condition: <int_isRecallGravePoint> = 1
+  types:
+  - create
+  - poke, enigma•graveWarden•ensure
+  locations: Mistlands_DvergrTownEntrance1,Mistlands_DvergrTownEntrance2
+  locationDistance: 80
+  data: string, enigma•recall•locationName, <enigmaText.Location.DvergrTown>
+  injectData: true
+- prefab: Skull1
+  globalKeys: allowspicers
+  condition: <int_isRecallGravePoint> = 1
+  types:
+  - create
+  - poke, enigma•graveWarden•ensure
+  locations: CharredTowerRuins1_dvergr
+  locationDistance: 80
+  data: string, enigma•recall•locationName, <enigmaText.Location.CharredTowerRuins>
+  injectData: true
+- prefab: Skull1
+  globalKeys: allowspicers
+  condition: <int_isRecallGravePoint> = 1
+  types:
+  - create
+  - poke, enigma•graveWarden•ensure
+  locations: StoneHenge1,StoneHenge2,StoneHenge3,StoneHenge4,StoneHenge5,StoneHenge6
+  locationDistance: 90
+  data: string, enigma•recall•locationName, <enigmaText.Location.StoneHenge>
+  injectData: true
+- prefab: Skull1
+  globalKeys: allowspicers
+  condition: <int_isRecallGravePoint> = 1
+  types:
+  - create
+  - poke, enigma•graveWarden•ensure
+  locations: StoneTower1,StoneTower3,StoneTower1:Extras,StoneTower3:Extras
+  locationDistance: 80
+  data: string, enigma•recall•locationName, <enigmaText.Location.StoneTower>
+  injectData: true
+- prefab: Skull1
+  globalKeys: allowspicers
+  condition: <int_isRecallGravePoint> = 1
+  types:
+  - create
+  - poke, enigma•graveWarden•ensure
+  locations: Ruin3
+  locationDistance: 80
+  data: string, enigma•recall•locationName, <enigmaText.Location.Ruins>
+  injectData: true
+- prefab: Skull1
+  globalKeys: allowspicers
+  condition: <int_isRecallGravePoint> = 1
+  types:
+  - create
+  - poke, enigma•graveWarden•ensure
+  locations: Mistlands_Excavation1,Mistlands_Excavation2,Mistlands_Excavation3
+  locationDistance: 80
+  data: string, enigma•recall•locationName, <enigmaText.Location.DvergrExcavation>
+  injectData: true
+- prefab: Skull1
+  globalKeys: allowspicers
+  condition: <int_isRecallGravePoint> = 1
+  types:
+  - create
+  - poke, enigma•graveWarden•ensure
+  locations: Mistlands_Lighthouse1_new
+  locationDistance: 80
+  data: string, enigma•recall•locationName, <enigmaText.Location.DvergrLighthouse>
+  injectData: true
+- prefab: Skull1
+  globalKeys: allowspicers
+  condition: <int_isRecallGravePoint> = 1
+  types:
+  - create
+  - poke, enigma•graveWarden•ensure
+  locations: Mistlands_GuardTower1_new,Mistlands_GuardTower2_new,Mistlands_GuardTower3_new
+  locationDistance: 80
+  data: string, enigma•recall•locationName, <enigmaText.Location.DvergrGuardTower>
+  injectData: true
+- prefab: Skull1
+  globalKeys: allowspicers
+  condition: <int_isRecallGravePoint> = 1
+  types:
+  - create
+  - poke, enigma•graveWarden•ensure
+  locations: Greydwarf_camp1
+  locationDistance: 80
+  data: string, enigma•recall•locationName, <enigmaText.Location.GreydwarfCamp>
+  injectData: true
+- prefab: Skull1
+  globalKeys: allowspicers
+  condition: <int_isRecallGravePoint> = 1
+  types:
+  - create
+  - poke, enigma•graveWarden•ensure
+  locations: Grave1
+  locationDistance: 80
+  data: string, enigma•recall•locationName, <enigmaText.Location.AncientGrave>
+  injectData: true
+- prefab: Skull1
+  globalKeys: allowspicers
+  condition: <int_isRecallGravePoint> = 1
+  types:
+  - create
+  - poke, enigma•graveWarden•ensure
+  locations: WoodVillage1,WoodVillage1:StartTemple,WoodVillage1:BlackForest,WoodVillage1:Swamp,WoodVillage1:HutSwamp,WoodVillage2,WoodVillage2:MixedBlackForest,WoodVillage2:BlackForest,WoodVillage2:Swamp,WoodVillage2:HutSwamp
+  locationDistance: 110
+  data: string, enigma•recall•locationName, <enigmaText.Location.DraugrVillage>
+  injectData: true
+- prefab: Skull1
+  globalKeys: allowspicers
+  condition: <int_isRecallGravePoint> = 1
+  types:
+  - create
+  - poke, enigma•graveWarden•ensure
+  locations: GoblinCamp2,GoblinCamp2:BlackForest,GoblinCamp2_1,GoblinCamp2_1:BlackForest,NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+  locationDistance: 110
+  data: string, enigma•recall•locationName, <enigmaText.Location.FulingCamp>
+  injectData: true
+- prefab: Skull1
+  globalKeys: allowspicers
+  condition: <int_isRecallGravePoint> = 1
+  types:
+  - create
+  - poke, enigma•graveWarden•ensure
+  locations: CharredFortress,CharredFortress:Plains,CharredFortress:Mountains
+  locationDistance: 110
+  data: string, enigma•recall•locationName, <enigmaText.Location.CharredFortress>
+  injectData: true
+- prefab: Skull1
+  globalKeys: allowspicers
+  condition: <int_isRecallGravePoint> = 1
+  types:
+  - create
+  - poke, enigma•graveWarden•ensure
+  locations: TarPit1,TarPit2,TarPit3,TarPit1_1,TarPit2_1,TarPit3_1
+  locationDistance: 100
+  data: string, enigma•recall•locationName, <enigmaText.Location.TarPit>
+  injectData: true
+- prefab: Player
+  globalKeys: allowspicers
+  type: state, resetcloth
+  chance: 0.2
+  poke:
+  - prefab: Skull1,Ghost_Void,BogWitchKvastur,Ghost
+    limit: 2
+    maxDistance: 12
+    maxHeight: 20
+    filters:
+    - int, isRecallGravePoint, 1
+    - int, enigma•graveWarden•identity, 1
+    filterLimit: 1
+    pars: enigma•graveWarden•setupOne3232, <zdo>, <cid>, <pokecount_1=0>
+  - self: <ge_<pokecount_1=0>_2>
+    parameter: enigma•graveWarden•setupOverlap3232
+- prefab: Skull1
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•ensure
+  filter: int, isRecallGravePoint, 1
+  bannedFilter: int, enigma•recall441•manualPoint, 1
+  condition: <sublong_<realtime>_<long_enigma•graveWarden•nextLabelAt>> >= 0
+  data: long, enigma•graveWarden•nextLabelAt, <addlong_<realtime>_30>
+  injectData: true
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 80
+    maxHeight: 6000
+    limit: 1
+    pars: enigma•graveWarden•locationLabel, <zdo>, <x>, <z>, <y>
+    delay: 0.01
+    filter: enigma•graveWarden4638•labelRef
+- prefab: Skull1
+  globalKeys: allowspicers
+  bannedFilter: int, enigma•graveWarden•frostRetired5967, 1
+  type: poke, enigma•graveWarden•ensure
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    filter: int, pocket•anchor, 1
+    maxDistance: 205
+    maxHeight: 200
+  - prefab: Ghost_Void,BogWitchKvastur,Ghost
+    maxDistance: 100
+    maxHeight: 6000
+    filter: int, enigma•graveWarden•identity, 1
+  - prefab: FireFlies
+    maxDistance: 100
+    maxHeight: 6000
+    filter: int, wardenSpawnerFireFlies, 1
+  - prefab: LocationProxy
+    filter: hash, locationreference, StoneCircle,StoneCircle:Main,StoneCircle:AshLands,StoneCircle:DeepNorth,StoneCircle:Polar1North,StoneCircle:Polar1South,StoneCircle:Polar2North,StoneCircle:Polar2South,StoneCircle:Polar3North,StoneCircle:Polar3South
+    maxDistance: 15
+    maxHeight: 6000
+  - prefab: LocationProxy
+    filter: hash, locationreference, StartTemple:Red,StartTemple:Main,StartTemple
+    maxDistance: 60
+    maxHeight: 6000
+  - prefab: LocationProxy
+    filter: hash, locationreference, SunkenCrypt4,LeviathanLava,PlaceofMystery1,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery1:ExtrasMistlands,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery2:ExtrasMistlands,PlaceofMystery2:ExtrasSwamp,PlaceofMystery3,PlaceofMystery3:ExtrasBlackForest,PlaceofMystery3:ExtrasMistlands,PlaceofMystery3:ExtrasSwamp,CharredTowerRuins1_dvergr,Hildir_cave,Hildir_crypt,Hildir_plainsfortress,Crypt2,GoblinCamp2,GoblinCamp2:BlackForest,Crypt3,Crypt4,Crypt4:BlackForest,Mistlands_DvergrTownEntrance1,Mistlands_DvergrTownEntrance2,MountainCave02,Mistlands_Giant2,Mistlands_Giant1,TarPit1,TarPit2,TarPit3,TarPit1_1,TarPit2_1,TarPit3_1,Mistlands_RoadPost1,Mistlands_GuardTower1_ruined_new2,Mistlands_GuardTower3_new,Mistlands_GuardTower3_ruined_new,Mistlands_GuardTower1_new,Mistlands_GuardTower2_new,Mistlands_GuardTower1_ruined_new,Mistlands_Lighthouse1_new,Mistlands_Excavation1,Mistlands_Excavation2,Mistlands_Excavation3,Mistlands_Harbour1,MorgenHole1,MorgenHole2,MorgenHole3,TrollCave02,Grave1,Greydwarf_camp1,StoneTower1,StoneTower1:Extras,StoneTower3,StoneTower3:Extras,TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium,MorkBorg,MorkBorg:MountainHeights,TheDarkestHole,TheDarkestHole:Mountain,TheDarkestHole:BlackForest,Mistlands_Harbour1:BankSettlement346,Mistlands_Harbour1:Meadows,NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+    maxDistance: 23
+    maxHeight: 12000
+  data: enigma•graveWarden•spawnReceipt
+  injectData: true
+  spawn:
+  - prefab: FireFlies
+    data: enigma•graveWarden•carrier
+    pos: 0,0,4
+    triggerRules: true
+    delay: 0
+  poke:
+  - self: true
+    parameter: enigma•graveWarden•announceAnchor
+    delay: 0.5
+    repeat: 4
+    repeatInterval: 0.5
+  condition: <int_isRecallGravePoint> = 1 AND (<addlong_0_<load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0>> = 0)
+- prefab: Skull1
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•ensure
+  filter: int, isRecallGravePoint, 1
+  bannedFilter: int, enigma•recall•shared, 1
+  poke:
+  - prefab: Ghost_Void,BogWitchKvastur,Ghost
+    limit: 1
+    maxDistance: 8
+    maxHeight: 20
+    filters:
+    - int, enigma•graveWarden•identity, 1
+    - string, enigma•graveWarden•anchorZdo, <zdo>
+    bannedFilter: int, enigma•recall•shared, 1
+    pars: enigma•graveWarden•refreshDisplay, <string_enigma•recall•ownerName>, <string_enigma•recall•locationName>, <long_enigma•recall•ownerCid>, <int_enigma•graveWarden•morkLabelRisk5660=0>
+- prefab: Skull1
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•ensure
+  filters:
+  - int, isRecallGravePoint, 1
+  - int, enigma•recall•shared, 1
+  poke:
+  - prefab: Ghost_Void,BogWitchKvastur,Ghost
+    limit: 1
+    maxDistance: 8
+    maxHeight: 20
+    filters:
+    - int, enigma•graveWarden•identity, 1
+    - int, enigma•recall•shared, 1
+    - string, enigma•graveWarden•anchorZdo, <zdo>
+    pars: enigma•graveWarden•refreshSharedDisplay, <string_enigma•recall•locationName>, <string_enigma•recall•locationId>
+- prefab: FireFlies
+  type: create
+  filter: int, wardenSpawnerFireFlies, 1
+  bannedFilter: int, wardenSpawnerFireFliesSpawned, 1
+  data: int, wardenSpawnerFireFliesSpawned, 1
+  injectData: true
+  spawn:
+  - prefab: Ghost_Void
+    data: enigma219•attach•enigma•graveWarden•newIdentity
+    pos: 0,0,0
+    attach: <zdo>
+    triggerRules: false
+  - prefab: fx_DvergerMage_Support_start
+    pos: 0,0,0
+    triggerRules: false
+  condition: "(<addlong_0_<load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0>> = 0)"
+  poke:
+  - prefab: Ghost_Void
+    maxDistance: 2
+    maxHeight: 2
+    filters:
+    - int, enigma•graveWarden•identity, 1
+    - string, enigma•graveWarden•anchorZdo, <string_enigma•graveWarden•anchorZdo>
+    parameter: enigma•recallSweep•register
+  - self: true
+    parameter: enigma•graveWarden•birthVisual
+    delay: 0.03
+- prefab: FireFlies
+  type: poke, enigma•graveWarden•birthVisual
+  filters:
+  - int, wardenSpawnerFireFlies, 1
+  - int, wardenSpawnerFireFliesSpawned, 1
+  condition: <int_enigma•wardenCarrier•schema> = 1 AND (<addlong_0_<load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0>> = 0)
+  objects:
+  - prefab: Player
+    maxDistance: 24
+    maxHeight: 16
+    filters:
+    - int, dead, 0
+    bannedFilter: long, playerID, 0
+  spawn:
+  - prefab: fx_JotunWitch_LightningBolt_Trigger
+    pos: 0,0,0
+    triggerRules: false
+  triggerRules: false
+- prefab: Skull1
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•announceAnchor
+  filter: int, isRecallGravePoint, 1
+  bannedFilter: int, enigma•recall•shared, 1
+  poke:
+  - prefab: Ghost_Void,BogWitchKvastur,Ghost
+    limit: 1
+    maxDistance: 8
+    maxHeight: 20
+    filters:
+    - int, enigma•graveWarden•identity, 1
+    - string, enigma•graveWarden•anchorZdo, <zdo>
+    - int, enigma•graveWarden•anchorAnnounced, 0
+    bannedFilters:
+    - int, enigma•recall•shared, 1
+    pars: enigma•graveWarden•speakAnchor, <string_enigma•recall•ownerName>, <string_enigma•recall•locationName>, <long_enigma•recall•ownerCid>, <int_enigma•graveWarden•morkLabelRisk5660=0>
+- prefab: Skull1
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•announceAnchor
+  filters:
+  - int, isRecallGravePoint, 1
+  - int, enigma•recall•shared, 1
+  poke:
+  - prefab: Ghost_Void,BogWitchKvastur,Ghost
+    limit: 1
+    maxDistance: 8
+    maxHeight: 20
+    filters:
+    - int, enigma•graveWarden•identity, 1
+    - int, enigma•recall•shared, 1
+    - string, enigma•graveWarden•anchorZdo, <zdo>
+    pars: enigma•graveWarden•speakSharedAnchor, <string_enigma•recall•locationName>, <string_enigma•recall•locationId>
+- prefab: Ghost_Void,BogWitchKvastur,Ghost
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•speakAnchor
+  filters:
+  - int, enigma•graveWarden•identity, 1
+  - int, enigma•graveWarden•anchorAnnounced, 0
+  bannedFilter: int, enigma•recall•shared, 1
+  data: enigma•graveWarden•displayAndAnnounce
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•graveWarden•refreshDisplay, <par_1>, <par_2>, <par_3>, <par_4=0>
+    delay: 0.15
+  - prefab: Player
+    position: <x>,<z>,<add_1.4_<y>>
+    maxDistance: 96
+    maxHeight: 96
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_1.4_<y>>, nearby, <enigmaText.TombstoneRecallPoints.DungeonGravesReturnOutsideNearbyOutdoorGraves>'
+    delay: 7.4
+- prefab: Ghost_Void,BogWitchKvastur,Ghost
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•refreshDisplay
+  condition: '"kind•<par_2>" != "kind•Chosen Recall Point"'
+  filter: int, enigma•graveWarden•identity, 1
+  bannedFilters:
+  - int, enigma•recall•shared, 1
+  - string, enigma•graveWarden•displayReceipt, personal|<par_1>|<par_2>|<par_3><enigma•graveWarden•warningReceipt5535•<ne_<eq_<int_enigma•graveWarden•mountainMorkExterior4845=0>_1>•<eq_<par_4=0>_1>_false•false>>
+  data: enigma•graveWarden•displayName
+  injectData: false
+- prefab: Ghost_Void,BogWitchKvastur,Ghost
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•refreshDisplay
+  condition: '"kind•<par_2>" = "kind•Chosen Recall Point"'
+  filter: int, enigma•graveWarden•identity, 1
+  bannedFilters:
+  - int, enigma•recall•shared, 1
+  - string, enigma•graveWarden•displayReceipt, personal|<par_1>|Personal Recall Point|<par_3><enigma•graveWarden•warningReceipt5535•<ne_<eq_<int_enigma•graveWarden•mountainMorkExterior4845=0>_1>•<eq_<par_4=0>_1>_false•false>>
+  data: enigma•graveWarden•displayLegacyPersonal
+  injectData: false
+- prefab: Ghost_Void,BogWitchKvastur,Ghost
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•speakSharedAnchor
+  filters:
+  - int, enigma•graveWarden•identity, 1
+  - int, enigma•recall•shared, 1
+  - int, enigma•graveWarden•anchorAnnounced, 0
+  data: enigma•graveWarden•sharedDisplayAndAnnounce
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•graveWarden•refreshSharedDisplay, <par_1>, <par_2>
+    delay: 0.15
+  - prefab: Player
+    position: <x>,<z>,<add_1.4_<y>>
+    maxDistance: 96
+    maxHeight: 96
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_1.4_<y>>, nearby, <enigmaText.TombstoneRecallPoints.DungeonGravesReturnOutsideNearbyOutdoorGraves>'
+    delay: 7.4
+- prefab: Ghost_Void,BogWitchKvastur,Ghost
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•refreshSharedDisplay
+  filters:
+  - int, enigma•graveWarden•identity, 1
+  - int, enigma•recall•shared, 1
+  bannedFilter: string, enigma•graveWarden•displayReceipt, shared|<par_1>|<par_2><enigma•graveWarden•warningReceipt5535•<eq_<int_enigma•graveWarden•mountainMorkExterior4845=0>_1>>
+  data: enigma•graveWarden•sharedDisplayName
+  injectData: false
+- prefab: Ghost_Void,BogWitchKvastur,Ghost
+  globalKeys: allowspicers
+  condition: <int_enigma•graveWarden•identity> = 1 AND <int_enigma•graveWarden•frostExterior=0> != 1 AND <int_enigma•graveWarden•mountainMorkExterior4845=0> != 1 AND <int_enigma•graveWarden•greydwarfExterior5242=0> != 1 AND <int_enigma•hildirWarden5537•risk=0>
+    != 1
+  type: state, step
+  chance: 0.2
+  objectsLimit: 1
+  objects:
+  - prefab: LocationProxy
+    filter: hash, locationreference, StoneCircle,StoneCircle:Main,StoneCircle:AshLands,StoneCircle:DeepNorth,StoneCircle:Polar1North,StoneCircle:Polar1South,StoneCircle:Polar2North,StoneCircle:Polar2South,StoneCircle:Polar3North,StoneCircle:Polar3South
+    maxDistance: 15
+    maxHeight: 6000
+  - prefab: LocationProxy
+    filter: hash, locationreference, StartTemple:Red,StartTemple:Main,StartTemple
+    maxDistance: 60
+    maxHeight: 6000
+  - prefab: LocationProxy
+    filter: hash, locationreference, SunkenCrypt4,LeviathanLava,PlaceofMystery1,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery1:ExtrasMistlands,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery2:ExtrasMistlands,PlaceofMystery2:ExtrasSwamp,PlaceofMystery3,PlaceofMystery3:ExtrasBlackForest,PlaceofMystery3:ExtrasMistlands,PlaceofMystery3:ExtrasSwamp,CharredTowerRuins1_dvergr,Hildir_cave,Hildir_crypt,Hildir_plainsfortress,Crypt2,GoblinCamp2,GoblinCamp2:BlackForest,Crypt3,Crypt4,Crypt4:BlackForest,Mistlands_DvergrTownEntrance1,Mistlands_DvergrTownEntrance2,MountainCave02,Mistlands_Giant2,Mistlands_Giant1,TarPit1,TarPit2,TarPit3,TarPit1_1,TarPit2_1,TarPit3_1,Mistlands_RoadPost1,Mistlands_GuardTower1_ruined_new2,Mistlands_GuardTower3_new,Mistlands_GuardTower3_ruined_new,Mistlands_GuardTower1_new,Mistlands_GuardTower2_new,Mistlands_GuardTower1_ruined_new,Mistlands_Lighthouse1_new,Mistlands_Excavation1,Mistlands_Excavation2,Mistlands_Excavation3,Mistlands_Harbour1,MorgenHole1,MorgenHole2,MorgenHole3,TrollCave02,Grave1,Greydwarf_camp1,StoneTower1,StoneTower1:Extras,StoneTower3,StoneTower3:Extras,TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium,MorkBorg,MorkBorg:MountainHeights,TheDarkestHole,TheDarkestHole:Mountain,TheDarkestHole:BlackForest,Mistlands_Harbour1:BankSettlement346,Mistlands_Harbour1:Meadows,NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+    maxDistance: 23
+    maxHeight: 12000
+  remove: true
+  triggerRules: false
+- prefab: Ghost_Void,BogWitchKvastur,Ghost
+  globalKeys: allowspicers
+  condition: <int_enigma•graveWarden•identity> = 1 AND <int_enigma•graveWarden•frostExterior=0> = 1
+  type: state, step
+  chance: 0.2
+  objectsLimit: 1
+  objects:
+  - prefab: LocationProxy
+    filter: hash, locationreference, StoneCircle,StoneCircle:Main,StoneCircle:AshLands,StoneCircle:DeepNorth,StoneCircle:Polar1North,StoneCircle:Polar1South,StoneCircle:Polar2North,StoneCircle:Polar2South,StoneCircle:Polar3North,StoneCircle:Polar3South
+    maxDistance: 15
+    maxHeight: 6000
+  - prefab: LocationProxy
+    filter: hash, locationreference, StartTemple:Red,StartTemple:Main,StartTemple
+    maxDistance: 60
+    maxHeight: 6000
+  - prefab: LocationProxy
+    filter: hash, locationreference, SunkenCrypt4,LeviathanLava,PlaceofMystery1,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery1:ExtrasMistlands,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery2:ExtrasMistlands,PlaceofMystery2:ExtrasSwamp,PlaceofMystery3,PlaceofMystery3:ExtrasBlackForest,PlaceofMystery3:ExtrasMistlands,PlaceofMystery3:ExtrasSwamp,CharredTowerRuins1_dvergr,Hildir_crypt,Hildir_plainsfortress,Crypt2,GoblinCamp2,GoblinCamp2:BlackForest,Crypt3,Crypt4,Crypt4:BlackForest,Mistlands_DvergrTownEntrance1,Mistlands_DvergrTownEntrance2,Mistlands_Giant2,Mistlands_Giant1,TarPit1,TarPit2,TarPit3,TarPit1_1,TarPit2_1,TarPit3_1,Mistlands_RoadPost1,Mistlands_GuardTower1_ruined_new2,Mistlands_GuardTower3_new,Mistlands_GuardTower3_ruined_new,Mistlands_GuardTower1_new,Mistlands_GuardTower2_new,Mistlands_GuardTower1_ruined_new,Mistlands_Lighthouse1_new,Mistlands_Excavation1,Mistlands_Excavation2,Mistlands_Excavation3,Mistlands_Harbour1,MorgenHole1,MorgenHole2,MorgenHole3,TrollCave02,Grave1,Greydwarf_camp1,StoneTower1,StoneTower1:Extras,StoneTower3,StoneTower3:Extras,TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium,MorkBorg,MorkBorg:MountainHeights,TheDarkestHole,TheDarkestHole:Mountain,TheDarkestHole:BlackForest,Mistlands_Harbour1:BankSettlement346,Mistlands_Harbour1:Meadows,NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+    maxDistance: 23
+    maxHeight: 12000
+  remove: true
+  triggerRules: false
+- prefab: Ghost_Void,BogWitchKvastur,Ghost
+  globalKeys: allowspicers
+  condition: <int_enigma•graveWarden•identity> = 1 AND <int_enigma•graveWarden•mountainMorkExterior4845=0> = 1
+  type: state, step
+  chance: 0.2
+  objectsLimit: 1
+  objects:
+  - prefab: LocationProxy
+    filter: hash, locationreference, StoneCircle,StoneCircle:Main,StoneCircle:AshLands,StoneCircle:DeepNorth,StoneCircle:Polar1North,StoneCircle:Polar1South,StoneCircle:Polar2North,StoneCircle:Polar2South,StoneCircle:Polar3North,StoneCircle:Polar3South
+    maxDistance: 15
+    maxHeight: 6000
+  - prefab: LocationProxy
+    filter: hash, locationreference, StartTemple:Red,StartTemple:Main,StartTemple
+    maxDistance: 60
+    maxHeight: 6000
+  - prefab: LocationProxy
+    filter: hash, locationreference, SunkenCrypt4,LeviathanLava,PlaceofMystery1,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery1:ExtrasMistlands,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery2:ExtrasMistlands,PlaceofMystery2:ExtrasSwamp,PlaceofMystery3,PlaceofMystery3:ExtrasBlackForest,PlaceofMystery3:ExtrasMistlands,PlaceofMystery3:ExtrasSwamp,CharredTowerRuins1_dvergr,Hildir_cave,Hildir_crypt,Hildir_plainsfortress,Crypt2,GoblinCamp2,GoblinCamp2:BlackForest,Crypt3,Crypt4,Crypt4:BlackForest,Mistlands_DvergrTownEntrance1,Mistlands_DvergrTownEntrance2,MountainCave02,Mistlands_Giant2,Mistlands_Giant1,TarPit1,TarPit2,TarPit3,TarPit1_1,TarPit2_1,TarPit3_1,Mistlands_RoadPost1,Mistlands_GuardTower1_ruined_new2,Mistlands_GuardTower3_new,Mistlands_GuardTower3_ruined_new,Mistlands_GuardTower1_new,Mistlands_GuardTower2_new,Mistlands_GuardTower1_ruined_new,Mistlands_Lighthouse1_new,Mistlands_Excavation1,Mistlands_Excavation2,Mistlands_Excavation3,Mistlands_Harbour1,MorgenHole1,MorgenHole2,MorgenHole3,TrollCave02,Grave1,Greydwarf_camp1,StoneTower1,StoneTower1:Extras,StoneTower3,StoneTower3:Extras,TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium,MorkBorg,TheDarkestHole,TheDarkestHole:Mountain,TheDarkestHole:BlackForest,Mistlands_Harbour1:BankSettlement346,Mistlands_Harbour1:Meadows,NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+    maxDistance: 23
+    maxHeight: 12000
+  remove: true
+  triggerRules: false
+- prefab: Ghost_Void,BogWitchKvastur,Ghost
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•meetWaitingGrave
+  filter: int, enigma•graveWarden•identity, 1
+  condition: (<par1> != 0 AND '<par2>' != '')
+  poke:
+  - prefab: Player_tombstone
+    limit: 1
+    maxDistance: 100
+    maxHeight: 30
+    filters:
+    - long, owner, <par1>
+    - int, enigma•graveWarden•movePending, 0
+    - int, enigma•graveWarden•noticePending, 1
+    pars: enigma•graveWarden•queueWaitingNotice, <par1>, <par2>, <x>, <z>, <add_1.4_<y>>, <zdo>
+- prefab: Ghost_Void,BogWitchKvastur,Ghost
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•speakRecall
+  filter: int, enigma•graveWarden•identity, 1
+  poke:
+  - prefab: Player
+    position: <x>,<z>,<add_1.4_<y>>
+    maxDistance: 96
+    maxHeight: 96
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_1.4_<y>>, nearby, <enigmaText.TombstoneRecallPoints.ThisIsTheSafeCrossingWhereI>'
+    delay: 1.4
+- prefab: Player
+  globalKeys: allowspicers, enigma•graveWarden•tombstoneSeen
+  type: state, step
+  maxY: 3999.99
+  condition: "<rank_<sublong_<load_enigma•graveVisit4454•survey•<globalkey_enigma•world•id=unbound>•<cid>=0>_<ticks>>_1_7500001> != 1 AND ('world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND <long_playerID> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND ('actor•<load_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•actor=none>' != 'actor•<zdo>' OR <load_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•state=0> = 0 OR (<load_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•state=0> = 1 AND <realtime> >= <load_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•recoverAt=0>)))"
+  poke:
+  - self: true
+    pars: enigma•graveWarden•gazeSurvey4148
+- prefab: Player
+  type: poke, enigma•graveWarden•gazeSurvey4148
+  exec: <save_enigma•graveVisit4454•survey•<globalkey_enigma•world•id=unbound>•<cid>_<addlong_<ticks>_7500000>>
+  poke:
+  - prefab: Skull1,Ghost_Void,BogWitchKvastur,Ghost
+    limit: 2
+    maxDistance: 3
+    maxHeight: 6
+    filters:
+    - enigma•graveWarden•gazeStepOwnedAnchor2813
+    - int, enigma•graveWarden•identity, 1
+    filterLimit: 1
+    pars: enigma•graveWarden•gazeIsolated3231, <zdo>, <pid>, <cid>, <pokecount_1=0>
+  - self: <ge_<pokecount_1=0>_2>
+    pars: enigma•graveWarden•gazeStepReady2813, <cid>
+- prefab: Ghost_Void,BogWitchKvastur,Ghost
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•gazeApproach
+  filter: int, enigma•graveWarden•identity, 1
+  poke:
+  - prefab: Skull1
+    maxDistance: 100
+    maxHeight: 30
+    filters:
+    - int, isRecallGravePoint, 1
+    - long, enigma•recall•ownerCid, <par_3>
+    limit: 1
+    pars: enigma•graveWarden•gazeApproach, <par_1>, <par_2>, <par_3>
+- prefab: Skull1
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•gazeApproach
+  filters:
+  - int, isRecallGravePoint, 1
+  - long, enigma•recall•ownerCid, <par_3>
+  poke:
+  - target: <par_1>
+    pars: enigma•graveWarden•gazeArm, <zdo>, <par3>
+- prefab: Player
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•gazeArm * *
+  condition: >-
+    'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND ('actor•<load_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•actor=none>' != 'actor•<zdo>' OR <load_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•state=0> = 0 OR (<load_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•state=0> = 1 AND <realtime> >= <load_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•recoverAt=0>)) AND 'cid•<cid>' = 'cid•<par2>' AND 'anchor•<par1>' != 'anchor•' AND 'anchor•<par1>' != 'anchor•0:0'
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•actor_<zdo>> <save_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•anchor_<par1>> <save++_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•serial> <save_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•state_1> <save_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•recoverAt_<addlong_<realtime>_5>>
+  poke:
+  - self: true
+    pars: enigma•graveWarden•gazeLinger, <load_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•serial=0>
+    delay: 3
+- prefab: Player
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•gazeLinger *
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' =
+    ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND ''actor•<load_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•actor=none>'' = ''actor•<zdo>'' AND <load_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•state=0>
+    = 1 AND <par1=0> > 0 AND <sublong_<par1=0>_<load_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•serial=0>> = 0'
+  poke:
+  - target: <load_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•anchor=none>
+    pars: enigma•graveWarden4639•gazeAtAnchor, <zdo>, <x>, <z>, <y>, <cid>, <par1>
+  - self: true
+    pars: enigma•graveWarden4639•gazeUnconfirmed, <par1>
+- prefab: Player
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden4639•gazeUnconfirmed *
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' =
+    ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND ''actor•<load_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•actor=none>'' = ''actor•<zdo>'' AND <load_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•state=0>
+    = 1 AND <par1=0> > 0 AND <sublong_<par1=0>_<load_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•serial=0>> = 0'
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•state_0>
+  triggerRules: false
+- prefab: Skull1
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden4639•gazeAtAnchor * * * * * *
+  filters:
+  - int, isRecallGravePoint, 1
+  - long, enigma•recall•ownerCid, <par_5>
+  poke:
+  - prefab: Player_tombstone
+    limit: 1
+    minDistance: 8
+    maxDistance: 120
+    maxHeight: 6000
+    filters:
+    - long, owner, <par_5>
+    - int, InUse, 0
+    bannedFilters:
+    - int, enigma•recall•routingPending, 1
+    - int, enigma•magic•graveV2Lock, 1
+    - int, enigma•magic•graveV2Handled, 1
+    pars: enigma•graveWarden•routeSelectedAnchor, <zdo>, <par_5>
+  exec: <save_<globalkey_enigma•world•id=unbound>•<par5>•graveVisit•state_2>
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND ''<par5>'' != '''' AND ''<par5>'' != ''0'' AND ''actor•<load_<globalkey_enigma•world•id=unbound>•<par5>•graveVisit•actor=none>''
+    = ''actor•<par1>'' AND ''anchor•<load_<globalkey_enigma•world•id=unbound>•<par5>•graveVisit•anchor=none>'' = ''anchor•<zdo>'' AND <load_<globalkey_enigma•world•id=unbound>•<par5>•graveVisit•state=0> = 1 AND
+    <par6=0> > 0 AND <sublong_<par6=0>_<load_<globalkey_enigma•world•id=unbound>•<par5>•graveVisit•serial=0>> = 0 AND <distance_<x>,<z>,0_<par2>,<par3>,0> <= 3 AND <abs_<sub_<y>_<par4>>> <= 6'
+- prefab: Skull1
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden4639•gazeAtAnchor * * * * * *
+  filters:
+  - int, isRecallGravePoint, 1
+  - long, enigma•recall•ownerCid, <par_5>
+  poke:
+  - prefab: Player_tombstone
+    limit: 1
+    minDistance: 8
+    maxDistance: 120
+    maxHeight: 6000
+    filters:
+    - long, owner, <par_5>
+    - int, InUse, 0
+    bannedFilters:
+    - int, enigma•recall•routingPending, 1
+    - int, enigma•magic•graveV2Lock, 1
+    - int, enigma•magic•graveV2Handled, 1
+    pars: enigma•graveWarden•routeSelectedAnchor, <zdo>, <par_5>
+  exec: <save_<globalkey_enigma•world•id=unbound>•<par5>•graveVisit•state_2>
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND ''<par5>'' != '''' AND ''<par5>'' != ''0'' AND ''actor•<load_<globalkey_enigma•world•id=unbound>•<par5>•graveVisit•actor=none>''
+    = ''actor•<par1>'' AND ''anchor•<load_<globalkey_enigma•world•id=unbound>•<par5>•graveVisit•anchor=none>'' = ''anchor•<zdo>'' AND <load_<globalkey_enigma•world•id=unbound>•<par5>•graveVisit•state=0> = 1 AND
+    <par6=0> > 0 AND <sublong_<par6=0>_<load_<globalkey_enigma•world•id=unbound>•<par5>•graveVisit•serial=0>> = 0'
+  fallback: true
+  objectsLimit: 1
+  objects:
+  - prefab: Ghost_Void,BogWitchKvastur,Ghost
+    position: <par2>,<par3>,<par4>
+    maxDistance: 3
+    maxHeight: 6
+    filters:
+    - int, enigma•graveWarden•identity, 1
+    - string, enigma•graveWarden•anchorZdo, <zdo>
+
+- prefab: Player
+  globalKeys: allowspicers
+  type: state, step
+  condition: >-
+    'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND <long_playerID> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'actor•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•graveVisit•actor=none>' = 'actor•<zdo>' AND (<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•graveVisit•state=0> = 1 OR <load_<globalkey_enigma•world•id=unbound>•<long_playerID>•graveVisit•state=0> = 2)
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Skull1
+    maxDistance: 3
+    maxHeight: 6
+    filters:
+    - int, isRecallGravePoint, 1
+    - long, enigma•recall•ownerCid, <cid>
+  - prefab: Ghost_Void,BogWitchKvastur,Ghost
+    maxDistance: 3
+    maxHeight: 6
+    filter: int, enigma•graveWarden•identity, 1
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•state_0>
+- prefab: Player
+  globalKeys: allowspicers
+  type: say, setrecall
+  bannedLocations: Crypt2,Crypt3,Crypt4,Crypt4:BlackForest,SunkenCrypt4,Mistlands_DvergrTownEntrance1,Mistlands_DvergrTownEntrance2,WoodVillage1,WoodVillage1:StartTemple,CharredTowerRuins1_dvergr,TarPit1,TarPit2,TarPit3,TarPit1_1,TarPit2_1,TarPit3_1,StoneHenge1,StoneHenge2,StoneHenge3,StoneHenge4,StoneHenge5,StoneHenge6,PlaceofMystery2,PlaceofMystery1,StoneTower3,StoneTower1,Ruin3,Mistlands_Excavation1,Mistlands_Excavation2,Mistlands_Excavation3,Mistlands_Lighthouse1_new,Mistlands_GuardTower1_new,Mistlands_GuardTower2_new,Mistlands_GuardTower3_new,Greydwarf_camp1,GoblinCamp2,GoblinCamp2:BlackForest,GoblinCamp2_1,GoblinCamp2_1:BlackForest,Grave1,TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium,MorkBorg,MorkBorg:MountainHeights,TheDarkestHole,TheDarkestHole:Mountain,TheDarkestHole:BlackForest,StoneTower1:Extras,StoneTower3:Extras,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery1:ExtrasMistlands,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery2:ExtrasMistlands,PlaceofMystery2:ExtrasSwamp,NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+  bannedLocationDistance: 36
+  weight: 1e+30
+  maxY: 2999.99
+  exec: <save++_<cid>enigma•recall441•requestSerial>
+  spawn:
+  - prefab: fx_Fader_CorpseExplosion
+    delay: 0
+  - prefab: Skull1
+    data: enigma•recall441•manualPoint
+    triggerRules: true
+    delay: 0.2
+    pos: 0,0,-1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ((''<trim_<par>>'' = ''setrecall'') AND (<addlong_0_<load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0>> = 0))'
+  locationDistance: 36
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    filter: int, pocket•anchor, 1
+    maxDistance: 205
+    maxHeight: 200
+- prefab: Skull1
+  globalKeys: allowspicers
+  type: poke, removePreviousRecallSkulls
+  condition: <int_isRecallGravePoint> = 1 AND ('<par1>' != '' AND '<par1>' != '0' AND '<par2>' != '' AND '<par3>' != '' AND 'serial•<par3>' = 'serial•<load_<par1>enigma•recall441•requestSerial>'
+    AND 'zdo•<zdo>' != 'zdo•<par2>')
+  objects:
+  - prefab: Skull1
+    position: <par4>,<par5>,<par6>
+    maxDistance: 1
+    maxHeight: 1
+    filters:
+    - int, isRecallGravePoint, 1
+    - int, enigma•recall441•manualPoint, 1
+    - long, enigma•recall•ownerCid, <par1>
+    - string, enigma•recall441•requestSerial, <par3>
+    - string, enigma•recall441•birthZdo, <par2>
+  filters:
+  - long, enigma•recall•ownerCid, <par_1>
+  poke:
+  - prefab: Ghost_Void,BogWitchKvastur,Ghost
+    limit: 1
+    maxDistance: 8
+    maxHeight: 20
+    filters:
+    - int, enigma•graveWarden•identity, 1
+    - string, enigma•graveWarden•anchorZdo, <zdo>
+    parameter: enigma•graveWarden•clear
+  - prefab: FireFlies
+    maxDistance: 8
+    maxHeight: 20
+    filter: string, enigma•graveWarden•anchorZdo, <zdo>
+    parameter: enigma•recall•retireCarrier
+    delay: 0.1
+  - self: true
+    pars: removePreviousRecallSkullCommit, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>
+    delay: 0.2
+- prefab: Skull1
+  globalKeys: allowspicers
+  type: poke, removePreviousRecallSkullCommit
+  condition: <int_isRecallGravePoint> = 1 AND ('<par1>' != '' AND '<par1>' != '0' AND '<par2>' != '' AND '<par3>' != '' AND 'serial•<par3>' = 'serial•<load_<par1>enigma•recall441•requestSerial>'
+    AND 'zdo•<zdo>' != 'zdo•<par2>')
+  objects:
+  - prefab: Skull1
+    position: <par4>,<par5>,<par6>
+    maxDistance: 1
+    maxHeight: 1
+    filters:
+    - int, isRecallGravePoint, 1
+    - int, enigma•recall441•manualPoint, 1
+    - long, enigma•recall•ownerCid, <par1>
+    - string, enigma•recall441•requestSerial, <par3>
+    - string, enigma•recall441•birthZdo, <par2>
+  filters:
+  - long, enigma•recall•ownerCid, <par_1>
+  remove: true
+  triggerRules: false
+  bannedObjects:
+  - prefab: Ghost_Void,BogWitchKvastur,Ghost,FireFlies
+    maxDistance: 100
+    maxHeight: 30
+    filter: string, enigma•graveWarden•anchorZdo, <zdo>
+- prefab: Player
+  condition: ('<trim_<par>>' = 'migrate my recall points')
+  globalKeys: allowspicers
+  type: say, migrate my recall points
+  admin: true
+  cancel: true
+  bannedKeys: <pid>enigma•migration•recall•schema1•inFlight 1
+  objectsLimit: 1
+  objects:
+  - prefab: Skull1
+    maxDistance: 22000
+    maxHeight: 6000
+    filters:
+    - int, isRecallGravePoint, 1
+    - long, matchID, <pid>
+    bannedFilters:
+    - int, enigma•recall•schema, 1;2147483647
+    - int, enigma•recall•schema, -2147483648;-1
+  exec: <clear_<pid>enigma•migration•recall•schema1•complete> <save_<pid>enigma•migration•recall•schema1•inFlight_1>
+  log:
+  - logFile: heatmap
+    condition: '''<config_Enigma_mode>'' = ''Development'''
+    log: <enigmaText.TombstoneRecallPoints.ADMINRequestedOneOwnerScopedRecallSchema>
+  poke:
+  - prefab: Skull1
+    limit: 16
+    maxDistance: 22000
+    maxHeight: 6000
+    filters:
+    - int, isRecallGravePoint, 1
+    - long, matchID, <pid>
+    bannedFilters:
+    - int, enigma•recall•schema, 1;2147483647
+    - int, enigma•recall•schema, -2147483648;-1
+    pars: enigma•recall•migrateSchema1, <pid>
+  - self: true
+    parameter: enigma•recall•verifyMigrationPage
+    delay: 1.5
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 2
+    '2': string, <color=white>Recall migration started.</color><enigma•commandHud•upper>
+    '3': int, 0
+- prefab: Skull1
+  globalKeys: allowspicers
+  type: poke, enigma•recall•migrateSchema1
+  filters:
+  - int, isRecallGravePoint, 1
+  - long, matchID, <par_1>
+  bannedFilters:
+  - int, enigma•recall•schema, 1;2147483647
+  - int, enigma•recall•schema, -2147483648;-1
+  data: int, enigma•recall•schema, 1
+  injectData: true
+- prefab: Player
+  globalKeys: allowspicers
+  type: poke, enigma•recall•verifyMigrationPage
+  keys: <pid>enigma•migration•recall•schema1•inFlight 1
+  objectsLimit: 1
+  objects:
+  - prefab: Skull1
+    maxDistance: 22000
+    maxHeight: 6000
+    filters:
+    - int, isRecallGravePoint, 1
+    - long, matchID, <pid>
+    bannedFilters:
+    - int, enigma•recall•schema, 1;2147483647
+    - int, enigma•recall•schema, -2147483648;-1
+  exec: <clear_<pid>enigma•migration•recall•schema1•inFlight> <save_<pid>enigma•migration•recall•schema1•pageReceipt_1>
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 2
+    '2': string, <color=white>Repeat the command to migrate the next batch.</color><enigma•commandHud•upper>
+    '3': int, 0
+- prefab: Player
+  globalKeys: allowspicers
+  type: poke, enigma•recall•verifyMigrationPage
+  keys: <pid>enigma•migration•recall•schema1•inFlight 1
+  exec: <clear_<pid>enigma•migration•recall•schema1•inFlight> <save_<pid>enigma•migration•recall•schema1•pageReceipt_1> <save_<pid>enigma•migration•recall•schema1•complete_1>
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 2
+    '2': string, <color=white>Recall migration complete.</color><enigma•commandHud•upper>
+    '3': int, 0
+  fallback: true
+- prefab: Player
+  condition: ('<trim_<par>>' = 'migrate my recall points')
+  globalKeys: allowspicers
+  type: say, migrate my recall points
+  admin: true
+  cancel: true
+  keys: <pid>enigma•migration•recall•schema1•complete 1
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Skull1
+    maxDistance: 22000
+    maxHeight: 6000
+    filters:
+    - int, isRecallGravePoint, 1
+    - long, matchID, <pid>
+    bannedFilters:
+    - int, enigma•recall•schema, 1;2147483647
+    - int, enigma•recall•schema, -2147483648;-1
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 2
+    '2': string, <color=white>Your recall points are up to date.</color><enigma•commandHud•upper>
+    '3': int, 0
+- prefab: Player
+  condition: ('<trim_<par>>' = 'migrate my recall points')
+  globalKeys: allowspicers
+  type: say, migrate my recall points
+  admin: true
+  cancel: true
+  bannedKeys: <pid>enigma•migration•recall•schema1•complete 1
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Skull1
+    maxDistance: 22000
+    maxHeight: 6000
+    filters:
+    - int, isRecallGravePoint, 1
+    - long, matchID, <pid>
+    bannedFilters:
+    - int, enigma•recall•schema, 1;2147483647
+    - int, enigma•recall•schema, -2147483648;-1
+  exec: <save_<pid>enigma•migration•recall•schema1•pageReceipt_1> <save_<pid>enigma•migration•recall•schema1•complete_1>
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, No older recall points found.
+    '3': int, 0
+- prefab: Player
+  globalKeys: allowspicers
+  type: say, setrecall
+  locations: Crypt2,Crypt3,Crypt4,Crypt4:BlackForest,SunkenCrypt4,Mistlands_DvergrTownEntrance1,Mistlands_DvergrTownEntrance2,WoodVillage1,WoodVillage1:StartTemple,CharredTowerRuins1_dvergr,TarPit1,TarPit2,TarPit3,TarPit1_1,TarPit2_1,TarPit3_1,StoneHenge1,StoneHenge2,StoneHenge3,StoneHenge4,StoneHenge5,StoneHenge6,PlaceofMystery2,PlaceofMystery1,StoneTower3,StoneTower1,Ruin3,Mistlands_Excavation1,Mistlands_Excavation2,Mistlands_Excavation3,Mistlands_Lighthouse1_new,Mistlands_GuardTower1_new,Mistlands_GuardTower2_new,Mistlands_GuardTower3_new,Greydwarf_camp1,GoblinCamp2,GoblinCamp2:BlackForest,GoblinCamp2_1,GoblinCamp2_1:BlackForest,Grave1,TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium,MorkBorg,MorkBorg:MountainHeights,TheDarkestHole,TheDarkestHole:Mountain,TheDarkestHole:BlackForest,StoneTower1:Extras,StoneTower3:Extras,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery1:ExtrasMistlands,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery2:ExtrasMistlands,PlaceofMystery2:ExtrasSwamp,NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+  locationDistance: 36
+  maxY: 2999.99
+  weight: 1e+30
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, <enigmaText.TombstoneRecallPoints.KeepAtLeast36mFromTheDungeon>
+    3: int, 0
+  condition: ('<trim_<par>>' = 'setrecall') AND (<addlong_0_<load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0>> = 0)
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    filter: int, pocket•anchor, 1
+    maxDistance: 205
+    maxHeight: 200
+- prefab: Player
+  globalKeys: allowspicers
+  type: say, setrecall
+  minY: 2999.99
+  weight: 1e+30
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, <enigmaText.TombstoneRecallPoints.RecallPointsCannotBeInsideADungeon>
+    3: int, 0
+  condition: ('<trim_<par>>' = 'setrecall') AND (<addlong_0_<load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0>> = 0)
+- name: enigma•graveWarden•spawnReceipt
+  ints:
+  - enigma•graveWarden•spawned, 1
+- name: enigma•graveWarden•newIdentity
+  persistent: true
+  ints:
+  - enigma•graveWarden•identity, 1
+  - enigma•recall•shared, <int_enigma•recall•shared>
+  - enigma•graveWarden•anchorAnnounced, 0
+  - tamed, 1
+  - level, 1
+  - hasName, 1
+  - thisBlocksEmpowerSystem, 1
+  bools:
+  - ZNetView.m_persistent, true
+  - MonsterAI.m_aggravatable, false
+  - MonsterAI.m_attackPlayerObjects, false
+  - Humanoid.m_aiSkipTarget, true
+  floats:
+  - max_health, 1e30
+  - health, 1e30
+  - Humanoid.m_health, 1e30
+  - MonsterAI.m_randomMoveRange, 0
+  - MonsterAI.m_maxChaseDistance, 0
+  - MonsterAI.m_viewRange, 0
+  - MonsterAI.m_hearRange, 0
+  vecs:
+  - spawnpoint, <add_<x>_2>,<z>,<y>
+  strings:
+  - enigma•graveWarden•anchorZdo, <string_enigma•graveWarden•anchorZdo>
+  - enigma•recall•locationId, <string_enigma•recall•locationId>
+  - enigma•graveWarden•lastArrivalToken, none
+  - Humanoid.m_name, <enigmaText.Display281.GraveWarden.7c7e1663db13>
+  longs:
+  - enigma•recall•ownerCid, <long_enigma•recall•ownerCid>
+- name: enigma•graveWarden•displayAndAnnounce
+  ints:
+  - enigma•graveWarden•anchorAnnounced, 1
+  - level, 1
+  longs:
+  - enigma•recall•ownerCid, <par_3>
+  strings:
+  - Humanoid.m_name, <enigmaText.Display281.GraveWarden.7f6b99c31818>
+- name: enigma•graveWarden•displayName
+  longs:
+  - enigma•recall•ownerCid, <par_3>
+  strings:
+  - enigma•graveWarden•displayReceipt, personal|<par_1>|<par_2>|<par_3><enigma•graveWarden•warningReceipt5535•<ne_<eq_<int_enigma•graveWarden•mountainMorkExterior4845=0>_1>•<eq_<par_4=0>_1>_false•false>>
+  - Humanoid.m_name, <enigmaText.Display281.GraveWarden.7f6b99c31818>
+  ints:
+  - level, 1
+- name: enigma•graveWarden•displayLegacyPersonal
+  longs:
+  - enigma•recall•ownerCid, <par_3>
+  strings:
+  - enigma•graveWarden•displayReceipt, personal|<par_1>|Personal Recall Point|<par_3><enigma•graveWarden•warningReceipt5535•<ne_<eq_<int_enigma•graveWarden•mountainMorkExterior4845=0>_1>•<eq_<par_4=0>_1>_false•false>>
+  - Humanoid.m_name, <enigmaText.Label.Name.GraveWarden.LegacyPersonal>
+  ints:
+  - level, 1
+- name: enigma•graveWarden•sharedDisplayAndAnnounce
+  ints:
+  - enigma•graveWarden•anchorAnnounced, 1
+  - level, 1
+  strings:
+  - Humanoid.m_name, <enigmaText.Display281.GraveWarden.3c2b072e2131>
+  - enigma•recall•locationId, <par_2>
+- name: enigma•graveWarden•sharedDisplayName
+  ints:
+  - level, 1
+  strings:
+  - enigma•graveWarden•displayReceipt, shared|<par_1>|<par_2><enigma•graveWarden•warningReceipt5535•<eq_<int_enigma•graveWarden•mountainMorkExterior4845=0>_1>>
+  - Humanoid.m_name, <enigmaText.Display281.GraveWarden.3c2b072e2131>
+  - enigma•recall•locationId, <par_2>
+- name: enigma•graveWarden•gazeArm
+  ints:
+  - enigma•graveWarden•gazeState, 1
+  strings:
+  - enigma•graveWarden•gazeAnchor, <par_1>
+- name: enigma•graveWarden•gazeDone
+  ints:
+  - enigma•graveWarden•gazeState, 2
+- name: enigma•graveWarden•gazeClear
+  ints:
+  - enigma•graveWarden•gazeState, 0
+  strings:
+  - enigma•graveWarden•gazeAnchor, none
+- name: enigma•graveWarden•tagRecallMove
+  longs:
+  - enigma•graveWarden•moveEpoch, <addlong_1_<long_enigma•graveWarden•moveEpoch>>
+  ints:
+  - enigma•graveWarden•movePending, 1
+  - enigma•recall•routingPending, 0
+  - enigma•recall•routeFailed, 0
+  strings:
+  - enigma•graveWarden•sourceGrave, <zdo>
+  - enigma•graveWarden•anchorZdo, <par_6>
+  - enigma•graveWarden•recallToken, <par_7>
+- prefab: Player_tombstone
+  type: poke, enigma•graveWarden•recallVerified
+  filters:
+  - int, enigma•graveWarden•movePending, 1
+  - string, enigma•graveWarden•recallToken, <par_1>
+  - string, enigma•graveWarden•anchorZdo, <par_2>
+  condition: <long_owner> != 0 AND <long_owner> = <par_3> AND <int_InUse> = 0 AND 'grave•<string_enigma•graveWarden•sourceGrave>' != 'grave•' AND 'grave•<string_enigma•graveWarden•sourceGrave>' != 'grave•0:0' AND 'grave•<string_enigma•graveWarden•sourceGrave>' != 'grave•<zdo>' AND 'token•<string_enigma•graveWarden•sourceGrave>|<par_2>' = 'token•<par_1>' AND (<par4=0> <= 0 OR <sublong_<long_enigma•graveWarden•moveEpoch>_<par4>> = 0)
+  data: enigma•graveWarden•recallVerifiedNotice
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•graveWarden•recallCompleted, <par_1>, <par_2>
+    delay: 0.05
+  - target: <par_2>
+    pars: enigma•graveWarden•rememberArrival4844, <par_1>, <par_3>, <long_enigma•graveWarden•moveEpoch>, <long_timeOfDeath=0>
+- prefab: Skull1
+  type: poke, enigma•graveWarden•rememberArrival4844
+  filter: int, isRecallGravePoint, 1
+  condition: "<par3=0> > 0 AND <long_enigma•recall•ownerCid> != 0 AND 'cid•<long_enigma•recall•ownerCid>' = 'cid•<par2>'"
+  data: string, ewp_enigma•graveWarden•verifiedArrival4844, <par1>|<par2>|<par3>
+  injectData: true
+  triggerRules: false
+- name: enigma•graveWarden•recallVerifiedNotice
+  ints:
+  - enigma•graveWarden•movePending, 0
+  - enigma•graveWarden•noticePending, 1
+- name: enigma•graveWarden•arrivalReceipt
+  strings:
+  - enigma•graveWarden•lastArrivalToken, <par_1>
+- name: enigma•recall•routingPending
+  ints:
+  - enigma•recall•routingPending, 1
+  - enigma•recall•routeFailed, 0
+- name: enigma•recall•routeFailureReceipt
+  ints:
+  - enigma•recall•routingPending, 0
+  - enigma•recall•routeFailed, 1
+- name: enigma•recall•routeRestrictedReceipt
+  ints:
+  - enigma•recall•routingPending, 0
+  - enigma•recall•routeFailed, 1
+  strings:
+  - enigma•recall•routeFailureReason, warden-restricted-location
+- name: enigma•graveWarden•carrier
+  persistent: true
+  ints:
+  - wardenSpawnerFireFlies, 1
+  - enigma•wardenCarrier•schema, 1
+  - enigma•recall•shared, <int_enigma•recall•shared>
+  longs:
+  - enigma•recall•ownerCid, <long_enigma•recall•ownerCid>
+  strings:
+  - enigma•graveWarden•anchorZdo, <zdo>
+  - enigma•recall•ownerName, <string_enigma•recall•ownerName>
+  - enigma•recall•locationName, <string_enigma•recall•locationName>
+  - enigma•recall•locationId, <string_enigma•recall•locationId>
+- prefab: Player_tombstone
+  type: poke, enigma•graveWarden•moveOutdoor
+  filter: int, InUse, 0
+  data: enigma•graveWarden•outdoorPosition
+  injectData: false
+  triggerRules: false
+- name: enigma•graveWarden•outdoorPosition
+  position: <par_1>
+  rotation: <par_2>
+  vecs:
+  - spawnpoint, <par_1>
+- prefab: FireFlies
+  type: poke, enigma•graveWarden•repairCarrier
+  filter: int, wardenSpawnerFireFlies, 1
+  bannedFilter: int, enigma•wardenCarrier•schema, 1
+  poke:
+  - prefab: Ghost_Void,BogWitchKvastur,Ghost
+    maxDistance: 8
+    maxHeight: 12
+    filter: int, enigma•graveWarden•identity, 1
+    parameter: enigma•graveWarden•retireBroken
+  - self: true
+    parameter: enigma•recall•retireCarrier
+    delay: 0.2
+  triggerRules: false
+- prefab: Ghost_Void,BogWitchKvastur,Ghost
+  type: poke, enigma•graveWarden•retireBroken
+  filter: int, enigma•graveWarden•identity, 1
+  remove: true
+  triggerRules: false
+- prefab: Skull1
+  type: poke, enigma•graveWarden•rebuildCarrier
+  filter: int, isRecallGravePoint, 1
+  data: int, enigma•graveWarden•spawned, 0
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•graveWarden•ensure
+    delay: 0.4
+- prefab: Skull1
+  type: poke, enigma•graveWarden•setLocationLabel
+  filter: int, isRecallGravePoint, 1
+  bannedFilter: int, enigma•recall441•manualPoint, 1
+  data: enigma•graveWarden•locationIdentity
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•graveWarden•announceAnchor
+    delay: 0.6
+- prefab: LocationProxy
+  type: poke, enigma•graveWarden•locationLabel
+  filter: enigma•graveWarden4638•labelRef
+  poke:
+  - target: <par1>
+    pars: enigma•graveWarden•setLocationLabel, <enigma•graveWarden4638•label•<int_locationreference>>, <hash_location>, <max_<enigma•graveWarden•morkProxyRisk5660•<eq_ref•<int_locationreference>_ref•<hashof_MorkBorg:MountainHeights>>>_<enigma•graveWarden•charredRisk5692•<ne_<eq_ref•<int_locationreference>_ref•-1652154393>•<eq_ref•<int_locationreference>_ref•-1014165934>•<eq_ref•<int_locationreference>_ref•330899857>•<eq_ref•<int_locationreference>_ref•-1109234271>_false•false•false•false>>>
+    delay: 0.01
+- name: enigma•graveWarden4638•labelRef
+  hashes:
+  - locationreference, Crypt2,Crypt3,Crypt4,Crypt4:BlackForest,TrollCave02,SunkenCrypt4,Hildir_crypt,Hildir_cave,MountainCave02,MorgenHole1,MorgenHole2,MorgenHole3,MorgenHole1:Extras,MorgenHole2:Extras,MorgenHole3:Extras,PlaceofMystery1,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery1:ExtrasMistlands,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery2:ExtrasMistlands,PlaceofMystery2:ExtrasSwamp,PlaceofMystery3,PlaceofMystery3:ExtrasBlackForest,PlaceofMystery3:ExtrasMistlands,PlaceofMystery3:ExtrasSwamp,PlaceofMystery3:Extras,TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium,MorkBorg,MorkBorg:MountainHeights,TheDarkestHole,TheDarkestHole:BlackForest,TheDarkestHole:Mountain,TheDarkestHole:Mountains,Mistlands_DvergrTownEntrance1,Mistlands_DvergrTownEntrance2,CharredTowerRuins1_dvergr,StoneHenge1,StoneHenge2,StoneHenge3,StoneHenge4,StoneHenge5,StoneHenge6,StoneTower1,StoneTower1:Extras,StoneTower3,StoneTower3:Extras,Ruin3,Mistlands_Excavation1,Mistlands_Excavation2,Mistlands_Excavation3,Mistlands_Lighthouse1_new,Mistlands_GuardTower1_new,Mistlands_GuardTower2_new,Mistlands_GuardTower3_new,Greydwarf_camp1,Grave1,WoodVillage1,WoodVillage1:StartTemple,WoodVillage1:BlackForest,WoodVillage1:Swamp,WoodVillage1:HutSwamp,WoodVillage2,WoodVillage2:MixedBlackForest,WoodVillage2:BlackForest,WoodVillage2:Swamp,WoodVillage2:HutSwamp,GoblinCamp2,GoblinCamp2:BlackForest,GoblinCamp2_1,GoblinCamp2_1:BlackForest,CharredFortress,CharredFortress:Plains,CharredFortress:Mountains,OceanCharredFortress,TarPit1,TarPit2,TarPit3,TarPit1_1,TarPit2_1,TarPit3_1,Mistlands_Harbour1,Mistlands_Harbour1:BankSettlement346,Mistlands_Harbour1:Meadows,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth,DN_Bossroom,NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman,Mistlands_GuardTower1_new:Extras,Mistlands_GuardTower1_new:DeepNorth,Mistlands_GuardTower2_new:Extras,Mistlands_GuardTower3_new:Extras,Mistlands_Lighthouse1_new:Extras,Mistlands_Lighthouse1_new:DeepNorth,Ruin3:Extras
+- value: enigma•graveWarden4638•label•-1678967404, <enigmaText.Relay.GravewardenSetlocationlabel.BurialChamber>
+- value: enigma•graveWarden4638•label•1049915951, <enigmaText.Relay.GravewardenSetlocationlabel.BurialChamber>
+- value: enigma•graveWarden4638•label•-516167990, <enigmaText.Relay.GravewardenSetlocationlabel.BurialChamber>
+- value: enigma•graveWarden4638•label•-603135758, <enigmaText.Relay.GravewardenSetlocationlabel.BurialChamber>
+- value: enigma•graveWarden4638•label•-1965863430, <enigmaText.Relay.GravewardenSetlocationlabel.TrollCave>
+- value: enigma•graveWarden4638•label•-1309228862, <enigmaText.Relay.GravewardenSetlocationlabel.SunkenCrypt>
+- value: enigma•graveWarden4638•label•1138437209, <enigmaText.Relay.GravewardenSetlocationlabel.SmoulderingTomb>
+- value: enigma•graveWarden4638•label•1980538654, <enigmaText.Relay.GravewardenSetlocationlabel.FrostCave>
+- value: enigma•graveWarden4638•label•1510093718, <enigmaText.Relay.GravewardenSetlocationlabel.FrostCave>
+- value: enigma•graveWarden4638•label•1757998807, <enigmaText.Relay.GravewardenSetlocationlabel.MorgenHole>
+- value: enigma•graveWarden4638•label•1757998806, <enigmaText.Relay.GravewardenSetlocationlabel.MorgenHole>
+- value: enigma•graveWarden4638•label•1757998805, <enigmaText.Relay.GravewardenSetlocationlabel.MorgenHole>
+- value: enigma•graveWarden4638•label•-377237876, <enigmaText.Relay.GravewardenSetlocationlabel.MorgenHole>
+- value: enigma•graveWarden4638•label•-377136405, <enigmaText.Relay.GravewardenSetlocationlabel.MorgenHole>
+- value: enigma•graveWarden4638•label•-377170230, <enigmaText.Relay.GravewardenSetlocationlabel.MorgenHole>
+- value: enigma•graveWarden4638•label•-2054361412, <enigmaText.Relay.GravewardenSetlocationlabel.PlaceOfMystery>
+- value: enigma•graveWarden4638•label•-833839653, <enigmaText.Relay.GravewardenSetlocationlabel.PlaceOfMystery>
+- value: enigma•graveWarden4638•label•1369052882, <enigmaText.Relay.GravewardenSetlocationlabel.PlaceOfMystery>
+- value: enigma•graveWarden4638•label•-2071446079, <enigmaText.Relay.GravewardenSetlocationlabel.PlaceOfMystery>
+- value: enigma•graveWarden4638•label•-2054361411, <enigmaText.Relay.GravewardenSetlocationlabel.PlaceOfMystery>
+- value: enigma•graveWarden4638•label•1942001272, <enigmaText.Relay.GravewardenSetlocationlabel.PlaceOfMystery>
+- value: enigma•graveWarden4638•label•943984593, <enigmaText.Relay.GravewardenSetlocationlabel.PlaceOfMystery>
+- value: enigma•graveWarden4638•label•-699335746, <enigmaText.Relay.GravewardenSetlocationlabel.PlaceOfMystery>
+- value: enigma•graveWarden4638•label•-2054361410, <enigmaText.Relay.GravewardenSetlocationlabel.PlaceOfMystery>
+- value: enigma•graveWarden4638•label•145636505, <enigmaText.Relay.GravewardenSetlocationlabel.PlaceOfMystery>
+- value: enigma•graveWarden4638•label•-288635440, <enigmaText.Relay.GravewardenSetlocationlabel.PlaceOfMystery>
+- value: enigma•graveWarden4638•label•-207473217, <enigmaText.Relay.GravewardenSetlocationlabel.PlaceOfMystery>
+- value: enigma•graveWarden4638•label•-332733729, <enigmaText.Relay.GravewardenSetlocationlabel.PlaceOfMystery>
+- value: enigma•graveWarden4638•label•2033092268, <enigmaText.Relay.GravewardenSetlocationlabel.TheHole>
+- value: enigma•graveWarden4638•label•68521851, <enigmaText.Relay.GravewardenSetlocationlabel.TheHole>
+- value: enigma•graveWarden4638•label•-1141666531, <enigmaText.Relay.GravewardenSetlocationlabel.TheHole>
+- value: enigma•graveWarden4638•label•-1061178854, <enigmaText.Relay.GravewardenSetlocationlabel.TheHole>
+- value: enigma•graveWarden4638•label•-373216041, <enigmaText.Relay.GravewardenSetlocationlabel.TheHole>
+- value: enigma•graveWarden4638•label•-1414779731, <enigmaText.Relay.GravewardenSetlocationlabel.TheHole>
+- value: enigma•graveWarden4638•label•-735541193, <enigmaText.Relay.GravewardenSetlocationlabel.MorkBorg>
+- value: enigma•graveWarden4638•label•1687672918, <enigmaText.Relay.GravewardenSetlocationlabel.MorkBorg>
+- value: enigma•graveWarden4638•label•-1951029399, <enigmaText.Relay.GravewardenSetlocationlabel.TheDarkestHole>
+- value: enigma•graveWarden4638•label•256518345, <enigmaText.Relay.GravewardenSetlocationlabel.TheDarkestHole>
+- value: enigma•graveWarden4638•label•208302326, <enigmaText.Relay.GravewardenSetlocationlabel.TheDarkestHole>
+- value: enigma•graveWarden4638•label•-758286037, <enigmaText.Relay.GravewardenSetlocationlabel.TheDarkestHole>
+- value: enigma•graveWarden4638•label•586693175, <enigmaText.Relay.GravewardenSetlocationlabel.DvergrTown>
+- value: enigma•graveWarden4638•label•586693176, <enigmaText.Relay.GravewardenSetlocationlabel.DvergrTown>
+- value: enigma•graveWarden4638•label•1445094333, <enigmaText.Relay.GravewardenSetlocationlabel.CharredTowerRuins>
+- value: enigma•graveWarden4638•label•1314907899, <enigmaText.Relay.GravewardenSetlocationlabel.StoneHenge>
+- value: enigma•graveWarden4638•label•1314907896, <enigmaText.Relay.GravewardenSetlocationlabel.StoneHenge>
+- value: enigma•graveWarden4638•label•1314907897, <enigmaText.Relay.GravewardenSetlocationlabel.StoneHenge>
+- value: enigma•graveWarden4638•label•1314907894, <enigmaText.Relay.GravewardenSetlocationlabel.StoneHenge>
+- value: enigma•graveWarden4638•label•1314907895, <enigmaText.Relay.GravewardenSetlocationlabel.StoneHenge>
+- value: enigma•graveWarden4638•label•1314907892, <enigmaText.Relay.GravewardenSetlocationlabel.StoneHenge>
+- value: enigma•graveWarden4638•label•-1822437427, <enigmaText.Relay.GravewardenSetlocationlabel.StoneTower>
+- value: enigma•graveWarden4638•label•-741825064, <enigmaText.Relay.GravewardenSetlocationlabel.StoneTower>
+- value: enigma•graveWarden4638•label•-1822437429, <enigmaText.Relay.GravewardenSetlocationlabel.StoneTower>
+- value: enigma•graveWarden4638•label•-742036458, <enigmaText.Relay.GravewardenSetlocationlabel.StoneTower>
+- value: enigma•graveWarden4638•label•768429123, <enigmaText.Relay.GravewardenSetlocationlabel.Ruins>
+- value: enigma•graveWarden4638•label•-1871976351, <enigmaText.Relay.GravewardenSetlocationlabel.DvergrExcavation>
+- value: enigma•graveWarden4638•label•-1871976348, <enigmaText.Relay.GravewardenSetlocationlabel.DvergrExcavation>
+- value: enigma•graveWarden4638•label•-1871976349, <enigmaText.Relay.GravewardenSetlocationlabel.DvergrExcavation>
+- value: enigma•graveWarden4638•label•49729222, <enigmaText.Relay.GravewardenSetlocationlabel.DvergrLighthouse>
+- value: enigma•graveWarden4638•label•-910806288, <enigmaText.Relay.GravewardenSetlocationlabel.DvergrGuardTower>
+- value: enigma•graveWarden4638•label•-910811537, <enigmaText.Relay.GravewardenSetlocationlabel.DvergrGuardTower>
+- value: enigma•graveWarden4638•label•-910804114, <enigmaText.Relay.GravewardenSetlocationlabel.DvergrGuardTower>
+- value: enigma•graveWarden4638•label•568268372, <enigmaText.Relay.GravewardenSetlocationlabel.GreydwarfCamp>
+- value: enigma•graveWarden4638•label•-959863594, <enigmaText.Relay.GravewardenSetlocationlabel.AncientGrave>
+- value: enigma•graveWarden4638•label•-1637202988, <enigmaText.Relay.GravewardenSetlocationlabel.DraugrVillage>
+- value: enigma•graveWarden4638•label•-113893183, <enigmaText.Relay.GravewardenSetlocationlabel.DraugrVillage>
+- value: enigma•graveWarden4638•label•1096891688, <enigmaText.Relay.GravewardenSetlocationlabel.DraugrVillage>
+- value: enigma•graveWarden4638•label•-1554954754, <enigmaText.Relay.GravewardenSetlocationlabel.DraugrVillage>
+- value: enigma•graveWarden4638•label•-71119047, <enigmaText.Relay.GravewardenSetlocationlabel.DraugrVillage>
+- value: enigma•graveWarden4638•label•52507750, <enigmaText.Relay.GravewardenSetlocationlabel.DraugrVillage>
+- value: enigma•graveWarden4638•label•-2100959687, <enigmaText.Relay.GravewardenSetlocationlabel.DraugrVillage>
+- value: enigma•graveWarden4638•label•-607086417, <enigmaText.Relay.GravewardenSetlocationlabel.DraugrVillage>
+- value: enigma•graveWarden4638•label•-993959758, <enigmaText.Relay.GravewardenSetlocationlabel.FulingCamp>
+- value: enigma•graveWarden4638•label•1407238330, <enigmaText.Relay.GravewardenSetlocationlabel.FulingCamp>
+- value: enigma•graveWarden4638•label•423118146, <enigmaText.Relay.GravewardenSetlocationlabel.FulingCamp>
+- value: enigma•graveWarden4638•label•134778294, <enigmaText.Relay.GravewardenSetlocationlabel.FulingCamp>
+- value: enigma•graveWarden4638•label•-1652154393, <enigmaText.Relay.GravewardenSetlocationlabel.CharredFortress>
+- value: enigma•graveWarden4638•label•-1014165934, <enigmaText.Relay.GravewardenSetlocationlabel.CharredFortress>
+- value: enigma•graveWarden4638•label•330899857, <enigmaText.Relay.GravewardenSetlocationlabel.CharredFortress>
+- value: enigma•graveWarden4638•label•-1109234271, <enigmaText.Relay.GravewardenSetlocationlabel.CharredFortress>
+- value: enigma•graveWarden4638•label•-1654129093, <enigmaText.Relay.GravewardenSetlocationlabel.TarPit>
+- value: enigma•graveWarden4638•label•-1654129096, <enigmaText.Relay.GravewardenSetlocationlabel.TarPit>
+- value: enigma•graveWarden4638•label•-1654129095, <enigmaText.Relay.GravewardenSetlocationlabel.TarPit>
+- value: enigma•graveWarden4638•label•1107152229, <enigmaText.Relay.GravewardenSetlocationlabel.TarPit>
+- value: enigma•graveWarden4638•label•1107152196, <enigmaText.Relay.GravewardenSetlocationlabel.TarPit>
+- value: enigma•graveWarden4638•label•1107152163, <enigmaText.Relay.GravewardenSetlocationlabel.TarPit>
+- value: enigma•graveWarden4638•label•989493286, <enigmaText.Relay.GravewardenSetlocationlabel.DvergrHarbour>
+- value: enigma•graveWarden4638•label•-1653924960, <enigmaText.Relay.GravewardenSetlocationlabel.DvergrHarbour>
+- value: enigma•graveWarden4638•label•-1154214006, <enigmaText.Relay.GravewardenSetlocationlabel.DvergrHarbour>
+- value: enigma•graveWarden4638•label•328206871, <enigmaText.Relay.GravewardenSetlocationlabel.DvergrHarbour>
+- value: enigma•graveWarden4638•label•-495875998, <enigmaText.Relay.GravewardenSetlocationlabel.DvergrHarbour>
+- value: enigma•graveWarden4638•label•-512100631, <enigmaText.Relay.GravewardenSetlocationlabel.DvergrHarbour>
+- value: enigma•graveWarden4638•label•-1918492477, <enigmaText.Relay.GravewardenSetlocationlabel.DeepNorthAltar>
+
+- value: enigma•graveWarden•morkProxyRisk5660•true, <enigma•graveWarden•morkProxyRisk5660•bit•<eq_<ne_set•<par2>_set•>•<ne_set•<par3>_set•>•<ne_set•<par4>_set•>•<le_<add_<pow_<sub_<x>_<par2>>_2>_<pow_<sub_<z>_<par3>>_2>>_784>•<le_<abs_<sub_<y>_<par4>>>_24>_true•true•true•true•true>>
+- value: enigma•graveWarden•morkProxyRisk5660•false, 0
+- value: enigma•graveWarden•charredRisk5692•true, <enigma•graveWarden•morkProxyRisk5660•bit•<eq_<ne_set•<par2>_set•>•<ne_set•<par3>_set•>•<ne_set•<par4>_set•>•<le_<add_<pow_<sub_<x>_<par2>>_2>_<pow_<sub_<z>_<par3>>_2>>_<enigma•graveWarden•charredClearSq5864•<eq_ref•<int_locationreference>_ref•-1109234271>>>•<le_<abs_<sub_<y>_<par4>>>_24>_true•true•true•true•true>>
+- value: enigma•graveWarden•charredRisk5692•false, 0
+- value: enigma•graveWarden•charredClearSq5864•false, 1764
+- value: enigma•graveWarden•charredClearSq5864•true, 2500
+- value: enigma•graveWarden•morkProxyRisk5660•bit•true, 1
+- value: enigma•graveWarden•morkProxyRisk5660•bit•false, 0
+- name: enigma•graveWarden•locationIdentity
+  ints:
+  - enigma•graveWarden•morkLabelRisk5660, <par3=0>
+  strings:
+  - enigma•recall•locationName, <par1>
+  - enigma•recall•locationId, <par2>
+- prefab: FireFlies
+  type: poke, enigma•terminal•commit•55bce36aed04
+  data: int, enigma•wardenCarrier•schema, 1
+  injectData: true
+- prefab: Player
+  type: state, step
+  maxDistance: 9800
+  maxY: 999.99
+  minY: 0
+  condition: >-
+    <magnitude_<x>,<z>,0> < 9790 AND <int_dead=0> = 0 AND (<long_playerID> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorReady=0>> != 1 OR <distance_<x>,<z>,0_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorX=0>,<load_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorZ=0>,0> >= 3 OR <abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorY=0>>> >= 1 OR <sublong_<ticks>_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorTicks=0>> < 0)
+  bannedObjects:
+  - prefab: Raft,Karve,VikingShip,VikingShip_Ashlands
+    maxDistance: 12
+    maxHeight: 15
+  exec: <save_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorX_<x>> <save_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorZ_<z>> <save_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorY_<y>> <save_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorReady_1> <save_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorTicks_<ticks>>
+  globalKeys: allowspicers
+- prefab: Player
+  type: state, step
+  minDistance: 9780
+  maxY: 999.99
+  minY: 0
+  condition: >-
+    <magnitude_<x>,<z>,0> >= 9790 AND <int_dead=0> = 0 AND (<long_playerID> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorReady=0>> != 1 OR <distance_<x>,<z>,0_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorX=0>,<load_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorZ=0>,0> >= 3 OR <abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorY=0>>> >= 1 OR <sublong_<ticks>_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorTicks=0>> < 0)
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    filter: int, pocket•anchor, 1
+    maxDistance: 205
+    maxHeight: 200
+  - prefab: Raft,Karve,VikingShip,VikingShip_Ashlands
+    maxDistance: 12
+    maxHeight: 15
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•recall•exteriorX_<x>> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•recall•exteriorZ_<z>> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•recall•exteriorY_<y>> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•recall•exteriorReady_1> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•recall•exteriorTicks_<ticks>>
+  globalKeys: allowspicers
+- prefab: Player
+  type: state, resetcloth
+  maxDistance: 9800
+  maxY: 999.99
+  minY: 0
+  condition: >-
+    <magnitude_<x>,<z>,0> < 9790 AND <int_dead=0> = 0 AND (<long_playerID> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorReady=0>> != 1 OR <distance_<x>,<z>,0_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorX=0>,<load_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorZ=0>,0> >= 0.5 OR <abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorY=0>>> >= 0.5 OR <sublong_<ticks>_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorTicks=0>> < 0)
+  bannedObjects:
+  - prefab: Raft,Karve,VikingShip,VikingShip_Ashlands
+    maxDistance: 12
+    maxHeight: 15
+  exec: <save_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorX_<x>> <save_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorZ_<z>> <save_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorY_<y>> <save_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorReady_1> <save_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorTicks_<ticks>>
+  globalKeys: allowspicers
+- prefab: Player
+  type: state, resetcloth
+  minDistance: 9780
+  maxY: 999.99
+  minY: 0
+  condition: >-
+    <magnitude_<x>,<z>,0> >= 9790 AND <int_dead=0> = 0 AND (<long_playerID> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorReady=0>> != 1 OR <distance_<x>,<z>,0_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorX=0>,<load_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorZ=0>,0> >= 0.5 OR <abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorY=0>>> >= 0.5 OR <sublong_<ticks>_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•recall•exteriorTicks=0>> < 0)
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    filter: int, pocket•anchor, 1
+    maxDistance: 205
+    maxHeight: 200
+  - prefab: Raft,Karve,VikingShip,VikingShip_Ashlands
+    maxDistance: 12
+    maxHeight: 15
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•recall•exteriorX_<x>> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•recall•exteriorZ_<z>> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•recall•exteriorY_<y>> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•recall•exteriorReady_1> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•recall•exteriorTicks_<ticks>>
+  globalKeys: allowspicers
+- name: enigma•recall•deathSnapshot
+  ints:
+  - enigma•recall•exteriorReady, 1
+  - enigma•recall•snapshotCaptured, 1
+  strings:
+  - enigma•recall•exteriorX, <add_0_<load_<long_owner>enigma•recall•deathX>>
+  - enigma•recall•exteriorZ, <add_0_<load_<long_owner>enigma•recall•deathZ>>
+  - enigma•recall•exteriorY, <add_0_<load_<long_owner>enigma•recall•deathY>>
+- prefab: Player_tombstone
+  type: poke, findTombstoneRecallPosition
+  filter: int, enigma•recall•routingPending, 1
+  poke:
+  - prefab: Skull1
+    maxDistance: 25
+    maxHeight: 20
+    filters:
+    - int, isRecallGravePoint, 1
+    - long, enigma•recall•ownerCid, <long_owner>
+    limit: 1
+    pars: findTombstoneApproachPosition, <zdo>, <long_owner>
+    delay: 0.1
+  maxY: 3999.99
+  bannedLocations: Crypt2,Crypt3,Crypt4,Crypt4:BlackForest,TrollCave02,SunkenCrypt4,Hildir_crypt,Hildir_cave,MountainCave02,MorgenHole1,MorgenHole2,MorgenHole3,MorgenHole1:Extras,MorgenHole2:Extras,MorgenHole3:Extras,PlaceofMystery3,PlaceofMystery3:Extras,PlaceofMystery3:ExtrasSwamp,PlaceofMystery3:ExtrasBlackForest,PlaceofMystery3:ExtrasMistlands,TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium,MorkBorg,TheDarkestHole,TheDarkestHole:Mountain,TheDarkestHole:BlackForest,MorkBorg:MountainHeights,Mistlands_DvergrTownEntrance1,Mistlands_DvergrTownEntrance2,CharredTowerRuins1_dvergr,StoneHenge1,StoneHenge2,StoneHenge3,StoneHenge4,StoneHenge5,StoneHenge6,PlaceofMystery2,PlaceofMystery1,StoneTower3,StoneTower1,Ruin3,Mistlands_Excavation1,Mistlands_Excavation2,Mistlands_Excavation3,Mistlands_Lighthouse1_new,Mistlands_GuardTower1_new,Mistlands_GuardTower2_new,Mistlands_GuardTower3_new,Greydwarf_camp1,Grave1,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2:ExtrasSwamp,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery1:ExtrasMistlands,PlaceofMystery2:ExtrasMistlands,Mistlands_GuardTower2_new:Extras,Mistlands_GuardTower1_new:Extras,Mistlands_GuardTower3_new:Extras,Mistlands_Lighthouse1_new:Extras,Mistlands_Lighthouse1_new:DeepNorth,Mistlands_GuardTower1_new:DeepNorth,Ruin3:Extras,StoneTower1:Extras,StoneTower3:Extras,WoodVillage1,WoodVillage1:StartTemple,WoodVillage1:BlackForest,WoodVillage1:Swamp,WoodVillage1:HutSwamp,WoodVillage2,WoodVillage2:MixedBlackForest,WoodVillage2:BlackForest,WoodVillage2:Swamp,WoodVillage2:HutSwamp,GoblinCamp2,GoblinCamp2_1,GoblinCamp2_1:BlackForest,CharredFortress,CharredFortress:Mountains,CharredFortress:Plains,TarPit1,TarPit2,TarPit3,TarPit1_1,TarPit2_1,TarPit3_1,GoblinCamp2:BlackForest,Hildir_plainsfortress,OceanCharredFortress,NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+  bannedLocationDistance: 120
+  locationDistance: 120
+- prefab: Player_tombstone
+  type: poke, enigma•recall•searchValidatedExterior
+  condition: <int_enigma•recall•exteriorReady> = 1 AND <long_owner> != 0 AND <int_enigma•recall•routingPending> = 1 AND <string_enigma•recall•exteriorX> >= -11000 AND <string_enigma•recall•exteriorX> <= 11000 AND <string_enigma•recall•exteriorZ> >= -11000 AND <string_enigma•recall•exteriorZ> <= 11000 AND <string_enigma•recall•exteriorY> >= 0 AND <string_enigma•recall•exteriorY> <= 999.99 AND '<string_enigma•recall•exteriorX>' != '' AND '<string_enigma•recall•exteriorZ>' != '' AND '<string_enigma•recall•exteriorY>' != ''
+  poke:
+  - prefab: Skull1
+    maxDistance: 120
+    maxHeight: 100
+    filters:
+    - int, isRecallGravePoint, 1
+    - long, enigma•recall•ownerCid, <long_owner>
+    position: <add_0_<string_enigma•recall•exteriorX>>,<add_0_<string_enigma•recall•exteriorZ>>,<add_0_<string_enigma•recall•exteriorY>>
+    limit: 1
+    pars: findTombstoneApproachPosition, <zdo>, <long_owner>
+    delay: 0.1
+  minY: 4000
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    filter: int, pocket•anchor, 1
+    maxDistance: 205
+    maxHeight: 200
+    position: <add_0_<string_enigma•recall•exteriorX>>,<add_0_<string_enigma•recall•exteriorZ>>,<add_0_<string_enigma•recall•exteriorY>>
+- prefab: Player_tombstone
+  type: poke, enigma•recall•searchValidatedExterior
+  minY: 4000
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    filter: int, pocket•anchor, 1
+    maxDistance: 205
+    maxHeight: 200
+    position: <add_0_<string_enigma•recall•exteriorX>>,<add_0_<string_enigma•recall•exteriorZ>>,<add_0_<string_enigma•recall•exteriorY>>
+  - prefab: Skull1
+    maxDistance: 120
+    maxHeight: 100
+    filters:
+    - int, isRecallGravePoint, 1
+    - long, enigma•recall•ownerCid, <long_owner>
+    position: <add_0_<string_enigma•recall•exteriorX>>,<add_0_<string_enigma•recall•exteriorZ>>,<add_0_<string_enigma•recall•exteriorY>>
+  condition: <int_enigma•recall•exteriorReady> = 1 AND <long_owner> != 0 AND <int_enigma•recall•routingPending> = 1 AND <string_enigma•recall•exteriorX> >= -11000 AND <string_enigma•recall•exteriorX> <= 11000 AND <string_enigma•recall•exteriorZ> >= -11000 AND <string_enigma•recall•exteriorZ> <= 11000 AND <string_enigma•recall•exteriorY> >= 0 AND <string_enigma•recall•exteriorY> <= 999.99 AND '<string_enigma•recall•exteriorX>' != '' AND '<string_enigma•recall•exteriorZ>' != '' AND '<string_enigma•recall•exteriorY>' != '' AND (<addlong_0_<load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0>> = 0) AND (<realtime> >= <long_enigma•recall•recoveryAfter>)
+  spawn:
+  - prefab: Skull1
+    data: enigma•recall•recoveredEntrance
+    triggerRules: true
+  poke:
+  - self: true
+    parameter: findTombstoneRecallPosition
+    delay: 0.5
+  data: long, enigma•recall•recoveryAfter, <addlong_<realtime>_30>
+  injectData: true
+- name: enigma•recall•recoveredEntrance
+  persistent: true
+  position: <add_0_<string_enigma•recall•exteriorX>>,<add_0_<string_enigma•recall•exteriorZ>>,<sub_<add_0_<string_enigma•recall•exteriorY>>_1>
+  ints:
+  - blocksApproachWarning, 1
+  - isRecallGravePoint, 1
+  - enigma•recall•schema, 1
+  - enigma•recall•shared, 0
+  longs:
+  - enigma•recall•ownerCid, <long_owner>
+  strings:
+  - enigma•recall•ownerName, <enigmaText.Fallback281.ReturningViking.19089935b392>
+  - enigma•recall•locationName, <enigmaText.Location.DungeonEntrance>
+- prefab: FireFlies
+  type: poke, enigma•recall•retireCarrier
+  filter: int, wardenSpawnerFireFlies, 1
+  bannedObjects:
+  - prefab: Ghost_Void,BogWitchKvastur,Ghost
+    maxDistance: 8
+    maxHeight: 12
+    filter: int, enigma•graveWarden•identity, 1
+  remove: true
+  triggerRules: false
+- type: realtime, minute
+  globalKeys: allowspicers
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•') AND <addlong_0_<load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0>> = 0 AND <addlong_0_<load_enigma•recall•failedExteriorPending•<globalkey_enigma•world•id=unbound>=0>> = 1
+  poke:
+  - prefab: Skull1
+    position: 7360,7420,5100
+    maxDistance: 2
+    maxHeight: 2
+    limit: 1
+    filter: int, enigma•maintenance•controller, 1
+    pars: enigma•recall•retryFailedExterior, <globalkey_enigma•world•id=unbound>
+- type: realtime, minute
+  globalKeys: allowspicers, enigma•graveWarden•tombstoneSeen
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•') AND <addlong_0_<load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0>> = 0 AND <addlong_0_<load_enigma•recall•failedExteriorPending•<globalkey_enigma•world•id=unbound>=0>> != 1 AND <addlong_0_<load_enigma•recall•failedExteriorIndexed•<globalkey_enigma•world•id=unbound>=0>> = 0
+  poke:
+  - prefab: Skull1
+    position: 7360,7420,5100
+    maxDistance: 2
+    maxHeight: 2
+    limit: 1
+    filter: int, enigma•maintenance•controller, 1
+    pars: enigma•recall•retryFailedExterior, <globalkey_enigma•world•id=unbound>
+- prefab: Skull1
+  type: poke, enigma•recall•retryFailedExterior
+  globalKeys: allowspicers
+  filter: int, enigma•maintenance•controller, 1
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•') AND <addlong_0_<load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0>> = 0 AND 'world•<par1>' = 'world•<globalkey_enigma•world•id=unbound>' AND (<addlong_0_<load_enigma•recall•failedExteriorPending•<globalkey_enigma•world•id=unbound>=0>> = 1 OR <addlong_0_<load_enigma•recall•failedExteriorIndexed•<globalkey_enigma•world•id=unbound>=0>> = 0)
+  poke:
+  - prefab: Player_tombstone
+    position: 0,0,0
+    maxDistance: 1000000000
+    maxHeight: 1000000000
+    limit: 32
+    filters:
+    - int, enigma•recall•exteriorReady, 1
+    - int, enigma•recall•routeFailed, 1
+    parameter: enigma•graveWarden•routeFirst
+    bannedFilters:
+    - int, enigma•recall•routingPending, 1
+    - int, enigma•magic•graveV2Lock, 1
+    - int, enigma•magic•graveV2Handled, 1
+    - long, owner, 0
+    minHeight: 4000
+  - self: true
+    pars: enigma•recall•failedExteriorSample, <par1>, <pokecount_1=0>
+- prefab: Skull1
+  type: poke, enigma•recall•failedExteriorSample
+  filter: int, enigma•maintenance•controller, 1
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•') AND 'world•<par1>' = 'world•<globalkey_enigma•world•id=unbound>' AND <par2> = 0
+  exec: <save_enigma•recall•failedExteriorIndexed•<globalkey_enigma•world•id=unbound>_1> <save_enigma•recall•failedExteriorPending•<globalkey_enigma•world•id=unbound>_0>
+- prefab: Skull1
+  type: poke, enigma•recall•failedExteriorSample
+  filter: int, enigma•maintenance•controller, 1
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•') AND 'world•<par1>' = 'world•<globalkey_enigma•world•id=unbound>' AND <par2> > 0
+  exec: <save_enigma•recall•failedExteriorIndexed•<globalkey_enigma•world•id=unbound>_1> <save_enigma•recall•failedExteriorPending•<globalkey_enigma•world•id=unbound>_1>
+- prefab: Player,Player_tombstone
+  type: poke, enigma•death•recordAccepted
+  condition: (('cid•<long_playerID>' = 'cid•<par_1>' AND <long_playerID> != 0) OR ('cid•<long_owner>' = 'cid•<par_1>' AND <long_owner> != 0)) AND '<par_2>' != '' AND '<par_2>' != '0' AND <addlong_0_<load_enigma•death•record•<par_1>•<par_2>•counted>> = 1 AND '<load_<par_1>enigma•death•latestId>' = '<par_2>' AND <addlong_0_<load_enigma•death•record•<par_1>•<par_2>•recallApplied>> != 1
+  exec: <save_enigma•death•record•<par_1>•<par_2>•recallApplied_1> <save_<par_1>enigma•recall•normalizedId_<par_2>> <save_<par_1>enigma•recall•deathX_<load_enigma•death•record•<par_1>•<par_2>•extX>> <save_<par_1>enigma•recall•deathZ_<load_enigma•death•record•<par_1>•<par_2>•extZ>> <save_<par_1>enigma•recall•deathY_<load_enigma•death•record•<par_1>•<par_2>•extY>> <save_<par_1>enigma•recall•deathReady_<load_enigma•death•record•<par_1>•<par_2>•extReady>> <save_<par_1>enigma•recall•deathTicks_<load_enigma•death•record•<par_1>•<par_2>•ticks>>
+# The grave receipt proves the exact death even if a newer death is already current.
+- prefab: Player_tombstone
+  type: poke, enigma•recall•captureRecordedDeath
+  weight: 1
+  bannedFilter: int, enigma•recall•snapshotCaptured, 1
+  condition: "<long_owner> != 0 AND <long_timeOfDeath> > 0 AND <divlong_<addlong_<sublong_<ticks>_<long_timeOfDeath>>_300000001>_300000001> = 1 AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<par4>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'cid•<par1>' = 'cid•<long_owner>' AND '<par2>' != '' AND '<par2>' != '0' AND 'tick•<par3>' = 'tick•<long_timeOfDeath>' AND 'tick•<load_enigma•death•record•<par1>•<par2>•graveTicks>' = 'tick•<par3>' AND 'zdo•<load_enigma•death•record•<par1>•<par2>•grave>' = 'zdo•<zdo>' AND <addlong_0_<load_enigma•death•record•<par1>•<par2>•counted>> = 1 AND <addlong_0_<load_enigma•death•record•<par1>•<par2>•extReady>> = 1 AND '<load_enigma•death•record•<par1>•<par2>•extX>' != '' AND '<load_enigma•death•record•<par1>•<par2>•extZ>' != '' AND '<load_enigma•death•record•<par1>•<par2>•extY>' != ''"
+  data: enigma•recall•recordedDeathSnapshot
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•recall•indexFailedExterior
+    delay: 0.05
+- prefab: Player_tombstone
+  type: poke, enigma•recall•captureRecordedDeath
+  fallback: true
+  bannedFilter: int, enigma•recall•snapshotCaptured, 1
+  condition: "<long_owner> != 0 AND <long_timeOfDeath> > 0 AND <divlong_<addlong_<sublong_<ticks>_<long_timeOfDeath>>_300000001>_300000001> = 1 AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<par4>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'cid•<par1>' = 'cid•<long_owner>' AND '<par2>' != '' AND '<par2>' != '0' AND 'tick•<par3>' = 'tick•<long_timeOfDeath>' AND 'tick•<load_enigma•death•record•<par1>•<par2>•graveTicks>' = 'tick•<par3>' AND 'zdo•<load_enigma•death•record•<par1>•<par2>•grave>' = 'zdo•<zdo>' AND <addlong_0_<load_enigma•death•record•<par1>•<par2>•counted>> = 1"
+  poke:
+  - self: true
+    parameter: enigma•recall•captureDeath
+- name: enigma•recall•recordedDeathSnapshot
+  ints:
+  - enigma•recall•exteriorReady, 1
+  - enigma•recall•snapshotCaptured, 1
+  strings:
+  - enigma•recall•exteriorX, <add_0_<load_enigma•death•record•<par1>•<par2>•extX>>
+  - enigma•recall•exteriorZ, <add_0_<load_enigma•death•record•<par1>•<par2>•extZ>>
+  - enigma•recall•exteriorY, <add_0_<load_enigma•death•record•<par1>•<par2>•extY>>
+- prefab: Player_tombstone
+  type: poke, enigma•recall•captureDeath
+  bannedFilter: int, enigma•recall•snapshotCaptured, 1
+  condition: "<long_owner> != 0 AND <long_timeOfDeath> > 0 AND <divlong_<addlong_<sublong_<ticks>_<long_timeOfDeath>>_300000001>_300000001> = 1 AND (<addlong_0_<load_<long_owner>enigma•recall•deathReady>> = 1 AND <divlong_<addlong_<sublong_<long_timeOfDeath>_<addlong_0_<load_<long_owner>enigma•recall•deathTicks>>>_210000001>_180000001> = 1 AND ('zdo•<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•recall•normalizedId>•grave>' = 'zdo•<zdo>' OR (('zdo•<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•recall•normalizedId>•grave>' = 'zdo•' OR 'zdo•<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•recall•normalizedId>•grave>' = 'zdo•0' OR 'zdo•<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•recall•normalizedId>•grave>' = 'zdo•0:0') AND ('death•<string_enigma•death•base>' = 'death•' OR 'death•<string_enigma•death•base>' = 'death•0' OR 'death•<string_enigma•death•base>' = 'death•<load_<long_owner>enigma•recall•normalizedId>'))))"
+  data: enigma•recall•deathSnapshot
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•recall•indexFailedExterior
+    delay: 0.05
+- prefab: Player_tombstone
+  type: poke, findTombstoneRecallPosition
+  filter: int, enigma•recall•routingPending, 1
+  poke:
+  - prefab: Skull1
+    maxDistance: 80
+    maxHeight: 200
+    filters:
+    - int, isRecallGravePoint, 1
+    - long, enigma•recall•ownerCid, <long_owner>
+    limit: 1
+    pars: findTombstoneApproachPosition, <zdo>, <long_owner>
+    delay: 0.1
+  maxY: 3999.99
+  locations: Crypt2,Crypt3,Crypt4,Crypt4:BlackForest,TrollCave02,SunkenCrypt4,Hildir_crypt,Hildir_cave,MountainCave02,MorgenHole1,MorgenHole2,MorgenHole3,MorgenHole1:Extras,MorgenHole2:Extras,MorgenHole3:Extras,PlaceofMystery3,PlaceofMystery3:Extras,PlaceofMystery3:ExtrasSwamp,PlaceofMystery3:ExtrasBlackForest,PlaceofMystery3:ExtrasMistlands,TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium,MorkBorg,TheDarkestHole,TheDarkestHole:Mountain,TheDarkestHole:BlackForest,MorkBorg:MountainHeights,Mistlands_DvergrTownEntrance1,Mistlands_DvergrTownEntrance2,CharredTowerRuins1_dvergr,StoneHenge1,StoneHenge2,StoneHenge3,StoneHenge4,StoneHenge5,StoneHenge6,PlaceofMystery2,PlaceofMystery1,StoneTower3,StoneTower1,Ruin3,Mistlands_Excavation1,Mistlands_Excavation2,Mistlands_Excavation3,Mistlands_Lighthouse1_new,Mistlands_GuardTower1_new,Mistlands_GuardTower2_new,Mistlands_GuardTower3_new,Greydwarf_camp1,Grave1,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2:ExtrasSwamp,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery1:ExtrasMistlands,PlaceofMystery2:ExtrasMistlands,Mistlands_GuardTower2_new:Extras,Mistlands_GuardTower1_new:Extras,Mistlands_GuardTower3_new:Extras,Mistlands_Lighthouse1_new:Extras,Mistlands_Lighthouse1_new:DeepNorth,Mistlands_GuardTower1_new:DeepNorth,Ruin3:Extras,StoneTower1:Extras,StoneTower3:Extras,WoodVillage1,WoodVillage1:StartTemple,WoodVillage1:BlackForest,WoodVillage1:Swamp,WoodVillage1:HutSwamp,WoodVillage2,WoodVillage2:MixedBlackForest,WoodVillage2:BlackForest,WoodVillage2:Swamp,WoodVillage2:HutSwamp,GoblinCamp2,GoblinCamp2_1,GoblinCamp2_1:BlackForest,CharredFortress,CharredFortress:Mountains,CharredFortress:Plains,TarPit1,TarPit2,TarPit3,TarPit1_1,TarPit2_1,TarPit3_1,GoblinCamp2:BlackForest,Hildir_plainsfortress,OceanCharredFortress,NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+  locationDistance: 120
+  bannedLocations: GoblinCamp2,GoblinCamp2:BlackForest,GoblinCamp2_1,GoblinCamp2_1:BlackForest,NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+  bannedLocationDistance: 120
+- prefab: Player_tombstone
+  type: poke, findTombstoneRecallPosition
+  filter: int, enigma•recall•routingPending, 1
+  poke:
+  - prefab: Skull1
+    maxDistance: 150
+    maxHeight: 200
+    filters:
+    - int, isRecallGravePoint, 1
+    - long, enigma•recall•ownerCid, <long_owner>
+    limit: 1
+    pars: findTombstoneApproachPosition, <zdo>, <long_owner>
+    delay: 0.1
+  maxY: 3999.99
+  locations: GoblinCamp2,GoblinCamp2:BlackForest,GoblinCamp2_1,GoblinCamp2_1:BlackForest,NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+  locationDistance: 120
+- prefab: Player_tombstone
+  type: poke, enigma•recall•queueDungeonWarning
+  minY: 1000
+  filter: int, enigma•recall•routeFailed, 1
+  condition: <long_owner> != 0
+  bannedFilter: int, enigma•recall•warningShown, 1
+  exec: <save_<long_owner>enigma•recall•warningPending_1>
+- prefab: Player
+  type: state, resetcloth
+  keys: <cid>enigma•recall•warningPending 1
+  condition: (<int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0)
+  poke:
+  - self: true
+    parameter: enigma•recall•checkDungeonWarning
+    delay: 0.1
+- prefab: Player
+  type: create
+  poke:
+  - self: true
+    parameter: enigma•recall•checkDungeonWarning
+    delay: 12
+- prefab: Player
+  type: poke, enigma•recall•checkDungeonWarning
+  keys: <cid>enigma•recall•warningPending 1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ((<int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0))'
+  exec: <clear_<cid>enigma•recall•warningPending>
+  poke:
+  - prefab: Player_tombstone
+    maxDistance: 30000
+    maxHeight: 12000
+    filters:
+    - long, owner, <cid>
+    - int, enigma•recall•routeFailed, 1
+    bannedFilter: int, enigma•recall•warningShown, 1
+    pars: enigma•recall•warnDungeonOwner, <zdo>, <cid>
+- prefab: Player_tombstone
+  type: poke, enigma•recall•warnDungeonOwner
+  minY: 1000
+  filters:
+  - long, owner, <par_2>
+  - int, enigma•recall•routeFailed, 1
+  bannedFilter: int, enigma•recall•warningShown, 1
+  data: int, enigma•recall•warningShown, 1
+  injectData: true
+  poke:
+  - target: <par_1>
+    pars: enigma•recall•dungeonWarning, <long_owner>
+- prefab: Player
+  type: poke, enigma•recall•dungeonWarning
+  condition: '''cid•<cid>'' = ''cid•<par_1>'''
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.TombstoneRecallPoints.YourTombstoneIsStillInsideNoSafe>
+- prefab: Player_tombstone
+  type: poke, enigma•recall•captureDeath
+  bannedFilter: int, enigma•recall•snapshotCaptured, 1
+  condition: "<long_owner> != 0 AND <long_timeOfDeath> > 0 AND <divlong_<addlong_<sublong_<ticks>_<long_timeOfDeath>>_300000001>_300000001> = 1 AND NOT (<addlong_0_<load_<long_owner>enigma•recall•deathReady>> = 1 AND <divlong_<addlong_<sublong_<long_timeOfDeath>_<addlong_0_<load_<long_owner>enigma•recall•deathTicks>>>_210000001>_180000001> = 1 AND ('zdo•<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•recall•normalizedId>•grave>' = 'zdo•<zdo>' OR (('zdo•<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•recall•normalizedId>•grave>' = 'zdo•' OR 'zdo•<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•recall•normalizedId>•grave>' = 'zdo•0' OR 'zdo•<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•recall•normalizedId>•grave>' = 'zdo•0:0') AND ('death•<string_enigma•death•base>' = 'death•' OR 'death•<string_enigma•death•base>' = 'death•0' OR 'death•<string_enigma•death•base>' = 'death•<load_<long_owner>enigma•recall•normalizedId>')))) AND <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<long_owner>enigma•recall•exteriorReady>> = 1 AND <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<long_owner>enigma•recall•exteriorTicks>> > 0 AND <sublong_<long_timeOfDeath>_<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<long_owner>enigma•recall•exteriorTicks>>> >= 0"
+  data: enigma•recall•graveSnapshot
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•recall•indexFailedExterior
+    delay: 0.05
+- name: enigma•recall•graveSnapshot
+  ints:
+  - enigma•recall•exteriorReady, 1
+  - enigma•recall•snapshotCaptured, 1
+  strings:
+  - enigma•recall•exteriorX, <add_0_<load_<globalkey_enigma•world•id=unbound>•<long_owner>enigma•recall•exteriorX>>
+  - enigma•recall•exteriorZ, <add_0_<load_<globalkey_enigma•world•id=unbound>•<long_owner>enigma•recall•exteriorZ>>
+  - enigma•recall•exteriorY, <add_0_<load_<globalkey_enigma•world•id=unbound>•<long_owner>enigma•recall•exteriorY>>
+- prefab: Player_tombstone
+  type: poke, findTombstoneRecallPosition
+  minY: 4000
+  condition: <int_enigma•recall•exteriorReady> = 1 AND <long_owner> != 0 AND <int_enigma•recall•routingPending> = 1 AND <string_enigma•recall•exteriorX> >= -11000 AND <string_enigma•recall•exteriorX> <= 11000 AND <string_enigma•recall•exteriorZ> >= -11000 AND <string_enigma•recall•exteriorZ> <= 11000 AND <string_enigma•recall•exteriorY> >= 0 AND <string_enigma•recall•exteriorY> <= 999.99 AND '<string_enigma•recall•exteriorX>' != '' AND '<string_enigma•recall•exteriorZ>' != '' AND '<string_enigma•recall•exteriorY>' != ''
+  poke:
+  - self: true
+    parameter: enigma•recall•searchValidatedExterior
+    delay: 0.01
+- prefab: Player_tombstone
+  type: poke, findTombstoneRecallPosition
+  minY: 4000
+  bannedFilter: int, enigma•recall•invalidExteriorLogged, 1
+  condition: <int_enigma•recall•routingPending> = 1
+  data: int, enigma•recall•invalidExteriorLogged, 1
+  injectData: true
+  fallback: true
+- prefab: Player_tombstone
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•queueWaitingNotice
+  filters:
+  - long, owner, <par1>
+  - int, enigma•graveWarden•movePending, 0
+  - int, enigma•graveWarden•noticePending, 1
+  condition: (<par1> != 0 AND '<par2>' != '' AND '<par6>' != '' AND '<string_enigma•graveWarden•recallToken>' != '')
+  poke:
+  - self: true
+    pars: enigma•graveWarden•deliverWaitingNotice, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <string_enigma•graveWarden•recallToken>
+    delay: 1.45
+- prefab: Player_tombstone
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•deliverWaitingNotice
+  filters:
+  - long, owner, <par1>
+  - int, enigma•graveWarden•movePending, 0
+  - int, enigma•graveWarden•noticePending, 1
+  - string, enigma•graveWarden•recallToken, <par7>
+  condition: (<par1> != 0 AND '<par2>' != '' AND '<par6>' != '' AND '<par7>' != '')
+  poke:
+  - target: <par2>
+    pars: enigma•graveWarden•waitingGravePrivate, <par1>, <par3>, <par4>, <par5>, <zdo>, <par7>, <par6>
+- prefab: Player_tombstone
+  type: poke, enigma•graveWarden•consumeWaitingNotice
+  filters:
+  - long, owner, <par1>
+  - int, enigma•graveWarden•movePending, 0
+  - int, enigma•graveWarden•noticePending, 1
+  - string, enigma•graveWarden•recallToken, <par2>
+  condition: (<par1> != 0 AND '<par2>' != '' AND '<par3>' != '')
+  data: int, enigma•graveWarden•noticePending, 0
+  injectData: true
+  poke:
+  - target: <par3>
+    parameter: enigma•graveWarden•waitingNoticeFx
+    delay: 0.01
+- prefab: Ghost_Void,BogWitchKvastur,Ghost
+  type: poke, enigma•graveWarden•waitingNoticeFx
+  filter: int, enigma•graveWarden•identity, 1
+  spawn:
+  - prefab: vfx_ShadowPerson_death
+    triggerRules: false
+- prefab: Player_tombstone
+  type: poke, enigma•graveWarden•recallCompleted
+  filters:
+  - int, enigma•graveWarden•movePending, 0
+  - string, enigma•graveWarden•recallToken, <par_1>
+  - string, enigma•graveWarden•anchorZdo, <par_2>
+  condition: <long_owner> != 0
+  poke:
+  - prefab: Ghost_Void,BogWitchKvastur,Ghost
+    limit: 1
+    maxDistance: 100
+    maxHeight: 30
+    filters:
+    - int, enigma•graveWarden•identity, 1
+    - string, enigma•graveWarden•anchorZdo, <par_2>
+    pars: enigma•graveWarden•graveArrived, <par_1>, <par_2>
+- prefab: Player,Player_tombstone
+  type: poke, enigma•death•recordMetadata
+  condition: (('cid•<long_playerID>' = 'cid•<par_1>' AND <long_playerID> != 0) OR ('cid•<long_owner>' = 'cid•<par_1>' AND <long_owner> != 0)) AND '<par_2>' != '' AND '<par_2>' != '0' AND <addlong_0_<load_enigma•death•record•<par_1>•<par_2>•counted>> = 1 AND '<load_<par_1>enigma•death•latestId>' = '<par_2>' AND '<load_<par_1>enigma•recall•normalizedId>' = '<par_2>'
+  exec: <save_<par_1>enigma•recall•deathTicks_<load_enigma•death•record•<par_1>•<par_2>•ticks>>
+- prefab: Player_tombstone
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•selectRecallMove
+  condition: <par9> > 0 AND <long_enigma•graveWarden•moveEpoch> = <par9> AND <long_owner> != 0 AND 'cid•<long_owner>' = 'cid•<par8>'
+  filters:
+  - int, enigma•graveWarden•movePending, 1
+  - string, enigma•graveWarden•anchorZdo, <par6>
+  - string, enigma•graveWarden•recallToken, <par7>
+  - int, InUse, 1
+  data: int, enigma•graveWarden•movePending, 0
+  injectData: true
+  bannedFilters:
+  - int, enigma•magic•graveV2Lock, 1
+  - int, enigma•magic•graveV2Handled, 1
+- prefab: Player_tombstone
+  type: create
+  bannedGlobalKeys: enigma•graveWarden•tombstoneSeen
+  commands:
+  - setkey enigma•graveWarden•tombstoneSeen
+
+# An older sample in the Pocket is not a dungeon exterior.
+- prefab: Player_tombstone
+  type: poke, enigma•recall•searchValidatedExterior
+  minY: 4000
+  filters:
+  - int, enigma•recall•routingPending, 1
+  - int, enigma•recall•exteriorReady, 1
+  objects:
+  - prefab: LocationProxy,Skull1
+    filter: int, pocket•anchor, 1
+    maxDistance: 205
+    maxHeight: 200
+    position: <add_0_<string_enigma•recall•exteriorX>>,<add_0_<string_enigma•recall•exteriorZ>>,<add_0_<string_enigma•recall•exteriorY>>
+  data: int, enigma•recall•exteriorReady, 0
+  injectData: true
+  poke:
+  - self: true
+    parameter: findTombstoneRecallPosition
+    delay: 0.05
+
+- name: enigma•recall441•manualPoint
+  ints:
+  - enigma•recall441•manualPoint, 1
+  - isRecallGravePoint, 1
+  - blocksApproachWarning, 1
+  - enigma•recall•schema, 1
+  - ZNetView.m_persistent, 1
+  longs:
+  - enigma•recall441•createdAt, <realtime>
+  - matchID, <pid>
+  - enigma•recall•ownerCid, <cid>
+  strings:
+  - enigma•recall•ownerName, <pname>
+  - enigma•recall•locationName, <enigmaText.Location.ChosenRecallPoint>
+  - enigma•recall441•requester, <zdo>
+  - enigma•recall441•requestSerial, <load_<cid>enigma•recall441•requestSerial>
+  - enigma•recall441•requestX, <x>
+  - enigma•recall441•requestZ, <z>
+  - enigma•recall441•requestY, <y>
+- prefab: Skull1
+  type: create
+  condition: <int_enigma•recall441•manualPoint=0> = 1 AND (<long_enigma•recall441•createdAt> > 0 AND <sublong_<realtime>_<long_enigma•recall441•createdAt>> >= 0 AND <sublong_<realtime>_<long_enigma•recall441•createdAt>>
+    <= 10 AND <long_enigma•recall•ownerCid> != 0 AND '<string_enigma•recall441•requestSerial>' != '' AND 'serial•<string_enigma•recall441•requestSerial>' = 'serial•<load_<long_enigma•recall•ownerCid>enigma•recall441•requestSerial>')
+  data: string, enigma•recall441•birthZdo, <zdo>
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•recall441•replacementBorn
+    delay: 0.01
+- prefab: Skull1
+  type: poke, enigma•recall441•replacementBorn
+  globalKeys: allowspicers
+  filters:
+  - int, isRecallGravePoint, 1
+  - int, enigma•recall441•manualPoint, 1
+  condition: >-
+    <long_enigma•recall•ownerCid> != 0 AND '<string_enigma•recall441•requestSerial>' != ''
+    AND 'serial•<string_enigma•recall441•requestSerial>' = 'serial•<load_<long_enigma•recall•ownerCid>enigma•recall441•requestSerial>'
+    AND 'zdo•<string_enigma•recall441•birthZdo>' = 'zdo•<zdo>'
+    AND '<string_enigma•recall441•requestX>' != '' AND '<string_enigma•recall441•requestZ>' != '' AND '<string_enigma•recall441•requestY>' != ''
+  exec: <save_<long_enigma•recall•ownerCid>enigma•secret•recallPointReady_1>
+  poke:
+  - target: <string_enigma•recall441•requester>
+    pars: enigma•recall441•confirm, <long_enigma•recall•ownerCid>
+  - prefab: Skull1
+    position: <string_enigma•recall441•requestX>,<string_enigma•recall441•requestZ>,<string_enigma•recall441•requestY>
+    limit: 1
+    maxDistance: 60
+    maxHeight: 6000
+    filters:
+    - int, isRecallGravePoint, 1
+    - long, enigma•recall•ownerCid, <long_enigma•recall•ownerCid>
+    pars: removePreviousRecallSkulls, <long_enigma•recall•ownerCid>, <zdo>, <string_enigma•recall441•requestSerial>, <x>, <z>, <y>
+- prefab: Player
+  type: poke, enigma•recall441•confirm
+  condition: >-
+    '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'
+    AND 'cid•<cid>' = 'cid•<par1>'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white><enigmaText.Recall441.SetConfirmed></color><enigma•commandHud•upper>
+    3: int, 0
+- prefab: Player
+  type: say, setrecall
+  globalKeys: allowspicers
+  maxY: 2999.99
+  weight: 1e30
+  condition: "'<trim_<par>>' = 'setrecall' AND <addlong_0_<load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0>> = 0"
+  objects:
+  - prefab: LocationProxy,Skull1
+    filter: int, pocket•anchor, 1
+    maxDistance: 205
+    maxHeight: 200
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, <enigmaText.Recall441.PocketDenied>
+    3: int, 0
+- prefab: Player
+  type: say, setrecall
+  globalKeys: allowspicers
+  weight: 1e30
+  condition: "'<trim_<par>>' = 'setrecall' AND <addlong_0_<load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0>> != 0"
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, <enigmaText.Recall441.SweepDenied>
+    3: int, 0
+
+# Match the old private positioned relay payload here so the same authenticated rule
+# dispatches the notice before poking the exact tombstone receipt. No client-render ACK.
+- prefab: Player
+  type: poke, enigma•graveWarden•waitingGravePrivate
+  condition: <par1> != 0 AND <owner> != 0 AND 'cid•<long_playerID>' = 'cid•<par1>' AND 'cid•<cid>' = 'cid•<par1>' AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND <distance_<pos>_<par2>,<par3>,<par4>> <= 30 AND '<par5>' != '' AND '<par6>' != '' AND '<par7>' != '' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>'))
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, <par2>,<par3>,<par4>
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.TombstoneRecallPoints.AGraveReturnedUseShowrecallToFind>
+  poke:
+  - target: <par5>
+    pars: enigma•graveWarden•consumeWaitingNotice, <par1>, <par6>, <par7>
+- prefab: Player_tombstone
+  type: poke, enigma•recall•indexFailedExterior
+  filters:
+  - int, enigma•recall•exteriorReady, 1
+  - int, enigma•recall•routeFailed, 1
+  bannedFilters:
+  - int, enigma•recall•routingPending, 1
+  - int, enigma•magic•graveV2Lock, 1
+  - int, enigma•magic•graveV2Handled, 1
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•') AND <y> >= 4000 AND <long_owner> != 0
+  exec: <save_enigma•recall•failedExteriorPending•<globalkey_enigma•world•id=unbound>_1>
+
+- prefab: Skull1,Ghost_Void,BogWitchKvastur,Ghost
+  type: poke, enigma•graveWarden•gazeStepWake2813 * *
+  globalKeys: allowspicers, enigma•graveWarden•tombstoneSeen
+  triggerRules: false
+  poke:
+  - target: <par1>
+    pars: enigma•graveWarden•gazeStepReady2813, <par2>
+- prefab: Player
+  globalKeys: allowspicers, enigma•graveWarden•tombstoneSeen
+  type: poke, enigma•graveWarden•gazeStepReady2813 *
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND ''<cid>'' != '''' AND ''<cid>''
+    != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''actor•<load_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•actor=none>''
+    != ''actor•<zdo>'' OR <load_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•state=0> = 0 OR (<load_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•state=0> = 1
+    AND <realtime> >= <load_<globalkey_enigma•world•id=unbound>•<cid>•graveVisit•recoverAt=0>)) AND "cid•<par1>" = "cid•<cid>"'
+  poke:
+  - prefab: Skull1
+    limit: 1
+    maxDistance: 3
+    maxHeight: 6
+    filters:
+    - int, isRecallGravePoint, 1
+    - long, enigma•recall•ownerCid, <cid>
+    pars: enigma•graveWarden•gazeApproach, <zdo>, <pid>, <cid>
+  - prefab: Ghost_Void,BogWitchKvastur,Ghost
+    limit: 1
+    maxDistance: 3
+    maxHeight: 6
+    filter: int, enigma•graveWarden•identity, 1
+    pars: enigma•graveWarden•gazeApproach, <zdo>, <pid>, <cid>
+  triggerRules: false
+- name: enigma•graveWarden•gazeStepOwnedAnchor2813
+  ints:
+  - isRecallGravePoint, 1
+  longs:
+  - enigma•recall•ownerCid, <cid>
+
+# A single candidate does not need the overlapping marker searches.
+- prefab: Skull1,Ghost_Void,BogWitchKvastur,Ghost
+  type: poke, enigma•graveWarden•gazeIsolated3231 * * * 1
+  globalKeys: allowspicers, enigma•graveWarden•tombstoneSeen
+  triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•graveWarden•gazeApproach, <par1>, <par2>, <par3>
+
+# The empty and solitary cases avoid searching the same movement area twice.
+- prefab: Skull1
+  type: poke, enigma•graveWarden•setupOne3232 * * 1
+  globalKeys: allowspicers
+  triggerRules: false
+  filter: int, isRecallGravePoint, 1
+  poke:
+  - self: true
+    parameter: enigma•graveWarden•ensure
+  - target: <par1>
+    parameter: enigma•graveWarden•setupMeetAfter3232
+- prefab: Ghost_Void,BogWitchKvastur,Ghost
+  type: poke, enigma•graveWarden•setupOne3232 * * 1
+  globalKeys: allowspicers
+  triggerRules: false
+  filter: int, enigma•graveWarden•identity, 1
+  poke:
+  - self: true
+    pars: enigma•graveWarden•meetWaitingGrave, <par2>, <par1>
+- prefab: Player
+  type: poke, enigma•graveWarden•setupMeetAfter3232
+  globalKeys: allowspicers
+  triggerRules: false
+  poke:
+  - &id001
+    prefab: Ghost_Void,BogWitchKvastur,Ghost
+    filter: int, enigma•graveWarden•identity, 1
+    limit: 1
+    maxDistance: 12
+    maxHeight: 20
+    pars: enigma•graveWarden•meetWaitingGrave, <cid>, <zdo>
+- prefab: Player
+  type: poke, enigma•graveWarden•setupOverlap3232
+  globalKeys: allowspicers
+  triggerRules: false
+  poke:
+  - prefab: Skull1
+    filter: int, isRecallGravePoint, 1
+    limit: 1
+    maxDistance: 12
+    maxHeight: 20
+    parameter: enigma•graveWarden•ensure
+  - *id001
+
+# Prepared Frost cave approach markers are already outdoors.
+- prefab: Skull1
+  type: poke, enigma•graveWarden•ensure
+  globalKeys: allowspicers
+  minY: 0
+  maxY: 1000
+  locations: Hildir_cave,MountainCave02
+  locationDistance: 23
+  filter: int, blocksApproachWarning, 1
+  condition: <int_isRecallGravePoint> = 1 AND <long_enigma•recall•ownerCid> != 0 AND <int_enigma•recall•shared> = 0
+  poke:
+  - self: true
+    pars: enigma•graveWarden•frostApproach3740
+- prefab: Skull1
+  globalKeys: allowspicers
+  bannedFilter: int, enigma•graveWarden•frostRetired5967, 1
+  type: poke, enigma•graveWarden•frostApproach3740
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    filter: int, pocket•anchor, 1
+    maxDistance: 205
+    maxHeight: 200
+  - prefab: Ghost_Void,BogWitchKvastur,Ghost
+    maxDistance: 100
+    maxHeight: 6000
+    filter: int, enigma•graveWarden•identity, 1
+  - prefab: FireFlies
+    maxDistance: 100
+    maxHeight: 6000
+    filter: int, wardenSpawnerFireFlies, 1
+  - prefab: LocationProxy
+    filter: hash, locationreference, StoneCircle,StoneCircle:Main,StoneCircle:AshLands,StoneCircle:DeepNorth,StoneCircle:Polar1North,StoneCircle:Polar1South,StoneCircle:Polar2North,StoneCircle:Polar2South,StoneCircle:Polar3North,StoneCircle:Polar3South
+    maxDistance: 15
+    maxHeight: 6000
+  - prefab: LocationProxy
+    filter: hash, locationreference, StartTemple:Red,StartTemple:Main,StartTemple
+    maxDistance: 60
+    maxHeight: 6000
+  - prefab: LocationProxy
+    filter: hash, locationreference, SunkenCrypt4,LeviathanLava,PlaceofMystery1,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery1:ExtrasMistlands,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery2:ExtrasMistlands,PlaceofMystery2:ExtrasSwamp,PlaceofMystery3,PlaceofMystery3:ExtrasBlackForest,PlaceofMystery3:ExtrasMistlands,PlaceofMystery3:ExtrasSwamp,CharredTowerRuins1_dvergr,Hildir_crypt,Hildir_plainsfortress,Crypt2,GoblinCamp2,GoblinCamp2:BlackForest,Crypt3,Crypt4,Crypt4:BlackForest,Mistlands_DvergrTownEntrance1,Mistlands_DvergrTownEntrance2,Mistlands_Giant2,Mistlands_Giant1,TarPit1,TarPit2,TarPit3,TarPit1_1,TarPit2_1,TarPit3_1,Mistlands_RoadPost1,Mistlands_GuardTower1_ruined_new2,Mistlands_GuardTower3_new,Mistlands_GuardTower3_ruined_new,Mistlands_GuardTower1_new,Mistlands_GuardTower2_new,Mistlands_GuardTower1_ruined_new,Mistlands_Lighthouse1_new,Mistlands_Excavation1,Mistlands_Excavation2,Mistlands_Excavation3,Mistlands_Harbour1,MorgenHole1,MorgenHole2,MorgenHole3,TrollCave02,Grave1,Greydwarf_camp1,StoneTower1,StoneTower1:Extras,StoneTower3,StoneTower3:Extras,TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium,MorkBorg,MorkBorg:MountainHeights,TheDarkestHole,TheDarkestHole:Mountain,TheDarkestHole:BlackForest,Mistlands_Harbour1:BankSettlement346,Mistlands_Harbour1:Meadows,NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+    maxDistance: 23
+    maxHeight: 12000
+  data: enigma•graveWarden•spawnReceipt
+  injectData: true
+  spawn:
+  - prefab: FireFlies
+    data: enigma•graveWarden•frostCarrier3740
+    pos: 0,0,4
+    triggerRules: true
+    delay: 0
+  poke:
+  - self: true
+    parameter: enigma•graveWarden•announceAnchor
+    delay: 0.5
+    repeat: 4
+    repeatInterval: 0.5
+  condition: <int_isRecallGravePoint> = 1 AND (<addlong_0_<load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0>> = 0) AND <long_enigma•recall•ownerCid> != 0 AND <int_enigma•recall•shared> = 0
+  minY: 0
+  maxY: 1000
+  filter: int, blocksApproachWarning, 1
+  objects:
+  - prefab: LocationProxy
+    filter: hash, locationreference, Hildir_cave,MountainCave02
+    maxDistance: 23
+    maxHeight: 200
+  objectsLimit: 1
+- name: enigma•graveWarden•frostCarrier3740
+  persistent: true
+  ints:
+  - wardenSpawnerFireFlies, 1
+  - enigma•wardenCarrier•schema, 1
+  - enigma•recall•shared, <int_enigma•recall•shared>
+  - enigma•graveWarden•frostExterior, 1
+  longs:
+  - enigma•recall•ownerCid, <long_enigma•recall•ownerCid>
+  strings:
+  - enigma•graveWarden•anchorZdo, <zdo>
+  - enigma•recall•ownerName, <string_enigma•recall•ownerName>
+  - enigma•recall•locationName, <string_enigma•recall•locationName>
+  - enigma•recall•locationId, <string_enigma•recall•locationId>
+
+- prefab: Skull1
+  type: poke, enigma•graveWarden•ensure
+  globalKeys: allowspicers
+  minY: 0
+  maxY: 1000
+  locations: MorkBorg:MountainHeights
+  locationDistance: 23
+  filter: int, blocksApproachWarning, 1
+  bannedFilter: int, enigma•recall441•manualPoint, 1
+  condition: <int_isRecallGravePoint> = 1 AND <long_enigma•recall•ownerCid> != 0 AND <int_enigma•recall•shared> = 0
+  poke:
+  - self: true
+    pars: enigma•graveWarden•morkApproach4845
+- prefab: Skull1
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•morkApproach4845
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    filter: int, pocket•anchor, 1
+    maxDistance: 205
+    maxHeight: 200
+  - prefab: Ghost_Void,BogWitchKvastur,Ghost
+    maxDistance: 100
+    maxHeight: 6000
+    filter: int, enigma•graveWarden•identity, 1
+  - prefab: FireFlies
+    maxDistance: 100
+    maxHeight: 6000
+    filter: int, wardenSpawnerFireFlies, 1
+  - prefab: LocationProxy
+    filter: hash, locationreference, StoneCircle,StoneCircle:Main,StoneCircle:AshLands,StoneCircle:DeepNorth,StoneCircle:Polar1North,StoneCircle:Polar1South,StoneCircle:Polar2North,StoneCircle:Polar2South,StoneCircle:Polar3North,StoneCircle:Polar3South
+    maxDistance: 15
+    maxHeight: 6000
+  - prefab: LocationProxy
+    filter: hash, locationreference, StartTemple:Red,StartTemple:Main,StartTemple
+    maxDistance: 60
+    maxHeight: 6000
+  - prefab: LocationProxy
+    filter: hash, locationreference, SunkenCrypt4,LeviathanLava,PlaceofMystery1,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery1:ExtrasMistlands,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery2:ExtrasMistlands,PlaceofMystery2:ExtrasSwamp,PlaceofMystery3,PlaceofMystery3:ExtrasBlackForest,PlaceofMystery3:ExtrasMistlands,PlaceofMystery3:ExtrasSwamp,CharredTowerRuins1_dvergr,Hildir_crypt,Hildir_plainsfortress,Crypt2,GoblinCamp2,GoblinCamp2:BlackForest,Crypt3,Crypt4,Crypt4:BlackForest,Mistlands_DvergrTownEntrance1,Mistlands_DvergrTownEntrance2,Mistlands_Giant2,Mistlands_Giant1,TarPit1,TarPit2,TarPit3,TarPit1_1,TarPit2_1,TarPit3_1,Mistlands_RoadPost1,Mistlands_GuardTower1_ruined_new2,Mistlands_GuardTower3_new,Mistlands_GuardTower3_ruined_new,Mistlands_GuardTower1_new,Mistlands_GuardTower2_new,Mistlands_GuardTower1_ruined_new,Mistlands_Lighthouse1_new,Mistlands_Excavation1,Mistlands_Excavation2,Mistlands_Excavation3,Mistlands_Harbour1,MorgenHole1,MorgenHole2,MorgenHole3,TrollCave02,Grave1,Greydwarf_camp1,StoneTower1,StoneTower1:Extras,StoneTower3,StoneTower3:Extras,TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium,MorkBorg,TheDarkestHole,TheDarkestHole:Mountain,TheDarkestHole:BlackForest,Mistlands_Harbour1:BankSettlement346,Mistlands_Harbour1:Meadows,NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+    maxDistance: 23
+    maxHeight: 12000
+  data: enigma•graveWarden•spawnReceipt
+  injectData: true
+  spawn:
+  - prefab: FireFlies
+    data: enigma•graveWarden•morkCarrier4845
+    pos: 0,0,4
+    triggerRules: true
+    delay: 0
+  poke:
+  - self: true
+    parameter: enigma•graveWarden•announceAnchor
+    delay: 0.5
+    repeat: 4
+    repeatInterval: 0.5
+  condition: <int_isRecallGravePoint> = 1 AND (<addlong_0_<load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0>> = 0) AND <long_enigma•recall•ownerCid> != 0 AND <int_enigma•recall•shared> = 0
+  minY: 0
+  maxY: 1000
+  filter: int, blocksApproachWarning, 1
+  bannedFilters:
+  - int, enigma•recall441•manualPoint, 1
+  - int, enigma•graveWarden•frostRetired5967, 1
+  objects:
+  - prefab: LocationProxy
+    filter: hash, locationreference, MorkBorg:MountainHeights
+    maxDistance: 23
+    maxHeight: 24
+  objectsLimit: 1
+- name: enigma•graveWarden•morkCarrier4845
+  persistent: true
+  ints:
+  - wardenSpawnerFireFlies, 1
+  - enigma•wardenCarrier•schema, 1
+  - enigma•recall•shared, <int_enigma•recall•shared>
+  - enigma•graveWarden•mountainMorkExterior4845, 1
+  longs:
+  - enigma•recall•ownerCid, <long_enigma•recall•ownerCid>
+  strings:
+  - enigma•graveWarden•anchorZdo, <zdo>
+  - enigma•recall•ownerName, <string_enigma•recall•ownerName>
+  - enigma•recall•locationName, <string_enigma•recall•locationName>
+  - enigma•recall•locationId, <string_enigma•recall•locationId>
+
+- value: enigma•graveWarden4638•label•671597594, <enigmaText.Relay.GravewardenSetlocationlabel.FulingCamp>
+- value: enigma•graveWarden4638•label•61592954, <enigmaText.Relay.GravewardenSetlocationlabel.FulingCamp>
+- value: enigma•graveWarden4638•label•461601456, <enigmaText.Relay.GravewardenSetlocationlabel.FulingCamp>
+
+- value: enigma•graveWarden4638•label•2066092123, <enigmaText.Relay.GravewardenSetlocationlabel.DvergrGuardTower>
+- value: enigma•graveWarden4638•label•-1016105439, <enigmaText.Relay.GravewardenSetlocationlabel.DvergrGuardTower>
+- value: enigma•graveWarden4638•label•1877456570, <enigmaText.Relay.GravewardenSetlocationlabel.DvergrGuardTower>
+- value: enigma•graveWarden4638•label•2144358681, <enigmaText.Relay.GravewardenSetlocationlabel.DvergrGuardTower>
+- value: enigma•graveWarden4638•label•1187500123, <enigmaText.Relay.GravewardenSetlocationlabel.DvergrLighthouse>
+- value: enigma•graveWarden4638•label•-1906378339, <enigmaText.Relay.GravewardenSetlocationlabel.DvergrLighthouse>
+- value: enigma•graveWarden4638•label•2041777038, <enigmaText.Relay.GravewardenSetlocationlabel.Ruins>
+- prefab: Skull1
+  type: poke, enigma•graveWarden•ensure
+  globalKeys: allowspicers
+  minY: 0
+  maxY: 1000
+  locations: NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+  locationDistance: 23
+  filter: int, blocksApproachWarning, 1
+  bannedFilter: int, enigma•recall441•manualPoint, 1
+  condition: <int_isRecallGravePoint> = 1 AND <long_enigma•recall•ownerCid> != 0 AND <int_enigma•recall•shared> = 0
+  poke:
+  - self: true
+    pars: enigma•graveWarden•ruintakerApproach4884
+- prefab: Skull1
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•ruintakerApproach4884
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    filter: int, pocket•anchor, 1
+    maxDistance: 205
+    maxHeight: 200
+  - prefab: Ghost_Void,BogWitchKvastur,Ghost
+    maxDistance: 100
+    maxHeight: 6000
+    filter: int, enigma•graveWarden•identity, 1
+  - prefab: FireFlies
+    maxDistance: 100
+    maxHeight: 6000
+    filter: int, wardenSpawnerFireFlies, 1
+  - prefab: LocationProxy
+    filter: hash, locationreference, StoneCircle,StoneCircle:Main,StoneCircle:AshLands,StoneCircle:DeepNorth,StoneCircle:Polar1North,StoneCircle:Polar1South,StoneCircle:Polar2North,StoneCircle:Polar2South,StoneCircle:Polar3North,StoneCircle:Polar3South
+    maxDistance: 15
+    maxHeight: 6000
+  - prefab: LocationProxy
+    filter: hash, locationreference, StartTemple:Red,StartTemple:Main,StartTemple
+    maxDistance: 60
+    maxHeight: 6000
+  - prefab: LocationProxy
+    filter: hash, locationreference, SunkenCrypt4,LeviathanLava,PlaceofMystery1,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery1:ExtrasMistlands,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery2:ExtrasMistlands,PlaceofMystery2:ExtrasSwamp,PlaceofMystery3,PlaceofMystery3:ExtrasBlackForest,PlaceofMystery3:ExtrasMistlands,PlaceofMystery3:ExtrasSwamp,CharredTowerRuins1_dvergr,Hildir_cave,Hildir_crypt,Hildir_plainsfortress,Crypt2,GoblinCamp2,GoblinCamp2:BlackForest,Crypt3,Crypt4,Crypt4:BlackForest,Mistlands_DvergrTownEntrance1,Mistlands_DvergrTownEntrance2,MountainCave02,Mistlands_Giant2,Mistlands_Giant1,TarPit1,TarPit2,TarPit3,TarPit1_1,TarPit2_1,TarPit3_1,Mistlands_RoadPost1,Mistlands_GuardTower1_ruined_new2,Mistlands_GuardTower3_new,Mistlands_GuardTower3_ruined_new,Mistlands_GuardTower1_new,Mistlands_GuardTower2_new,Mistlands_GuardTower1_ruined_new,Mistlands_Lighthouse1_new,Mistlands_Excavation1,Mistlands_Excavation2,Mistlands_Excavation3,Mistlands_Harbour1,MorgenHole1,MorgenHole2,MorgenHole3,TrollCave02,Grave1,Greydwarf_camp1,StoneTower1,StoneTower1:Extras,StoneTower3,StoneTower3:Extras,TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium,MorkBorg,MorkBorg:MountainHeights,TheDarkestHole,TheDarkestHole:Mountain,TheDarkestHole:BlackForest,Mistlands_Harbour1:BankSettlement346,Mistlands_Harbour1:Meadows
+    maxDistance: 23
+    maxHeight: 12000
+  data: enigma•graveWarden•spawnReceipt
+  injectData: true
+  spawn:
+  - prefab: FireFlies
+    data: enigma•graveWarden•carrier
+    pos: 0,0,4
+    triggerRules: true
+    delay: 0
+  poke:
+  - self: true
+    parameter: enigma•graveWarden•announceAnchor
+    delay: 0.5
+    repeat: 4
+    repeatInterval: 0.5
+  condition: <int_isRecallGravePoint> = 1 AND (<addlong_0_<load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0>> = 0) AND <long_enigma•recall•ownerCid> != 0 AND <int_enigma•recall•shared> = 0
+  minY: 0
+  maxY: 1000
+  filter: int, blocksApproachWarning, 1
+  bannedFilters:
+  - int, enigma•recall441•manualPoint, 1
+  - int, enigma•graveWarden•frostRetired5967, 1
+  objects:
+  - prefab: LocationProxy
+    filter: hash, locationreference, NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+    maxDistance: 23
+    maxHeight: 24
+  objectsLimit: 1;1
+- value: enigma•graveWarden•arrivalEpoch4982•true, <par3>
+- value: enigma•graveWarden•arrivalEpoch4982•false, -9223372036854775808;9223372036854775807
+
+- prefab: Skull1
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•ensure
+  minY: 0
+  maxY: 1000
+  locations: Greydwarf_camp1
+  locationDistance: 23
+  filters:
+  - int, blocksApproachWarning, 1
+  - string, enigma•recall•locationId, Greydwarf_camp1
+  bannedFilter: int, enigma•recall441•manualPoint, 1
+  condition: <int_isRecallGravePoint> = 1 AND <long_enigma•recall•ownerCid> != 0 AND <int_enigma•recall•shared> = 0
+  poke:
+  - self: true
+    parameter: enigma•graveWarden•greydwarfApproach5242
+- prefab: Skull1
+  globalKeys: allowspicers
+  type: poke, enigma•graveWarden•greydwarfApproach5242
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    filter: int, pocket•anchor, 1
+    maxDistance: 205
+    maxHeight: 200
+  - prefab: Ghost_Void,BogWitchKvastur,Ghost
+    maxDistance: 100
+    maxHeight: 6000
+    filter: int, enigma•graveWarden•identity, 1
+  - prefab: FireFlies
+    maxDistance: 100
+    maxHeight: 6000
+    filter: int, wardenSpawnerFireFlies, 1
+  - prefab: LocationProxy
+    filter: hash, locationreference, StoneCircle,StoneCircle:Main,StoneCircle:AshLands,StoneCircle:DeepNorth,StoneCircle:Polar1North,StoneCircle:Polar1South,StoneCircle:Polar2North,StoneCircle:Polar2South,StoneCircle:Polar3North,StoneCircle:Polar3South
+    maxDistance: 15
+    maxHeight: 6000
+  - prefab: LocationProxy
+    filter: hash, locationreference, StartTemple:Red,StartTemple:Main,StartTemple
+    maxDistance: 60
+    maxHeight: 6000
+  - prefab: LocationProxy
+    filter: hash, locationreference, SunkenCrypt4,LeviathanLava,PlaceofMystery1,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery1:ExtrasMistlands,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery2:ExtrasMistlands,PlaceofMystery2:ExtrasSwamp,PlaceofMystery3,PlaceofMystery3:ExtrasBlackForest,PlaceofMystery3:ExtrasMistlands,PlaceofMystery3:ExtrasSwamp,CharredTowerRuins1_dvergr,Hildir_cave,Hildir_crypt,Hildir_plainsfortress,Crypt2,GoblinCamp2,GoblinCamp2:BlackForest,Crypt3,Crypt4,Crypt4:BlackForest,Mistlands_DvergrTownEntrance1,Mistlands_DvergrTownEntrance2,MountainCave02,Mistlands_Giant2,Mistlands_Giant1,TarPit1,TarPit2,TarPit3,TarPit1_1,TarPit2_1,TarPit3_1,Mistlands_RoadPost1,Mistlands_GuardTower1_ruined_new2,Mistlands_GuardTower3_new,Mistlands_GuardTower3_ruined_new,Mistlands_GuardTower1_new,Mistlands_GuardTower2_new,Mistlands_GuardTower1_ruined_new,Mistlands_Lighthouse1_new,Mistlands_Excavation1,Mistlands_Excavation2,Mistlands_Excavation3,Mistlands_Harbour1,MorgenHole1,MorgenHole2,MorgenHole3,TrollCave02,Grave1,StoneTower1,StoneTower1:Extras,StoneTower3,StoneTower3:Extras,TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium,MorkBorg,MorkBorg:MountainHeights,TheDarkestHole,TheDarkestHole:Mountain,TheDarkestHole:BlackForest,Mistlands_Harbour1:BankSettlement346,Mistlands_Harbour1:Meadows,NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+    maxDistance: 23
+    maxHeight: 12000
+  data: enigma•graveWarden•spawnReceipt
+  injectData: true
+  spawn:
+  - prefab: FireFlies
+    data: enigma•graveWarden•greydwarfCarrier5242
+    pos: 0,0,4
+    triggerRules: true
+    delay: 0
+  poke:
+  - self: true
+    parameter: enigma•graveWarden•announceAnchor
+    delay: 0.5
+    repeat: 4
+    repeatInterval: 0.5
+  condition: <int_isRecallGravePoint> = 1 AND (<addlong_0_<load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0>> = 0) AND <long_enigma•recall•ownerCid> != 0 AND <int_enigma•recall•shared> = 0
+  minY: 0
+  maxY: 1000
+  filters:
+  - int, blocksApproachWarning, 1
+  - string, enigma•recall•locationId, Greydwarf_camp1
+  bannedFilters:
+  - int, enigma•recall441•manualPoint, 1
+  - int, enigma•graveWarden•frostRetired5967, 1
+  objects:
+  - prefab: LocationProxy
+    filter: hash, locationreference, Greydwarf_camp1
+    maxDistance: 23
+    maxHeight: 24
+  objectsLimit: 1
+- name: enigma•graveWarden•greydwarfCarrier5242
+  persistent: true
+  ints:
+  - wardenSpawnerFireFlies, 1
+  - enigma•wardenCarrier•schema, 1
+  - enigma•recall•shared, <int_enigma•recall•shared>
+  - enigma•graveWarden•greydwarfExterior5242, 1
+  longs:
+  - enigma•recall•ownerCid, <long_enigma•recall•ownerCid>
+  strings:
+  - enigma•graveWarden•anchorZdo, <zdo>
+  - enigma•recall•ownerName, <string_enigma•recall•ownerName>
+  - enigma•recall•locationName, <string_enigma•recall•locationName>
+  - enigma•recall•locationId, <string_enigma•recall•locationId>
+- prefab: Ghost_Void,BogWitchKvastur,Ghost
+  globalKeys: allowspicers
+  condition: <int_enigma•graveWarden•identity> = 1 AND <int_enigma•graveWarden•greydwarfExterior5242=0> = 1
+  type: state, step
+  chance: 0.2
+  objectsLimit: 1
+  objects:
+  - prefab: LocationProxy
+    filter: hash, locationreference, StoneCircle,StoneCircle:Main,StoneCircle:AshLands,StoneCircle:DeepNorth,StoneCircle:Polar1North,StoneCircle:Polar1South,StoneCircle:Polar2North,StoneCircle:Polar2South,StoneCircle:Polar3North,StoneCircle:Polar3South
+    maxDistance: 15
+    maxHeight: 6000
+  - prefab: LocationProxy
+    filter: hash, locationreference, StartTemple:Red,StartTemple:Main,StartTemple
+    maxDistance: 60
+    maxHeight: 6000
+  - prefab: LocationProxy
+    filter: hash, locationreference, SunkenCrypt4,LeviathanLava,PlaceofMystery1,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery1:ExtrasMistlands,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery2:ExtrasMistlands,PlaceofMystery2:ExtrasSwamp,PlaceofMystery3,PlaceofMystery3:ExtrasBlackForest,PlaceofMystery3:ExtrasMistlands,PlaceofMystery3:ExtrasSwamp,CharredTowerRuins1_dvergr,Hildir_cave,Hildir_crypt,Hildir_plainsfortress,Crypt2,GoblinCamp2,GoblinCamp2:BlackForest,Crypt3,Crypt4,Crypt4:BlackForest,Mistlands_DvergrTownEntrance1,Mistlands_DvergrTownEntrance2,MountainCave02,Mistlands_Giant2,Mistlands_Giant1,TarPit1,TarPit2,TarPit3,TarPit1_1,TarPit2_1,TarPit3_1,Mistlands_RoadPost1,Mistlands_GuardTower1_ruined_new2,Mistlands_GuardTower3_new,Mistlands_GuardTower3_ruined_new,Mistlands_GuardTower1_new,Mistlands_GuardTower2_new,Mistlands_GuardTower1_ruined_new,Mistlands_Lighthouse1_new,Mistlands_Excavation1,Mistlands_Excavation2,Mistlands_Excavation3,Mistlands_Harbour1,MorgenHole1,MorgenHole2,MorgenHole3,TrollCave02,Grave1,StoneTower1,StoneTower1:Extras,StoneTower3,StoneTower3:Extras,TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium,MorkBorg,MorkBorg:MountainHeights,TheDarkestHole,TheDarkestHole:Mountain,TheDarkestHole:BlackForest,Mistlands_Harbour1:BankSettlement346,Mistlands_Harbour1:Meadows,NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+    maxDistance: 23
+    maxHeight: 12000
+  remove: true
+  triggerRules: false
+- prefab: Skull1
+  globalKeys: allowspicers
+  type: create
+  maxY: 1000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  filter: int, isRecallGravePoint, 1
+  bannedFilter: int, enigma•recall•shared, 1
+  condition: <long_enigma•recall•ownerCid> != 0
+  poke:
+  - prefab: Player
+    maxDistance: 35
+    maxHeight: 30
+    filter: long, playerID, <long_enigma•recall•ownerCid>
+    limit: 1
+    pars: enigma•recall•morkResetWarning5438, <long_enigma•recall•ownerCid>
+    delay: 0.15
+- prefab: Player
+  globalKeys: allowspicers
+  type: poke, enigma•recall•morkResetWarning5438
+  condition: ('<par1>' != '' AND '<par1>' != '0' AND <owner> != 0 AND 'cid•<long_playerID>' = 'cid•<par1>' AND 'cid•<cid>' = 'cid•<par1>' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>'
+    = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')))
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, Center
+    2: string, <color=white>☠</color> <color=red>A Morkhalla reset can erase this recall point.</color> <color=white>☠</color><enigma•commandHud•upper>
+    3: int, 0
+
+- value: enigma•graveWarden•warningReceipt5535•true, |mork5535
+- value: 'enigma•graveWarden•warningReceipt5535•false, '
+
+- prefab: Skull1
+  type: poke, enigma•graveWarden•ensure
+  globalKeys: allowspicers
+  minY: 0
+  maxY: 1000
+  locations: Hildir_crypt
+  locationDistance: 23
+  filters:
+  - int, blocksApproachWarning, 1
+  - int, isRecallGravePoint, 1
+  - int, enigma•recall•schema, 1
+  - int, enigma•recall441•manualPoint, 0
+  - int, enigma•recall•shared, 0
+  condition: <long_enigma•recall•ownerCid> != 0 AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•'
+    AND <addlong_0_<load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0>> = 0
+  bannedObjects:
+  - prefab: Ghost_Void,BogWitchKvastur,Ghost
+    maxDistance: 100
+    maxHeight: 6000
+    filter: int, enigma•graveWarden•identity, 1
+  - prefab: FireFlies
+    maxDistance: 100
+    maxHeight: 6000
+    filter: int, wardenSpawnerFireFlies, 1
+  bannedObjectsLimit: 1
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 23
+    maxHeight: 24
+    limit: 1
+    filters:
+    - hash, location, Hildir_crypt
+    - hash, locationreference, Hildir_crypt
+    pars: enigma•hildirWarden5537•certificate, <zdo>
+- prefab: LocationProxy
+  type: poke, enigma•hildirWarden5537•certificate *
+  minY: 0
+  maxY: 1000
+  filters:
+  - hash, location, Hildir_crypt
+  - hash, locationreference, Hildir_crypt
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND <addlong_0_<load_e6•encounter•suspended•<globalkey_enigma•world•id=unbound>•<int_location>•<x>•<z>>>
+    = 0'
+  poke:
+  - target: <par1>
+    pars: enigma•hildirWarden5537•place, <globalkey_enigma•world•id=unbound>•<int_location>•<x>•<z>, <max_1_<addlong_0_<load_e6•encounter•generation•<globalkey_enigma•world•id=unbound>•<int_location>•<x>•<z>>>>,
+      <zdo>, <globalkey_enigma•world•id=unbound>
+- prefab: Skull1
+  globalKeys: allowspicers
+  bannedFilter: int, enigma•graveWarden•frostRetired5967, 1
+  type: poke, enigma•hildirWarden5537•place * * * *
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    filter: int, pocket•anchor, 1
+    maxDistance: 205
+    maxHeight: 200
+  - prefab: Ghost_Void,BogWitchKvastur,Ghost
+    maxDistance: 100
+    maxHeight: 6000
+    filter: int, enigma•graveWarden•identity, 1
+  - prefab: FireFlies
+    maxDistance: 100
+    maxHeight: 6000
+    filter: int, wardenSpawnerFireFlies, 1
+  - prefab: LocationProxy
+    filter: hash, locationreference, StoneCircle,StoneCircle:Main,StoneCircle:AshLands,StoneCircle:DeepNorth,StoneCircle:Polar1North,StoneCircle:Polar1South,StoneCircle:Polar2North,StoneCircle:Polar2South,StoneCircle:Polar3North,StoneCircle:Polar3South
+    maxDistance: 15
+    maxHeight: 6000
+  - prefab: LocationProxy
+    filter: hash, locationreference, StartTemple:Red,StartTemple:Main,StartTemple
+    maxDistance: 60
+    maxHeight: 6000
+  - prefab: LocationProxy
+    filter: hash, locationreference, SunkenCrypt4,LeviathanLava,PlaceofMystery1,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery1:ExtrasMistlands,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery2:ExtrasMistlands,PlaceofMystery2:ExtrasSwamp,PlaceofMystery3,PlaceofMystery3:ExtrasBlackForest,PlaceofMystery3:ExtrasMistlands,PlaceofMystery3:ExtrasSwamp,CharredTowerRuins1_dvergr,Hildir_plainsfortress,Crypt2,GoblinCamp2,GoblinCamp2:BlackForest,Crypt3,Crypt4,Crypt4:BlackForest,Mistlands_DvergrTownEntrance1,Mistlands_DvergrTownEntrance2,Mistlands_Giant2,Mistlands_Giant1,TarPit1,TarPit2,TarPit3,TarPit1_1,TarPit2_1,TarPit3_1,Mistlands_RoadPost1,Mistlands_GuardTower1_ruined_new2,Mistlands_GuardTower3_new,Mistlands_GuardTower3_ruined_new,Mistlands_GuardTower1_new,Mistlands_GuardTower2_new,Mistlands_GuardTower1_ruined_new,Mistlands_Lighthouse1_new,Mistlands_Excavation1,Mistlands_Excavation2,Mistlands_Excavation3,Mistlands_Harbour1,MorgenHole1,MorgenHole2,MorgenHole3,TrollCave02,Grave1,Greydwarf_camp1,StoneTower1,StoneTower1:Extras,StoneTower3,StoneTower3:Extras,TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium,MorkBorg,MorkBorg:MountainHeights,TheDarkestHole,TheDarkestHole:Mountain,TheDarkestHole:BlackForest,Mistlands_Harbour1:BankSettlement346,Mistlands_Harbour1:Meadows,NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+    maxDistance: 23
+    maxHeight: 12000
+  data: enigma•graveWarden•spawnReceipt
+  injectData: true
+  spawn:
+  - prefab: FireFlies
+    data: enigma•hildirWarden5537•carrier
+    pos: 0,0,4
+    triggerRules: true
+    delay: 0
+  poke:
+  - self: true
+    parameter: enigma•graveWarden•announceAnchor
+    delay: 0.5
+    repeat: 4
+    repeatInterval: 0.5
+  - prefab: Player
+    maxDistance: 35
+    maxHeight: 25
+    filter: long, playerID, <long_enigma•recall•ownerCid>
+    limit: 1
+    pars: enigma•hildirWarden5537•warn, <long_enigma•recall•ownerCid>, <globalkey_enigma•world•id=unbound>
+    delay: 0.15
+  - self: <eq_<pokecount_2=0>_0>
+    pars: enigma•hildirWarden5564•selectInteriorOwner
+  condition: <int_isRecallGravePoint> = 1 AND (<addlong_0_<load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0>> = 0) AND <long_enigma•recall•ownerCid> != 0 AND <int_enigma•recall•shared> = 0 AND 'world•<globalkey_enigma•world•id=unbound>'
+    != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND '<par1>' != '' AND '<par3>' != '' AND '<par3>' != '0:0' AND 'world•<par4>' = 'world•<globalkey_enigma•world•id=unbound>' AND <par2> >= 1 AND <max_1_<addlong_0_<load_e6•encounter•generation•<par1>>>>
+    = <par2> AND <addlong_0_<load_e6•encounter•suspended•<par1>>> = 0 AND '<load_e6•reset•site•<par1>>' = ''
+  minY: 0
+  maxY: 1000
+  objects:
+  - prefab: LocationProxy
+    maxDistance: 23
+    maxHeight: 24
+    filters:
+    - hash, location, Hildir_crypt
+    - hash, locationreference, Hildir_crypt
+  objectsLimit: 1
+  filters:
+  - int, blocksApproachWarning, 1
+  - int, enigma•recall•schema, 1
+  - int, enigma•recall441•manualPoint, 0
+- name: enigma•hildirWarden5537•carrier
+  persistent: true
+  ints:
+  - wardenSpawnerFireFlies, 1
+  - enigma•wardenCarrier•schema, 1
+  - enigma•recall•shared, <int_enigma•recall•shared>
+  - enigma•hildirWarden5537•risk, 1
+  longs:
+  - enigma•recall•ownerCid, <long_enigma•recall•ownerCid>
+  - enigma•hildirWarden5537•generation, <par2>
+  strings:
+  - enigma•graveWarden•anchorZdo, <zdo>
+  - enigma•recall•ownerName, <string_enigma•recall•ownerName>
+  - enigma•recall•locationName, <string_enigma•recall•locationName>
+  - enigma•recall•locationId, <string_enigma•recall•locationId>
+  - enigma•hildirWarden5537•site, <par1>
+  - enigma•hildirWarden5537•proxy, <par3>
+- prefab: Player
+  globalKeys: allowspicers
+  type: poke, enigma•hildirWarden5537•warn * *
+  condition: ('<par1>' != '' AND '<par1>' != '0' AND <owner> != 0 AND 'cid•<long_playerID>' = 'cid•<par1>' AND 'cid•<cid>' = 'cid•<par1>' AND ('str•<pchar>' = 'str•<zdo>' OR
+    ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>'))) AND 'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, Center
+    2: string, <color=white>☠</color> <color=red>A reset can dismiss this Grave-Warden.</color> <color=white>☠</color><enigma•commandHud•upper>
+    3: int, 0
+- prefab: Ghost_Void,BogWitchKvastur,Ghost
+  globalKeys: allowspicers
+  condition: <int_enigma•graveWarden•identity> = 1 AND <int_enigma•graveWarden•frostExterior=0> != 1 AND <int_enigma•graveWarden•mountainMorkExterior4845=0> != 1 AND <int_enigma•graveWarden•greydwarfExterior5242=0> != 1 AND <int_enigma•hildirWarden5537•risk=0>
+    = 1
+  type: state, step
+  chance: 0.2
+  objectsLimit: 1
+  objects:
+  - prefab: LocationProxy
+    filter: hash, locationreference, StoneCircle,StoneCircle:Main,StoneCircle:AshLands,StoneCircle:DeepNorth,StoneCircle:Polar1North,StoneCircle:Polar1South,StoneCircle:Polar2North,StoneCircle:Polar2South,StoneCircle:Polar3North,StoneCircle:Polar3South
+    maxDistance: 15
+    maxHeight: 6000
+  - prefab: LocationProxy
+    filter: hash, locationreference, StartTemple:Red,StartTemple:Main,StartTemple
+    maxDistance: 60
+    maxHeight: 6000
+  - prefab: LocationProxy
+    filter: hash, locationreference, SunkenCrypt4,LeviathanLava,PlaceofMystery1,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery1:ExtrasMistlands,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery2:ExtrasMistlands,PlaceofMystery2:ExtrasSwamp,PlaceofMystery3,PlaceofMystery3:ExtrasBlackForest,PlaceofMystery3:ExtrasMistlands,PlaceofMystery3:ExtrasSwamp,CharredTowerRuins1_dvergr,Hildir_cave,Hildir_plainsfortress,Crypt2,GoblinCamp2,GoblinCamp2:BlackForest,Crypt3,Crypt4,Crypt4:BlackForest,Mistlands_DvergrTownEntrance1,Mistlands_DvergrTownEntrance2,MountainCave02,Mistlands_Giant2,Mistlands_Giant1,TarPit1,TarPit2,TarPit3,TarPit1_1,TarPit2_1,TarPit3_1,Mistlands_RoadPost1,Mistlands_GuardTower1_ruined_new2,Mistlands_GuardTower3_new,Mistlands_GuardTower3_ruined_new,Mistlands_GuardTower1_new,Mistlands_GuardTower2_new,Mistlands_GuardTower1_ruined_new,Mistlands_Lighthouse1_new,Mistlands_Excavation1,Mistlands_Excavation2,Mistlands_Excavation3,Mistlands_Harbour1,MorgenHole1,MorgenHole2,MorgenHole3,TrollCave02,Grave1,Greydwarf_camp1,StoneTower1,StoneTower1:Extras,StoneTower3,StoneTower3:Extras,TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium,MorkBorg,MorkBorg:MountainHeights,TheDarkestHole,TheDarkestHole:Mountain,TheDarkestHole:BlackForest,Mistlands_Harbour1:BankSettlement346,Mistlands_Harbour1:Meadows,NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+    maxDistance: 23
+    maxHeight: 12000
+  remove: true
+  triggerRules: false
+- prefab: Ghost_Void,BogWitchKvastur,Ghost
+  type: poke, enigma•hildirWarden5537•retire * *
+  bannedFilter: string, enigma•hildirWarden5537•proxy, <par2>
+  condition: '''<string_enigma•hildirWarden5537•proxy>'' != '''' AND ''<par2>'' != '''' AND ''<par2>'' != ''0:0'''
+  filters:
+  - int, enigma•graveWarden•identity, 1
+  - int, enigma•hildirWarden5537•risk, 1
+  - string, enigma•hildirWarden5537•site, <par1>
+  remove: true
+  triggerRules: false
+- prefab: FireFlies
+  type: poke, enigma•hildirWarden5537•retire * *
+  bannedFilter: string, enigma•hildirWarden5537•proxy, <par2>
+  condition: '''<string_enigma•hildirWarden5537•proxy>'' != '''' AND ''<par2>'' != '''' AND ''<par2>'' != ''0:0'''
+  filters:
+  - int, wardenSpawnerFireFlies, 1
+  - int, enigma•hildirWarden5537•risk, 1
+  - string, enigma•hildirWarden5537•site, <par1>
+  remove: true
+  triggerRules: false
+
+- prefab: Skull1
+  type: poke, enigma•hildirWarden5564•selectInteriorOwner
+  globalKeys: allowspicers
+  filters:
+  - int, isRecallGravePoint, 1
+  - int, blocksApproachWarning, 1
+  - int, enigma•recall•schema, 1
+  - int, enigma•recall•shared, 0
+  condition: <long_enigma•recall•ownerCid> != 0 AND 'actor•<load_<long_enigma•recall•ownerCid>enigma•online•actor=0:0>' != 'actor•0:0' AND 'actor•<load_<long_enigma•recall•ownerCid>enigma•online•actor=0:0>'
+    != 'actor•'
+  triggerRules: false
+  poke:
+  - target: <load_<long_enigma•recall•ownerCid>enigma•online•actor=0:0>
+    pars: enigma•hildirWarden5564•warnInterior, <long_enigma•recall•ownerCid>, <globalkey_enigma•world•id=unbound>, <x>, <z>
+    delay: 0.15
+- prefab: Player
+  globalKeys: allowspicers
+  type: poke, enigma•hildirWarden5564•warnInterior * * * *
+  condition: ('<par1>' != '' AND '<par1>' != '0' AND <owner> != 0 AND 'cid•<long_playerID>' = 'cid•<par1>' AND 'cid•<cid>' = 'cid•<par1>' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>'
+    = 'str•Server' AND 'str•<pchar>' = 'str•<cid>'))) AND 'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<par3>' != '' AND '<par4>' != '' AND <distance_<x>,<z>,0_<par3>,<par4>,0>
+    <= 64 AND 'actor•<load_<long_playerID>enigma•online•actor=0:0>' = 'actor•<zdo>'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, Center
+    2: string, <color=white>☠</color> <color=red>A reset can dismiss this Grave-Warden.</color> <color=white>☠</color><enigma•commandHud•upper>
+    3: int, 0
+  minY: 4000
+  maxY: 6000
+  locations: Hildir_crypt
+  locationDistance: 64
+  objectsLimit: 1
+  objects:
+  - prefab: DG_Hildir_ForestCrypt
+    maxDistance: 64
+    maxHeight: 64
+  triggerRules: false
+- prefab: FireFlies
+  type: poke, e6•reset•relayFrostAnchor5967 * * * * * * * *
+  filters:
+  - int, wardenSpawnerFireFlies, 1
+  - int, enigma•graveWarden•frostExterior, 1
+  condition: >-
+    '<load_e6•reset•terminal•<par1>>' = 'complete' AND '<par8>' = '<enigmaWorldId>'
+    AND <long_enigma•recall•ownerCid> != 0 AND '<string_enigma•graveWarden•anchorZdo>' != ''
+    AND '<string_enigma•graveWarden•anchorZdo>' != '0:0'
+  poke:
+  - target: <string_enigma•graveWarden•anchorZdo>
+    pars: e6•reset•retireFrostAnchor5967, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>, <long_enigma•recall•ownerCid>
+- prefab: Skull1
+  type: poke, e6•reset•retireFrostAnchor5967 * * * * * * * * *
+  minY: 0
+  maxY: 1000
+  filters:
+  - int, isRecallGravePoint, 1
+  - int, blocksApproachWarning, 1
+  - int, enigma•recall•shared, 0
+  bannedFilters:
+  - int, enigma•recall441•manualPoint, 1
+  - int, enigma•graveWarden•frostRetired5967, 1
+  condition: '''<load_e6•reset•terminal•<par1>>'' = ''complete'' AND ''<par8>'' = ''<enigmaWorldId>'' AND <long_enigma•recall•ownerCid> != 0 AND <long_enigma•recall•ownerCid> = <par9> AND <distance_<x>,<z>,0_<par3>,<par4>,0> <= 23 AND <abs_<sub_<y>_<par5>>>
+    <= 200'
+  objectsLimit: 1;1
+  objects:
+  - prefab: LocationProxy
+    position: <par3>,<par4>,<par5>
+    maxDistance: 0.5
+    maxHeight: 200
+    filters:
+    - int, location, <par6>
+    - int, locationreference, <par7>
+    - string, e6•reset•newOperation, <par1>
+  bannedObjects:
+  - prefab: LocationProxy
+    maxDistance: 23
+    maxHeight: 200
+    filter: hash, locationreference, MountainCave02,Hildir_cave
+    bannedFilter: string, e6•reset•newOperation, <par1>
+  data:
+    ints:
+    - enigma•graveWarden•frostRetired5967, 1
+    longs:
+    - enigma•graveWarden•frostRetiredAt5969, <ticks>
+  injectData: true
+  poke:
+  - prefab: Ghost_Void,BogWitchKvastur,Ghost
+    maxDistance: 8
+    maxHeight: 20
+    filters:
+    - int, enigma•graveWarden•identity, 1
+    - int, enigma•graveWarden•frostExterior, 1
+    - string, enigma•graveWarden•anchorZdo, <zdo>
+    - long, enigma•recall•ownerCid, <long_enigma•recall•ownerCid>
+    pars: e6•reset•retireFrostWarden5967, <par1>, <zdo>, <long_enigma•recall•ownerCid>, <par8>
+  - prefab: FireFlies
+    maxDistance: 8
+    maxHeight: 20
+    filters:
+    - int, wardenSpawnerFireFlies, 1
+    - int, enigma•graveWarden•frostExterior, 1
+    - string, enigma•graveWarden•anchorZdo, <zdo>
+    - long, enigma•recall•ownerCid, <long_enigma•recall•ownerCid>
+    pars: e6•reset•retireFrostWarden5967, <par1>, <zdo>, <long_enigma•recall•ownerCid>, <par8>
+    delay: 0.05
+- prefab: Ghost_Void,BogWitchKvastur,Ghost
+  type: poke, e6•reset•retireFrostWarden5967 * * * *
+  condition: >-
+    '<load_e6•reset•terminal•<par1>>' = 'complete' AND '<par4>' = '<enigmaWorldId>'
+    AND '<par2>' != '' AND '<par2>' != '0:0' AND <par3> != 0
+  filters:
+  - int, enigma•graveWarden•identity, 1
+  - int, enigma•graveWarden•frostExterior, 1
+  - string, enigma•graveWarden•anchorZdo, <par2>
+  - long, enigma•recall•ownerCid, <par3>
+  remove: true
+  triggerRules: false
+- prefab: FireFlies
+  type: poke, e6•reset•retireFrostWarden5967 * * * *
+  condition: >-
+    '<load_e6•reset•terminal•<par1>>' = 'complete' AND '<par4>' = '<enigmaWorldId>'
+    AND '<par2>' != '' AND '<par2>' != '0:0' AND <par3> != 0
+  filters:
+  - int, wardenSpawnerFireFlies, 1
+  - int, enigma•graveWarden•frostExterior, 1
+  - string, enigma•graveWarden•anchorZdo, <par2>
+  - long, enigma•recall•ownerCid, <par3>
+  remove: true
+  triggerRules: false
+- prefab: Skull1
+  type: poke, enigma•graveWarden•rememberArrival4844
+  separate: true
+  globalKeys: allowspicers
+  filters:
+  - int, isRecallGravePoint, 1
+  - int, enigma•graveWarden•frostRetired5967, 1
+  - long, enigma•recall•ownerCid, <par2>
+  condition: >-
+    <par2> != 0 AND <par3=0> > 0 AND '<par1>' != ''
+    AND <par4=0> > <long_enigma•graveWarden•frostRetiredAt5969=0> AND <par4=0> <= <ticks>
+    AND (<long_enigma•graveWarden•frostRetiredAt5969=0> > 0 OR <sublong_<ticks>_<par4=0>> <= 300000000)
+  data: int, enigma•graveWarden•frostRetired5967, 0
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•graveWarden•ensure
+    delay: 0.05

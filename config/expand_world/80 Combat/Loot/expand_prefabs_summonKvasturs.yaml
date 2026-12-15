@@ -1,0 +1,192 @@
+- prefab: ScytheHandle
+  type: create
+  filter: stack1
+  objects:
+  - prefab: ItemDrop
+    maxDistance: 10
+    maxHeight: 5
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 10
+    parameter: scytheDelayMessage
+- prefab: Player
+  type: poke, scytheDelayMessage
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.SummonKvasturs.TooClutteredToSummonAKvastur>
+- prefab: ScytheHandle
+  type: create
+  bannedFilter: stack1
+  objects:
+  - Player, 5
+  bannedObjects:
+  - prefab: ItemDrop
+    maxDistance: 10
+    maxHeight: 5
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 10
+    parameter: scytheWrongQuantityMessage
+- prefab: Player
+  type: poke, scytheWrongQuantityMessage
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.SummonKvasturs.UseASingleHandleToSummonA>
+    delay: 1
+- prefab: ScytheHandle
+  type: create
+  filter: stack1
+  objects:
+  - Player, 5
+  bannedObjects:
+  - prefab: ItemDrop
+    maxDistance: 10
+    maxHeight: 5
+  poke:
+  - self: true
+    parameter: scytheStartsVibrating
+    delay: 1
+  - prefab: Player
+    limit: 1
+    maxDistance: 20
+    parameter: scytheStartsVibratingMessage
+    delay: 0.5
+  - self: true
+    parameter: scytheSpawnsKvasturSuccess
+    delay: 6
+- prefab: ScytheHandle
+  type: poke, scytheStartsVibrating
+  spawn:
+  - prefab: vfx_Potion_eitr_minor
+    delay: 0
+  - prefab: sfx_charred_twitcher_idle
+    delay: 0
+  - prefab: sfx_charred_twitcher_idle
+    delay: 1.5
+  - prefab: sfx_charred_twitcher_idle
+    delay: 3
+- prefab: Player
+  type: poke, scytheStartsVibratingMessage
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.SummonKvasturs.TheScytheHandleHumsWithMagic>
+- prefab: ScytheHandle
+  type: poke, scytheSpawnsKvasturSuccess
+  filter: stack1
+  bannedObjectsLimit: 4
+  bannedObjects:
+  - BogWitchKvastur, 50
+  spawn:
+  - prefab: BogWitchKvastur
+    data: kvasturData
+    delay: 0
+  - prefab: fx_blobLava_explosion
+    delay: 0
+  - prefab: sfx_unstablerock_explosion
+    delay: 0.1
+  - prefab: fx_lightningstaffprojectile_hit
+    delay: 0
+  - prefab: fx_Fader_Roar
+    delay: 0.1
+  - prefab: vfx_Potion_stamina_medium
+    delay: 0.1
+  remove: true
+  removeDelay: 0
+  commands:
+  - s            <enigmaText.SummonKvasturs.SummonedAKvasturFromAScytheHandle>
+- prefab: ScytheHandle
+  type: poke, scytheSpawnsKvasturSuccess
+  filter: stack1
+  objectsLimit: 4
+  objects:
+  - BogWitchKvastur, 50
+  spawn:
+  - prefab: vfx_ImpDeath
+    delay: 0.1
+  commands:
+  - s            <enigmaText.SummonKvasturs.ThereAreAlready4KvasturHere>
+- prefab: Player
+  type: state, resetcloth
+  objects:
+  - prefab: BogWitch
+    maxDistance: 4
+    maxHeight: 4
+  spawn:
+  - prefab: sfx_bogwitch_greet
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: sfx_bogwitch_greet,sfx_bogwitch_trade,vfx_Place_smallitem
+- prefab: Player
+  type: state, resetcloth
+  objects:
+  - prefab: BogWitch
+    maxDistance: 4
+    maxHeight: 4
+  condition: "\"cid•<cid>\" != \"cid•\" AND \"cid•<cid>\" != \"cid•0\" AND \"cid•<cid>\" = \"cid•<long_playerID>\" AND <owner> != 0 AND <int_dead=0> = 0 AND <realtime> >= <long_ewp_h60•bogHintAfter=0>"
+  data: long, ewp_h60•bogHintAfter, <addlong_<realtime>_8>
+  injectData: true
+  triggerRules: false
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.SummonKvasturs.BogWitchTradesFulingTotemForPlainsSpice>
+- prefab: GoblinTotem
+  type: create
+  objects:
+  - BogWitch, 5
+  filter: spicePaymentQuantity
+  remove: true
+  commands:
+  - s            <enigmaText.SummonKvasturs.DTFulingTotemForPlainsSpice>
+  weight: 1e30
+  spawns:
+  - SpicePlains, 0,0,0, 0,0,0, spiceQuantity, 0.2
+  - sfx_bogwitch_trade
+  - vfx_Place_smallitem
+- prefab: BlackCore
+  type: create
+  objects:
+  - BogWitch, 5
+  filter: spicePaymentQuantity
+  remove: true
+  commands:
+  - s            <enigmaText.SummonKvasturs.DTBlackCoreForMistlandsSpice>
+  weight: 1e30
+  spawns:
+  - SpiceMistlands, 0,0,0, 0,0,0, spiceQuantity, 0.2
+  - sfx_bogwitch_trade
+  - vfx_Place_smallitem
+- prefab: MoltenCore
+  type: create
+  objects:
+  - BogWitch, 5
+  filter: spicePaymentQuantity
+  remove: true
+  commands:
+  - s            <enigmaText.SummonKvasturs.DTMoltenCoreForAshlandsSpice>
+  weight: 1e30
+  spawns:
+  - SpiceAshlands, 0,0,0, 0,0,0, spiceQuantity, 0.2
+  - sfx_bogwitch_trade
+  - vfx_Place_smallitem

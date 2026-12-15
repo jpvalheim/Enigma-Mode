@@ -1,0 +1,37 @@
+# Reconcile an accepted contract's actor mirror on the existing nearby recovery wake.
+# The saved balance is authoritative. Never change payments, issue markers or receipts.
+# One delayed readback per wake; a fenced continuation cannot recursively retry.
+# Bracket ledger text with nonnumeric sentinels. Quoting alone still allows
+# numeric coercion; both sentinels also preserve leading/trailing whitespace.
+- prefab: NpcTalk
+  type: poke, enigma•coinFollowup•recover
+  filters:
+  - isCoinTrader
+  - int, enigma•coinDeal•schema, 1
+  - int, enigma•coinDeal•paid, 1
+  - int, playerTradedOnce, 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, e21•reset•condemned, 1
+  condition: "'<par1>' != 'mirror-repaired-i20' AND 'contract•<string_enigma•coinDeal•id>' != 'contract•' AND 'actor•<string_enigma•coinDeal•actor>' = 'actor•<zdo>' AND '<load_enigma•coinBalance•<string_enigma•coinDeal•id>>' != '' AND 'ledger•<load_enigma•coinBalance•<string_enigma•coinDeal•id>>•' = 'ledger•<addlong_0_<load_enigma•coinBalance•<string_enigma•coinDeal•id>>>•' AND <addlong_0_<load_enigma•coinBalance•<string_enigma•coinDeal•id>>> >= 0 AND <addlong_0_<load_enigma•coinBalance•<string_enigma•coinDeal•id>>> <= 80 AND <int_wantsCoinPiles> != <addlong_0_<load_enigma•coinBalance•<string_enigma•coinDeal•id>>> AND <long_enigma•coinDeal•leaseUntil> <= <realtime> AND <addlong_0_<load_enigma•coinTraderLease•<zdo>•until>> <= <realtime>"
+  data: int, wantsCoinPiles, <load_enigma•coinBalance•<string_enigma•coinDeal•id>>
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•coinI20•mirrorReadback, <string_enigma•coinDeal•id>, <zdo>, <load_enigma•coinBalance•<string_enigma•coinDeal•id>>
+    delay: 0.05
+- prefab: NpcTalk
+  type: poke, enigma•coinI20•mirrorReadback
+  filters:
+  - isCoinTrader
+  - int, enigma•coinDeal•schema, 1
+  - int, enigma•coinDeal•paid, 1
+  - int, playerTradedOnce, 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, e21•reset•condemned, 1
+  condition: "'contract•<par1>' != 'contract•' AND 'contract•<string_enigma•coinDeal•id>' = 'contract•<par1>' AND 'actor•<zdo>' = 'actor•<par2>' AND 'actor•<string_enigma•coinDeal•actor>' = 'actor•<par2>' AND '<load_enigma•coinBalance•<par1>>' != '' AND 'ledger•<load_enigma•coinBalance•<par1>>•' = 'ledger•<addlong_0_<load_enigma•coinBalance•<par1>>>•' AND <addlong_0_<load_enigma•coinBalance•<par1>>> = <par3> AND <int_wantsCoinPiles> = <par3> AND <par3> >= 0 AND <par3> <= 80 AND <long_enigma•coinDeal•leaseUntil> <= <realtime> AND <addlong_0_<load_enigma•coinTraderLease•<zdo>•until>> <= <realtime>"
+  poke:
+  - self: true
+    pars: enigma•coinFollowup•recover, mirror-repaired-i20
+    delay: 0.001

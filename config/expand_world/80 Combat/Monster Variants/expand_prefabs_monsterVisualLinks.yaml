@@ -1,0 +1,102 @@
+# Matching bursts identify the exact caster and accepted Player recipient.
+# Two direct pokes, no lookup by distance or ownership and no repeating work.
+# One caster burst per event token. Bowstriker shares one matching shooter burst per phase and shot.
+# Source disappearance drops this optional cue, never the original behavior.
+# Damage cues mean dispatched effects; native dodge/block may still reject damage.
+- prefab: Player
+  type: poke, enigma•visualLink•triggerRequest * *
+  poke:
+  - target: <par1>
+    pars: enigma•visualLink•triggerSource, <zdo>, <par2>, <par3>
+- prefab: MonsterAI,NpcTalk
+  type: poke, enigma•visualLink•triggerSource * *
+  condition: <len_<par1>> > 0 AND <len_<par2>> > 0
+  data: string, ewp_enigma•visualLink•lastEvent, trigger:<par2>
+  injectData: true
+  triggerRules: false
+  spawn:
+  - prefab: fx_JotunWitch_LightningBolt_Trigger
+    pos: 0,0,1
+    triggerRules: false
+    condition: "'e:<string_ewp_enigma•visualLink•lastEvent>' != 'e:trigger:<par2>'"
+  poke:
+  - target: <par1>
+    pars: enigma•visualLink•triggerVictim, <par2>, <par3>
+- prefab: Player
+  type: poke, enigma•visualLink•triggerVictim
+  condition: "'mode:<par2>' != 'mode:Bow'"
+  spawn:
+  - prefab: fx_JotunWitch_LightningBolt_Trigger
+    pos: 0,0,1
+    triggerRules: false
+- prefab: Player
+  type: poke, enigma•visualLink•triggerVictim * Bow
+  condition: <len_<par1>> > 0 AND 'e:<string_ewp_enigma•visualLink•lastBowWarning>' != 'e:<par1>'
+  data: string, ewp_enigma•visualLink•lastBowWarning, <par1>
+  injectData: true
+  triggerRules: false
+  spawn:
+  - prefab: fx_JotunWitch_LightningBolt_Trigger
+    pos: 0,0,1
+    triggerRules: false
+- prefab: Player
+  type: poke, enigma•visualLink•blueRequest * *
+  poke:
+  - target: <par1>
+    pars: enigma•visualLink•blueSource, <zdo>, <par2>
+- prefab: MonsterAI,NpcTalk
+  type: poke, enigma•visualLink•blueSource * *
+  condition: <len_<par1>> > 0 AND <len_<par2>> > 0
+  data: string, ewp_enigma•visualLink•lastEvent, blue:<par2>
+  injectData: true
+  triggerRules: false
+  spawn:
+  - prefab: vfx_FallenWarrior_death
+    pos: 0,0,1
+    triggerRules: false
+    condition: "'e:<string_ewp_enigma•visualLink•lastEvent>' != 'e:blue:<par2>'"
+  poke:
+  - target: <par1>
+    pars: enigma•visualLink•blueVictim
+- prefab: Player
+  type: poke, enigma•visualLink•blueVictim
+  spawn:
+  - prefab: vfx_FallenWarrior_death
+    pos: 0,0,1
+    triggerRules: false
+- prefab: Player
+  type: poke, enigma•visualLink•powerRequest * *
+  poke:
+  - target: <par1>
+    pars: enigma•visualLink•powerSource, <zdo>, <par2>, <par3>
+- prefab: MonsterAI,NpcTalk
+  type: poke, enigma•visualLink•powerSource * *
+  condition: <len_<par1>> > 0 AND <len_<par2>> > 0
+  data: string, ewp_enigma•visualLink•lastEvent, power:<par2>
+  injectData: true
+  triggerRules: false
+  spawn:
+  - prefab: fx_JotunWitch_LightningBolt_Explosion
+    pos: 0,0,1
+    triggerRules: false
+    condition: "'e:<string_ewp_enigma•visualLink•lastEvent>' != 'e:power:<par2>'"
+  poke:
+  - target: <par1>
+    pars: enigma•visualLink•powerVictim, <par2>, <par3>
+- prefab: Player
+  type: poke, enigma•visualLink•powerVictim
+  condition: "'mode:<par2>' != 'mode:Bow'"
+  spawn:
+  - prefab: fx_JotunWitch_LightningBolt_Explosion
+    pos: 0,0,1
+    triggerRules: false
+- prefab: Player
+  type: poke, enigma•visualLink•powerVictim * Bow
+  condition: <len_<par1>> > 0 AND 'e:<string_ewp_enigma•visualLink•lastBowImpact>' != 'e:<par1>'
+  data: string, ewp_enigma•visualLink•lastBowImpact, <par1>
+  injectData: true
+  triggerRules: false
+  spawn:
+  - prefab: fx_JotunWitch_LightningBolt_Explosion
+    pos: 0,0,1
+    triggerRules: false

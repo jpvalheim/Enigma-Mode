@@ -1,0 +1,556 @@
+# Gifted Karve claims refresh at 00:00, 06:00, 12:00 and 18:00 UTC.
+# The same saved cycle decides when an older gift can retire.
+- prefab: Player
+  # Requested help uses the centre message. Ambient hints keep their usual channel.
+  type: state, step 13
+  bannedFilters:
+  - int, $falling, 1
+  biomes: Meadows,BlackForest,Plains,Mistlands,Ocean,Swamp,DeepNorth
+  bannedKeys: <pid>lesshelp 1
+  maxY: 30
+  minY: 25
+  condition: <long_ewp_enigma•giftedKarve•offerUntil=<long_enigma•giftedKarve•offerUntil>> <= <realtime>
+  poke:
+  - self: true
+    parameter: checkFirstBoatOffer
+- prefab: Player
+  type: poke, checkFirstBoatOffer
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Karve,Raft
+    maxDistance: 12
+    maxHeight: 10
+  - prefab: VikingShip
+    maxDistance: 20
+    maxHeight: 10
+  - prefab: VikingShip_Ashlands
+    maxDistance: 25
+    maxHeight: 10
+  spawn:
+  - prefab: vfx_LightFoot
+    data: int, isFirstBoatAsker, 1
+  poke:
+  - self: true
+    parameter: askFirstBoat
+  condition: <long_ewp_enigma•giftedKarve•offerUntil=<long_enigma•giftedKarve•offerUntil>> <= <realtime> AND ((<addlong_0_<load_enigma•giftedKarve•sharedCycle>> > 0 AND <addlong_0_<load_enigma•giftedKarve•migrationCycle>> > 0 AND <addlong_0_<load_enigma•giftedKarve•sharedCycle>>
+    >= <divlong_<realtime>_21600> AND <addlong_0_<load_<pid>enigma•giftedKarve•sharedClaimCycle>> < <addlong_0_<load_enigma•giftedKarve•sharedCycle>> AND
+    (<addlong_0_<load_enigma•giftedKarve•sharedCycle>> > <addlong_0_<load_enigma•giftedKarve•migrationCycle>> OR (<addlong_0_<load_enigma•giftedKarve•sharedCycle>>
+    = <addlong_0_<load_enigma•giftedKarve•migrationCycle>> AND (<realtime> >= <addlong_0_<load_<pid>enigma•giftedKarve•cooldownUntil>> OR <addlong_0_<load_<pid>enigma•giftedKarve•claimEpoch>>
+    != <addlong_0_<load_enigma•giftedKarve•resetEpoch>>)))) )
+- prefab: Player
+  type: poke, askFirstBoat
+  data: long, ewp_enigma•giftedKarve•offerUntil, <addlong_<realtime>_120>
+  injectData: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: 'string, Gifted Karve: /cheer or /say boat.'
+    3: int, 0
+  clientRpc: []
+- prefab: vfx_LightFoot
+  type: create
+  filter: int, isFirstBoatAsker, 1
+  remove: true
+  removeDelay: 120
+# ╭─ Check the player’s credit against the current cycle before requesting a boat.
+- prefab: Player
+  type: say, boat
+  weight: 1e+30
+  maxY: 31
+  spawn:
+  - prefab: Karve
+    data: enigma•giftedKarve•startingKarve
+    pos: 0,0,40
+    triggerRules: true
+  condition: ('<trim_<par>>' = 'boat') AND (((<addlong_0_<load_enigma•giftedKarve•sharedCycle>> > 0 AND <addlong_0_<load_enigma•giftedKarve•migrationCycle>>
+    > 0 AND <addlong_0_<load_enigma•giftedKarve•sharedCycle>> >= <divlong_<realtime>_21600> AND <addlong_0_<load_<pid>enigma•giftedKarve•sharedClaimCycle>>
+    < <addlong_0_<load_enigma•giftedKarve•sharedCycle>> AND (<addlong_0_<load_enigma•giftedKarve•sharedCycle>> > <addlong_0_<load_enigma•giftedKarve•migrationCycle>>
+    OR (<addlong_0_<load_enigma•giftedKarve•sharedCycle>> = <addlong_0_<load_enigma•giftedKarve•migrationCycle>> AND (<realtime> >= <addlong_0_<load_<pid>enigma•giftedKarve•cooldownUntil>>
+    OR <addlong_0_<load_<pid>enigma•giftedKarve•claimEpoch>> != <addlong_0_<load_enigma•giftedKarve•resetEpoch>>)))) ))
+# ├─ The captured cycle must still be current before the exact boat can spend the credit.
+- prefab: Karve
+  type: create
+  filter: int, enigma•giftedKarve•pendingCommit, 1
+  poke:
+  - target: <string_enigma•giftedKarve•claimantZdo>
+    pars: enigma•giftedKarve•commitCredit, <zdo>, <string_enigma•giftedKarve•account>, <string_enigma•giftedKarve•character>, <string_enigma•giftedKarve•claimantZdo>,
+      <long_enigma•giftedKarve•requestEpoch>, <int_enigma•giftedKarve•requestSchema>, <string_enigma•giftedKarve•commandInput=false>
+  - self: true
+    parameter: enigma•giftedKarve•abortUncommitted
+    delay: 5
+  separate: true
+- prefab: Player
+  type: poke, enigma•giftedKarve•commitCredit
+  data: long, ewp_enigma•giftedKarve•offerUntil, 0
+  injectData: true
+  exec: <save_<pid>enigma•giftedKarve•sharedClaimCycle_<par5>>
+  poke:
+  - target: <par1>
+    pars: enigma•giftedKarve•commitAccepted, <pid>, <cid>, <pname>, <par5>, <zdo>, <par1>, <par7>
+  condition: (<addlong_0_<load_enigma•giftedKarve•sharedCycle>> > 0 AND <addlong_0_<load_enigma•giftedKarve•migrationCycle>> > 0 AND <addlong_0_<load_enigma•giftedKarve•sharedCycle>> >= <divlong_<realtime>_21600> AND <addlong_0_<load_<pid>enigma•giftedKarve•sharedClaimCycle>>
+    < <addlong_0_<load_enigma•giftedKarve•sharedCycle>> AND (<addlong_0_<load_enigma•giftedKarve•sharedCycle>> > <addlong_0_<load_enigma•giftedKarve•migrationCycle>> OR (<addlong_0_<load_enigma•giftedKarve•sharedCycle>> = <addlong_0_<load_enigma•giftedKarve•migrationCycle>>
+    AND (<realtime> >= <addlong_0_<load_<pid>enigma•giftedKarve•cooldownUntil>> OR <addlong_0_<load_<pid>enigma•giftedKarve•claimEpoch>> != <addlong_0_<load_enigma•giftedKarve•resetEpoch>>)))) AND ('pid•<pid>' = 'pid•<par2>' AND
+    'cid•<cid>' = 'cid•<par3>' AND '<zdo>' = '<par4>' AND <addlong_0_<load_enigma•giftedKarve•sharedCycle>> = <par5> AND <par6> = 2)
+  spawn:
+  - prefab: vfx_Place_bed
+  - prefab: sfx_haldor_yea
+- prefab: Karve
+  type: poke, enigma•giftedKarve•commitAccepted
+  filter: int, enigma•giftedKarve•pendingCommit, 1
+  bannedFilter: int, enigma•giftedKarve•committed, 1
+  data: enigma•giftedKarve•accepted
+  injectData: true
+  spawn:
+  - prefab: fx_ShieldCharge_5
+    triggerRules: false
+  - prefab: Neck
+    data: int, temporaryNeck, 1
+    triggerRules: true
+    delay: 3
+  poke:
+  - self: true
+    parameter: giftedKarveRecoveryPulse
+    delay: 2
+    repeat: 5
+    repeatInterval: 10
+  - self: true
+    parameter: enigma•giftedKarve•checkAge
+    delay: 0.01
+  - target: <par5>
+    pars: enigma•giftedKarve•karveHud, <par2>, <par5>, <par7>
+    delay: 0.03
+  condition: <int_enigma•giftedKarve•requestSchema> = 2 AND <long_enigma•giftedKarve•requestEpoch> > 0 AND <long_enigma•giftedKarve•requestEpoch> = <par4> AND 'pid•<string_enigma•giftedKarve•account>' = 'pid•<par1>' AND 'cid•<string_enigma•giftedKarve•character>'
+    = 'cid•<par2>' AND '<string_enigma•giftedKarve•claimantZdo>' = '<par5>' AND '<zdo>' = '<par6>'
+- prefab: Player
+  type: poke, enigma•giftedKarve•karveHud
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<cid>'' = ''cid•<par1>'' AND ''id•<par2>'' = ''id•<zdo>'' AND <owner> != 0 AND ''mode•<par3>'' = ''mode•true'''
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Your gifted Karve has arrived.</color><enigma•commandHud•upper>
+    3: int, 0
+- prefab: Karve
+  type: poke, enigma•giftedKarve•abortUncommitted
+  filter: int, enigma•giftedKarve•pendingCommit, 1
+  bannedFilter: int, enigma•giftedKarve•committed, 1
+  remove: true
+  triggerRules: false
+- prefab: Player
+  type: say, boat
+  fallback: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Move into shallow water before using /say boat.
+    3: int, 0
+  clientRpc: []
+  condition: ('<trim_<par>>' = 'boat') AND (((<addlong_0_<load_enigma•giftedKarve•sharedCycle>> > 0 AND <addlong_0_<load_enigma•giftedKarve•migrationCycle>> > 0 AND <addlong_0_<load_enigma•giftedKarve•sharedCycle>> >= <divlong_<realtime>_21600>
+    AND <addlong_0_<load_<pid>enigma•giftedKarve•sharedClaimCycle>> < <addlong_0_<load_enigma•giftedKarve•sharedCycle>> AND (<addlong_0_<load_enigma•giftedKarve•sharedCycle>> > <addlong_0_<load_enigma•giftedKarve•migrationCycle>>
+    OR (<addlong_0_<load_enigma•giftedKarve•sharedCycle>> = <addlong_0_<load_enigma•giftedKarve•migrationCycle>> AND (<realtime> >= <addlong_0_<load_<pid>enigma•giftedKarve•cooldownUntil>> OR <addlong_0_<load_<pid>enigma•giftedKarve•claimEpoch>>
+    != <addlong_0_<load_enigma•giftedKarve•resetEpoch>>)))) ))
+- prefab: Player
+  types:
+  - say, boat
+  - poke, boat
+  weight: 1e+30
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Boat service is starting; try again shortly.
+    3: int, 0
+  clientRpc: []
+  condition: ('<trim_<par>>' = 'boat') AND NOT (<load_enigma•giftedKarve•sharedCycle=0> > 0 AND <load_enigma•giftedKarve•migrationCycle=0> > 0 AND <load_enigma•giftedKarve•sharedCycle=0> >= <divlong_<realtime>_21600> AND <load_enigma•giftedKarve•sharedCycle=0> >= <load_enigma•giftedKarve•migrationCycle=0>)
+- prefab: Player
+  types:
+  - say, boat
+  - poke, boat
+  weight: 1e+30
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Next gifted Karve in <divlong_<max_1_<sublong_<mullong_<addlong_<load_<pid>enigma•giftedKarve•sharedClaimCycle=0>_1>_21600>_<realtime>>>_3600>h <divlong_<modlong_<max_1_<sublong_<mullong_<addlong_<load_<pid>enigma•giftedKarve•sharedClaimCycle=0>_1>_21600>_<realtime>>>_3600>_60>m
+      <modlong_<max_1_<sublong_<mullong_<addlong_<load_<pid>enigma•giftedKarve•sharedClaimCycle=0>_1>_21600>_<realtime>>>_60>s.
+    3: int, 0
+  clientRpc: []
+  condition: ('<trim_<par>>' = 'boat') AND (<load_enigma•giftedKarve•sharedCycle=0> > 0 AND <load_enigma•giftedKarve•migrationCycle=0> > 0 AND <load_enigma•giftedKarve•sharedCycle=0> >= <divlong_<realtime>_21600> AND <load_enigma•giftedKarve•sharedCycle=0> >= <load_enigma•giftedKarve•migrationCycle=0>) AND <load_<pid>enigma•giftedKarve•sharedClaimCycle=0> >= <load_enigma•giftedKarve•sharedCycle=0>
+- prefab: Player
+  types:
+  - say, boat
+  - poke, boat
+  weight: 1e+30
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Next gifted Karve in <divlong_<max_1_<min_<sublong_<mullong_<addlong_<load_enigma•giftedKarve•sharedCycle=0>_1>_21600>_<realtime>>_<sublong_<load_<pid>enigma•giftedKarve•cooldownUntil=0>_<realtime>>>>_3600>h <divlong_<modlong_<max_1_<min_<sublong_<mullong_<addlong_<load_enigma•giftedKarve•sharedCycle=0>_1>_21600>_<realtime>>_<sublong_<load_<pid>enigma•giftedKarve•cooldownUntil=0>_<realtime>>>>_3600>_60>m
+      <modlong_<max_1_<min_<sublong_<mullong_<addlong_<load_enigma•giftedKarve•sharedCycle=0>_1>_21600>_<realtime>>_<sublong_<load_<pid>enigma•giftedKarve•cooldownUntil=0>_<realtime>>>>_60>s.
+    3: int, 0
+  clientRpc: []
+  condition: ('<trim_<par>>' = 'boat') AND (<load_enigma•giftedKarve•sharedCycle=0> > 0 AND <load_enigma•giftedKarve•migrationCycle=0> > 0 AND <load_enigma•giftedKarve•sharedCycle=0> >= <divlong_<realtime>_21600> AND <load_enigma•giftedKarve•sharedCycle=0> >= <load_enigma•giftedKarve•migrationCycle=0>) AND <load_<pid>enigma•giftedKarve•sharedClaimCycle=0> < <load_enigma•giftedKarve•sharedCycle=0> AND <load_enigma•giftedKarve•sharedCycle=0> = <load_enigma•giftedKarve•migrationCycle=0> AND <realtime> < <addlong_0_<load_<pid>enigma•giftedKarve•cooldownUntil>> AND <addlong_0_<load_<pid>enigma•giftedKarve•claimEpoch>> = <addlong_0_<load_enigma•giftedKarve•resetEpoch>>
+- prefab: Karve
+  type: poke, giftedKarveRecoveryPulse
+  filter: isStartingKarve
+  poke:
+  - self: true
+    parameter: flipit
+- prefab: Neck
+  type: create
+  filter: int, temporaryNeck, 1
+  remove: true
+  removeDelay: 2
+  poke:
+  - self: true
+    pars: enigma•creatureBirth24•depart, 2, 0
+  condition: <int_tfAFK•fixture> != 1
+- prefab: Player
+  condition: ('<trim_<par>>' = 'lesshelp')
+  type: say, lesshelp
+  bannedKeys: <pid>lesshelp 1
+  exec: <save_<pid>lesshelp_1>
+  clientRpc: []
+  spawn:
+  - prefab: fx_guardstone_permitted_add
+    delay: 0.1
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><color=white><enigmaHudIII.enigmaText.Center299.GiftedKarveSystem.AutomaticHelpReduced></color></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  condition: ('<trim_<par>>' = 'lesshelp')
+  type: say, lesshelp
+  keys: <pid>lesshelp 1
+  clientRpc: []
+  objectRpc:
+  - name: Message
+    1: 'enum_message, 1'
+    2: 'string, Automatic help is already reduced.'
+    3: int, 0
+    overwrite: true
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  condition: ('<trim_<par>>' = 'morehelp')
+  type: say, morehelp
+  bannedKeys: <pid>lesshelp 1
+  clientRpc: []
+  objectRpc:
+  - name: Message
+    1: 'enum_message, 1'
+    2: 'string, Automatic help is already on.'
+    3: int, 0
+    overwrite: true
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  condition: ('<trim_<par>>' = 'morehelp')
+  type: say, morehelp
+  keys: <pid>lesshelp 1
+  exec: <clear_<pid>lesshelp>
+  clientRpc: []
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><color=white><enigmaHudIII.enigmaText.Center299.GiftedKarveSystem.AutomaticHelpNormal></color></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- type: realtime, hour
+  poke:
+  - prefab: Karve
+    filters:
+    - isStartingKarve
+    - int, ewp_boat339b•stage, 0
+    - int, e21boatPhase, 0
+    maxDistance: 20000
+    maxHeight: 1000
+    parameter: enigma•giftedKarve•checkAge
+  condition: <sublong_<load_enigma•giftedKarve•sharedCycle=0>_<divlong_<realtime>_21600>> >= 0 AND <sublong_<divlong_<realtime>_3600>_<load_enigma•giftedKarve•lastAgeScanHour=0>>
+    > 0
+  exec: <save_enigma•giftedKarve•lastAgeScanHour_<divlong_<realtime>_3600>>
+- type: globalkey, rungotfirstboatremover
+  remove: true
+  condition: <addlong_0_<load_enigma•giftedKarve•sharedCycle>> = 0
+  exec: <save_enigma•giftedKarve•sharedCycle_<save_enigma•giftedKarve•migrationCycle_<divlong_<realtime>_21600>>>
+# ├─ Commit a newer cycle before waking boats. A repeated tick or backwards clock cannot refresh it again.
+- type: globalkey, rungotfirstboatremover
+  remove: true
+  exec: <save_enigma•giftedKarve•sharedCycle_<divlong_<realtime>_21600>> <save_enigma•giftedKarve•lastAgeScanHour_<divlong_<realtime>_3600>>
+  commands:
+  - s            <enigmaText.GiftedKarveSystem.NjordRestockedHisSupplyOfGiftKarves>
+  poke:
+  - prefab: Karve
+    filters:
+    - isStartingKarve
+    - int, ewp_boat339b•stage, 0
+    - int, e21boatPhase, 0
+    maxDistance: 20000
+    maxHeight: 1000
+    parameter: enigma•giftedKarve•checkAge
+  condition: <addlong_0_<load_enigma•giftedKarve•sharedCycle>> > 0 AND <addlong_0_<load_enigma•giftedKarve•migrationCycle>> > 0 AND <addlong_0_<load_enigma•giftedKarve•sharedCycle>>
+    < <divlong_<realtime>_21600>
+- prefab: Karve
+  type: poke, swapStartingKarveForChest
+  filters:
+  - isStartingKarve
+  - int, ewp_boat339b•stage, 0
+  - int, e21boatPhase, 0
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ((<int_InUse> = 0) AND ((<addlong_0_<load_enigma•giftedKarve•sharedCycle>>
+    > <addlong_0_<load_enigma•giftedKarve•migrationCycle>> AND <addlong_0_<load_enigma•giftedKarve•migrationCycle>> > 0) AND (((<addlong_0_<load_enigma•giftedKarve•sharedCycle>>
+    >= <divlong_<realtime>_21600>) AND (<int_enigma•giftedKarve•pendingCommit> != 1 OR <int_enigma•giftedKarve•committed> = 1) AND (<int_enigma•giftedKarve•sharedCycleSchema>
+    = 0 OR (<int_enigma•giftedKarve•sharedCycleSchema> = 2 AND <long_enigma•giftedKarve•sharedCycle> > 0 AND <long_enigma•giftedKarve•sharedCycle> < <addlong_0_<load_enigma•giftedKarve•sharedCycle>>)))
+    AND ((''<string_enigma•cargo•i21•token>'' != '''' AND ''world•<string_enigma•cargo•i21•world>'' = ''world•<globalkey_enigma•world•id=unbound>'') AND <realtime>
+    >= <addlong_0_<load_<globalkey_enigma•world•id=unbound>•enigma•giftedKarve•cargoLease•<string_enigma•cargo•i21•token>>> AND <len_<byte_items>> >= 8))))'
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 10
+    maxHeight: 10
+  poke:
+  - self: true
+    pars: enigma•giftedKarve•retireVerified
+- prefab: Karve
+  type: poke, enigma•giftedKarve•retireVerified
+  swap:
+  - prefab: CargoCrate
+    triggerRules: false
+    data: enigma•giftedKarve•cargoPresentation
+  filters:
+  - isStartingKarve
+  - int, ewp_boat339b•stage, 0
+  - int, e21boatPhase, 0
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ((<int_InUse> = 0) AND ((<addlong_0_<load_enigma•giftedKarve•sharedCycle>>
+    > <addlong_0_<load_enigma•giftedKarve•migrationCycle>> AND <addlong_0_<load_enigma•giftedKarve•migrationCycle>> > 0) AND (((<addlong_0_<load_enigma•giftedKarve•sharedCycle>>
+    >= <divlong_<realtime>_21600>) AND (<int_enigma•giftedKarve•pendingCommit> != 1 OR <int_enigma•giftedKarve•committed> = 1) AND (<int_enigma•giftedKarve•sharedCycleSchema>
+    = 0 OR (<int_enigma•giftedKarve•sharedCycleSchema> = 2 AND <long_enigma•giftedKarve•sharedCycle> > 0 AND <long_enigma•giftedKarve•sharedCycle> < <addlong_0_<load_enigma•giftedKarve•sharedCycle>>)))
+    AND ((''<string_enigma•cargo•i21•token>'' != '''' AND ''world•<string_enigma•cargo•i21•world>'' = ''world•<globalkey_enigma•world•id=unbound>'') AND <realtime>
+    >= <addlong_0_<load_<globalkey_enigma•world•id=unbound>•enigma•giftedKarve•cargoLease•<string_enigma•cargo•i21•token>>> AND <len_<byte_items>> >= 8))))'
+  exec: <save_<globalkey_enigma•world•id=unbound>•enigma•giftedKarve•cargoLease•<string_enigma•cargo•i21•token>_<addlong_<realtime>_2>>
+  bannedObjects:
+  - prefab: CargoCrate
+    position: 0,0,0
+    maxDistance: 50000
+    maxHeight: 30000
+    filter: string, enigma•cargo•i21•token, <string_enigma•cargo•i21•token>
+  bannedObjectsLimit: 1
+- prefab: Player
+  types:
+  - say, boat?
+  - say, help boat
+  - say, help boat 1
+  - say, help boat 1?
+  - say, help boat?
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND (''<trim_<lower_<par>>>'' = ''boat?'' OR ''<trim_<lower_<par>>>'' = ''help boat'' OR ''<trim_<lower_<par>>>'' = ''help boat 1'' OR ''<trim_<lower_<par>>>'' = ''help boat 1?'' OR ''<trim_<lower_<par>>>'' = ''help boat?'') AND (((<addlong_0_<load_enigma•giftedKarve•sharedCycle>> > 0 AND <addlong_0_<load_enigma•giftedKarve•migrationCycle>> > 0 AND <addlong_0_<load_enigma•giftedKarve•sharedCycle>> >= <divlong_<realtime>_21600> AND <addlong_0_<load_<pid>enigma•giftedKarve•sharedClaimCycle>> < <addlong_0_<load_enigma•giftedKarve•sharedCycle>> AND (<addlong_0_<load_enigma•giftedKarve•sharedCycle>> > <addlong_0_<load_enigma•giftedKarve•migrationCycle>> OR (<addlong_0_<load_enigma•giftedKarve•sharedCycle>> = <addlong_0_<load_enigma•giftedKarve•migrationCycle>> AND (<realtime> >= <addlong_0_<load_<pid>enigma•giftedKarve•cooldownUntil>> OR <addlong_0_<load_<pid>enigma•giftedKarve•claimEpoch>> != <addlong_0_<load_enigma•giftedKarve•resetEpoch>>)))) ))'
+  cancel: true
+  weight: 1.0e+31
+  poke:
+  - self: true
+    pars: enigma•help345•hudRequest, helpCLVI•boat•1, <enigmaText.GiftedKarveSystem.NjordSGiftedKarveSixRealHours>, 30, <enigmaChat.GiftedKarveSystem.NjordSGiftedKarveSixRealHours>
+- prefab: Player
+  types:
+  - say, boat?
+  - say, help boat
+  - say, help boat 1
+  - say, help boat 1?
+  - say, help boat?
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND (''<trim_<lower_<par>>>'' = ''boat?'' OR ''<trim_<lower_<par>>>'' = ''help boat'' OR ''<trim_<lower_<par>>>'' = ''help boat 1'' OR ''<trim_<lower_<par>>>'' = ''help boat 1?'' OR ''<trim_<lower_<par>>>'' = ''help boat?'') AND (NOT ((<addlong_0_<load_enigma•giftedKarve•sharedCycle>> > 0 AND <addlong_0_<load_enigma•giftedKarve•migrationCycle>> > 0 AND <addlong_0_<load_enigma•giftedKarve•sharedCycle>> >= <divlong_<realtime>_21600> AND <addlong_0_<load_<pid>enigma•giftedKarve•sharedClaimCycle>> < <addlong_0_<load_enigma•giftedKarve•sharedCycle>> AND (<addlong_0_<load_enigma•giftedKarve•sharedCycle>> > <addlong_0_<load_enigma•giftedKarve•migrationCycle>> OR (<addlong_0_<load_enigma•giftedKarve•sharedCycle>> = <addlong_0_<load_enigma•giftedKarve•migrationCycle>> AND (<realtime> >= <addlong_0_<load_<pid>enigma•giftedKarve•cooldownUntil>> OR <addlong_0_<load_<pid>enigma•giftedKarve•claimEpoch>> != <addlong_0_<load_enigma•giftedKarve•resetEpoch>>)))) ))'
+  cancel: true
+  weight: 1.0e+31
+  poke:
+  - self: true
+    pars: enigma•help345•hudRequest, helpCLVI•boat•1, <enigmaText.GiftedKarveSystem.NjordSGiftedKarveSixRealHours.2>, 30, <enigmaChat.GiftedKarveSystem.NjordSGiftedKarveSixRealHours.2>
+- name: enigma•giftedKarve•accepted
+  persistent: true
+  longs:
+  - enigma•giftedKarve•sharedCycle, <par4>
+  ints:
+  - enigma•giftedKarve•committed, 1
+  - enigma•giftedKarve•nameSchema, 1
+  - enigma•giftedKarve•sharedCycleSchema, 2
+  strings:
+  - enigma•giftedKarve•account, <par1>
+  - enigma•giftedKarve•character, <par2>
+  - enigma•giftedKarve•ownerName, <par3>
+  - Container.m_name, <enigmaText.Display281.HullGiftedKarvePropertyof.17c025c07733>
+  - Ladder.m_name, <enigmaText.Display281.ClimbontosGiftedKarve.fe703f9e7942>
+- prefab: Player
+  type: state, resetcloth
+  maxY: 3999.99
+  poke:
+  - prefab: Karve
+    filters:
+    - isStartingKarve
+    - int, ewp_boat339b•stage, 0
+    - int, e21boatPhase, 0
+    maxDistance: 80
+    maxHeight: 40
+    parameter: enigma•giftedKarve•checkAge
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''body•<pchar>'' = ''body•<zdo>'' OR
+    (''<pid>'' = ''Server'' AND ''body•<pchar>'' = ''body•<cid>'')) AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound''
+    AND <sublong_<realtime>_<load_enigma•giftedKarve•nextLocalAge•<globalkey_enigma•world•id=unbound>•<cid>=0>> >= 0'
+  exec: <save_enigma•giftedKarve•nextLocalAge•<globalkey_enigma•world•id=unbound>•<cid>_<addlong_<realtime>_12>>
+- prefab: Karve
+  type: poke, enigma•giftedKarve•checkAge
+  condition: <int_InUse> = 0 AND ((<addlong_0_<load_enigma•giftedKarve•sharedCycle>> > <addlong_0_<load_enigma•giftedKarve•migrationCycle>> AND <addlong_0_<load_enigma•giftedKarve•migrationCycle>>
+    > 0) AND ((<addlong_0_<load_enigma•giftedKarve•sharedCycle>> > 0 AND <addlong_0_<load_enigma•giftedKarve•sharedCycle>> >= <divlong_<realtime>_21600>) AND (<int_enigma•giftedKarve•pendingCommit>
+    != 1 OR <int_enigma•giftedKarve•committed> = 1) AND (<int_enigma•giftedKarve•sharedCycleSchema> = 0 OR (<int_enigma•giftedKarve•sharedCycleSchema> = 2 AND <long_enigma•giftedKarve•sharedCycle>
+    > 0 AND <long_enigma•giftedKarve•sharedCycle> < <addlong_0_<load_enigma•giftedKarve•sharedCycle>>))))
+  poke:
+  - self: true
+    parameter: swapStartingKarveForChest
+  filters:
+  - isStartingKarve
+  - int, ewp_boat339b•stage, 0
+  - int, e21boatPhase, 0
+- prefab: Karve
+  type: poke, enigma•giftedKarve•checkAge
+  bannedFilter: int, enigma•giftedKarve•nameSchema, 1
+  condition: (('account•<string_enigma•giftedKarve•account>' != 'account•' AND 'account•<string_enigma•giftedKarve•account>' != 'account•0') OR ('cid•<string_enigma•giftedKarve•character>' != 'cid•' AND 'cid•<string_enigma•giftedKarve•character>'
+    != 'cid•0')) AND 'actor•<load_<string_enigma•giftedKarve•character>enigma•online•actor=<string_enigma•giftedKarve•claimantZdo=0:0>>' != 'actor•' AND 'actor•<load_<string_enigma•giftedKarve•character>enigma•online•actor=<string_enigma•giftedKarve•claimantZdo=0:0>>'
+    != 'actor•0' AND 'actor•<load_<string_enigma•giftedKarve•character>enigma•online•actor=<string_enigma•giftedKarve•claimantZdo=0:0>>' != 'actor•0:0'
+  poke:
+  - target: <load_<string_enigma•giftedKarve•character>enigma•online•actor=<string_enigma•giftedKarve•claimantZdo=0:0>>
+    parameter: enigma•giftedKarve•repairClaimantName <zdo>
+  filters:
+  - isStartingKarve
+  - int, ewp_boat339b•stage, 0
+  - int, e21boatPhase, 0
+- prefab: Player
+  type: poke, enigma•giftedKarve•repairClaimantName
+  poke:
+  - target: <par1>
+    pars: enigma•giftedKarve•repairName, <pid>, <cid>, <pname>, <zdo>
+  condition: '''<pid>'' != '''' AND ''<pid>'' != ''0'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND
+    (''p•<pchar>'' = ''p•<zdo>'' OR (''<pid>'' = ''Server'' AND ''p•<pchar>'' = ''p•<cid>''))'
+- prefab: Karve
+  type: poke, enigma•giftedKarve•repairName
+  bannedFilter: int, enigma•giftedKarve•nameSchema, 1
+  data: enigma•giftedKarve•repairedName
+  injectData: false
+  filters:
+  - isStartingKarve
+  - int, ewp_boat339b•stage, 0
+  - int, e21boatPhase, 0
+  condition: <int_InUse> = 0 AND <int_forward> = 0 AND <long_user> = 0 AND '<par4>' != '' AND '<par4>' != '0:0' AND ('<string_enigma•giftedKarve•claimantZdo>' = '<par4>' OR ('cid•<string_enigma•giftedKarve•character>' = 'cid•<par2>'
+    AND 'cid•<string_enigma•giftedKarve•character>' != 'cid•0' AND 'cid•<string_enigma•giftedKarve•character>' != 'cid•' AND 'actor•<load_<string_enigma•giftedKarve•character>enigma•online•actor=none>' = 'actor•<par4>')) AND ('<string_enigma•giftedKarve•account>'
+    = '' OR '<string_enigma•giftedKarve•account>' = '0' OR '<string_enigma•giftedKarve•account>' = '<par1>') AND ('<string_enigma•giftedKarve•character>' = '' OR '<string_enigma•giftedKarve•character>' = '0' OR '<string_enigma•giftedKarve•character>'
+    = '<par2>') AND (('account•<string_enigma•giftedKarve•account>' != 'account•' AND 'account•<string_enigma•giftedKarve•account>' != 'account•0') OR ('cid•<string_enigma•giftedKarve•character>' != 'cid•' AND 'cid•<string_enigma•giftedKarve•character>'
+    != 'cid•0'))
+  bannedObjects:
+  - prefab: Player
+    filter: enigma•boat07•crewCandidate
+    maxDistance: 16
+    maxHeight: 12
+  bannedObjectsLimit: 1
+- name: enigma•giftedKarve•repairedName
+  ints:
+  - enigma•giftedKarve•nameSchema, 1
+  strings:
+  - enigma•giftedKarve•account, <par1>
+  - enigma•giftedKarve•character, <par2>
+  - enigma•giftedKarve•ownerName, <par3>
+  - Container.m_name, <enigmaText.Display281.sGiftedKarve.0b939d81e176>
+  - Ladder.m_name, <enigmaText.Display281.ClimbontosGiftedKarve.fe703f9e7942>
+- name: enigma•giftedKarve•cargoPresentation
+  ints:
+  - Container.m_width, <int_Container.m_width>
+  - Container.m_height, <int_Container.m_height>
+  - HasFields, 1
+  - HasFieldsContainer, 1
+  strings:
+  - Container.m_name, <string_Container.m_name>
+  - enigma•cargo•i21•token, <string_enigma•cargo•i21•token>
+  - enigma•cargo•i21•world, <string_enigma•cargo•i21•world>
+  persistent: true
+  bytes:
+  - items, <byte_items>
+- prefab: Player
+  type: change, emoteID true
+  bannedFilter: int, dead, 1
+  condition: ('<string_emote>' = 'cheer' OR '<string_emote>' = 'thumbsup') AND ('<pid>' != '' AND '<pid>' != '0' AND <float_health=<float_max_health=<float_Player.m_health=0>>>
+    > 0 AND <long_ewp_enigma•giftedKarve•offerUntil=<long_enigma•giftedKarve•offerUntil>> > <realtime>)
+  poke:
+  - self: true
+    parameter: enigma•giftedKarve•acceptCheerOffer
+- prefab: Player
+  type: poke, enigma•giftedKarve•acceptCheerOffer
+  weight: 1e+30
+  maxY: 31
+  condition: <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <long_ewp_enigma•giftedKarve•offerUntil=<long_enigma•giftedKarve•offerUntil>> > <realtime> AND ((<addlong_0_<load_enigma•giftedKarve•sharedCycle>>
+    > 0 AND <addlong_0_<load_enigma•giftedKarve•migrationCycle>> > 0 AND <addlong_0_<load_enigma•giftedKarve•sharedCycle>> >= <divlong_<realtime>_21600>
+    AND <addlong_0_<load_<pid>enigma•giftedKarve•sharedClaimCycle>> < <addlong_0_<load_enigma•giftedKarve•sharedCycle>> AND (<addlong_0_<load_enigma•giftedKarve•sharedCycle>>
+    > <addlong_0_<load_enigma•giftedKarve•migrationCycle>> OR (<addlong_0_<load_enigma•giftedKarve•sharedCycle>> = <addlong_0_<load_enigma•giftedKarve•migrationCycle>>
+    AND (<realtime> >= <addlong_0_<load_<pid>enigma•giftedKarve•cooldownUntil>> OR <addlong_0_<load_<pid>enigma•giftedKarve•claimEpoch>> != <addlong_0_<load_enigma•giftedKarve•resetEpoch>>))))
+    )
+  spawn:
+  - prefab: Karve
+    data: enigma•giftedKarve•startingKarve
+    pos: 0,0,40
+    triggerRules: true
+- prefab: Player
+  type: poke, enigma•giftedKarve•acceptCheerOffer
+  weight: 1e+30
+  minY: 31
+  condition: <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <long_ewp_enigma•giftedKarve•offerUntil=<long_enigma•giftedKarve•offerUntil>> > <realtime> AND ((<addlong_0_<load_enigma•giftedKarve•sharedCycle>>
+    > 0 AND <addlong_0_<load_enigma•giftedKarve•migrationCycle>> > 0 AND <addlong_0_<load_enigma•giftedKarve•sharedCycle>> >= <divlong_<realtime>_21600>
+    AND <addlong_0_<load_<pid>enigma•giftedKarve•sharedClaimCycle>> < <addlong_0_<load_enigma•giftedKarve•sharedCycle>> AND (<addlong_0_<load_enigma•giftedKarve•sharedCycle>>
+    > <addlong_0_<load_enigma•giftedKarve•migrationCycle>> OR (<addlong_0_<load_enigma•giftedKarve•sharedCycle>> = <addlong_0_<load_enigma•giftedKarve•migrationCycle>>
+    AND (<realtime> >= <addlong_0_<load_<pid>enigma•giftedKarve•cooldownUntil>> OR <addlong_0_<load_<pid>enigma•giftedKarve•claimEpoch>> != <addlong_0_<load_enigma•giftedKarve•resetEpoch>>))))
+    )
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: 'string, Move into shallow water, then Cheer.'
+    3: int, 0
+  clientRpc: []
+- prefab: Player
+  type: poke, enigma•giftedKarve•acceptCheerOffer
+  weight: 1e+30
+  condition: <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <long_ewp_enigma•giftedKarve•offerUntil=<long_enigma•giftedKarve•offerUntil>> > <realtime> AND NOT ((<addlong_0_<load_enigma•giftedKarve•sharedCycle>>
+    > 0 AND <addlong_0_<load_enigma•giftedKarve•migrationCycle>> > 0 AND <addlong_0_<load_enigma•giftedKarve•sharedCycle>> >= <divlong_<realtime>_21600>
+    AND <addlong_0_<load_<pid>enigma•giftedKarve•sharedClaimCycle>> < <addlong_0_<load_enigma•giftedKarve•sharedCycle>> AND (<addlong_0_<load_enigma•giftedKarve•sharedCycle>>
+    > <addlong_0_<load_enigma•giftedKarve•migrationCycle>> OR (<addlong_0_<load_enigma•giftedKarve•sharedCycle>> = <addlong_0_<load_enigma•giftedKarve•migrationCycle>>
+    AND (<realtime> >= <addlong_0_<load_<pid>enigma•giftedKarve•cooldownUntil>> OR <addlong_0_<load_<pid>enigma•giftedKarve•claimEpoch>> != <addlong_0_<load_enigma•giftedKarve•resetEpoch>>))))
+    )
+  poke:
+  - self: true
+    parameter: boat
+# The second swap branch repeats the same bystander check before removing the old boat.
+- prefab: Karve
+  type: poke, swapStartingKarveForChest
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ((<int_InUse> = 0) AND ((<addlong_0_<load_enigma•giftedKarve•sharedCycle>>
+    > <addlong_0_<load_enigma•giftedKarve•migrationCycle>> AND <addlong_0_<load_enigma•giftedKarve•migrationCycle>> > 0) AND (((<addlong_0_<load_enigma•giftedKarve•sharedCycle>>
+    >= <divlong_<realtime>_21600>) AND (<int_enigma•giftedKarve•pendingCommit> != 1 OR <int_enigma•giftedKarve•committed> = 1) AND (<int_enigma•giftedKarve•sharedCycleSchema>
+    = 0 OR (<int_enigma•giftedKarve•sharedCycleSchema> = 2 AND <long_enigma•giftedKarve•sharedCycle> > 0 AND <long_enigma•giftedKarve•sharedCycle> < <addlong_0_<load_enigma•giftedKarve•sharedCycle>>)))
+    AND (''<string_enigma•cargo•i21•token>'' = '''' AND <len_<byte_items>> >= 8))))'
+  filters:
+  - isStartingKarve
+  - int, ewp_boat339b•stage, 0
+  - int, e21boatPhase, 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 10
+    maxHeight: 10
+  data: enigma•cargo•i21•sourceToken
+  injectData: true
+  poke:
+  - self: true
+    parameter: swapStartingKarveForChest
+    delay: 0.01
+
+

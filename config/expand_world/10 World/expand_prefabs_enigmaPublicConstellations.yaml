@@ -1,0 +1,186 @@
+# Public persistent Constellation part and physical-birth receivers.
+- prefab: LocationProxy
+  type: poke, e6•constellation•tokenStart
+  filter: int, e6•constellation•token, 1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''world•<string_e6•constellation•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''<string_e6•constellation•scene>'' != '''' AND ''<load_e6•constellation•state•<string_e6•constellation•scene>>'' = ''started'' AND ''<load_<string_e6•constellation•birth>>'' = '''' AND ''<load_<string_e6•constellation•birth>•scheduled>'' = '''''
+  exec: <save_<string_e6•constellation•birth>•scheduled_<addlong_<ticks>_<mullong_<ceil_<add_5_<max_0_<float_e6•constellation•delay>>>>_10000000>>>
+  poke:
+  - self: true
+    pars: e6•constellation•dispatch, <string_e6•constellation•world>, <string_e6•constellation•scene>, <string_e6•constellation•birth>
+    delay: <float_e6•constellation•delay>
+
+- prefab: LocationProxy
+  type: poke, e6•constellation•tokenStart
+  filter: int, e6•constellation•token, 1
+  condition: "('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (NOT ('world•<string_e6•constellation•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_e6•constellation•scene>' != '' AND '<load_e6•constellation•state•<string_e6•constellation•scene>>' = 'started'))"
+  remove: true
+  triggerRules: false
+
+- prefab: LocationProxy
+  type: poke, e6•constellation•dispatch
+  filter: int, e6•constellation•token, 1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''world•<string_e6•constellation•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''<string_e6•constellation•scene>'' != '''' AND ''<load_e6•constellation•state•<string_e6•constellation•scene>>'' = ''started'' AND ''world•<par1>'' = ''world•<string_e6•constellation•world>'' AND ''<par2>'' = ''<string_e6•constellation•scene>'' AND ''<par3>'' = ''<string_e6•constellation•birth>'' AND ''<load_<string_e6•constellation•birth>>'' = '''''
+  exec: <save_<string_e6•constellation•birth>_intent>
+  data: e6•constellation•childStamp
+  injectData: true
+  spawn:
+  - prefab: <string_e6•constellation•prefab>
+    data: <string_e6•constellation•data>
+    triggerRules: <bool_e6•constellation•trigger>
+    owner: server
+  poke:
+  - self: true
+    pars: e6•constellation•verify, <par1>, <par2>, <par3>
+
+- prefab: LocationProxy
+  type: poke, e6•constellation•verify
+  filter: int, e6•constellation•token, 1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''world•<string_e6•constellation•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''<string_e6•constellation•scene>''
+    != '''' AND ''<load_e6•constellation•state•<string_e6•constellation•scene>>'' = ''started'' AND ''world•<par1>'' = ''world•<string_e6•constellation•world>'' AND ''<par2>''
+    = ''<string_e6•constellation•scene>'' AND ''<par3>'' = ''<string_e6•constellation•birth>'' AND ''<string_e6•constellation•part>'' != ''trees'' AND ''<load_<string_e6•constellation•birth>>''
+    = ''intent'''
+  poke:
+  - prefab: <string_e6•constellation•prefab>
+    filters:
+    - string, e6•constellation•world, <string_e6•constellation•world>
+    - string, e6•constellation•scene, <string_e6•constellation•scene>
+    - string, e6•constellation•birth, <string_e6•constellation•birth>
+    bannedFilter: int, e6•constellation•token, 1
+    maxDistance: 1
+    maxHeight: 1
+    pars: e6•constellation•born, <string_e6•constellation•world>, <string_e6•constellation•scene>, <string_e6•constellation•birth>, <pokecount_1>
+    limit: 2
+  - self: <lt_<pokecount_1=0>_2>
+    pars: e6•constellation•proofFinish3104, <par1>, <par2>, <par3>, <pokecount_1=0>
+  triggerRules: false
+- prefab: LocationProxy
+  type: poke, e6•constellation•verify
+  filter: int, e6•constellation•token, 1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''world•<string_e6•constellation•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''<string_e6•constellation•scene>''
+    != '''' AND ''<load_e6•constellation•state•<string_e6•constellation•scene>>'' = ''started'' AND ''world•<par1>'' = ''world•<string_e6•constellation•world>'' AND ''<par2>''
+    = ''<string_e6•constellation•scene>'' AND ''<par3>'' = ''<string_e6•constellation•birth>'' AND ''<string_e6•constellation•part>'' = ''trees'' AND ''<load_<string_e6•constellation•birth>>''
+    = ''intent'''
+  poke:
+  - prefab: <string_e6•constellation•prefab>
+    filters:
+    - string, e6•constellation•world, <string_e6•constellation•world>
+    - string, e6•constellation•scene, <string_e6•constellation•scene>
+    - string, e6•constellation•birth, <string_e6•constellation•birth>
+    bannedFilter: int, e6•constellation•token, 1
+    maxDistance: 22
+    maxHeight: 1
+    pars: e6•constellation•born, <string_e6•constellation•world>, <string_e6•constellation•scene>, <string_e6•constellation•birth>, <pokecount_1>
+    limit: 2
+  - self: <lt_<pokecount_1=0>_2>
+    pars: e6•constellation•proofFinish3104, <par1>, <par2>, <par3>, <pokecount_1=0>
+  triggerRules: false
+- prefab: '*'
+  type: poke, e6•constellation•born * * * 1
+  bannedFilter: int, e6•constellation•token, 1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''world•<string_e6•constellation•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''<string_e6•constellation•scene>''
+    != '''' AND ''<load_e6•constellation•state•<string_e6•constellation•scene>>'' = ''started'' AND ''world•<par1>'' = ''world•<string_e6•constellation•world>'' AND ''<par2>''
+    = ''<string_e6•constellation•scene>'' AND ''<par3>'' = ''<string_e6•constellation•birth>'' AND ''<load_<string_e6•constellation•birth>>'' = ''intent'''
+  exec: <save_<string_e6•constellation•birth>_created><save++_e6•constellation•born•<string_e6•constellation•scene>>
+  poke:
+  - self: true
+    pars: e6•constellation•forestControllerStart
+- prefab: LocationProxy
+  type: poke, e6•constellation•proofFinish3104 * * * 0
+  filter: int, e6•constellation•token, 1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''world•<string_e6•constellation•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''<string_e6•constellation•scene>''
+    != '''' AND ''<load_e6•constellation•state•<string_e6•constellation•scene>>'' = ''started'' AND ''world•<par1>'' = ''world•<string_e6•constellation•world>'' AND ''<par2>''
+    = ''<string_e6•constellation•scene>'' AND ''<par3>'' = ''<string_e6•constellation•birth>'' AND ''<string_e6•constellation•part>'' != ''trees'' AND ''<load_<string_e6•constellation•birth>>''
+    = ''intent'''
+  exec: <save_<string_e6•constellation•birth>_missing>
+  remove: true
+  triggerRules: false
+- prefab: LocationProxy
+  type: poke, e6•constellation•proofFinish3104 * * * 1
+  filter: int, e6•constellation•token, 1
+  remove: true
+  triggerRules: false
+  condition: '''world•<par1>'' = ''world•<string_e6•constellation•world>'' AND ''<par2>'' = ''<string_e6•constellation•scene>'' AND ''<par3>'' = ''<string_e6•constellation•birth>'''
+- prefab: LocationProxy
+  type: poke, e6•constellation•proofFinish3104 * * * 0
+  filter: int, e6•constellation•token, 1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''world•<string_e6•constellation•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''<string_e6•constellation•scene>''
+    != '''' AND ''<load_e6•constellation•state•<string_e6•constellation•scene>>'' = ''started'' AND ''world•<par1>'' = ''world•<string_e6•constellation•world>'' AND ''<par2>''
+    = ''<string_e6•constellation•scene>'' AND ''<par3>'' = ''<string_e6•constellation•birth>'' AND ''<string_e6•constellation•part>'' = ''trees'' AND ''<load_<string_e6•constellation•birth>>''
+    = ''intent'''
+  exec: <save_<string_e6•constellation•birth>_missing>
+  remove: true
+  triggerRules: false
+- prefab: LocationProxy
+  type: poke, e6•constellation•dispatch
+  filter: int, e6•constellation•token, 1
+  condition: "('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (NOT ('world•<string_e6•constellation•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_e6•constellation•scene>' != '' AND '<load_e6•constellation•state•<string_e6•constellation•scene>>' = 'started') OR '<load_<string_e6•constellation•birth>>' != '')"
+  remove: true
+  triggerRules: false
+
+- prefab: LocationProxy
+  type: poke, e6•constellation•reconcile
+  filter: int, e6•constellation•token, 1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''world•<string_e6•constellation•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''<string_e6•constellation•scene>'' != '''' AND ''<load_e6•constellation•state•<string_e6•constellation•scene>>'' = ''started'' AND ''<load_<string_e6•constellation•birth>•scheduled>'' = '''' AND ''<load_<string_e6•constellation•birth>>'' = '''''
+
+  poke:
+  - self: true
+    parameter: e6•constellation•tokenStart
+
+- prefab: LocationProxy
+  type: poke, e6•constellation•reconcile
+  filter: int, e6•constellation•token, 1
+  condition: "('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (NOT ('world•<string_e6•constellation•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_e6•constellation•scene>' != '' AND '<load_e6•constellation•state•<string_e6•constellation•scene>>' = 'started') OR '<load_<string_e6•constellation•birth>>' != '')"
+  remove: true
+  triggerRules: false
+
+# A stored pre-publication deadline can outlive its native timer.
+- prefab: LocationProxy
+  type: poke, e6•constellation•reconcile
+  filter: int, e6•constellation•token, 1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''world•<string_e6•constellation•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''<string_e6•constellation•scene>'' != '''' AND ''<string_e6•constellation•birth>'' != '''' AND ''<load_e6•constellation•state•<string_e6•constellation•scene>>'' = ''started'' AND ''<load_<string_e6•constellation•birth>>'' = '''' AND ''due•<load_<string_e6•constellation•birth>•scheduled=0>'' = ''due•<addlong_0_<load_<string_e6•constellation•birth>•scheduled=0>>'' AND <addlong_0_<load_<string_e6•constellation•birth>•scheduled=0>> > 1 AND <sublong_<ticks>_<load_<string_e6•constellation•birth>•scheduled=0>> >= 0'
+  exec: <save_<string_e6•constellation•birth>•scheduled_<addlong_<ticks>_140000000>>
+  poke:
+  - self: true
+    pars: e6•constellation•resumeDispatch, <string_e6•constellation•world>, <string_e6•constellation•scene>, <string_e6•constellation•birth>, <addlong_<ticks>_140000000>
+    delay: <add_0.25_<mul_<modlong_<addlong_<hashof_<string_e6•constellation•birth>>_2147483648>_64>_0.125>>
+- prefab: LocationProxy
+  type: poke, e6•constellation•resumeDispatch
+  filter: int, e6•constellation•token, 1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''world•<string_e6•constellation•world>'' = ''world•<globalkey_enigma•world•id=unbound>''
+    AND ''<string_e6•constellation•scene>'' != '''' AND ''<string_e6•constellation•birth>'' != '''' AND ''<load_e6•constellation•state•<string_e6•constellation•scene>>'' =
+    ''started'' AND ''<load_<string_e6•constellation•birth>>'' = '''' AND ''due•<load_<string_e6•constellation•birth>•scheduled=0>'' = ''due•<addlong_0_<load_<string_e6•constellation•birth>•scheduled=0>>''
+    AND <addlong_0_<load_<string_e6•constellation•birth>•scheduled=0>> > 1 AND ''<string_e6•constellation•prefab>'' != '''' AND ''world•<par1>'' = ''world•<string_e6•constellation•world>''
+    AND ''scene•<par2>'' = ''scene•<string_e6•constellation•scene>'' AND ''birth•<par3>'' = ''birth•<string_e6•constellation•birth>'' AND ''lease•<par4>'' = ''lease•<load_<string_e6•constellation•birth>•scheduled=0>'''
+  poke:
+  - self: true
+    pars: e6•constellation•resumePhysical3105, <par1>, <par2>, <par3>, <par4>
+- prefab: LocationProxy
+  type: poke, e6•constellation•resumePhysical3105 * * * *
+  filter: int, e6•constellation•token, 1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''world•<string_e6•constellation•world>'' = ''world•<globalkey_enigma•world•id=unbound>''
+    AND ''<string_e6•constellation•scene>'' != '''' AND ''<string_e6•constellation•birth>'' != '''' AND ''<load_e6•constellation•state•<string_e6•constellation•scene>>'' =
+    ''started'' AND ''<load_<string_e6•constellation•birth>>'' = '''' AND ''due•<load_<string_e6•constellation•birth>•scheduled=0>'' = ''due•<addlong_0_<load_<string_e6•constellation•birth>•scheduled=0>>''
+    AND <addlong_0_<load_<string_e6•constellation•birth>•scheduled=0>> > 1 AND ''<string_e6•constellation•prefab>'' != '''' AND ''world•<par1>'' = ''world•<string_e6•constellation•world>''
+    AND ''scene•<par2>'' = ''scene•<string_e6•constellation•scene>'' AND ''birth•<par3>'' = ''birth•<string_e6•constellation•birth>'' AND ''lease•<par4>'' = ''lease•<load_<string_e6•constellation•birth>•scheduled=0>'''
+  objects:
+  - prefab: <string_e6•constellation•prefab>
+    filters:
+    - string, e6•constellation•world, <string_e6•constellation•world>
+    - string, e6•constellation•scene, <string_e6•constellation•scene>
+    - string, e6•constellation•birth, <string_e6•constellation•birth>
+    bannedFilter: int, e6•constellation•token, 1
+    maxDistance: 22
+    maxHeight: 1
+  exec: <save_<string_e6•constellation•birth>•scheduled_physicalhold>
+- prefab: LocationProxy
+  type: poke, e6•constellation•resumePhysical3105 * * * *
+  filter: int, e6•constellation•token, 1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''world•<string_e6•constellation•world>'' = ''world•<globalkey_enigma•world•id=unbound>''
+    AND ''<string_e6•constellation•scene>'' != '''' AND ''<string_e6•constellation•birth>'' != '''' AND ''<load_e6•constellation•state•<string_e6•constellation•scene>>'' =
+    ''started'' AND ''<load_<string_e6•constellation•birth>>'' = '''' AND ''due•<load_<string_e6•constellation•birth>•scheduled=0>'' = ''due•<addlong_0_<load_<string_e6•constellation•birth>•scheduled=0>>''
+    AND <addlong_0_<load_<string_e6•constellation•birth>•scheduled=0>> > 1 AND ''<string_e6•constellation•prefab>'' != '''' AND ''world•<par1>'' = ''world•<string_e6•constellation•world>''
+    AND ''scene•<par2>'' = ''scene•<string_e6•constellation•scene>'' AND ''birth•<par3>'' = ''birth•<string_e6•constellation•birth>'' AND ''lease•<par4>'' = ''lease•<load_<string_e6•constellation•birth>•scheduled=0>'''
+  poke:
+  - self: true
+    pars: e6•constellation•dispatch, <string_e6•constellation•world>, <string_e6•constellation•scene>, <string_e6•constellation•birth>
+  fallback: true

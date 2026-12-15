@@ -1,0 +1,240 @@
+# Wall-clock sweep: one recovery census per server session, then registered ZDOs only.
+- type: realtime, minute
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•') AND <realtime_HHmm_-6> >= 400 AND ('<load_enigma•recallSweep•date•<globalkey_enigma•world•id=unbound>>' != '<realtime_yyyyMMdd_-6>' OR <load_enigma•recallSweep•schema•<globalkey_enigma•world•id=unbound>=0> != 3) AND <load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0> = 0
+  exec: <save_enigma•recallSweep•runDate•<globalkey_enigma•world•id=unbound>_<realtime_yyyyMMdd_-6>> <save_enigma•recallSweep•requests•<globalkey_enigma•world•id=unbound>_0> <save_enigma•recallSweep•phase•<globalkey_enigma•world•id=unbound>_1> <save_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>_1> <save_enigma•recallSweep•schema•<globalkey_enigma•world•id=unbound>_3> <save_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>_<addlong_<realtime>_3600>>
+- type: globalkey, clearrecalls
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•') AND <load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0> != 1
+  exec: <save_enigma•recallSweep•runDate•<globalkey_enigma•world•id=unbound>_<realtime_yyyyMMdd_-6>> <save_enigma•recallSweep•requests•<globalkey_enigma•world•id=unbound>_0> <save_enigma•recallSweep•phase•<globalkey_enigma•world•id=unbound>_1> <save_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>_1> <save_enigma•recallSweep•schema•<globalkey_enigma•world•id=unbound>_3> <save_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>_<addlong_<realtime>_3600>>
+  remove: true
+- type: realtime, minute
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•') AND <load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0> = 1 AND <load_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>=0> = 0
+  exec: <save_enigma•recallSweep•phase•<globalkey_enigma•world•id=unbound>_1> <save_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>_<addlong_<realtime>_3600>>
+- type: realtime, minute
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•') AND <load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0> = 1 AND <load_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>=0> > 0 AND <realtime> >= <load_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>=0>
+  exec: <save_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>_0> <save_enigma•recallSweep•date•<globalkey_enigma•world•id=unbound>_<load_enigma•recallSweep•runDate•<globalkey_enigma•world•id=unbound>>> <save_enigma•recallSweep•degraded•<globalkey_enigma•world•id=unbound>_1>
+- type: realtime, second
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•') AND <load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0> = 1 AND <realtime> < <load_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>=0>
+  poke:
+  - prefab: Skull1
+    position: 7360,7420,5100
+    maxDistance: 2
+    maxHeight: 2
+    limit: 1
+    filter: int, enigma•maintenance•controller, 1
+    pars: enigma•recallSweep•wallTick, <load_enigma•recallSweep•runDate•<globalkey_enigma•world•id=unbound>>, <load_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>=0>, <globalkey_enigma•world•id=unbound>
+- prefab: Skull1
+  filter: int, enigma•maintenance•controller, 1
+  type: poke, enigma•recallSweep•wallTick
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•') AND <load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0> = 1 AND <realtime> < <par2> AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'date•<par1>' = 'date•<load_enigma•recallSweep•runDate•<globalkey_enigma•world•id=unbound>>' AND 'deadline•<par2>' = 'deadline•<load_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>=0>'
+  objects:
+  - prefab: FireFlies
+    position: 7360,7420,5101
+    maxDistance: 0.25
+    maxHeight: 0.25
+    filters:
+    - int, enigma•recallSweepRegistry1•witness, 1
+    - int, enigma•recallSweepRegistry1•recovered, 1
+  poke:
+  - self: true
+    pars: enigma•recallSweep•batch, <par1>, <par2>, <par3>, 8
+- prefab: Skull1
+  filter: int, enigma•maintenance•controller, 1
+  type: poke, enigma•recallSweep•wallTick
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•') AND <load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0> = 1 AND <realtime> < <par2> AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'date•<par1>' = 'date•<load_enigma•recallSweep•runDate•<globalkey_enigma•world•id=unbound>>' AND 'deadline•<par2>' = 'deadline•<load_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>=0>'
+  objects:
+  - prefab: FireFlies
+    position: 7360,7420,5101
+    maxDistance: 0.25
+    maxHeight: 0.25
+    filters:
+    - int, enigma•recallSweepRegistry1•witness, 1
+    bannedFilters:
+    - int, enigma•recallSweepRegistry1•recovered, 1
+  poke:
+  - prefab: FireFlies
+    position: 7360,7420,5101
+    maxDistance: 0.25
+    maxHeight: 0.25
+    filters:
+    - int, enigma•recallSweepRegistry1•witness, 1
+    bannedFilters:
+    - int, enigma•recallSweepRegistry1•recovered, 1
+    limit: 1
+    pars: enigma•recallSweep•witnessRecovery, <par1>, <par2>, <par3>, <zdo>
+- prefab: Skull1
+  filter: int, enigma•maintenance•controller, 1
+  type: poke, enigma•recallSweep•wallTick
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•') AND <load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0> = 1 AND <realtime> < <par2> AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'date•<par1>' = 'date•<load_enigma•recallSweep•runDate•<globalkey_enigma•world•id=unbound>>' AND 'deadline•<par2>' = 'deadline•<load_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>=0>'
+  fallback: true
+  spawn:
+  - prefab: FireFlies
+    pos: 0,0,0
+    data: enigma•recallSweepRegistry1•witness
+    triggerRules: false
+    owner: server
+  poke:
+  - prefab: FireFlies
+    position: 7360,7420,5101
+    maxDistance: 0.25
+    maxHeight: 0.25
+    filters:
+    - int, enigma•recallSweepRegistry1•witness, 1
+    bannedFilters:
+    - int, enigma•recallSweepRegistry1•recovered, 1
+    limit: 1
+    pars: enigma•recallSweep•witnessRecovery, <par1>, <par2>, <par3>, <zdo>
+- name: enigma•recallSweepRegistry1•witness
+  persistent: false
+  position: 7360,7420,5101
+  ints:
+  - enigma•recallSweepRegistry1•witness, 1
+- prefab: FireFlies
+  filter: int, enigma•recallSweepRegistry1•witness, 1
+  type: poke, enigma•recallSweep•witnessRecovery
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•') AND <load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0> = 1 AND <realtime> < <par2> AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'date•<par1>' = 'date•<load_enigma•recallSweep•runDate•<globalkey_enigma•world•id=unbound>>' AND 'deadline•<par2>' = 'deadline•<load_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>=0>'
+  poke:
+  - target: <par4>
+    pars: enigma•recallSweep•recoverRegistry, <par1>, <par2>, <par3>, <zdo>
+- prefab: Skull1
+  filter: int, enigma•maintenance•controller, 1
+  type: poke, enigma•recallSweep•recoverRegistry
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•') AND <load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0> = 1 AND <realtime> < <par2> AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'date•<par1>' = 'date•<load_enigma•recallSweep•runDate•<globalkey_enigma•world•id=unbound>>' AND 'deadline•<par2>' = 'deadline•<load_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>=0>'
+  poke:
+  - prefab: Ghost_Void,BogWitchKvastur,Ghost,FireFlies,Skull1
+    filterLimit: 1
+    filters:
+    - int, enigma•graveWarden•identity, 1
+    - int, wardenSpawnerFireFlies, 1
+    - int, isRecallGravePoint, 1
+    - int, blocksDungeonApproachWarning, 1
+    - int, blocksGroundApproachWarning, 1
+    - int, blocksLargeApproachWarning, 1
+    bannedFilters:
+    - int, enigma•maintenance•controller, 1
+    position: 0,0,0
+    maxDistance: 1000000000
+    maxHeight: 1000000000
+    pars: enigma•recallSweep•register
+  - target: <par4>
+    pars: enigma•recallSweep•witnessCertified, <par1>, <par2>, <par3>
+- prefab: FireFlies
+  filter: int, enigma•recallSweepRegistry1•witness, 1
+  type: poke, enigma•recallSweep•witnessCertified
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•') AND <load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0> = 1 AND <realtime> < <par2> AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'date•<par1>' = 'date•<load_enigma•recallSweep•runDate•<globalkey_enigma•world•id=unbound>>' AND 'deadline•<par2>' = 'deadline•<load_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>=0>'
+  data: int, enigma•recallSweepRegistry1•recovered, 1
+  injectData: true
+  triggerRules: false
+- prefab: Ghost_Void,BogWitchKvastur,Ghost,FireFlies,Skull1
+  bannedFilters:
+  - int, enigma•maintenance•controller, 1
+  types:
+  - create
+  - poke, enigma•recallSweep•register
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•') AND ((('<prefab>' = 'Ghost_Void' OR '<prefab>' = 'BogWitchKvastur' OR '<prefab>' = 'Ghost') AND <int_enigma•graveWarden•identity> = 1) OR ('<prefab>' = 'FireFlies' AND <int_wardenSpawnerFireFlies> = 1) OR ('<prefab>' = 'Skull1' AND (<int_isRecallGravePoint> = 1 OR <int_blocksDungeonApproachWarning> = 1 OR <int_blocksGroundApproachWarning> = 1 OR <int_blocksLargeApproachWarning> = 1))) AND 'id•<load_enigma•recallSweepRegistry1•member•<globalkey_enigma•world•id=unbound>•<zdo>>' = 'id•'
+  exec: <save++_enigma•recallSweepRegistry1•tail•<globalkey_enigma•world•id=unbound>> <save_enigma•recallSweepRegistry1•zdo•<globalkey_enigma•world•id=unbound>•<load_enigma•recallSweepRegistry1•tail•<globalkey_enigma•world•id=unbound>=0>_<zdo>> <save_enigma•recallSweepRegistry1•member•<globalkey_enigma•world•id=unbound>•<zdo>_<load_enigma•recallSweepRegistry1•tail•<globalkey_enigma•world•id=unbound>=0>>
+- prefab: Skull1
+  filter: int, enigma•maintenance•controller, 1
+  type: poke, enigma•recallSweep•batch
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•') AND <load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0> = 1 AND <realtime> < <par2> AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'date•<par1>' = 'date•<load_enigma•recallSweep•runDate•<globalkey_enigma•world•id=unbound>>' AND 'deadline•<par2>' = 'deadline•<load_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>=0>' AND <load_enigma•recallSweepRegistry1•head•<globalkey_enigma•world•id=unbound>=0> < <load_enigma•recallSweepRegistry1•tail•<globalkey_enigma•world•id=unbound>=0> AND <par4> >= 1 AND <par4> <= 8
+  poke:
+  - target: <load_enigma•recallSweepRegistry1•zdo•<globalkey_enigma•world•id=unbound>•<addlong_<load_enigma•recallSweepRegistry1•head•<globalkey_enigma•world•id=unbound>=0>_1>=0:0>
+    pars: enigma•recallSweep•removeRegistered, <par1>, <par2>, <par3>
+  - self: true
+    pars: enigma•recallSweep•consume, <par1>, <par2>, <par3>, <par4>, <addlong_<load_enigma•recallSweepRegistry1•head•<globalkey_enigma•world•id=unbound>=0>_1>, <load_enigma•recallSweepRegistry1•zdo•<globalkey_enigma•world•id=unbound>•<addlong_<load_enigma•recallSweepRegistry1•head•<globalkey_enigma•world•id=unbound>=0>_1>=0:0>
+- prefab: Skull1
+  filter: int, enigma•maintenance•controller, 1
+  type: poke, enigma•recallSweep•batch
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•') AND <load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0> = 1 AND <realtime> < <par2> AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'date•<par1>' = 'date•<load_enigma•recallSweep•runDate•<globalkey_enigma•world•id=unbound>>' AND 'deadline•<par2>' = 'deadline•<load_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>=0>' AND <load_enigma•recallSweepRegistry1•head•<globalkey_enigma•world•id=unbound>=0> >= <load_enigma•recallSweepRegistry1•tail•<globalkey_enigma•world•id=unbound>=0>
+  log:
+  - logFile: maintenance
+    log: 'Enigma recall sweep completed: world=<globalkey_enigma•world•id=unbound> date=<par1> removal_requests=<load_enigma•recallSweep•requests•<globalkey_enigma•world•id=unbound>=0>'
+  exec: <save_enigma•recallSweep•phase•<globalkey_enigma•world•id=unbound>_5> <save_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>_0> <save_enigma•recallSweep•date•<globalkey_enigma•world•id=unbound>_<load_enigma•recallSweep•runDate•<globalkey_enigma•world•id=unbound>>> <save_enigma•recallSweep•degraded•<globalkey_enigma•world•id=unbound>_0> <save_enigma•recallSweep•schema•<globalkey_enigma•world•id=unbound>_3>
+- prefab: Ghost_Void,BogWitchKvastur,Ghost,FireFlies,Skull1
+  bannedFilters:
+  - int, enigma•maintenance•controller, 1
+  type: poke, enigma•recallSweep•removeRegistered
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•') AND <load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0> = 1 AND <realtime> < <par2> AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'date•<par1>' = 'date•<load_enigma•recallSweep•runDate•<globalkey_enigma•world•id=unbound>>' AND 'deadline•<par2>' = 'deadline•<load_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>=0>' AND ((('<prefab>' = 'Ghost_Void' OR '<prefab>' = 'BogWitchKvastur' OR '<prefab>' = 'Ghost') AND <int_enigma•graveWarden•identity> = 1) OR ('<prefab>' = 'FireFlies' AND <int_wardenSpawnerFireFlies> = 1) OR ('<prefab>' = 'Skull1' AND (<int_isRecallGravePoint> = 1 OR <int_blocksDungeonApproachWarning> = 1 OR <int_blocksGroundApproachWarning> = 1 OR <int_blocksLargeApproachWarning> = 1))) AND 'idx•<load_enigma•recallSweepRegistry1•member•<globalkey_enigma•world•id=unbound>•<zdo>>'
+    = 'idx•<addlong_<load_enigma•recallSweepRegistry1•head•<globalkey_enigma•world•id=unbound>=0>_1>'
+  remove: true
+  triggerRules: false
+  exec: <save++_enigma•recallSweep•requests•<globalkey_enigma•world•id=unbound>>
+- prefab: Skull1
+  filter: int, enigma•maintenance•controller, 1
+  type: poke, enigma•recallSweep•consume
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•') AND <load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0> = 1 AND <realtime> < <par2> AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'date•<par1>' = 'date•<load_enigma•recallSweep•runDate•<globalkey_enigma•world•id=unbound>>' AND 'deadline•<par2>' = 'deadline•<load_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>=0>' AND <par5> = <addlong_<load_enigma•recallSweepRegistry1•head•<globalkey_enigma•world•id=unbound>=0>_1> AND <par5> <= <load_enigma•recallSweepRegistry1•tail•<globalkey_enigma•world•id=unbound>=0> AND <par4> >= 1 AND <par4> <= 8
+  exec: <save_enigma•recallSweepRegistry1•head•<globalkey_enigma•world•id=unbound>_<par5>> <save_enigma•recallSweep•phase•<globalkey_enigma•world•id=unbound>_2> <clear_enigma•recallSweepRegistry1•zdo•<globalkey_enigma•world•id=unbound>•<par5>> <clear_enigma•recallSweepRegistry1•member•<globalkey_enigma•world•id=unbound>•<par6>>
+  poke:
+  - self: <gt_<par4>_1>
+    pars: enigma•recallSweep•batch, <par1>, <par2>, <par3>, <sublong_<par4>_1>
+
+# Cold worlds may lack the maintenance actor until a player creates it.
+# Give the existing actor two minutes to answer. Only then try discovery once
+# for this sweep, using the same class of pending objects as registry recovery.
+- type: realtime, minute
+  separate: true
+  condition: >-
+    'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•'
+    AND <load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0> = 1
+    AND <sublong_<load_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>=0>_<realtime>> > 0
+    AND <load_enigma•recallSweep3516•controllerSeen•<globalkey_enigma•world•id=unbound>=0> != <load_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>=0>
+  poke:
+  - prefab: Skull1
+    position: 7360,7420,5100
+    maxDistance: 2
+    maxHeight: 2
+    limit: 1
+    filter: int, enigma•maintenance•controller, 1
+    pars: enigma•recallSweep3516•controllerSeen, <globalkey_enigma•world•id=unbound>, <load_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>=0>
+- prefab: Skull1
+  type: poke, enigma•recallSweep3516•controllerSeen * *
+  filter: int, enigma•maintenance•controller, 1
+  condition: >-
+    'world•<par1>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<par1>' != 'world•' AND 'world•<par1>' != 'world•unbound'
+    AND <load_enigma•recallSweep•active•<par1>=0> = 1 AND <par2> = <load_enigma•recallSweep•deadline•<par1>=0> AND <par2> > <realtime>
+  exec: <save_enigma•recallSweep3516•controllerSeen•<par1>_<par2>>
+  triggerRules: false
+- type: realtime, minute
+  separate: true
+  condition: >-
+    'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•'
+    AND <load_enigma•recallSweep•active•<globalkey_enigma•world•id=unbound>=0> = 1
+    AND <sublong_<load_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>=0>_<realtime>> > 0
+    AND <sublong_<load_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>=0>_<realtime>> <= 3480
+    AND <load_enigma•recallSweep3516•controllerSeen•<globalkey_enigma•world•id=unbound>=0> != <load_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>=0>
+    AND <load_enigma•recallSweep3516•controllerTried•<globalkey_enigma•world•id=unbound>=0> != <load_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>=0>
+  exec: <save_enigma•recallSweep3516•controllerTried•<globalkey_enigma•world•id=unbound>_<load_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>=0>>
+  poke:
+  - prefab: Ghost_Void,BogWitchKvastur,Ghost,FireFlies,Skull1
+    filterLimit: 1
+    filters:
+    - int, enigma•graveWarden•identity, 1
+    - int, wardenSpawnerFireFlies, 1
+    - int, isRecallGravePoint, 1
+    - int, blocksDungeonApproachWarning, 1
+    - int, blocksGroundApproachWarning, 1
+    - int, blocksLargeApproachWarning, 1
+    bannedFilters:
+    - int, enigma•maintenance•controller, 1
+    position: 0,0,0
+    maxDistance: 1000000000
+    maxHeight: 1000000000
+    limit: 1
+    pars: enigma•recallSweep3516•bootstrapController, <globalkey_enigma•world•id=unbound>, <load_enigma•recallSweep•deadline•<globalkey_enigma•world•id=unbound>=0>
+- prefab: Ghost_Void,BogWitchKvastur,Ghost,FireFlies,Skull1
+  type: poke, enigma•recallSweep3516•bootstrapController * *
+  condition: >-
+    'world•<par1>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<par1>' != 'world•' AND 'world•<par1>' != 'world•unbound'
+    AND <load_enigma•recallSweep•active•<par1>=0> = 1 AND <par2> = <load_enigma•recallSweep•deadline•<par1>=0> AND <par2> > <realtime>
+    AND <load_enigma•recallSweep3516•controllerTried•<par1>=0> = <par2>
+  bannedObjects:
+  - prefab: Skull1
+    position: 7360,7420,5100
+    maxDistance: 2
+    maxHeight: 2
+    filter: int, enigma•maintenance•controller, 1
+  spawn:
+  - prefab: Skull1
+    data: enigma•maintenance•controller
+    owner: server
+    triggerRules: false
+  triggerRules: false

@@ -1,0 +1,1673 @@
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: state, action *
+  biomes: BlackForest,Meadows,Mountain,Plains
+  chance: 0.1
+  condition: (("‖phase•<int_enigma•honey113•phase>‖" IN "‖phase•0‖,‖phase•6‖" AND (<int_enigma•honey•templeHunter> = 1 OR ('<string_enigma•honey64•temple>' != '' AND '<string_enigma•honey64•temple>'
+    != '0'))) AND ((<long_enigma•honey50•nextHuntRealtime> != 0 AND <realtime> >= <long_enigma•honey50•nextHuntRealtime>) OR (<long_enigma•honey50•nextHuntRealtime> = 0 AND (<long_enigma•honey49•nextHunt>
+    = 0 OR <ticks> >= <long_enigma•honey49•nextHunt>))))
+  filters:
+  - int, isHoneyHunter, 1
+  - int, honeyHunterReady, 1
+  poke:
+  - self: true
+    pars: enigma•honey111•recover
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, healHoneyHunter
+  filter: int, isHoneyHunter, 1
+  condition: <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Humanoid.m_health=0>>> > 0 AND <float_health=<float_max_health=<float_Humanoid.m_health=0>>> < <float_max_health=<float_Humanoid.m_health=0>>
+  objectRpc:
+  - name: RPC_Heal
+    1: float, <float_max_health=<float_Humanoid.m_health=0>>
+    2: bool, 1
+- prefab: QueenBee,Honey
+  type: poke, takeHunterFee
+  bannedFilters:
+  - playerPickedUp
+  - int, enigma•honey370•queenReward, 1
+  - int, enigma•honey370•payment, 1
+  spawn:
+  - prefab: vfx_Place_chest
+    pos: 0,0,0
+  remove: true
+# Rebuild only when the visible tally changes, not after every failed hunt.
+- prefab: Dverger
+  bannedFilters:
+  - int, CoinTrader, 1
+  - int, isRogueHoneyHunter, 1
+  - int, enigma•summer•ally, 1
+  - string, Humanoid.m_name, <enigmaText.Display281.HoneyHunterFoundHives.335484f4a50a>
+  type: poke, updateHoneyDisplay
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•dvergr•clanSchema, 2
+  data: enigma•dvergr•honeyHunterDisplayV2
+  injectData: false
+- prefab: Dverger
+  bannedFilters:
+  - int, CoinTrader, 1
+  - int, enigma•summer•ally, 1
+  - string, Humanoid.m_name, <enigmaText.Display281.RogueHoneyHunterFoundHives.f2410f25c13a>
+  type: poke, updateHoneyDisplay
+  filters:
+  - int, isRogueHoneyHunter, 1
+  - int, isHoneyHunter, 1
+  - int, enigma•dvergr•clanSchema, 2
+  data: enigma•dvergr•rogueHoneyHunterDisplayV2
+  injectData: false
+- prefab: Dverger
+  type: poke, updateHoneyDisplay
+  filter: int, isHoneyHunter, 1
+  bannedFilters:
+  - int, CoinTrader, 1
+  - int, enigma•summer•ally, 1
+  - int, enigma•dvergr•clanSchema, 2
+  - int, enigma•dvergr•honeyIdentityRequested, 1
+  data: enigma•dvergr•honeyIdentityRequested
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•dvergrClan•begin
+- prefab: Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, updateHoneyDisplay
+  filter: int, isHoneyHunter, 1
+  bannedFilter: string, Humanoid.m_name, <enigmaText.Display281.HoneyHunterFoundHives.e04988035e43>
+  data: updateHoneyHunterDisplay
+  injectData: false
+  condition: <int_enigma•honey•hasHome> != 1 OR <int_honeyHunterTravelling> != 0
+- prefab: Dverger
+  type: poke, enigma•dvergr•promoteHoneyHunter
+  filter: int, enigma•dvergrClan•territoryCommitted, 1
+  poke:
+  - self: true
+    pars: enigma•dvergr•applySpecialist, <string_enigma•dvergr•territoryClan>, Honey Hunter, <dvergrFirstNamesChefs>, <string_Humanoid.m_name>
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, CoinTrader, 1
+- prefab: Dverger
+  type: poke, enigma•dvergr•promoteHoneyHunter
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•dvergrClan•territoryCommitted, 1
+  - int, CoinTrader, 1
+  poke:
+  - self: true
+    pars: enigma•dvergrClan•begin
+- name: enigma•honey•greenTempleHunter
+  strings:
+  - honeyHunterTarget, none
+  - enigma•honey•conversionSource, <zdo>
+  - enigma•honey•templeOrigin, <zdo>
+  - Humanoid.m_name, <enigmaText.Display281.HoneyHunter.d3e8164cc039>
+  ints:
+  - isHoneyHunter, 1
+  - honeyHivesFound, 0
+  - honeyHunterReady, 1
+  - honeyHunterTravelling, 0
+  - alert, 0
+  - hasName, 1
+  - thisBlocksEmpowerSystem, 1
+  - enigma•honey•templeHunter, 1
+  - isSwapTrader, 1
+  bools:
+  - MonsterAI.m_avoidWater, true
+  floats:
+  - MonsterAI.m_maxChaseDistance, 10
+  persistent: true
+- prefab: Player
+  type: state, step 13
+  locations: StartTemple:Main
+  locationDistance: 70
+  poke:
+  - prefab: Skull1
+    filter: int, isWelcomeSkull, 3
+    maxDistance: 80
+    maxHeight: 100
+    limit: 1
+    parameter: enigma•honey•ensureTempleHunter
+- prefab: Skull1
+  type: poke, enigma•honey•ensureTempleHunter
+  filter: int, isWelcomeSkull, 3
+  bannedFilter: int, enigma•honey•templeIssued, 1
+  spawn:
+  - prefab: Dverger
+    owner: 0
+    data: enigma•honey•greenTempleHunter
+    pos: 8,0,0
+    snap: true
+    triggerRules: false
+  poke:
+  - prefab: Dverger
+    filters:
+    - int, enigma•honey•templeHunter, 1
+    - string, enigma•honey•templeOrigin, <zdo>
+    maxDistance: 20
+    maxHeight: 150
+    limit: 1
+    parameter: enigma•honey•templeReceipt <zdo>
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•honey•templeReceipt
+  filter: int, enigma•honey•templeHunter, 1
+  data: string, enigma•honey111•templePos, <pos>
+  injectData: true
+  poke:
+  - target: <par1>
+    parameter: enigma•honey•templeIssued
+  - self: true
+    pars: enigma•dvergrClan•begin
+  - self: true
+    parameter: enigma•dvergr•promoteHoneyHunter
+    delay: 1
+  - self: true
+    parameter: enigma•honey111•search
+    delay: 2
+- prefab: Skull1
+  type: poke, enigma•honey•templeIssued
+  filter: int, isWelcomeSkull, 3
+  data: int, enigma•honey•templeIssued, 1
+  injectData: true
+- prefab: Player
+  type: change, emoteID *
+  condition: <par1> > 0 AND 'emote•<par1>' = 'emote•<int_emoteID>' AND NOT (<int_dead=0> = 0 AND <owner> != 0  AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>'
+    = 'cid•<long_playerID>' AND ('body•<pchar>' = 'body•<zdo>' OR ('<pid>' = 'Server' AND 'body•<pchar>' = 'body•<cid>'))  AND <int_ewp_enigma•help•active=0> =
+    0 AND <time> < <float_ewp_enigma•requestedHelp129•until=0>  AND 'session•<long_ewp_enigma•requestedHelp129•session>' = 'session•<long_ewp_enigma•hud•session>'  AND
+    'manual•<long_ewp_enigma•requestedHelp129•pageRevision>' = 'manual•<long_ewp_enigma•hud•manualRevision>'  AND '<enigmaHelpPageKnown.<string_ewp_enigma•requestedHelp129•page=none>>'
+    = '1')
+  filter: string, emote, wave
+  poke:
+  - prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+    filter: int, isHoneyHunter, 1
+    maxDistance: 4
+    maxHeight: 5
+    limit: 1
+    bannedFilter: int, enigma•summer•ally, 1
+    parameter: enigma•honey•chooseHome
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•honey•chooseHome
+  filter: int, isHoneyHunter, 1
+  poke:
+  - prefab: Beehive
+    limit: 1
+    maxDistance: 200
+    maxHeight: 60
+    parameter: enigma•honey•offerHome <zdo>
+- prefab: Beehive
+  type: poke, enigma•honey•offerHome
+  poke:
+  - target: <par1>
+    pars: enigma•honey•acceptHome, <zdo>, <pos>
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•honey•acceptHome
+  filter: int, isHoneyHunter, 1
+  data: enigma•honey•chosenHome
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•honey•homeCue
+    delay: 0.05
+- name: enigma•honey•chosenHome
+  persistent: true
+  ints:
+  - enigma•honey•hasHome, 1
+  strings:
+  - enigma•honey•homeHive, <par1>
+  - enigma•honey•homePos, <par2>
+  vecs:
+  - spawnpoint, <par2>
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•honey•homeCue
+  filter: int, enigma•honey•hasHome, 1
+  spawn:
+  - prefab: fx_guardstone_permitted_add
+    triggerRules: false
+    removeDelay: 5
+  poke:
+  - target: <string_enigma•honey•homeHive>
+    parameter: enigma•honey•hiveCue
+- prefab: Beehive
+  type: poke, enigma•honey•hiveCue
+  spawn:
+  - prefab: fx_guardstone_permitted_add
+    triggerRules: false
+    removeDelay: 5
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey•returnHome
+  filters:
+  - int, isHoneyHunter, 1
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: "'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND <int_enigma•honey•hasHome=0> = 1 AND <int_honeyHunterTravelling=0> = 0 AND 'p•<string_enigma•honey•homePos>' != 'p•' AND 'p•<string_enigma•honey•homePos>' != 'p•0'"
+  objects:
+  - prefab: Beehive
+    position: <string_enigma•honey•homePos>
+    maxDistance: 0.08
+    maxHeight: 0.08
+  data: vec, spawnpoint, <string_enigma•honey•homePos>
+  injectData: true
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey•returnHome
+  fallback: true
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey•hasHome, 1
+  - int, honeyHunterTravelling, 0
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: "'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound'"
+  data: int, enigma•honey•hasHome, 0
+  injectData: true
+- name: enigma•honey•homeDisplay
+  strings:
+  - Humanoid.m_name, <enigmaText.Display281.HoneyHunterFoundHives.e04988035e43>
+  vecs:
+  - spawnpoint, <string_enigma•honey•homePos>
+- prefab: Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, updateHoneyDisplay
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey•hasHome, 1
+  - int, honeyHunterTravelling, 0
+  bannedFilter: int, enigma•summer•ally, 1
+  poke:
+  - self: true
+    pars: enigma•honey•displayHome
+- prefab: Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey•displayHome
+  filters:
+  - int, isHoneyHunter, 1
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: "'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND <int_enigma•honey•hasHome=0> = 1 AND <int_honeyHunterTravelling=0> = 0 AND 'p•<string_enigma•honey•homePos>' != 'p•' AND 'p•<string_enigma•honey•homePos>' != 'p•0'"
+  objects:
+  - prefab: Beehive
+    position: <string_enigma•honey•homePos>
+    maxDistance: 0.08
+    maxHeight: 0.08
+  data: enigma•honey•homeDisplay
+  injectData: false
+- prefab: Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey•displayHome
+  fallback: true
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey•hasHome, 1
+  - int, honeyHunterTravelling, 0
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: "'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound'"
+  data: int, enigma•honey•hasHome, 0
+  injectData: true
+  poke:
+  - self: true
+    pars: updateHoneyDisplay
+    delay: 0.01
+- prefab: Dverger
+  type: create
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey•templeHunter, 1
+  - int, honeyHunterReady, 1
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: "'<string_enigma•honey111•templePos>' = ''"
+  data: string, enigma•honey111•templePos, <pos>
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•honey111•search
+    delay: 2
+- prefab: Player
+  types:
+  - state, resetcloth
+  condition: (<y> < 4000 OR <y> > 6000 OR ('<config_Enigma_mode>' = 'Development' AND ('<load_enigma•honey4900•highFixture•<globalkey_enigma•world•id=unbound>=0>' = '1' OR "deck•<load_enigma•testTradersX•deck•<cid>•honey_hunter>" != "deck•" OR "actor•<load_enigma•testTradersX•roleActor•<cid>•honey_hunter>" != "actor•"))) AND (<ticks> >= <long_ewp_enigma•honey4118•playerRecoveryAfter=0>)
+  data: enigma•honey4118•playerRecoveryDeadline4688
+  injectData: true
+  poke:
+  - prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+    filters:
+    - int, isHoneyHunter, 1
+    maxDistance: 100
+    maxHeight: 100
+    bannedFilters:
+    - int, enigma•summer•ally, 1
+    pars: enigma•honey113•recover
+
+- prefab: Dverger
+  type: poke, enigma•honey111•recover
+  filters:
+  - int, isHoneyHunter, 1
+  - int, honeyHunterReady, 1
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: <int_enigma•honey•templeHunter> = 1 OR ('<string_enigma•honey64•temple>' != '' AND '<string_enigma•honey64•temple>' != '0')
+  data: int, enigma•honey•templeHunter, 1
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•honey111•search
+    delay: 0.05
+# Ordinary action and proximity wakes share one reservation; no autonomous search loop.
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: state, action *
+  chance: 0.1
+  biomes: BlackForest,Meadows,Mountain,Plains
+  filters:
+  - int, isHoneyHunter, 1
+  - int, honeyHunterReady, 1
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: ("‖phase•<int_enigma•honey113•phase>‖" IN "‖phase•0‖,‖phase•6‖" AND <int_enigma•honey•templeHunter> != 1 AND ('<string_enigma•honey64•temple>' = '' OR '<string_enigma•honey64•temple>'
+    = '0'))
+  poke:
+  - self: true
+    parameter: enigma•honey48•admit
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  types:
+  - poke, enigma•honey111•recover
+  - poke, enigma•honey48•admit
+  biomes: BlackForest,Meadows,Mountain,Plains
+  filters:
+  - int, isHoneyHunter, 1
+  - int, honeyHunterReady, 1
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: ((<owner> != 0 AND "‖phase•<int_enigma•honey113•phase>‖" IN "‖phase•0‖,‖phase•6‖" AND <int_enigma•honey•templeHunter> != 1 AND ('<string_enigma•honey64•temple>' = ''
+    OR '<string_enigma•honey64•temple>' = '0') AND (<long_enigma•honey48•searchTick> = 0 OR <sublong_<ticks>_<long_enigma•honey48•searchTick>> >= 100000000 OR <ticks> < <long_enigma•honey48•searchTick>))
+    AND ((<long_enigma•honey50•nextHuntRealtime> != 0 AND <realtime> >= <long_enigma•honey50•nextHuntRealtime>) OR (<long_enigma•honey50•nextHuntRealtime> = 0 AND (<long_enigma•honey49•nextHunt>
+    = 0 OR <ticks> >= <long_enigma•honey49•nextHunt>))))
+  poke:
+  - self: true
+    pars: enigma•honey48•reserve, <ticks>
+  - self: true
+    pars: enigma•honey48•schedule
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey48•reserve
+  data: enigma•honey48•reservation
+  injectData: true
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey48•schedule
+  biomes: BlackForest,Meadows,Mountain,Plains
+  filters:
+  - int, isHoneyHunter, 1
+  - int, honeyHunterReady, 1
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: (<owner> != 0 AND "‖phase•<int_enigma•honey113•phase>‖" IN "‖phase•0‖,‖phase•6‖" AND <int_enigma•honey•templeHunter> != 1 AND ('<string_enigma•honey64•temple>' = ''
+    OR '<string_enigma•honey64•temple>' = '0') AND <int_enigma•honey48•pending> = 1)
+  poke:
+  - self: true
+    pars: enigma•honey48•search, <long_enigma•honey48•searchTick>, <owner>, <enigmaWorldId>
+    delay: <randf_0.1_1>
+- name: enigma•honey48•reservation
+  longs:
+  - enigma•honey48•searchTick, <par1>
+  ints:
+  - enigma•honey48•pending, 1
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey48•search
+  biomes: BlackForest,Meadows,Mountain,Plains
+  filters:
+  - int, isHoneyHunter, 1
+  - int, honeyHunterReady, 1
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: (<owner> != 0 AND "‖phase•<int_enigma•honey113•phase>‖" IN "‖phase•0‖,‖phase•6‖" AND <int_enigma•honey•templeHunter> != 1 AND ('<string_enigma•honey64•temple>' = ''
+    OR '<string_enigma•honey64•temple>' = '0') AND <int_enigma•honey48•pending> = 1 AND 'tick•<par1>' = 'tick•<long_enigma•honey48•searchTick>' AND 'owner•<par2>' = 'owner•<owner>'
+    AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>')
+  poke:
+  - self: true
+    pars: enigma•honey48•consume
+  - self: true
+    pars: enigma•honey48•query, <par1>, <par2>, <par3>
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey48•consume
+  data: int, enigma•honey48•pending, 0
+  injectData: true
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey48•query
+  biomes: BlackForest,Meadows,Mountain,Plains
+  filters:
+  - int, isHoneyHunter, 1
+  - int, honeyHunterReady, 1
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: ((<owner> != 0 AND "‖phase•<int_enigma•honey113•phase>‖" IN "‖phase•0‖,‖phase•6‖" AND <int_enigma•honey•templeHunter> != 1 AND ('<string_enigma•honey64•temple>' = ''
+    OR '<string_enigma•honey64•temple>' = '0') AND <int_enigma•honey48•pending> = 0 AND 'tick•<par1>' = 'tick•<long_enigma•honey48•searchTick>' AND 'owner•<par2>' = 'owner•<owner>'
+    AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>') AND ((<long_enigma•honey50•nextHuntRealtime> != 0 AND <realtime> >= <long_enigma•honey50•nextHuntRealtime>)
+    OR (<long_enigma•honey50•nextHuntRealtime> = 0 AND (<long_enigma•honey49•nextHunt> = 0 OR <ticks> >= <long_enigma•honey49•nextHunt>))))
+  poke:
+  - prefab: Beehive,piece_beehive
+    bannedFilter: int, hunterHive, 1
+    limit: 1
+    random: false
+    maxDistance: 200
+    maxHeight: 60
+    pars: honeyHunterTargetRequest, <zdo>, <zdo>•<ticks>, <enigmaWorldId>
+- prefab: Dverger
+  type: poke, enigma•honey111•search
+  filters:
+  - int, isHoneyHunter, 1
+  - int, honeyHunterReady, 1
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: <int_enigma•honey•templeHunter> = 1 AND ((<owner> != 0 AND "‖phase•<int_enigma•honey113•phase>‖" IN "‖phase•0‖,‖phase•6‖" AND <int_honeyHunterTravelling> = 0 AND (<long_enigma•honey111•searchTick>
+    = 0 OR <sublong_<ticks>_<long_enigma•honey111•searchTick>> >= 90000000 OR <ticks> < <long_enigma•honey111•searchTick>) AND ((<long_enigma•honey50•nextHuntRealtime> != 0 AND <realtime>
+    >= <long_enigma•honey50•nextHuntRealtime>) OR (<long_enigma•honey50•nextHuntRealtime> = 0 AND (<long_enigma•honey49•nextHunt> = 0 OR <ticks> >= <long_enigma•honey49•nextHunt>)))))
+  objects:
+  - prefab: Player
+    bannedFilter: int, dead, 1
+    maxDistance: 100
+    maxHeight: 100
+  data: long, enigma•honey111•searchTick, <ticks>
+  injectData: true
+  poke:
+  - prefab: Beehive,piece_beehive
+    bannedFilter: int, hunterHive, 1
+    limit: 1
+    random: false
+    maxDistance: 200
+    maxHeight: 60
+    pars: honeyHunterTargetRequest, <zdo>, <zdo>•<ticks>, <enigmaWorldId>
+    delay: 0.05
+  - self: true
+    pars: enigma•honey111•searchMiss, <ticks>, <enigmaWorldId>
+    delay: 1
+- prefab: Dverger
+  type: poke, enigma•honey111•searchMiss
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey•templeHunter, 1
+  - int, honeyHunterReady, 1
+  - int, honeyHunterTravelling, 0
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: (<owner> != 0 AND "‖phase•<int_enigma•honey113•phase>‖" IN "‖phase•0‖,‖phase•6‖" AND 'tick•<par1>' = 'tick•<long_enigma•honey111•searchTick>' AND 'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND '<par2>' != 'unbound' AND <realtime> >= <long_enigma•honey50•nextHuntRealtime>)
+  data: long, enigma•honey50•nextHuntRealtime, <addlong_<realtime>_120>
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•honey111•returnToTemple, <par1>, <par2>
+    delay: 0.05
+- prefab: Dverger
+  type: poke, enigma•honey111•returnToTemple
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey•templeHunter, 1
+  - int, honeyHunterReady, 1
+  - int, honeyHunterTravelling, 0
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: (<owner> != 0 AND "‖phase•<int_enigma•honey113•phase>‖" IN "‖phase•0‖,‖phase•6‖" AND 'tick•<par1>' = 'tick•<long_enigma•honey111•searchTick>' AND 'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND '<par2>' != 'unbound' AND '<string_enigma•honey111•templePos>' != '')
+  poke:
+  - self: true
+    pars: enigma•honey111•parkAtTemple, <par1>, <par2>, <string_enigma•honey111•templePos>
+- prefab: Dverger
+  type: poke, enigma•honey111•returnToTemple
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey•templeHunter, 1
+  - int, honeyHunterReady, 1
+  - int, honeyHunterTravelling, 0
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: (<owner> != 0 AND "‖phase•<int_enigma•honey113•phase>‖" IN "‖phase•0‖,‖phase•6‖" AND 'tick•<par1>' = 'tick•<long_enigma•honey111•searchTick>' AND 'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND '<par2>' != 'unbound' AND '<string_enigma•honey111•templePos>' = '')
+  poke:
+  - target: <string_<enigma•honey3896•homeKey•<eq_m•honeyHomeMissing3896_m•<string_enigma•honey64•temple=honeyHomeMissing3896>>>>
+    pars: enigma•honey111•origin, <zdo>, <par1>, <par2>
+- prefab: LocationProxy
+  type: poke, enigma•honey111•origin
+  filters:
+  - hash, locationreference, StartTemple:Red
+  - hash, locationreference, StartTemple:Main
+  - hash, locationreference, StartTemple
+  filterLimit: 1
+  poke:
+  - target: <par1>
+    parameter: enigma•honey111•parkAtTemple <par2> <par3> <pos_12,8,1>
+    evaluate: false
+- prefab: Skull1
+  type: poke, enigma•honey111•origin
+  filter: int, isWelcomeSkull, 3
+  poke:
+  - target: <par1>
+    parameter: enigma•honey111•parkAtTemple <par2> <par3> <pos_8,0,1>
+    evaluate: false
+- prefab: Dverger
+  type: poke, enigma•honey111•parkAtTemple
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey•templeHunter, 1
+  - int, honeyHunterReady, 1
+  - int, honeyHunterTravelling, 0
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: (<owner> != 0 AND "‖phase•<int_enigma•honey113•phase>‖" IN "‖phase•0‖,‖phase•6‖" AND 'tick•<par1>' = 'tick•<long_enigma•honey111•searchTick>' AND 'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND '<par2>' != 'unbound' AND '<par3>' != '' AND <distance_<pos>_<par3>> > 3)
+  data: enigma•honey111•templeArrival
+  injectData: false
+- prefab: Dverger
+  type: poke, enigma•honey111•parkAtTemple
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey•templeHunter, 1
+  - int, honeyHunterReady, 1
+  - int, honeyHunterTravelling, 0
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: (<owner> != 0 AND "‖phase•<int_enigma•honey113•phase>‖" IN "‖phase•0‖,‖phase•6‖" AND 'tick•<par1>' = 'tick•<long_enigma•honey111•searchTick>' AND 'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND '<par2>' != 'unbound' AND '<par3>' != '' AND <distance_<pos>_<par3>> <= 3)
+  data: enigma•honey111•templePatrol
+  injectData: true
+- name: enigma•honey111•templeArrival
+  position: <par3>
+  vecs:
+  - spawnpoint, <par3>
+  - patrolPoint, <par3>
+  ints:
+  - patrol, 0
+- name: enigma•honey111•templePatrol
+  vecs:
+  - spawnpoint, <par3>
+  - patrolPoint, <par3>
+  ints:
+  - patrol, 0
+- prefab: Beehive,piece_beehive
+  type: poke, honeyHunterTargetRequest
+  bannedFilter: int, hunterHive, 1
+  condition: '''world•<par3>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''<par3>'' != ''unbound'''
+  poke:
+  - pars: honeyHunterTargetResult, <pos>, <zdo>, <par2>, <par3>
+    target: <par1>
+  # The assigned hunter is recreated; ownership may arrive after the first lookup.
+  - self: true
+    pars: enigma•honey113•findAssigned, <par2>, <par3>
+    delay: 0.1
+  - self: true
+    pars: enigma•honey113•findAssigned, <par2>, <par3>
+    delay: 1
+  - self: true
+    pars: enigma•honey113•findAssigned, <par2>, <par3>
+    delay: 3
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, honeyHunterTargetResult
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, honeyHunterReady, 1
+  condition: ((<owner> != 0 AND '<par3>' != '' AND 'world•<par4>' = 'world•<globalkey_enigma•world•id=unbound>' AND "‖phase•<int_enigma•honey113•phase>‖" IN "‖phase•0‖,‖phase•6‖")
+    AND ((<long_enigma•honey50•nextHuntRealtime> != 0 AND <realtime> >= <long_enigma•honey50•nextHuntRealtime>) OR (<long_enigma•honey50•nextHuntRealtime> = 0 AND (<long_enigma•honey49•nextHunt>
+    = 0 OR <ticks> >= <long_enigma•honey49•nextHunt>))) AND (<int_enigma•honey•templeHunter> != 1 OR 'job•<par3>' = 'job•<zdo>•<long_enigma•honey111•searchTick>'))
+  data: honeyHunterTravelToHiveData
+  injectData: false
+- prefab: Beehive,piece_beehive
+  type: poke, enigma•honey113•findAssigned
+  condition: '''world•<par2>'' = ''world•<globalkey_enigma•world•id=unbound>'''
+  poke:
+  - prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+    filters:
+    - int, isHoneyHunter, 1
+    - string, enigma•honey113•job, <par1>
+    - string, honeyHunterTarget, <zdo>
+    - int, enigma•honey113•phase, 1
+    maxDistance: 220
+    maxHeight: 80
+    limit: 2
+    pars: enigma•honey113•recover, <pokecount_1=0>
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•recover
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  condition: <par1=1> = 1 AND (<int_honeyHunterTravelling> = 1 AND <int_enigma•honey113•phase> = 0 AND (<int_enigma•honey•templeHunter> = 1 OR ('<string_enigma•honey64•temple>' != '' AND '<string_enigma•honey64•temple>' != '0')))
+  data: honeyHunterSearchReadyData
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•honey111•recover
+    delay: 0.1
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•recover
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, honeyHunterReady, 1
+  condition: (<par1=1> = 1 AND "‖phase•<int_enigma•honey113•phase>‖" IN "‖phase•0‖,‖phase•6‖") AND ('<prefab>' = 'Dverger' OR (<owner> != 0 AND ((<long_enigma•honey50•nextHuntRealtime>
+    != 0 AND <realtime> >= <long_enigma•honey50•nextHuntRealtime>) OR (<long_enigma•honey50•nextHuntRealtime> = 0 AND (<long_enigma•honey49•nextHunt> = 0 OR <ticks> >= <long_enigma•honey49•nextHunt>)))))
+  poke:
+  - self: true
+    pars: enigma•honey111•recover
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•recover
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  condition: <par1=1> = 1 AND <owner> != 0 AND (<int_enigma•honey113•phase> >= 1 AND <int_enigma•honey113•phase> <= 7 AND <int_enigma•honey113•phase> != 6 AND '<string_enigma•honey113•job>' != '' AND 'world•<string_enigma•honey113•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND ((<realtime> >= <addlong_<long_enigma•honey113•lastBind>_3> AND (<int_enigma•honey113•phase> >= 3 OR <realtime> >= <addlong_<long_ewp_enigma•honey113•lastProbe=<long_enigma•honey113•lastProbe=0>>_3>)) OR '<string_enigma•honey113•actor>' != '<zdo>' OR 'owner•<long_enigma•honey113•owner>' != 'owner•<owner>'))
+  poke:
+  - self: true
+    pars: enigma•honey113•bind, <string_enigma•honey113•job>, <zdo>, <owner>, <zdo>•<owner>•<ticks>
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•bind
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  condition: '<owner> != 0 AND ''job•<par1>'' = ''job•<string_enigma•honey113•job>'' AND ''<par2>'' = ''<zdo>'' AND ''owner•<par3>'' = ''owner•<owner>'' AND ''world•<string_enigma•honey113•world>'' = ''world•<globalkey_enigma•world•id=unbound>'''
+  data: enigma•honey113•binding
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•honey113•resume, <par1>, <par4>, <par2>, <par3>
+    delay: 0.05
+- name: enigma•honey113•binding
+  strings:
+  - enigma•honey113•binding, <par4>
+  - enigma•honey113•actor, <par2>
+  longs:
+  - enigma•honey113•owner, <par3>
+  - enigma•honey113•lastBind, <realtime>
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•resume
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  condition: <owner> != 0 AND 'job•<par1>' = 'job•<string_enigma•honey113•job>' AND 'binding•<par2>' = 'binding•<string_enigma•honey113•binding>' AND 'actor•<par3>' = 'actor•<zdo>' AND 'peer•<par4>' = 'peer•<owner>' AND
+    'world•<string_enigma•honey113•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND (<int_enigma•honey113•phase=0> = 1 OR (<int_enigma•honey113•phase=0> = 2 AND "binding•<par2>" = "binding•<string_enigma•honey113•claimBinding>"))
+  poke:
+  - self: true
+    pars: enigma•honey113•refreshTarget123, <par1>, <par2>, <par3>, <par4>
+  - self: true
+    pars: enigma•honey113•probe, <par1>, <par2>, <par3>, <par4>
+    delay: <add_0.1_<max_0_<sublong_<addlong_<long_ewp_enigma•honey113•lastProbe=<long_enigma•honey113•lastProbe=0>>_1>_<realtime>>>>
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•resume
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey113•phase, 3
+  condition: <owner> != 0 AND 'job•<par1>' = 'job•<string_enigma•honey113•job>' AND 'binding•<par2>' = 'binding•<string_enigma•honey113•binding>' AND 'actor•<par3>' = 'actor•<zdo>' AND 'peer•<par4>' = 'peer•<owner>' AND 'world•<string_enigma•honey113•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+  poke:
+  - self: true
+    pars: enigma•honey113•readback, <par1>, <par2>, <par3>, <par4>
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•resume
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey113•phase, 7
+  condition: <owner> != 0 AND 'job•<par1>' = 'job•<string_enigma•honey113•job>' AND 'binding•<par2>' = 'binding•<string_enigma•honey113•binding>' AND 'actor•<par3>' = 'actor•<zdo>' AND 'peer•<par4>' = 'peer•<owner>' AND 'world•<string_enigma•honey113•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+  poke:
+  - self: true
+    pars: delayDataApplicationHoneyHunter, <par1>, <par2>, <par3>, <par4>
+    delay: <add_0.1_<max_0_<sublong_<long_enigma•honey158•lootNotBefore=0>_<realtime>>>>
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•resume
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  condition: (<owner> != 0 AND 'job•<par1>' = 'job•<string_enigma•honey113•job>' AND 'binding•<par2>' = 'binding•<string_enigma•honey113•binding>' AND 'actor•<par3>' = 'actor•<zdo>'
+    AND 'peer•<par4>' = 'peer•<owner>' AND 'world•<string_enigma•honey113•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND "‖phase•<int_enigma•honey113•phase>‖" IN "‖phase•4‖,‖phase•5‖")
+  poke:
+  - self: true
+    pars: enigma•honey113•settle, <par1>, <par2>, <par3>, <par4>
+  - self: true
+    pars: enigma•honey113•present, <par1>, <par2>, <par3>, <par4>
+# Walking close to the hive still wakes the live harvest. A distant exact target needs only liveness.
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: state, step
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, honeyHunterTravelling, 1
+  biomes: Meadows,BlackForest,Mountain,Plains
+  condition: ("‖phase•<int_enigma•honey113•phase>‖" IN "‖phase•1‖,‖phase•2‖" AND (<int_enigma•honey113•phase> = 2 OR 'pos•<string_enigma•honey113•hivePos>' = 'pos•' OR 'pos•<string_enigma•honey113•hivePos>'
+    = 'pos•none' OR 'pos•<string_enigma•honey113•hivePos>' = 'pos•0' OR <distance_<pos>_<string_enigma•honey113•hivePos>> <= 24))
+  poke:
+  - self: true
+    pars: enigma•honey113•probe, <string_enigma•honey113•job>, <string_enigma•honey113•binding>, <zdo>, <owner>
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•probe
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, honeyHunterTravelling, 1
+  data: enigma•honey113•probeStamp
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•honey113•probe, <par1>, <par2>, <par3>, <par4>
+    delay: <max_1_<enigma•honey113•probeDelay3816•<eq_<eq_<int_enigma•honey113•phase>_1>•<ne_pos•<string_enigma•honey113•hivePos>_pos•>•<ne_pos•<string_enigma•honey113•hivePos>_pos•none>•<ne_pos•<string_enigma•honey113•hivePos>_pos•0>•<gt_<distance_<pos>_<string_enigma•honey113•hivePos>>_24>_true•true•true•true•true>>=1>
+  - pars: enigma•honey113•ping, <par1>, <par2>, <par3>, <par4>, <x>, <z>, <y>, <enigmaWorldId>, <int_enigma•honey113•phase>
+    target: <string_honeyHunterTarget>
+  condition: ((<owner> != 0 AND 'job•<par1>' = 'job•<string_enigma•honey113•job>' AND 'binding•<par2>' = 'binding•<string_enigma•honey113•binding>' AND 'actor•<par3>' = 'actor•<zdo>'
+    AND 'peer•<par4>' = 'peer•<owner>' AND 'world•<string_enigma•honey113•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND "‖phase•<int_enigma•honey113•phase>‖" IN
+    "‖phase•1‖,‖phase•2‖" AND <realtime> < <long_enigma•honey113•until> AND <int_ewp_enigma•honey113•probes=<int_enigma•honey113•probes=0>> < 240 AND <realtime> < <addlong_<long_ewp_enigma•honey113•seen=<long_enigma•honey113•seen=0>>_10> AND
+    (<int_enigma•honey113•phase> != 2 OR (<realtime> < <long_enigma•honey113•claimUntil> AND "binding•<par2>" = "binding•<string_enigma•honey113•claimBinding>")) AND
+    <realtime> > <long_ewp_enigma•honey113•lastProbe=<long_enigma•honey113•lastProbe=0>>) AND (<int_enigma•honey113•phase> = 2 OR 'pos•<string_enigma•honey113•hivePos>' = 'pos•' OR 'pos•<string_enigma•honey113•hivePos>' = 'pos•none' OR 'pos•<string_enigma•honey113•hivePos>' = 'pos•0' OR
+    <distance_<pos>_<string_enigma•honey113•hivePos>> >= 0))
+- name: enigma•honey113•probeStamp
+  longs:
+  - ewp_enigma•honey113•lastProbe, <realtime>
+  ints:
+  - ewp_enigma•honey113•probes, <add_<int_ewp_enigma•honey113•probes=<int_enigma•honey113•probes=0>>_1>
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•probe
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, honeyHunterTravelling, 1
+  condition: (<owner> != 0 AND 'job•<par1>' = 'job•<string_enigma•honey113•job>' AND 'binding•<par2>' = 'binding•<string_enigma•honey113•binding>' AND 'actor•<par3>' = 'actor•<zdo>'
+    AND 'peer•<par4>' = 'peer•<owner>' AND 'world•<string_enigma•honey113•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND "‖phase•<int_enigma•honey113•phase>‖" IN "‖phase•1‖,‖phase•2‖"
+    AND (<realtime> >= <long_enigma•honey113•until> OR <int_ewp_enigma•honey113•probes=<int_enigma•honey113•probes=0>> >= 240 OR <realtime> >= <addlong_<long_ewp_enigma•honey113•seen=<long_enigma•honey113•seen=0>>_10> OR (<int_enigma•honey113•phase>
+    = 2 AND <realtime> >= <long_enigma•honey113•claimUntil>)))
+  data: honeyHunterSearchReadyData
+  injectData: true
+  poke:
+  - target: <string_honeyHunterTarget>
+    pars: enigma•honey113•releaseUnarmed, <par1>, <string_enigma•honey113•claimBinding=<par2>>, <string_enigma•honey113•claimActor=<zdo>>, <enigmaWorldId>
+  - self: true
+    pars: enigma•honey113•afterLoss, <par1>
+    delay: 0.05
+- prefab: Beehive,piece_beehive
+  type: poke, enigma•honey113•ping
+  fallback: true
+  condition: '''world•<par8>'' = ''world•<globalkey_enigma•world•id=unbound>'''
+  poke:
+  - pars: enigma•honey113•seen, <par1>, <par2>, <par3>, <par4>, <zdo>
+    target: <par3>
+  - pars: enigma•honey113•arrive, <par1>, <par2>, <par3>, <par4>, <zdo>, <x>, <z>, <y>
+    target: <par3>
+    chance: <enigma•honey4019•closeEnough>
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•seen
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - string, honeyHunterTarget, <par5>
+  condition: (<owner> != 0 AND 'job•<par1>' = 'job•<string_enigma•honey113•job>' AND 'binding•<par2>' = 'binding•<string_enigma•honey113•binding>' AND 'actor•<par3>' = 'actor•<zdo>'
+    AND 'peer•<par4>' = 'peer•<owner>' AND 'world•<string_enigma•honey113•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND "‖phase•<int_enigma•honey113•phase>‖" IN "‖phase•1‖,‖phase•2‖")
+  data: enigma•honey113•seenClock4765
+  injectData: true
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•arrive
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey113•phase, 1
+  - string, honeyHunterTarget, <par5>
+  biomes: Meadows,BlackForest,Mountain,Plains
+  condition: <owner> != 0 AND <int_dead=0> != 1 AND <float_health=1> > 0 AND 'job•<par1>' = 'job•<string_enigma•honey113•job>' AND 'binding•<par2>' = 'binding•<string_enigma•honey113•binding>' AND 'actor•<par3>' = 'actor•<zdo>' AND 'peer•<par4>' = 'peer•<owner>' AND 'world•<string_enigma•honey113•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND <distance_<x>,<z>,0_<par6>,<par7>,0> <= 8 AND <abs_<sub_<y>_<par8>>> <= 12 AND <realtime> < <long_enigma•honey113•until>
+  poke:
+  - pars: honeyHunterHarvestHive, <par1>, <par2>, <par3>, <par4>, <enigmaWorldId>, <x>, <z>, <y>
+    target: <par5>
+- prefab: Beehive,piece_beehive
+  type: poke, honeyHunterHarvestHive
+  bannedFilter: int, hunterHive, 1
+  condition: '''world•<par5>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND (<int_enigma•honey113•hivePhase> = 0 OR <realtime> >= <long_enigma•honey113•hiveUntil>) AND <distance_<x>,<z>,0_<par6>,<par7>,0> <= 8 AND <abs_<sub_<y>_<par8>>> <= 12'
+  data: enigma•honey113•hiveClaim
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•honey113•claimReadback, <par1>, <par2>, <par3>, <par4>, <par5>
+    delay: 0.05
+- name: enigma•honey113•hiveClaim
+  strings:
+  - enigma•honey113•claimJob, <par1>
+  - enigma•honey113•claimBinding, <par2>
+  - enigma•honey113•claimActor, <par3>
+  - enigma•honey113•claimWorld, <par5>
+  longs:
+  - enigma•honey113•claimOwner, <par4>
+  - enigma•honey113•hiveUntil, <addlong_<realtime>_15>
+  ints:
+  - enigma•honey113•hivePhase, 1
+- prefab: Beehive,piece_beehive
+  type: poke, enigma•honey113•claimReadback
+  filter: int, enigma•honey113•hivePhase, 1
+  condition: '''job•<par1>'' = ''job•<string_enigma•honey113•claimJob>'' AND ''binding•<par2>'' = ''binding•<string_enigma•honey113•claimBinding>'' AND ''actor•<par3>'' = ''actor•<string_enigma•honey113•claimActor>'' AND ''peer•<par4>'' = ''peer•<long_enigma•honey113•claimOwner>'' AND ''world•<par5>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND <realtime> < <long_enigma•honey113•hiveUntil>'
+  poke:
+  - pars: enigma•honey113•reserve, <par1>, <par2>, <par3>, <par4>, <zdo>
+    target: <par3>
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•reserve
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey113•phase, 1
+  - string, honeyHunterTarget, <par5>
+  condition: <owner> != 0 AND <int_dead=0> != 1 AND <float_health=1> > 0 AND 'job•<par1>' = 'job•<string_enigma•honey113•job>' AND 'binding•<par2>' = 'binding•<string_enigma•honey113•binding>' AND 'actor•<par3>' = 'actor•<zdo>' AND 'peer•<par4>' = 'peer•<owner>' AND 'world•<string_enigma•honey113•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND <realtime> < <long_enigma•honey113•until>
+  data: enigma•honey113•reserved
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•honey113•reservedReadback, <par1>, <par2>, <par3>, <par4>, <par5>
+    delay: 0.05
+- name: enigma•honey113•reserved
+  strings:
+  - enigma•honey113•claimBinding, <par2>
+  - enigma•honey113•receiptHive, <par5>
+  - enigma•honey113•claimActor, <par3>
+  ints:
+  - enigma•honey113•phase, 2
+  - enigma•honey113•countBefore, <int_honeyHivesFound>
+  - enigma•honey113•expectedCount, <add_<int_honeyHivesFound>_1>
+  longs:
+  - enigma•honey113•claimUntil, <addlong_<realtime>_15>
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•reservedReadback
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey113•phase, 2
+  - string, honeyHunterTarget, <par5>
+  - string, enigma•honey113•claimBinding, <par2>
+  condition: <owner> != 0 AND 'job•<par1>' = 'job•<string_enigma•honey113•job>' AND 'binding•<par2>' = 'binding•<string_enigma•honey113•binding>' AND 'actor•<par3>' = 'actor•<zdo>' AND 'peer•<par4>' = 'peer•<owner>' AND 'world•<string_enigma•honey113•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND <realtime> < <long_enigma•honey113•claimUntil>
+  poke:
+  - pars: enigma•honey113•continueHarvest, <par1>, <par2>, <par3>, <par4>, <enigmaWorldId>, <x>, <z>, <y>
+    target: <par5>
+- prefab: Beehive,piece_beehive
+  type: poke, enigma•honey113•arm
+  filter: int, enigma•honey113•hivePhase, 1
+  condition: '''job•<par1>'' = ''job•<string_enigma•honey113•claimJob>'' AND ''binding•<par2>'' = ''binding•<string_enigma•honey113•claimBinding>'' AND ''actor•<par3>'' = ''actor•<string_enigma•honey113•claimActor>'' AND ''peer•<par4>'' = ''peer•<long_enigma•honey113•claimOwner>'' AND ''world•<par5>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND <realtime> < <long_enigma•honey113•hiveUntil>'
+  data: int, enigma•honey113•hivePhase, 2
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•honey113•fire, <par1>, <par2>, <par3>, <par4>, <par5>
+    delay: 0.05
+- prefab: Beehive,piece_beehive
+  type: poke, enigma•honey113•fire
+  filter: int, enigma•honey113•hivePhase, 2
+  condition: '''job•<par1>'' = ''job•<string_enigma•honey113•claimJob>'' AND ''binding•<par2>'' = ''binding•<string_enigma•honey113•claimBinding>'' AND ''actor•<par3>'' = ''actor•<string_enigma•honey113•claimActor>''
+    AND ''peer•<par4>'' = ''peer•<long_enigma•honey113•claimOwner>'' AND ''world•<par5>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND <realtime> < <long_enigma•honey113•hiveUntil>
+    AND <addlong_<realtime>_4> < <long_enigma•honey113•hiveUntil>'
+  data: enigma•honey3862•watchedFire
+  injectData: true
+  poke:
+  - target: <par3>
+    pars: enigma•honey3862•say, <par1>, <par2>, <par3>, <par4>, <par5>, <zdo>, <x>, <z>, <y>, 1, found
+  - self: true
+    pars: enigma•honey113•explode, <par1>, <par2>, <par3>, <par4>, <par5>
+    delay: 2.7
+  objects:
+  - prefab: Player
+    filter: int, dead, 0
+    maxDistance: 24
+    maxHeight: 18
+  objectsLimit: 1
+- prefab: Beehive,piece_beehive
+  type: poke, enigma•honey113•fire
+  filter: int, enigma•honey113•hivePhase, 2
+  condition: '''job•<par1>'' = ''job•<string_enigma•honey113•claimJob>'' AND ''binding•<par2>'' = ''binding•<string_enigma•honey113•claimBinding>'' AND ''actor•<par3>'' = ''actor•<string_enigma•honey113•claimActor>''
+    AND ''peer•<par4>'' = ''peer•<long_enigma•honey113•claimOwner>'' AND ''world•<par5>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND <realtime> < <long_enigma•honey113•hiveUntil>'
+  data: enigma•honey3862•quietFire
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•honey113•explode, <par1>, <par2>, <par3>, <par4>, <par5>
+    delay: 0.05
+  fallback: true
+- prefab: Beehive,piece_beehive
+  type: poke, enigma•honey113•explode
+  filter: int, enigma•honey113•hivePhase, 3
+  condition: '''job•<par1>'' = ''job•<string_enigma•honey113•claimJob>'' AND ''binding•<par2>'' = ''binding•<string_enigma•honey113•claimBinding>'' AND ''actor•<par3>'' = ''actor•<string_enigma•honey113•claimActor>''
+    AND ''peer•<par4>'' = ''peer•<long_enigma•honey113•claimOwner>'' AND ''world•<par5>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND <realtime> < <long_enigma•honey113•hiveUntil>
+    AND <ticks> >= <long_ewp_enigma•honey3862•cueDue=0>'
+  poke:
+  - prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+    filters:
+    - int, isHoneyHunter, 1
+    - int, enigma•honey113•phase, 2
+    - string, enigma•honey113•job, <par1>
+    - string, enigma•honey113•claimBinding, <par2>
+    - string, honeyHunterTarget, <zdo>
+    maxDistance: 8
+    maxHeight: 12
+    limit: 2
+    pars: enigma•honey113•authorizeExplosion, <par1>, <par2>, <par3>, <par4>, <par5>, <zdo>, <x>, <z>, <y>, <pokecount_1=0>, <gt_<long_ewp_enigma•honey3862•cueDue=0>_0>
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•authorizeExplosion
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey113•phase, 2
+  - string, enigma•honey113•job, <par1>
+  - string, enigma•honey113•claimBinding, <par2>
+  - string, honeyHunterTarget, <par6>
+  biomes: Meadows,BlackForest,Mountain,Plains
+  condition: <par_10=1> = 1 AND (<owner> != 0 AND 'peer•<par4>' = 'peer•<owner>' AND 'actor•<par3>' = 'actor•<zdo>' AND 'world•<par5>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'world•<par5>' = 'world•<string_enigma•honey113•world>' AND <realtime> < <long_enigma•honey113•claimUntil> AND <distance_<x>,<z>,0_<par7>,<par8>,0> <= 8 AND <abs_<sub_<y>_<par9>>>
+    <= 12)
+  data: long, enigma•honey113•claimUntil, <addlong_<realtime>_<max_3_<sublong_<long_enigma•honey113•claimUntil>_<realtime>>>>
+  injectData: true
+  poke:
+  - self: <eq_<par_11=false>_true>
+    pars: enigma•honey3862•say, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>, <par9>, <par_10>, tally
+  - self: true
+    parameter: enigma•honey•scaleHealth
+  - pars: enigma•honey113•damage, <par1>, <par2>, <par3>, <par4>, <par5>
+    target: <par6>
+- prefab: Beehive,piece_beehive
+  type: poke, enigma•honey113•damage
+  filter: int, enigma•honey113•hivePhase, 3
+  condition: '''job•<par1>'' = ''job•<string_enigma•honey113•claimJob>'' AND ''binding•<par2>'' = ''binding•<string_enigma•honey113•claimBinding>'' AND ''actor•<par3>'' = ''actor•<string_enigma•honey113•claimActor>'' AND ''peer•<par4>'' = ''peer•<long_enigma•honey113•claimOwner>'' AND ''world•<par5>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND <realtime> < <long_enigma•honey113•hiveUntil>'
+  poke:
+  - self: true
+    pars: enigma•honey113•markFiring, <par1>, <par2>, <par3>, <par4>, <par5>
+  - self: true
+    pars: enigma•honey113•damageOnce, <par1>, <par2>, <par3>, <par4>, <par5>
+- prefab: Beehive,piece_beehive
+  type: poke, enigma•honey113•markFiring
+  filter: int, enigma•honey113•hivePhase, 3
+  condition: '''job•<par1>'' = ''job•<string_enigma•honey113•claimJob>'' AND ''binding•<par2>'' = ''binding•<string_enigma•honey113•claimBinding>'' AND ''actor•<par3>'' = ''actor•<string_enigma•honey113•claimActor>'' AND ''peer•<par4>'' = ''peer•<long_enigma•honey113•claimOwner>'' AND ''world•<par5>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND <realtime> < <long_enigma•honey113•hiveUntil>'
+  data: int, enigma•honey113•hivePhase, 4
+  injectData: true
+- prefab: Beehive,piece_beehive
+  type: poke, enigma•honey113•damageOnce
+  filter: int, enigma•honey113•hivePhase, 4
+  condition: '''job•<par1>'' = ''job•<string_enigma•honey113•claimJob>'' AND ''binding•<par2>'' = ''binding•<string_enigma•honey113•claimBinding>'' AND ''actor•<par3>'' = ''actor•<string_enigma•honey113•claimActor>'' AND ''peer•<par4>'' = ''peer•<long_enigma•honey113•claimOwner>'' AND ''world•<par5>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND <realtime> < <long_enigma•honey113•hiveUntil>'
+  data: enigma•honey113•blastIssued
+  injectData: true
+  spawn:
+  - prefab: troll_groundslam_aoe
+    # EWP X,Z,Y: reach the hive from three metres below with props-only native chop.
+    pos: 0,0,-3
+    data: enigma•honey320•treeSlam
+    triggerRules: true
+  - prefab: vfx_troll_groundslam
+    pos: 0,0,-3
+- name: enigma•honey113•blastIssued
+  ints:
+  - enigma•honey113•hivePhase, 5
+  longs:
+  - enigma•honey113•hiveUntil, <addlong_<realtime>_<max_3_<sublong_<long_enigma•honey113•hiveUntil>_<realtime>>>>
+- prefab: Beehive,piece_beehive
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: <int_enigma•honey113•hivePhase> = 5 AND 'world•<string_enigma•honey113•claimWorld>' = 'world•<globalkey_enigma•world•id=unbound>' AND <realtime> < <long_enigma•honey113•hiveUntil>
+  poke:
+  - self: true
+    parameter: enigma•honey113•countOwnedHive1995
+- prefab: Beehive,piece_beehive
+  type: poke, enigma•honey113•countOwnedHive1995
+  triggerRules: false
+  poke:
+  - prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+    filters:
+    - int, isHoneyHunter, 1
+    - int, enigma•honey113•phase, 2
+    - string, enigma•honey113•job, <string_enigma•honey113•claimJob>
+    - string, enigma•honey113•claimBinding, <string_enigma•honey113•claimBinding>
+    - string, honeyHunterTarget, <zdo>
+    maxDistance: 220
+    maxHeight: 100
+    limit: 2
+    pars: honeyHunterCountHive, <string_enigma•honey113•claimJob>, <string_enigma•honey113•claimBinding>, <zdo>, <enigmaWorldId>, <pokecount_1=0>
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, honeyHunterCountHive
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey113•phase, 2
+  - string, enigma•honey113•job, <par1>
+  - string, enigma•honey113•claimBinding, <par2>
+  - string, honeyHunterTarget, <par3>
+  condition: '<par5=1> = 1 AND (''world•<par4>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''world•<par4>'' = ''world•<string_enigma•honey113•world>'' AND <int_honeyHivesFound> = <int_enigma•honey113•countBefore> AND <realtime> < <long_enigma•honey113•claimUntil>)'
+  data: enigma•honey113•destructionReceipt
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•honey113•bindEarned, <par1>, <par4>
+    delay: 10
+  - self: true
+    pars: enigma•honey49•restWake, <par1>, <par4>
+    delay: 121.1
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•bindEarned * *
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey113•phase, 7
+  condition: "'job•<par1>' != 'job•' AND 'job•<par1>' = 'job•<string_enigma•honey113•job>' AND 'job•<par1>' = 'job•<string_enigma•honey113•destroyedJob>' AND 'world•<par2>' = 'world•<string_enigma•honey113•world>' AND 'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>'"
+  poke:
+  - self: true
+    pars: enigma•honey113•bind, <par1>, <zdo>, <owner>, <zdo>•<owner>•<ticks>
+- name: enigma•honey113•destructionReceipt
+  ints:
+  - enigma•honey113•phase, 7
+  strings:
+  - enigma•honey113•destroyedJob, <par1>
+  - enigma•honey113•destroyedHive, <par3>
+  longs:
+  - enigma•honey158•lootNotBefore, <addlong_<realtime>_10>
+  - enigma•honey50•nextHuntRealtime, <addlong_<realtime>_121>
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, delayDataApplicationHoneyHunter
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey113•phase, 7
+  condition: <owner> != 0 AND 'job•<par1>' = 'job•<string_enigma•honey113•job>' AND 'binding•<par2>' = 'binding•<string_enigma•honey113•binding>' AND 'actor•<par3>' = 'actor•<zdo>' AND 'peer•<par4>' = 'peer•<owner>' AND 'world•<string_enigma•honey113•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'job•<string_enigma•honey113•destroyedJob>' = 'job•<par1>' AND 'hive•<string_enigma•honey113•destroyedHive>' = 'hive•<string_enigma•honey113•receiptHive>' AND <int_honeyHivesFound> = <int_enigma•honey113•countBefore> AND <int_enigma•honey113•expectedCount> = <add_<int_enigma•honey113•countBefore>_1> AND <realtime> >= <long_enigma•honey158•lootNotBefore>
+  data: honeyHunterFoundHiveData
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•honey113•readback, <par1>, <par2>, <par3>, <par4>
+    delay: 0.05
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•readback
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey113•phase, 3
+  condition: <owner> != 0 AND 'job•<par1>' = 'job•<string_enigma•honey113•job>' AND 'binding•<par2>' = 'binding•<string_enigma•honey113•binding>' AND 'actor•<par3>' = 'actor•<zdo>' AND 'peer•<par4>' = 'peer•<owner>' AND 'world•<string_enigma•honey113•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND <int_honeyHivesFound> = <int_enigma•honey113•expectedCount> AND <int_honeyHunterReady> = 1 AND <int_honeyHunterTravelling> = 0 AND '<string_honeyHunterTarget>' = 'none' AND 'job•<string_enigma•honey113•destroyedJob>' = 'job•<par1>'
+  data: int, enigma•honey113•phase, 4
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•honey113•effects, <par1>, <par2>, <par3>, <par4>
+    delay: 0.05
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, delayDataApplicationHoneyHunter
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey113•phase, 7
+  condition: (<owner> != 0 AND 'job•<par1>' = 'job•<string_enigma•honey113•job>' AND 'binding•<par2>' = 'binding•<string_enigma•honey113•binding>' AND 'actor•<par3>' = 'actor•<zdo>'
+    AND 'peer•<par4>' = 'peer•<owner>' AND 'world•<string_enigma•honey113•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND NOT (('job•<string_enigma•honey113•destroyedJob>'
+    = 'job•<par1>' AND 'hive•<string_enigma•honey113•destroyedHive>' = 'hive•<string_enigma•honey113•receiptHive>' AND <int_honeyHivesFound> = <int_enigma•honey113•countBefore> AND <int_enigma•honey113•expectedCount>
+    = <add_<int_enigma•honey113•countBefore>_1>)) AND <realtime> >= <long_enigma•honey158•lootNotBefore>)
+  data: enigma•honey113•conflict
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•honey113•afterLoss, <par1>
+    delay: 0.05
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•readback
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey113•phase, 3
+  condition: (<owner> != 0 AND 'job•<par1>' = 'job•<string_enigma•honey113•job>' AND 'binding•<par2>' = 'binding•<string_enigma•honey113•binding>' AND 'actor•<par3>' = 'actor•<zdo>'
+    AND 'peer•<par4>' = 'peer•<owner>' AND 'world•<string_enigma•honey113•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND NOT ((<int_honeyHivesFound> = <int_enigma•honey113•expectedCount>
+    AND <int_honeyHunterReady> = 1 AND <int_honeyHunterTravelling> = 0 AND '<string_honeyHunterTarget>' = 'none' AND 'job•<string_enigma•honey113•destroyedJob>' = 'job•<par1>')))
+  data: enigma•honey113•conflict
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•honey113•afterLoss, <par1>
+    delay: 0.05
+- name: enigma•honey113•conflict
+  strings:
+  - honeyHunterTarget, none
+  ints:
+  - honeyHunterReady, 1
+  - honeyHunterTravelling, 0
+  - enigma•honey113•phase, 0
+  - enigma•honey113•commitConflict, 1
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•effects
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey113•phase, 4
+  condition: <owner> != 0 AND 'job•<par1>' = 'job•<string_enigma•honey113•job>' AND 'binding•<par2>' = 'binding•<string_enigma•honey113•binding>' AND 'actor•<par3>' = 'actor•<zdo>' AND 'peer•<par4>' = 'peer•<owner>' AND 'world•<string_enigma•honey113•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND <int_honeyHivesFound> = <int_enigma•honey113•expectedCount> AND <int_honeyHunterReady> = 1 AND <int_honeyHunterTravelling> = 0 AND '<string_honeyHunterTarget>' = 'none' AND 'job•<string_enigma•honey113•destroyedJob>' = 'job•<par1>'
+  poke:
+  - self: true
+    pars: enigma•honey113•claimEffects, <par1>, <par2>, <par3>, <par4>
+  - self: true
+    pars: enigma•honey113•applyEffects, <par1>, <par2>, <par3>, <par4>
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•claimEffects
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey113•phase, 4
+  condition: <owner> != 0 AND 'job•<par1>' = 'job•<string_enigma•honey113•job>' AND 'binding•<par2>' = 'binding•<string_enigma•honey113•binding>' AND 'actor•<par3>' = 'actor•<zdo>' AND 'peer•<par4>' = 'peer•<owner>' AND 'world•<string_enigma•honey113•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND <int_honeyHivesFound> = <int_enigma•honey113•expectedCount> AND <int_honeyHunterReady> = 1 AND <int_honeyHunterTravelling> = 0 AND '<string_honeyHunterTarget>' = 'none' AND 'job•<string_enigma•honey113•destroyedJob>' = 'job•<par1>'
+  data: int, enigma•honey113•phase, 5
+  injectData: true
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•applyEffects
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey113•phase, 5
+  condition: <owner> != 0 AND 'job•<par1>' = 'job•<string_enigma•honey113•job>' AND 'binding•<par2>' = 'binding•<string_enigma•honey113•binding>' AND 'actor•<par3>' = 'actor•<zdo>' AND 'peer•<par4>' = 'peer•<owner>' AND 'world•<string_enigma•honey113•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND <int_honeyHivesFound> = <int_enigma•honey113•expectedCount> AND <int_honeyHunterReady> = 1 AND <int_honeyHunterTravelling> = 0 AND '<string_honeyHunterTarget>' = 'none' AND 'job•<string_enigma•honey113•destroyedJob>' = 'job•<par1>'
+  spawn:
+  - prefab: fx_ShieldCharge_3
+    rot: 0,90,0
+  poke:
+  - self: true
+    parameter: healHoneyHunter
+  - prefab: QueenBee
+    bannedFilters:
+    - playerPickedUp
+    - int, enigma•honey370•queenReward, 1
+    - int, enigma•honey370•payment, 1
+    limit: 1
+    parameter: takeHunterFee
+    position: <string_enigma•honey113•hivePos>
+    maxDistance: 12
+    maxHeight: 20
+  - prefab: Honey
+    bannedFilters:
+    - playerPickedUp
+    - int, enigma•honey370•queenReward, 1
+    - int, enigma•honey370•payment, 1
+    limit: 6
+    parameter: takeHunterFee
+    position: <string_enigma•honey113•hivePos>
+    maxDistance: 12
+    maxHeight: 20
+  - self: true
+    pars: enigma•honey113•settle, <par1>, <par2>, <par3>, <par4>
+  - self: true
+    pars: enigma•honey113•present, <par1>, <par2>, <par3>, <par4>
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•settle
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  condition: (<owner> != 0 AND 'job•<par1>' = 'job•<string_enigma•honey113•job>' AND 'binding•<par2>' = 'binding•<string_enigma•honey113•binding>' AND 'actor•<par3>' = 'actor•<zdo>'
+    AND 'peer•<par4>' = 'peer•<owner>' AND 'world•<string_enigma•honey113•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND <int_honeyHivesFound> = <int_enigma•honey113•expectedCount>
+    AND <int_honeyHunterReady> = 1 AND <int_honeyHunterTravelling> = 0 AND '<string_honeyHunterTarget>' = 'none' AND 'job•<string_enigma•honey113•destroyedJob>' = 'job•<par1>' AND
+    "‖phase•<int_enigma•honey113•phase>‖" IN "‖phase•4‖,‖phase•5‖")
+  data: int, enigma•honey113•phase, 6
+  injectData: true
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•present
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey113•phase, 6
+  condition: <owner> != 0 AND 'job•<par1>' = 'job•<string_enigma•honey113•job>' AND 'binding•<par2>' = 'binding•<string_enigma•honey113•binding>' AND 'actor•<par3>' = 'actor•<zdo>' AND 'peer•<par4>' = 'peer•<owner>' AND 'world•<string_enigma•honey113•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND <int_honeyHivesFound> = <int_enigma•honey113•expectedCount> AND <int_honeyHunterReady> = 1 AND <int_honeyHunterTravelling> = 0 AND '<string_honeyHunterTarget>' = 'none' AND 'job•<string_enigma•honey113•destroyedJob>' = 'job•<par1>'
+  poke:
+  - prefab: Player
+    maxDistance: 100
+    maxHeight: 100
+    limit: 1
+    pars: enigma•honey113•relayPresentation, <par1>, <enigmaWorldId>
+  - self: true
+    parameter: enigma•honey•returnHome
+  - self: true
+    parameter: updateHoneyDisplay
+- prefab: Player
+  type: poke, enigma•honey113•relayPresentation
+  poke:
+  - self: true
+    pars: enigma•honey113•rebindPresentation, <par1>, <par2>
+    delay: 0.2
+- prefab: Player
+  type: poke, enigma•honey113•rebindPresentation
+  condition: '''world•<par2>'' = ''world•<globalkey_enigma•world•id=unbound>'''
+  poke:
+  - prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+    filters:
+    - int, isHoneyHunter, 1
+    - int, enigma•honey113•phase, 6
+    - string, enigma•honey113•job, <par1>
+    - int, honeyHunterReady, 1
+    - int, honeyHunterTravelling, 0
+    maxDistance: 100
+    maxHeight: 100
+    limit: 2
+    pars: enigma•honey113•presented, <pokecount_1=0>
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•presented
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey113•phase, 6
+  condition: '<par1=1> = 1 AND (''<string_honeyHunterTarget>'' = ''none'' AND ''world•<string_enigma•honey113•world>'' = ''world•<globalkey_enigma•world•id=unbound>'')'
+  poke:
+  - self: true
+    pars: enigma•honey111•recover
+    delay: 0.05
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•afterLoss
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey113•phase, 0
+  - int, honeyHunterReady, 1
+  - int, honeyHunterTravelling, 0
+  condition: '''job•<par1>'' = ''job•<string_enigma•honey113•job>'' AND ''<string_honeyHunterTarget>'' = ''none'' AND ''job•<par1>'' != ''job•'' AND ''job•<par1>'' != ''job•<string_enigma•honey113•lastLossJob>'''
+  data: string, enigma•honey113•lastLossJob, <par1>
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•honey•returnHome
+  - self: true
+    parameter: updateHoneyDisplay
+    delay: 0.05
+  - self: <eq_<prefab>_Dverger>
+    pars: enigma•honey111•lostHiveReturn, <par1>, <long_enigma•honey111•searchTick>, <enigmaWorldId>
+    delay: 0.1
+- prefab: Dverger
+  type: poke, enigma•honey111•lostHiveReturn
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey•templeHunter, 1
+  - int, enigma•honey113•phase, 0
+  - int, honeyHunterReady, 1
+  - int, honeyHunterTravelling, 0
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: "<owner> != 0 AND <int_enigma•honey•hasHome=0> = 0 AND '<string_honeyHunterTarget>' = 'none' AND 'job•<par1>' = 'job•<string_enigma•honey113•job>' AND 'job•<par1>' = 'job•<string_enigma•honey113•lastLossJob>' AND 'job•<par1>' != 'job•' AND 'tick•<par2>' = 'tick•<long_enigma•honey111•searchTick>' AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<par3>' != 'world•unbound' AND 'world•<par3>' != 'world•'"
+  poke:
+  - self: true
+    pars: enigma•honey111•returnToTemple, <par2>, <par3>
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•refreshTarget123
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  condition: (<owner> != 0 AND 'job•<par1>' = 'job•<string_enigma•honey113•job>' AND 'binding•<par2>' = 'binding•<string_enigma•honey113•binding>' AND 'actor•<par3>' = 'actor•<zdo>'
+    AND 'peer•<par4>' = 'peer•<owner>' AND 'world•<string_enigma•honey113•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND "‖phase•<int_enigma•honey113•phase>‖" IN "‖phase•1‖,‖phase•2‖"
+    AND <realtime> < <long_enigma•honey113•until> AND <int_ewp_enigma•honey113•probes=<int_enigma•honey113•probes=0>> < 240 AND (<int_enigma•honey113•phase> != 2 OR <realtime> < <long_enigma•honey113•claimUntil>))
+  poke:
+  - target: <string_honeyHunterTarget>
+    pars: enigma•honey113•ping, <par1>, <par2>, <par3>, <par4>, <x>, <z>, <y>, <enigmaWorldId>, <int_enigma•honey113•phase>
+# Apply once. A saved 10x hunter gets the remaining 10x, so both paths reach 100x.
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  types:
+  - state, action *
+  - poke, updateHoneyDisplay
+  - poke, enigma•honey•scaleHealth
+  - poke, enigma•honey113•recover
+  condition: <int_isHoneyHunter=0> = 1 AND <int_enigma•summer•ally=0> != 1 AND <int_enigma•honey•health441=0> != 1 AND <int_dead=0> = 0 AND <float_max_health=<float_Humanoid.m_health=0>> > 0 AND <float_health=<float_max_health=<float_Humanoid.m_health=0>>> > 0
+  data: enigma•honey•health441
+  injectData: true
+- value: enigma•honey•healthFactor441•0, 100
+- value: enigma•honey•healthFactor441•1, 10
+- name: enigma•honey•health441
+  ints:
+  - enigma•honey•health441, 1
+  floats:
+  - Humanoid.m_health, <mul_<float_Humanoid.m_health=<float_max_health=<float_Humanoid.m_health=0>>>_<enigma•honey•healthFactor441•<int_enigma•honey•health280=0>>>
+  - health, <mul_<float_health=<float_max_health=<float_Humanoid.m_health=0>>>_<enigma•honey•healthFactor441•<int_enigma•honey•health280=0>>>
+  - max_health, <mul_<float_max_health=<float_Humanoid.m_health=0>>_<enigma•honey•healthFactor441•<int_enigma•honey•health280=0>>>
+
+# The blast retains the accepted hunter and job while the hive is destroyed.
+- name: enigma•honey320•treeSlam
+  ints:
+  - HasFields, 1
+  - HasFieldsAoe, 1
+  - Aoe.m_hitProps, 1
+  - Aoe.m_hitCharacters, 0
+  - enigma•honey•hiveBlast441, 1
+  floats:
+  - Aoe.m_radius, 6
+  - Aoe.m_hitInterval, 0.2
+  - Aoe.m_ttl, 1
+  strings:
+  - enigma•honey441•hunter, <par3>
+  - enigma•honey441•job, <par1>
+  - enigma•honey441•world, <par5>
+- prefab: troll_groundslam_aoe
+  type: create
+  filter: int, enigma•honey•hiveBlast441, 1
+  poke:
+  - target: <string_enigma•honey441•hunter>
+    pars: enigma•honey441•finishBlast, <string_enigma•honey441•job>, <string_enigma•honey441•world>
+    delay: 1.1
+  - prefab: LocationProxy
+    filter: hash, location, WoodHouse6
+    maxDistance: 6
+    maxHeight: 8
+    limit: 1
+    pars: enigma•honey5614•blastAtHouse, <string_enigma•honey441•world>, <string_enigma•honey441•job>, <pos>
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey441•finishBlast
+  filter: int, isHoneyHunter, 1
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: >-
+    'job•<par1>' = 'job•<string_enigma•honey113•job>' AND '<par1>' != '' AND
+    'world•<par2>' = 'world•<string_enigma•honey113•world>' AND
+    'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>'
+  poke:
+  - self: true
+    parameter: healHoneyHunter
+
+# Queens come from successful hunts; ten tossed honey buys one, not an entire stack.
+# Keep the lifetime found count intact: the hunt's receipt checks depend on it.
+- prefab: Honey
+  type: create
+  filters:
+  - playerPickedUp
+  - stack10
+  - enigma•itemService•sourceFree
+  - int, enigma•swapTrade•state, 0
+  - int, enigma•public282•salePending, 0
+  - int, enigma•transaction•state, 0
+  poke:
+  - prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+    filter: int, isHoneyHunter, 1
+    bannedFilters:
+    - isAngry
+    - int, enigma•summer•ally, 1
+    - int, e21•reset•condemned, 1
+    maxDistance: 4
+    maxHeight: 4
+    limit: 1
+    random: false
+    pars: enigma•honey370•offer, <zdo>, <pos>
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey370•offer
+  filter: int, isHoneyHunter, 1
+  bannedFilters:
+  - isAngry
+  - int, enigma•summer•ally, 1
+  - int, e21•reset•condemned, 1
+  condition: <int_honeyHivesFound> > <int_enigma•honey370•sold> AND <realtime> >= <long_enigma•honey370•until> AND <distance_<pos>_<par2>> <= 6
+  poke:
+  - self: true
+    pars: enigma•honey370•reserve, <par1>
+  - target: <par1>
+    pars: enigma•honey370•claim, <zdo>
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey370•reserve
+  data: enigma•honey370•reservation
+  injectData: true
+- name: enigma•honey370•reservation
+  strings:
+  - enigma•honey370•payment, <par1>
+  longs:
+  - enigma•honey370•until, <addlong_<realtime>_2>
+- prefab: Honey
+  type: poke, enigma•honey370•claim
+  filters:
+  - playerPickedUp
+  - stack10
+  - enigma•itemService•sourceFree
+  - int, enigma•swapTrade•state, 0
+  - int, enigma•public282•salePending, 0
+  - int, enigma•transaction•state, 0
+  data: enigma•honey370•payment
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•honey370•confirm
+    delay: 0.01
+- name: enigma•honey370•payment
+  ints:
+  - enigma•swapTrade•state, 1
+  - enigma•honey370•payment, 1
+  strings:
+  - enigma•honey370•buyer, <par1>
+- prefab: Honey
+  type: poke, enigma•honey370•confirm
+  filters:
+  - int, enigma•honey370•payment, 1
+  - stack10
+  poke:
+  - target: <string_enigma•honey370•buyer>
+    pars: enigma•honey370•accept, <zdo>, <pos>
+  - self: true
+    parameter: enigma•honey370•release
+    delay: 0.05
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey370•accept
+  filter: int, isHoneyHunter, 1
+  condition: '<int_honeyHivesFound> > <int_enigma•honey370•sold> AND ''<string_enigma•honey370•payment>'' = ''<par1>'' AND <distance_<pos>_<par2>> <= 6'
+  poke:
+  - target: <par1>
+    pars: enigma•honey370•pay, <zdo>
+- prefab: Honey
+  type: poke, enigma•honey370•pay
+  filters:
+  - int, enigma•honey370•payment, 1
+  - stack10
+  condition: '''<string_enigma•honey370•buyer>'' = ''<par1>'''
+  poke:
+  - self: true
+    parameter: enigma•honey370•paid
+  - target: <par1>
+    pars: enigma•honey370•debit, <zdo>
+  remove: true
+  spawn:
+  - prefab: QueenBee
+    data: int, enigma•honey370•queenReward, 1
+    triggerRules: false
+  - prefab: vfx_Place_chest
+    triggerRules: false
+  - prefab: sfx_haldor_yea
+    triggerRules: false
+- prefab: Honey
+  type: poke, enigma•honey370•paid
+  data: int, enigma•honey370•payment, 2
+  injectData: true
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey370•debit
+  filter: string, enigma•honey370•payment, <par1>
+  data: enigma•honey370•sold
+  injectData: true
+  poke:
+  - self: true
+    parameter: updateHoneyDisplay
+    delay: 0.01
+- name: enigma•honey370•sold
+  ints:
+  - enigma•honey370•sold, <add_<int_enigma•honey370•sold>_1>
+  strings:
+  - enigma•honey370•payment, none
+  longs:
+  - enigma•honey370•until, 0
+- prefab: Honey
+  type: poke, enigma•honey370•release
+  filter: int, enigma•honey370•payment, 1
+  data: enigma•honey370•released
+  injectData: true
+- name: enigma•honey370•released
+  ints:
+  - enigma•honey370•payment, 0
+  - enigma•swapTrade•state, 0
+# One successful-hunt wake, not a polling loop. Existing recovery covers lost ownership.
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey49•restWake
+  filter: int, isHoneyHunter, 1
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: "'job•<par1>' = 'job•<string_enigma•honey113•destroyedJob>' AND 'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>' AND ((<long_enigma•honey50•nextHuntRealtime> != 0 AND <realtime> >= <long_enigma•honey50•nextHuntRealtime>) OR (<long_enigma•honey50•nextHuntRealtime> = 0 AND (<long_enigma•honey49•nextHunt> = 0 OR <ticks> >= <long_enigma•honey49•nextHunt>)))"
+  poke:
+  - self: true
+    pars: enigma•honey113•recover
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•resume
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey113•phase, 2
+  condition: <owner> != 0 AND 'job•<par1>' = 'job•<string_enigma•honey113•job>' AND 'binding•<par2>' = 'binding•<string_enigma•honey113•binding>'
+    AND 'actor•<par3>' = 'actor•<zdo>' AND 'peer•<par4>' = 'peer•<owner>' AND 'world•<string_enigma•honey113•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND "binding•<par2>" != "binding•<string_enigma•honey113•claimBinding>"
+  poke:
+  - target: <string_enigma•honey113•receiptHive>
+    pars: enigma•honey113•releaseUnarmed, <par1>, <string_enigma•honey113•claimBinding>, <string_enigma•honey113•claimActor=<zdo>>,
+      <enigmaWorldId>, <zdo>, <par2>, <par4>
+  - self: true
+    pars: enigma•honey113•probe, <par1>, <par2>, <par3>, <par4>
+    delay: <add_0.15_<min_15_<max_0_<sublong_<long_enigma•honey113•claimUntil>_<realtime>>>>>
+- prefab: Beehive,piece_beehive
+  type: poke, enigma•honey113•continueHarvest
+  condition: ('job•<par1>' = 'job•<string_enigma•honey113•claimJob>' AND 'binding•<par2>' = 'binding•<string_enigma•honey113•claimBinding>' AND 'actor•<par3>' = 'actor•<string_enigma•honey113•claimActor>'
+    AND 'peer•<par4>' = 'peer•<long_enigma•honey113•claimOwner>' AND 'world•<par5>' = 'world•<globalkey_enigma•world•id=unbound>' AND <realtime> < <long_enigma•honey113•hiveUntil>) AND ("world•<par5>"
+    = "world•<string_enigma•honey113•claimWorld>" AND "world•<par5>" != "world•unbound" AND "world•<par5>" != "world•") AND <distance_<x>,<z>,0_<par6>,<par7>,0> <= 8 AND <abs_<sub_<y>_<par8>>>
+    <= 12
+  poke:
+  - self: true
+    pars: <enigma•honey113•harvestRoute3832•<int_enigma•honey113•hivePhase=0>>, <par1>, <par2>, <par3>, <par4>, <par5>
+  filter: int, enigma•honey113•hivePhase, 1;3
+- prefab: Beehive,piece_beehive
+  type: poke, enigma•honey113•ping * * * * * * * * 2
+  filter: int, enigma•honey113•hivePhase, 1;3
+  condition: '''job•<par1>'' = ''job•<string_enigma•honey113•claimJob>'' AND ''binding•<par2>'' = ''binding•<string_enigma•honey113•claimBinding>''
+    AND ''actor•<par3>'' = ''actor•<string_enigma•honey113•claimActor>'' AND ''peer•<par4>'' = ''peer•<long_enigma•honey113•claimOwner>''
+    AND ''world•<par8>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND <realtime> < <long_enigma•honey113•hiveUntil> AND
+    "world•<par8>" = "world•<string_enigma•honey113•claimWorld>" AND "world•<par8>" != "world•" AND "world•<par8>" != "world•unbound"
+    AND <distance_<x>,<z>,0_<par5>,<par6>,0> <= 8 AND <abs_<sub_<y>_<par7>>> <= 12'
+  poke:
+  - target: <par3>
+    pars: enigma•honey113•seen, <par1>, <par2>, <par3>, <par4>, <zdo>
+  - target: <par3>
+    pars: enigma•honey113•reservedReadback, <par1>, <par2>, <par3>, <par4>, <zdo>
+- prefab: Beehive,piece_beehive
+  type: poke, enigma•honey113•releaseUnarmed
+  filter: int, enigma•honey113•hivePhase, 1
+  condition: ("job•<par1>" = "job•<string_enigma•honey113•claimJob>" AND "job•<par1>" != "job•") AND ("binding•<par2>" = "binding•<string_enigma•honey113•claimBinding>"
+    AND "binding•<par2>" != "binding•") AND "actor•<par3>" = "actor•<string_enigma•honey113•claimActor>" AND "actor•<par3>" !=
+    "actor•" AND "world•<par4>" = "world•<globalkey_enigma•world•id=unbound>" AND "world•<par4>" = "world•<string_enigma•honey113•claimWorld>"
+    AND "world•<par4>" != "world•" AND "world•<par4>" != "world•unbound"
+  data: int, enigma•honey113•hivePhase, 0
+  injectData: true
+  triggerRules: false
+  poke:
+  - target: <par5>
+    pars: enigma•honey113•unarmedReleased, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <zdo>
+    delay: 0.05
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey113•unarmedReleased
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey113•phase, 2
+  - string, enigma•honey113•receiptHive, <par8>
+  - string, honeyHunterTarget, <par8>
+  condition: <owner> != 0 AND 'job•<par1>' = 'job•<string_enigma•honey113•job>' AND 'binding•<par2>' = 'binding•<string_enigma•honey113•claimBinding>'
+    AND 'actor•<par3>' = 'actor•<string_enigma•honey113•claimActor=<zdo>>' AND 'world•<par4>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'world•<par4>' = 'world•<string_enigma•honey113•world>' AND 'actor•<par5>' = 'actor•<zdo>' AND 'binding•<par6>' = 'binding•<string_enigma•honey113•binding>'
+    AND 'binding•<par6>' != 'binding•<par2>' AND 'peer•<par7>' = 'peer•<owner>'
+  data: honeyHunterSearchReadyData
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•honey113•afterLoss, <par1>
+    delay: 0.05
+
+- value: enigma•honey113•arriveChancetrue, 1
+- value: enigma•honey113•arriveChancefalse, -1
+
+- value: enigma•honey113•probeDelay3816•false, 1
+- value: enigma•honey113•probeDelay3816•true, 3
+
+- value: enigma•honey113•harvestRoute3832•1, enigma•honey113•arm
+- value: enigma•honey113•harvestRoute3832•2, enigma•honey113•fire
+- value: enigma•honey113•harvestRoute3832•3, enigma•honey113•explode
+
+# Nearby onlookers get two local beats; the same signed claim still owns the blast.
+- name: enigma•honey3862•watchedFire
+  ints:
+  - enigma•honey113•hivePhase, 3
+  longs:
+  - ewp_enigma•honey3862•cueDue, <addlong_<ticks>_25000000>
+- name: enigma•honey3862•quietFire
+  ints:
+  - enigma•honey113•hivePhase, 3
+  longs:
+  - ewp_enigma•honey3862•cueDue, 0
+- value: enigma•honey3862•words•found, Found it!
+- value: enigma•honey3862•words•tally, Tally Ho!
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isHoneyHunter, 1
+  - int, enigma•honey113•phase, 2
+  - string, enigma•honey113•job, <par1>
+  - string, enigma•honey113•claimBinding, <par2>
+  - string, honeyHunterTarget, <par6>
+  biomes: Meadows,BlackForest,Mountain,Plains
+  condition: <par_10=1> = 1 AND (<owner> != 0 AND 'peer•<par4>' = 'peer•<owner>' AND 'actor•<par3>' = 'actor•<zdo>' AND 'world•<par5>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'world•<par5>' = 'world•<string_enigma•honey113•world>' AND <realtime> < <long_enigma•honey113•claimUntil> AND <distance_<x>,<z>,0_<par7>,<par8>,0> <= 8 AND <abs_<sub_<y>_<par9>>>
+    <= 12) AND <float_health=1> > 0 AND ('<par_11>' = 'found' OR '<par_11>' = 'tally')
+  type: poke, enigma•honey3862•say
+  triggerRules: false
+  poke:
+  - prefab: Player
+    maxDistance: 24
+    maxHeight: 18
+    bannedFilter: int, dead, 1
+    pars: enigma•honey3862•show, <x>, <z>, <add_<y>_1.7>, <par5>, <enigma•honey3862•words•<par_11>>
+- prefab: Player
+  type: poke, enigma•honey3862•show
+  triggerRules: false
+  condition: <owner> != 0 AND <int_dead=0> = 0 AND 'w•<par4>' = 'w•<globalkey_enigma•world•id=unbound>' AND 'w•<par4>' != 'w•unbound' AND 'w•<par4>' != 'w•' AND <distance_<pos>_<par1>,<par2>,<par3>>
+    <= 30
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, <par1>,<par2>,<par3>
+    '2': int, 1
+    '3': userinfo, Honey Hunter
+    '4': string, <par5>
+
+# Older temple hunters can carry a Skull1 anchor rather than the current temple proxy.
+- value: enigma•honey3896•homeKey•true, enigma•honey•templeOrigin
+- value: enigma•honey3896•homeKey•false, enigma•honey64•temple
+
+- name: enigma•honey4118•playerRecoveryDeadline4688
+  longs:
+  - ewp_enigma•honey4118•playerRecoveryAfter, <addlong_<ticks>_20000000>
+
+- name: enigma•honey113•seenClock4765
+  longs:
+  - ewp_enigma•honey113•seen, <realtime>
+
+- prefab: LocationProxy
+  type: poke, enigma•honey5614•blastAtHouse * * *
+  filter: hash, location, WoodHouse6
+  condition: >-
+    'w•<par1>' = 'w•<globalkey_enigma•world•id=unbound>' AND '<par1>' != '' AND '<par1>' != 'unbound' AND '<par2>' != '' AND <vecy_<par3>> < 1000
+  poke:
+  - prefab: TreasureChest_meadows_01
+    position: <par3>
+    maxDistance: 2
+    maxHeight: 2
+    limit: 1
+    filters:
+    - int, addedDefaultItems, 1
+    - int, enigma•wildTreasure•complete, 1
+    bannedFilters:
+    - int, InUse, 1
+    - int, enigma•honey5614•settled, 1
+    pars: enigma•honey5614•checkLoft, <par1>, <par2>, <y>
+- prefab: TreasureChest_meadows_01
+  type: poke, enigma•honey5614•checkLoft * * *
+  locations: WoodHouse6
+  locationDistance: 8
+  condition: >-
+    <long_creator=0> = 0 AND <int_InUse=0> != 1 AND <float_health=0> = -1 AND
+    'owner•<load_enigma•preview•source•<par1>•explore•<zdo>>' = 'owner•' AND 'w•<par1>' = 'w•<globalkey_enigma•world•id=unbound>' AND '<par1>' != '' AND '<par1>' != 'unbound' AND
+    <abs_<sub_<snap>_<par3>>> <= 0.75 AND <sub_<y>_<par3>> > 2 AND <sub_<y>_<par3>> <= 5.5
+  objects:
+  - prefab: wood_floor
+    position: <x>,<z>,<sub_<y>_0.12>
+    maxDistance: 0.25
+    maxHeight: 0.13
+    filter: long, creator, 0
+  poke:
+  - self: true
+    pars: enigma•honey5614•settleLoft, <par1>, <par2>, <par3>
+    delay: 1.2
+- prefab: TreasureChest_meadows_01
+  type: poke, enigma•honey5614•settleLoft * * *
+  locations: WoodHouse6
+  locationDistance: 8
+  condition: >-
+    <long_creator=0> = 0 AND <int_InUse=0> != 1 AND <float_health=0> = -1 AND
+    'owner•<load_enigma•preview•source•<par1>•explore•<zdo>>' = 'owner•' AND 'w•<par1>' = 'w•<globalkey_enigma•world•id=unbound>' AND '<par1>' != '' AND '<par1>' != 'unbound' AND
+    <abs_<sub_<snap>_<par3>>> <= 0.75 AND <sub_<y>_<par3>> > 2 AND <sub_<y>_<par3>> <= 5.5
+  filters:
+  - int, addedDefaultItems, 1
+  - int, enigma•wildTreasure•complete, 1
+  bannedFilters:
+  - int, enigma•honey5614•settled, 1
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: wood_floor,wood_floor_1x1
+    position: <x>,<z>,<sub_<y>_0.12>
+    maxDistance: 0.4
+    maxHeight: 0.25
+  - prefab: Piece,TreeBase,MineRock5,Player
+    position: <x>,<z>,<add_<max_<snap>_<par3>>_0.12>
+    maxDistance: 0.65
+    maxHeight: 0.8
+  data: enigma•honey5614•groundChest
+  swap:
+  - prefab: TreasureChest_meadows_01
+    triggerRules: false
+  triggerRules: false
+  remove: true
+  drops: false
+- name: enigma•honey5614•groundChest
+  position: <x>,<z>,<add_<max_<snap>_<par3>>_0.12>
+  ints:
+  - enigma•honey5614•settled, 1

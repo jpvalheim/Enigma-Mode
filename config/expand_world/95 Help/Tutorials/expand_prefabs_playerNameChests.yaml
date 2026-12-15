@@ -1,0 +1,362 @@
+- prefab: Player
+  type: say, name
+  condition: <lower_<par_0>> = name
+  data: long, ewp_enigma•naming•requestGeneration, <addlong_<long_ewp_enigma•naming•requestGeneration=<long_enigma•naming•requestGeneration>>_1>
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•naming•request, <rest_1>, <addlong_<long_ewp_enigma•naming•requestGeneration=<long_enigma•naming•requestGeneration>>_1>
+- prefab: Player
+  type: say, name?
+  poke:
+  - self: true
+    pars: "enigma•help345•hudRequest, help280•expand_prefabs_playerNameChests•2, <enigmaHelpIV.enigmaText.PlayerNameChests.StandWithinFourMetresOfYourNearest>, 18, <enigmaChat.PlayerNameChests.StandWithinFourMetresOfYourNearest>"
+  condition: ('<trim_<par>>' = 'name?') AND (<lower_<par_0>> = name?)
+- prefab: Player
+  type: poke, enigma•naming•request
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, Enter a container name.
+    3: int, 0
+  condition: <len_<trim_<par_1>>> = 0
+- prefab: Player
+  type: poke, enigma•naming•request
+  condition: <len_<trim_<par_1>>> > 256
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, Use 256 characters or fewer.
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•naming•request
+  condition: <len_<trim_<par_1>>> >= 1 AND <len_<trim_<par_1>>> <= 256
+  objectsLimit: 1
+  objects:
+  - prefab: Container
+    maxDistance: 4
+    maxHeight: 5
+    filter: long, creator, <cid>
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, This container can’t be renamed.
+    3: int, 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Container
+    maxDistance: 4
+    maxHeight: 5
+    filter: long, creator, <cid>
+    bannedFilters:
+    - int, isTradeShelf, 1
+    - int, enigma•smith•paymentPhase, 1;2
+    - int, bp4•schema, 1;999
+    - int, townfall•rewardChest, 1
+    - int, townfall•eggOffering, 1
+    - int, enigma•cargo•cart, 1
+    - int, enigma•transaction•state, 1;999
+    - int, enigma•box•registry, 1
+    - int, bossChestOutput, 1
+    - int, questObject, 1
+- prefab: Player
+  type: poke, enigma•naming•request
+  condition: <len_<trim_<par_1>>> >= 1 AND <len_<trim_<par_1>>> <= 256
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 8.8
+  - prefab: Container
+    maxDistance: 4
+    maxHeight: 5
+    filter: long, creator, <cid>
+    bannedFilters:
+    - int, isTradeShelf, 1
+    - int, enigma•smith•paymentPhase, 1;2
+    - int, bp4•schema, 1;999
+    - int, townfall•rewardChest, 1
+    - int, townfall•eggOffering, 1
+    - int, enigma•cargo•cart, 1
+    - int, enigma•transaction•state, 1;999
+    - int, enigma•box•registry, 1
+    - int, bossChestOutput, 1
+    - int, questObject, 1
+    - int, InUse, 1
+    limit: 1
+    pars: enigma•naming•commit, <zdo>, <cid>, <trim_<par_1>>, <par2>, <long_ewp_enigma•hud•manualRevision>
+    random: false
+  objects:
+  - prefab: Container
+    maxDistance: 4
+    maxHeight: 5
+    filter: long, creator, <cid>
+    bannedFilters:
+    - int, isTradeShelf, 1
+    - int, enigma•smith•paymentPhase, 1;2
+    - int, bp4•schema, 1;999
+    - int, townfall•rewardChest, 1
+    - int, townfall•eggOffering, 1
+    - int, enigma•cargo•cart, 1
+    - int, enigma•transaction•state, 1;999
+    - int, enigma•box•registry, 1
+    - int, bossChestOutput, 1
+    - int, questObject, 1
+    - int, InUse, 1
+- prefab: Player
+  type: poke, enigma•naming•request
+  condition: <len_<trim_<par_1>>> >= 1 AND <len_<trim_<par_1>>> <= 256
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, Stand within 4 m of a closed container you built.
+    3: int, 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Container
+    maxDistance: 4
+    maxHeight: 5
+    filter: long, creator, <cid>
+- prefab: Container
+  type: poke, enigma•naming•commit
+  filter: long, creator, <par2>
+  bannedFilters:
+  - int, enigma•transaction•state, 1;999
+  - int, isTradeShelf, 1
+  - int, enigma•smith•paymentPhase, 1;2
+  - int, bp4•schema, 1;999
+  - int, townfall•rewardChest, 1
+  - int, townfall•eggOffering, 1
+  - int, enigma•cargo•cart, 1
+  - int, enigma•box•registry, 1
+  - int, bossChestOutput, 1
+  - int, questObject, 1
+  - int, InUse, 1
+  data: enigma•naming•staged
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•naming•refresh, <par_1>, <par_2>, <addlong_<long_enigma•naming•generation>_1>, <par4>, <par5>
+    delay: 0.1
+  condition: <len_<trim_<par_3>>> >= 1 AND <len_<trim_<par_3>>> <= 256
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''request•<long_ewp_enigma•naming•requestGeneration=<long_enigma•naming•requestGeneration>>''
+    = ''request•<par2>'' AND ''manual•<long_ewp_enigma•hud•manualRevision>'' = ''manual•<par3>'''
+  type: poke, enigma•naming•success
+  data: p293•enigma•naming•success
+  injectData: true
+  exec: <save_<cid>enigma•overlay•naming•mastered_1>
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 8.4
+  objectRpc:
+  - name: Message
+    overwrite: true
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.PlayerNameChests.ContainerNamed></color>"
+    3: int, 0
+    repeat: 18
+    repeatInterval: 0.3
+- prefab: Container
+  type: create
+  bannedFilters:
+  - int, isTradeShelf, 1
+  - int, enigma•smith•paymentPhase, 1;2
+  - int, bp4•schema, 1;999
+  - int, townfall•rewardChest, 1
+  - int, townfall•eggOffering, 1
+  - int, enigma•cargo•cart, 1
+  - int, enigma•box•registry, 1
+  - int, bossChestOutput, 1
+  - int, questObject, 1
+  chance: 0.2
+  poke:
+  - prefab: Player
+    filter: long, playerID, <long_creator>
+    limit: 1
+    maxDistance: 20
+    maxHeight: 30
+    parameter: enigma•overlay•lesson naming <enigmaText.LegacyFeedback.EnigmaOverlayLesson.NameYourContainersWithSayNameSayName>
+  condition: (<long_creator> != 0) AND (<int_tfAFK•fixture> != 1)
+- prefab: Sign
+  type: create
+  data: enigma•sign•extendedCapacity
+  injectData: true
+  condition: <int_enigmaTributeDisplaySign> = 0
+- prefab: Container
+  type: poke, enigma•naming•refresh
+  filters:
+  - long, creator, <par_2>
+  - int, enigma•naming•pending, 1
+  bannedFilters:
+  - int, enigma•transaction•state, 1;999
+  - int, isTradeShelf, 1
+  - int, enigma•smith•paymentPhase, 1;2
+  - int, bp4•schema, 1;999
+  - int, townfall•rewardChest, 1
+  - int, townfall•eggOffering, 1
+  - int, enigma•cargo•cart, 1
+  - int, enigma•box•registry, 1
+  - int, bossChestOutput, 1
+  - int, questObject, 1
+  - int, InUse, 1
+  data: enigma•naming•presentation
+  injectData: false
+  triggerRules: false
+  poke:
+  - target: <par_1>
+    pars: enigma•naming•success, <string_ewp_enigma•naming•label>, <par4>, <par5>
+    delay: 0.3
+  condition: ('generation•<long_enigma•naming•generation>' = 'generation•<par3>' AND '<string_enigma•naming•requester>' = '<par1>') AND '<string_ewp_enigma•naming•label>'
+    != ''
+- prefab: Container
+  type: poke, enigma•naming•refresh
+  filters:
+  - long, creator, <par_2>
+  - int, enigma•naming•pending, 1
+  bannedFilters:
+  - int, enigma•transaction•state, 1;999
+  - int, isTradeShelf, 1
+  - int, enigma•smith•paymentPhase, 1;2
+  - int, bp4•schema, 1;999
+  - int, townfall•rewardChest, 1
+  - int, townfall•eggOffering, 1
+  - int, enigma•cargo•cart, 1
+  - int, enigma•box•registry, 1
+  - int, bossChestOutput, 1
+  - int, questObject, 1
+  - int, InUse, 1
+  data: int, enigma•naming•pending, 0
+  injectData: true
+  triggerRules: false
+  poke:
+  - target: <par_1>
+    pars: enigma•naming•missing3889, <par2>, <par4>, <par5>
+  condition: ('generation•<long_enigma•naming•generation>' = 'generation•<par3>' AND '<string_enigma•naming•requester>' = '<par1>') AND '<string_ewp_enigma•naming•label>'
+    = ''
+  fallback: true
+- name: enigma•naming•staged
+  ints:
+  - enigma•naming•pending, 1
+  strings:
+  - ewp_enigma•naming•label, <par_3>
+  - enigma•naming•requester, <par1>
+  longs:
+  - enigma•naming•generation, <addlong_<long_enigma•naming•generation>_1>
+- name: enigma•naming•presentation
+  ints:
+  - enigma•naming•pending, 0
+  strings:
+  - Container.m_name, <string_ewp_enigma•naming•label>
+- prefab: Player
+  type: poke, enigma•naming•request
+  condition: <len_<trim_<par_1>>> >= 1 AND <len_<trim_<par_1>>> <= 256
+  objects:
+  - prefab: Container
+    maxDistance: 4
+    maxHeight: 5
+    bannedFilters:
+    - int, isTradeShelf, 1
+    - int, enigma•smith•paymentPhase, 1;2
+    - int, bp4•schema, 1;999
+    - int, townfall•rewardChest, 1
+    - int, townfall•eggOffering, 1
+    - int, enigma•cargo•cart, 1
+    - int, enigma•transaction•state, 1;999
+    - int, enigma•box•registry, 1
+    - int, bossChestOutput, 1
+    - int, questObject, 1
+    filters:
+    - long, creator, <cid>
+    - int, InUse, 1
+  bannedObjects:
+  - prefab: Container
+    maxDistance: 4
+    maxHeight: 5
+    filter: long, creator, <cid>
+    bannedFilters:
+    - int, isTradeShelf, 1
+    - int, enigma•smith•paymentPhase, 1;2
+    - int, bp4•schema, 1;999
+    - int, townfall•rewardChest, 1
+    - int, townfall•eggOffering, 1
+    - int, enigma•cargo•cart, 1
+    - int, enigma•transaction•state, 1;999
+    - int, enigma•box•registry, 1
+    - int, bossChestOutput, 1
+    - int, questObject, 1
+    - int, InUse, 1
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, Close the container first.
+    3: int, 0
+- prefab: Container
+  type: poke, enigma•naming•refresh
+  filters:
+  - long, creator, <par_2>
+  - int, enigma•naming•pending, 1
+  - int, InUse, 1
+  bannedFilters:
+  - int, enigma•transaction•state, 1;999
+  - int, isTradeShelf, 1
+  - int, enigma•smith•paymentPhase, 1;2
+  - int, bp4•schema, 1;999
+  - int, townfall•rewardChest, 1
+  - int, townfall•eggOffering, 1
+  - int, enigma•cargo•cart, 1
+  - int, enigma•box•registry, 1
+  - int, bossChestOutput, 1
+  - int, questObject, 1
+  data: int, enigma•naming•pending, 0
+  injectData: true
+  triggerRules: false
+  poke:
+  - target: <par1>
+    pars: enigma•naming•closeAndRetry, <par2>, <par4>, <par5>
+  condition: '''generation•<long_enigma•naming•generation>'' = ''generation•<par3>'' AND ''<string_enigma•naming•requester>'' = ''<par1>'''
+- prefab: Player
+  type: poke, enigma•naming•closeAndRetry
+  condition: '''request•<long_ewp_enigma•naming•requestGeneration=<long_enigma•naming•requestGeneration>>'' = ''request•<par2>'' AND ''manual•<long_ewp_enigma•hud•manualRevision>''
+    = ''manual•<par3>'''
+  filter: long, playerID, <par1>
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, Close the container first.
+    3: int, 0
+- prefab: Container
+  type: poke, enigma•naming•refresh
+  filters:
+  - long, creator, <par2>
+  - int, enigma•naming•pending, 1
+  - int, enigma•transaction•state, 1;999
+  data: int, enigma•naming•pending, 0
+  injectData: true
+  triggerRules: false
+  poke:
+  - target: <par1>
+    pars: enigma•naming•busyAndRetry, <par2>, <par4>, <par5>
+  condition: '''generation•<long_enigma•naming•generation>'' = ''generation•<par3>'' AND ''<string_enigma•naming•requester>'' = ''<par1>'''
+- prefab: Player
+  type: poke, enigma•naming•busyAndRetry
+  condition: "'request•<long_ewp_enigma•naming•requestGeneration=<long_enigma•naming•requestGeneration>>' = 'request•<par2>' AND 'manual•<long_ewp_enigma•hud•manualRevision>' = 'manual•<par3>'"
+  filter: long, playerID, <par1>
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 2
+    '2': "string, <color=white><enigmaText.PlayerNameChests.TransactionBusy></color>"
+    '3': int, 0
+    overwrite: true
+
+# Missing staged names never replace the existing name or report success.
+- prefab: Player
+  type: poke, enigma•naming•missing3889 * * *
+  filter: long, playerID, <par1>
+  condition: '''request•<long_ewp_enigma•naming•requestGeneration=<long_enigma•naming•requestGeneration>>'' = ''request•<par2>'' AND ''manual•<long_ewp_enigma•hud•manualRevision>''
+    = ''manual•<par3>'''
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, Name was not saved. Try /say name again.
+    '3': int, 0

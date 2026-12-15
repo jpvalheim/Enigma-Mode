@@ -1,0 +1,101 @@
+- prefab: Player
+  type: poke, enigma•observation•pulse
+  poke:
+  - self: true
+    pars: enigma•observation•accepted
+    delay: 0.05
+  - target: <connected>
+    pars: enigma•boat07•observeHull, <zdo>
+    chance: <enigma•observation•boatChance5898•<ne_<connected>_0:0>>
+  - self: true
+    pars: enigma•observation•pulse
+    delay: 5
+  condition: >-
+    <owner> != 0 AND ((<long_playerID> != 0 AND <int_dead> = 0 AND 'cid:<long_playerID>' = 'cid:<cid>') AND ('<pid>' != '' AND (<time> >= <float_ewp_enigma•observation•next> AND <time> >= <float_enigma•observation•next>)))
+  data: enigma•observation•acceptedClock
+  injectData: true
+- prefab: Player
+  separate: true
+  types:
+  - create
+  - state, join
+  - state, step
+  - state, action *
+  condition: <owner> != 0 AND ((<time> >= <float_ewp_enigma•observation•next>) AND (<time> >= <float_enigma•observation•next>) AND (<long_playerID> != 0) AND (<int_dead>
+    = 0) AND ('cid:<long_playerID>' = 'cid:<cid>'))
+  poke:
+  - self: true
+    pars: enigma•observation•pulse
+    delay: 0.05
+- prefab: Player
+  types:
+  - state, death
+  - state, leave
+  - destroy
+  separate: true
+  condition: <long_playerID> != 0
+  poke:
+  - prefab: itemstandh
+    maxDistance: 72
+    maxHeight: 52
+    filter: beltbuttonrightBlue
+    parameter: enigma•conveyor•recheckExit
+
+- prefab: Player
+  type: poke, enigma•observation•accepted
+  bannedGlobalKeys: enigma•cargo•disabled
+  separate: true
+  globalKeys: enigma•cargo•used
+  poke:
+  - prefab: Cart
+    maxDistance: 96
+    maxHeight: 60
+    limit: 2
+    filter: int, enigma•cargo•cart, 1
+    pars: enigma•cargo•pollIsolated2671, <pokecount_1=0>
+  - self: <ge_<pokecount_1=0>_2>
+    pars: enigma•cargo•pollOverlap2671
+- prefab: Player
+  type: poke, enigma•cargo•pollOverlap2671
+  globalKeys: enigma•cargo•used
+  bannedGlobalKeys: enigma•cargo•disabled
+  poke:
+  - prefab: Cart
+    filter: int, enigma•cargo•cart, 1
+    parameter: enigma•cargo•poll
+    maxDistance: 96
+    maxHeight: 60
+    limit: 8
+    bannedFilters:
+    - int, enigma•cargo•state, 2;4
+  - prefab: Cart
+    filters:
+    - int, enigma•cargo•cart, 1
+    - int, enigma•cargo•state, 2;4
+    parameter: enigma•cargo•poll
+    maxDistance: 96
+    maxHeight: 60
+    limit: 8
+- prefab: Player
+  type: poke, enigma•observation•accepted
+  separate: true
+  bannedGlobalKeys: enigma•cargo•disabled
+  locations: Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  locationDistance: 100
+  poke:
+  - prefab: LocationProxy
+    filters:
+    - hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+    - long, enigma•cargo•nextAuditUtc, -9223372036854775808;<realtime>
+    parameter: enigma•cargo•auditLoaded
+    maxDistance: 96
+    maxHeight: 60
+    limit: 4
+    delay: 0.05
+
+- name: enigma•observation•acceptedClock
+  floats:
+  - ewp_enigma•observation•next, <add_<time>_4.9>
+
+- value: enigma•observation•boatChance5898•true, 1
+- value: enigma•observation•boatChance5898•false, -1

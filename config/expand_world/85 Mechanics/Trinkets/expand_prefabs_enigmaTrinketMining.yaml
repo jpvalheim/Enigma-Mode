@@ -1,0 +1,87 @@
+# Use fresh ItemDrop creation and finite stack-read retries. Old drops and step sweeps are outside admission.
+# Native swing noise follows its wearer when stamped. Ore bonus remains proximity-based.
+# Mark the original before dispatch. The original amount and the issued bonus are separate world items.
+- prefab: sfx_pickaxe_swing
+  type: create
+  condition: <long_ownerZDOUserId> != 0 AND <long_ownerZDOId> != 0
+  poke:
+  - target: <long_ownerZDOUserId>:<long_ownerZDOId>
+    pars: enigma•nimbleMining•swing
+- prefab: sfx_pickaxe_swing
+  type: create
+  poke:
+  - prefab: Player
+    filters:
+    - hasNimbleAnklet
+    bannedFilters:
+    - int, dead, 1
+    - long, playerID, 0
+    maxDistance: 6
+    maxHeight: 6
+    limit: 1
+    pars: enigma•nimbleMining•swing
+  condition: <long_ownerZDOUserId> = 0 AND <long_ownerZDOId> = 0
+- prefab: Player
+  type: poke, enigma•nimbleMining•swing
+  filter: hasNimbleAnklet
+  condition: '''<pid>'' != '''' AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner>
+    != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0'
+  objectRpc:
+  - name: RPC_AddNoise
+    1: float, 200
+- prefab: CopperOre,TinOre,IronOre,IronScrap,CopperScrap,BronzeScrap,SilverOre,BlackMetalScrap,FlametalOre,FlametalOreNew,GoldOre
+  type: create
+  objects:
+  - prefab: Player
+    filters:
+    - hasNimbleAnklet
+    bannedFilters:
+    - int, dead, 1
+    - long, playerID, 0
+    maxDistance: 10
+    maxHeight: 6
+  poke:
+  - self: true
+    pars: enigma•nimbleMining•double, <addlong_<realtime>_2>
+  - self: <ne_<int_enigma•nimbleMining•doubled=0>_1>
+    pars: enigma•nimbleMining•double, <addlong_<realtime>_2>
+    delay: 0.5
+  - self: <ne_<int_enigma•nimbleMining•doubled=0>_1>
+    pars: enigma•nimbleMining•double, <addlong_<realtime>_3>
+    delay: 2
+  condition: <int_pickedUp=0> = 0 AND <int_enigma•nimbleMining•doubled=0> != 1
+- prefab: CopperOre,TinOre,IronOre,IronScrap,CopperScrap,BronzeScrap,SilverOre,BlackMetalScrap,FlametalOre,FlametalOreNew,GoldOre
+  type: poke, enigma•nimbleMining•double
+  condition: <int_pickedUp=0> = 0 AND <int_enigma•nimbleMining•doubled=0> != 1 AND <realtime> <= <par1> AND <int_stack> > 0 AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize>
+  objects:
+  - prefab: Player
+    filters:
+    - hasNimbleAnklet
+    bannedFilters:
+    - int, dead, 1
+    - long, playerID, 0
+    maxDistance: 10
+    maxHeight: 6
+  data: int, enigma•nimbleMining•doubled, 1
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•nimbleMining•grant, <int_stack>, <addlong_<realtime>_2>
+    delay: 0.01
+- prefab: CopperOre,TinOre,IronOre,IronScrap,CopperScrap,BronzeScrap,SilverOre,BlackMetalScrap,FlametalOre,FlametalOreNew,GoldOre
+  type: poke, enigma•nimbleMining•grant
+  condition: <int_enigma•nimbleMining•doubled=0> = 1 AND <int_ewp_enigma•nimbleMining•sent=0> != 1 AND <realtime> <= <par2> AND <par1> > 0 AND <par1> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize>
+  data: int, ewp_enigma•nimbleMining•sent, 1
+  injectData: true
+  spawn:
+  - prefab: <prefab>
+    data: enigma•nimbleMining•bonusStack
+    triggerRules: false
+  - prefab: fx_BonusYield
+    triggerRules: false
+- name: enigma•nimbleMining•bonusStack
+  ints:
+  - stack, <par1>
+  - pickedUp, 0
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resources•refined, 1

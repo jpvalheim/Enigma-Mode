@@ -1,0 +1,18 @@
+- prefab: Player
+  condition: "(('<trim_<par>>' = 'removecointraders')) AND '<config_Enigma_mode>' = 'Development'"
+  filter: hasPointyHat
+  type: say, removecointraders
+  cancel: true
+  poke:
+  - prefab: NpcTalk
+    limit: 10000
+    maxDistance: 10000
+    parameter: removecointraders
+    filter: isCoinTrader
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, removecointraders
+  filter: isCoinTrader
+  # Paid/leased actors retain custody; D00 owns its own station lifecycle.
+  condition: <int_playerTradedOnce> != 1 AND <int_enigma•coinDeal•paid> != 1 AND <long_enigma•coinDeal•leaseUntil> <= <realtime> AND <int_enigma•testTradersX•actor> != 1
+  remove: true

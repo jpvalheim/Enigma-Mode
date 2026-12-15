@@ -1,0 +1,462 @@
+- prefab: shipwreck_karve_bottomboards,shipwreck_karve_bow,shipwreck_karve_stern
+  type: create
+  biomes: BlackForest
+  locations: ShipWreck01,ShipWreck02,ShipWreck03,ShipWreck04
+  locationDistance: 25
+  minTerrainHeight: 30.3
+  maxTerrainHeight: 36
+  bannedObjects:
+  - prefab: NpcTalk
+    maxDistance: 160
+    filter: int, enigma•boat•master, 1
+  spawn:
+  - prefab: DvergerMageIce
+    owner: 0
+    data: traderDvergrKarveQuest
+    pos: 0,0,0.5
+    snap: true
+    triggerRules: false
+  - prefab: sign
+    data: e21•boat•tune•chart
+    pos: 2,0,0.05
+    snap: true
+    triggerRules: false
+- prefab: Deer
+  type: create
+  biomes: BlackForest
+  minTerrainHeight: 30.5
+  maxTerrainHeight: 34
+  minAltitude: 0.5
+  maxAltitude: 5
+  chance: 0.02
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: NpcTalk
+    maxDistance: 200
+    filter: int, enigma•boat•master, 1
+  - prefab: Player
+    maxDistance: 12
+  spawn:
+  - prefab: DvergerMageIce
+    owner: 0
+    data: traderDvergrKarveQuest
+    snap: true
+    pos: 0,0,0.3
+    triggerRules: false
+  - prefab: sign
+    data: e21•boat•tune•chart
+    snap: true
+    pos: 2,0,0.05
+    triggerRules: false
+- prefab: NpcTalk
+  type: destroy
+  filter: int, enigma•boat•master, 1
+  poke:
+  - prefab: sign
+    maxDistance: 30
+    filterLimit: 2
+    filters:
+    - int, e21boatChart, 1
+    - string, e21boatStation, "<string_e21boatStation>"
+    pars: e21•boat•tune•removeChart
+  condition: "'station•<string_e21boatStation>' != 'station•'"
+- prefab: sign
+  type: poke, e21•boat•tune•removeChart
+  filter: int, e21boatChart, 1
+  remove: true
+  triggerRules: false
+- prefab: Player
+  type: poke, e21•boat•beaconSurvey4146
+  poke:
+  - prefab: DvergerMageIce
+    maxDistance: 12
+    maxHeight: 20
+    filters:
+    - int, enigma•boat•master, 1;2
+    - long, e21boatBeaconAfter, -9223372036854775808;<realtime>
+    limit: 2
+    pars: e21•boat•beaconCandidate2618, <pokecount>
+  - self: <ge_<pokecount>_2>
+    pars: e21•boat•beaconOverlap2618
+  bannedGlobalKeys: enigma•boatBeacon•bardenUsed
+- prefab: Player
+  type: poke, e21•boat•beaconSurvey4146
+  poke:
+  - prefab: DvergerMageIce,Dverger
+    maxDistance: 12
+    maxHeight: 20
+    filters:
+    - int, enigma•boat•master, 1;3
+    - long, e21boatBeaconAfter, -9223372036854775808;<realtime>
+    limit: 2
+    pars: e21•boat•beaconCandidate2618, <pokecount>
+  - self: <ge_<pokecount>_2>
+    pars: e21•boat•beaconOverlap3292
+  globalKeys: enigma•boatBeacon•bardenUsed
+- prefab: Player
+  type: poke, e21•boat•beaconOverlap2618
+  poke:
+  - prefab: DvergerMageIce
+    maxDistance: 12
+    maxHeight: 20
+    filters:
+    - int, enigma•boat•master, 1
+    - long, e21boatBeaconAfter, -9223372036854775808;<realtime>
+    limit: 1
+    pars: e21•boat•tune•beacon
+  - prefab: DvergerMageIce
+    maxDistance: 12
+    maxHeight: 20
+    filters:
+    - int, enigma•boat•master, 2
+    - long, e21boatBeaconAfter, -9223372036854775808;<realtime>
+    limit: 1
+    pars: e21•boat•knarr•beacon
+- prefab: Player
+  type: poke, e21•boat•beaconOverlap3292
+  poke:
+  - prefab: DvergerMageIce
+    maxDistance: 12
+    maxHeight: 20
+    filters:
+    - int, enigma•boat•master, 1
+    - long, e21boatBeaconAfter, -9223372036854775808;<realtime>
+    limit: 1
+    pars: e21•boat•tune•beacon
+  - prefab: DvergerMageIce
+    maxDistance: 12
+    maxHeight: 20
+    filters:
+    - int, enigma•boat•master, 2
+    - long, e21boatBeaconAfter, -9223372036854775808;<realtime>
+    limit: 1
+    pars: e21•boat•knarr•beacon
+  - prefab: Dverger
+    maxDistance: 12
+    maxHeight: 20
+    filters:
+    - int, enigma•boat•master, 3
+    - long, e21boatBeaconAfter, -9223372036854775808;<realtime>
+    limit: 1
+    pars: e21•boat•barden•beacon
+- prefab: NpcTalk
+  filter: int, enigma•boat•master, 1
+  condition: <realtime> >= <long_e21boatBeaconAfter>
+  data: enigma•boat•clock4705•beacon
+  injectData: true
+  poke:
+  - self: true
+    pars: e21•boat•tune•greet
+  types:
+  - poke, e21•boat•tune•beacon
+  - poke, e21•boat•beaconCandidate2618 1
+
+- prefab: NpcTalk
+  type: poke, e21•boat•tune•greet
+  filter: int, enigma•boat•master, 1
+  condition: <realtime> >= <long_e21boatGreetingAfter>
+  data: enigma•boat•clock4705•greeting
+  injectData: true
+  poke:
+  - self: true
+    pars: 'enigma•positionedChat•relay, 0, 0, 2, nearby, <enigmaWorldId>, <enigma•boat07•tune•greeting>'
+    delay: "2"
+# Closing the hold cannot commission a hull until the settlement port can
+# prove native delivery and custody. Older pending records stay available for review.
+- prefab: Karve
+  type: change, InUse 0
+  bannedFilters:
+  - enigma•boat07•tune
+  - whipKarveCheck
+  - int, isDvergrTradership, 1
+  condition: "<int_InUse> = 0 AND <int_e21boatPhase> != 2 AND <realtime> >= <long_ewp_enigma•boat07•holdCueAfter> AND (<int_e21boatPhase> = 1 OR (<item_AmberPearl> >= 200 AND <item_FineWood> >= 100 AND <item_SurtlingCore> >= 20))"
+  objects:
+  - prefab: NpcTalk
+    maxDistance: 40
+    filter: int, enigma•boat•master, 1
+    maxHeight: 20
+  poke:
+  - self: true
+    pars: enigma•boat07•commissionHeld
+
+# The shared hull cycle has already accepted current crew and committed its
+# generation. Read the same generation, reserve local volley space and preserve
+# native Stormguard AI. An actor birth alone cannot establish a damaging hit.
+- prefab: Karve
+  type: poke, enigma•boat07•volley
+  filter: enigma•boat07•tune
+  condition: >-
+    <par1> > 0 AND <long_ewp_enigma•boat07•generation> = <par1> AND <long_ewp_enigma•boat07•cycleAt> = <par2>
+    AND <realtime> <= <addlong_<par2>_1> AND <long_ewp_enigma•boat07•lastVolley> < <par1>
+    AND 'hull•<string_ewp_enigma•boat07•hull>' != 'hull•'
+  objects:
+  - prefab: enigma•boat07•threats
+    maxDistance: 45
+    maxHeight: 30
+    bannedFilters:
+    - int, dead, 1
+    - isFriendly
+    - int, enigma•summer•ally, 1
+  bannedObjectsLimit: 3
+  bannedObjects:
+  - prefab: Mistile
+    maxDistance: 60
+    filters:
+    - int, e21boatDefender, 1
+    - string, ewp_enigma•boat07•hull, <string_ewp_enigma•boat07•hull>
+  data: long, ewp_enigma•boat07•lastVolley, <par1>
+  injectData: true
+  triggerRules: false
+  spawn:
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: -2,0,3
+    data: visualfx
+    delay: 0.05
+    triggerRules: false
+  - prefab: Mistile
+    pos: -2,0,3
+    data: e21•boat•tune•defender
+    removeDelay: 12
+    delay: 0.05
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 2,0,3
+    data: visualfx
+    delay: 0.05
+    triggerRules: false
+  - prefab: Mistile
+    pos: 2,0,3
+    data: e21•boat•tune•defender
+    removeDelay: 12
+    delay: 0.05
+    triggerRules: false
+- name: e21•boat•tune•cost
+  items:
+  - prefab: AmberPearl
+    stack: 200
+  - prefab: FineWood
+    stack: 100
+  - prefab: SurtlingCore
+    stack: 20
+- name: e21•boat•tune•defender
+  persistent: false
+  ints:
+  - tamed, 1
+  - level, 2
+  - e21boatDefender, 1
+  - thisBlocksEmpowerSystem, 1
+  - hasName, 1
+  - HasFields, 1
+  - HasFieldsHumanoid, 1
+  - HasFieldsMonsterAI, 1
+  - HasFieldsCharacterTimedDestruction, 1
+  bools:
+  - MonsterAI.m_attackPlayerObjects, false
+  - MonsterAI.m_enableHuntPlayer, false
+  floats:
+  - CharacterTimedDestruction.m_timeoutMin, 12
+  - CharacterTimedDestruction.m_timeoutMax, 12
+  - MonsterAI.m_viewRange, 60
+  - MonsterAI.m_viewAngle, 360
+  - MonsterAI.m_maxChaseDistance, 80
+  strings:
+  - ewp_enigma•boat07•hull, <string_ewp_enigma•boat07•hull>
+  - Humanoid.m_name, <enigmaText.Display281.TuneStormguard.bdb42f3d02ff>
+- name: e21•boat•tune•chart
+  ints:
+  - HasFields, 1
+  - HasFieldsWearNTear, 1
+  - e21boatChart, 1
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  strings:
+  - e21boatStation, <ticks>|<pos>
+  - text, <enigmaText.Label.Text.Tune200AmberPearls100FineWood20>
+- prefab: Player
+  condition: ('<trim_<par>>' = 'flip')
+  type: say, flip
+  poke:
+  - prefab: Ship
+    limit: 1
+    maxDistance: 20
+    filters:
+    - int, InUse, 0
+    - long, user, 0
+    pars: flipit, <zdo>, <long_playerID>, <globalkey_enigma•world•id=unbound>
+    delay: 0.001
+    bannedFilters:
+    - int, e21boatPhase, 1
+    - int, isDvergrTradership, 1
+    maxHeight: 20
+  - self: <eq_<pokecount_1=0>_0>
+    pars: enigma•flip388•notice, noReady, <long_playerID>, <globalkey_enigma•world•id=unbound>
+- prefab: Karve
+  type: poke, flipit
+  condition: <int_InUse> = 0 AND <long_user> = 0 AND <int_e21boatPhase> != 1
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 3.5
+    offset: 0,-3,1.5
+    maxHeight: 5
+  - prefab: Player
+    maxDistance: 3.5
+    offset: 0,0,1.5
+    maxHeight: 5
+  - prefab: Player
+    maxDistance: 3.5
+    offset: 0,3,1.5
+    maxHeight: 5
+  data: flipper
+  injectData: false
+  poke:
+  - target: <par1>
+    pars: enigma•flip388•notice, accepted, <par2>, <par3>
+- prefab: VikingShip
+  type: poke, flipit
+  condition: <int_InUse> = 0 AND <long_user> = 0 AND <int_e21boatPhase> != 1
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 5
+    offset: 0,-9,1.5
+    maxHeight: 7
+  - prefab: Player
+    maxDistance: 5
+    offset: 0,-6,1.5
+    maxHeight: 7
+  - prefab: Player
+    maxDistance: 5
+    offset: 0,-3,1.5
+    maxHeight: 7
+  - prefab: Player
+    maxDistance: 5
+    offset: 0,0,1.5
+    maxHeight: 7
+  - prefab: Player
+    maxDistance: 5
+    offset: 0,3,1.5
+    maxHeight: 7
+  - prefab: Player
+    maxDistance: 5
+    offset: 0,6,1.5
+    maxHeight: 7
+  - prefab: Player
+    maxDistance: 5
+    offset: 0,9,1.5
+    maxHeight: 7
+  data: flipper
+  injectData: false
+  bannedFilter: int, isDvergrTradership, 1
+  poke:
+  - target: <par1>
+    pars: enigma•flip388•notice, accepted, <par2>, <par3>
+- prefab: VikingShip_Ashlands
+  type: poke, flipit
+  condition: <int_InUse> = 0 AND <long_user> = 0 AND <int_e21boatPhase> != 1
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 10
+    offset: 0,-14,1.5
+    maxHeight: 15
+  - prefab: Player
+    maxDistance: 10
+    offset: 0,-7,1.5
+    maxHeight: 15
+  - prefab: Player
+    maxDistance: 10
+    offset: 0,0,1.5
+    maxHeight: 15
+  - prefab: Player
+    maxDistance: 10
+    offset: 0,7,1.5
+    maxHeight: 15
+  - prefab: Player
+    maxDistance: 10
+    offset: 0,14,1.5
+    maxHeight: 15
+  data: flipper
+  injectData: false
+  bannedFilter: int, isDvergrTradership, 1
+  poke:
+  - target: <par1>
+    pars: enigma•flip388•notice, accepted, <par2>, <par3>
+# Legacy trader pushes do not carry a requester and must remain silent.
+- prefab: Ship
+  type: poke, flipit
+  condition: <int_InUse> = 0 AND <long_user> = 0 AND <int_e21boatPhase> != 1 AND '<prefab>' != 'Karve' AND '<prefab>' != 'VikingShip' AND '<prefab>' != 'VikingShip_Ashlands'
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 10
+    offset: 0,-14,1.5
+    maxHeight: 15
+  - prefab: Player
+    maxDistance: 10
+    offset: 0,-7,1.5
+    maxHeight: 15
+  - prefab: Player
+    maxDistance: 10
+    offset: 0,0,1.5
+    maxHeight: 15
+  - prefab: Player
+    maxDistance: 10
+    offset: 0,7,1.5
+    maxHeight: 15
+  - prefab: Player
+    maxDistance: 10
+    offset: 0,14,1.5
+    maxHeight: 15
+  data: flipper
+  injectData: false
+  poke:
+  - target: <par1>
+    pars: enigma•flip388•notice, accepted, <par2>, <par3>
+- prefab: Ship
+  type: poke, flipit
+  fallback: true
+  condition: '"body•<par1>" != "body•" AND ''cid•<par2>'' != ''cid•'' AND ''cid•<par2>'' != ''cid•0'' AND ''world•<par3>'' = ''world•<globalkey_enigma•world•id=unbound>'''
+  poke:
+  - target: <par1>
+    pars: enigma•flip388•notice, clearance, <par2>, <par3>
+- prefab: Player
+  type: poke, enigma•flip388•notice noReady * *
+  condition: <owner> != 0 AND <int_dead> = 0 AND '<par2>' = '<long_playerID>' AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<par3>' != 'world•unbound' AND 'world•<par3>' != 'world•'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, No empty boat is close enough.
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•flip388•notice clearance * *
+  condition: <owner> != 0 AND <int_dead> = 0 AND '<par2>' = '<long_playerID>' AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<par3>' != 'world•unbound' AND 'world•<par3>' != 'world•'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, You are too close to the boat to flip it.
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•flip388•notice accepted * *
+  condition: <owner> != 0 AND <int_dead> = 0 AND '<par2>' = '<long_playerID>' AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<par3>' != 'world•unbound' AND 'world•<par3>' != 'world•'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Righting the boat.</color><enigma•commandHud•upper>
+    3: int, 0
+- valueGroup: enigma•boat07•tune•greeting
+  values:
+  - Tune scout · 200 Amber Pearls · 100 Fine Wood · 20 Surtling Cores
+
+
+- name: enigma•boat•clock4705•beacon
+  longs:
+  - e21boatBeaconAfter, <addlong_<realtime>_20>
+
+- name: enigma•boat•clock4705•greeting
+  longs:
+  - e21boatGreetingAfter, <addlong_<realtime>_120>

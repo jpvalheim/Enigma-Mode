@@ -1,0 +1,238 @@
+- prefab: Catapult
+  type: create
+  bannedFilter: int, enigma•catapult•farini, 1
+  commands:
+  - s            <enigmaText.Story345.CatapultBuilt>
+  data: catapult_Mod
+  injectData: false
+- prefab: sfx_cart_hit
+  type: create
+  condition: ('stamp•<load_notifiercatapultmessage3blocked60minutes<biome>>' != 'stamp•<load_enigma•notifierStage•epoch=1>') OR ('stamp•<load_notifiercatapultmessage3blocked60minutesPocket>'
+    != 'stamp•<load_enigma•notifierStage•epoch=1>')
+  poke:
+  - self: true
+    pars: checkCatapultingNotifier
+
+- prefab: sfx_cart_hit
+  type: poke, checkCatapultingNotifierScopedXXVIII
+  condition: '''stamp•<load_notifiercatapultmessage1blocked60minutes<par1>>'' != ''stamp•<load_enigma•notifierStage•epoch=1>'''
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: vfx_LightFoot
+    filter: int, blockscatapultingprog, 1
+    maxDistance: 10
+  objects:
+  - prefab: Player
+    maxDistance: 10
+    maxHeight: 10
+  - prefab: Catapult
+    maxDistance: 10
+    maxHeight: 10
+  spawn:
+  - prefab: vfx_LightFoot
+    pos: 0,0,-12
+    data: int, blockscatapultingprog, 1
+  exec: <save_notifiercatapultmessage1blocked60minutes<par1>_<load_enigma•notifierStage•epoch=1>>
+
+- prefab: sfx_cart_hit
+  type: poke, checkCatapultingNotifierScopedXXVIII
+  chance: 0.5
+  condition: '''stamp•<load_notifiercatapultmessage1blocked60minutes<par1>>'' = ''stamp•<load_enigma•notifierStage•epoch=1>'' AND ''stamp•<load_notifiercatapultmessage2blocked60minutes<par1>>''
+    != ''stamp•<load_enigma•notifierStage•epoch=1>'''
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: vfx_LightFoot
+    filter: int, blockscatapultingprog, 1
+    maxDistance: 10
+  objects:
+  - prefab: Player
+    maxDistance: 10
+    maxHeight: 10
+  - prefab: Catapult
+    maxDistance: 10
+    maxHeight: 10
+  spawn:
+  - prefab: vfx_LightFoot
+    pos: 0,0,-12
+    data: int, blockscatapultingprog, 1
+  exec: <save_notifiercatapultmessage2blocked60minutes<par1>_<load_enigma•notifierStage•epoch=1>>
+
+- prefab: sfx_cart_hit
+  type: poke, checkCatapultingNotifierScopedXXVIII
+  chance: 0.2
+  condition: '''stamp•<load_notifiercatapultmessage2blocked60minutes<par1>>'' = ''stamp•<load_enigma•notifierStage•epoch=1>'' AND ''stamp•<load_notifiercatapultmessage3blocked60minutes<par1>>''
+    != ''stamp•<load_enigma•notifierStage•epoch=1>'''
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: vfx_LightFoot
+    filter: int, blockscatapultingprog, 1
+    maxDistance: 10
+  objects:
+  - prefab: Player
+    maxDistance: 10
+    maxHeight: 10
+  - prefab: Catapult
+    maxDistance: 10
+    maxHeight: 10
+  spawn:
+  - prefab: vfx_LightFoot
+    pos: 0,0,-12
+    data: int, blockscatapultingprog, 1
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 10
+    maxHeight: 10
+    pars: enigma•farini•reveal
+  exec: <save_notifiercatapultmessage3blocked60minutes<par1>_<load_enigma•notifierStage•epoch=1>>
+
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•farini•reveal
+  bannedKeys: <cid>ewp•farini•revealed 1
+  exec: <save_<cid>ewp•farini•revealed_1>
+  spawn:
+  - prefab: sfx_secretfound
+    triggerRules: false
+  poke:
+  - self: true
+    pars: "enigma•hud•enqueue, <color=white><enigmaHudIII.enigma•hud•text0042></color>, <max_4_<add_<mul_16_0.3>_3>>, 16, 0.3"
+    delay: 0.05
+    chance: <max_0_<min_1_<sub_<time>_<float_ewp_enigma•hud•next>>>>
+# Convert the nearest ordinary catapult, whoever built it; keep its original builder.
+- prefab: Player
+  condition: ('<trim_<par>>' = 'farini' OR '<trim_<par>>' = 'farrini' OR '<trim_<par>>' = 'ferini' OR '<trim_<par>>' = 'ferrini' OR '<trim_<par>>' = 'farini catapult' OR '<trim_<par>>' = 'farrini catapult' OR '<trim_<par>>' = 'ferini catapult' OR '<trim_<par>>' = 'ferrini catapult')
+  types:
+  - say, farini
+  - say, farrini
+  - say, ferini
+  - say, ferrini
+  poke:
+  - self: true
+    parameter: enigma•farini•checkNearbyMCLXXX
+- prefab: Catapult
+  type: poke, enigma•farini•beginConversion
+  bannedFilter: int, enigma•catapult•farini, 1
+  data: int, enigma•catapult•farini, 1
+  injectData: true
+  spawn:
+  - prefab: sfx_secretfound
+    triggerRules: false
+  - prefab: fx_ShieldCharge_3
+    triggerRules: false
+  poke:
+  - target: <par_2>
+    pars: enigma•farini•accepted
+  - self: true
+    pars: enigma•farini•commitConversion, <long_creator>
+    delay: 0.2
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•farini•accepted
+  exec: <save_<cid>ewp•farini•revealed_1>
+  poke:
+  - self: true
+    pars: "enigma•hud•enqueue, <color=white><enigmaHudIII.enigma•hud•text0043></color>, <max_4_<add_<mul_16_0.3>_3>>, 16, 0.3"
+    delay: 0.05
+    chance: <max_0_<min_1_<sub_<time>_<float_ewp_enigma•hud•next>>>>
+- prefab: Catapult
+  type: poke, enigma•farini•commitConversion
+  filter: int, enigma•catapult•farini, 1
+  spawn:
+  - prefab: Catapult
+    data: catapult_Farini
+    pos: 0,0,0
+    rot: 0,0,0
+    triggerRules: false
+    condition: NOT (<int_enigma•builder•healthApplied=0> = 1 AND <int_HasFieldsWearNTear=0> = 1)
+  - prefab: Catapult
+    data: catapult_FariniBuilder
+    pos: 0,0,0
+    rot: 0,0,0
+    triggerRules: false
+    condition: (<int_enigma•builder•healthApplied=0> = 1 AND <int_HasFieldsWearNTear=0> = 1)
+  remove: true
+  removeDelay: 0.25
+  triggerRules: false
+- prefab: Player
+  type: poke, enigma•farini•checkNearbyMCLXXX
+  poke:
+  - prefab: Catapult
+    bannedFilter: int, enigma•catapult•farini, 1
+    limit: 1
+    maxDistance: 6
+    maxHeight: 6
+    pars: enigma•farini•beginConversion, <cid>, <zdo>
+  - self: <eq_<pokecount_1=0>_0>
+    pars: "enigma•hud•enqueue, <color=white><enigmaHudIII.enigma•hud•text0044></color>, <max_4_<add_<mul_16_0.3>_3>>, 16, 0.3"
+    delay: 0.05
+    chance: <max_0_<min_1_<sub_<time>_<float_ewp_enigma•hud•next>>>>
+- name: catapult_Mod
+  ints:
+  - isChanged, 1
+  - Catapult.m_maxLoadStack, 3
+  - Catapult.m_defaultIncludeAndListExclude, 0
+  floats:
+  - Catapult.m_legAnimationDegrees, -115
+  - Catapult.m_legAnimationUpMultiplier, 4
+  - Catapult.m_legAnimationTime, 3
+  - Catapult.m_legDownMass, 500
+  - Catapult.m_armAnimationDegrees, -230
+  - Catapult.m_armAnimationTime, 3
+  - Catapult.m_releaseAnimationTime, 0.07
+  - Catapult.m_shootAfterLoadDelay, 1
+  - Catapult.m_shootVelocityVariation, 0.5
+  - Catapult.m_preLaunchForce, 0
+  - Catapult.m_launchForce, 55
+  strings:
+  - Vagon.m_name, <enigmaText.Display281.WarSling.20f3a44d32a0>
+- name: catapult_Farini
+  ints:
+  - isChanged, 1
+  - enigma•catapult•farini, 1
+  longs:
+  - creator, <par_1>
+  floats:
+  - Catapult.m_armAnimationDegrees, -55
+  - Catapult.m_launchForce, 85
+  strings:
+  - Vagon.m_name, <enigmaText.Display281.FariniCatapult.cad9a4b4e819>
+
+# Pocket activity has independent stage keys; classify only admitted notifier callbacks.
+- prefab: sfx_cart_hit
+  type: poke, checkCatapultingNotifier
+  objects:
+  - prefab: LocationProxy,Skull1
+    filter: int, pocket•anchor, 1
+    maxDistance: 205
+    maxHeight: 200
+  objectsLimit: 1
+  poke:
+  - self: true
+    pars: checkCatapultingNotifierScopedXXVIII, Pocket
+  separate: true
+- prefab: sfx_cart_hit
+  type: poke, checkCatapultingNotifier
+  poke:
+  - self: true
+    pars: checkCatapultingNotifierScopedXXVIII, <biome>
+  fallback: true
+
+- name: catapult_FariniBuilder
+  ints:
+  - isChanged, 1
+  - enigma•catapult•farini, 1
+  - HasFieldsWearNTear, 1
+  - HasFields, 1
+  - enigma•builder•healthApplied, 1
+  bools:
+  - WearNTear.m_noRoofWear, <bool_WearNTear.m_noRoofWear=false>
+  longs:
+  - creator, <par_1>
+  floats:
+  - Catapult.m_armAnimationDegrees, -55
+  - Catapult.m_launchForce, 85
+  - WearNTear.m_health, <float_WearNTear.m_health=0>
+  - health, <float_health=<float_WearNTear.m_health=0>>
+  strings:
+  - Vagon.m_name, <enigmaText.Display281.FariniCatapult.cad9a4b4e819>

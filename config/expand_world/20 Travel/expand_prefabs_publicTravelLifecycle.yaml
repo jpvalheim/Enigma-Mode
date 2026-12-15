@@ -1,0 +1,120 @@
+- prefab: Lox
+  type: poke, enigma•publicTravel•prepareSpecialCreature
+  globalKeys: allowspicers
+  biomes: Plains
+  filters:
+  - int, enigma•p01•followPrepared, 1
+  bannedFilters:
+  - int, tamed, 1
+  - int, arena•entity, 1
+  - int, thisBlocksEmpowerSystem, 1
+  - int, enigma•loxMigration•schema, 1
+  - int, ewp_enigma•goblinCamp•reinforcement, 1
+  - int, townfall•hostile, 1
+  - int, townfall•variantLocked, 1
+  - int, questMonster, 1
+  - int, isRaidMonster, 1
+  - int, bossRaidEntity, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, trinketMinion, 1
+  - int, trinketEcho, 1
+  condition: <int_enigma•p01•followPending> = 1 AND (<modlong_<divlong_<sublong_<day>_1>_30>_2> = 0)
+  data: enigma•loxMigration•east
+  injectData: true
+- prefab: Lox
+  type: poke, enigma•publicTravel•prepareSpecialCreature
+  globalKeys: allowspicers
+  biomes: Plains
+  filters:
+  - int, enigma•p01•followPrepared, 1
+  bannedFilters:
+  - int, tamed, 1
+  - int, arena•entity, 1
+  - int, thisBlocksEmpowerSystem, 1
+  - int, enigma•loxMigration•schema, 1
+  - int, ewp_enigma•goblinCamp•reinforcement, 1
+  - int, townfall•hostile, 1
+  - int, townfall•variantLocked, 1
+  - int, questMonster, 1
+  - int, isRaidMonster, 1
+  - int, bossRaidEntity, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, trinketMinion, 1
+  - int, trinketEcho, 1
+  condition: <int_enigma•p01•followPending> = 1 AND (<modlong_<divlong_<sublong_<day>_1>_30>_2> = 1)
+  data: enigma•loxMigration•west
+  injectData: true
+- prefab: Lox
+  type: state, wakeup
+  filter: int, enigma•p01•followPending, 1
+  poke:
+  - self: true
+    parameter: enigma•publicTravel•prepareSpecialCreature
+    delay: 0.01
+  - self: true
+    parameter: enigma•p01•followPresentation
+    delay: 0.1
+- prefab: Asksvin
+  type: state, wakeup
+  filter: int, enigma•p01•followPending, 1
+  poke:
+  - self: true
+    parameter: enigma•p01•followPresentation
+    delay: 0.1
+- prefab: Gjall
+  type: state, wakeup
+  filter: int, enigma•p01•followPending, 1
+  poke:
+  - self: true
+    parameter: enigma•p01•mistPresentation
+    delay: 0.1
+- prefab: Player_tombstone
+  type: poke, enigma•publicTravel•pocketGraveTransfer
+  filters:
+  - int, pocket•graveSettled, 1
+  condition: >-
+    ('world•<string_pocket•transferWorld>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != '' AND
+    '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <long_owner> != 0 AND '<string_pocket•survivingGrave>' = '<zdo>' AND '<string_pocket•normalizedDeath>' != '' AND
+    'death•<string_pocket•normalizedDeath>' = 'death•<load_<long_owner>enigma•revive•normalizedId>' AND 'death•<string_pocket•normalizedDeath>' =
+    'death•<load_<long_owner>enigma•death•latestId>' AND <load_<long_owner>enigma•revive•expiresAt> > <realtime> AND <addlong_0_<load_<long_owner>enigma•revive•state>> < 2 AND
+    <sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks>> >= -30000000 AND <sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks>> <=
+    150000000 AND
+    <add_<pow_<sub_<float_pocket•sourceX>_<load_<long_owner>enigma•revive•deathX>>_2>_<pow_<sub_<float_pocket•sourceZ>_<load_<long_owner>enigma•revive•deathZ>>_2>> <= 900 AND
+    <abs_<sub_<float_pocket•sourceY>_<load_<long_owner>enigma•revive•deathY>>> <= 30 AND ('<load_<long_owner>enigma•revive•graveActor>' = '' OR
+    '<load_<long_owner>enigma•revive•graveActor>' = '0' OR '<load_<long_owner>enigma•revive•graveActor>' = '<zdo>' OR '<load_<long_owner>enigma•revive•graveActor>' =
+    '<string_pocket•sourceGrave>')) AND (('<load_<long_owner>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    != '') AND ('<load_<long_owner>enigma•revive•normalizedId>' = '<load_<long_owner>enigma•death•latestId>') AND
+    (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1)) AND
+    (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>> = 0) AND ('<zdo>' != '<load_<long_owner>enigma•revive•anchorActor>')
+  exec: <save_<long_owner>enigma•revive•oldAnchor_<load_<long_owner>enigma•revive•anchorActor>> <save_<long_owner>enigma•revive•graveActor_<zdo>>
+    <clear_<long_owner>enigma•revive•pulseLeaseUntil> <save_<long_owner>enigma•revive•anchorActor_<zdo>>
+    <save_<long_owner>enigma•revive•visualGeneration_<addlong_1_<load_<long_owner>enigma•revive•visualGeneration=0>>> <save_<long_owner>enigma•revive•state_0>
+    <save_<long_owner>enigma•revive•claimSeq_<addlong_1_<load_<long_owner>enigma•revive•claimSeq=0>>>
+  data: enigma•publicTravel•pocketGraveBound
+  injectData: true
+  poke:
+  - target: <load_<long_owner>enigma•revive•oldAnchor>
+    pars: enigma•revive365•retireOld, <load_<long_owner>enigma•revive•deathId>
+  - self: true
+    parameter: enigma•revive•resume
+    delay: 0.05
+
+- prefab: Player
+  type: poke, enigma•publicTravel•pocketHearthExit
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<par1>' != '' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•hearthExit•request>' = '<par1>' AND 'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•hearthExit•world>' = 'world•<par2>' AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•hearthExit•until> >= <realtime> AND <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•hearthExit•wasPocket>> = 1 AND <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive>> = 1 AND 'generation•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•hearthExit•generation>' = 'generation•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration>' AND ('owner•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•hearthExit•host>' = 'owner•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner>' OR ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>' = 'meet' AND 'owner•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•hearthExit•host>' = 'owner•0' AND 'owner•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner>' = 'owner•')) AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•hearthExit•trip>' = 'trip•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>' AND <add_<pow_<sub_<x>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•hearthExit•x>>_2>_<pow_<sub_<z>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•hearthExit•z>>_2>> <= 64 AND <abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•hearthExit•y>>> <= 4 AND (('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>' = 'meet' AND (<add_<pow_<sub_<x>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripX>>_2>_<pow_<sub_<z>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripZ>>_2>> > 21025 OR <abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripY>>> > 200)) OR ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>' != 'meet' AND (<add_<pow_<sub_<x>_<load_<globalkey_enigma•world•id=unbound>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•hearthExit•host>pocket•x>>_2>_<pow_<sub_<z>_<load_<globalkey_enigma•world•id=unbound>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•hearthExit•host>pocket•z>>_2>> > 21025 OR <abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•hearthExit•host>pocket•y>>> > 200))))) AND ('<par1>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•settled>')
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•meetSite248> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•recovery> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripSent>  <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•hearthExit•request> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•meet08•parentActive> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•meet08•parent•tripKind> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•meet08•parent•visitOwner> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•meet08•parent•tripX> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•meet08•parent•tripY> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•meet08•parent•tripZ> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•meet08•parent•tripToken> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•meet08•parent•tripSent> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•meet08•parent•recovery>  <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•meet08•parent•entryVerified>
+- prefab: Player
+  type: poke, enigma•publicTravel•pocketHearthExit
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•hearthExit•request>' != '' AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•hearthExit•until> < <realtime>)) AND ('<par1>' != '' AND '<par1>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•hearthExit•request>' AND 'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>')
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•hearthExit•request>
+- prefab: Player
+  type: poke, enigma•publicTravel•pocketHearthExit
+  fallback: true
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<par1>' != '' AND '<par1>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•hearthExit•request>' AND '<par1>' != '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•exitProbe152>')) AND ('<par1>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•settled>')
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•exitProbe152_<par1>>

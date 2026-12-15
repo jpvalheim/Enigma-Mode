@@ -1,0 +1,177 @@
+
+#  Expand World Prefabs is developed by Jere Kuusela
+
+# Wild Plains Lox share an east/west route for each 30-day block.
+# Only active wild herds migrate. Player-owned and scripted Lox stay unchanged.
+# Initialization is owned by the Lox-specific follow stage and surviving-actor receipt.
+
+# Update waking Lox to the current eastward block without global search.
+- prefab: Lox
+  type: state, wakeup
+  globalKeys: allowspicers
+  biomes: Plains
+  filters:
+  - int, enigma•loxMigration•prepared, 1
+  bannedFilters:
+  - int, tamed, 1
+  - int, enigma•loxMigration•direction, 1
+  condition: <eq_<modlong_<divlong_<sublong_<day>_1>_30>_2>_0>
+  data: enigma•loxMigration•east
+  injectData: false
+- prefab: Lox
+  type: state, wakeup
+  globalKeys: allowspicers
+  biomes: Plains
+  filters:
+  - int, enigma•loxMigration•prepared, 1
+  bannedFilters:
+  - int, tamed, 1
+  - int, enigma•loxMigration•direction, -1
+  condition: <eq_<modlong_<divlong_<sublong_<day>_1>_30>_2>_1>
+  data: enigma•loxMigration•west
+  injectData: false
+- prefab: Lox
+  type: change, tamed 1
+  filter: int, enigma•loxMigration•schema, 1
+  data: enigma•loxMigration•retire
+  injectData: true
+# Recover a missed tame notification on a later native wakeup.
+- prefab: Lox
+  type: state, wakeup
+  filters:
+  - int, enigma•loxMigration•schema, 1
+  - int, enigma•loxMigration•prepared, 1
+  - int, tamed, 1
+  data: enigma•loxMigration•retire
+  injectData: true
+- prefab: Lox
+  type: poke, enigma•loxMigration•commit
+  biomes: Plains
+  bannedFilter: int, tamed, 1
+  globalKeys: allowspicers
+  filters:
+  - int, enigma•loxMigration•prepared, 1
+  - int, enigma•loxMigration•committed, 0
+  condition: <eq_<modlong_<divlong_<sublong_<day>_1>_30>_2>_0>
+  data: enigma•loxMigration•east
+  injectData: false
+- prefab: Lox
+  type: poke, enigma•loxMigration•commit
+  biomes: Plains
+  bannedFilter: int, tamed, 1
+  globalKeys: allowspicers
+  filters:
+  - int, enigma•loxMigration•prepared, 1
+  - int, enigma•loxMigration•committed, 0
+  condition: <eq_<modlong_<divlong_<sublong_<day>_1>_30>_2>_1>
+  data: enigma•loxMigration•west
+  injectData: false
+- name: enigma•loxMigration•prepare
+  ints:
+  - enigma•loxMigration•schema, 1
+  - enigma•loxMigration•prepared, 1
+  - enigma•loxMigration•committed, 0
+  - hasName, 1
+  - enigma•standardName•schema, 1
+  - enigma•identity•baseSchema, 1
+  - MonsterAI.m_avoidWater, 0
+  - Humanoid.m_tolerateWater, 1
+  strings:
+  - "enigma•identity•displayBase, <enigmaText.Display281.MigratingLoxen.8a279f098136>"
+  - "Humanoid.m_name, <enigmaText.Display281.MigratingLoxen.8a279f098136>"
+
+- name: enigma•loxMigration•east
+  ints:
+  - enigma•loxMigration•schema, 1
+  - enigma•loxMigration•prepared, 1
+  - enigma•loxMigration•committed, 1
+  - enigma•loxMigration•direction, 1
+  - hasName, 1
+  - enigma•standardName•schema, 1
+  - enigma•identity•baseSchema, 1
+  - MonsterAI.m_avoidWater, 0
+  - Humanoid.m_tolerateWater, 1
+  vecs:
+  - spawnpoint, 7000,<randi_-1000_1000>,50
+  strings:
+  - "enigma•identity•displayBase, <enigmaText.Display281.MigratingLoxen.8a279f098136>"
+  - "Humanoid.m_name, <enigmaText.Display281.MigratingLoxen.8a279f098136>"
+
+- name: enigma•loxMigration•west
+  ints:
+  - enigma•loxMigration•schema, 1
+  - enigma•loxMigration•prepared, 1
+  - enigma•loxMigration•committed, 1
+  - enigma•loxMigration•direction, -1
+  - hasName, 1
+  - enigma•standardName•schema, 1
+  - enigma•identity•baseSchema, 1
+  - MonsterAI.m_avoidWater, 0
+  - Humanoid.m_tolerateWater, 1
+  vecs:
+  - spawnpoint, -7000,<randi_-1000_1000>,50
+  strings:
+  - "enigma•identity•displayBase, <enigmaText.Display281.MigratingLoxen.8a279f098136>"
+  - "Humanoid.m_name, <enigmaText.Display281.MigratingLoxen.8a279f098136>"
+
+- name: enigma•loxMigration•retire
+  ints:
+  - enigma•loxMigration•schema, 1
+  - enigma•loxMigration•prepared, 0
+  - enigma•loxMigration•committed, 0
+  - enigma•loxMigration•direction, 0
+  - MonsterAI.m_avoidWater, 1
+  - Humanoid.m_tolerateWater, 0
+  vecs:
+  - spawnpoint, <x>,<z>,<y>
+
+- prefab: Lox
+  types:
+  - create
+  - state, wakeup
+  separate: true
+  globalKeys: allowspicers
+  bannedFilters:
+  - int, tamed, 1
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, questMonster, 1
+  - int, ewp_enigma•loxWildPace5552, 1
+  condition: <int_dead=0> = 0 AND <float_health=1> > 0 AND <float_Humanoid.m_walkSpeed> > 0 AND <float_Humanoid.m_walkSpeed> <= 100 AND <float_Humanoid.m_speed> > 0 AND <float_Humanoid.m_speed> <= 100 AND <float_Humanoid.m_runSpeed> > 0 AND <float_Humanoid.m_runSpeed> <= 100
+  data: enigma•loxWildPace5552•apply
+  injectData: true
+  triggerRules: false
+- prefab: Lox
+  types:
+  - change, tamed 1
+  - state, wakeup
+  separate: true
+  filters:
+  - int, tamed, 1
+  - int, ewp_enigma•loxWildPace5552, 1
+  data: enigma•loxWildPace5552•restore
+  injectData: true
+  triggerRules: false
+- name: enigma•loxWildPace5552•apply
+  ints:
+  - ewp_enigma•loxWildPace5552, 1
+  floats:
+  - ewp_enigma•loxWildPace5552•walkSpeed, <float_Humanoid.m_walkSpeed>
+  - Humanoid.m_walkSpeed, <mul_<float_Humanoid.m_walkSpeed>_0.8>
+  - ewp_enigma•loxWildPace5552•speed, <float_Humanoid.m_speed>
+  - Humanoid.m_speed, <mul_<float_Humanoid.m_speed>_0.8>
+  - ewp_enigma•loxWildPace5552•runSpeed, <float_Humanoid.m_runSpeed>
+  - Humanoid.m_runSpeed, <mul_<float_Humanoid.m_runSpeed>_0.8>
+- name: enigma•loxWildPace5552•restore
+  ints:
+  - ewp_enigma•loxWildPace5552, 0
+  floats:
+  - Humanoid.m_walkSpeed, <enigma•loxWildPace5552•walkSpeed•<eq_<float_Humanoid.m_walkSpeed>_<mul_<float_ewp_enigma•loxWildPace5552•walkSpeed>_0.8>>>
+  - Humanoid.m_speed, <enigma•loxWildPace5552•speed•<eq_<float_Humanoid.m_speed>_<mul_<float_ewp_enigma•loxWildPace5552•speed>_0.8>>>
+  - Humanoid.m_runSpeed, <enigma•loxWildPace5552•runSpeed•<eq_<float_Humanoid.m_runSpeed>_<mul_<float_ewp_enigma•loxWildPace5552•runSpeed>_0.8>>>
+- value: enigma•loxWildPace5552•walkSpeed•true, <float_ewp_enigma•loxWildPace5552•walkSpeed>
+- value: enigma•loxWildPace5552•walkSpeed•false, <float_Humanoid.m_walkSpeed>
+- value: enigma•loxWildPace5552•speed•true, <float_ewp_enigma•loxWildPace5552•speed>
+- value: enigma•loxWildPace5552•speed•false, <float_Humanoid.m_speed>
+- value: enigma•loxWildPace5552•runSpeed•true, <float_ewp_enigma•loxWildPace5552•runSpeed>
+- value: enigma•loxWildPace5552•runSpeed•false, <float_Humanoid.m_runSpeed>

@@ -1,0 +1,829 @@
+- type: globalkey, disableantigrief
+  remove: false
+  exec:
+  - condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+    function: <save_enigma•temporaryToggle•until•disableantigrief•<globalkey_enigma•world•id>_<addlong_<realtime>_3600>>
+  commands:
+  - wait 1000; s            <enigmaText.Delayed285.AntiHaxors.AntiGriefDisabledFor1Hour.62389d29ce>
+- type: globalkey, disableantigrief
+  remove: true
+  exec:
+  - condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+    function: <clear_enigma•temporaryToggle•until•disableantigrief•<globalkey_enigma•world•id>>
+  commands:
+  - wait 1000; s            <enigmaText.Delayed285.AntiHaxors.AntiGriefEnabled.eb121218c2>
+- type: realtime, minute
+  globalKeys: disableantigrief
+  condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <realtime> >= <load_enigma•temporaryToggle•until•disableantigrief•<globalkey_enigma•world•id>=0>"
+  commands:
+  - removekey disableantigrief
+- prefab: Piece
+  excludePrefab: Cart,Karve,Trailership,VikingShip,VikingShip_Ashlands,incinerator,piece_chest,piece_chest_barrel,piece_chest_blackmetal,piece_chest_private,piece_chest_wood,piece_gift1,piece_gift2,piece_gift3,piece_pot1,piece_pot1_cracked,piece_pot1_red,piece_pot2,piece_pot2_cracked,piece_pot2_red,piece_pot3,piece_pot3_cracked,piece_pot3_red
+  bannedGlobalKeys: disableantigrief
+  type: destroy
+  condition: "NOT (('<prefab>' = 'bar_iron_stack' OR '<prefab>' = 'wood_window' OR '<prefab>' = 'sign') AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND ((<long_creator> != 0)) AND NOT (<int_enigma•freebuild•station> = 1 AND <int_fb347•slot> >= 1 AND <int_fb347•slot> <= 3 AND '<string_fb347•world>' != '' AND '<string_fb347•world>' != 'unbound' AND '<string_fb347•world>' = '<globalkey_enigma•world•id=unbound>' AND <long_creator> != 0 AND 'cid•<long_creator>' = 'cid•<string_fb347•cid>' AND '<string_fb347•token>' != '' AND '<string_fb347•token>' != 'none' AND 'receipt•<load_fb347•<string_fb347•world>•<string_fb347•cid>•<int_fb347•slot>•retire•<safeprefab>=none>' = 'receipt•<zdo>•<string_fb347•token>' AND <load_fb347•<string_fb347•world>•<string_fb347•cid>•<int_fb347•slot>•state=0> = 3 AND '<string_fb347•token>' = '<load_fb347•<string_fb347•world>•<string_fb347•cid>•<int_fb347•slot>•token=none>' AND '<zdo>' = '<load_fb347•<string_fb347•world>•<string_fb347•cid>•<int_fb347•slot>•member•<safeprefab>=none>')"
+  bannedFilters:
+  - isBreakingStability
+  - isEnigmaPathSpine
+  spawn:
+  - prefab: FireFlies
+    data: enigma•antigrief•pointReceipt
+    delay: <enigma•antigrief•ingestDelay>
+    removeDelay: 45
+    triggerRules: true
+- prefab: CastleKit_pot03,FireFlies
+  condition: "<int_ewp_antigrief•receipt> = 1"
+  type: create
+  data: enigma•antigrief•firstReceiptRegistered
+  injectData: true
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: vfx_StaffShield
+    filter: int, ewp_antigrief•controller, 1
+    maxDistance: 70
+    maxHeight: 11000
+  spawn:
+  - prefab: vfx_StaffShield
+    data: enigma•antigrief•controller
+    triggerRules: true
+- prefab: CastleKit_pot03,FireFlies
+  type: create
+  filter: int, ewp_antigrief•receipt, 1
+  poke:
+  - self: true
+    pars: enigma•antigrief•registerReceipt
+    delay: 0.1
+- prefab: CastleKit_pot03,FireFlies
+  type: create
+  filters:
+  - int, ewp_antigrief•receipt, 1
+  - float, ewp_antigrief•support, 1000;999999
+  poke:
+  - self: true
+    pars: enigma•antigrief•resolveReceipt
+    delay: <enigma•antigrief•resolveSupport5>
+- prefab: CastleKit_pot03,FireFlies
+  type: create
+  filter: int, ewp_antigrief•receipt, 1
+  condition: <float_ewp_antigrief•support> >= 500 AND <float_ewp_antigrief•support> < 1000
+  poke:
+  - self: true
+    pars: enigma•antigrief•resolveReceipt
+    delay: <enigma•antigrief•resolveSupport4>
+- prefab: CastleKit_pot03,FireFlies
+  type: create
+  filter: int, ewp_antigrief•receipt, 1
+  condition: <float_ewp_antigrief•support> >= 150 AND <float_ewp_antigrief•support> < 500
+  poke:
+  - self: true
+    pars: enigma•antigrief•resolveReceipt
+    delay: <enigma•antigrief•resolveSupport3>
+- prefab: CastleKit_pot03,FireFlies
+  type: create
+  filter: int, ewp_antigrief•receipt, 1
+  condition: <float_ewp_antigrief•support> >= 75 AND <float_ewp_antigrief•support> < 150
+  poke:
+  - self: true
+    pars: enigma•antigrief•resolveReceipt
+    delay: <enigma•antigrief•resolveSupport2>
+- prefab: CastleKit_pot03,FireFlies
+  type: create
+  filter: int, ewp_antigrief•receipt, 1
+  condition: <float_ewp_antigrief•support> >= -999999 AND <float_ewp_antigrief•support> < 75
+  poke:
+  - self: true
+    pars: enigma•antigrief•resolveReceipt
+    delay: <enigma•antigrief•resolveSupport1>
+- prefab: CastleKit_pot03,FireFlies
+  type: poke, enigma•antigrief•registerReceipt
+  filter: int, ewp_antigrief•receipt, 1
+  bannedFilter: int, ewp_antigrief•registered, 1
+  poke:
+  - prefab: vfx_StaffShield
+    filter: int, ewp_antigrief•controller, 1
+    limit: 1
+    maxDistance: 70
+    maxHeight: 11000
+    pars: enigma•antigrief•countReceipt, <long_ewp_antigrief•creator>
+# Owner membership stays on this controller and expires with it, never on player saves.
+- prefab: vfx_StaffShield
+  type: poke, enigma•antigrief•countReceipt
+  filters:
+  - int, ewp_antigrief•controller, 1
+  - int, ewp_antigrief•phase, 1;2
+  condition: "'<par1>' != '' AND 'cid•<par1>' != 'cid•0' AND <int_ewp_antigrief•incidentOwner•<par1>=0> != 1"
+  data: int, ewp_antigrief•incidentOwner•<par1>, 1
+  injectData: true
+- prefab: vfx_StaffShield
+  type: poke, enigma•antigrief•countReceipt
+  filters:
+  - int, ewp_antigrief•controller, 1
+  - int, ewp_antigrief•phase, 1
+  - int, ewp_antigrief•count, 1;58
+  data: int, ewp_antigrief•count, <add_<int_ewp_antigrief•count>_1>
+  injectData: true
+- prefab: vfx_StaffShield
+  type: poke, enigma•antigrief•countReceipt
+  filters:
+  - int, ewp_antigrief•controller, 1
+  - int, ewp_antigrief•phase, 1
+  - int, ewp_antigrief•count, 59
+  data: enigma•antigrief•controllerCommitted
+  injectData: true
+- prefab: vfx_StaffShield
+  type: create
+  filter: int, ewp_antigrief•controller, 1
+  poke:
+  - self: true
+    pars: enigma•antigrief•closeWindow
+    delay: 7.25
+- prefab: vfx_StaffShield
+  type: poke, enigma•antigrief•closeWindow
+  filters:
+  - int, ewp_antigrief•controller, 1
+  - int, ewp_antigrief•phase, 1
+  remove: true
+- prefab: vfx_StaffShield
+  type: poke, enigma•antigrief•closeWindow
+  filters:
+  - int, ewp_antigrief•controller, 1
+  - int, ewp_antigrief•phase, 2
+  poke:
+  - self: true
+    pars: enigma•antigrief•cleanupController
+    delay: 60
+  - self: true
+    pars: enigma•antigrief•dispatchIncident
+- prefab: vfx_StaffShield
+  type: poke, enigma•antigrief•dispatchIncident
+  bannedGlobalKeys: disableantigrief
+  condition: "<long_ewp_antigrief•incidentUntil=0> > 0 AND <realtime> >= <sublong_<long_ewp_antigrief•incidentUntil=0>_16> AND <realtime> < <long_ewp_antigrief•incidentUntil=0> AND 'world•<string_ewp_antigrief•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+  log: ENIGMA_KICK|event=incident-detected|reason=antigrief-area-destruction|utc=<realtime>|controller=<zdo>|position=<pos>|attribution=area-not-attacker
+  logFile: player_log
+  filters:
+  - int, ewp_antigrief•controller, 1
+  - int, ewp_antigrief•phase, 2
+  bannedFilter: int, ewp_antigrief•dispatched, 1
+  data: enigma•antigrief•controllerDispatched
+  injectData: true
+  poke:
+  - prefab: Player
+    maxDistance: 200
+    maxHeight: 200
+    pars: enigma•antigrief•considerEviction, <zdo>, <globalkey_enigma•world•id=unbound>, <pos>
+- prefab: vfx_StaffShield
+  type: poke, enigma•antigrief•cleanupController
+  filter: int, ewp_antigrief•controller, 1
+  remove: true
+# The area policy is intentional; this is ownership exclusion, not attacker attribution.
+- prefab: Player
+  type: poke, enigma•antigrief•considerEviction
+  bannedGlobalKeys: disableantigrief
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<pid>' != '' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND <int_dead=0> = 0 AND '<par1>' != '' AND 'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>' AND <distance_<pos>_<par3>> <= 200 AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+  poke:
+  - target: <par1>
+    pars: enigma•antigrief•approveEviction, evict, <zdo>, <cid>, <pid>, <par2>
+- prefab: vfx_StaffShield
+  type: poke, enigma•antigrief•approveEviction
+  bannedGlobalKeys: disableantigrief
+  filters:
+  - int, ewp_antigrief•controller, 1
+  - int, ewp_antigrief•phase, 2
+  condition: "('<par1>' = 'evict' OR '<par1>' = 'kick' OR '<par1>' = 'blackscreenFallback') AND '<par2>' != '' AND 'cid•<par3>' != 'cid•' AND 'cid•<par3>' != 'cid•0' AND '<par4>' != '' AND <long_ewp_antigrief•firstCreator=0> != 0 AND 'cid•<par3>' != 'cid•<long_ewp_antigrief•firstCreator>' AND <int_ewp_antigrief•incidentOwner•<par3>=0> != 1 AND 'world•<par5>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<par5>' = 'world•<string_ewp_antigrief•world>' AND <long_ewp_antigrief•incidentUntil=0> > 0 AND <realtime> >= <sublong_<long_ewp_antigrief•incidentUntil=0>_16> AND <realtime> < <long_ewp_antigrief•incidentUntil=0> AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+  poke:
+  - target: <par2>
+    pars: enigma•antigrief•<par1>, <zdo>, <par3>, <par4>, <par5>, <par2>, <long_ewp_antigrief•incidentUntil>
+- prefab: Player
+  type: poke, enigma•antigrief•evict
+  bannedGlobalKeys: disableantigrief
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<pid>' != '' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND 'cid•<cid>' = 'cid•<par2>' AND 'pid•<pid>' = 'pid•<par3>' AND '<zdo>' = '<par5>' AND 'world•<par4>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <par6=0> > 0 AND <realtime> >= <sublong_<par6=0>_16> AND <realtime> < <par6=0> AND <int_dead=0> = 0"
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.AntiHaxors.THEWORLDREJECTSTHISDESTRUCTION></color>"
+    3: int, 0
+    repeat: 16
+    repeatInterval: 0.3
+    overwrite: true
+  poke:
+  - self: true
+    pars: enigma•antigrief•recheckEviction, kick, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>
+    delay: 3
+  - self: true
+    pars: enigma•antigrief•recheckEviction, blackscreenFallback, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>
+    delay: 4
+  log: ENIGMA_KICK|event=scheduled|reason=antigrief|utc=<realtime>|world=<globalkey_enigma•world•id>|name=<pname>|cid=<cid>|pid=<pid>|health=<float_health>|delay=3
+  logFile: player_log
+
+- prefab: Player
+  type: poke, enigma•antigrief•recheckEviction
+  bannedGlobalKeys: disableantigrief
+  condition: "('<par1>' = 'kick' OR '<par1>' = 'blackscreenFallback') AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<pid>' != '' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND 'cid•<cid>' = 'cid•<par3>' AND 'pid•<pid>' = 'pid•<par4>' AND '<zdo>' = '<par6>' AND 'world•<par5>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <par7=0> > 0 AND <realtime> >= <sublong_<par7=0>_16> AND <realtime> < <par7=0>"
+  poke:
+  - target: <par2>
+    pars: enigma•antigrief•approveEviction, <par1>, <par6>, <par3>, <par4>, <par5>
+- prefab: Player
+  type: poke, enigma•antigrief•kick
+  bannedGlobalKeys: disableantigrief
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<pid>' != '' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND 'cid•<cid>' = 'cid•<par2>' AND 'pid•<pid>' = 'pid•<par3>' AND '<zdo>' = '<par5>' AND 'world•<par4>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <par6=0> > 0 AND <realtime> >= <sublong_<par6=0>_16> AND <realtime> < <par6=0>"
+  log: ENIGMA_KICK|event=dispatch-attempt|reason=antigrief|utc=<realtime>|world=<globalkey_enigma•world•id>|name=<pname>|cid=<cid>|pid=<pid>|health=<float_health>|outcome=unverified
+  logFile: player_log
+  commands:
+  - kick <pid>
+- prefab: Player
+  type: poke, enigma•antigrief•blackscreenFallback
+  bannedGlobalKeys: disableantigrief
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<pid>' != '' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND 'cid•<cid>' = 'cid•<par2>' AND 'pid•<pid>' = 'pid•<par3>' AND '<zdo>' = '<par5>' AND 'world•<par4>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <par6=0> > 0 AND <realtime> >= <sublong_<par6=0>_16> AND <realtime> < <par6=0>"
+  bannedFilter: int, ewp_rejectPlayer, 1
+  data: int, ewp_rejectPlayer, 1
+  injectData: true
+# Probe only the real matching creator and only when this receipt is due.
+- prefab: CastleKit_pot03,FireFlies
+  type: poke, enigma•antigrief•resolveReceipt
+  filters:
+  - int, ewp_antigrief•receipt, 1
+  - int, ewp_antigrief•state, 1
+  condition: "<long_ewp_antigrief•creator=0> != 0"
+  poke:
+  - prefab: Player
+    filter: long, playerID, <long_ewp_antigrief•creator>
+    maxDistance: 75
+    maxHeight: 75
+    pars: enigma•antigrief•witnessOwner, <zdo>, <long_ewp_antigrief•creator>, <pos>
+  - self: true
+    pars: enigma•antigrief•settleReceipt
+- prefab: CastleKit_pot03,FireFlies
+  type: poke, enigma•antigrief•resolveReceipt
+  filter: int, ewp_antigrief•receipt, 1
+  condition: "<long_ewp_antigrief•creator=0> = 0"
+  remove: true
+  triggerRules: false
+- prefab: Player
+  type: poke, enigma•antigrief•witnessOwner
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<pid>' != '' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND <int_dead=0> = 0 AND 'cid•<par2>' = 'cid•<cid>' AND <distance_<pos>_<par3>> <= 75"
+  poke:
+  - target: <par1>
+    pars: enigma•antigrief•acceptOwnerWitness, <par2>
+- prefab: CastleKit_pot03,FireFlies
+  type: poke, enigma•antigrief•acceptOwnerWitness
+  filters:
+  - int, ewp_antigrief•receipt, 1
+  - int, ewp_antigrief•state, 1
+  condition: "<long_ewp_antigrief•creator=0> != 0 AND 'cid•<par1>' = 'cid•<long_ewp_antigrief•creator>'"
+  data: int, ewp_antigrief•ownerWitness, 1
+  injectData: true
+- prefab: CastleKit_pot03,FireFlies
+  type: poke, enigma•antigrief•settleReceipt
+  filters:
+  - int, ewp_antigrief•receipt, 1
+  - int, ewp_antigrief•state, 1
+  weight: 1e+30
+  bannedFilter: int, ewp_antigrief•ownerWitness, 1
+  objects:
+  - prefab: vfx_StaffShield
+    filters:
+    - int, ewp_antigrief•controller, 1
+    - int, ewp_antigrief•phase, 2
+    maxDistance: 70
+    maxHeight: 11000
+  data: enigma•antigrief•receiptClaimed
+  injectData: true
+  remove: true
+  removeDelay: 1
+  spawn:
+  - prefab: <string_ewp_antigrief•prefab>
+    data: enigma•antigrief•restoredPiece
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•terminal•commit•476502a20d3d, <par1>
+- prefab: CastleKit_pot03,FireFlies
+  type: poke, enigma•antigrief•settleReceipt
+  filters:
+  - int, ewp_antigrief•receipt, 1
+  - int, ewp_antigrief•state, 1
+  weight: 1e+30
+  bannedFilter: int, ewp_antigrief•ownerWitness, 1
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: vfx_StaffShield
+    filters:
+    - int, ewp_antigrief•controller, 1
+    - int, ewp_antigrief•phase, 2
+    maxDistance: 70
+    maxHeight: 11000
+  - prefab: Player
+    maxDistance: 12
+    maxHeight: 11000
+  data: enigma•antigrief•receiptClaimed
+  injectData: true
+  remove: true
+  removeDelay: 1
+  spawn:
+  - prefab: <string_ewp_antigrief•prefab>
+    data: enigma•antigrief•restoredPiece
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•terminal•commit•476502a20d3d, <par1>
+- prefab: CastleKit_pot03,FireFlies
+  type: poke, enigma•antigrief•settleReceipt
+  filters:
+  - int, ewp_antigrief•receipt, 1
+  - int, ewp_antigrief•state, 1
+  fallback: true
+  remove: true
+- prefab: VikingShip
+  type: create
+  condition: <long_creator> != 0 AND <long_creator> != -123412
+  bannedFilters:
+  - int, isDvergrTradership, 1
+  - int, enigma•boat•reward, 2
+  - haulerShipCheck
+  separate: true
+  poke:
+  - prefab: Player
+    filter: long, playerID, <long_creator>
+    pars: findClosestPlayerVikingShip, <long_creator>
+    limit: 1
+    maxDistance: 20
+    maxHeight: 20
+- prefab: Player
+  type: poke, findClosestPlayerVikingShip *
+  condition: "<owner> != 0 AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<cid>' = 'cid•<par1>'"
+  commands:
+  - s            <enigmaText.AntiHaxors.BuiltAVikingShip>
+- prefab: Karve
+  type: create
+  condition: <long_creator> != 0 AND <long_creator> != -123412
+  bannedFilters:
+  - int, enigma•giftedKarve•pendingCommit, 1
+  - int, enigma•boat•reward, 1
+  - isStartingKarve
+  - whipKarveCheck
+  separate: true
+  poke:
+  - prefab: Player
+    filter: long, playerID, <long_creator>
+    pars: findClosestPlayerKarve, <long_creator>
+    limit: 1
+    maxDistance: 20
+    maxHeight: 20
+- prefab: Player
+  type: poke, findClosestPlayerKarve *
+  condition: "<owner> != 0 AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<cid>' = 'cid•<par1>'"
+  commands:
+  - s            <enigmaText.AntiHaxors.BuiltAKarve>
+- prefab: VikingShip_Ashlands
+  type: create
+  condition: <long_creator> != 0 AND <long_creator> != -123412
+  bannedFilters:
+  - int, isDvergrTradership, 1
+  - int, enigma•boat•reward, 3
+  - drakkarQuestRewardShipCheck
+  separate: true
+  poke:
+  - prefab: Player
+    filter: long, playerID, <long_creator>
+    pars: findClosestPlayerDrakkar, <long_creator>
+    limit: 1
+    maxDistance: 20
+    maxHeight: 20
+- prefab: Player
+  type: poke, findClosestPlayerDrakkar *
+  condition: "<owner> != 0 AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<cid>' = 'cid•<par1>'"
+  commands:
+  - s            <enigmaText.AntiHaxors.BuiltADrakkar>
+- prefab: Raft
+  type: create
+  condition: <long_creator> != 0 AND <long_creator> != -123412
+  bannedFilters:
+  - int, fishmongerFishingRaft, 1
+  separate: true
+  poke:
+  - prefab: Player
+    filter: long, playerID, <long_creator>
+    pars: findClosestPlayerRaft, <long_creator>
+    limit: 1
+    maxDistance: 20
+    maxHeight: 20
+- prefab: Player
+  type: poke, findClosestPlayerRaft *
+  condition: "<owner> != 0 AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<cid>' = 'cid•<par1>'"
+  commands:
+  - s            <enigmaText.AntiHaxors.BuiltARaft>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: state, resetcloth
+  filters:
+  - hash, RightItem, CheatSword
+  - hash, RightItem, SwordCheat
+  filterLimit: 1
+  exec: <save_<cid>immune•cheatSwordObserved_1> <save_<cid>immuneconfirmedactor_1>
+  commands:
+  - s            <enigmaText.AntiHaxors.EquippedACheatSword>
+  - wait 1000; s            <enigmaText.Delayed285.AntiHaxors.AtGotoRoundRoundRound.f25849b1ad>
+  poke:
+  - self: true
+    pars: e6•antiWarning•sword, <zdo>, <cid>, <pid>, <owner>, <globalkey_enigma•world•id=unbound>, <int_RightItem>, <long_ewp_idleWave_life>, sword
+  - self: true
+    parameter: immuneConfirmedActorEvidence 100
+    delay: 0.1
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: state, resetcloth
+  filters:
+  - hash, RightItem, CheatSledge
+  - hash, RightItem, SledgeCheat
+  filterLimit: 1
+  exec: <save_<cid>immune•cheatSledgeObserved_1> <save_<cid>immuneconfirmedactor_1>
+  commands:
+  - s            <enigmaText.AntiHaxors.EquippedACheatSledge>
+  - wait 1000; s            <enigmaText.Delayed285.AntiHaxors.AtGotoRoundRoundRound.f25849b1ad>
+  poke:
+  - self: true
+    pars: e6•antiWarning•sledge, <zdo>, <cid>, <pid>, <owner>, <globalkey_enigma•world•id=unbound>, <int_RightItem>, <long_ewp_idleWave_life>, sledge
+  - self: true
+    parameter: immuneConfirmedActorEvidence 100
+    delay: 0.1
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: state, resetcloth
+  bannedGlobalKeys: enabletrollstav
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬elder 1
+  filter: hash, RightItem, StaffRedTroll
+  exec: <save_<cid>immune•unauthorizedTrolstavObserved_1> <save_<cid>immuneconfirmedactor_1>
+  commands:
+  - s            <enigmaText.AntiHaxors.EquippedATrolstav>
+  - wait 1000; s            <enigmaText.Delayed285.AntiHaxors.AtGotoRoundRoundRound.f25849b1ad>
+  poke:
+  - self: true
+    pars: e6•antiWarning•trolstav, <zdo>, <cid>, <pid>, <owner>, <globalkey_enigma•world•id=unbound>, <int_RightItem>, <long_ewp_idleWave_life>, trolstav
+  - self: true
+    parameter: immuneConfirmedActorEvidence 100
+    delay: 0.1
+- prefab: StaffRedTroll
+  type: create
+  bannedGlobalKeys: enabletrollstav
+  remove: true
+- type: globalkey, enabletrollstav
+  remove: false
+  commands:
+  - wait 1000; s            <enigmaText.Delayed285.AntiHaxors.TrollstavEnabled.671d1cfb29>
+- type: globalkey, enabletrollstav
+  remove: true
+  commands:
+  - wait 1000; s            <enigmaText.Delayed285.AntiHaxors.TrollstavDisabled.86bd3cc02f>
+- name: enigma•antigrief•receipt
+  persistent: true
+  ints:
+  - ewp_antigrief•receipt, 1
+  - ewp_antigrief•state, 1
+  longs:
+  - ewp_antigrief•creator, <long_creator>
+  strings:
+  - ewp_antigrief•prefab, <prefab>
+  bools:
+  - ZNetView.m_persistent, true
+  - ZSyncTransform.m_syncScale, true
+  floats:
+  - ewp_antigrief•support, <float_support>
+  - scaleScalar, 0.001
+- name: enigma•antigrief•firstReceiptRegistered
+  ints:
+  - ewp_antigrief•registered, 1
+- name: enigma•antigrief•controller
+  persistent: true
+  ints:
+  - ewp_antigrief•controller, 1
+  - ewp_antigrief•phase, 1
+  - ewp_antigrief•count, 1
+  longs:
+  - ewp_antigrief•firstCreator, <long_ewp_antigrief•creator>
+  - ewp_antigrief•incidentUntil, <addlong_<realtime>_16>
+  strings:
+  - ewp_antigrief•world, <globalkey_enigma•world•id=unbound>
+  bools:
+  - ZNetView.m_persistent, true
+  - ZSyncTransform.m_syncScale, true
+  floats:
+  - scaleScalar, 0.001
+- name: enigma•antigrief•controllerCommitted
+  ints:
+  - ewp_antigrief•phase, 2
+  - ewp_antigrief•count, 60
+- name: enigma•antigrief•controllerDispatched
+  ints:
+  - ewp_antigrief•dispatched, 1
+- name: enigma•antigrief•receiptClaimed
+  ints:
+  - ewp_antigrief•state, 2
+- name: enigma•antigrief•restoredPiece
+  longs:
+  - creator, <long_ewp_antigrief•creator>
+  floats:
+  - support, <float_ewp_antigrief•support>
+- valueGroup: enigma•antigrief•ingestDelay
+  values:
+  - 0.02
+  - 0.04
+  - 0.06
+  - 0.08
+  - 0.1
+  - 0.12
+  - 0.14
+  - 0.16
+  - 0.18
+  - 0.2
+  - 0.22
+  - 0.24
+  - 0.26
+  - 0.28
+  - 0.3
+  - 0.32
+  - 0.34
+  - 0.36
+  - 0.38
+  - 0.4
+  - 0.42
+  - 0.44
+  - 0.46
+  - 0.48
+  - 0.5
+  - 0.52
+  - 0.54
+  - 0.56
+  - 0.58
+  - 0.6
+  - 0.62
+  - 0.64
+  - 0.66
+  - 0.68
+  - 0.7
+  - 0.72
+  - 0.74
+  - 0.76
+  - 0.78
+  - 0.8
+  - 0.82
+  - 0.84
+  - 0.86
+  - 0.88
+  - 0.9
+  - 0.92
+  - 0.94
+  - 0.96
+  - 0.98
+  - 1
+  - 1.02
+  - 1.04
+  - 1.06
+  - 1.08
+  - 1.1
+  - 1.12
+  - 1.14
+  - 1.16
+  - 1.18
+  - 1.2
+  - 1.22
+  - 1.24
+  - 1.26
+  - 1.28
+  - 1.3
+  - 1.32
+  - 1.34
+  - 1.36
+  - 1.38
+  - 1.4
+  - 1.42
+  - 1.44
+  - 1.46
+  - 1.48
+  - 1.5
+  - 1.52
+  - 1.54
+  - 1.56
+  - 1.58
+  - 1.6
+  - 1.62
+  - 1.64
+  - 1.66
+  - 1.68
+  - 1.7
+  - 1.72
+  - 1.74
+  - 1.76
+  - 1.78
+  - 1.8
+  - 1.82
+  - 1.84
+  - 1.86
+  - 1.88
+  - 1.9
+  - 1.92
+  - 1.94
+  - 1.96
+  - 1.98
+  - 2
+- valueGroup: enigma•antigrief•resolveSupport5
+  values:
+  - 8.5
+  - 8.55
+  - 8.6
+  - 8.65
+  - 8.7
+  - 8.75
+  - 8.8
+  - 8.85
+  - 8.9
+  - 8.95
+  - 9
+  - 9.05
+  - 9.1
+  - 9.15
+  - 9.2
+  - 9.25
+  - 9.3
+  - 9.35
+  - 9.4
+  - 9.45
+- valueGroup: enigma•antigrief•resolveSupport4
+  values:
+  - 9.5
+  - 9.55
+  - 9.6
+  - 9.65
+  - 9.7
+  - 9.75
+  - 9.8
+  - 9.85
+  - 9.9
+  - 9.95
+  - 10
+  - 10.05
+  - 10.1
+  - 10.15
+  - 10.2
+  - 10.25
+  - 10.3
+  - 10.35
+  - 10.4
+  - 10.45
+- valueGroup: enigma•antigrief•resolveSupport3
+  values:
+  - 10.5
+  - 10.55
+  - 10.6
+  - 10.65
+  - 10.7
+  - 10.75
+  - 10.8
+  - 10.85
+  - 10.9
+  - 10.95
+  - 11
+  - 11.05
+  - 11.1
+  - 11.15
+  - 11.2
+  - 11.25
+  - 11.3
+  - 11.35
+  - 11.4
+  - 11.45
+- valueGroup: enigma•antigrief•resolveSupport2
+  values:
+  - 11.5
+  - 11.55
+  - 11.6
+  - 11.65
+  - 11.7
+  - 11.75
+  - 11.8
+  - 11.85
+  - 11.9
+  - 11.95
+  - 12
+  - 12.05
+  - 12.1
+  - 12.15
+  - 12.2
+  - 12.25
+  - 12.3
+  - 12.35
+  - 12.4
+  - 12.45
+- valueGroup: enigma•antigrief•resolveSupport1
+  values:
+  - 12.5
+  - 12.55
+  - 12.6
+  - 12.65
+  - 12.7
+  - 12.75
+  - 12.8
+  - 12.85
+  - 12.9
+  - 12.95
+  - 13
+  - 13.05
+  - 13.1
+  - 13.15
+  - 13.2
+  - 13.25
+  - 13.3
+  - 13.35
+  - 13.4
+  - 13.45
+- prefab: CastleKit_pot03,FireFlies
+  type: poke, enigma•terminal•commit•476502a20d3d
+  filters:
+  - int, ewp_antigrief•receipt, 1
+  - int, ewp_antigrief•state, 1
+  data: enigma•antigrief•receiptClaimed
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•antigrief•cleanupClaimedReceipt
+    delay: 1
+- prefab: CastleKit_pot03,FireFlies
+  type: poke, enigma•antigrief•cleanupClaimedReceipt
+  filters:
+  - int, ewp_antigrief•receipt, 1
+  - int, ewp_antigrief•state, 2
+  remove: true
+- name: enigma•antigrief•pointReceipt
+  persistent: true
+  ints:
+  - ewp_antigrief•receipt, 1
+  - ewp_antigrief•state, 1
+  longs:
+  - ewp_antigrief•creator, <long_creator>
+  strings:
+  - ewp_antigrief•prefab, <prefab>
+  bools:
+  - ZNetView.m_persistent, true
+  floats:
+  - ewp_antigrief•support, <float_support>
+  - scaleScalar, 0.001
+- prefab: Player
+  type: poke, e6•antiWarning•sword
+  condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<par5>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<zdo>' = '<par1>' AND 'cid•<cid>' = 'cid•<par2>' AND 'cid•<long_playerID>' = 'cid•<par2>' AND '<cid>' != '' AND '<cid>' != '0' AND 'pid•<pid>' = 'pid•<par3>' AND '<pid>' != '' AND <owner> != 0 AND 'owner•<owner>' = 'owner•<par4>' AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND 'item•<int_RightItem>' = 'item•<par6>' AND 'life•<long_ewp_idleWave_life>' = 'life•<par7>' AND '<par8>' = 'sword' AND NOT ('<load_e6•antiWarning•<par5>•<par2>•incident>' = '<par6>•<par7>•sword' AND <ticks> >= <addlong_0_<load_e6•antiWarning•<par5>•<par2>•started>> AND <ticks> < <addlong_0_<load_e6•antiWarning•<par5>•<par2>•until>>)"
+  filters:
+  - hash, RightItem, CheatSword
+  - hash, RightItem, SwordCheat
+  filterLimit: 1
+  exec: <save_e6•antiWarning•<par5>•<par2>•incident_<par6>•<par7>•sword> <save_e6•antiWarning•<par5>•<par2>•started_<ticks>> <save_e6•antiWarning•<par5>•<par2>•until_<addlong_<ticks>_125000000>> <save_e6•antiWarning•<par5>•<par2>•wave_<addlong_1_<load_e6•antiWarning•<par5>•<par2>•wave>>>
+  poke:
+  - self: true
+    pars: e6•antiWarning•pulse, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>, <load_e6•antiWarning•<par5>•<par2>•wave>
+    repeat: 40
+    repeatInterval: 0.3
+- prefab: Player
+  type: poke, e6•antiWarning•sledge
+  condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<par5>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<zdo>' = '<par1>' AND 'cid•<cid>' = 'cid•<par2>' AND 'cid•<long_playerID>' = 'cid•<par2>' AND '<cid>' != '' AND '<cid>' != '0' AND 'pid•<pid>' = 'pid•<par3>' AND '<pid>' != '' AND <owner> != 0 AND 'owner•<owner>' = 'owner•<par4>' AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND 'item•<int_RightItem>' = 'item•<par6>' AND 'life•<long_ewp_idleWave_life>' = 'life•<par7>' AND '<par8>' = 'sledge' AND NOT ('<load_e6•antiWarning•<par5>•<par2>•incident>' = '<par6>•<par7>•sledge' AND <ticks> >= <addlong_0_<load_e6•antiWarning•<par5>•<par2>•started>> AND <ticks> < <addlong_0_<load_e6•antiWarning•<par5>•<par2>•until>>)"
+  filters:
+  - hash, RightItem, CheatSledge
+  - hash, RightItem, SledgeCheat
+  filterLimit: 1
+  exec: <save_e6•antiWarning•<par5>•<par2>•incident_<par6>•<par7>•sledge> <save_e6•antiWarning•<par5>•<par2>•started_<ticks>> <save_e6•antiWarning•<par5>•<par2>•until_<addlong_<ticks>_125000000>> <save_e6•antiWarning•<par5>•<par2>•wave_<addlong_1_<load_e6•antiWarning•<par5>•<par2>•wave>>>
+  poke:
+  - self: true
+    pars: e6•antiWarning•pulse, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>, <load_e6•antiWarning•<par5>•<par2>•wave>
+    repeat: 40
+    repeatInterval: 0.3
+- prefab: Player
+  type: poke, e6•antiWarning•trolstav
+  condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<par5>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<zdo>' = '<par1>' AND 'cid•<cid>' = 'cid•<par2>' AND 'cid•<long_playerID>' = 'cid•<par2>' AND '<cid>' != '' AND '<cid>' != '0' AND 'pid•<pid>' = 'pid•<par3>' AND '<pid>' != '' AND <owner> != 0 AND 'owner•<owner>' = 'owner•<par4>' AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND 'item•<int_RightItem>' = 'item•<par6>' AND 'life•<long_ewp_idleWave_life>' = 'life•<par7>' AND '<par8>' = 'trolstav' AND NOT ('<load_e6•antiWarning•<par5>•<par2>•incident>' = '<par6>•<par7>•trolstav' AND <ticks> >= <addlong_0_<load_e6•antiWarning•<par5>•<par2>•started>> AND <ticks> < <addlong_0_<load_e6•antiWarning•<par5>•<par2>•until>>)"
+  filter: hash, RightItem, StaffRedTroll
+  bannedGlobalKeys: enabletrollstav
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬elder 1
+  exec: <save_e6•antiWarning•<par5>•<par2>•incident_<par6>•<par7>•trolstav> <save_e6•antiWarning•<par5>•<par2>•started_<ticks>> <save_e6•antiWarning•<par5>•<par2>•until_<addlong_<ticks>_125000000>> <save_e6•antiWarning•<par5>•<par2>•wave_<addlong_1_<load_e6•antiWarning•<par5>•<par2>•wave>>>
+  poke:
+  - self: true
+    pars: e6•antiWarning•pulse, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>, <load_e6•antiWarning•<par5>•<par2>•wave>
+    repeat: 40
+    repeatInterval: 0.3
+- prefab: Player
+  type: poke, e6•antiWarning•pulse
+  condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<par5>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<zdo>' = '<par1>' AND 'cid•<cid>' = 'cid•<par2>' AND 'cid•<long_playerID>' = 'cid•<par2>' AND '<cid>' != '' AND '<cid>' != '0' AND 'pid•<pid>' = 'pid•<par3>' AND '<pid>' != '' AND <owner> != 0 AND 'owner•<owner>' = 'owner•<par4>' AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND 'item•<int_RightItem>' = 'item•<par6>' AND 'life•<long_ewp_idleWave_life>' = 'life•<par7>' AND (('<par8>' = 'sword' AND '<load_e6•antiWarning•<par5>•<par2>•incident>' = '<par6>•<par7>•sword') OR ('<par8>' = 'sledge' AND '<load_e6•antiWarning•<par5>•<par2>•incident>' = '<par6>•<par7>•sledge') OR ('<par8>' = 'trolstav' AND '<load_e6•antiWarning•<par5>•<par2>•incident>' = '<par6>•<par7>•trolstav')) AND <ticks> >= <addlong_0_<load_e6•antiWarning•<par5>•<par2>•started>> AND <ticks> < <addlong_0_<load_e6•antiWarning•<par5>•<par2>•until>> AND 'wave•<par9>' = 'wave•<load_e6•antiWarning•<par5>•<par2>•wave>'"
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><e6•antiWarning•text•<par8>></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+
+# Protocol tokens stay stable; only their central presentation values are translated.
+- valueGroup: e6•antiWarning•text•sword
+  values:
+  - <enigmaText.Relay.E6AntiwarningSword.NoCheatSword>
+
+# Protocol tokens stay stable; only their central presentation values are translated.
+- valueGroup: e6•antiWarning•text•sledge
+  values:
+  - <enigmaText.Relay.E6AntiwarningSledge.NoCheatSledge>
+
+# Protocol tokens stay stable; only their central presentation values are translated.
+- valueGroup: e6•antiWarning•text•trolstav
+  values:
+  - <enigmaText.Relay.E6AntiwarningTrolstav.NoTrolstav>

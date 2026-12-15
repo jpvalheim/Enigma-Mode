@@ -1,0 +1,160 @@
+# Save teaching receipts on the server so they cannot overwrite a player’s inventory revision.
+# Legacy receipts are still read, so existing graves do not repeat completed lessons.
+- prefab: Player_tombstone
+  types:
+  - change, s_items *
+  - change, items *
+  - destroy
+  condition: <int_ewp_enigma•refugeTeaching•hadContents=<int_enigma•refugeTeaching•hadContents>> = 1 AND <int_ewp_enigma•refugeTeaching•routed=<int_enigma•refugeTeaching•routed>> != 1 AND <long_owner> != 0 AND '<string_items>' != '' AND '<string_items>' != '0' AND <item_*> = 0
+  poke:
+  - prefab: Player
+    maxDistance: 12
+    maxHeight: 12
+    limit: 16
+    filter: long, playerID, <long_owner>
+    pars: enigma•refugeTeaching•looted, <zdo>, <long_owner>
+  - self: true
+    parameter: enigma•destroyData180•refugeLootTeaching•0
+- prefab: Player
+  bannedKeys: <cid>enigma•refugeTeaching•known 1
+  bannedObjects:
+  - prefab: piece_shieldgenerator
+    maxDistance: 36
+    maxHeight: 36
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 1
+    - int, enigma•refuge•decorationsCreated, 1
+    - string, enigma•refuge•state, active
+    - string, enigma•refuge•owner, <pid>
+  type: poke, enigma•refugeTeaching•looted
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND (<owner> != 0 AND <long_playerID> != 0 AND ''cid•<long_playerID>'' = ''cid•<par2>'' AND ''<load_<cid>enigma•refugeTeaching•lastGrave>'' != ''<par1>'' AND <addlong_0_<load_<cid>enigma•refugeTeaching•shown>> < 4) AND <addlong_0_<load_<pid>lesshelp>> = 0'
+  exec: <save_<cid>enigma•refugeTeaching•lastGrave_<par1>> <save_<cid>enigma•refugeTeaching•pending_1>
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 0
+    delay: 0.1
+- prefab: Player
+  bannedKeys: <cid>enigma•refugeTeaching•known 1
+  bannedObjects:
+  - prefab: piece_shieldgenerator
+    maxDistance: 36
+    maxHeight: 36
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 1
+    - int, enigma•refuge•decorationsCreated, 1
+    - string, enigma•refuge•state, active
+    - string, enigma•refuge•owner, <pid>
+  type: poke, enigma•arena•tryQuiet
+  keys: <cid>enigma•refugeTeaching•pending 1
+  condition: ('<cid>' != '') AND ('<cid>' != '0') AND ('cid•<cid>' = 'cid•<long_playerID>') AND ((<long_playerID> != 0) AND ('cid•<long_playerID>' = 'cid•<cid>') AND (<float_health=<float_max_health=<float_Player.m_health=0>>>
+    > 0) AND (<int_dead> = 0) AND (<par1> = <long_ewp_enigma•hud•session>) AND (<par2> = <long_ewp_enigma•hud•quietRevision>) AND (<time> >= <add_<max_<float_ewp_enigma•hud•busyUntil>_<float_ewp_enigma•hud•next>>_<enigma•hud•quietSeconds>>)
+    AND (<addlong_0_<load_<cid>enigma•refugeTeaching•shown>> < 4) AND (<realtime> >= <addlong_0_<load_<cid>enigma•refugeTeaching•nextLesson>>)) AND (<addlong_0_<load_<pid>lesshelp>>
+    = 0)
+  exec: <save_<cid>enigma•refugeTeaching•shown_<addlong_<addlong_0_<load_<cid>enigma•refugeTeaching•shown>>_1>> <save_<cid>enigma•refugeTeaching•pending_0> <save_<cid>enigma•refugeTeaching•nextLesson_<addlong_<realtime>_600>>
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: 'string, Get shelter: /say refuge'
+    3: int, 0
+    overwrite: false
+    target: owner
+- prefab: Player
+  bannedKeys: <cid>enigma•refugeTeaching•known 1
+  bannedObjects:
+  - prefab: piece_shieldgenerator
+    maxDistance: 36
+    maxHeight: 36
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 1
+    - int, enigma•refuge•decorationsCreated, 1
+    - string, enigma•refuge•state, active
+    - string, enigma•refuge•owner, <pid>
+  types:
+  - state, join
+  - poke, enigma•heatmapper•sample
+  keys: <cid>enigma•refugeTeaching•pending 1
+  condition: <addlong_0_<load_<cid>enigma•refugeTeaching•shown>> < 4 AND <realtime> >= <addlong_0_<load_<cid>enigma•refugeTeaching•nextLesson>>
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 0
+    delay: 3
+- prefab: Player_tombstone
+  type: create
+  poke:
+  - self: true
+    parameter: enigma•refugeTeaching•observeContents
+    delay: 3
+- prefab: Player_tombstone
+  types:
+  - poke, enigma•refugeTeaching•observeContents
+  - change, s_items *
+  - change, items *
+  condition: <int_ewp_enigma•refugeTeaching•hadContents=<int_enigma•refugeTeaching•hadContents>> != 1 AND <item_*> > 0
+  data: int, ewp_enigma•refugeTeaching•hadContents, 1
+  injectData: true
+- prefab: Player
+  type: poke, enigma•heatmapper•sample
+  globalKeys: enigma•graveWarden•tombstoneSeen
+  condition: <long_playerID> != 0 AND 'cid•<long_playerID>' = 'cid•<cid>' AND 'cid•<cid>' = 'cid•<par1>'
+  poke:
+  - prefab: Player_tombstone
+    maxDistance: 16
+    maxHeight: 16
+    limit: 4
+    bannedFilter: int, ewp_enigma•refugeTeaching•hadContents, 1
+    parameter: enigma•refugeTeaching•observeContents
+- prefab: Player
+  types:
+  - state, join
+  - poke, enigma•heatmapper•sample
+  - poke, enigma•refuge•placementSuccessTwo
+  - poke, enigma•refuge•placementSuccessOne
+  - poke, enigma•refuge•placementSuccessZero
+  - poke, enigma•refugeTeaching•looted
+  - poke, enigma•arena•tryQuiet
+  - poke, enigma•refugeTeaching147•observeKnown
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<pid>'' != '''' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0'
+  bannedKeys: <cid>enigma•refugeTeaching•known 1
+  objects:
+  - prefab: piece_shieldgenerator
+    maxDistance: 36
+    maxHeight: 36
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 1
+    - int, enigma•refuge•decorationsCreated, 1
+    - string, enigma•refuge•state, active
+    - string, enigma•refuge•owner, <pid>
+  exec: <save_<cid>enigma•refugeTeaching•known_1> <save_<cid>enigma•refugeTeaching•knownWorld_<globalkey_enigma•world•id=unbound>> <save_<cid>enigma•refugeTeaching•pending_0>
+- prefab: Player
+  type: say, refuge reminder
+  condition: '''<trim_<par>>'' = ''refuge reminder'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<pid>'' != '''' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0'
+  poke:
+  - self: true
+    pars: "enigma•hud•enqueue, <color=white><enigmaHudIII.enigma•refugeTeaching•text></color>, 8, 24, 0.3"
+- prefab: Player
+  types:
+  - poke, enigma•refuge•placementSuccessTwo
+  - poke, enigma•refuge•placementSuccessOne
+  - poke, enigma•refuge•placementSuccessZero
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  bannedKeys: <cid>enigma•refugeTeaching•known 1
+  poke:
+  - self: true
+    parameter: enigma•refugeTeaching147•observeKnown
+    delay: 0.2
+  - self: true
+    parameter: enigma•refugeTeaching147•observeKnown
+    delay: 1.0
+- prefab: Player_tombstone
+  type: poke, enigma•destroyData180•refugeLootTeaching•0
+  data: int, ewp_enigma•refugeTeaching•routed, 1
+  injectData: true
+  triggerRules: false

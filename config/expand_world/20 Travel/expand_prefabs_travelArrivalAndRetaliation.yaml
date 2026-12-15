@@ -1,0 +1,274 @@
+
+# Shared travel recognition and delayed retaliation.
+# Integration contracts:
+# Player poke enigma•travel•arrived CONTEXT
+# Player poke enigma•retaliation•arm FAMILY
+
+# Arrival producers call this after their existing arrival observation. Deliver at
+# the original total 1.5s delay, then recheck the current actor/world and consume the
+# generation before sending. A delayed clientRpc cannot recheck those conditions.
+# This is optional feedback, not teleport or arrival-success authority.
+- prefab: Player
+  condition: >-
+    'cid•<cid>' != 'cid•' AND 'cid•<cid>' != 'cid•0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•'
+  type: poke, enigma•travel•arrived
+  bannedGlobalKeys: enigma•travelReaction•disabled
+  exec: <save_<cid>enigma•travel•generation_<addlong_<load_<cid>enigma•travel•generation=0>_1>> <save_<cid>enigma•travel•context_<rest_1>> <save_<cid>enigma•travel429•owed•<globalkey_enigma•world•id=unbound>_<load_<cid>enigma•travel•generation>> <save_<cid>enigma•travel429•until•<globalkey_enigma•world•id=unbound>_<addlong_<realtime>_30>>
+  poke:
+  - self: true
+    parameter: enigma•travel•deliver <load_<cid>enigma•travel•generation> <zdo> <cid> <globalkey_enigma•world•id=unbound> <owner>
+    delay: 1.5
+# The presence receipt is created by remote join/respawn, not local/SP create.
+# Preserve that remote check; the native local-player identity admits SP/host cues.
+# This adds no watcher or new delay, and keeps captured body/peer/world checks below.
+- prefab: Player
+  type: poke, enigma•travel•deliver
+  condition: >-
+    '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND ('actor•<load_<cid>enigma•online•actor>' = 'actor•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND 'actor•<par2>' = 'actor•<zdo>' AND 'cid•<par3>' = 'cid•<cid>' AND 'world•<par4>' != 'world•' AND 'world•<par4>' != 'world•unbound' AND 'world•<par4>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'peer•<par5>' = 'peer•<owner>' AND 'generation•<par1>' != 'generation•' AND 'generation•<par1>' != 'generation•<load_<cid>enigma•travel361•delivered>' AND 'generation•<par1>' = 'generation•<load_<cid>enigma•travel429•owed•<globalkey_enigma•world•id=unbound>>' AND <load_<cid>enigma•travel429•until•<globalkey_enigma•world•id=unbound>=0> >= <realtime>
+  keys: <cid>enigma•travel•generation <par1>
+  exec: <save_<cid>enigma•travel361•delivered_<par1>> <clear_<cid>enigma•travel429•owed•<globalkey_enigma•world•id=unbound>> <clear_<cid>enigma•travel429•until•<globalkey_enigma•world•id=unbound>>
+  bannedGlobalKeys: enigma•travelReaction•disabled
+  poke:
+  - self: true
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_1.5_<y>>, private, <load_<cid>enigma•travel•context>'
+- prefab: Player
+  types:
+  - state, join
+  - state, respawn
+  - create
+  bannedGlobalKeys: enigma•travelReaction•disabled
+  condition: ('event•<par0=none>' = 'event•join' OR 'event•<par0=none>' = 'event•respawn' OR ('<pid>' = 'Server' AND 'id•<pchar>' = 'id•<cid>' AND <owner> != 0))
+    AND ('cid•<cid>' != 'cid•' AND 'cid•<cid>' != 'cid•0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound'
+    AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND 'token•<load_<cid>enigma•travel429•owed•<globalkey_enigma•world•id=unbound>>' != 'token•' AND
+    'token•<load_<cid>enigma•travel429•owed•<globalkey_enigma•world•id=unbound>>' = 'token•<load_<cid>enigma•travel•generation>' AND <load_<cid>enigma•travel429•until•<globalkey_enigma•world•id=unbound>=0>
+    >= <realtime>)
+  poke:
+  - self: true
+    pars: enigma•travel429•recover, <cid>, <globalkey_enigma•world•id=unbound>
+    delay: 1.5
+    repeat: 1
+    repeatInterval: 4
+- prefab: Player
+  type: poke, enigma•travel429•recover
+  bannedGlobalKeys: enigma•travelReaction•disabled
+  condition: >-
+    'cid•<cid>' != 'cid•' AND 'cid•<cid>' != 'cid•0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<par1>' = 'cid•<cid>' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND 'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead=0> = 0 AND 'token•<load_<cid>enigma•travel429•owed•<globalkey_enigma•world•id=unbound>>' != 'token•'
+    AND 'token•<load_<cid>enigma•travel429•owed•<globalkey_enigma•world•id=unbound>>' = 'token•<load_<cid>enigma•travel•generation>' AND <load_<cid>enigma•travel429•until•<globalkey_enigma•world•id=unbound>=0> >= <realtime>
+  poke:
+  - self: true
+    parameter: enigma•travel•deliver <load_<cid>enigma•travel•generation> <zdo> <cid> <globalkey_enigma•world•id=unbound> <owner>
+- prefab: Player
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'"
+  type: poke, enigma•retaliation•arm greydwarf
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•retaliation•disabled
+  chance: 0.333333
+  exec: <save_<cid>enigma•reaction•pending•any_1> <save_<cid>enigma•retaliation•greydwarf_1> <save_<cid>enigma•retaliation•greydwarfHistory_<add_<load_<cid>enigma•retaliation•greydwarfHistory>_1>>
+- prefab: Player
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'"
+  type: poke, enigma•retaliation•arm fuling
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•retaliation•disabled
+  chance: 0.333333
+  exec: <save_<cid>enigma•reaction•pending•any_1> <save_<cid>enigma•retaliation•fuling_1> <save_<cid>enigma•retaliation•fulingHistory_<add_<load_<cid>enigma•retaliation•fulingHistory>_1>>
+- prefab: Player
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'"
+  type: poke, enigma•retaliation•arm charred
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•retaliation•disabled
+  chance: 0.333333
+  exec: <save_<cid>enigma•reaction•pending•any_1> <save_<cid>enigma•retaliation•charred_1> <save_<cid>enigma•retaliation•charredHistory_<add_<load_<cid>enigma•retaliation•charredHistory>_1>>
+- prefab: Player
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'"
+  type: state, resetcloth
+  keys: <cid>enigma•retaliation•greydwarf 1
+  bannedKeys: <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•retaliation•disabled
+  chance: 0.02
+  minDistance: 500
+  maxDistance: 15000
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: NpcTalk,bed,piece_bed02,ashwood_bed
+    maxDistance: 35
+    maxHeight: 50
+  exec: <save_<cid>enigma•reaction•cooldown_<realtime_yyyyMMddHH>> <clear_<cid>enigma•retaliation•greydwarf>
+  poke:
+  - self: true
+    parameter: enigma•retaliation•warn greydwarf
+- prefab: Player
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'"
+  type: state, resetcloth
+  keys: <cid>enigma•retaliation•fuling 1
+  bannedKeys: <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•retaliation•disabled
+  chance: 0.02
+  minDistance: 500
+  maxDistance: 15000
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: NpcTalk,bed,piece_bed02,ashwood_bed
+    maxDistance: 35
+    maxHeight: 50
+  exec: <save_<cid>enigma•reaction•cooldown_<realtime_yyyyMMddHH>> <clear_<cid>enigma•retaliation•fuling>
+  poke:
+  - self: true
+    parameter: enigma•retaliation•warn fuling
+- prefab: Player
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'"
+  type: state, resetcloth
+  keys: <cid>enigma•retaliation•charred 1
+  bannedKeys: <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•retaliation•disabled
+  chance: 0.02
+  minDistance: 500
+  maxDistance: 15000
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: NpcTalk,bed,piece_bed02,ashwood_bed
+    maxDistance: 35
+    maxHeight: 50
+  exec: <save_<cid>enigma•reaction•cooldown_<realtime_yyyyMMddHH>> <clear_<cid>enigma•retaliation•charred>
+  poke:
+  - self: true
+    parameter: enigma•retaliation•warn charred
+- prefab: Player
+  type: poke, enigma•retaliation•warn greydwarf
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.EnigmaChunk5TravelAndReactivity.ForestHuntersFollowedYourTrailTheyArrive>
+  poke:
+  - self: true
+    parameter: enigma•retaliation•spawn greydwarf <zdo> <cid> <owner> <globalkey_enigma•world•id=unbound>
+    delay: 6
+- prefab: Player
+  type: poke, enigma•retaliation•warn fuling
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.EnigmaChunk5TravelAndReactivity.TheCampFollowedYourTrailTheyArrive>
+  poke:
+  - self: true
+    parameter: enigma•retaliation•spawn fuling <zdo> <cid> <owner> <globalkey_enigma•world•id=unbound>
+    delay: 6
+- prefab: Player
+  type: poke, enigma•retaliation•warn charred
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.EnigmaChunk5TravelAndReactivity.TheFortressAnswersYourTrespassIn6>
+  poke:
+  - self: true
+    parameter: enigma•retaliation•spawn charred <zdo> <cid> <owner> <globalkey_enigma•world•id=unbound>
+    delay: 6
+- prefab: Player
+  type: poke, enigma•retaliation•spawn greydwarf
+  # Optional retaliation: recheck the original safe-site gate after the warning.
+  # There is no payment/reward obligation and no retry or new arming producer.
+  condition: >-
+    '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND ('actor•<load_<cid>enigma•online•actor>' = 'actor•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND 'actor•<par2>' = 'actor•<zdo>' AND 'cid•<par3>' = 'cid•<cid>' AND 'peer•<par4>' = 'peer•<owner>' AND 'world•<par5>' != 'world•' AND 'world•<par5>' != 'world•unbound' AND 'world•<par5>' = 'world•<globalkey_enigma•world•id=unbound>'
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•retaliation•disabled
+  minDistance: 500
+  maxDistance: 15000
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: NpcTalk,bed,piece_bed02,ashwood_bed
+    maxDistance: 35
+    maxHeight: 50
+  spawn:
+  - prefab: <enigma•retaliation•greydwarf•group>
+    pos: 24,8,0
+    snap: true
+    data: enigma•retaliation•actor
+  - prefab: <enigma•retaliation•greydwarf•group>
+    pos: 26,-7,0
+    snap: true
+    data: enigma•retaliation•actor
+- prefab: Player
+  type: poke, enigma•retaliation•spawn fuling
+  # Optional retaliation: recheck the original safe-site gate after the warning.
+  # There is no payment/reward obligation and no retry or new arming producer.
+  condition: >-
+    '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND ('actor•<load_<cid>enigma•online•actor>' = 'actor•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND 'actor•<par2>' = 'actor•<zdo>' AND 'cid•<par3>' = 'cid•<cid>' AND 'peer•<par4>' = 'peer•<owner>' AND 'world•<par5>' != 'world•' AND 'world•<par5>' != 'world•unbound' AND 'world•<par5>' = 'world•<globalkey_enigma•world•id=unbound>'
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•retaliation•disabled
+  minDistance: 500
+  maxDistance: 15000
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: NpcTalk,bed,piece_bed02,ashwood_bed
+    maxDistance: 35
+    maxHeight: 50
+  spawn:
+  - prefab: <enigma•retaliation•fuling•group>
+    pos: 28,10,0
+    snap: true
+    data: enigma•retaliation•actor
+  - prefab: <enigma•retaliation•fuling•group>
+    pos: 30,-9,0
+    snap: true
+    data: enigma•retaliation•actor
+  - prefab: <enigma•retaliation•fuling•group>
+    pos: 32,1,0
+    snap: true
+    data: enigma•retaliation•actor
+- prefab: Player
+  type: poke, enigma•retaliation•spawn charred
+  # Optional retaliation: recheck the original safe-site gate after the warning.
+  # There is no payment/reward obligation and no retry or new arming producer.
+  condition: >-
+    '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND ('actor•<load_<cid>enigma•online•actor>' = 'actor•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND 'actor•<par2>' = 'actor•<zdo>' AND 'cid•<par3>' = 'cid•<cid>' AND 'peer•<par4>' = 'peer•<owner>' AND 'world•<par5>' != 'world•' AND 'world•<par5>' != 'world•unbound' AND 'world•<par5>' = 'world•<globalkey_enigma•world•id=unbound>'
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•retaliation•disabled
+  minDistance: 500
+  maxDistance: 15000
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: NpcTalk,bed,piece_bed02,ashwood_bed
+    maxDistance: 35
+    maxHeight: 50
+  spawn:
+  - prefab: <enigma•retaliation•charred•group>
+    pos: 30,10,0
+    snap: true
+    data: enigma•retaliation•actor
+  - prefab: <enigma•retaliation•charred•group>
+    pos: 32,-10,0
+    snap: true
+    data: enigma•retaliation•actor
+  - prefab: <enigma•retaliation•charred•group>
+    pos: 34,0,0
+    snap: true
+    data: enigma•retaliation•actor
+# Player wording for these keys lives in data_enigma_player_text.yaml.
+- name: enigma•retaliation•actor
+  ints:
+  - enigma•retaliation•actor, 1
+  - thisBlocksEmpowerSystem, 1
+
+- valueGroup: enigma•retaliation•greydwarf•group
+  values:
+  - Greydwarf
+  - Greydwarf_Elite
+  - Greydwarf_Shaman
+
+- valueGroup: enigma•retaliation•fuling•group
+  values:
+  - Goblin
+  - GoblinArcher
+  - GoblinShaman
+
+- valueGroup: enigma•retaliation•charred•group
+  values:
+  - Charred_Melee
+  - Charred_Archer
+  - Charred_Mage

@@ -1,0 +1,49 @@
+
+# Drowning notifier router
+- prefab: fx_drown
+  type: create
+  chance: 0.35
+  condition: ('stamp•<load_notifierdrownmessage3blocked30minutes<biome>>' != 'stamp•<load_enigma•notifierStage•epoch=1>') OR ('stamp•<load_notifierdrownmessage3blocked30minutesPocket>'
+    != 'stamp•<load_enigma•notifierStage•epoch=1>')
+  poke:
+  - self: true
+    parameter: checkDrowningNotifier
+
+- prefab: fx_drown
+  type: poke, checkDrowningNotifierScopedXXVIII
+  condition: '''stamp•<load_notifierdrownmessage2blocked30minutes<par1>>'' != ''stamp•<load_enigma•notifierStage•epoch=1>'''
+  exec: <save_notifierdrownmessage2blocked30minutes<par1>_<load_enigma•notifierStage•epoch=1>>
+  poke:
+  - self: true
+    pars: enigma•story345•drowning
+
+- prefab: fx_drown
+  type: poke, checkDrowningNotifierScopedXXVIII
+  chance: 0.5
+  condition: '''stamp•<load_notifierdrownmessage2blocked30minutes<par1>>'' = ''stamp•<load_enigma•notifierStage•epoch=1>'' AND ''stamp•<load_notifierdrownmessage3blocked30minutes<par1>>''
+    != ''stamp•<load_enigma•notifierStage•epoch=1>'''
+  exec: <save_notifierdrownmessage3blocked30minutes<par1>_<load_enigma•notifierStage•epoch=1>>
+  poke:
+  - self: true
+    pars: enigma•story345•drowning
+
+
+# Pocket activity has independent stage keys; classify only admitted notifier callbacks.
+- prefab: fx_drown
+  type: poke, checkDrowningNotifier
+  objects:
+  - prefab: LocationProxy,Skull1
+    filter: int, pocket•anchor, 1
+    maxDistance: 205
+    maxHeight: 200
+  objectsLimit: 1
+  poke:
+  - self: true
+    pars: checkDrowningNotifierScopedXXVIII, Pocket
+  separate: true
+- prefab: fx_drown
+  type: poke, checkDrowningNotifier
+  poke:
+  - self: true
+    pars: checkDrowningNotifierScopedXXVIII, <biome>
+  fallback: true

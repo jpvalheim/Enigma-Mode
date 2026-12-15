@@ -1,0 +1,155 @@
+# Each natural Charred chest in one of the four Charred Fortress variants receives
+# 1–10 Ember Charges and two independent finished key rolls. Ashlands has one-third the chance of any key.
+# Keys do not stack: 4x3 capacity preserves the native 4x2 loot plus three bonus slots.
+# EWD initializes fresh fortress grids before Awake. Existing grids are staged only;
+# their next normal chest regeneration creates a new ZDO with the staged grid.
+# Never force-regenerate a chest, replace its inventory, or write while it is in use.
+# Paid is claimed before the synchronous additive inventory write. Ordinary opens,
+# repairs, reloads and title refreshes keep it; only native default-items 0→1
+# admits a new population. The staging-origin guard rejects that same transition
+# on a legacy instance whose live grid is still two rows. Shared ID rearm never
+# clears this receipt. A full player-filled chest waits for a close/recovery with room.
+# Native Upgrade World refill clones the chest without default-items/items; that
+# next native Awake rearms this receipt. Save-load remaps IDs without emitting
+# that native default-items transition; copied display data does not emit it either.
+# No new poll/timer chain: one finite self-poke per admitted create/resume/close;
+# existing minute recovery supplies missed load/ownership wakes. Paid wakes stop early.
+# Existing small-grid chests retain every item and first gain this bonus on their
+# next normal regeneration/refill. Ordinary unload/reload is not a create event.
+- prefab: TreasureChest_charredfortress
+  locations: CharredFortress,CharredFortress:Plains,CharredFortress:Mountains,OceanCharredFortress
+  locationDistance: 60
+  maxY: 4000
+  bannedFilters:
+  - int, ewp_mork20•cache, 1
+  - bool, Container.m_autoDestroyEmpty, true
+  - int, isSlayerChest, 1
+  - float, WearNTear.m_health, 1200
+  - int, enigma•empoweredChest•owned, 1
+  - int, enigma•serpentReward•rolling, 1
+  - int, enigma•serpentReward•delivered, 1
+  - int, tfAFK•fixture, 1
+  condition: <long_creator> = 0 AND <int_Container.m_height> < 3
+  data: enigma•fortChest27•legacyGrid
+  injectData: true
+  types:
+  - create
+  - poke, enigma•wildTreasure•resume
+- prefab: TreasureChest_charredfortress
+  type: create
+  locations: CharredFortress,CharredFortress:Plains,CharredFortress:Mountains,OceanCharredFortress
+  locationDistance: 60
+  maxY: 4000
+  bannedFilters:
+  - int, ewp_mork20•cache, 1
+  - bool, Container.m_autoDestroyEmpty, true
+  - int, isSlayerChest, 1
+  - float, WearNTear.m_health, 1200
+  - int, enigma•empoweredChest•owned, 1
+  - int, enigma•serpentReward•rolling, 1
+  - int, enigma•serpentReward•delivered, 1
+  - int, tfAFK•fixture, 1
+  condition: <long_creator> = 0 AND <int_Container.m_height> >= 3 AND <int_enigma•treasure133•refreshPending> != 1
+  data: int, enigma•fortChest27•gridReady, 1
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•fortChest27•populate
+    delay: 0.02
+- prefab: TreasureChest_charredfortress
+  type: change, addedDefaultItems 1 0
+  locations: CharredFortress,CharredFortress:Plains,CharredFortress:Mountains,OceanCharredFortress
+  locationDistance: 60
+  maxY: 4000
+  bannedFilters:
+  - int, ewp_mork20•cache, 1
+  - bool, Container.m_autoDestroyEmpty, true
+  - int, isSlayerChest, 1
+  - float, WearNTear.m_health, 1200
+  - int, enigma•empoweredChest•owned, 1
+  - int, enigma•serpentReward•rolling, 1
+  - int, enigma•serpentReward•delivered, 1
+  - int, tfAFK•fixture, 1
+  condition: <long_creator> = 0 AND <int_Container.m_height> >= 3 AND <int_enigma•treasure133•refreshPending> != 1 AND '<string_enigma•fortChest27•stagedAt>'
+    != '<zdo>'
+  data: enigma•fortChest27•population
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•fortChest27•populate
+    delay: 0.01
+- prefab: TreasureChest_charredfortress
+  locations: CharredFortress,CharredFortress:Plains,CharredFortress:Mountains,OceanCharredFortress
+  locationDistance: 60
+  maxY: 4000
+  bannedFilters:
+  - int, ewp_mork20•cache, 1
+  - bool, Container.m_autoDestroyEmpty, true
+  - int, isSlayerChest, 1
+  - float, WearNTear.m_health, 1200
+  - int, enigma•empoweredChest•owned, 1
+  - int, enigma•serpentReward•rolling, 1
+  - int, enigma•serpentReward•delivered, 1
+  - int, tfAFK•fixture, 1
+  - int, enigma•fortChest27•paid, 1
+  - int, InUse, 1
+  condition: <long_creator> = 0
+  filters:
+  - int, enigma•fortChest27•gridReady, 1
+  poke:
+  - self: true
+    pars: enigma•fortChest27•populate
+    delay: 0.01
+  types:
+  - poke, enigma•wildTreasure•resume
+  - change, InUse 0
+- prefab: TreasureChest_charredfortress
+  type: poke, enigma•fortChest27•populate
+  locations: CharredFortress,CharredFortress:Plains,CharredFortress:Mountains,OceanCharredFortress
+  locationDistance: 60
+  maxY: 4000
+  bannedFilters:
+  - int, ewp_mork20•cache, 1
+  - bool, Container.m_autoDestroyEmpty, true
+  - int, isSlayerChest, 1
+  - float, WearNTear.m_health, 1200
+  - int, enigma•empoweredChest•owned, 1
+  - int, enigma•serpentReward•rolling, 1
+  - int, enigma•serpentReward•delivered, 1
+  - int, tfAFK•fixture, 1
+  - int, enigma•fortChest27•paid, 1
+  - int, InUse, 1
+  condition: <long_creator> = 0 AND <int_Container.m_height> >= 3
+  filters:
+  - int, enigma•fortChest27•gridReady, 1
+  - int, addedDefaultItems, 1
+  - enigma•fortChest27•roomForBonus
+  data: int, enigma•fortChest27•paid, 1
+  injectData: true
+  addItems: enigma•fortChest27•bonus
+  bannedBiomes: AshLands
+- prefab: TreasureChest_charredfortress
+  type: poke, enigma•fortChest27•populate
+  locations: CharredFortress,CharredFortress:Plains,CharredFortress:Mountains,OceanCharredFortress
+  locationDistance: 60
+  maxY: 4000
+  bannedFilters:
+  - int, ewp_mork20•cache, 1
+  - bool, Container.m_autoDestroyEmpty, true
+  - int, isSlayerChest, 1
+  - float, WearNTear.m_health, 1200
+  - int, enigma•empoweredChest•owned, 1
+  - int, enigma•serpentReward•rolling, 1
+  - int, enigma•serpentReward•delivered, 1
+  - int, tfAFK•fixture, 1
+  - int, enigma•fortChest27•paid, 1
+  - int, InUse, 1
+  condition: <long_creator> = 0 AND <int_Container.m_height> >= 3
+  filters:
+  - int, enigma•fortChest27•gridReady, 1
+  - int, addedDefaultItems, 1
+  - enigma•fortChest27•roomForBonus
+  data: int, enigma•fortChest27•paid, 1
+  injectData: true
+  addItems: enigma•fortChest27•bonusAshLands3735
+  biomes: AshLands

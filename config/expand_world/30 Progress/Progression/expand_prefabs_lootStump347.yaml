@@ -1,0 +1,138 @@
+
+# 347: 5% natural Beech stump pilot, nearest authenticated living return visitor within 8 m, visits >= 2. Physical shared find at stump; proximity is not proof of who chopped it. Source reuses whole-claim exclusion, native/base/nimble output stays unchanged. No timer loop, durable swing history, client write, or item-birth observer. Two-second nonpersistent helper lifetime; empty/missed visits end quietly.
+- prefab: Beech_Stub
+  type: poke, loot347•stumpStart
+  biomes: Meadows
+  maxY: 3999.999
+  bannedLocations: StartTemple:Red,StartTemple:Main,StartTemple
+  bannedLocationDistance: 120
+  locationDistance: 120
+  condition: '''source•<par1>'' = ''source•<zdo>'' AND (<int_enigma•resources•noBonus> != 1 AND <int_tfAFK•fixture> != 1 AND <int_ewp_hr180•paid> != 1 AND <int_enigma•nonKillDeparture>
+    != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1 AND <long_creator> = 0) AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound''
+    AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'''
+  objects:
+  - prefab: Player
+    maxDistance: 8
+    maxHeight: 5
+  spawn:
+  - prefab: Flies
+    data: loot347•stumpHelper
+    chance: 0.05
+    triggerRules: true
+- name: loot347•stumpHelper
+  persistent: false
+  ints:
+  - enigma•loot347•stump•helper, 1
+  - enigma•loot347•stump•phase, 0
+  strings:
+  - enigma•loot347•stump•world, <globalkey_enigma•world•id=unbound>
+  - enigma•loot347•stump•source, <zdo>
+- prefab: Flies
+  filter: int, enigma•loot347•stump•helper, 1
+  type: create
+  poke:
+  - prefab: Player
+    maxDistance: 8
+    maxHeight: 5
+    pars: loot347•stumpCandidate, <zdo>, <string_enigma•loot347•stump•source>, <string_enigma•loot347•stump•world>, <x>, <z>
+  - self: true
+    parameter: loot347•stumpDraw
+  remove: true
+  removeDelay: 2
+  triggerRules: false
+- prefab: Player
+  type: poke, loot347•stumpCandidate
+  biomes: Meadows
+  maxY: 3999.999
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound' AND 'str•<par3>' = 'str•<globalkey_enigma•world•id=unbound>' AND <int_dead> = 0 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 2 AND 'str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>' = 'str•<zdo>'"
+  objects:
+  - prefab: Flies
+    filters:
+    - int, enigma•loot347•stump•helper, 1
+    - int, enigma•loot347•stump•phase, 0
+    - string, enigma•loot347•stump•world, <par3>
+    - string, enigma•loot347•stump•source, <par2>
+    maxDistance: 8
+    maxHeight: 5
+  objectsLimit: 1;1
+  poke:
+  - target: <par1>
+    pars: loot347•stumpOffer, <zdo>, <cid>, <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>>, <add_<pow_<sub_<x>_<par4>>_2>_<pow_<sub_<z>_<par5>>_2>>,
+      <par2>, <par3>
+- prefab: Flies
+  filter: int, enigma•loot347•stump•helper, 1
+  type: poke, loot347•stumpOffer
+  condition: <int_enigma•loot347•stump•phase> = 0 AND 'world•<par6>' = 'world•<string_enigma•loot347•stump•world>' AND 'world•<par6>' = 'world•<globalkey_enigma•world•id=unbound>' AND
+    'source•<par5>' = 'source•<string_enigma•loot347•stump•source>' AND <par3> >= 2 AND <par4> >= 0 AND (<int_enigma•loot347•stump•selected> = 0 OR <par4> < <float_enigma•loot347•stump•distance>)
+  objects:
+  - prefab: Player
+    filters:
+    - long, playerID, <par2>
+    maxDistance: 8
+    maxHeight: 5
+  objectsLimit: 1;1
+  data: loot347•stumpCandidate
+  injectData: true
+- name: loot347•stumpCandidate
+  ints:
+  - enigma•loot347•stump•selected, 1
+  - enigma•loot347•stump•visits, <par3>
+  strings:
+  - enigma•loot347•stump•actor, <par1>
+  - enigma•loot347•stump•cid, <par2>
+  floats:
+  - enigma•loot347•stump•distance, <par4>
+- prefab: Flies
+  filter: int, enigma•loot347•stump•helper, 1
+  type: poke, loot347•stumpDraw
+  condition: <int_enigma•loot347•stump•phase> = 0 AND <int_enigma•loot347•stump•selected> = 1 AND 'world•<string_enigma•loot347•stump•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND <int_enigma•loot347•stump•visits> >= 2 AND <int_enigma•loot347•stump•visits> <= 5
+  data: int, enigma•loot347•stump•phase, 1
+  injectData: true
+  spawn:
+  - prefab: FineWood
+    data: hr180•stack•5
+    pos: 0,0,0.4
+    triggerRules: false
+    weight: 1
+  - prefab: BirchSeeds
+    data: hr180•stack•2
+    pos: 0,0,0.4
+    triggerRules: false
+    weight: 1
+- prefab: Flies
+  filter: int, enigma•loot347•stump•helper, 1
+  type: poke, loot347•stumpDraw
+  condition: <int_enigma•loot347•stump•phase> = 0 AND <int_enigma•loot347•stump•selected> = 1 AND 'world•<string_enigma•loot347•stump•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND <int_enigma•loot347•stump•visits> >= 6 AND <int_enigma•loot347•stump•visits> <= 9
+  data: int, enigma•loot347•stump•phase, 1
+  injectData: true
+  spawn:
+  - prefab: Crystal
+    data: hr180•stack•5
+    pos: 0,0,0.4
+    triggerRules: false
+    weight: 1
+  - prefab: Tar
+    data: hr180•stack•5
+    pos: 0,0,0.4
+    triggerRules: false
+    weight: 1
+- prefab: Flies
+  filter: int, enigma•loot347•stump•helper, 1
+  type: poke, loot347•stumpDraw
+  condition: <int_enigma•loot347•stump•phase> = 0 AND <int_enigma•loot347•stump•selected> = 1 AND 'world•<string_enigma•loot347•stump•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND <int_enigma•loot347•stump•visits> >= 10
+  data: int, enigma•loot347•stump•phase, 1
+  injectData: true
+  spawn:
+  - prefab: BlackMarble
+    data: hr180•stack•10
+    pos: 0,0,0.4
+    triggerRules: false
+    weight: 1
+  - prefab: Grausten
+    data: hr180•stack•10
+    pos: 0,0,0.4
+    triggerRules: false
+    weight: 1

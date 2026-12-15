@@ -1,0 +1,256 @@
+# 347: Every new readiness setter uses one UTC deadline. No unguarded console wait.
+# Already executed legacy console waits cannot be cancelled by YAML hot reload; restart test surface.
+- prefab: LocationProxy
+  type: create
+  locations: StartTemple:Red,StartTemple:Main,StartTemple
+  locationDistance: 8
+  bannedGlobalKeys: enigmaran
+  weight: 1e+30
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 100
+    maxHeight: 300
+    parameter: enigma•newWorld•checkActivation
+    delay: 0.2
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: create
+  weight: 1e+30
+  bannedGlobalKeys: enigmaran
+  exec: <save_mostrecentplayer▬_<pname>> <save_<cid>▬playerid_▬<pid>> <save_<cid>▬Beard▬_<hash_BeardItem>> <save_<cid>▬Cape▬_<hash_ShoulderItem>> <save_<cid>▬Chest▬_<hash_ChestItem>> <save_<cid>▬Helmet▬_<hash_HelmetItem>> <save_<cid>▬Left▬_<hash_LeftItem>> <save_<cid>▬Legs▬_<hash_LegItem>> <save_<cid>▬Right▬_<hash_RightItem>> <save_<cid>▬Utility▬_<hash_UtilityItem>>
+  poke:
+  - self: true
+    parameter: enigma•newWorld•checkActivation
+    delay: 1.5
+  - self: true
+    parameter: enigma•newWorld•checkActivation
+    delay: 4.5
+  - self: true
+    parameter: enigma•newWorld•checkActivation
+    delay: 9
+  - self: true
+    parameter: enigma•newWorld•checkActivation
+    delay: 18
+  - self: true
+    parameter: enigma•newWorld•checkActivation
+    delay: 28
+  - self: true
+    parameter: enigma•newWorld•checkActivation
+    delay: 45
+  - self: true
+    parameter: enigma•newWorld•checkActivation
+    delay: 58
+  - self: true
+    parameter: enigma•newWorld•unsupportedNotice
+    delay: 60
+- prefab: Player
+  type: poke, enigma•newWorld•checkActivation
+  bannedGlobalKeys: enigmaran
+  locationDistance: 100
+  locations: StartTemple:Red,StartTemple:Main,StartTemple
+  maxY: 600
+  commands:
+  - setkey enigma•welcomeRifts•unlockAt <globalkey_enigma•welcomeRifts•unlockAt=<addlong_<realtime>_60>>
+  - setkey enigma•pilgrimage188•coverage
+  - setkey yearspassed 1
+  - removekey triggerdayandyear
+  - removekey enigma•settings•repair
+  poke:
+  - self: true
+    parameter: enigma•modifiers•initialize
+  - self: true
+    parameter: announceBuilderRank
+    delay: 2
+  - self: true
+    parameter: enigma•startTemple•bootstrapHandoff
+    delay: 0.5
+  - self: true
+    parameter: enigma•welcomeRifts•checkUnlock
+    delay: 60.5
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: create
+  weight: 1e+30
+  globalKeys: enigmaran
+  bannedGlobalKeys: blockplayersjoining
+  exec: <save_mostrecentplayer▬_<pname>> <save_<cid>▬playerid_▬<pid>> <save_<cid>▬spawnedat_goto <round_<x>> <round_<z>>> <save_<cid>▬Beard▬_<hash_BeardItem>> <save_<cid>▬Cape▬_<hash_ShoulderItem>> <save_<cid>▬Chest▬_<hash_ChestItem>> <save_<cid>▬Helmet▬_<hash_HelmetItem>> <save_<cid>▬Left▬_<hash_LeftItem>> <save_<cid>▬Legs▬_<hash_LegItem>> <save_<cid>▬Right▬_<hash_RightItem>> <save_<cid>▬Utility▬_<hash_UtilityItem>>
+  commands:
+  - removekey triggerdayandyear
+  - removekey enigma•settings•repair
+  poke:
+  - self: true
+    parameter: announceBuilderRank
+    delay: 2
+  - self: true
+    parameter: enigma•startTemple•bootstrapHandoff
+    delay: 1
+  - self: <eq_<globalkey_enigma•welcomeRifts•ready=absent>_absent>
+    parameter: enigma•welcomeRifts•checkUnlock
+    delay: 1
+  - self: <eq_<globalkey_enigma•welcomeRifts•ready=absent>_absent>
+    parameter: enigma•welcomeRifts•checkUnlock
+    delay: 30
+  - self: <eq_<globalkey_enigma•welcomeRifts•ready=absent>_absent>
+    parameter: enigma•welcomeRifts•checkUnlock
+    delay: 61
+- prefab: Player
+  types:
+  - create
+  - poke, enigma•calendar•confirmYear
+  globalKeys: enigmaran
+  condition: "'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND <addlong_0_<globalkey_yearspassed>> < 1 AND <addlong_0_<load_enigma•calendar•snapshot•<globalkey_enigma•world•id=unbound>=0>> >= 1 AND <addlong_0_<load_enigma•calendar•snapshot•<globalkey_enigma•world•id=unbound>=0>> >= <addlong_0_<globalkey_enigma•calendar•announcedYear>>"
+  commands:
+  - setkey yearspassed <addlong_0_<load_enigma•calendar•snapshot•<globalkey_enigma•world•id=unbound>=0>>
+- prefab: Player
+  types:
+  - create
+  - poke, enigma•calendar•confirmYear
+  globalKeys: enigmaran
+  condition: "'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND <addlong_0_<globalkey_yearspassed>> < 1 AND <addlong_0_<globalkey_enigma•calendar•announcedYear>> >= 1 AND <addlong_0_<globalkey_enigma•calendar•announcedYear>> > <addlong_0_<load_enigma•calendar•snapshot•<globalkey_enigma•world•id=unbound>=0>>"
+  commands:
+  - setkey yearspassed <addlong_0_<globalkey_enigma•calendar•announcedYear>>
+- prefab: Player
+  types:
+  - create
+  - poke, enigma•calendar•confirmYear
+  globalKeys: enigmaran
+  condition: "'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND <addlong_0_<globalkey_yearspassed>> < 1 AND <addlong_0_<load_enigma•calendar•snapshot•<globalkey_enigma•world•id=unbound>=0>> < 1 AND <addlong_0_<globalkey_enigma•calendar•announcedYear>> < 1"
+  commands:
+  - setkey yearspassed 1
+- type: time, day
+  globalKeys: enigmaran
+  condition: "'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND <addlong_0_<globalkey_yearspassed>> < 1 AND <addlong_0_<load_enigma•calendar•snapshot•<globalkey_enigma•world•id=unbound>=0>> >= 1 AND <addlong_0_<load_enigma•calendar•snapshot•<globalkey_enigma•world•id=unbound>=0>> >= <addlong_0_<globalkey_enigma•calendar•announcedYear>>"
+  commands:
+  - setkey yearspassed <addlong_0_<load_enigma•calendar•snapshot•<globalkey_enigma•world•id=unbound>=0>>
+- type: time, day
+  globalKeys: enigmaran
+  condition: "'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND <addlong_0_<globalkey_yearspassed>> < 1 AND <addlong_0_<globalkey_enigma•calendar•announcedYear>> >= 1 AND <addlong_0_<globalkey_enigma•calendar•announcedYear>> > <addlong_0_<load_enigma•calendar•snapshot•<globalkey_enigma•world•id=unbound>=0>>"
+  commands:
+  - setkey yearspassed <addlong_0_<globalkey_enigma•calendar•announcedYear>>
+- type: time, day
+  globalKeys: enigmaran
+  condition: "'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND <addlong_0_<globalkey_yearspassed>> < 1 AND <addlong_0_<load_enigma•calendar•snapshot•<globalkey_enigma•world•id=unbound>=0>> < 1 AND <addlong_0_<globalkey_enigma•calendar•announcedYear>> < 1"
+  commands:
+  - setkey yearspassed 1
+- prefab: Player
+  type: state, step
+  bannedGlobalKeys: enigmaran
+  locationDistance: 60
+  locations: StartTemple:Red,StartTemple:Main,StartTemple
+  maxY: 600
+  poke:
+  - self: true
+    parameter: enigma•newWorld•checkActivation
+- prefab: Player
+  type: state, step
+  globalKeys: enigmaran
+  bannedGlobalKeys: enigma•welcomeRifts•ready
+  condition: <addlong_0_<globalkey_enigma•welcomeRifts•unlockAt=0>> <= <realtime>
+  locationDistance: 20
+  locations: StartTemple:Red,StartTemple:Main,StartTemple
+  maxY: 600
+  poke:
+  - self: true
+    parameter: enigma•welcomeRifts•checkUnlock
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•newWorld•unsupportedNotice
+  bannedGlobalKeys: enigmaran
+  bannedKeys: <cid>enigma•newWorld•noticeShown 1
+  exec: <save_<cid>enigma•newWorld•noticeShown_1>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.FirstTimeCheckerEnigma.EnigmaHasNotStartedYetAskThe>
+- prefab: Player
+  type: poke, enigma•welcomeRifts•checkUnlock
+  globalKeys: enigmaran
+  bannedGlobalKeys: enigma•welcomeRifts•ready
+  commands:
+  - setkey enigma•welcomeRifts•ready
+  - removekey enigma•welcomeRifts•unlockAt
+  condition: <addlong_0_<globalkey_enigma•welcomeRifts•unlockAt=0>> > 0 AND <realtime> >= <addlong_0_<globalkey_enigma•welcomeRifts•unlockAt=0>>
+- prefab: Player
+  type: poke, enigma•welcomeRifts•checkUnlock
+  globalKeys: enigmaran
+  bannedGlobalKeys: enigma•welcomeRifts•ready
+  condition: <addlong_0_<globalkey_enigma•welcomeRifts•unlockAt=0>> <= 0
+  commands:
+  - setkey enigma•welcomeRifts•unlockAt <addlong_<realtime>_60>
+  poke:
+  - self: true
+    parameter: enigma•welcomeRifts•checkUnlock
+    delay: 60.5
+- prefab: Player
+  type: create
+  poke:
+  - self: true
+    parameter: enigma•calendar•confirmYear
+    delay: 0.5
+- prefab: Player
+  type: poke, enigma•calendar•confirmYear
+  condition: "'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND <addlong_0_<globalkey_yearspassed>> >= 1 AND <addlong_0_<load_enigma•calendar•snapshot•<globalkey_enigma•world•id=unbound>=0>> < <addlong_0_<globalkey_yearspassed>> AND (<addlong_0_<globalkey_yearspassed>> <= <addlong_1_<divlong_<sublong_<day>_1>_365>> OR <addlong_0_<globalkey_yearspassed>> = <addlong_0_<globalkey_enigma•calendar•announcedYear>>)"
+  exec: <save_enigma•calendar•snapshot•<globalkey_enigma•world•id=unbound>_<globalkey_yearspassed>>
+- type: time, day
+  condition: "'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND <addlong_0_<globalkey_yearspassed>> >= 1 AND <addlong_0_<load_enigma•calendar•snapshot•<globalkey_enigma•world•id=unbound>=0>> < <addlong_0_<globalkey_yearspassed>> AND (<addlong_0_<globalkey_yearspassed>> <= <addlong_1_<divlong_<sublong_<day>_1>_365>> OR <addlong_0_<globalkey_yearspassed>> = <addlong_0_<globalkey_enigma•calendar•announcedYear>>)"
+  exec: <save_enigma•calendar•snapshot•<globalkey_enigma•world•id=unbound>_<globalkey_yearspassed>>
+- type: globalkey, enigma•settings•repair
+  remove: true
+  bannedGlobalKeys: enigmaran
+  commands:
+  - setkey enigmaran
+- type: globalkey, enigma•settings•repair
+  remove: true
+  bannedGlobalKeys: welcomemessage
+  commands:
+  - setkey welcomemessage
+- type: globalkey, enigma•settings•repair
+  remove: true
+  bannedGlobalKeys: defeated_eikthyr
+  commands:
+  - setkey defeated_eikthyr
+- type: globalkey, enigma•settings•repair
+  remove: true
+  bannedGlobalKeys: defeated_gdking
+  commands:
+  - setkey defeated_gdking
+- type: globalkey, enigma•settings•repair
+  remove: true
+  bannedGlobalKeys: defeated_bonemass
+  commands:
+  - setkey defeated_bonemass
+- type: globalkey, enigma•settings•repair
+  remove: true
+  bannedGlobalKeys: defeated_dragon
+  commands:
+  - setkey defeated_dragon
+- type: globalkey, enigma•settings•repair
+  remove: true
+  bannedGlobalKeys: defeated_queen
+  commands:
+  - setkey defeated_queen
+- type: globalkey, enigma•settings•repair
+  remove: true
+  bannedGlobalKeys: defeated_goblinking
+  commands:
+  - setkey defeated_goblinking
+- type: globalkey, enigma•settings•repair
+  remove: true
+  bannedGlobalKeys: regrowth
+  commands:
+  - setkey regrowth
+- type: globalkey, enigma•settings•repair
+  remove: true
+  bannedGlobalKeys: noportals
+  commands:
+  - setkey noportals
+- type: globalkey, enigma•settings•repair
+  remove: true
+  bannedGlobalKeys: allowspicers
+  commands:
+  - setkey allowspicers

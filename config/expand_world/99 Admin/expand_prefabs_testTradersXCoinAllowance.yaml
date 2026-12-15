@@ -1,0 +1,90 @@
+- prefab: Player
+  type: poke, enigma•coinPay•authorize
+  condition: '''<config_Enigma_mode>'' = ''Development'' AND (((((<par2> = 0 OR ''identity•<par2>'' = ''identity•<cid>'') AND <addlong_0_<load_enigma•coinCharacter•<cid>•until>> <= <realtime>) AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<pid>'' != '''' AND <owner> != 0)) AND (<load_<cid>cointraderSecond622=-1> >= <enigma•coinCooldown•period622> OR <load_<cid>cointraderBucket347=-1> > <enigma•coinCooldown•period622>)))'
+  poke:
+  - target: <par1>
+    parameter: enigma•coinPay•payer <zdo> <cid>
+  objects:
+  - prefab: NpcTalk
+    maxDistance: 6
+    maxHeight: 6
+    filters:
+    - isCoinTrader
+    - int, enigma•testTradersX•actor, 1
+- prefab: Player
+  type: poke, enigma•coinPay•finalCheck
+  condition: '''<config_Enigma_mode>'' = ''Development'' AND (((((''identity•<cid>'' = ''identity•<par3>'' AND <addlong_0_<load_enigma•coinCharacter•<cid>•until>> <= <realtime>) AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<pid>'' != '''' AND <owner> != 0 AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>'')) AND (''id•<globalkey_enigma•world•id=unbound>'' != ''id•'' AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•unbound'' AND ''id•<par4>'' != ''id•'' AND <par5> > <realtime> AND <par6> > 0 AND <par6> <= 80 AND ''id•<load_enigma•coinTraderLease•<par2>•pile>'' = ''id•<par1>'' AND ''id•<load_enigma•coinTraderLease•<par2>•until>'' = ''id•<par5>'')) AND (<load_<cid>cointraderSecond622=-1> >= <enigma•coinCooldown•period622> OR <load_<cid>cointraderBucket347=-1> > <enigma•coinCooldown•period622>)))'
+  exec: <save_enigma•coinCharacter•<cid>•until_<addlong_<realtime>_3>> <save_enigma•coinCharacter•<cid>•pile_<par1>> <save_enigma•coinCharacter•<cid>•trader_<par2>>
+  poke:
+  - target: <par1>
+    parameter: enigma•coinPay•consume <par2> <zdo> <cid> <par4> <par5> <par6>
+  objects:
+  - prefab: NpcTalk
+    maxDistance: 6
+    maxHeight: 6
+    filters:
+    - string, enigma•coinDeal•actor, <par2>
+    - isCoinTrader
+    - int, enigma•testTradersX•actor, 1
+- prefab: Player
+  type: say, deal
+  poke:
+  - prefab: treasure_pile
+    maxDistance: 6
+    maxHeight: 6
+    limit: 1
+    filters:
+    - long, enigma•coinPay•freshUntil, <realtime>;9223372036854775807
+    - enigma•coinPay•manualPileAudit289
+    bannedFilters:
+    - int, notDepositable, 1
+    - int, bp4•schema, 4
+    - string, bp4•kind, piece
+    - int, bp143•schema, 143
+    - int, blockDepositAttempt, 1
+    parameter: enigma•coinPay•manual <zdo>
+  condition: '''<config_Enigma_mode>'' = ''Development'' AND ((((''<trim_<par>>'' = ''deal'')) AND (<load_<cid>cointraderSecond622=-1> >= <enigma•coinCooldown•period622> OR <load_<cid>cointraderBucket347=-1> > <enigma•coinCooldown•period622>)))'
+  objects:
+  - prefab: NpcTalk
+    maxDistance: 6
+    maxHeight: 6
+    filters:
+    - isCoinTrader
+    - int, enigma•testTradersX•actor, 1
+
+- prefab: treasure_pile
+  type: poke, enigma•coinPay•begin
+  bannedFilters:
+  - int, notDepositable, 1
+  - int, bp4•schema, 4
+  - string, bp4•kind, piece
+  - int, bp143•schema, 143
+  - int, blockDepositAttempt, 1
+  condition: ('<config_Enigma_mode>' = 'Development') AND ((<int_enigma•transaction•state> = 0 AND <addlong_0_<load_enigma•coinPay•<zdo>•until>> <= <realtime>) AND ('id•<globalkey_enigma•world•id=unbound>'
+    != 'id•' AND 'id•<globalkey_enigma•world•id=unbound>' != 'id•unbound' AND <long_enigma•coinPay•freshUntil> >= <realtime> AND <addlong_0_<load_enigma•coinPay•<zdo>•accepted>> != 1)
+    AND <long_creator=0> != 0)
+  poke:
+  - prefab: Player
+    maxDistance: 6
+    maxHeight: 6
+    limit: 1
+    parameter: enigma•coinPay•authorize <zdo> <long_creator>
+    filters:
+    - int, dead, 0
+    - long, playerID, <long_creator>
+  locationDistance: 30
+  locations: DvergrBank1,TheFloorTradeHQ,FinalKonarSlayerTower,FinalOceanKonarSlayerTower,FinalOceanKonarSlayerTower:MeadowUnique
+  objects:
+  - prefab: NpcTalk
+    maxDistance: 6
+    maxHeight: 4
+    filters:
+    - isCoinTrader
+    - int, enigma•testTradersX•actor, 1
+    - string, enigma•testTradersX•caller, <long_creator>
+  bannedObjects:
+  - prefab: NpcTalk
+    maxDistance: 6
+    maxHeight: 4
+    filter: isCoinTrader
+    bannedFilter: int, enigma•testTradersX•actor, 1

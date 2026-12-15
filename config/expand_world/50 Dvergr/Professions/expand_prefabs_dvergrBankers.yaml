@@ -1,0 +1,906 @@
+- prefab: Player
+  condition: ('<trim_<par>>' = 'nobank') AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0
+  type: say, nobank
+  poke:
+  - prefab: treasure_pile
+    limit: 99
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, notDepositable, 0
+    - int, enigma•transaction•state, 0
+    bannedFilters:
+    - int, bp4•schema, 4
+    - string, bp4•kind, piece
+    - int, bp143•schema, 143
+    - int, blockDepositAttempt, 1
+    - int, enigma•transaction•payout, 1
+    - int, enigma•itemOperation•accepted, 1
+    - int, enigma•itemOperation•uncertain, 1
+    - int, enigma•itemOperation•restoredHold68, 1
+    - int, enigma•cart•pickupReserved, 1
+    pars: noBankTreasurePiles, <cid>, <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•bank•nobankReq>
+  - self: true
+    pars: enigma•bank•nobankResult, <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•bank•nobankReq>
+    delay: 0.15
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•bank•nobankReq_<ticks>•<randi_1_2147483647>> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•bank•nobankConfirmed_0>
+- prefab: treasure_pile
+  type: poke, noBankTreasurePiles
+  data: unbankableCoinPile
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•floating23•owner, 0, 0, 0.5, 0, false, <owner>, <enigmaWorldId>, <add_<time>_5.2>, <enigmaText.DvergrBankers.Unbankable>
+    delay: '2.2'
+  - self: true
+    pars: enigma•bank•nobankProof, <par1>, <par2>
+    delay: 0.05
+  filters:
+  - int, notDepositable, 0
+  - int, enigma•transaction•state, 0
+  bannedFilters:
+  - int, bp4•schema, 4
+  - string, bp4•kind, piece
+  - int, bp143•schema, 143
+  - int, blockDepositAttempt, 1
+  - int, enigma•transaction•payout, 1
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•uncertain, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•cart•pickupReserved, 1
+  condition: <addlong_0_<load_enigma•coinPay•<zdo>•until>> <= <realtime> AND <addlong_0_<load_enigma•bank•credited•<zdo>>> = 0 AND '<load_<globalkey_enigma•world•id=unbound>•<par1>enigma•bank•nobankReq>' = '<par2>' AND '<par2>'
+    != ''
+- prefab: treasure_pile
+  type: poke, enigma•bank•nobankProof
+  filter: int, notDepositable, 1
+  condition: '''<load_<globalkey_enigma•world•id=unbound>•<par1>enigma•bank•nobankReq>'' = ''<par2>'' AND ''<par2>'' != '''' AND <load_<globalkey_enigma•world•id=unbound>•<par1>enigma•bank•nobankConfirmed=0> = 0'
+  exec: <save_<globalkey_enigma•world•id=unbound>•<par1>enigma•bank•nobankConfirmed_1>
+- prefab: Player
+  type: poke, enigma•bank•nobankResult
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•bank•nobankReq>'' = ''<par1>'' AND ''<par1>'' !=
+    '''' AND <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•bank•nobankConfirmed=0> = 0'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, No coin piles could be made unbankable.
+    3: int, 0
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  type: poke, enigma•bank•nobankResult
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•bank•nobankReq>'' = ''<par1>'' AND ''<par1>'' !=
+    '''' AND <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•bank•nobankConfirmed=0> = 1'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Coin piles marked unbankable.</color><enigma•commandHud•upper>
+    3: int, 0
+  commands:
+  - wait 4850; s            <enigmaText.Delayed285.DvergrBankers.MadeSomeCoinPilesUnbankable.537cc7cb4c>
+- prefab: piece_workbench,forge,piece_stonecutter
+  type: create
+  remove: true
+  removeDelay: 0.1
+  locations: DvergrBank1,DvergrBank1:Medium,DvergrBank1:Late
+  locationDistance: 70
+  weight: 1e+30
+  spawn:
+  - prefab: vfx_Place_charcoalkiln
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    1: vec, <x>,<z>,<add_0.5_<y>>
+    2: int, 1
+    3: userinfo,
+    4: string, <enigmaText.DvergrBankers.TheBankersDonTAllowThat>
+    delay: 1.6
+- prefab: Player
+  type: poke, announceBank
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.DvergrBankers.DepositCreditedI30>
+  poke:
+  - prefab: NpcTalk
+    limit: 1
+    maxDistance: 10
+    maxHeight: 10
+    random: false
+    filter: isBankTeller
+    bannedFilter: int, enigma•summer•ally, 1
+    pars: depositBankersThankPoke, <zdo>•<ticks>
+  - self: true
+    pars: enigma•floating23•owner, 0, 0, 0.5, 0, false, <owner>, <enigmaWorldId>, <add_<time>_5>, <enigmaText.DvergrBankers.1>
+    delay: '2'
+  condition: '''id•<cid>'' != ''id•'' AND ''id•<cid>'' != ''id•0'' AND ''id•<cid>'' = ''id•<long_playerID>'' AND <owner> != 0 AND ''id•<pid>'' != ''id•'' AND (''id•<pchar>'' = ''id•<zdo>'' OR (''id•<pid>'' = ''id•Server'' AND ''id•<pchar>'' = ''id•<cid>''))'
+- prefab: Player
+  type: poke, rollPublicShoutDeposit
+  commands:
+  - wait 500; s            <enigmaText.Delayed285.DvergrBankers.MadeADeposit.24365f3308>
+  bannedObjects:
+  - prefab: vfx_Slimed
+    filter: int, isDepositBlocker, 1
+    maxDistance: 10
+    maxHeight: 200
+  spawn:
+  - prefab: vfx_Slimed
+    pos: 0,0,-20
+    data: int, isDepositBlocker, 1
+    triggerRules: true
+- prefab: vfx_Slimed
+  type: create
+  filter: int, isDepositBlocker, 1
+  remove: true
+  removeDelay: 20
+- prefab: NpcTalk
+  type: poke, depositBankersThankPoke
+  filter: isBankTeller
+  bannedFilter: int, enigma•summer•ally, 1
+  weight: 1
+  poke:
+  - self: true
+    pars: enigma•serviceText129•bank, deposit•<par1>, <enigmaText.Relay.Servicetext129Bank.WhereDidYouGetAllTheseCoins>
+    weight: 0.1
+  - self: true
+    pars: enigma•serviceText129•bank, deposit•<par1>, <enigmaText.Relay.Servicetext129Bank.Great>
+    weight: 0.2
+  - self: true
+    pars: enigma•serviceText129•bank, deposit•<par1>, <enigmaText.Relay.Servicetext129Bank.WeAppreciateYourBusiness>
+    weight: 0.2
+  - self: true
+    pars: enigma•serviceText129•bank, deposit•<par1>, <enigmaText.Relay.Servicetext129Bank.ThanksForTheDeposit>
+    weight: 0.3
+  - self: true
+    pars: enigma•serviceText129•bank, deposit•<par1>, <enigmaText.Relay.Servicetext129Bank.ALaOrden>
+    weight: 0.3
+  - self: true
+    pars: enigma•serviceText129•bank, deposit•<par1>, <enigmaText.Relay.Servicetext129Bank.Thanks>
+    weight: 0.35
+  - self: true
+    pars: enigma•serviceText129•bank, deposit•<par1>, <enigmaText.Relay.Servicetext129Bank.AFineFoolIMean>, customer
+    weight: 0.05
+
+- prefab: Player
+  condition: '''<trim_<par>>'' = ''bank'' OR ''<trim_<par>>'' = ''bank?'' OR ''<trim_<par>>'' = ''bank!'' OR ''<trim_<par>>'' = ''bank.'''
+  types:
+  - say, bank
+  - say, bank?
+  - say, bank!
+  - say, bank.
+  weight: 1e+30
+  clientRpc: []
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: 'string, <color=white>Bank balance: <addlong_0_<load_<cid>dvergrbank=0>> coin piles.</color><enigma•commandHud•upper>'
+    3: int, 0
+    overwrite: true
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  types:
+  - say, coins
+  - say, coin
+  weight: 1e+30
+  clientRpc: []
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+  condition: (('<trim_<par>>' = 'coins' OR '<trim_<par>>' = 'coin') AND (<addlong_0_<load_<cid>dvergrbank>> = 0)) AND ('id•<cid>' != 'id•' AND 'id•<cid>' != 'id•0' AND 'id•<cid>' = 'id•<long_playerID>' AND <owner> != 0 AND
+    'id•<pid>' != 'id•' AND ('id•<pchar>' = 'id•<zdo>' OR ('id•<pid>' = 'id•Server' AND 'id•<pchar>' = 'id•<cid>')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND 'id•<globalkey_enigma•world•id=unbound>'
+    != 'id•' AND 'id•<globalkey_enigma•world•id=unbound>' != 'id•unbound')
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Your bank balance is empty.
+    3: int, 0
+    overwrite: true
+- prefab: Player
+  condition: (('<trim_<par>>' = 'coins' OR '<trim_<par>>' = 'coin')) AND ('id•<cid>' != 'id•' AND 'id•<cid>' != 'id•0' AND 'id•<cid>' = 'id•<long_playerID>' AND <owner> != 0 AND 'id•<pid>' != 'id•' AND ('id•<pchar>' = 'id•<zdo>'
+    OR ('id•<pid>' = 'id•Server' AND 'id•<pchar>' = 'id•<cid>')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND 'id•<globalkey_enigma•world•id=unbound>' != 'id•' AND 'id•<globalkey_enigma•world•id=unbound>'
+    != 'id•unbound' AND (<y> < 1000 OR <y> > 3000))
+  types:
+  - say, coins
+  - say, coin
+  weight: 1e+30
+  keys: <cid>dvergrbank 1
+  clientRpc: []
+  bannedObjects:
+  - prefab: NpcTalk
+    maxDistance: 30
+    maxHeight: 15
+    filter: isBankTeller
+    bannedFilters:
+    - isAngry
+    - enigma•coinPay•alertedAndAggravated
+    - int, e21•reset•condemned, 1
+    - int, enigma•summer•ally, 1
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Remote withdrawal costs two banked coin piles.
+    3: int, 0
+    overwrite: true
+- prefab: Player
+  condition: ((('<trim_<par>>' = 'coins' OR '<trim_<par>>' = 'coin')) AND ('id•<cid>' != 'id•' AND 'id•<cid>' != 'id•0' AND 'id•<cid>' = 'id•<long_playerID>' AND <owner> != 0 AND 'id•<pid>' != 'id•' AND ('id•<pchar>' = 'id•<zdo>'
+    OR ('id•<pid>' = 'id•Server' AND 'id•<pchar>' = 'id•<cid>')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND 'id•<globalkey_enigma•world•id=unbound>' != 'id•' AND 'id•<globalkey_enigma•world•id=unbound>'
+    != 'id•unbound' AND (<y> < 1000 OR <y> > 3000))) AND (<addlong_0_<load_<cid>dvergrbank=0>> > 0)
+  types:
+  - say, coins
+  - say, coin
+  weight: 1
+  objects:
+  - prefab: NpcTalk
+    maxDistance: 30
+    maxHeight: 15
+    filter: isBankTeller
+    bannedFilters:
+    - isAngry
+    - enigma•coinPay•alertedAndAggravated
+    - int, e21•reset•condemned, 1
+    - int, enigma•summer•ally, 1
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Move closer to the teller.
+    3: int, 0
+    overwrite: true
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+  bannedObjects:
+  - prefab: NpcTalk
+    maxDistance: 12
+    maxHeight: 3
+    filter: isBankTeller
+    bannedFilters:
+    - isAngry
+    - enigma•coinPay•alertedAndAggravated
+    - int, e21•reset•condemned, 1
+    - int, enigma•summer•ally, 1
+  keys: <cid>dvergrbank 1;2147483647
+- prefab: Player
+  condition: '''id•<cid>'' != ''id•'' AND ''id•<cid>'' != ''id•0'' AND ''id•<cid>'' = ''id•<long_playerID>'' AND <owner> != 0 AND ''id•<pid>'' != ''id•'' AND (''id•<pchar>'' = ''id•<zdo>''
+    OR (''id•<pid>'' = ''id•Server'' AND ''id•<pchar>'' = ''id•<cid>'')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''id•<globalkey_enigma•world•id=unbound>''
+    != ''id•'' AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•unbound'' AND (''<trim_<par>>'' = ''coins'' OR ''<trim_<par>>'' = ''coin'')'
+  types:
+  - say, coins
+  - say, coin
+  weight: 1e+30
+  bannedKeys: <cid>bank•withdrawal•pendingState 1;3
+  exec: <save_<cid>bank•withdrawal•pendingMode_teller> <save_<cid>bank•withdrawal•pendingCost_1> <save_<cid>bank•withdrawal•pendingBefore_<load_<cid>dvergrbank>> <save_<cid>bank•withdrawal•pendingCountBefore_<addlong_0_<load_<cid>totalwithdrawalsdvergrbank>>>
+    <save_<cid>bank•withdrawal•pendingSpentBefore_<addlong_0_<load_<cid>totalspentdvergrbank>>> <save_<cid>bank•withdrawal•pendingDepositsBefore_<addlong_0_<load_<cid>totaldepositsdvergrbank>>>
+    <save_<cid>bank•withdrawal•pendingToken_bankWithdrawal•<cid>•<addlong_1_<load_<cid>totalwithdrawalsdvergrbank>>•<ticks>•<randi_1_2147483647>> <save_<cid>bank•withdrawal•pendingWorld_<globalkey_enigma•world•id=unbound>>
+    <save_<cid>bank•withdrawal•pendingPID_<pid>> <save_<cid>bank•withdrawal•pendingUntil_<addlong_<realtime>_30>> <save_<cid>bank•withdrawal•pendingState_1>
+  objects:
+  - prefab: NpcTalk
+    maxDistance: 12
+    maxHeight: 3
+    filter: isBankTeller
+    bannedFilters:
+    - isAngry
+    - enigma•coinPay•alertedAndAggravated
+    - int, e21•reset•condemned, 1
+    - int, enigma•summer•ally, 1
+  poke:
+  - self: true
+    parameter: enigma•bank•resumePending <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound>
+    delay: 0.1
+  - self: true
+    parameter: enigma•bank•expirePending <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound>
+    delay: 31
+  - prefab: NpcTalk
+    maxDistance: 12
+    maxHeight: 3
+    filter: isBankTeller
+    bannedFilters:
+    - isAngry
+    - enigma•coinPay•alertedAndAggravated
+    - int, e21•reset•condemned, 1
+    - int, enigma•summer•ally, 1
+    limit: 1
+    random: false
+    pars: enigma•serviceText129•bankBind, <zdo>, <cid>, <load_<cid>bank•withdrawal•pendingToken>
+    delay: 0.05
+  - self: true
+    parameter: enigma•bank•withdrawalStatusI30 <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound>
+    delay: 1.5
+  keys: <cid>dvergrbank 1;2147483647
+- prefab: Player
+  condition: '''id•<cid>'' != ''id•'' AND ''id•<cid>'' != ''id•0'' AND ''id•<cid>'' = ''id•<long_playerID>'' AND <owner> != 0 AND ''id•<pid>'' != ''id•'' AND (''id•<pchar>'' = ''id•<zdo>''
+    OR (''id•<pid>'' = ''id•Server'' AND ''id•<pchar>'' = ''id•<cid>'')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''id•<globalkey_enigma•world•id=unbound>''
+    != ''id•'' AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•unbound'' AND (''<trim_<par>>'' = ''coins'' OR ''<trim_<par>>'' = ''coin'')'
+  types:
+  - say, coins
+  - say, coin
+  weight: 1e+30
+  bannedKeys: <cid>bank•withdrawal•pendingState 1;3
+  exec: <save_<cid>bank•withdrawal•pendingMode_floating> <save_<cid>bank•withdrawal•pendingCost_1> <save_<cid>bank•withdrawal•pendingBefore_<load_<cid>dvergrbank>> <save_<cid>bank•withdrawal•pendingCountBefore_<addlong_0_<load_<cid>totalwithdrawalsdvergrbank>>>
+    <save_<cid>bank•withdrawal•pendingSpentBefore_<addlong_0_<load_<cid>totalspentdvergrbank>>> <save_<cid>bank•withdrawal•pendingDepositsBefore_<addlong_0_<load_<cid>totaldepositsdvergrbank>>>
+    <save_<cid>bank•withdrawal•pendingToken_bankWithdrawal•<cid>•<addlong_1_<load_<cid>totalwithdrawalsdvergrbank>>•<ticks>•<randi_1_2147483647>> <save_<cid>bank•withdrawal•pendingWorld_<globalkey_enigma•world•id=unbound>>
+    <save_<cid>bank•withdrawal•pendingPID_<pid>> <save_<cid>bank•withdrawal•pendingUntil_<addlong_<realtime>_30>> <save_<cid>bank•withdrawal•pendingState_1>
+  minY: 999.99994
+  maxY: 3000
+  poke:
+  - self: true
+    parameter: enigma•bank•resumePending <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound>
+    delay: 0.1
+  - self: true
+    parameter: enigma•bank•expirePending <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound>
+    delay: 31
+  - self: true
+    parameter: enigma•bank•withdrawalStatusI30 <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound>
+    delay: 1.5
+  keys: <cid>dvergrbank 1;2147483647
+  bannedObjects:
+  - prefab: NpcTalk
+    maxDistance: 12
+    maxHeight: 3
+    filter: isBankTeller
+    bannedFilters:
+    - isAngry
+    - enigma•coinPay•alertedAndAggravated
+    - int, e21•reset•condemned, 1
+    - int, enigma•summer•ally, 1
+- prefab: Player
+  condition: '''id•<cid>'' != ''id•'' AND ''id•<cid>'' != ''id•0'' AND ''id•<cid>'' = ''id•<long_playerID>'' AND <owner> != 0 AND ''id•<pid>'' != ''id•'' AND (''id•<pchar>'' = ''id•<zdo>''
+    OR (''id•<pid>'' = ''id•Server'' AND ''id•<pchar>'' = ''id•<cid>'')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''id•<globalkey_enigma•world•id=unbound>''
+    != ''id•'' AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•unbound'' AND ((''<trim_<par>>'' = ''coins'' OR ''<trim_<par>>'' = ''coin'') OR ''id•<par0>'' = ''id•enigma•bank•remoteConfirmed'')
+    AND (<y> < 1000 OR <y> > 3000)'
+  types:
+  - say, coins
+  - say, coin
+  - poke, enigma•bank•remoteConfirmed
+  weight: 1
+  bannedObjects:
+  - prefab: NpcTalk
+    maxDistance: 30
+    maxHeight: 15
+    filter: isBankTeller
+    bannedFilters:
+    - isAngry
+    - enigma•coinPay•alertedAndAggravated
+    - int, e21•reset•condemned, 1
+    - int, enigma•summer•ally, 1
+  keys: <cid>landmark•bank•feeUnderstood 1, <cid>dvergrbank 2;2147483647
+  exec: <save_<cid>bank•withdrawal•pendingMode_remote> <save_<cid>bank•withdrawal•pendingCost_2> <save_<cid>bank•withdrawal•pendingBefore_<load_<cid>dvergrbank>> <save_<cid>bank•withdrawal•pendingCountBefore_<addlong_0_<load_<cid>totalwithdrawalsdvergrbank>>>
+    <save_<cid>bank•withdrawal•pendingSpentBefore_<addlong_0_<load_<cid>totalspentdvergrbank>>> <save_<cid>bank•withdrawal•pendingDepositsBefore_<addlong_0_<load_<cid>totaldepositsdvergrbank>>>
+    <save_<cid>bank•withdrawal•pendingToken_bankWithdrawal•<cid>•<addlong_1_<load_<cid>totalwithdrawalsdvergrbank>>•<ticks>•<randi_1_2147483647>> <save_<cid>bank•withdrawal•pendingWorld_<globalkey_enigma•world•id=unbound>>
+    <save_<cid>bank•withdrawal•pendingPID_<pid>> <save_<cid>bank•withdrawal•pendingUntil_<addlong_<realtime>_30>> <save_<cid>bank•withdrawal•pendingState_1>
+  bannedKeys: <cid>bank•withdrawal•pendingState 1;3
+  poke:
+  - self: true
+    parameter: enigma•bank•resumePending <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound>
+    delay: 0.1
+  - self: true
+    parameter: enigma•bank•expirePending <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound>
+    delay: 31
+  - self: true
+    parameter: enigma•bank•withdrawalStatusI30 <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound>
+    delay: 1.5
+- prefab: Player
+  condition: (('<trim_<par>>' = 'coins?')) AND ('id•<cid>' != 'id•' AND 'id•<cid>' != 'id•0' AND 'id•<cid>' = 'id•<long_playerID>' AND <owner> != 0 AND 'id•<pid>' != 'id•' AND ('id•<pchar>' = 'id•<zdo>' OR ('id•<pid>' = 'id•Server' AND 'id•<pchar>' = 'id•<cid>')))
+  types:
+  - say, coins?
+  weight: 1.0e+30
+  poke:
+  - self: true
+    pars: enigma•requestedHelp280•show, help1991•3•1, <enigmaHudIII.enigmaText.DvergrBankers.DvergrBankingWalkOverACoinPileTo><size=28><br><br><br><br></size>, 3.3
+- prefab: jute_carpet
+  type: create
+  locations: DvergrBank1,DvergrBank1:Medium,DvergrBank1:Late
+  locationDistance: 15
+  poke:
+  - self: true
+    parameter: removeClippedGrass
+    delay: 3
+- prefab: jute_carpet
+  type: poke, removeClippedGrass
+  locations: DvergrBank1,DvergrBank1:Medium,DvergrBank1:Late
+  locationDistance: 15
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: paved_road
+    maxDistance: 0.1
+    maxHeight: 0.1
+    filters:
+    - int, enigma•bank179•paving, 1
+    - string, enigma•terrain•siteKind, dvergrBank
+    - string, enigma•terrain•footprint, carpet
+  spawn:
+  - prefab: paved_road
+    data: enigma•bank179•paving
+    triggerRules: false
+- name: enigma•bank179•repairCooldown
+  longs:
+  - enigma•bank179•repairAfter, <addlong_<realtime>_30>
+- name: enigma•bank179•paving
+  ints:
+  - enigma•bank179•paving, 1
+  - TerrainModifier.m_playerModifiction, 0
+  - TerrainModifier.m_useTerrainCompiler, 0
+  - TerrainModifier.m_level, 0
+  - TerrainModifier.m_smooth, 0
+  - TerrainModifier.m_paintCleared, 1
+  - TerrainModifier.m_paintHeightCheck, 0
+  - TerrainModifier.m_square, 0
+  floats:
+  - TerrainModifier.m_levelRadius, 0
+  - TerrainModifier.m_smoothRadius, 0
+  - TerrainModifier.m_paintRadius, 6
+  - TerrainModifier.m_paintStrength, 1
+  strings:
+  - enigma•terrain•siteKind, dvergrBank
+  - enigma•terrain•footprint, carpet
+- prefab: treasure_stack
+  type: create
+  filter: int, 784491985, 1
+  poke:
+  - self: true
+    pars: enigma•dvergr•spawnFixedBankTeller, <dvergrFirstNamesCointraders>, <dvergrClanNamesCointraders>
+    delay: 10
+  bannedLocations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  bannedLocationDistance: 96
+- prefab: treasure_stack
+  type: poke, enigma•dvergr•spawnFixedBankTeller
+  spawn:
+  - prefab: DvergerMageSupport
+    owner: 0
+    data: enigma•dvergr•spawnFixedBankTeller
+    triggerRules: false
+    pos: 0,-0.1,0.1
+    rot: <randi_180_-180>,0,0
+  bannedLocations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  bannedLocationDistance: 96
+- prefab: Skull1
+  type: create
+  filter: isDvergrFloorTraderPlaceholder
+  remove: true
+  removeDelay: 0.2
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•dvergr•spawnFloortraderIce
+- prefab: Skull1
+  type: create
+  filter: isDvergrFloorTraderPlaceholder
+  remove: true
+  removeDelay: 0.2
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•dvergr•spawnFloortraderFire
+- prefab: Skull1
+  type: create
+  filter: isDvergrFloorTraderPlaceholder
+  remove: true
+  removeDelay: 0.2
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•dvergr•spawnFloortraderSupport
+- prefab: Skull1
+  type: poke, enigma•dvergr•spawnFloortraderIce
+  spawn:
+  - prefab: DvergerMageIce
+    owner: 0
+    data: enigma•dvergr•spawnFloortrader
+    triggerRules: true
+    rot: <randi_180_-180>,0,0
+- prefab: Skull1
+  type: poke, enigma•dvergr•spawnFloortraderFire
+  spawn:
+  - prefab: DvergerMageFire
+    owner: 0
+    data: enigma•dvergr•spawnFloortrader
+    triggerRules: true
+    rot: <randi_180_-180>,0,0
+- prefab: Skull1
+  type: poke, enigma•dvergr•spawnFloortraderSupport
+  spawn:
+  - prefab: DvergerMageSupport
+    owner: 0
+    data: enigma•dvergr•spawnFloortrader
+    triggerRules: true
+    rot: <randi_180_-180>,0,0
+- prefab: Player
+  type: poke, enigma•bank•payoutPending
+  keys: <cid>bank•withdrawal•pendingState 2
+  condition: ('<load_<cid>bank•withdrawal•pendingMode>' = 'teller') AND ('id•<cid>' != 'id•' AND 'id•<cid>' != 'id•0' AND 'id•<cid>' = 'id•<long_playerID>' AND <owner> != 0 AND 'id•<pid>' != 'id•' AND ('id•<pchar>' = 'id•<zdo>' OR ('id•<pid>' = 'id•Server' AND 'id•<pchar>' = 'id•<cid>')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND 'id•<globalkey_enigma•world•id=unbound>' != 'id•' AND 'id•<globalkey_enigma•world•id=unbound>' != 'id•unbound' AND 'id•<load_<cid>bank•withdrawal•pendingToken>' != 'id•'
+    AND ('id•<load_<cid>bank•withdrawal•pendingWorld>' = 'id•' OR 'id•<load_<cid>bank•withdrawal•pendingWorld>' = 'id•<globalkey_enigma•world•id=unbound>') AND ('id•<load_<cid>bank•withdrawal•pendingPID>' = 'id•' OR 'id•<load_<cid>bank•withdrawal•pendingPID>' = 'id•<pid>') AND 'id•<load_<cid>bank•withdrawal•pendingToken>' = 'id•<par1>' AND 'id•<globalkey_enigma•world•id=unbound>' = 'id•<par2>' AND <addlong_0_<load_<cid>bank•withdrawal•pendingCost>> = 1 AND 'id•<load_<cid>bank•withdrawal•birthI30•<globalkey_enigma•world•id=unbound>•<load_<cid>bank•withdrawal•pendingToken>>'
+    = 'id•')
+  bannedKeys: <cid>bank•withdrawal•issued•<load_<cid>bank•withdrawal•pendingToken> 1
+  exec: <save_<cid>bank•withdrawal•pendingState_3>
+  spawn:
+  - prefab: sfx_haldor_laugh
+  - prefab: sfx_coins_pile_destroyed
+    delay: 0.06
+  - prefab: Coins
+    pos: 0,0.7,1
+    data: enigma•bank•withdrawnCoinPileTellerV2
+    delay: 0
+    triggerRules: true
+  - prefab: vfx_Place_charcoalkiln
+    pos: 0,0.7,0
+    delay: 0.03
+  - prefab: fx_DvergerMage_Mistile_die
+    pos: 0,0.7,0
+    delay: 0.03
+  poke:
+  - self: true
+    parameter: enigma•bank•witnessPending <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound>
+    delay: 0.1
+  - self: true
+    parameter: enigma•bank•witnessPending <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound>
+    delay: 1
+- prefab: Player
+  type: poke, enigma•bank•payoutPending
+  keys: <cid>bank•withdrawal•pendingState 2
+  condition: ('<load_<cid>bank•withdrawal•pendingMode>' = 'floating') AND ('id•<cid>' != 'id•' AND 'id•<cid>' != 'id•0' AND 'id•<cid>' = 'id•<long_playerID>' AND <owner> != 0 AND 'id•<pid>' != 'id•' AND ('id•<pchar>' = 'id•<zdo>' OR ('id•<pid>' = 'id•Server' AND 'id•<pchar>' = 'id•<cid>')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND 'id•<globalkey_enigma•world•id=unbound>' != 'id•' AND 'id•<globalkey_enigma•world•id=unbound>' != 'id•unbound' AND 'id•<load_<cid>bank•withdrawal•pendingToken>' != 'id•'
+    AND ('id•<load_<cid>bank•withdrawal•pendingWorld>' = 'id•' OR 'id•<load_<cid>bank•withdrawal•pendingWorld>' = 'id•<globalkey_enigma•world•id=unbound>') AND ('id•<load_<cid>bank•withdrawal•pendingPID>' = 'id•' OR 'id•<load_<cid>bank•withdrawal•pendingPID>' = 'id•<pid>') AND 'id•<load_<cid>bank•withdrawal•pendingToken>' = 'id•<par1>' AND 'id•<globalkey_enigma•world•id=unbound>' = 'id•<par2>' AND <addlong_0_<load_<cid>bank•withdrawal•pendingCost>> = 1 AND 'id•<load_<cid>bank•withdrawal•birthI30•<globalkey_enigma•world•id=unbound>•<load_<cid>bank•withdrawal•pendingToken>>'
+    = 'id•')
+  bannedKeys: <cid>bank•withdrawal•issued•<load_<cid>bank•withdrawal•pendingToken> 1
+  exec: <save_<cid>bank•withdrawal•pendingState_3>
+  spawn:
+  - prefab: sfx_haldor_laugh
+  - prefab: sfx_coins_pile_destroyed
+    delay: 0.06
+  - prefab: Coins
+    pos: 0,0.7,1
+    data: enigma•bank•withdrawnCoinPileFloatingV2
+    delay: 0
+    triggerRules: true
+  - prefab: vfx_Place_charcoalkiln
+    pos: 0,0.7,0
+    delay: 0.03
+  - prefab: fx_DvergerMage_Mistile_die
+    pos: 0,0.7,0
+    delay: 0.03
+  poke:
+  - self: true
+    parameter: enigma•bank•witnessPending <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound>
+    delay: 0.1
+  - self: true
+    parameter: enigma•bank•witnessPending <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound>
+    delay: 1
+- prefab: Player
+  type: poke, enigma•bank•payoutPending
+  keys: <cid>bank•withdrawal•pendingState 2
+  condition: ('<load_<cid>bank•withdrawal•pendingMode>' = 'remote') AND ('id•<cid>' != 'id•' AND 'id•<cid>' != 'id•0' AND 'id•<cid>' = 'id•<long_playerID>' AND <owner> != 0 AND 'id•<pid>' != 'id•' AND ('id•<pchar>' = 'id•<zdo>' OR ('id•<pid>' = 'id•Server' AND 'id•<pchar>' = 'id•<cid>')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND 'id•<globalkey_enigma•world•id=unbound>' != 'id•' AND 'id•<globalkey_enigma•world•id=unbound>' != 'id•unbound' AND 'id•<load_<cid>bank•withdrawal•pendingToken>' != 'id•'
+    AND ('id•<load_<cid>bank•withdrawal•pendingWorld>' = 'id•' OR 'id•<load_<cid>bank•withdrawal•pendingWorld>' = 'id•<globalkey_enigma•world•id=unbound>') AND ('id•<load_<cid>bank•withdrawal•pendingPID>' = 'id•' OR 'id•<load_<cid>bank•withdrawal•pendingPID>' = 'id•<pid>') AND 'id•<load_<cid>bank•withdrawal•pendingToken>' = 'id•<par1>' AND 'id•<globalkey_enigma•world•id=unbound>' = 'id•<par2>' AND <addlong_0_<load_<cid>bank•withdrawal•pendingCost>> = 2 AND 'id•<load_<cid>bank•withdrawal•birthI30•<globalkey_enigma•world•id=unbound>•<load_<cid>bank•withdrawal•pendingToken>>'
+    = 'id•')
+  bannedKeys: <cid>bank•withdrawal•issued•<load_<cid>bank•withdrawal•pendingToken> 1
+  exec: <save_<cid>bank•withdrawal•pendingState_3>
+  spawn:
+  - prefab: sfx_haldor_laugh
+  - prefab: sfx_coins_pile_destroyed
+    delay: 0.06
+  - prefab: Coins
+    pos: 0,0.7,1
+    data: enigma•bank•withdrawnCoinPileRemoteV2
+    delay: 0
+    triggerRules: true
+  - prefab: vfx_Place_charcoalkiln
+    pos: 0,0.7,0
+    delay: 0.03
+  - prefab: fx_DvergerMage_Mistile_die
+    pos: 0,0.7,0
+    delay: 0.03
+  poke:
+  - self: true
+    parameter: enigma•bank•witnessPending <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound>
+    delay: 0.1
+  - self: true
+    parameter: enigma•bank•witnessPending <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound>
+    delay: 1
+- name: enigma•bank•withdrawnCoinPileTellerV2
+  persistent: true
+  ints:
+  - stack, 999
+  - pickedUp, 1
+  - notDepositable, 1
+  - enigma•transaction•schema, 2
+  - enigma•transaction•routeVersion, 1
+  - enigma•transaction•state, 4
+  - enigma•transaction•payout, 1
+  - enigma•bank•withdrawalCostI30, 1
+  strings:
+  - enigma•transaction•route, bankWithdrawal
+  - enigma•bank•withdrawalMode, teller
+  - enigma•transaction•transactionId, <load_<cid>bank•withdrawal•pendingToken>
+  - enigma•transaction•playerPID, <pid>
+  - enigma•transaction•playerCID, <cid>
+  - enigma•bank•withdrawalWorldI30, <globalkey_enigma•world•id=unbound>
+  - enigma•transaction•player, <zdo>
+- name: enigma•bank•withdrawnCoinPileFloatingV2
+  persistent: true
+  ints:
+  - stack, 999
+  - pickedUp, 1
+  - notDepositable, 1
+  - enigma•transaction•schema, 2
+  - enigma•transaction•routeVersion, 1
+  - enigma•transaction•state, 4
+  - enigma•transaction•payout, 1
+  - enigma•bank•withdrawalCostI30, 1
+  strings:
+  - enigma•transaction•route, bankWithdrawal
+  - enigma•bank•withdrawalMode, floating
+  - enigma•transaction•transactionId, <load_<cid>bank•withdrawal•pendingToken>
+  - enigma•transaction•playerPID, <pid>
+  - enigma•transaction•playerCID, <cid>
+  - enigma•bank•withdrawalWorldI30, <globalkey_enigma•world•id=unbound>
+  - enigma•transaction•player, <zdo>
+- name: enigma•bank•withdrawnCoinPileRemoteV2
+  persistent: true
+  ints:
+  - stack, 999
+  - pickedUp, 1
+  - notDepositable, 1
+  - enigma•transaction•schema, 2
+  - enigma•transaction•routeVersion, 1
+  - enigma•transaction•state, 4
+  - enigma•transaction•payout, 1
+  - enigma•bank•withdrawalCostI30, 2
+  strings:
+  - enigma•transaction•route, bankWithdrawal
+  - enigma•bank•withdrawalMode, remote
+  - enigma•transaction•transactionId, <load_<cid>bank•withdrawal•pendingToken>
+  - enigma•transaction•playerPID, <pid>
+  - enigma•transaction•playerCID, <cid>
+  - enigma•bank•withdrawalWorldI30, <globalkey_enigma•world•id=unbound>
+  - enigma•transaction•player, <zdo>
+- prefab: Player
+  type: poke, enigma•bank•receipt142
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<cid>'' = ''cid•<par3>'' AND ''<par1>'' != '''' AND ''world•<par6>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''<par6>'' != '''' AND ''<par6>'' != ''unbound'' AND ''actor•<zdo>'' = ''actor•<par8>'' AND ''owner•<owner>'' = ''owner•<par9>'' AND ''pid•<pid>'' = ''pid•<par_10>'' AND <time> <= <par7> AND <addlong_0_<load_<cid>bank•withdrawal•issued•<par1>>>
+    = 1 AND (((''<par2>'' = ''floating'' OR ''<par2>'' = ''teller'') AND <par4> = 1) OR (''<par2>'' = ''remote'' AND <par4> = 2))'
+  bannedKeys: <cid>bank•withdrawal•receipt142•<par1> 1
+  exec: <save_<cid>bank•withdrawal•receipt142•<par1>_1>
+  poke:
+  - self: true
+    pars: enigma•bank•receiptSpeak142, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>, <par9>, <par_10>
+    delay: 0.01
+- prefab: Player
+  type: poke, enigma•bank•receiptSpeak142
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<cid>'' = ''cid•<par3>'' AND ''<par1>'' != '''' AND ''world•<par6>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''<par6>'' != '''' AND ''<par6>'' != ''unbound'' AND ''actor•<zdo>'' = ''actor•<par8>'' AND ''owner•<owner>'' = ''owner•<par9>'' AND ''pid•<pid>'' = ''pid•<par_10>'' AND <time> <= <par7> AND <addlong_0_<load_<cid>bank•withdrawal•issued•<par1>>>
+    = 1 AND (((''<par2>'' = ''floating'' OR ''<par2>'' = ''teller'') AND <par4> = 1) OR (''<par2>'' = ''remote'' AND <par4> = 2))'
+  keys: <cid>bank•withdrawal•receipt142•<par1> 1
+  bannedKeys: <cid>bank•withdrawal•receiptSpoken142•<par1> 1
+  exec: <save_<cid>bank•withdrawal•receiptSpoken142•<par1>_1>
+  poke:
+  - self: true
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_1.7_<y>>, private, <enigmaText.DvergrBankers.CoinPileIssuedChargedCoinPilesBank>'
+- prefab: Coins
+  type: create
+  filters:
+  - string, enigma•transaction•route, bankWithdrawal
+  - int, enigma•transaction•schema, 2
+  - int, enigma•transaction•state, 4;5
+  - int, enigma•transaction•payout, 1
+  - int, notDepositable, 1
+  - int, stack, 999
+  condition: '''id•<globalkey_enigma•world•id=unbound>'' != ''id•'' AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•unbound'' AND ''id•<string_enigma•bank•withdrawalWorldI30>'' = ''id•<globalkey_enigma•world•id=unbound>'' AND ''id•<string_enigma•transaction•playerCID>'' != ''id•'' AND ''id•<string_enigma•transaction•playerCID>'' != ''id•0'' AND ''id•<string_enigma•transaction•transactionId>'' != ''id•'' AND ''id•<string_enigma•transaction•transactionId>'' = ''id•<load_<string_enigma•transaction•playerCID>bank•withdrawal•pendingToken>''
+    AND <load_<string_enigma•transaction•playerCID>bank•withdrawal•pendingState=0> = 3 AND ''id•<string_enigma•transaction•playerPID>'' != ''id•'' AND (''id•<load_<string_enigma•transaction•playerCID>bank•withdrawal•pendingPID>'' = ''id•'' OR ''id•<string_enigma•transaction•playerPID>'' = ''id•<load_<string_enigma•transaction•playerCID>bank•withdrawal•pendingPID>'') AND (''id•<load_<string_enigma•transaction•playerCID>bank•withdrawal•pendingWorld>'' = ''id•'' OR ''id•<load_<string_enigma•transaction•playerCID>bank•withdrawal•pendingWorld>''
+    = ''id•<globalkey_enigma•world•id=unbound>'') AND ''id•<string_enigma•bank•withdrawalMode>'' = ''id•<load_<string_enigma•transaction•playerCID>bank•withdrawal•pendingMode>'' AND <int_enigma•bank•withdrawalCostI30> = <load_<string_enigma•transaction•playerCID>bank•withdrawal•pendingCost=0> AND ''id•<load_<string_enigma•transaction•playerCID>bank•withdrawal•birthI30•<globalkey_enigma•world•id=unbound>•<string_enigma•transaction•transactionId>>'' = ''id•'''
+  exec: <save_<string_enigma•transaction•playerCID>bank•withdrawal•birthI30•<globalkey_enigma•world•id=unbound>•<string_enigma•transaction•transactionId>_<zdo>>
+  poke:
+  - target: <string_enigma•transaction•player>
+    parameter: enigma•bank•witnessPending <string_enigma•transaction•transactionId> <globalkey_enigma•world•id=unbound>
+    delay: 0.01
+- prefab: Player
+  type: poke, enigma•bank•resumePending
+  condition: '''id•<cid>'' != ''id•'' AND ''id•<cid>'' != ''id•0'' AND ''id•<cid>'' = ''id•<long_playerID>'' AND <owner> != 0 AND ''id•<pid>'' != ''id•'' AND (''id•<pchar>'' = ''id•<zdo>'' OR (''id•<pid>'' = ''id•Server'' AND ''id•<pchar>'' = ''id•<cid>'')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•'' AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•unbound'' AND ''id•<load_<cid>bank•withdrawal•pendingToken>'' != ''id•'' AND (''id•<load_<cid>bank•withdrawal•pendingWorld>''
+    = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingWorld>'' = ''id•<globalkey_enigma•world•id=unbound>'') AND (''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•<pid>'') AND ''id•<load_<cid>bank•withdrawal•pendingToken>'' = ''id•<par1>'' AND ''id•<globalkey_enigma•world•id=unbound>'' = ''id•<par2>'' AND <addlong_0_<load_<cid>bank•withdrawal•pendingState=0>> = 1 AND ''id•<addlong_0_<load_<cid>totalwithdrawalsdvergrbank>>'' = ''id•<addlong_0_<load_<cid>bank•withdrawal•pendingCountBefore>>''
+    AND <addlong_0_<load_<cid>dvergrbank>> >= <addlong_0_<load_<cid>bank•withdrawal•pendingCost>> AND (((''id•<load_<cid>bank•withdrawal•pendingMode>'' = ''id•teller'' OR ''id•<load_<cid>bank•withdrawal•pendingMode>'' = ''id•floating'') AND <load_<cid>bank•withdrawal•pendingCost> = 1) OR (''id•<load_<cid>bank•withdrawal•pendingMode>'' = ''id•remote'' AND <load_<cid>bank•withdrawal•pendingCost> = 2)) AND (<addlong_0_<load_<cid>bank•withdrawal•pendingUntil=0>> = 0 OR <realtime> < <load_<cid>bank•withdrawal•pendingUntil=0>)
+    AND ((''id•<load_<cid>bank•withdrawal•pendingWorld>'' = ''id•<globalkey_enigma•world•id=unbound>'' AND ''id•<addlong_0_<load_<cid>dvergrbank>>'' = ''id•<addlong_<load_<cid>bank•withdrawal•pendingBefore>_<sublong_<addlong_0_<load_<cid>totaldepositsdvergrbank>>_<addlong_0_<load_<cid>bank•withdrawal•pendingDepositsBefore>>>>'') OR (''id•<load_<cid>bank•withdrawal•pendingWorld>'' = ''id•'' AND ''id•<addlong_0_<load_<cid>dvergrbank>>'' = ''id•<addlong_0_<load_<cid>bank•withdrawal•pendingBefore>>''
+    AND <addlong_0_<load_<cid>bank•withdrawal•pendingBefore>> >= <addlong_0_<load_<cid>bank•withdrawal•pendingCost>>))'
+  exec: <save_<cid>bank•withdrawal•pendingBefore_<load_<cid>dvergrbank>> <save_<cid>bank•withdrawal•pendingDepositsBefore_<addlong_0_<load_<cid>totaldepositsdvergrbank>>> <save_<cid>dvergrbank_<sublong_<load_<cid>dvergrbank>_<load_<cid>bank•withdrawal•pendingCost>>> <save_<cid>totalwithdrawalsdvergrbank_<addlong_1_<load_<cid>bank•withdrawal•pendingCountBefore>>> <save_<cid>totalspentdvergrbank_<addlong_<addlong_0_<load_<cid>bank•withdrawal•pendingSpentBefore>>_<sublong_<load_<cid>bank•withdrawal•pendingCost>_1>>>
+    <save_<cid>bank•withdrawal•pendingState_2>
+  poke:
+  - self: true
+    parameter: enigma•bank•resumePending <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound>
+    delay: 0.01
+- prefab: Player
+  type: poke, enigma•bank•resumePending
+  condition: '''id•<cid>'' != ''id•'' AND ''id•<cid>'' != ''id•0'' AND ''id•<cid>'' = ''id•<long_playerID>'' AND <owner> != 0 AND ''id•<pid>'' != ''id•'' AND (''id•<pchar>'' = ''id•<zdo>'' OR (''id•<pid>'' = ''id•Server'' AND ''id•<pchar>'' = ''id•<cid>'')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•'' AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•unbound'' AND ''id•<load_<cid>bank•withdrawal•pendingToken>'' != ''id•'' AND (''id•<load_<cid>bank•withdrawal•pendingWorld>''
+    = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingWorld>'' = ''id•<globalkey_enigma•world•id=unbound>'') AND (''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•<pid>'') AND ''id•<load_<cid>bank•withdrawal•pendingToken>'' = ''id•<par1>'' AND ''id•<globalkey_enigma•world•id=unbound>'' = ''id•<par2>'' AND <addlong_0_<load_<cid>bank•withdrawal•pendingState=0>> = 1 AND (((''id•<load_<cid>bank•withdrawal•pendingMode>'' = ''id•teller'' OR
+    ''id•<load_<cid>bank•withdrawal•pendingMode>'' = ''id•floating'') AND <load_<cid>bank•withdrawal•pendingCost> = 1) OR (''id•<load_<cid>bank•withdrawal•pendingMode>'' = ''id•remote'' AND <load_<cid>bank•withdrawal•pendingCost> = 2)) AND ''id•<addlong_0_<load_<cid>totalwithdrawalsdvergrbank>>'' = ''id•<addlong_1_<load_<cid>bank•withdrawal•pendingCountBefore>>'' AND ''id•<addlong_0_<load_<cid>dvergrbank>>'' = ''id•<sublong_<load_<cid>bank•withdrawal•pendingBefore>_<load_<cid>bank•withdrawal•pendingCost>>'''
+  exec: <save_<cid>totalspentdvergrbank_<addlong_<addlong_0_<load_<cid>bank•withdrawal•pendingSpentBefore>>_<sublong_<load_<cid>bank•withdrawal•pendingCost>_1>>> <save_<cid>bank•withdrawal•pendingState_2>
+  poke:
+  - self: true
+    parameter: enigma•bank•resumePending <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound>
+    delay: 0.01
+- prefab: Player
+  type: poke, enigma•bank•resumePending
+  condition: '''id•<cid>'' != ''id•'' AND ''id•<cid>'' != ''id•0'' AND ''id•<cid>'' = ''id•<long_playerID>'' AND <owner> != 0 AND ''id•<pid>'' != ''id•'' AND (''id•<pchar>'' = ''id•<zdo>'' OR (''id•<pid>'' = ''id•Server'' AND ''id•<pchar>'' = ''id•<cid>'')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•'' AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•unbound'' AND ''id•<load_<cid>bank•withdrawal•pendingToken>'' != ''id•'' AND (''id•<load_<cid>bank•withdrawal•pendingWorld>''
+    = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingWorld>'' = ''id•<globalkey_enigma•world•id=unbound>'') AND (''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•<pid>'') AND ''id•<load_<cid>bank•withdrawal•pendingToken>'' = ''id•<par1>'' AND ''id•<globalkey_enigma•world•id=unbound>'' = ''id•<par2>'' AND <addlong_0_<load_<cid>bank•withdrawal•pendingState=0>> = 2 AND (((''id•<load_<cid>bank•withdrawal•pendingMode>'' = ''id•teller'' OR
+    ''id•<load_<cid>bank•withdrawal•pendingMode>'' = ''id•floating'') AND <load_<cid>bank•withdrawal•pendingCost> = 1) OR (''id•<load_<cid>bank•withdrawal•pendingMode>'' = ''id•remote'' AND <load_<cid>bank•withdrawal•pendingCost> = 2)) AND ''id•<load_<cid>bank•withdrawal•issued•<load_<cid>bank•withdrawal•pendingToken>>'' != ''id•1'''
+  poke:
+  - self: true
+    parameter: enigma•bank•witnessPending <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound>
+  - self: true
+    parameter: enigma•bank•payoutPending <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound>
+    delay: 0.01
+- prefab: Player
+  type: poke, enigma•bank•resumePending
+  condition: '''id•<cid>'' != ''id•'' AND ''id•<cid>'' != ''id•0'' AND ''id•<cid>'' = ''id•<long_playerID>'' AND <owner> != 0 AND ''id•<pid>'' != ''id•'' AND (''id•<pchar>'' = ''id•<zdo>'' OR (''id•<pid>'' = ''id•Server'' AND ''id•<pchar>'' = ''id•<cid>'')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•'' AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•unbound'' AND ''id•<load_<cid>bank•withdrawal•pendingToken>'' != ''id•'' AND (''id•<load_<cid>bank•withdrawal•pendingWorld>''
+    = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingWorld>'' = ''id•<globalkey_enigma•world•id=unbound>'') AND (''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•<pid>'') AND ''id•<load_<cid>bank•withdrawal•pendingToken>'' = ''id•<par1>'' AND ''id•<globalkey_enigma•world•id=unbound>'' = ''id•<par2>'' AND <addlong_0_<load_<cid>bank•withdrawal•pendingState=0>> = 3 AND (((''id•<load_<cid>bank•withdrawal•pendingMode>'' = ''id•teller'' OR
+    ''id•<load_<cid>bank•withdrawal•pendingMode>'' = ''id•floating'') AND <load_<cid>bank•withdrawal•pendingCost> = 1) OR (''id•<load_<cid>bank•withdrawal•pendingMode>'' = ''id•remote'' AND <load_<cid>bank•withdrawal•pendingCost> = 2)) AND ''id•<load_<cid>bank•withdrawal•issued•<load_<cid>bank•withdrawal•pendingToken>>'' != ''id•1'''
+  poke:
+  - self: true
+    parameter: enigma•bank•witnessPending <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound>
+- prefab: Player
+  type: poke, enigma•bank•resumePending
+  condition: '''id•<cid>'' != ''id•'' AND ''id•<cid>'' != ''id•0'' AND ''id•<cid>'' = ''id•<long_playerID>'' AND <owner> != 0 AND ''id•<pid>'' != ''id•'' AND (''id•<pchar>'' = ''id•<zdo>'' OR (''id•<pid>'' = ''id•Server'' AND ''id•<pchar>'' = ''id•<cid>'')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•'' AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•unbound'' AND ''id•<load_<cid>bank•withdrawal•pendingToken>'' != ''id•'' AND (''id•<load_<cid>bank•withdrawal•pendingWorld>''
+    = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingWorld>'' = ''id•<globalkey_enigma•world•id=unbound>'') AND (''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•<pid>'') AND ''id•<load_<cid>bank•withdrawal•pendingToken>'' = ''id•<par1>'' AND ''id•<globalkey_enigma•world•id=unbound>'' = ''id•<par2>'' AND <addlong_0_<load_<cid>bank•withdrawal•pendingState=0>> >= 2 AND ''id•<load_<cid>bank•withdrawal•issued•<load_<cid>bank•withdrawal•pendingToken>>''
+    = ''id•1'''
+  exec: <save_<cid>bank•withdrawal•pendingState_0>
+- prefab: Player
+  type: poke, enigma•bank•witnessPending
+  condition: '''id•<cid>'' != ''id•'' AND ''id•<cid>'' != ''id•0'' AND ''id•<cid>'' = ''id•<long_playerID>'' AND <owner> != 0 AND ''id•<pid>'' != ''id•'' AND (''id•<pchar>'' = ''id•<zdo>'' OR (''id•<pid>'' = ''id•Server'' AND ''id•<pchar>'' = ''id•<cid>'')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•'' AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•unbound'' AND ''id•<load_<cid>bank•withdrawal•pendingToken>'' != ''id•'' AND (''id•<load_<cid>bank•withdrawal•pendingWorld>''
+    = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingWorld>'' = ''id•<globalkey_enigma•world•id=unbound>'') AND (''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•<pid>'') AND ''id•<load_<cid>bank•withdrawal•pendingToken>'' = ''id•<par1>'' AND ''id•<globalkey_enigma•world•id=unbound>'' = ''id•<par2>'' AND <addlong_0_<load_<cid>bank•withdrawal•pendingState=0>> >= 2 AND ''id•<load_<cid>bank•withdrawal•issued•<load_<cid>bank•withdrawal•pendingToken>>''
+    != ''id•1'' AND ''id•<load_<cid>bank•withdrawal•birthI30•<globalkey_enigma•world•id=unbound>•<load_<cid>bank•withdrawal•pendingToken>>'' != ''id•'''
+  exec: <save_<cid>bank•withdrawal•issued•<load_<cid>bank•withdrawal•pendingToken>_1> <save_<cid>bank•withdrawal•pendingState_0>
+  poke:
+  - self: true
+    pars: enigma•bank•receipt142, <load_<cid>bank•withdrawal•pendingToken>, <load_<cid>bank•withdrawal•pendingMode>, <cid>, <load_<cid>bank•withdrawal•pendingCost>, <load_<cid>dvergrbank>, <globalkey_enigma•world•id=unbound>, <add_<time>_5>, <zdo>, <owner>, <pid>
+    delay: 0.05
+  - self: true
+    pars: enigma•serviceText129•bankResult, <load_<cid>bank•withdrawal•pendingToken>, <string_<enigma•serviceReads3884•field•bankTeller•<eq_m•receiptMissing3884_m•<string_ewp_enigma•serviceText129•teller=receiptMissing3884>>>>, <string_<enigma•serviceReads3884•field•bankToken•<eq_m•receiptMissing3884_m•<string_ewp_enigma•serviceText129•bankToken=receiptMissing3884>>>>
+    delay: 0.05
+- prefab: Player
+  type: poke, enigma•bank•witnessPending
+  condition: >-
+    'id•<cid>' != 'id•' AND 'id•<cid>' != 'id•0' AND 'id•<cid>' = 'id•<long_playerID>' AND <owner> != 0 AND 'id•<pid>' != 'id•' AND ('id•<pchar>' =
+    'id•<zdo>' OR ('id•<pid>' = 'id•Server' AND 'id•<pchar>' = 'id•<cid>')) AND <int_dead> = 0 AND
+    <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND 'id•<globalkey_enigma•world•id=unbound>' != 'id•' AND
+    'id•<globalkey_enigma•world•id=unbound>' != 'id•unbound' AND 'id•<load_<cid>bank•withdrawal•pendingToken>' != 'id•' AND
+    ('id•<load_<cid>bank•withdrawal•pendingPID>' = 'id•' OR 'id•<load_<cid>bank•withdrawal•pendingPID>' = 'id•<pid>') AND
+    'id•<load_<cid>bank•withdrawal•pendingToken>' = 'id•<par1>' AND 'id•<globalkey_enigma•world•id=unbound>' = 'id•<par2>' AND
+    <addlong_0_<load_<cid>bank•withdrawal•pendingState=0>> >= 2 AND 'id•<load_<cid>bank•withdrawal•issued•<load_<cid>bank•withdrawal•pendingToken>>' !=
+    'id•1' AND 'id•<load_<cid>bank•withdrawal•birthI30•<globalkey_enigma•world•id=unbound>•<load_<cid>bank•withdrawal•pendingToken>>' = 'id•' AND
+    'id•<load_<cid>bank•withdrawal•pendingWorld>' = 'id•'
+  objects:
+  - prefab: Coins
+    maxDistance: 30000
+    maxHeight: 30000
+    filters:
+    - string, enigma•transaction•route, bankWithdrawal
+    - int, enigma•transaction•schema, 2
+    - int, enigma•transaction•state, 4;5
+    - int, enigma•transaction•payout, 1
+    - int, notDepositable, 1
+    - int, stack, 999
+    - string, enigma•transaction•transactionId, <load_<cid>bank•withdrawal•pendingToken>
+    - string, enigma•transaction•playerCID, <cid>
+    - string, enigma•transaction•playerPID, <pid>
+    - string, enigma•bank•withdrawalMode, <load_<cid>bank•withdrawal•pendingMode>
+  exec: <save_<cid>bank•withdrawal•issued•<load_<cid>bank•withdrawal•pendingToken>_1> <save_<cid>bank•withdrawal•pendingState_0>
+  poke:
+  - self: true
+    pars: enigma•bank•receipt142, <load_<cid>bank•withdrawal•pendingToken>, <load_<cid>bank•withdrawal•pendingMode>, <cid>, <load_<cid>bank•withdrawal•pendingCost>, <load_<cid>dvergrbank>, <globalkey_enigma•world•id=unbound>, <add_<time>_5>, <zdo>, <owner>, <pid>
+    delay: 0.05
+  - self: true
+    pars: enigma•serviceText129•bankResult, <load_<cid>bank•withdrawal•pendingToken>, <string_<enigma•serviceReads3884•field•bankTeller•<eq_m•receiptMissing3884_m•<string_ewp_enigma•serviceText129•teller=receiptMissing3884>>>>, <string_<enigma•serviceReads3884•field•bankToken•<eq_m•receiptMissing3884_m•<string_ewp_enigma•serviceText129•bankToken=receiptMissing3884>>>>
+    delay: 0.05
+- prefab: Player
+  types:
+  - say, coins
+  - say, coin
+  weight: 1.0e+35
+  keys: <cid>bank•withdrawal•pendingState 1;3
+  condition: '''id•<cid>'' != ''id•'' AND ''id•<cid>'' != ''id•0'' AND ''id•<cid>'' = ''id•<long_playerID>'' AND <owner> != 0 AND ''id•<pid>'' != ''id•'' AND (''id•<pchar>'' = ''id•<zdo>'' OR (''id•<pid>'' = ''id•Server'' AND ''id•<pchar>''
+    = ''id•<cid>'')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•'' AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•unbound''
+    AND ''id•<load_<cid>bank•withdrawal•pendingToken>'' != ''id•'' AND (''id•<load_<cid>bank•withdrawal•pendingWorld>'' = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingWorld>'' = ''id•<globalkey_enigma•world•id=unbound>'') AND
+    (''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•<pid>'') AND (''<trim_<par>>'' = ''coins'' OR ''<trim_<par>>'' = ''coin'')'
+  poke:
+  - self: true
+    parameter: enigma•bank•resumePending <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound>
+  - self: true
+    parameter: enigma•bank•expirePending <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound> command
+  - self: true
+    parameter: enigma•bank•withdrawalStatusI30 <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound> command
+    delay: 0.2
+- prefab: Player
+  types:
+  - say, coins
+  - say, coin
+  weight: 1.0e+35
+  keys: <cid>bank•withdrawal•pendingState 1;3
+  condition: '''id•<cid>'' != ''id•'' AND ''id•<cid>'' != ''id•0'' AND ''id•<cid>'' = ''id•<long_playerID>'' AND <owner> != 0 AND ''id•<pid>'' != ''id•'' AND (''id•<pchar>'' = ''id•<zdo>'' OR (''id•<pid>'' = ''id•Server''
+    AND ''id•<pchar>'' = ''id•<cid>'')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•'' AND ''id•<globalkey_enigma•world•id=unbound>''
+    != ''id•unbound'' AND ''id•<load_<cid>bank•withdrawal•pendingToken>'' != ''id•'' AND (''id•<load_<cid>bank•withdrawal•pendingWorld>'' != ''id•'' AND ''id•<load_<cid>bank•withdrawal•pendingWorld>'' != ''id•unbound'' AND
+    ''id•<load_<cid>bank•withdrawal•pendingWorld>'' != ''id•<globalkey_enigma•world•id=unbound>'') AND ''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•<pid>'' AND (''<trim_<par>>'' = ''coins'' OR ''<trim_<par>>'' = ''coin'')'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Return to the world where you started this withdrawal.
+    3: int, 0
+- prefab: Player
+  types:
+  - state, join
+  - state, respawn
+  - poke, enigma•online361•hostJoined
+  keys: <cid>bank•withdrawal•pendingState 1;3
+  poke:
+  - self: true
+    parameter: enigma•bank•wakeI30
+    delay: 3
+- prefab: Player
+  type: poke, enigma•bank•wakeI30
+  condition: '''id•<cid>'' != ''id•'' AND ''id•<cid>'' != ''id•0'' AND ''id•<cid>'' = ''id•<long_playerID>'' AND <owner> != 0 AND ''id•<pid>'' != ''id•'' AND (''id•<pchar>'' = ''id•<zdo>'' OR (''id•<pid>'' = ''id•Server'' AND ''id•<pchar>'' = ''id•<cid>'')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•'' AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•unbound'' AND ''id•<load_<cid>bank•withdrawal•pendingToken>'' != ''id•'' AND (''id•<load_<cid>bank•withdrawal•pendingWorld>''
+    = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingWorld>'' = ''id•<globalkey_enigma•world•id=unbound>'') AND (''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•<pid>'') AND <addlong_0_<load_<cid>bank•withdrawal•pendingState=0>> > 0'
+  poke:
+  - self: true
+    parameter: enigma•bank•resumePending <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound>
+  - self: true
+    parameter: enigma•bank•expirePending <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound>
+  - self: true
+    parameter: enigma•bank•withdrawalStatusI30 <load_<cid>bank•withdrawal•pendingToken> <globalkey_enigma•world•id=unbound>
+    delay: 0.2
+- prefab: Player
+  type: poke, enigma•bank•expirePending
+  condition: '''mode•<par3>'' != ''mode•command'' AND (''id•<cid>'' != ''id•'' AND ''id•<cid>'' != ''id•0'' AND ''id•<cid>'' = ''id•<long_playerID>'' AND <owner> != 0 AND ''id•<pid>'' != ''id•'' AND (''id•<pchar>'' = ''id•<zdo>'' OR (''id•<pid>'' = ''id•Server'' AND ''id•<pchar>'' = ''id•<cid>'')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•'' AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•unbound'' AND ''id•<load_<cid>bank•withdrawal•pendingToken>'' != ''id•'' AND (''id•<load_<cid>bank•withdrawal•pendingWorld>'' = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingWorld>'' = ''id•<globalkey_enigma•world•id=unbound>'') AND (''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•<pid>'') AND ''id•<load_<cid>bank•withdrawal•pendingToken>'' = ''id•<par1>'' AND ''id•<globalkey_enigma•world•id=unbound>'' = ''id•<par2>'' AND <addlong_0_<load_<cid>bank•withdrawal•pendingState=0>> = 1 AND ''id•<addlong_0_<load_<cid>totalwithdrawalsdvergrbank>>'' = ''id•<addlong_0_<load_<cid>bank•withdrawal•pendingCountBefore>>'' AND ((''id•<load_<cid>bank•withdrawal•pendingWorld>'' = ''id•<globalkey_enigma•world•id=unbound>'' AND ''id•<addlong_0_<load_<cid>dvergrbank>>'' = ''id•<addlong_<load_<cid>bank•withdrawal•pendingBefore>_<sublong_<addlong_0_<load_<cid>totaldepositsdvergrbank>>_<addlong_0_<load_<cid>bank•withdrawal•pendingDepositsBefore>>>>'') OR (''id•<load_<cid>bank•withdrawal•pendingWorld>'' = ''id•'' AND ''id•<addlong_0_<load_<cid>dvergrbank>>'' = ''id•<addlong_0_<load_<cid>bank•withdrawal•pendingBefore>>'' AND <addlong_0_<load_<cid>bank•withdrawal•pendingBefore>> >= <addlong_0_<load_<cid>bank•withdrawal•pendingCost>>)) AND <addlong_0_<load_<cid>bank•withdrawal•pendingUntil=0>> > 0 AND <realtime> >= <load_<cid>bank•withdrawal•pendingUntil=0>)'
+  exec: <save_<cid>bank•withdrawal•pendingState_0>
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.DvergrBankers.WithdrawalExpiredUncharged>
+- prefab: Player
+  type: poke, enigma•bank•expirePending
+  condition: '''mode•<par3>'' = ''mode•command'' AND (''id•<cid>'' != ''id•'' AND ''id•<cid>'' != ''id•0'' AND ''id•<cid>'' = ''id•<long_playerID>'' AND <owner> != 0 AND ''id•<pid>'' != ''id•'' AND (''id•<pchar>'' = ''id•<zdo>'' OR (''id•<pid>'' = ''id•Server'' AND ''id•<pchar>'' = ''id•<cid>'')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•'' AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•unbound'' AND ''id•<load_<cid>bank•withdrawal•pendingToken>'' != ''id•'' AND (''id•<load_<cid>bank•withdrawal•pendingWorld>'' = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingWorld>'' = ''id•<globalkey_enigma•world•id=unbound>'') AND (''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•<pid>'') AND ''id•<load_<cid>bank•withdrawal•pendingToken>'' = ''id•<par1>'' AND ''id•<globalkey_enigma•world•id=unbound>'' = ''id•<par2>'' AND <addlong_0_<load_<cid>bank•withdrawal•pendingState=0>> = 1 AND ''id•<addlong_0_<load_<cid>totalwithdrawalsdvergrbank>>'' = ''id•<addlong_0_<load_<cid>bank•withdrawal•pendingCountBefore>>'' AND ((''id•<load_<cid>bank•withdrawal•pendingWorld>'' = ''id•<globalkey_enigma•world•id=unbound>'' AND ''id•<addlong_0_<load_<cid>dvergrbank>>'' = ''id•<addlong_<load_<cid>bank•withdrawal•pendingBefore>_<sublong_<addlong_0_<load_<cid>totaldepositsdvergrbank>>_<addlong_0_<load_<cid>bank•withdrawal•pendingDepositsBefore>>>>'') OR (''id•<load_<cid>bank•withdrawal•pendingWorld>'' = ''id•'' AND ''id•<addlong_0_<load_<cid>dvergrbank>>'' = ''id•<addlong_0_<load_<cid>bank•withdrawal•pendingBefore>>'' AND <addlong_0_<load_<cid>bank•withdrawal•pendingBefore>> >= <addlong_0_<load_<cid>bank•withdrawal•pendingCost>>)) AND <addlong_0_<load_<cid>bank•withdrawal•pendingUntil=0>> > 0 AND <realtime> >= <load_<cid>bank•withdrawal•pendingUntil=0>)'
+  exec: <save_<cid>bank•withdrawal•pendingState_0>
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, Withdrawal expired without a charge.
+    '3': int, 0
+- prefab: Player
+  type: poke, enigma•bank•withdrawalStatusI30
+  condition: '''mode•<par3>'' != ''mode•command'' AND (''id•<cid>'' != ''id•'' AND ''id•<cid>'' != ''id•0'' AND ''id•<cid>'' = ''id•<long_playerID>'' AND <owner> != 0 AND ''id•<pid>'' != ''id•'' AND (''id•<pchar>'' = ''id•<zdo>'' OR (''id•<pid>'' = ''id•Server'' AND ''id•<pchar>'' = ''id•<cid>'')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•'' AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•unbound'' AND ''id•<load_<cid>bank•withdrawal•pendingToken>'' != ''id•'' AND (''id•<load_<cid>bank•withdrawal•pendingWorld>'' = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingWorld>'' = ''id•<globalkey_enigma•world•id=unbound>'') AND (''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•<pid>'') AND ''id•<load_<cid>bank•withdrawal•pendingToken>'' = ''id•<par1>'' AND ''id•<globalkey_enigma•world•id=unbound>'' = ''id•<par2>'' AND (<addlong_0_<load_<cid>bank•withdrawal•pendingState=0>> >= 2 OR (<addlong_0_<load_<cid>bank•withdrawal•pendingState=0>> = 1 AND <addlong_0_<load_<cid>bank•withdrawal•pendingUntil=0>> > 0 AND <realtime> >= <load_<cid>bank•withdrawal•pendingUntil=0>)) AND ''id•<load_<cid>bank•withdrawal•issued•<par1>>'' != ''id•1'')'
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.DvergrBankers.WithdrawalHeldI30>
+- prefab: Player
+  type: poke, enigma•bank•withdrawalStatusI30
+  condition: '''mode•<par3>'' = ''mode•command'' AND (''id•<cid>'' != ''id•'' AND ''id•<cid>'' != ''id•0'' AND ''id•<cid>'' = ''id•<long_playerID>'' AND <owner> != 0 AND ''id•<pid>'' != ''id•'' AND (''id•<pchar>'' = ''id•<zdo>'' OR (''id•<pid>'' = ''id•Server'' AND ''id•<pchar>'' = ''id•<cid>'')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•'' AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•unbound'' AND ''id•<load_<cid>bank•withdrawal•pendingToken>'' != ''id•'' AND (''id•<load_<cid>bank•withdrawal•pendingWorld>'' = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingWorld>'' = ''id•<globalkey_enigma•world•id=unbound>'') AND (''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•<pid>'') AND ''id•<load_<cid>bank•withdrawal•pendingToken>'' = ''id•<par1>'' AND ''id•<globalkey_enigma•world•id=unbound>'' = ''id•<par2>'' AND (<addlong_0_<load_<cid>bank•withdrawal•pendingState=0>> >= 2 OR (<addlong_0_<load_<cid>bank•withdrawal•pendingState=0>> = 1 AND <addlong_0_<load_<cid>bank•withdrawal•pendingUntil=0>> > 0 AND <realtime> >= <load_<cid>bank•withdrawal•pendingUntil=0>)) AND ''id•<load_<cid>bank•withdrawal•issued•<par1>>'' != ''id•1'')'
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, Your withdrawal is still pending; don’t request another.
+    '3': int, 0
+- prefab: Player
+  type: poke, enigma•bank•withdrawalStatusI30
+  condition: '''mode•<par3>'' = ''mode•command'' AND (''id•<cid>'' != ''id•'' AND ''id•<cid>'' != ''id•0'' AND ''id•<cid>'' = ''id•<long_playerID>'' AND <owner> != 0 AND ''id•<pid>'' != ''id•'' AND (''id•<pchar>'' = ''id•<zdo>'' OR (''id•<pid>'' = ''id•Server'' AND ''id•<pchar>'' = ''id•<cid>'')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•'' AND ''id•<globalkey_enigma•world•id=unbound>'' != ''id•unbound'' AND ''id•<load_<cid>bank•withdrawal•pendingToken>'' != ''id•'' AND (''id•<load_<cid>bank•withdrawal•pendingWorld>'' = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingWorld>'' = ''id•<globalkey_enigma•world•id=unbound>'') AND (''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•'' OR ''id•<load_<cid>bank•withdrawal•pendingPID>'' = ''id•<pid>'') AND ''id•<load_<cid>bank•withdrawal•pendingToken>'' = ''id•<par1>'' AND ''id•<globalkey_enigma•world•id=unbound>'' = ''id•<par2>'' AND (<addlong_0_<load_<cid>bank•withdrawal•pendingState=0>> = 1 AND <realtime> < <load_<cid>bank•withdrawal•pendingUntil=0>) AND ''id•<load_<cid>bank•withdrawal•issued•<par1>>'' != ''id•1'')'
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, Withdrawal pending; <max_1_<sublong_<load_<cid>bank•withdrawal•pendingUntil=0>_<realtime>>>s left to confirm.
+    '3': int, 0

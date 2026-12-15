@@ -1,0 +1,23 @@
+# Plain found equipment: preserve player crafters and every existing special stamp.
+# ID 1 is explanatory only, not the IDs reserved for reward/unique/scrapper gear.
+# One bounded delayed pass lets native packed item data initialize. No world sweep.
+- prefab: itemtype_OneHandedWeapon,itemtype_TwoHandedWeapon,itemtype_TwoHandedWeaponLeft,itemtype_Bow,itemtype_Shield,itemtype_Tool,itemtype_Helmet,itemtype_Chest,itemtype_Legs,itemtype_Shoulder,itemtype_Utility,itemtype_Torch
+  type: create
+  condition: "<long_crafterID> = 0 AND 'name•<string_crafterName>' = 'name•' AND 'op•<string_enigma•itemOperation•kind>' = 'op•'"
+  poke:
+  - self: true
+    parameter: enigma•foundGear•stamp
+    delay: 0.1
+- prefab: itemtype_OneHandedWeapon,itemtype_TwoHandedWeapon,itemtype_TwoHandedWeaponLeft,itemtype_Bow,itemtype_Shield,itemtype_Tool,itemtype_Helmet,itemtype_Chest,itemtype_Legs,itemtype_Shoulder,itemtype_Utility,itemtype_Torch
+  type: poke, enigma•foundGear•stamp
+  condition: "<long_crafterID> = 0 AND 'name•<string_crafterName>' = 'name•' AND 'op•<string_enigma•itemOperation•kind>' = 'op•' AND <len_<byte_itemData>> >= 12 AND <int_stack> >= 1"
+  data: enigma•foundGear•stampData
+  injectData: true
+  triggerRules: false
+- name: enigma•foundGear•stampData
+  bytes:
+  - itemData, <byte_itemData>
+  strings:
+  - crafterName, <enigmaText.Gamma.FoundGear>
+  longs:
+  - crafterID, 1

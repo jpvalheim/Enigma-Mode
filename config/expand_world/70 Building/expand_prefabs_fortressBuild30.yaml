@@ -1,0 +1,195 @@
+- prefab: Piece
+  type: create
+  condition: >-
+    ((<long_creator> != 0 AND <long_creator> != -123412) AND <int_enigma•fort30build•requested> = 0 AND <int_enigma•ram•rejectRequested> = 0) AND NOT (('<prefab>' = 'bar_iron_stack' OR '<prefab>' = 'wood_window' OR '<prefab>' = 'sign') AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '')
+  bannedFilters:
+  - int, enigma•skyStarter•owned, 1
+  - int, tfAFK•fixture, 1
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 110
+    maxHeight: 30000
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 30
+    pars: enigma•fort30build•pieceProbe, <zdo>, <long_creator>, <x>, <z>, <y>
+  excludePrefab: BatteringRam
+- prefab: BatteringRam
+  type: create
+  condition: (<long_creator> != 0 AND <long_creator> != -123412) AND <int_enigma•fort30build•requested> = 0 AND <int_enigma•ram•rejectRequested>
+    = 0
+  bannedFilters:
+  - int, enigma•skyStarter•owned, 1
+  - int, tfAFK•fixture, 1
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 110
+    maxHeight: 30000
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 30
+    pars: enigma•fort30build•ramProbe, <zdo>, <long_creator>, <x>, <z>, <y>
+- prefab: LocationProxy
+  type: poke, enigma•fort30build•pieceProbe
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 30
+  condition: '''<string_enigma•skyStarter•run>'' != '''' AND (<par2> != 0 AND <par2> != -123412) AND <abs_<sub_<par3>_<x>>> < 100 AND <abs_<sub_<par4>_<z>>> < 100
+    AND <abs_<add_<sub_<par3>_<x>>_<sub_<par4>_<z>>>> < 141.42135624 AND <abs_<sub_<sub_<par3>_<x>>_<sub_<par4>_<z>>>> < 141.42135624 AND <par5> >= <add_<y>_37>'
+  poke:
+  - target: <par1>
+    pars: enigma•fort30build•pieceReject, <par2>, <zdo>, <string_enigma•skyStarter•run>
+- prefab: LocationProxy
+  type: poke, enigma•fort30build•ramProbe
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 30
+  condition: '''<string_enigma•skyStarter•run>'' != '''' AND (<par2> != 0 AND <par2> != -123412) AND <abs_<sub_<par3>_<x>>> < 100 AND <abs_<sub_<par4>_<z>>> < 100
+    AND <abs_<add_<sub_<par3>_<x>>_<sub_<par4>_<z>>>> < 141.42135624 AND <abs_<sub_<sub_<par3>_<x>>_<sub_<par4>_<z>>>> < 141.42135624 AND <par5> >= <add_<y>_37>'
+  poke:
+  - target: <par1>
+    pars: enigma•fort30build•ramReject, <par2>, <zdo>, <string_enigma•skyStarter•run>
+- prefab: BatteringRam
+  type: poke, enigma•fort30build•ramReject
+  condition: (<long_creator> != 0 AND <long_creator> != -123412) AND 'cid•<long_creator>' = 'cid•<par1>' AND '<par3>' != ''
+  poke:
+  - self: true
+    pars: enigmaRamConstructionReject, <par1>
+- prefab: Piece
+  excludePrefab: BatteringRam
+  type: poke, enigma•fort30build•pieceReject
+  condition: (<long_creator> != 0 AND <long_creator> != -123412) AND 'cid•<long_creator>' = 'cid•<par1>' AND '<par3>' != '' AND <int_enigma•fort30build•requested>
+    = 0
+  bannedFilters:
+  - int, enigma•skyStarter•owned, 1
+  - int, tfAFK•fixture, 1
+  data: enigma•fort30build•requested
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•fort30build•try
+    delay: 0.1
+  - prefab: Player
+    maxDistance: 80
+    maxHeight: 80
+    filter: long, playerID, <long_creator>
+    limit: 1
+    pars: enigma•fort30build•message
+- name: enigma•fort30build•requested
+  ints:
+  - enigma•fort30build•requested, 1
+  - enigma•fort30build•attempts, 0
+  - enigma•fort30build•held, 0
+  strings:
+  - enigma•fort30build•root, <par2>
+  - enigma•fort30build•run, <par3>
+- name: enigma•fort30build•attempt
+  ints:
+  - enigma•fort30build•attempts, <add_<int_enigma•fort30build•attempts>_1>
+  longs:
+  - enigma•fort30build•after, <addlong_<ticks>_20000000>
+- prefab: Piece
+  excludePrefab: BatteringRam
+  type: poke, enigma•fort30build•try
+  filters:
+  - int, enigma•fort30build•requested, 1
+  - int, enigma•fort30build•held, 0
+  condition: (<long_creator> != 0 AND <long_creator> != -123412) AND <int_enigma•fort30build•attempts> < 3 AND <ticks> >= <long_enigma•fort30build•after>
+  objects:
+  - prefab: LocationProxy
+    maxDistance: 150
+    maxHeight: 30000
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 30
+    - string, enigma•skyStarter•run, <string_enigma•fort30build•run>
+  objectsLimit: 1
+  data: enigma•fort30build•attempt
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•fort30build•dispatch, <add_<int_enigma•fort30build•attempts>_1>
+    delay: 0.01
+  - self: true
+    pars: enigma•fort30build•try
+    delay: 2.1
+- prefab: WearNTear
+  type: poke, enigma•fort30build•dispatch
+  filters:
+  - int, enigma•fort30build•requested, 1
+  - int, enigma•fort30build•held, 0
+  condition: (<long_creator> != 0 AND <long_creator> != -123412) AND <int_enigma•fort30build•attempts> = <par1>
+  objects:
+  - prefab: LocationProxy
+    maxDistance: 150
+    maxHeight: 30000
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 30
+    - string, enigma•skyStarter•run, <string_enigma•fort30build•run>
+  objectsLimit: 1
+  objectRpc:
+  - name: RPC_Remove
+    1: bool, false
+- prefab: Piece
+  excludePrefab: BatteringRam
+  type: poke, enigma•fort30build•try
+  filters:
+  - int, enigma•fort30build•requested, 1
+  - int, enigma•fort30build•held, 0
+  condition: <int_enigma•fort30build•attempts> >= 3 AND <ticks> >= <long_enigma•fort30build•after>
+  objects:
+  - prefab: LocationProxy
+    maxDistance: 150
+    maxHeight: 30000
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 30
+    - string, enigma•skyStarter•run, <string_enigma•fort30build•run>
+  objectsLimit: 1
+  data: int, enigma•fort30build•held, 1
+  injectData: true
+  poke:
+  - prefab: Player
+    maxDistance: 80
+    maxHeight: 80
+    filter: long, playerID, <long_creator>
+    limit: 1
+    pars: enigma•fort30build•blocked
+- prefab: LocationProxy
+  type: poke, enigma•skyAuto•recover
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 30
+  poke:
+  - prefab: Piece
+    excludePrefab: BatteringRam
+    maxDistance: 150
+    maxHeight: 30000
+    filters:
+    - int, enigma•fort30build•requested, 1
+    - int, enigma•fort30build•held, 0
+    - string, enigma•fort30build•run, <string_enigma•skyStarter•run>
+    - long, enigma•fort30build•after, -9223372036854775808;<ticks>
+    limit: 8
+    pars: enigma•fort30build•try
+- prefab: Player
+  type: poke, enigma•fort30build•message
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, Build on the outer 20 m of the platform. Bring your ram inward after building it there.
+- prefab: Player
+  type: poke, enigma•fort30build•blocked
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, This piece could not be dismantled automatically. Please remove it; building is allowed only on the outer 20 m of the platform.

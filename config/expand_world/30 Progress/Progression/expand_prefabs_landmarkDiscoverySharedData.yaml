@@ -1,0 +1,262 @@
+
+#  Expand World Prefabs is developed by Jere Kuusela
+
+# Shared lawful-sale transaction states.
+- name: enigma•lawfulSale•pending
+  persistent: true
+  ints:
+  - enigma•transaction•schema, 1
+  - enigma•transaction•routeVersion, 1
+  - enigma•transaction•state, 1
+  - enigma•transaction•attempt, 1
+  - enigma•transaction•authorized, 0
+  - enigma•transaction•inputStack, <int_stack>
+  - enigma•transaction•inputQuality, <int_quality>
+  - enigma•transaction•dispatched, 0
+  longs:
+  - enigma•transaction•generation, <addlong_1_<long_enigma•transaction•generation>>
+  - enigma•transaction•expiresAt, <addlong_<realtime>_30>
+  strings:
+  - enigma•transaction•route, lawfulSale
+  - enigma•transaction•transactionId, lawfulSale•<zdo>•<realtime>
+  - enigma•transaction•handler, <par1>
+  - enigma•transaction•value, <par2>
+  - enigma•transaction•quote, <par2>
+  - enigma•transaction•family, ordinaryDvergrSale
+  - enigma•transaction•capability, ordinaryDvergrSaleBuyer
+  - enigma•transaction•inputPrefab, <prefab>
+  - enigma•transaction•item, <zdo>
+  - enigma•transaction•player, none
+  - enigma•transaction•playerPID, none
+  - enigma•transaction•playerCID, none
+  - enigma•transaction•receiver, none
+- name: enigma•lawfulSale•playerLocked
+  persistent: true
+  ints:
+  - enigma•transaction•state, 2
+  strings:
+  - enigma•transaction•player, <par1>
+  - enigma•transaction•playerPID, <par2>
+  - enigma•transaction•playerCID, <par3>
+
+- name: enigma•lawfulSale•authorized
+  persistent: true
+  ints:
+  - enigma•transaction•state, 3
+  - enigma•transaction•authorized, 1
+  strings:
+  - enigma•transaction•player, <par1>
+  - enigma•transaction•receiver, <par2>
+  - enigma•transaction•playerPID, <par3>
+  - enigma•transaction•playerCID, <par4>
+  - enigma•transaction•receiverCapability, ordinaryDvergrSaleBuyer
+
+- name: enigma•lawfulSale•committed
+  persistent: true
+  ints:
+  - enigma•transaction•state, 4
+  - enigma•transaction•paid, 1
+  strings:
+  - enigma•transaction•player, <par1>
+  - enigma•transaction•receiver, <par2>
+  - enigma•transaction•value, <par3>
+  - enigma•transaction•playerPID, <par4>
+  - enigma•transaction•playerCID, <par5>
+
+# Only an uncommitted and unpaid lawful sale may return to the idle state.
+# marker values are deliberate non-authorities; no released receiver or route
+# can be mistaken for a live ZDO/capability handoff on a later retry.
+- name: enigma•lawfulSale•released
+  persistent: true
+  ints:
+  - enigma•transaction•state, 0
+  - enigma•transaction•inputStack, 0
+  - enigma•transaction•inputQuality, 0
+  longs:
+  - enigma•transaction•expiresAt, 0
+  strings:
+  - enigma•transaction•route, none
+  - enigma•transaction•transactionId, none
+  - enigma•transaction•value, none
+  - enigma•transaction•inputPrefab, none
+  - enigma•transaction•item, none
+  - enigma•transaction•receiver, none
+  - enigma•transaction•player, none
+  - enigma•transaction•playerPID, none
+  - enigma•transaction•playerCID, none
+- name: enigma•farLedger•pending
+  persistent: true
+  ints:
+  - enigma•transaction•inputStack, <int_stack>
+  - enigma•transaction•inputQuality, <int_quality>
+  - enigma•transaction•state, 1
+  - enigma•transaction•attempt, 1
+  longs:
+  - enigma•transaction•generation, <addlong_1_<long_enigma•transaction•generation>>
+  - enigma•farLedger•originPeer300, <par6>
+  strings:
+  - enigma•transaction•inputPrefab, <prefab>
+  - enigma•transaction•route, farLedger
+  - enigma•transaction•handler, <par1>
+  - enigma•transaction•value, <par2>
+  - enigma•farLedger•payoutRoute, <par4>
+  - enigma•transaction•item, <zdo>
+  - enigma•transaction•playerCID, <par5>
+  - enigma•farLedger•world300, <par7>
+
+- name: enigma•farLedger•playerLocked
+  persistent: true
+  ints:
+  - enigma•transaction•state, 2
+  - enigma•farLedger•quote, <floor_<mul_<string_enigma•transaction•value>_<par2>>>
+  strings:
+  - enigma•transaction•player, <par1>
+  - enigma•farLedger•trustFactor, <par2>
+
+- name: enigma•farLedger•committed
+  persistent: true
+  ints:
+  - enigma•transaction•state, 4
+  - enigma•transaction•paid, 1
+  strings:
+  - enigma•transaction•player, <par1>
+
+- name: enigma•farLedger•playerReceipt
+  ints:
+  - <cid>service•farLedger•firstRemoteSale, 1
+  strings:
+  - <cid>service•farLedger•lastSale, <par1>
+
+# Bank request, receipt, and duplicate evidence.
+- name: enigma•bank•depositPendingPhysical
+  persistent: true
+  ints:
+  - enigma•transaction•state, 1
+  - enigma•transaction•attempt, 1
+  strings:
+  - enigma•transaction•route, bankPhysical
+  - enigma•transaction•player, <par1>
+  - enigma•transaction•item, <zdo>
+
+- name: enigma•bank•depositPendingMagical
+  persistent: true
+  ints:
+  - enigma•transaction•state, 1
+  - enigma•transaction•attempt, 1
+  strings:
+  - enigma•transaction•route, bankMagical
+  - enigma•transaction•player, <par1>
+  - enigma•transaction•item, <zdo>
+
+- name: enigma•bank•depositCommitted
+  ints:
+  - <cid>dvergrbank, <add_<load_<cid>dvergrbank>_1>
+  - <cid>totaldepositsdvergrbank, <add_<load_<cid>totaldepositsdvergrbank>_1>
+  strings:
+  - <cid>landmark•bank•lastDeposit, <par1>
+
+- name: enigma•bank•depositCompleted
+  persistent: true
+  ints:
+  - enigma•transaction•state, 5
+  - enigma•transaction•paid, 1
+
+# Konar exact-pile receipt and duplicate evidence.
+- name: enigma•konar•paymentPending
+  persistent: true
+  ints:
+  - enigma•transaction•state, 1
+  - enigma•transaction•attempt, 1
+  strings:
+  - enigma•transaction•route, konar
+  - enigma•transaction•player, <par1>
+  - enigma•transaction•item, <zdo>
+  - enigma•transaction•playerPID, <par2>
+  - enigma•transaction•playerCID, <par3>
+- name: enigma•konar•paymentCommitted
+  strings:
+  - <cid>landmark•konar•lastPayment, <par1>
+
+- name: enigma•konar•paymentCompleted
+  persistent: true
+  ints:
+  - enigma•transaction•state, 5
+  - enigma•transaction•paid, 1
+
+# Coin payouts are deliberately inert when spawned with triggerRules false.
+- name: enigma•farLedger•payout999
+  ints:
+  - stack, 999
+  - enigma•transaction•payout, 1
+  - enigma•transaction•paid, 1
+  - notDepositable, 1
+
+- name: enigma•farLedger•payout3
+  ints:
+  - stack, 3
+  - enigma•transaction•payout, 1
+  - enigma•transaction•paid, 1
+  - notDepositable, 1
+
+- name: enigma•farLedger•payoutDynamic
+  ints:
+  - stack, <par2>
+  - enigma•transaction•payout, 1
+  - enigma•transaction•paid, 1
+  - notDepositable, 1
+
+- name: enigma•farLedger•payoutQuote1
+  ints:
+  - stack, <min_999_<int_enigma•farLedger•quote>>
+  - enigma•transaction•payout, 1
+  - enigma•transaction•paid, 1
+  - notDepositable, 1
+
+- name: enigma•farLedger•payoutQuote2
+  ints:
+  - stack, <min_999_<max_1_<sub_<int_enigma•farLedger•quote>_999>>>
+  - enigma•transaction•payout, 1
+  - enigma•transaction•paid, 1
+  - notDepositable, 1
+
+- name: enigma•farLedger•payoutQuote3
+  ints:
+  - stack, <min_999_<max_1_<sub_<int_enigma•farLedger•quote>_1998>>>
+  - enigma•transaction•payout, 1
+  - enigma•transaction•paid, 1
+  - notDepositable, 1
+
+- name: enigma•farLedger•payoutQuote4
+  ints:
+  - stack, <min_999_<max_1_<sub_<int_enigma•farLedger•quote>_2997>>>
+  - enigma•transaction•payout, 1
+  - enigma•transaction•paid, 1
+  - notDepositable, 1
+
+- name: enigma•lawfulSale•unpaidReleased
+  persistent: true
+  ints:
+  - enigma•transaction•paid, 0
+  - enigma•transaction•state, 0
+  - enigma•transaction•attempt, 0
+  - enigma•transaction•authorized, 0
+  - enigma•transaction•inputStack, 0
+  - enigma•transaction•inputQuality, 0
+  - enigma•transaction•dispatched, 0
+  longs:
+  - enigma•transaction•expiresAt, 0
+  strings:
+  - enigma•transaction•route, none
+  - enigma•transaction•transactionId, none
+  - enigma•transaction•handler, none
+  - enigma•transaction•value, none
+  - enigma•transaction•quote, none
+  - enigma•transaction•family, none
+  - enigma•transaction•capability, none
+  - enigma•transaction•receiverCapability, none
+  - enigma•transaction•inputPrefab, none
+  - enigma•transaction•item, none
+  - enigma•transaction•receiver, none
+  - enigma•transaction•player, none
+  - enigma•transaction•playerPID, none
+  - enigma•transaction•playerCID, none

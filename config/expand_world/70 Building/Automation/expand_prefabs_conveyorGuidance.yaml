@@ -1,0 +1,157 @@
+- prefab: Player
+  condition: ('<trim_<par>>' = 'conveyor?')
+  type: say, conveyor?
+  poke:
+  - self: true
+    pars: enigma•requestedHelp129•show, enigma•legacyHelp2193•belt, <enigmaHudIII.enigmaText.ConveyorGuidance.ConveyorsBuildAWoodenChestWithin5mOf>
+- prefab: Player
+  condition: ('<trim_<par>>' = 'removebelt')
+  type: say, removebelt
+  objects:
+  - prefab: itemstandh
+    maxDistance: 30.0
+    filter: beltbuttonleftBlue
+  objectsLimit: 1
+  poke:
+  - prefab: ashwood_halfwall_1x2
+    filter: conveyor
+    bannedFilters:
+    - int, splitterbelt, 1
+    limit: 1
+    maxDistance: 5
+    maxHeight: 4
+    parameter: enigma•conveyor•removeSegment
+- prefab: Player
+  condition: ('<trim_<par>>' = 'removebelt10')
+  type: say, removebelt10
+  objects:
+  - prefab: itemstandh
+    maxDistance: 30.0
+    filter: beltbuttonleftBlue
+  objectsLimit: 1
+  poke:
+  - prefab: ashwood_halfwall_1x2
+    filter: conveyor1
+    bannedFilters:
+    - int, splitterbelt, 1
+    limit: 10
+    maxDistance: 20
+    maxHeight: 12
+    parameter: enigma•conveyor•removeSegment
+# The owner's right control admits removal only while its paired left control is in Build mode.
+- prefab: ashwood_halfwall_1x2
+  type: poke, enigma•conveyor•removeSegment
+  filter: conveyor
+  bannedFilters:
+  - int, splitterbelt, 1
+  condition: "'<string_ewp_enigma•conveyor•powerStation>' != ''"
+  poke:
+  - prefab: itemstandh
+    maxDistance: 32
+    maxHeight: 32
+    filters:
+    - beltbuttonrightRed
+    - string, ewp_enigma•conveyor•powerId, <string_ewp_enigma•conveyor•powerStation>
+    limit: 1
+    pars: enigma•conveyor•approveRemoval, <zdo>
+- prefab: ashwood_halfwall_1x2
+  type: poke, enigma•conveyor•removeSegment
+  filter: conveyor
+  bannedFilters:
+  - int, splitterbelt, 1
+  condition: "'<string_ewp_enigma•conveyor•powerStation>' = ''"
+  objects:
+  - prefab: itemstandh
+    maxDistance: 35
+    maxHeight: 35
+    filter: beltbuttonright
+  objectsLimit: 1;1
+  poke:
+  - prefab: itemstandh
+    maxDistance: 32
+    maxHeight: 32
+    filter: beltbuttonrightRed
+    limit: 1
+    pars: enigma•conveyor•approveRemoval, <zdo>
+- prefab: itemstandh
+  type: poke, enigma•conveyor•approveRemoval
+  filter: beltbuttonrightRed
+  condition: (<int_enigma•conveyor•taggedStation> = 0 OR '<string_enigma•conveyor•station>' != '')
+  objects:
+  - prefab: itemstandh
+    maxDistance: 2.25
+    maxHeight: 1
+    filters:
+    - beltbuttonleftBlue
+    - enigma•conveyor•pairedControl
+  bannedObjects:
+  - prefab: itemstandh
+    maxDistance: 2.25
+    maxHeight: 1
+    filters:
+    - beltbuttonleft
+    - enigma•conveyor•pairedControl
+  bannedObjectsLimit: 2
+  poke:
+  - target: <par1>
+    pars: enigma•conveyor•removeAuthorized, <string_ewp_enigma•conveyor•powerId>
+
+# Each new build stamps all four pieces with the ID of the original wood piece.
+- prefab: ashwood_halfwall_1x2
+  type: poke, enigma•conveyor•removeAuthorized
+  filter: conveyor
+  condition: "'<string_enigma•conveyor•segment>' != '' AND ('<string_ewp_enigma•conveyor•powerStation>' = '' OR '<string_ewp_enigma•conveyor•powerStation>' = '<par1>')"
+  poke:
+  - prefab: ashwood_halfwall_1x2
+    filter: string, enigma•conveyor•segment, <string_enigma•conveyor•segment>
+    self: true
+    maxDistance: 3
+    maxHeight: 3
+    limit: 4
+    parameter: removeBelts
+
+# Old belts have no segment ID. Limit the search to the selected belt's footprint.
+- prefab: ashwood_halfwall_1x2
+  type: poke, enigma•conveyor•removeAuthorized
+  filter: conveyor
+  condition: "'<string_enigma•conveyor•segment>' = '' AND ('<string_ewp_enigma•conveyor•powerStation>' = '' OR '<string_ewp_enigma•conveyor•powerStation>' = '<par1>')"
+  poke:
+  - prefab: ashwood_halfwall_1x2
+    filters:
+    - conveyor1
+    - int, ewp_enigma•conveyor•powerBound, <int_ewp_enigma•conveyor•powerBound>
+    - string, ewp_enigma•conveyor•powerStation, <string_ewp_enigma•conveyor•powerStation>
+    bannedFilters:
+    - int, enigma•conveyor•taggedSegment, 1
+    - int, splitterbelt, 1
+    self: true
+    maxDistance: 1.25
+    maxHeight: 1
+    limit: 1
+    parameter: removeBelts
+  - prefab: ashwood_halfwall_1x2
+    filters:
+    - conveyor2
+    - int, ewp_enigma•conveyor•powerBound, <int_ewp_enigma•conveyor•powerBound>
+    - string, ewp_enigma•conveyor•powerStation, <string_ewp_enigma•conveyor•powerStation>
+    bannedFilters:
+    - int, enigma•conveyor•taggedSegment, 1
+    - int, splitterbelt, 1
+    self: true
+    maxDistance: 1.25
+    maxHeight: 1
+    limit: 1
+    parameter: removeBelts
+  - prefab: ashwood_halfwall_1x2
+    filter: conveyorBLANK
+    bannedFilters:
+    - int, enigma•conveyor•taggedSegment, 1
+    self: true
+    maxDistance: 1.25
+    maxHeight: 1
+    limit: 2
+    parameter: removeBelts
+- prefab: ashwood_halfwall_1x2
+  type: poke, removeBelts
+  remove: true
+  condition: <enigmaPublic282Bool•<eq_<string_Piece.m_name>_<enigmaText.Display281.Conveyor.c0dd471fdb2b>>> = 1 OR <enigmaPublic282Bool•<eq_<string_Piece.m_name>_<enigmaText.Display281.BLANK.2fa929d49a80>>> = 1

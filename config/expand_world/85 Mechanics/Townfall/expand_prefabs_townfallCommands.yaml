@@ -1,0 +1,477 @@
+- prefab: Player
+  condition: (('<trim_<par>>' = 'town?')) AND ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')
+  type: say, town?
+  weight: 1e30
+  poke:
+  - self: true
+    parameter: townfall•statusLookup3109
+- prefab: Player
+  type: poke, townfall•statusLookup3109
+  poke:
+  - prefab: Skull1
+    limit: 1
+    maxDistance: 200
+    maxHeight: 80
+    parameter: townfall•statusToPlayer <zdo>
+    filters:
+    - int, townfall•controller, 1
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+  - self: <eq_<pokecount_1=0>_0>
+    pars: enigma•requestedHelp280•show, help1991•8•1, <enigmaHudIII.enigmaText.TownfallCommands.TOWNCOMMANDSUseTownResumetownSurrendertownOrRetiretown><size=28><br><br><br><br></size>,
+      4.8
+- prefab: Skull1
+  type: poke, townfall•statusToPlayer
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•heartDamage, 0
+  poke:
+  - target: <par1>
+    pars: townfall•showStatus, <string_townfall•name>, <string_townfall•ownerName>, <string_townfall•recovery>, <int_townfall•circuit>, <int_townfall•wave>, <add_<int_townfall•active>_<int_townfall•queued>>,
+      <int_townfall•power>, Steady
+  - target: <par1>
+    pars: tf336•status, <sub_100_<int_tf336•attrition>>, <int_townfall•failedWaves>
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, townfall•statusToPlayer
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•heartDamage, 1
+  poke:
+  - target: <par1>
+    pars: townfall•showStatus, <string_townfall•name>, <string_townfall•ownerName>, <string_townfall•recovery>, <int_townfall•circuit>, <int_townfall•wave>, <add_<int_townfall•active>_<int_townfall•queued>>,
+      <int_townfall•power>, Wounded
+  - target: <par1>
+    pars: tf336•status, <sub_100_<int_tf336•attrition>>, <int_townfall•failedWaves>
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Player
+  type: poke, townfall•showStatus
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.TownfallCommands.OwnerPhaseHeartCircuitWaveInvadersPower>
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Player
+  condition: "(('<trim_<par>>' = 'foundtown?')) AND ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+  type: say, foundtown?
+  weight: 1e30
+  poke:
+  - self: true
+    pars: enigma•requestedHelp280•show, help1991•8•2, <enigmaHudIII.enigmaText.TownfallCommands.FOUNDINGATOWNClaimABedBesideA><size=28><br><br><br><br></size>, 4.8
+- prefab: Player
+  condition: "(('<trim_<par>>' = 'nametown?')) AND ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+  type: say, nametown?
+  weight: 1e30
+  poke:
+  - self: true
+    pars: enigma•requestedHelp280•show, help1991•8•3, <enigmaHudIII.enigmaText.TownfallCommands.UseNametownFollowedByOneWordUse>, 4.8
+- prefab: Player
+  type: say, nametown * *
+  weight: 1e30
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, TopLeft
+    '2': string, Use a single word for the town name.
+    '3': int, 0
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Player
+  type: say, nametown *
+  weight: 1e20
+  condition: ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0') AND "arg•<par_2>" = "arg•"
+  poke:
+  - self: true
+    pars: townfall•renameLookup4633, <par1>
+- prefab: Player
+  type: poke, townfall•renameLookup4633 *
+  triggerRules: false
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, townfall•controller, 1
+    - int, townfall•terminal, 0
+    - int, townfall•ownershipState, 1
+    - string, townfall•ownerCid, <cid>
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+    limit: 1
+    maxDistance: 12
+    maxHeight: 30
+    pars: townfall•rename, <par1>, <zdo>, <cid>
+  - self: <eq_<pokecount_1=0>_0>
+    parameter: townfall•renameNoHeart4633
+- prefab: Player
+  type: poke, townfall•renameNoHeart4633
+  triggerRules: false
+  condition: ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, TopLeft
+    '2': string, The founder must stand beside the town heart.
+    '3': int, 0
+- prefab: Skull1
+  type: poke, townfall•rename
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•ownershipState, 1
+  - int, townfall•terminal, 0
+  poke:
+  - self: true
+    pars: townfall•renameCommit, <par1>
+  - target: <par2>
+    pars: townfall•renameAck, <par3>
+  condition: ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')
+- prefab: Skull1
+  type: poke, townfall•renameCommit
+  data: string, townfall•name, <par1>
+  injectData: true
+- prefab: Player
+  type: poke, townfall•renameAck
+  condition: <owner> != 0 AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<par1>' = 'cid•<cid>' AND 'cid•<cid>' = 'cid•<long_playerID>'
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, Center
+    '2': string, <color=white>Town name saved.</color><enigma•commandHud•upper>
+    '3': int, 0
+- prefab: Player
+  condition: "(('<trim_<par>>' = 'resumetown?')) AND ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+  type: say, resumetown?
+  weight: 1e30
+  poke:
+  - self: true
+    pars: enigma•requestedHelp280•show, help1991•8•4, <enigmaHudIII.enigmaText.TownfallCommands.WAKETHETOWNWalkWithin200MetersThe>, 4.8
+- prefab: Player
+  condition: "(('<trim_<par>>' = 'resumetown')) AND ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+  type: say, resumetown
+  weight: 1e30
+  cancel: true
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, townfall•controller, 1
+    - int, townfall•state, 140
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+    limit: 1
+    maxDistance: 200
+    maxHeight: 80
+    parameter: townfall•requestResume <cid>
+  - self: <eq_<pokecount_1=0>_0>
+    parameter: townfall•resumeNoTarget4098
+- prefab: Player
+  type: poke, townfall•resumeNoTarget4098
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, TopLeft
+    '2': string, No sleeping town nearby.
+    '3': int, 0
+- prefab: Player
+  condition: "(('<trim_<par>>' = 'surrendertown?')) AND ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+  type: say, surrendertown?
+  weight: 1e30
+  poke:
+  - self: true
+    pars: enigma•requestedHelp280•show, help1991•8•5, <enigmaHudIII.enigmaText.TownfallCommands.SURRENDERTOWNFALLSurrenderPermanentlyEndsTheWarBut><size=28><br><br><br><br></size>, 4.8
+- prefab: Player
+  condition: (('<trim_<par>>' = 'surrendertown')) AND ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')
+  type: say, surrendertown
+  weight: 1e30
+  objectsLimit: 1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, townfall•controller, 1
+    - int, townfall•terminal, 0
+    - int, townfall•state, 10;150
+    - string, townfall•ownerCid, <cid>
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+    maxDistance: 12
+    maxHeight: 30
+    bannedFilter: int, townfall•state, 120;130
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, townfall•controller, 1
+    - int, townfall•terminal, 0
+    - int, townfall•state, 10;150
+    - string, townfall•ownerCid, <cid>
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+    limit: 1
+    maxDistance: 12
+    maxHeight: 30
+    parameter: townfall•requestSurrender <cid>
+    bannedFilter: int, townfall•state, 120;130
+- prefab: Player
+  condition: (('<trim_<par>>' = 'surrendertown')) AND ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')
+  type: say, surrendertown
+  weight: 1.0e+25
+  objectsLimit: 1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, townfall•controller, 1
+    - int, townfall•terminal, 0
+    - int, townfall•state, 120;130
+    - string, townfall•ownerCid, <cid>
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+    maxDistance: 12
+    maxHeight: 30
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, TopLeft
+    '2': string, Collect your Townfall reward first.
+    '3': int, 0
+- prefab: Player
+  condition: "(('<trim_<par>>' = 'surrendertown')) AND ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+  type: say, surrendertown
+  weight: 1e20
+  objectsLimit: 1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, townfall•controller, 1
+    - int, townfall•state, 170
+    - string, townfall•ownerCid, <cid>
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+    maxDistance: 12
+    maxHeight: 30
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, TopLeft
+    '2': string, The catastrophe has already begun.
+    '3': int, 0
+- prefab: Player
+  condition: "(('<trim_<par>>' = 'surrendertown')) AND ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+  type: say, surrendertown
+  weight: 1e15
+  objectsLimit: 1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, townfall•controller, 1
+    - int, townfall•terminal, 1
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+    maxDistance: 12
+    maxHeight: 30
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, TopLeft
+    '2': string, Townfall has already ended here.
+    '3': int, 0
+- prefab: Player
+  condition: "(('<trim_<par>>' = 'surrendertown')) AND ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+  type: say, surrendertown
+  weight: 1e10
+  objectsLimit: 1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, townfall•controller, 1
+    - int, townfall•terminal, 0
+    - int, townfall•state, 10;160
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+    bannedFilter: string, townfall•ownerCid, <cid>
+    maxDistance: 12
+    maxHeight: 30
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, TopLeft
+    '2': string, Only the founder can surrender.
+    '3': int, 0
+- prefab: Player
+  condition: "(('<trim_<par>>' = 'surrendertown')) AND ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+  type: say, surrendertown
+  weight: 1
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Skull1
+    maxDistance: 12
+    maxHeight: 30
+    filters:
+    - int, townfall•controller, 1
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, TopLeft
+    '2': string, Stand beside the Town Heart.
+    '3': int, 0
+- prefab: Player
+  condition: "(('<trim_<par>>' = 'retiretown?')) AND ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+  type: say, retiretown?
+  weight: 1e30
+  poke:
+  - self: true
+    pars: enigma•requestedHelp280•show, help1991•8•6, <enigmaHudIII.enigmaText.TownfallCommands.RETIRETOWNFALLAfterAFullCircuitTheFounder><size=28><br><br><br><br></size>, 4.8
+- prefab: Player
+  condition: "(('<trim_<par>>' = 'retiretown')) AND ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0') AND <realtime> >= <long_ewp_townfall•retireUntil=0>"
+  type: say, retiretown
+  weight: 1e30
+  filters:
+  - int, ewp_townfall•owned, 1
+  objectsLimit: 1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, townfall•controller, 1
+    - int, townfall•circuit, 2;999
+    - int, townfall•state, 60;70
+    - int, townfall•terminal, 0
+    - string, townfall•ownerCid, <cid>
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+    maxDistance: 12
+    maxHeight: 30
+  data: long, ewp_townfall•retireUntil, <addlong_<realtime>_15>
+  injectData: true
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, Center
+    '2': string, <color=white>Repeat <color=yellow>/say retiretown</color> within 15 seconds.</color><enigma•commandHud•upper>
+    '3': int, 0
+- prefab: Player
+  condition: "(('<trim_<par>>' = 'retiretown')) AND ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0') AND <realtime> < <long_ewp_townfall•retireUntil=0>"
+  type: say, retiretown
+  weight: 1e30
+  filters:
+  - int, ewp_townfall•owned, 1
+  objectsLimit: 1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, townfall•controller, 1
+    - int, townfall•circuit, 2;999
+    - int, townfall•state, 60;70
+    - int, townfall•terminal, 0
+    - string, townfall•ownerCid, <cid>
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+    maxDistance: 12
+    maxHeight: 30
+  data: long, ewp_townfall•retireUntil, 0
+  injectData: true
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, townfall•controller, 1
+    - string, townfall•ownerCid, <cid>
+    - int, townfall•circuit, 2;999
+    - int, townfall•state, 60;70
+    - int, townfall•terminal, 0
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+    limit: 1
+    maxDistance: 12
+    maxHeight: 30
+    parameter: townfall•retire
+- prefab: Player
+  condition: "(('<trim_<par>>' = 'retiretown')) AND ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+  type: say, retiretown
+  weight: 1
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Skull1
+    filters:
+    - int, townfall•controller, 1
+    - int, townfall•circuit, 2;999
+    - int, townfall•state, 60;70
+    - int, townfall•terminal, 0
+    - string, townfall•ownerCid, <cid>
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+    maxDistance: 12
+    maxHeight: 30
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, TopLeft
+    '2': string, Finish a circuit and stand by the Heart between wars.
+    '3': int, 0
+- prefab: FireFlies
+  type: create
+  filter: int, townfall•retireConfirm, 1
+  poke:
+  - target: <connected>
+    parameter: townfall•clearRetireConfirm
+    delay: 15
+  remove: true
+  removeDelay: 16
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Player
+  type: poke, townfall•clearRetireConfirm
+  filter: int, ewp_townfall•retireArmed, 1
+  data: int, ewp_townfall•retireArmed, 0
+  injectData: true
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Player
+  condition: "(<len_<trim_<rest_1>>> = 0) AND ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+  type: say, town*
+  weight: 1
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, TopLeft
+    '2': string, Unknown town command. Try /say town?
+    '3': int, 0

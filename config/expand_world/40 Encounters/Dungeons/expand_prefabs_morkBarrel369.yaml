@@ -1,0 +1,127 @@
+# One working entrance barrel; no confusing decorative barrels on top.
+# Native barrel scale sync is disabled; this deliberately uses no scale override.
+# No entranceReceipt, encounter authority, inventory, home binding or reward state is granted/rewritten.
+- name: enigma•mork369•visualOwner
+  ints:
+  - enigma•morkXXXII•visual, 1
+  - HasFields, 1
+  - HasFieldsContainer, 1
+  - HasFieldsPiece, 1
+  strings:
+  - Container.m_name, <enigmaText.MorkBarrel369.Name>
+  - Piece.m_name, <enigmaText.MorkBarrel369.Name>
+  - e26•mork•barrel, <string_e26•mork•barrel=<zdo>>
+- name: enigma•mork369•decor
+  persistent: true
+  ints:
+  - enigma•mork369•decor, 1
+  - HasFields, 1
+  - HasFieldsDestructible, 1
+  strings:
+  - e26•mork•barrel, <string_e26•mork•barrel=<zdo>>
+  floats:
+  - Destructible.m_health, 1E30
+  - health, 1E30
+- name: enigma•mork369•sign
+  ints:
+  - enigma•mork369•label, 1
+  strings:
+  - text, <enigmaText.MorkBarrel369.Sign>
+- prefab: piece_chest_barrel
+  type: create
+  filter: int, enigma•morkHome•entrance, 1
+  minY: 4000
+  poke:
+  - self: true
+    pars: enigma•mork369•refresh
+    delay: 0.4
+- prefab: Player
+  type: poke, enigma•mork•maintenance2521•barrelVisual * * *
+  poke:
+  - prefab: dvergrprops_barrel
+    maxDistance: 60
+    maxHeight: 12
+    filter: int, enigma•mork369•decor, 1
+    pars: enigma•morkVI•retireDecor
+    position: <par1>
+  - prefab: piece_chest_barrel
+    maxDistance: 60
+    maxHeight: 12
+    limit: 4
+    filter: int, enigma•morkHome•entrance, 1
+    bannedFilters:
+    - int, ewp_enigma•mork369•signSettled3905, 1
+    - int, e21•reset•condemned, 1
+    pars: enigma•mork369•normalize3905
+    position: <par1>
+
+- prefab: piece_chest_barrel
+  type: poke, enigma•mork369•refresh
+  minY: 4000
+  filter: int, enigma•morkHome•entrance, 1
+  bannedFilters:
+  - int, enigma•morkXXXII•visual, 1
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <load_enigma•morkXXXII•cache•<globalkey_enigma•world•id=unbound>•<string_e26•mork•barrel=<zdo>>=0>
+    = 0'
+  exec: <save_enigma•morkXXXII•cache•<globalkey_enigma•world•id=unbound>•<string_e26•mork•barrel=<zdo>>_1>
+  data: enigma•mork369•visualOwner
+  injectData: true
+
+- prefab: sign
+  type: poke, enigma•mork369•label
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_e26•mork•barrel>'''
+  bannedFilter: int, enigma•mork369•label, 1
+  data: enigma•mork369•sign
+  injectData: true
+- prefab: piece_chest_barrel
+  type: destroy
+  filter: int, enigma•morkHome•entrance, 1
+  condition: '''<string_e26•mork•barrel>'' != '''''
+  poke:
+  - prefab: dvergrprops_barrel
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, enigma•mork369•decor, 1
+    - string, e26•mork•barrel, <string_e26•mork•barrel>
+    limit: 2
+    pars: enigma•mork369•retire, <string_e26•mork•barrel>
+- prefab: dvergrprops_barrel
+  type: poke, enigma•mork369•retire
+  filter: int, enigma•mork369•decor, 1
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_e26•mork•barrel>'''
+  remove: true
+  triggerRules: false
+
+- prefab: dvergrprops_barrel
+  type: poke, enigma•morkVI•retireDecor
+  filter: int, enigma•mork369•decor, 1
+  remove: true
+  triggerRules: false
+
+# Retire only the barrel-linked old sign on a normal dungeon maintenance pass.
+- prefab: piece_chest_barrel
+  type: poke, enigma•mork369•normalize3905
+  minY: 4000
+  filter: int, enigma•morkHome•entrance, 1
+  bannedFilters:
+  - int, ewp_enigma•mork369•signSettled3905, 1
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'''
+  poke:
+  - prefab: sign
+    maxDistance: 4
+    maxHeight: 4
+    limit: 2
+    pars: e26•mork•retireSign
+    filters:
+    - string, e26•mork•barrel, <string_e26•mork•barrel=<zdo>>
+    - long, creator, 0
+  - self: true
+    pars: enigma•mork369•refresh
+  data: int, ewp_enigma•mork369•signSettled3905, 1
+  injectData: true
+  triggerRules: false

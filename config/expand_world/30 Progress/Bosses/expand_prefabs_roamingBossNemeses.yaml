@@ -1,0 +1,1156 @@
+- type: realtime, minute
+  condition: >-
+    'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND (('<load_nm344•<globalkey_enigma•world•id=unbound>•moder•state=0>' = '3' AND 'actor•<load_nm344•<globalkey_enigma•world•id=unbound>•moder•birth=none>' != 'actor•none' AND 'actor•<load_nm344•<globalkey_enigma•world•id=unbound>•moder•birth=none>' != 'actor•' AND <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<load_nm344•<globalkey_enigma•world•id=unbound>•moder•birth=none>•departed=0> = 0) OR ('<load_nm344•<globalkey_enigma•world•id=unbound>•fader•state=0>' = '3' AND 'actor•<load_nm344•<globalkey_enigma•world•id=unbound>•fader•birth=none>' != 'actor•none' AND 'actor•<load_nm344•<globalkey_enigma•world•id=unbound>•fader•birth=none>' != 'actor•' AND <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<load_nm344•<globalkey_enigma•world•id=unbound>•fader•birth=none>•departed=0> = 0) OR ('<load_nm344•<globalkey_enigma•world•id=unbound>•karl•state=0>' = '3' AND 'actor•<load_nm344•<globalkey_enigma•world•id=unbound>•karl•birth=none>' != 'actor•none' AND 'actor•<load_nm344•<globalkey_enigma•world•id=unbound>•karl•birth=none>' != 'actor•' AND <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<load_nm344•<globalkey_enigma•world•id=unbound>•karl•birth=none>•departed=0> = 0) OR ('actor•<load_nm344•<globalkey_enigma•world•id=unbound>•intro=none>' != 'actor•none' AND 'actor•<load_nm344•<globalkey_enigma•world•id=unbound>•intro=none>' != 'actor•'))
+  poke:
+  - prefab: Skull1
+    position: 7360,7420,5100
+    maxDistance: 2
+    maxHeight: 2
+    limit: 1
+    filter: int, enigma•maintenance•controller, 1
+    parameter: enigma•bossNemesis•minute343
+  triggerRules: false
+- prefab: Skull1
+  type: poke, enigma•bossNemesis•minute343
+  filter: int, enigma•maintenance•controller, 1
+  condition: >-
+    'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•'
+  poke:
+  - target: <load_nm344•<globalkey_enigma•world•id=unbound>•moder•birth=none>
+    parameter: enigma•bossNemesis•reconcile344
+  - target: <load_nm344•<globalkey_enigma•world•id=unbound>•fader•birth=none>
+    parameter: enigma•bossNemesis•reconcile344
+  - target: <load_nm344•<globalkey_enigma•world•id=unbound>•karl•birth=none>
+    parameter: enigma•bossNemesis•reconcile344
+  - target: <load_nm344•<globalkey_enigma•world•id=unbound>•intro=none>
+    parameter: enigma•karl•resumeIntro343
+  triggerRules: false
+
+# One migration for a world where the old script already woke the intro but never recorded its ZDO.
+- type: realtime, minute
+  bannedGlobalKeys: enigma_karl_released
+  condition: >-
+    'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND <load_nm344•<globalkey_enigma•world•id=unbound>•introAdoption343=0> = 0 AND 'actor•<load_nm344•<globalkey_enigma•world•id=unbound>•intro=none>' = 'actor•none'
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•introAdoption343_1>
+  poke:
+  - prefab: FrozenKing
+    filters:
+    - int, karlIntro, 1
+    - int, enigma•karl•wakeStarted, 1
+    maxDistance: 30000
+    maxHeight: 12000
+    limit: 1
+    parameter: enigma•karl•adoptIntro343
+  triggerRules: false
+
+- prefab: FrozenKing
+  type: poke, enigma•karl•adoptIntro343
+  filters:
+  - int, karlIntro, 1
+  - int, enigma•karl•wakeStarted, 1
+  bannedGlobalKeys: enigma_karl_released
+  condition: >-
+    'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND 'actor•<load_nm344•<globalkey_enigma•world•id=unbound>•intro=none>' = 'actor•none'
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•intro_<zdo>>
+  poke:
+  - self: true
+    parameter: enigma•karl•resumeIntro343
+    delay: 0.000001
+  triggerRules: false
+
+- prefab: FrozenKing
+  type: poke, enigma•karl•resumeIntro343
+  filter: int, karlIntro, 1
+  bannedGlobalKeys: enigma_karl_released
+  condition: >-
+    'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND 'actor•<load_nm344•<globalkey_enigma•world•id=unbound>•intro=none>' = 'actor•<zdo>'
+  poke:
+  - self: true
+    parameter: enigma•karl•escape
+  triggerRules: false
+- prefab: FrozenKing
+  type: poke, enigma•karl•resumeIntro343
+  filter: int, karlIntro, 1
+  globalKeys: enigma_karl_released
+  condition: >-
+    'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND 'actor•<load_nm344•<globalkey_enigma•world•id=unbound>•intro=none>' = 'actor•<zdo>'
+  exec: <clear_nm344•<globalkey_enigma•world•id=unbound>•intro>
+  poke:
+  - self: true
+    parameter: enigma•karl•leaveIntro
+  triggerRules: false
+
+- prefab: Player
+  types:
+  - poke, enigma•bossNemesis•rollModer
+  - poke, enigma•bossNemesis•roll344
+  maxY: 3000
+  biomes: Mountain,Ocean
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>'
+    = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <magnitude_<x>,<z>,0> <= 10000 AND <int_baseValue=0>
+    < 3 AND <load_<cid>bossraidactive=0> = 0 AND <realtime> >= <load_nm344•<globalkey_enigma•world•id=unbound>•grace•<cid>=0> AND <realtime> >= <load_nm344•<globalkey_enigma•world•id=unbound>•moder•until=0>
+    AND <realtime> >= <load_enigma•bossNemesis•nextModer=0> AND <realtime> >= <load_nm344•<globalkey_enigma•world•id=unbound>•moder•party•<cid>=0>) AND NOT (<load_bf393•<globalkey_enigma•world•id=unbound>•<cid>•moder•cleared=0>
+    = 1 OR (<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<cid>•moder=0> = 1 AND '<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<cid>•moder•proof>'
+    != ''))
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•moder•party•<cid>_<addlong_<realtime>_55>> <save++_nm344•<globalkey_enigma•world•id=unbound>•moder•rolls>
+  poke:
+  - parameter: enigma•bossNemesis•party344Moder
+    prefab: Player
+    limit: 0
+    maxDistance: 120
+    maxHeight: 100
+  - parameter: enigma•bossNemesis•chance344Moder
+    self: true
+- prefab: Player
+  type: poke, enigma•bossNemesis•party344Moder
+  biomes: Mountain,Ocean
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''char•<pchar>'' = ''char•<zdo>''
+    OR (''pid•<pid>'' = ''pid•Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))'
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•moder•party•<cid>_<addlong_<realtime>_55>>
+- prefab: Player
+  type: poke, enigma•bossNemesis•chance344Moder
+  chance: 0.0266666667
+  poke:
+  - parameter: enigma•bossNemesis•tryModer
+    self: true
+- prefab: Player
+  type: poke, enigma•bossNemesis•tryModer
+  maxY: 3000
+  biomes: Mountain,Ocean
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>'
+    = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <magnitude_<x>,<z>,0> <= 10000 AND <int_baseValue=0>
+    < 3 AND <load_<cid>bossraidactive=0> = 0 AND <realtime> >= <load_nm344•<globalkey_enigma•world•id=unbound>•grace•<cid>=0> AND <realtime> >= <load_nm344•<globalkey_enigma•world•id=unbound>•moder•until=0>
+    AND <realtime> >= <load_enigma•bossNemesis•nextModer=0>) AND NOT (<load_bf393•<globalkey_enigma•world•id=unbound>•<cid>•moder•cleared=0> = 1 OR (<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<cid>•moder=0>
+    = 1 AND '<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<cid>•moder•proof>' != ''))
+  exec: <save++_nm344•<globalkey_enigma•world•id=unbound>•moder•generation> <save_nm344•<globalkey_enigma•world•id=unbound>•moder•state_1>
+    <save_nm344•<globalkey_enigma•world•id=unbound>•moder•until_<addlong_<realtime>_8>> <save_nm344•<globalkey_enigma•world•id=unbound>•moder•sponsor_<zdo>> <save_nm344•<globalkey_enigma•world•id=unbound>•moder•cid_<cid>>
+    <save_nm344•<globalkey_enigma•world•id=unbound>•moder•probe_none> <save_nm344•<globalkey_enigma•world•id=unbound>•moder•birth_none>
+  spawn:
+  - prefab: Skull1
+    data: nm344ProbeModer
+    pos: 0,75,25
+    snap: false
+    owner: 0
+    delay: 0.01
+    triggerRules: true
+- prefab: Skull1
+  type: create
+  filter: string, nm344Kind, moder
+  condition: <int_nm344Probe> = 1
+  poke:
+  - parameter: nm344ValidateModer
+    self: true
+    delay: 0.01
+  - parameter: nm344ProbeExpire
+    self: true
+    delay: 8
+- prefab: Skull1
+  type: poke, nm344ValidateModer
+  maxY: 3000
+  biomes: Mountain,Ocean
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  - prefab: piece_workbench,forge,piece_stonecutter,guard_stone
+    maxDistance: 35
+    maxHeight: 30
+  - prefab: Skull1
+    maxDistance: 100
+    maxHeight: 100
+    filter: int, bossRaidController, 1
+  condition: (<int_nm344Probe> = 1 AND '<string_nm344World>' = '<globalkey_enigma•world•id=unbound>' AND <long_nm344Generation> = <load_nm344•<globalkey_enigma•world•id=unbound>•moder•generation=0>
+    AND <load_nm344•<globalkey_enigma•world•id=unbound>•moder•state=0> = 1 AND <realtime> < <load_nm344•<globalkey_enigma•world•id=unbound>•moder•until=0> AND '<load_nm344•<globalkey_enigma•world•id=unbound>•moder•probe=none>'
+    = 'none' AND '<string_nm344Sponsor>' = '<load_nm344•<globalkey_enigma•world•id=unbound>•moder•sponsor=none>' AND <magnitude_<x>,<z>,0> <= 10000 AND <sub_<y>_<snap>>
+    >= 12) AND NOT (<load_bf393•<globalkey_enigma•world•id=unbound>•<string_nm344Cid>•moder•cleared=0> = 1 OR (<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<string_nm344Cid>•moder=0>
+    = 1 AND '<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<string_nm344Cid>•moder•proof>' != ''))
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•moder•probe_<zdo>>
+  poke:
+  - parameter: nm344SponsorConfirmModer <zdo> <long_nm344Generation> <pos>
+    target: <string_nm344Sponsor>
+  bannedObjectsLimit: 1
+- prefab: Player
+  type: poke, nm344SponsorConfirmModer
+  maxY: 3000
+  biomes: Mountain,Ocean
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>'
+    = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <magnitude_<x>,<z>,0> <= 10000 AND <int_baseValue=0>
+    < 3 AND <load_<cid>bossraidactive=0> = 0 AND <realtime> >= <load_nm344•<globalkey_enigma•world•id=unbound>•grace•<cid>=0> AND '<load_nm344•<globalkey_enigma•world•id=unbound>•moder•sponsor=none>'
+    = '<zdo>' AND '<load_nm344•<globalkey_enigma•world•id=unbound>•moder•cid=none>' = '<cid>' AND '<load_nm344•<globalkey_enigma•world•id=unbound>•moder•probe=none>'
+    = '<par1>' AND <par2> = <load_nm344•<globalkey_enigma•world•id=unbound>•moder•generation=0> AND <load_nm344•<globalkey_enigma•world•id=unbound>•moder•state=0>
+    = 1 AND <realtime> < <load_nm344•<globalkey_enigma•world•id=unbound>•moder•until=0> AND <distance_<pos>_<par3>=999999> <= 120) AND NOT (<load_bf393•<globalkey_enigma•world•id=unbound>•<cid>•moder•cleared=0>
+    = 1 OR (<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<cid>•moder=0> = 1 AND '<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<cid>•moder•proof>'
+    != ''))
+  poke:
+  - parameter: nm344SpawnModer <zdo> <cid> <par2>
+    target: <par1>
+- prefab: Skull1
+  type: poke, nm344SpawnModer
+  maxY: 3000
+  biomes: Mountain,Ocean
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  - prefab: piece_workbench,forge,piece_stonecutter,guard_stone
+    maxDistance: 35
+    maxHeight: 30
+  - prefab: Skull1
+    maxDistance: 100
+    maxHeight: 100
+    filter: int, bossRaidController, 1
+  condition: (<int_nm344Probe> = 1 AND '<string_nm344World>' = '<globalkey_enigma•world•id=unbound>' AND '<par1>' = '<string_nm344Sponsor>' AND '<par2>' = '<string_nm344Cid>'
+    AND <par3> = <long_nm344Generation> AND <long_nm344Generation> = <load_nm344•<globalkey_enigma•world•id=unbound>•moder•generation=0> AND '<load_nm344•<globalkey_enigma•world•id=unbound>•moder•probe=none>'
+    = '<zdo>' AND <load_nm344•<globalkey_enigma•world•id=unbound>•moder•state=0> = 1 AND <realtime> < <load_nm344•<globalkey_enigma•world•id=unbound>•moder•until=0>)
+    AND NOT (<load_bf393•<globalkey_enigma•world•id=unbound>•<string_nm344Cid>•moder•cleared=0> = 1 OR (<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<string_nm344Cid>•moder=0>
+    = 1 AND '<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<string_nm344Cid>•moder•proof>' != ''))
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•moder•state_2> <save_nm344•<globalkey_enigma•world•id=unbound>•moder•birthUntil_<addlong_<realtime>_3>> <save_nm344•<globalkey_enigma•world•id=unbound>•moder•until_<addlong_<realtime>_50>>
+  spawn:
+  - prefab: fx_himminafl_hit
+    snap: false
+    triggerRules: false
+  - prefab: fx_frozenking_chain_fury_ascending
+    snap: false
+    delay: 0.4
+    triggerRules: false
+  - prefab: Dragon
+    data: enigma•bossNemesis•moder
+    snap: false
+    owner: 0
+    delay: 1.0
+    triggerRules: true
+  bannedObjectsLimit: 1
+- prefab: Dragon
+  type: create
+  filter: int, bossNemesis, 1
+  condition: (<int_nm344Schema> = 1 AND '<string_enigmaBossRole>' = 'roaming' AND '<string_nm344World>' = '<globalkey_enigma•world•id=unbound>' AND <long_nm344Generation>
+    = <load_nm344•<globalkey_enigma•world•id=unbound>•moder•generation=0> AND <load_nm344•<globalkey_enigma•world•id=unbound>•moder•state=0> = 2 AND <realtime> <=
+    <load_nm344•<globalkey_enigma•world•id=unbound>•moder•birthUntil=0> AND '<load_nm344•<globalkey_enigma•world•id=unbound>•moder•birth=none>' = 'none' AND '<string_enigma•bossNemesis•sponsorZdo>'
+    = '<load_nm344•<globalkey_enigma•world•id=unbound>•moder•sponsor=none>' AND 'cid•<long_enigma•bossNemesis•sponsorId>' = 'cid•<load_nm344•<globalkey_enigma•world•id=unbound>•moder•cid=none>')
+    AND NOT (<load_bf393•<globalkey_enigma•world•id=unbound>•<long_enigma•bossNemesis•sponsorId>•moder•cleared=0> = 1 OR (<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<long_enigma•bossNemesis•sponsorId>•moder=0>
+    = 1 AND '<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<long_enigma•bossNemesis•sponsorId>•moder•proof>' != ''))
+  owner: 0
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•moder•birth_<zdo>> <save_nm344•<globalkey_enigma•world•id=unbound>•moder•state_3> <save_enigma•bossNemesis•nextModer_<addlong_<realtime>_600>>
+    <save_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•sample_<ticks>> <save++_nm344•<globalkey_enigma•world•id=unbound>•moder•births>
+  poke:
+  - parameter: nm344FoundModer <long_enigma•bossNemesis•sponsorId> <long_nm344Generation> <zdo>
+    target: <string_enigma•bossNemesis•sponsorZdo>
+  - parameter: enigma•bossNemesis•resume344
+    self: true
+    delay: 0.01
+  - parameter: enigma•bossNemesis•timeout
+    self: true
+    delay: 40
+- prefab: Player
+  type: poke, nm344FoundModer
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''char•<pchar>''
+    = ''char•<zdo>'' OR (''pid•<pid>'' = ''pid•Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound''
+    AND ''cid•<par1>'' = ''cid•<cid>'' AND ''actor•<zdo>'' = ''actor•<load_nm344•<globalkey_enigma•world•id=unbound>•moder•sponsor=none>'' AND ''cid•<cid>''
+    = ''cid•<load_nm344•<globalkey_enigma•world•id=unbound>•moder•cid=none>'' AND <par2> = <load_nm344•<globalkey_enigma•world•id=unbound>•moder•generation=0>
+    AND <load_nm344•<globalkey_enigma•world•id=unbound>•moder•state=0> = 3 AND ''birth•<par3>'' = ''birth•<load_nm344•<globalkey_enigma•world•id=unbound>•moder•birth=none>''
+    AND ''<par3>'' != ''none'' AND ''birth•<par3>'' != ''birth•<load_nm344•<globalkey_enigma•world•id=unbound>•moder•announced=none>'' AND ''<pname>'' !=
+    '''''
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•moder•announced_<par3>>
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><size=75%>💀 <color=red>Moder found you.</color> 💀</size><br><br><br><br><br><br><br><br><br><br><br></color>"
+    3: int, 0
+    repeat: 3
+    repeatInterval: 0.9
+    overwrite: true
+- prefab: Dragon
+  type: create
+  filter: int, bossNemesis, 1
+  condition: <int_nm344Schema> = 1 AND NOT ( '<string_enigmaBossRole>' = 'roaming' AND '<string_nm344World>' = '<globalkey_enigma•world•id=unbound>' AND <long_nm344Generation>
+    = <load_nm344•<globalkey_enigma•world•id=unbound>•moder•generation=0> AND <load_nm344•<globalkey_enigma•world•id=unbound>•moder•state=0> = 2 AND <realtime> <= <load_nm344•<globalkey_enigma•world•id=unbound>•moder•birthUntil=0>
+    AND '<load_nm344•<globalkey_enigma•world•id=unbound>•moder•birth=none>' = 'none' AND '<string_enigma•bossNemesis•sponsorZdo>' = '<load_nm344•<globalkey_enigma•world•id=unbound>•moder•sponsor=none>'
+    AND 'cid•<long_enigma•bossNemesis•sponsorId>' = 'cid•<load_nm344•<globalkey_enigma•world•id=unbound>•moder•cid=none>')
+  poke:
+  - parameter: enigma•bossNemesis•depart invalidBirth
+    self: true
+- prefab: Dragon
+  types:
+  - poke, enigma•bossNemesis•check
+  - create
+  filter: int, bossNemesis, 1
+  poke:
+  - parameter: enigma•bossNemesis•depart sponsorVictory
+    self: true
+  condition: '''<string_nm344World>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<string_enigmaBossRole>'' = ''roaming'' AND (<load_bf393•<globalkey_enigma•world•id=unbound>•<long_enigma•bossNemesis•sponsorId>•moder•cleared=0>
+    = 1 OR (<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<long_enigma•bossNemesis•sponsorId>•moder=0> = 1 AND ''<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<long_enigma•bossNemesis•sponsorId>•moder•proof>''
+    != ''''))'
+- name: nm344ProbeModer
+  persistent: false
+  ints:
+  - nm344Probe, 1
+  - enigma•nonKillDeparture, 1
+  - shapeShifter, 1
+  strings:
+  - nm344World, <globalkey_enigma•world•id=unbound>
+  - nm344Kind, moder
+  - nm344Sponsor, <zdo>
+  - nm344Cid, <cid>
+  longs:
+  - nm344Generation, <load_nm344•<globalkey_enigma•world•id=unbound>•moder•generation=0>
+  floats:
+  - scaleScalar, 0
+  - nm344SponsorY, <y>
+- prefab: Player
+  types:
+  - poke, enigma•bossNemesis•rollFader
+  - poke, enigma•bossNemesis•roll344
+  maxY: 3000
+  biomes: AshLands
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>'
+    = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <magnitude_<x>,<z>,0> <= 10000 AND <int_baseValue=0>
+    < 3 AND <load_<cid>bossraidactive=0> = 0 AND <realtime> >= <load_nm344•<globalkey_enigma•world•id=unbound>•grace•<cid>=0> AND <realtime> >= <load_nm344•<globalkey_enigma•world•id=unbound>•fader•until=0>
+    AND <realtime> >= <load_enigma•bossNemesis•nextFader=0> AND <realtime> >= <load_nm344•<globalkey_enigma•world•id=unbound>•fader•party•<cid>=0>) AND NOT (<load_bf393•<globalkey_enigma•world•id=unbound>•<cid>•fader•cleared=0>
+    = 1 OR (<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<cid>•fader=0> = 1 AND '<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<cid>•fader•proof>'
+    != ''))
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•fader•party•<cid>_<addlong_<realtime>_55>> <save++_nm344•<globalkey_enigma•world•id=unbound>•fader•rolls>
+  poke:
+  - parameter: enigma•bossNemesis•party344Fader
+    prefab: Player
+    limit: 0
+    maxDistance: 120
+    maxHeight: 100
+  - parameter: enigma•bossNemesis•chance344Fader
+    self: true
+- prefab: Player
+  type: poke, enigma•bossNemesis•party344Fader
+  biomes: AshLands
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''char•<pchar>'' = ''char•<zdo>''
+    OR (''pid•<pid>'' = ''pid•Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))'
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•fader•party•<cid>_<addlong_<realtime>_55>>
+- prefab: Player
+  type: poke, enigma•bossNemesis•chance344Fader
+  chance: 0.0266666667
+  poke:
+  - parameter: enigma•bossNemesis•tryFader
+    self: true
+- prefab: Player
+  type: poke, enigma•bossNemesis•tryFader
+  maxY: 3000
+  biomes: AshLands
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>'
+    = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <magnitude_<x>,<z>,0> <= 10000 AND <int_baseValue=0>
+    < 3 AND <load_<cid>bossraidactive=0> = 0 AND <realtime> >= <load_nm344•<globalkey_enigma•world•id=unbound>•grace•<cid>=0> AND <realtime> >= <load_nm344•<globalkey_enigma•world•id=unbound>•fader•until=0>
+    AND <realtime> >= <load_enigma•bossNemesis•nextFader=0>) AND NOT (<load_bf393•<globalkey_enigma•world•id=unbound>•<cid>•fader•cleared=0> = 1 OR (<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<cid>•fader=0>
+    = 1 AND '<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<cid>•fader•proof>' != ''))
+  exec: <save++_nm344•<globalkey_enigma•world•id=unbound>•fader•generation> <save_nm344•<globalkey_enigma•world•id=unbound>•fader•state_1>
+    <save_nm344•<globalkey_enigma•world•id=unbound>•fader•until_<addlong_<realtime>_8>> <save_nm344•<globalkey_enigma•world•id=unbound>•fader•sponsor_<zdo>> <save_nm344•<globalkey_enigma•world•id=unbound>•fader•cid_<cid>>
+    <save_nm344•<globalkey_enigma•world•id=unbound>•fader•probe_none> <save_nm344•<globalkey_enigma•world•id=unbound>•fader•birth_none>
+  spawn:
+  - prefab: Skull1
+    data: nm344ProbeFader
+    pos: 0,60,0
+    snap: true
+    owner: 0
+    delay: 0.01
+    triggerRules: true
+- prefab: Skull1
+  type: create
+  filter: string, nm344Kind, fader
+  condition: <int_nm344Probe> = 1
+  poke:
+  - parameter: nm344ValidateFader
+    self: true
+    delay: 0.01
+  - parameter: nm344ProbeExpire
+    self: true
+    delay: 8
+- prefab: Skull1
+  type: poke, nm344ValidateFader
+  maxY: 3000
+  biomes: AshLands
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  - prefab: piece_workbench,forge,piece_stonecutter,guard_stone
+    maxDistance: 35
+    maxHeight: 30
+  - prefab: Skull1
+    maxDistance: 100
+    maxHeight: 100
+    filter: int, bossRaidController, 1
+  minAltitude: 2
+  condition: (<int_nm344Probe> = 1 AND '<string_nm344World>' = '<globalkey_enigma•world•id=unbound>' AND <long_nm344Generation> = <load_nm344•<globalkey_enigma•world•id=unbound>•fader•generation=0>
+    AND <load_nm344•<globalkey_enigma•world•id=unbound>•fader•state=0> = 1 AND <realtime> < <load_nm344•<globalkey_enigma•world•id=unbound>•fader•until=0> AND '<load_nm344•<globalkey_enigma•world•id=unbound>•fader•probe=none>'
+    = 'none' AND '<string_nm344Sponsor>' = '<load_nm344•<globalkey_enigma•world•id=unbound>•fader•sponsor=none>' AND <magnitude_<x>,<z>,0> <= 10000 AND <abs_<sub_<y>_<float_nm344SponsorY>>>
+    <= 12) AND NOT (<load_bf393•<globalkey_enigma•world•id=unbound>•<string_nm344Cid>•fader•cleared=0> = 1 OR (<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<string_nm344Cid>•fader=0>
+    = 1 AND '<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<string_nm344Cid>•fader•proof>' != ''))
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•fader•probe_<zdo>>
+  poke:
+  - parameter: nm344SponsorConfirmFader <zdo> <long_nm344Generation> <pos>
+    target: <string_nm344Sponsor>
+  bannedObjectsLimit: 1
+- prefab: Player
+  type: poke, nm344SponsorConfirmFader
+  maxY: 3000
+  biomes: AshLands
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>'
+    = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <magnitude_<x>,<z>,0> <= 10000 AND <int_baseValue=0>
+    < 3 AND <load_<cid>bossraidactive=0> = 0 AND <realtime> >= <load_nm344•<globalkey_enigma•world•id=unbound>•grace•<cid>=0> AND '<load_nm344•<globalkey_enigma•world•id=unbound>•fader•sponsor=none>'
+    = '<zdo>' AND '<load_nm344•<globalkey_enigma•world•id=unbound>•fader•cid=none>' = '<cid>' AND '<load_nm344•<globalkey_enigma•world•id=unbound>•fader•probe=none>'
+    = '<par1>' AND <par2> = <load_nm344•<globalkey_enigma•world•id=unbound>•fader•generation=0> AND <load_nm344•<globalkey_enigma•world•id=unbound>•fader•state=0>
+    = 1 AND <realtime> < <load_nm344•<globalkey_enigma•world•id=unbound>•fader•until=0> AND <distance_<pos>_<par3>=999999> <= 120) AND NOT (<load_bf393•<globalkey_enigma•world•id=unbound>•<cid>•fader•cleared=0>
+    = 1 OR (<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<cid>•fader=0> = 1 AND '<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<cid>•fader•proof>'
+    != ''))
+  poke:
+  - parameter: nm344SpawnFader <zdo> <cid> <par2>
+    target: <par1>
+- prefab: Skull1
+  type: poke, nm344SpawnFader
+  maxY: 3000
+  biomes: AshLands
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  - prefab: piece_workbench,forge,piece_stonecutter,guard_stone
+    maxDistance: 35
+    maxHeight: 30
+  - prefab: Skull1
+    maxDistance: 100
+    maxHeight: 100
+    filter: int, bossRaidController, 1
+  minAltitude: 2
+  condition: (<int_nm344Probe> = 1 AND '<string_nm344World>' = '<globalkey_enigma•world•id=unbound>' AND '<par1>' = '<string_nm344Sponsor>' AND '<par2>' = '<string_nm344Cid>'
+    AND <par3> = <long_nm344Generation> AND <long_nm344Generation> = <load_nm344•<globalkey_enigma•world•id=unbound>•fader•generation=0> AND '<load_nm344•<globalkey_enigma•world•id=unbound>•fader•probe=none>'
+    = '<zdo>' AND <load_nm344•<globalkey_enigma•world•id=unbound>•fader•state=0> = 1 AND <realtime> < <load_nm344•<globalkey_enigma•world•id=unbound>•fader•until=0>)
+    AND NOT (<load_bf393•<globalkey_enigma•world•id=unbound>•<string_nm344Cid>•fader•cleared=0> = 1 OR (<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<string_nm344Cid>•fader=0>
+    = 1 AND '<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<string_nm344Cid>•fader•proof>' != ''))
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•fader•state_2> <save_nm344•<globalkey_enigma•world•id=unbound>•fader•birthUntil_<addlong_<realtime>_3>> <save_nm344•<globalkey_enigma•world•id=unbound>•fader•until_<addlong_<realtime>_70>>
+  spawn:
+  - prefab: fx_himminafl_hit
+    snap: false
+    triggerRules: false
+  - prefab: fx_frozenking_chain_fury_ascending
+    snap: false
+    delay: 0.4
+    triggerRules: false
+  - prefab: Fader
+    data: enigma•bossNemesis•fader
+    snap: false
+    owner: 0
+    delay: 1.0
+    triggerRules: true
+  bannedObjectsLimit: 1
+- prefab: Fader
+  type: create
+  filter: int, bossNemesis, 1
+  condition: (<int_nm344Schema> = 1 AND '<string_enigmaBossRole>' = 'roaming' AND '<string_nm344World>' = '<globalkey_enigma•world•id=unbound>' AND <long_nm344Generation>
+    = <load_nm344•<globalkey_enigma•world•id=unbound>•fader•generation=0> AND <load_nm344•<globalkey_enigma•world•id=unbound>•fader•state=0> = 2 AND <realtime> <=
+    <load_nm344•<globalkey_enigma•world•id=unbound>•fader•birthUntil=0> AND '<load_nm344•<globalkey_enigma•world•id=unbound>•fader•birth=none>' = 'none' AND '<string_enigma•bossNemesis•sponsorZdo>'
+    = '<load_nm344•<globalkey_enigma•world•id=unbound>•fader•sponsor=none>' AND 'cid•<long_enigma•bossNemesis•sponsorId>' = 'cid•<load_nm344•<globalkey_enigma•world•id=unbound>•fader•cid=none>')
+    AND NOT (<load_bf393•<globalkey_enigma•world•id=unbound>•<long_enigma•bossNemesis•sponsorId>•fader•cleared=0> = 1 OR (<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<long_enigma•bossNemesis•sponsorId>•fader=0>
+    = 1 AND '<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<long_enigma•bossNemesis•sponsorId>•fader•proof>' != ''))
+  owner: 0
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•fader•birth_<zdo>> <save_nm344•<globalkey_enigma•world•id=unbound>•fader•state_3> <save_enigma•bossNemesis•nextFader_<addlong_<realtime>_720>>
+    <save_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•sample_<ticks>> <save++_nm344•<globalkey_enigma•world•id=unbound>•fader•births>
+  poke:
+  - parameter: nm344FoundFader <long_enigma•bossNemesis•sponsorId> <long_nm344Generation> <zdo>
+    target: <string_enigma•bossNemesis•sponsorZdo>
+  - parameter: enigma•bossNemesis•resume344
+    self: true
+    delay: 0.01
+  - parameter: enigma•bossNemesis•timeout
+    self: true
+    delay: 60
+  spawn:
+  - prefab: sfx_fader_bell
+    triggerRules: false
+- prefab: Player
+  type: poke, nm344FoundFader
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''char•<pchar>''
+    = ''char•<zdo>'' OR (''pid•<pid>'' = ''pid•Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound''
+    AND ''cid•<par1>'' = ''cid•<cid>'' AND ''actor•<zdo>'' = ''actor•<load_nm344•<globalkey_enigma•world•id=unbound>•fader•sponsor=none>'' AND ''cid•<cid>''
+    = ''cid•<load_nm344•<globalkey_enigma•world•id=unbound>•fader•cid=none>'' AND <par2> = <load_nm344•<globalkey_enigma•world•id=unbound>•fader•generation=0>
+    AND <load_nm344•<globalkey_enigma•world•id=unbound>•fader•state=0> = 3 AND ''birth•<par3>'' = ''birth•<load_nm344•<globalkey_enigma•world•id=unbound>•fader•birth=none>''
+    AND ''<par3>'' != ''none'' AND ''birth•<par3>'' != ''birth•<load_nm344•<globalkey_enigma•world•id=unbound>•fader•announced=none>'' AND ''<pname>'' !=
+    '''''
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•fader•announced_<par3>>
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><size=75%>💀 <color=red>Fader found you.</color> 💀</size><br><br><br><br><br><br><br><br><br><br><br></color>"
+    3: int, 0
+    repeat: 3
+    repeatInterval: 0.9
+    overwrite: true
+- prefab: Fader
+  type: create
+  filter: int, bossNemesis, 1
+  condition: <int_nm344Schema> = 1 AND NOT ( '<string_enigmaBossRole>' = 'roaming' AND '<string_nm344World>' = '<globalkey_enigma•world•id=unbound>' AND <long_nm344Generation>
+    = <load_nm344•<globalkey_enigma•world•id=unbound>•fader•generation=0> AND <load_nm344•<globalkey_enigma•world•id=unbound>•fader•state=0> = 2 AND <realtime> <= <load_nm344•<globalkey_enigma•world•id=unbound>•fader•birthUntil=0>
+    AND '<load_nm344•<globalkey_enigma•world•id=unbound>•fader•birth=none>' = 'none' AND '<string_enigma•bossNemesis•sponsorZdo>' = '<load_nm344•<globalkey_enigma•world•id=unbound>•fader•sponsor=none>'
+    AND 'cid•<long_enigma•bossNemesis•sponsorId>' = 'cid•<load_nm344•<globalkey_enigma•world•id=unbound>•fader•cid=none>')
+  poke:
+  - parameter: enigma•bossNemesis•depart invalidBirth
+    self: true
+- prefab: Fader
+  types:
+  - poke, enigma•bossNemesis•check
+  - create
+  filter: int, bossNemesis, 1
+  poke:
+  - parameter: enigma•bossNemesis•depart sponsorVictory
+    self: true
+  condition: '''<string_nm344World>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<string_enigmaBossRole>'' = ''roaming'' AND (<load_bf393•<globalkey_enigma•world•id=unbound>•<long_enigma•bossNemesis•sponsorId>•fader•cleared=0>
+    = 1 OR (<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<long_enigma•bossNemesis•sponsorId>•fader=0> = 1 AND ''<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<long_enigma•bossNemesis•sponsorId>•fader•proof>''
+    != ''''))'
+- name: nm344ProbeFader
+  persistent: false
+  ints:
+  - nm344Probe, 1
+  - enigma•nonKillDeparture, 1
+  - shapeShifter, 1
+  strings:
+  - nm344World, <globalkey_enigma•world•id=unbound>
+  - nm344Kind, fader
+  - nm344Sponsor, <zdo>
+  - nm344Cid, <cid>
+  longs:
+  - nm344Generation, <load_nm344•<globalkey_enigma•world•id=unbound>•fader•generation=0>
+  floats:
+  - scaleScalar, 0
+  - nm344SponsorY, <y>
+- prefab: Player
+  types:
+  - poke, enigma•bossNemesis•rollKarl
+  - poke, enigma•bossNemesis•roll344
+  maxY: 3000
+  biomes: DeepNorth
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  globalKeys: enigma_karl_released
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>'
+    = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <magnitude_<x>,<z>,0> <= 10000 AND <int_baseValue=0>
+    < 3 AND <load_<cid>bossraidactive=0> = 0 AND <realtime> >= <load_nm344•<globalkey_enigma•world•id=unbound>•grace•<cid>=0> AND <realtime> >= <load_nm344•<globalkey_enigma•world•id=unbound>•karl•until=0>
+    AND <realtime> >= <load_enigma•bossNemesis•nextKarl=0> AND <realtime> >= <load_nm344•<globalkey_enigma•world•id=unbound>•karl•party•<cid>=0>) AND NOT (<load_bf393•<globalkey_enigma•world•id=unbound>•<cid>•karl•cleared=0>
+    = 1 OR (<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<cid>•karl=0> = 1 AND '<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<cid>•karl•proof>'
+    != ''))
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•karl•party•<cid>_<addlong_<realtime>_55>> <save++_nm344•<globalkey_enigma•world•id=unbound>•karl•rolls>
+  poke:
+  - parameter: enigma•bossNemesis•party344Karl
+    prefab: Player
+    limit: 0
+    maxDistance: 120
+    maxHeight: 100
+  - parameter: enigma•bossNemesis•chance344Karl
+    self: true
+- prefab: Player
+  type: poke, enigma•bossNemesis•party344Karl
+  biomes: DeepNorth
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''char•<pchar>'' = ''char•<zdo>''
+    OR (''pid•<pid>'' = ''pid•Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))'
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•karl•party•<cid>_<addlong_<realtime>_55>>
+- prefab: Player
+  type: poke, enigma•bossNemesis•chance344Karl
+  chance: 0.0233333333
+  poke:
+  - parameter: enigma•bossNemesis•tryKarl
+    self: true
+- prefab: Player
+  type: poke, enigma•bossNemesis•tryKarl
+  maxY: 3000
+  biomes: DeepNorth
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  globalKeys: enigma_karl_released
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>'
+    = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <magnitude_<x>,<z>,0> <= 10000 AND <int_baseValue=0>
+    < 3 AND <load_<cid>bossraidactive=0> = 0 AND <realtime> >= <load_nm344•<globalkey_enigma•world•id=unbound>•grace•<cid>=0> AND <realtime> >= <load_nm344•<globalkey_enigma•world•id=unbound>•karl•until=0>
+    AND <realtime> >= <load_enigma•bossNemesis•nextKarl=0>) AND NOT (<load_bf393•<globalkey_enigma•world•id=unbound>•<cid>•karl•cleared=0> = 1 OR (<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<cid>•karl=0>
+    = 1 AND '<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<cid>•karl•proof>' != ''))
+  exec: <save++_nm344•<globalkey_enigma•world•id=unbound>•karl•generation> <save_nm344•<globalkey_enigma•world•id=unbound>•karl•state_1>
+    <save_nm344•<globalkey_enigma•world•id=unbound>•karl•until_<addlong_<realtime>_8>> <save_nm344•<globalkey_enigma•world•id=unbound>•karl•sponsor_<zdo>> <save_nm344•<globalkey_enigma•world•id=unbound>•karl•cid_<cid>>
+    <save_nm344•<globalkey_enigma•world•id=unbound>•karl•probe_none> <save_nm344•<globalkey_enigma•world•id=unbound>•karl•birth_none>
+  spawn:
+  - prefab: Skull1
+    data: nm344ProbeKarl
+    pos: 0,60,0
+    snap: true
+    owner: 0
+    delay: 0.01
+    triggerRules: true
+- prefab: Skull1
+  type: create
+  filter: string, nm344Kind, karl
+  condition: <int_nm344Probe> = 1
+  poke:
+  - parameter: nm344ValidateKarl
+    self: true
+    delay: 0.01
+  - parameter: nm344ProbeExpire
+    self: true
+    delay: 8
+- prefab: Skull1
+  type: poke, nm344ValidateKarl
+  maxY: 3000
+  biomes: DeepNorth
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  - prefab: piece_workbench,forge,piece_stonecutter,guard_stone
+    maxDistance: 35
+    maxHeight: 30
+  - prefab: Skull1
+    maxDistance: 100
+    maxHeight: 100
+    filter: int, bossRaidController, 1
+  globalKeys: enigma_karl_released
+  minAltitude: 2
+  condition: (<int_nm344Probe> = 1 AND '<string_nm344World>' = '<globalkey_enigma•world•id=unbound>' AND <long_nm344Generation> = <load_nm344•<globalkey_enigma•world•id=unbound>•karl•generation=0>
+    AND <load_nm344•<globalkey_enigma•world•id=unbound>•karl•state=0> = 1 AND <realtime> < <load_nm344•<globalkey_enigma•world•id=unbound>•karl•until=0> AND '<load_nm344•<globalkey_enigma•world•id=unbound>•karl•probe=none>'
+    = 'none' AND '<string_nm344Sponsor>' = '<load_nm344•<globalkey_enigma•world•id=unbound>•karl•sponsor=none>' AND <magnitude_<x>,<z>,0> <= 10000 AND <abs_<sub_<y>_<float_nm344SponsorY>>>
+    <= 12) AND NOT (<load_bf393•<globalkey_enigma•world•id=unbound>•<string_nm344Cid>•karl•cleared=0> = 1 OR (<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<string_nm344Cid>•karl=0>
+    = 1 AND '<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<string_nm344Cid>•karl•proof>' != ''))
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•karl•probe_<zdo>>
+  poke:
+  - parameter: nm344SponsorConfirmKarl <zdo> <long_nm344Generation> <pos>
+    target: <string_nm344Sponsor>
+  bannedObjectsLimit: 1
+- prefab: Player
+  type: poke, nm344SponsorConfirmKarl
+  maxY: 3000
+  biomes: DeepNorth
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  globalKeys: enigma_karl_released
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>'
+    = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <magnitude_<x>,<z>,0> <= 10000 AND <int_baseValue=0>
+    < 3 AND <load_<cid>bossraidactive=0> = 0 AND <realtime> >= <load_nm344•<globalkey_enigma•world•id=unbound>•grace•<cid>=0> AND '<load_nm344•<globalkey_enigma•world•id=unbound>•karl•sponsor=none>'
+    = '<zdo>' AND '<load_nm344•<globalkey_enigma•world•id=unbound>•karl•cid=none>' = '<cid>' AND '<load_nm344•<globalkey_enigma•world•id=unbound>•karl•probe=none>'
+    = '<par1>' AND <par2> = <load_nm344•<globalkey_enigma•world•id=unbound>•karl•generation=0> AND <load_nm344•<globalkey_enigma•world•id=unbound>•karl•state=0> =
+    1 AND <realtime> < <load_nm344•<globalkey_enigma•world•id=unbound>•karl•until=0> AND <distance_<pos>_<par3>=999999> <= 120) AND NOT (<load_bf393•<globalkey_enigma•world•id=unbound>•<cid>•karl•cleared=0>
+    = 1 OR (<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<cid>•karl=0> = 1 AND '<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<cid>•karl•proof>'
+    != ''))
+  poke:
+  - parameter: nm344SpawnKarl <zdo> <cid> <par2>
+    target: <par1>
+- prefab: Skull1
+  type: poke, nm344SpawnKarl
+  maxY: 3000
+  biomes: DeepNorth
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  - prefab: piece_workbench,forge,piece_stonecutter,guard_stone
+    maxDistance: 35
+    maxHeight: 30
+  - prefab: Skull1
+    maxDistance: 100
+    maxHeight: 100
+    filter: int, bossRaidController, 1
+  globalKeys: enigma_karl_released
+  minAltitude: 2
+  condition: (<int_nm344Probe> = 1 AND '<string_nm344World>' = '<globalkey_enigma•world•id=unbound>' AND '<par1>' = '<string_nm344Sponsor>' AND '<par2>' = '<string_nm344Cid>'
+    AND <par3> = <long_nm344Generation> AND <long_nm344Generation> = <load_nm344•<globalkey_enigma•world•id=unbound>•karl•generation=0> AND '<load_nm344•<globalkey_enigma•world•id=unbound>•karl•probe=none>'
+    = '<zdo>' AND <load_nm344•<globalkey_enigma•world•id=unbound>•karl•state=0> = 1 AND <realtime> < <load_nm344•<globalkey_enigma•world•id=unbound>•karl•until=0>)
+    AND NOT (<load_bf393•<globalkey_enigma•world•id=unbound>•<string_nm344Cid>•karl•cleared=0> = 1 OR (<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<string_nm344Cid>•karl=0>
+    = 1 AND '<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<string_nm344Cid>•karl•proof>' != ''))
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•karl•state_2> <save_nm344•<globalkey_enigma•world•id=unbound>•karl•birthUntil_<addlong_<realtime>_3>> <save_nm344•<globalkey_enigma•world•id=unbound>•karl•until_<addlong_<realtime>_70>>
+  spawn:
+  - prefab: fx_himminafl_hit
+    snap: false
+    triggerRules: false
+  - prefab: fx_frozenking_chain_fury_ascending
+    snap: false
+    delay: 0.4
+    triggerRules: false
+  - prefab: FrozenKing
+    data: enigma•bossNemesis•karl
+    snap: false
+    owner: 0
+    delay: 1.0
+    triggerRules: true
+  bannedObjectsLimit: 1
+- prefab: FrozenKing
+  type: create
+  filter: int, bossNemesis, 1
+  condition: (<int_nm344Schema> = 1 AND '<string_enigmaBossRole>' = 'roaming' AND '<string_nm344World>' = '<globalkey_enigma•world•id=unbound>' AND <long_nm344Generation>
+    = <load_nm344•<globalkey_enigma•world•id=unbound>•karl•generation=0> AND <load_nm344•<globalkey_enigma•world•id=unbound>•karl•state=0> = 2 AND <realtime> <= <load_nm344•<globalkey_enigma•world•id=unbound>•karl•birthUntil=0>
+    AND '<load_nm344•<globalkey_enigma•world•id=unbound>•karl•birth=none>' = 'none' AND '<string_enigma•bossNemesis•sponsorZdo>' = '<load_nm344•<globalkey_enigma•world•id=unbound>•karl•sponsor=none>'
+    AND 'cid•<long_enigma•bossNemesis•sponsorId>' = 'cid•<load_nm344•<globalkey_enigma•world•id=unbound>•karl•cid=none>') AND NOT (<load_bf393•<globalkey_enigma•world•id=unbound>•<long_enigma•bossNemesis•sponsorId>•karl•cleared=0>
+    = 1 OR (<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<long_enigma•bossNemesis•sponsorId>•karl=0> = 1 AND '<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<long_enigma•bossNemesis•sponsorId>•karl•proof>'
+    != ''))
+  owner: 0
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•karl•birth_<zdo>> <save_nm344•<globalkey_enigma•world•id=unbound>•karl•state_3> <save_enigma•bossNemesis•nextKarl_<addlong_<realtime>_900>>
+    <save_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•sample_<ticks>> <save++_nm344•<globalkey_enigma•world•id=unbound>•karl•births>
+  poke:
+  - parameter: nm344FoundKarl <long_enigma•bossNemesis•sponsorId> <long_nm344Generation> <zdo>
+    target: <string_enigma•bossNemesis•sponsorZdo>
+  - parameter: enigma•bossNemesis•resume344
+    self: true
+    delay: 0.01
+  - parameter: enigma•bossNemesis•timeout
+    self: true
+    delay: 60
+- prefab: Player
+  type: poke, nm344FoundKarl
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''char•<pchar>''
+    = ''char•<zdo>'' OR (''pid•<pid>'' = ''pid•Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound''
+    AND ''cid•<par1>'' = ''cid•<cid>'' AND ''actor•<zdo>'' = ''actor•<load_nm344•<globalkey_enigma•world•id=unbound>•karl•sponsor=none>'' AND ''cid•<cid>''
+    = ''cid•<load_nm344•<globalkey_enigma•world•id=unbound>•karl•cid=none>'' AND <par2> = <load_nm344•<globalkey_enigma•world•id=unbound>•karl•generation=0>
+    AND <load_nm344•<globalkey_enigma•world•id=unbound>•karl•state=0> = 3 AND ''birth•<par3>'' = ''birth•<load_nm344•<globalkey_enigma•world•id=unbound>•karl•birth=none>''
+    AND ''<par3>'' != ''none'' AND ''birth•<par3>'' != ''birth•<load_nm344•<globalkey_enigma•world•id=unbound>•karl•announced=none>'' AND ''<pname>'' !=
+    '''''
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•karl•announced_<par3>>
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><size=75%>💀 <color=red>Karl found you.</color> 💀</size><br><br><br><br><br><br><br><br><br><br><br></color>"
+    3: int, 0
+    repeat: 3
+    repeatInterval: 0.9
+    overwrite: true
+- prefab: FrozenKing
+  type: create
+  filter: int, bossNemesis, 1
+  condition: <int_nm344Schema> = 1 AND NOT ( '<string_enigmaBossRole>' = 'roaming' AND '<string_nm344World>' = '<globalkey_enigma•world•id=unbound>' AND <long_nm344Generation>
+    = <load_nm344•<globalkey_enigma•world•id=unbound>•karl•generation=0> AND <load_nm344•<globalkey_enigma•world•id=unbound>•karl•state=0> = 2 AND <realtime> <= <load_nm344•<globalkey_enigma•world•id=unbound>•karl•birthUntil=0>
+    AND '<load_nm344•<globalkey_enigma•world•id=unbound>•karl•birth=none>' = 'none' AND '<string_enigma•bossNemesis•sponsorZdo>' = '<load_nm344•<globalkey_enigma•world•id=unbound>•karl•sponsor=none>'
+    AND 'cid•<long_enigma•bossNemesis•sponsorId>' = 'cid•<load_nm344•<globalkey_enigma•world•id=unbound>•karl•cid=none>')
+  poke:
+  - parameter: enigma•bossNemesis•depart invalidBirth
+    self: true
+- prefab: FrozenKing
+  types:
+  - poke, enigma•bossNemesis•check
+  - create
+  filter: int, bossNemesis, 1
+  poke:
+  - parameter: enigma•bossNemesis•depart sponsorVictory
+    self: true
+  condition: '''<string_nm344World>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<string_enigmaBossRole>'' = ''roaming'' AND (<load_bf393•<globalkey_enigma•world•id=unbound>•<long_enigma•bossNemesis•sponsorId>•karl•cleared=0>
+    = 1 OR (<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<long_enigma•bossNemesis•sponsorId>•karl=0> = 1 AND ''<load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•forsaken•<long_enigma•bossNemesis•sponsorId>•karl•proof>''
+    != ''''))'
+- name: nm344ProbeKarl
+  persistent: false
+  ints:
+  - nm344Probe, 1
+  - enigma•nonKillDeparture, 1
+  - shapeShifter, 1
+  strings:
+  - nm344World, <globalkey_enigma•world•id=unbound>
+  - nm344Kind, karl
+  - nm344Sponsor, <zdo>
+  - nm344Cid, <cid>
+  longs:
+  - nm344Generation, <load_nm344•<globalkey_enigma•world•id=unbound>•karl•generation=0>
+  floats:
+  - scaleScalar, 0
+  - nm344SponsorY, <y>
+- prefab: Skull1
+  type: poke, nm344ProbeExpire
+  filter: int, nm344Probe, 1
+  condition: '''<string_nm344World>'' = ''<globalkey_enigma•world•id=unbound>'' AND <long_nm344Generation> = <load_nm344•<globalkey_enigma•world•id=unbound>•<string_nm344Kind>•generation=0>
+    AND <load_nm344•<globalkey_enigma•world•id=unbound>•<string_nm344Kind>•state=0> = 1'
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•<string_nm344Kind>•state_0> <save_nm344•<globalkey_enigma•world•id=unbound>•<string_nm344Kind>•until_0> <save_nm344•<globalkey_enigma•world•id=unbound>•<string_nm344Kind>•rejections_<addlong_<load_nm344•<globalkey_enigma•world•id=unbound>•<string_nm344Kind>•rejections=0>_1>>
+- prefab: Skull1
+  type: poke, nm344ProbeExpire
+  filter: int, nm344Probe, 1
+  remove: true
+  triggerRules: false
+- prefab: Player
+  types:
+  - state, join
+  - state, respawn
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''char•<pchar>'' = ''char•<zdo>'' OR (''pid•<pid>''
+    = ''pid•Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))'
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•grace•<cid>_<addlong_<realtime>_3>>
+- prefab: Dragon,Fader,FrozenKing
+  type: poke, enigma•bossNemesis•reconcile344
+  filter: int, bossNemesis, 1
+  condition: >-
+    <int_nm344Schema> = 1 AND '<string_enigmaBossRole>' = 'roaming' AND '<string_nm344World>' = '<globalkey_enigma•world•id=unbound>'
+    AND '<load_nm344•<globalkey_enigma•world•id=unbound>•<string_nm344Kind>•birth=none>' = '<zdo>'
+    AND <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•departed=0> = 0
+  poke:
+  - parameter: enigma•bossNemesis•check
+    self: true
+  - parameter: enigma•bossNemesis•timeout
+    self: true
+  - parameter: enigma•bossNemesis•resume344
+    self: true
+- prefab: Dragon,Fader,FrozenKing
+  type: poke, enigma•bossNemesis•resume344
+  condition: <int_bossNemesis> = 1 AND <int_nm344Schema> = 1 AND '<string_enigmaBossRole>' = 'roaming' AND '<string_nm344World>' = '<globalkey_enigma•world•id=unbound>'
+    AND '<load_nm344•<globalkey_enigma•world•id=unbound>•<string_nm344Kind>•birth=none>' = '<zdo>' AND <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•departed=0>
+    = 0 AND <realtime> < <long_enigma•bossNemesis•expires> AND (<load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•poll=0> = 0 OR <sublong_<ticks>_<load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•poll=0>>
+    > 20000000)
+  exec: <save++_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•ticket>
+  poke:
+  - parameter: enigma•bossNemesis•poll344 <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•ticket=0>
+    self: true
+    delay: 0.01
+- prefab: Dragon,Fader,FrozenKing
+  type: poke, enigma•bossNemesis•poll344
+  condition: <int_bossNemesis> = 1 AND <int_nm344Schema> = 1 AND '<string_enigmaBossRole>' = 'roaming' AND '<string_nm344World>' = '<globalkey_enigma•world•id=unbound>'
+    AND '<load_nm344•<globalkey_enigma•world•id=unbound>•<string_nm344Kind>•birth=none>' = '<zdo>' AND <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•departed=0>
+    = 0 AND <par1> = <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•ticket=0> AND <realtime> < <long_enigma•bossNemesis•expires>
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•poll_<ticks>> <save++_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•ticket>
+  poke:
+  - parameter: enigma•bossNemesis•liveness344
+    self: <gt_<sublong_<sublong_<ticks>_<load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•sample=0>>_30000000>_0>
+  - parameter: enigma•bossNemesis•sample344 <zdo> <long_enigma•bossNemesis•sponsorId> <pos> <ticks> <long_nm344Generation>
+    target: <string_enigma•bossNemesis•sponsorZdo>
+  - parameter: enigma•bossNemesis•poll344 <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•ticket=0>
+    self: true
+    delay: 0.5
+- prefab: Dragon,Fader,FrozenKing
+  type: poke, enigma•bossNemesis•poll344
+  condition: <int_bossNemesis> = 1 AND <int_nm344Schema> = 1 AND '<string_enigmaBossRole>' = 'roaming' AND '<string_nm344World>' = '<globalkey_enigma•world•id=unbound>'
+    AND '<load_nm344•<globalkey_enigma•world•id=unbound>•<string_nm344Kind>•birth=none>' = '<zdo>' AND <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•departed=0>
+    = 0 AND <par1> = <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•ticket=0> AND <realtime> >= <long_enigma•bossNemesis•expires>
+  poke:
+  - parameter: enigma•bossNemesis•depart expiry
+    self: true
+- prefab: Dragon,Fader,FrozenKing
+  type: poke, enigma•bossNemesis•liveness344
+  condition: <int_bossNemesis> = 1 AND <int_nm344Schema> = 1 AND '<string_enigmaBossRole>' = 'roaming' AND '<string_nm344World>' = '<globalkey_enigma•world•id=unbound>'
+    AND '<load_nm344•<globalkey_enigma•world•id=unbound>•<string_nm344Kind>•birth=none>' = '<zdo>' AND <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•departed=0>
+    = 0 AND <sublong_<ticks>_<load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•sample=0>> > 30000000
+  poke:
+  - parameter: enigma•bossNemesis•depart sponsorLost
+    self: true
+- prefab: Player
+  type: poke, enigma•bossNemesis•sample344
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND 'cid•<cid>' = 'cid•<par2>' AND <distance_<pos>_<par3>=999999> <= 350 AND <divlong_<addlong_<sublong_<ticks>_<par4>>_10000001>_10000001> = 1"
+  poke:
+  - parameter: enigma•bossNemesis•observe344 <zdo> <cid> <pos> <int_baseValue=0> <par4> <par5>
+    target: <par1>
+- prefab: Dragon,Fader,FrozenKing
+  type: poke, enigma•bossNemesis•observe344
+  condition: "<int_bossNemesis> = 1 AND <int_nm344Schema> = 1 AND '<string_enigmaBossRole>' = 'roaming' AND '<string_nm344World>' = '<globalkey_enigma•world•id=unbound>' AND '<load_nm344•<globalkey_enigma•world•id=unbound>•<string_nm344Kind>•birth=none>' = '<zdo>' AND <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•departed=0> = 0 AND '<par1>' = '<string_enigma•bossNemesis•sponsorZdo>' AND 'cid•<par2>' = 'cid•<long_enigma•bossNemesis•sponsorId>' AND <par6> = <long_nm344Generation> AND <par5> > <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•sample=0> AND <divlong_<addlong_<sublong_<ticks>_<par5>>_10000001>_10000001> = 1"
+  exec:
+  - condition: >-
+      <par4> < 3 AND <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•separated=0> = 0 AND <distance_<pos>_<par3>=0> <= <enigma•bossNemesis•closeRadius4842•<eq_<prefab>_Dragon>>
+    function: <save_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•sample_<par5>>
+  poke:
+  - parameter: enigma•bossNemesis•classify344 <par3> <par4> <par5> <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•sample=0> <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•separated=0>
+    self: <gt_<sublong_<par5>_<load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•sample=0>>_0>
+- prefab: Dragon,Fader,FrozenKing
+  type: poke, enigma•bossNemesis•classify344
+  condition: <par3> > <par4> AND <par4> = <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•sample=0>
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•sample_<par3>>
+  poke:
+  - parameter: enigma•bossNemesis•retreat344 <par1> <par2> <par3> <par4> <par5>
+    self: true
+- prefab: Dragon,Fader,FrozenKing
+  type: poke, enigma•bossNemesis•retreat344
+  condition: <int_bossNemesis> = 1 AND <int_nm344Schema> = 1 AND '<string_enigmaBossRole>' = 'roaming' AND '<string_nm344World>' = '<globalkey_enigma•world•id=unbound>'
+    AND '<load_nm344•<globalkey_enigma•world•id=unbound>•<string_nm344Kind>•birth=none>' = '<zdo>' AND <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•departed=0>
+    = 0 AND <par3> = <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•sample=0> AND <par3> > <par4> AND <par2> >= 3
+  poke:
+  - parameter: enigma•bossNemesis•depart home
+    self: true
+- prefab: Dragon
+  type: poke, enigma•bossNemesis•retreat344
+  condition: <int_bossNemesis> = 1 AND <int_nm344Schema> = 1 AND '<string_enigmaBossRole>' = 'roaming' AND '<string_nm344World>' = '<globalkey_enigma•world•id=unbound>'
+    AND '<load_nm344•<globalkey_enigma•world•id=unbound>•<string_nm344Kind>•birth=none>' = '<zdo>' AND <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•departed=0>
+    = 0 AND <par3> = <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•sample=0> AND <par3> > <par4> AND <par2> < 3 AND <distance_<pos>_<par1>=0> <= 100 AND <par5> != 0
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•separated_0>
+- prefab: Dragon
+  type: poke, enigma•bossNemesis•retreat344
+  condition: <int_bossNemesis> = 1 AND <int_nm344Schema> = 1 AND '<string_enigmaBossRole>' = 'roaming' AND '<string_nm344World>' = '<globalkey_enigma•world•id=unbound>'
+    AND '<load_nm344•<globalkey_enigma•world•id=unbound>•<string_nm344Kind>•birth=none>' = '<zdo>' AND <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•departed=0>
+    = 0 AND <par3> = <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•sample=0> AND <par3> > <par4> AND <par2> < 3 AND <distance_<pos>_<par1>=0> > 100
+    AND (<par4> = 0 OR <sublong_<par3>_<par4>> > 10000000 OR <par5> = 0)
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•separated_<par3>>
+- prefab: Dragon
+  type: poke, enigma•bossNemesis•retreat344
+  condition: <int_bossNemesis> = 1 AND <int_nm344Schema> = 1 AND '<string_enigmaBossRole>' = 'roaming' AND '<string_nm344World>' = '<globalkey_enigma•world•id=unbound>'
+    AND '<load_nm344•<globalkey_enigma•world•id=unbound>•<string_nm344Kind>•birth=none>' = '<zdo>' AND <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•departed=0>
+    = 0 AND <par3> = <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•sample=0> AND <par3> > <par4> AND <par2> < 3 AND <distance_<pos>_<par1>=0> > 100
+    AND <par4> > 0 AND <sublong_<par3>_<par4>> <= 10000000 AND <par5> > 0 AND <sublong_<par3>_<par5>> >= 40000000
+  poke:
+  - parameter: enigma•bossNemesis•depart escape
+    self: true
+- prefab: Fader,FrozenKing
+  type: poke, enigma•bossNemesis•retreat344
+  condition: <int_bossNemesis> = 1 AND <int_nm344Schema> = 1 AND '<string_enigmaBossRole>' = 'roaming' AND '<string_nm344World>' = '<globalkey_enigma•world•id=unbound>'
+    AND '<load_nm344•<globalkey_enigma•world•id=unbound>•<string_nm344Kind>•birth=none>' = '<zdo>' AND <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•departed=0>
+    = 0 AND <par3> = <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•sample=0> AND <par3> > <par4> AND <par2> < 3 AND <distance_<pos>_<par1>=0> <= 80 AND <par5> != 0
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•separated_0>
+- prefab: Fader,FrozenKing
+  type: poke, enigma•bossNemesis•retreat344
+  condition: <int_bossNemesis> = 1 AND <int_nm344Schema> = 1 AND '<string_enigmaBossRole>' = 'roaming' AND '<string_nm344World>' = '<globalkey_enigma•world•id=unbound>'
+    AND '<load_nm344•<globalkey_enigma•world•id=unbound>•<string_nm344Kind>•birth=none>' = '<zdo>' AND <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•departed=0>
+    = 0 AND <par3> = <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•sample=0> AND <par3> > <par4> AND <par2> < 3 AND <distance_<pos>_<par1>=0> > 80 AND
+    (<par4> = 0 OR <sublong_<par3>_<par4>> > 10000000 OR <par5> = 0)
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•separated_<par3>>
+- prefab: Fader,FrozenKing
+  type: poke, enigma•bossNemesis•retreat344
+  condition: <int_bossNemesis> = 1 AND <int_nm344Schema> = 1 AND '<string_enigmaBossRole>' = 'roaming' AND '<string_nm344World>' = '<globalkey_enigma•world•id=unbound>'
+    AND '<load_nm344•<globalkey_enigma•world•id=unbound>•<string_nm344Kind>•birth=none>' = '<zdo>' AND <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•departed=0>
+    = 0 AND <par3> = <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•sample=0> AND <par3> > <par4> AND <par2> < 3 AND <distance_<pos>_<par1>=0> > 80 AND
+    <par4> > 0 AND <sublong_<par3>_<par4>> <= 10000000 AND <par5> > 0 AND <sublong_<par3>_<par5>> >= 40000000
+  poke:
+  - parameter: enigma•bossNemesis•depart escape
+    self: true
+- prefab: Dragon,Fader,FrozenKing
+  type: poke, enigma•bossNemesis•timeout
+  filter: int, bossNemesis, 1
+  condition: <realtime> >= <long_enigma•bossNemesis•expires>
+  poke:
+  - parameter: enigma•bossNemesis•depart expiry
+    self: true
+- prefab: Dragon,Fader,FrozenKing
+  type: poke, enigma•bossNemesis•depart
+  filter: int, bossNemesis, 1
+  condition: <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•departed=0> = 0
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•departed_1> <save_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•reason_<par1>> <save_nm344•<globalkey_enigma•world•id=unbound>•<string_enigma•bossNemesis•kind>•departures_<addlong_<load_nm344•<globalkey_enigma•world•id=unbound>•<string_enigma•bossNemesis•kind>•departures=0>_1>>
+  remove: true
+  removeDelay: <mul_0.6_<enigmaPublic282Bool•<eq_<prefab>_Dragon>>>
+  triggerRules: false
+  spawn:
+  - prefab: vfx_spawn_small
+    triggerRules: false
+    condition: "'<prefab>' != 'Dragon'"
+  - prefab: vfx_spawn_small
+    triggerRules: false
+    condition: "'<prefab>' = 'Dragon'"
+    delay: 0.4
+  poke:
+  - self: <eq_<prefab>_Dragon>
+    pars: enigma•bossNemesis•moderDepartureCue5906
+    delay: 0.4
+- prefab: Dragon,Fader,FrozenKing
+  type: clientstate, damage
+  filter: int, bossNemesis, 1
+  cancel: true
+- prefab: FrozenKing
+  type: clientstate, damage
+  filter: int, karlIntro, 1
+  cancel: true
+- prefab: FrozenKing
+  type: create
+  filter: int, karlIntro, 1
+  owner: 0
+- prefab: FrozenKing
+  type: state, wakeup
+  objects:
+  - prefab: Player
+    maxDistance: 20
+    maxHeight: 20
+  objectsLimit: 1
+  condition: (<int_enigma•karl•wakeStarted> = 0) AND <int_karlIntro> = 1
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•intro_<zdo>> <save_nm344•<globalkey_enigma•world•id=unbound>•introAdoption343_1>
+  data: enigma•karl•wakeStarted
+  injectData: true
+  poke:
+  - parameter: enigma•karl•escape
+    self: true
+    delay: 11
+- prefab: FrozenKing
+  type: poke, enigma•karl•escape
+  filter: int, karlIntro, 1
+  condition: <int_enigma•karl•wakeStarted> = 1 AND <realtime> >= <long_enigma•karl•escapeAfter>
+  poke:
+  - parameter: enigma•karl•releaseCommit
+    self: true
+- prefab: FrozenKing
+  type: poke, enigma•karl•releaseCommit
+  filter: int, karlIntro, 1
+  condition: <int_enigma•karl•wakeStarted> = 1 AND <realtime> >= <long_enigma•karl•escapeAfter>
+  clientRpc:
+  - name: SetGlobalKey
+    target: all
+    1: string, enigma_karl_released
+  spawn:
+  - prefab: PineTree_snowfall
+    triggerRules: false
+  commands:
+  - s            <enigmaText.BossNemesis178.KarlYouHaveBrokenMyChainsNow>
+  poke:
+  - parameter: enigma•karl•leaveIntro
+    self: true
+    delay: 0.1
+- prefab: FrozenKing
+  type: poke, enigma•karl•leaveIntro
+  filter: int, karlIntro, 1
+  globalKeys: enigma_karl_released
+  remove: true
+  triggerRules: false
+- prefab: Player
+  type: poke, enigma•karl•openGate
+  locations: DN_Bossroom
+  locationDistance: 80
+  bannedGlobalKeys: LastBossGate_Open
+  condition: <realtime> >= <load_enigma•karl•gatePending280=0>
+  exec: <save_enigma•karl•gatePending280_<addlong_<realtime>_2>>
+  spawn:
+  - prefab: fx_frozenking_tendrilspawn
+    data: enigma•karl•gateFx280
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: enigma•karl•commitGate280
+    delay: 0.2
+- prefab: Player
+  type: poke, enigma•karl•commitGate280
+  locations: DN_Bossroom
+  locationDistance: 80
+  bannedGlobalKeys: LastBossGate_Open
+  clientRpc:
+  - name: SetGlobalKey
+    target: all
+    1: string, LastBossGate_Open
+  poke:
+  - parameter: enigma•karl•gateFx
+    prefab: offeraltar_FrozenKing_bossroom
+    limit: 1
+    maxDistance: 100
+    maxHeight: 100
+- prefab: offeraltar_FrozenKing_bossroom
+  type: poke, enigma•karl•gateFx
+  spawn:
+  - prefab: vfx_LastBossGate_destroyed
+    triggerRules: false
+- prefab: FrozenKing
+  type: create
+  locations: DN_Bossroom
+  locationDistance: 120
+  bannedGlobalKeys: enigma_karl_released
+  condition: <int_karlIntro> = 0 AND <int_bossNemesis> = 0 AND <int_bossRaidEntity> = 0
+  data: enigma•karl•intro
+  injectData: true
+  owner: 0
+- prefab: FrozenKing
+  type: state, wakeup
+  locations: DN_Bossroom
+  locationDistance: 120
+  bannedGlobalKeys: enigma_karl_released
+  condition: <int_karlIntro> = 0 AND <int_bossNemesis> = 0 AND <int_bossRaidEntity> = 0
+  objects:
+  - prefab: Player
+    maxDistance: 20
+    maxHeight: 20
+  objectsLimit: 1
+  exec: <save_nm344•<globalkey_enigma•world•id=unbound>•intro_<zdo>> <save_nm344•<globalkey_enigma•world•id=unbound>•introAdoption343_1>
+  data: enigma•karl•legacyWake
+  injectData: true
+  owner: 0
+  poke:
+  - self: true
+    parameter: enigma•karl•escape
+    delay: 11
+- prefab: Player
+  type: state, step
+  locations: DN_Bossroom
+  locationDistance: 15
+  bannedGlobalKeys: LastBossGate_Open
+  poke:
+  - self: true
+    parameter: enigma•karl•openGate
+- prefab: Skull1
+  type: poke, karlAspectSnapshotEnroll182
+  filter: int, bossRaidParticipant, 1
+  condition: '''cid•<string_bossRaidParticipantCid>'' != ''cid•'' AND ''cid•<string_bossRaidParticipantCid>'' != ''cid•0'' AND ''a•<string_bossRaidAttemptZdo>'' =
+    ''a•<par2>'''
+  poke:
+  - prefab: Player
+    filters:
+    - long, playerID, <string_bossRaidParticipantCid>
+    limit: 1
+    maxDistance: 30000
+    maxHeight: 12000
+    parameter: enigma•bossNemesis•arenaContext241 <string_bossRaidParticipantCid>
+- prefab: Player
+  type: poke, enigma•bossNemesis•arenaContext241
+  condition: '''cid•<cid>'' != ''cid•'' AND ''cid•<cid>'' != ''cid•0'' AND ''pid•<cid>'' = ''pid•<long_playerID>'' AND (''z•<pchar>'' = ''z•<zdo>'' OR (''p•<pid>''
+    = ''p•Server'' AND ''p•<pchar>'' = ''p•<cid>'')) AND <long_playerID> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <load_enigma•karl•contextIssued•<long_playerID>=0>
+    = 0 AND ''pid•<long_playerID>'' = ''pid•<par1>'''
+  exec: <save_enigma•karl•contextIssued•<long_playerID>_1>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.BossNemesis178.KarlWasFreedBeneathTheNorthHis.2>
+- prefab: Player
+  type: state, step
+  locations: DN_Bossroom
+  locationDistance: 80
+  poke:
+  - prefab: FrozenKing
+    filter: int, karlIntro, 1
+    maxDistance: 120
+    maxHeight: 120
+    limit: 1
+    parameter: enigma•karl•restoreOwnership280
+- prefab: FrozenKing
+  type: poke, enigma•karl•restoreOwnership280
+  filter: int, karlIntro, 1
+  bannedFilter: int, enigma•karl•ownership280, 1
+  owner: 0
+  data: int, enigma•karl•ownership280, 1
+  injectData: true
+- name: enigma•karl•gateFx280
+  floats:
+  - scaleScalar, 3
+
+- value: enigma•bossNemesis•closeRadius4842•true, 99.9
+- value: enigma•bossNemesis•closeRadius4842•false, 79.9
+
+- prefab: Dragon
+  type: poke, enigma•bossNemesis•moderDepartureCue5906
+  filter: int, bossNemesis, 1
+  condition: <load_nm344•<globalkey_enigma•world•id=unbound>•actor•<zdo>•departed=0> = 1
+  spawn:
+  - prefab: lightningAOE
+    data: visualfx
+    triggerRules: false

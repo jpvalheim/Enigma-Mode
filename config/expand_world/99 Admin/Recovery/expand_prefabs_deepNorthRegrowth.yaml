@@ -1,0 +1,135 @@
+#  Expand World Prefabs is developed by Jere Kuusela
+
+# Bounded regrowth includes Deep North trees, ice and gold veins.
+# Leave scenery, corpses, dungeon props and landmarks unchanged.
+
+# Protect recovery markers while leaving path-owned vegetation to its owner.
+- prefab: SnowFirTree 2,SnowFirTree,SnowFirTree_small,Pinetree_Snow,Pinetree_Snow_dead,FirTree_oldLog_deepnorth,stubbe_deepnorth
+  type: create
+  objectsLimit: 1
+  objects:
+  - prefab: Skull1
+    maxDistance: 3
+    filters:
+    - enigma•recall•vegetationProtection89
+    - enigma•recall•vegetationProtection89•persistent
+    filterLimit: 1
+  - prefab: Player_tombstone
+    maxDistance: 3
+  bannedObjects:
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    filter: isEnigmaPathSpine
+    maxDistance: 8
+  remove: true
+- prefab: SnowFirTree 2,SnowFirTree,SnowFirTree_small,Pinetree_Snow,Pinetree_Snow_dead,FirTree_oldLog_deepnorth,stubbe_deepnorth
+  type: destroy
+  bannedFilter: int, enigma•pathRemoval•stageOne, 1
+  chance: 0.48
+  spawn:
+  - prefab: Flies
+    data: regrowthDataHolder
+    pos: <randi_-15_15>,<randi_-15_15>,0
+    snap: true
+    delay: <veryShortRandomizedDelays>
+    triggerRules: true
+  - prefab: Flies
+    data: regrowthDataHolderSecond
+    pos: <randi_-15_15>,<randi_-15_15>,0
+    snap: true
+    delay: <veryShortRandomizedDelays>
+    triggerRules: true
+  clientRpc:
+  - name: RPC_DamageText
+    delay: 1.4
+    target: all
+    packaged: true
+    1: enum_damagetext, 0
+    2: vec, <x>,<z>,<add_1.5_<y>>
+    3: string, <enigmaText.DeepNorthRegrowth.Symbol>
+    4: bool, false
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+- prefab: Pinetree_Snow_Stub
+  type: create
+  bannedFilter: int, enigma•vegetation•naturalStump, 1
+  condition: <int_enigma•harden•protected> != 1
+  remove: true
+  removeDelay: 20
+  clientRpc:
+  - name: RPC_DamageText
+    target: all
+    packaged: true
+    1: enum_damagetext, 0
+    2: vec, <x>,<z>,<add_0.5_<y>>
+    3: "string, <enigmaText.DeepNorthRegrowth.Unstumped>"
+    4: bool, false
+    delay: 21.7
+- prefab: BlackIceShard_01,BlackIceShard_02,IceShard_01,IceShard_02,IceShard_03,IceShard_04,IceShard_05,IceShard_06,ice1,IcePond_rock,IceShore,ShimmeringSand_rock
+  type: destroy
+  maxY: 1000
+  condition: <int_enigma•skyShell20•lifted=0> != 1 AND <int_enigma•skyStarter•owned=0> != 1
+  objects:
+  - prefab: Player
+    maxDistance: 100
+    maxHeight: 100
+  bannedObjects:
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 60
+    maxHeight: 30
+    filter: isEnigmaPathSpine
+  bannedFilters:
+  - isEnigmaPathCaveVeg
+  - int, floatingEndPointVegetation, 1
+  spawn:
+  - prefab: Flies
+    data: regrowthDataHolderRocks
+    triggerRules: true
+  clientRpc:
+  - name: RPC_DamageText
+    delay: 1.4
+    target: all
+    packaged: true
+    1: enum_damagetext, 0
+    2: vec, <x>,<z>,<add_1.5_<y>>
+    3: string, <enigmaText.DeepNorthRegrowth.Symbol>
+    4: bool, false
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+- prefab: goldvein
+  type: destroy
+  maxY: 1000
+  bannedFilters:
+  - isEnigmaPathCaveVeg
+  - int, floatingEndPointVegetation, 1
+  objects:
+  - prefab: Player
+    maxDistance: 100
+    maxHeight: 100
+  spawn:
+  - prefab: Flies
+    data: regrowthDataHolderMetals
+    triggerRules: true
+  clientRpc:
+  - name: RPC_DamageText
+    delay: 1.4
+    target: all
+    packaged: true
+    1: enum_damagetext, 0
+    2: vec, <x>,<z>,<add_1.5_<y>>
+    3: string, <enigmaText.DeepNorthRegrowth.Symbol>
+    4: bool, false
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+
+# Stable recall identity only; construction ownership and display values are not protection predicates.
+- name: enigma•recall•vegetationProtection89
+  bools:
+  - ZNetView.m_persistent, true
+  ints:
+  - isRecallGravePoint, 1
+  - blocksApproachWarning, 1
+  - enigma•recall•schema, 1
+
+- name: enigma•recall•vegetationProtection89•persistent
+  persistent: true
+  ints:
+  - isRecallGravePoint, 1
+  - blocksApproachWarning, 1
+  - enigma•recall•schema, 1

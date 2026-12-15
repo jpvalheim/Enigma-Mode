@@ -1,0 +1,2802 @@
+# Pattern344 handles idol patterns and wood guidance; generic unsupported-item refusal must not contradict that route.
+# Northern Trader: discover sales by offering an item; wares lists farm supplies.
+# Nothing is debited until the offering player says accept. Cancel or a newer
+# drop invalidates the unspent appraisal; paid delivery keeps its original custody.
+# One quote/player/world, 30-second expiry; one admitted drop/UTC-second bucket
+# bounds queued expiries to 31/player. Recovery is event driven, with no watcher.
+# EWP executes pokes before data writes: acceptance delays commit by 0.01s.
+# Install at: config/expand_world/50 Dvergr/Trading/expand_prefabs_shadowTrading.yaml
+- prefab: ShadowPerson
+  type: create
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•markBirth
+  - self: true
+    delay: 0.05
+    pars: enigma•shadowTrade214•ensure
+- prefab: ShadowPerson
+  type: state, action *
+  filter: int, enigma•shadow•admission180, 0;3
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•ensureLegacy
+- prefab: ShadowPerson
+  type: poke, enigma•shadowTrade214•ensure
+  filter: int, enigma•shadow•admission180, 3
+  condition: '''<string_enigma_shadow_mirror180>'' = '''' AND <int_enigma•shadowTrade214•ready> = 0'
+  data: enigma•shadowTrade214•retained
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    delay: 0.02
+    pars: enigma•shadowTrade214•ready
+- name: enigma•shadowTrade214•retained
+  ints:
+  - enigma•shadowTrade214•ready, 1
+  strings:
+  - enigma•shadowTrade214•id, <zdo>
+- prefab: ShadowPerson
+  type: poke, enigma•shadowTrade214•ensure
+  filters:
+  - int, enigma•shadow•admission180, 3
+  - int, enigma•shadowTrade214•ready, 1
+  condition: '''<string_enigma_shadow_mirror180>'' = '''''
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•ready
+- prefab: ShadowPerson
+  type: poke, enigma•shadowTrade214•ready
+  filters:
+  - int, enigma•shadow•admission180, 3
+  - int, enigma•shadowTrade214•ready, 1
+  poke:
+  - prefab: Player
+    maxDistance: 6
+    maxHeight: 6
+    limit: 0
+    random: false
+    pars: enigma•shadowTrade214•near, <zdo>, <string_enigma•shadowTrade214•id>, <x>, <z>, <add_1.6_<y>>
+- prefab: Player
+  type: poke, enigma•shadowTrade214•near
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0''
+    AND <realtime> >= <load_shadow214•hint•<globalkey_enigma•world•id=unbound>•<cid>=0>'
+  exec: <save_shadow214•hint•<globalkey_enigma•world•id=unbound>•<cid>_<addlong_<realtime>_300>>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, <par3>,<par4>,<par5>
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.ShadowTrading214.ShadowTraderFarmSuppliesForAncientCoins>
+  poke:
+  - target: <par1>
+    pars: enigma•shadowTrade214•greet, <zdo>, <cid>
+- prefab: Player
+  type: state, resetcloth
+  condition: >-
+    <rank_<sublong_<long_ewp_enigma•shadow214•observeAfter4702=0>_<ticks>>_1_5000001> != 1 AND <long_playerID> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != ''
+  data: enigma•shadow214•observeDeadline4702
+  injectData: true
+  triggerRules: false
+  exec:
+  - condition: '"body•<load_shadow214•body•<globalkey_enigma•world•id=unbound>•<long_playerID>>" != "body•<zdo>"'
+    function: <save_shadow214•body•<globalkey_enigma•world•id=unbound>•<long_playerID>_<zdo>>
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•playerObserve4342
+
+- prefab: Player
+  type: poke, enigma•shadowTrade214•playerObserve4342
+  objectsLimit: 1;0
+  objects:
+  - prefab: ShadowPerson
+    maxDistance: 12
+    maxHeight: 6
+    filters:
+    - int, enigma•shadow•admission180, 0;3
+  - prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore,ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire,HildirKey_mountaincave,Carrot,Turnip,Onion,Barley,Flax,BarleyFlour,MushroomJotunPuffs,MushroomMagecap
+    maxDistance: 12
+    maxHeight: 6
+    filters:
+    - int, enigma•shadowTrade214•outputKind, 1;2
+    - enigma•northTrade286•quoteCandidate2622
+    filterLimit: 1
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 12
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 0;3
+    pars: enigma•shadowTrade214•ensureLegacy
+  - prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore,ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire,HildirKey_mountaincave,Carrot,Turnip,Onion,Barley,Flax,BarleyFlour,MushroomJotunPuffs,MushroomMagecap
+    maxDistance: 12
+    maxHeight: 6
+    filterLimit: 1
+    filters:
+    - int, enigma•shadowTrade214•outputKind, 1;2
+    - enigma•northTrade286•quoteCandidate2622
+    pars: enigma•shadowTrade214•observeItem2622
+  condition: (<y> < 4000 OR <y> > 6000 OR ('<config_Enigma_mode>' = 'Development' AND ('<load_enigma•shadow4901•highFixture•<globalkey_enigma•world•id=unbound>=0>' = '1' OR "deck•<load_enigma•testTradersX•deck•<cid>•shadow>" != "deck•" OR "actor•<load_enigma•testTradersX•roleActor•<cid>•shadow>" != "actor•")))
+- prefab: Player
+  type: poke, enigma•shadowTrade214•playerObserve4342
+  condition: NOT (<y> < 4000 OR <y> > 6000 OR ('<config_Enigma_mode>' = 'Development' AND ('<load_enigma•shadow4901•highFixture•<globalkey_enigma•world•id=unbound>=0>' = '1' OR "deck•<load_enigma•testTradersX•deck•<cid>•shadow>" != "deck•" OR "actor•<load_enigma•testTradersX•roleActor•<cid>•shadow>" != "actor•")))
+  triggerRules: false
+  poke:
+  - prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore,ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire,HildirKey_mountaincave,Carrot,Turnip,Onion,Barley,Flax,BarleyFlour,MushroomJotunPuffs,MushroomMagecap
+    maxDistance: 12
+    maxHeight: 6
+    filterLimit: 1
+    filters:
+    - int, enigma•shadowTrade214•outputKind, 1;2
+    - enigma•northTrade286•quoteCandidate2622
+    pars: enigma•shadowTrade214•observeItem2622
+
+- prefab: Player
+  types:
+  - state, join
+  - state, respawn
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 12
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 0;3
+    pars: enigma•shadowTrade214•ensureLegacy
+  - prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore,ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire,HildirKey_mountaincave,Carrot,Turnip,Onion,Barley,Flax,BarleyFlour,MushroomJotunPuffs,MushroomMagecap
+    maxDistance: 12
+    maxHeight: 6
+    filterLimit: 1
+    filters:
+    - int, enigma•shadowTrade214•outputKind, 1;2
+    - enigma•northTrade286•quoteCandidate2622
+    pars: enigma•shadowTrade214•observeItem2622
+  exec: ' <save_shadow214•body•<globalkey_enigma•world•id=unbound>•<cid>_<zdo>> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•choice>
+    <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•item> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•body>
+    <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•until> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•phase>'
+- name: enigma•northTrade286•quoteCandidate2622
+  ints:
+  - enigma•itemOperation•accepted, 1
+  - enigma•shadowTrade214•phase, 1
+  strings:
+  - enigma•itemOperation•kind, ShadowTrade214
+- prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore,ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire,HildirKey_mountaincave,Carrot,Turnip,Onion,Barley,Flax,BarleyFlour,MushroomJotunPuffs,MushroomMagecap
+  type: poke, enigma•shadowTrade214•observeItem2622
+  separate: true
+  triggerRules: false
+  filter: int, enigma•shadowTrade214•outputKind, 1;2
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•outputReadback
+- prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore,ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: poke, enigma•shadowTrade214•observeItem2622
+  separate: true
+  triggerRules: false
+  filter: enigma•northTrade286•quoteCandidate2622
+  poke:
+  - self: true
+    pars: enigma•northTrade286•recoverQuote
+    delay: 0.2
+
+- prefab: Player
+  types:
+  - state, join
+  - poke, enigma•online361•hostJoined
+  exec: <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•merchant> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation_<addlong_<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation=0>_1>>
+    <save_shadow214•body•<globalkey_enigma•world•id=unbound>•<cid>_<zdo>> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•choice>
+    <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•item> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•body>
+    <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•until> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•phase>
+  poke:
+  - self: true
+    delay: 0.2
+    pars: enigma•shadowTrade214•recoverLast
+- prefab: Player
+  type: state, leave
+  exec: <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•merchant> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation_<addlong_<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation=0>_1>>
+    <clear_shadow214•body•<globalkey_enigma•world•id=unbound>•<cid>> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•choice>
+    <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•item> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•body>
+    <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•until> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•phase>
+  poke:
+  - self: true
+    delay: 0.2
+    pars: enigma•shadowTrade214•recoverLast
+- prefab: Player
+  type: state, respawn
+  exec: <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•merchant> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation_<addlong_<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation=0>_1>>
+    <save_shadow214•body•<globalkey_enigma•world•id=unbound>•<cid>_<zdo>> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•choice>
+    <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•item> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•body>
+    <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•until> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•phase>
+  poke:
+  - self: true
+    delay: 0.2
+    pars: enigma•shadowTrade214•recoverLast
+- prefab: Player
+  type: say, shadow
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>''
+    AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''<trim_<par>>'' = ''shadow'''
+  weight: 1e30
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.NorthernTrader286.Wares>
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 0;3
+    pars: enigma•shadowTrade214•ensureLegacy
+  objects:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filters:
+    - int, enigma•shadow•admission180, 3
+    - int, enigma•shadowTrade214•ready, 1
+    - int, enigma•shadowTrade214•identityReady, 1
+    - int, enigma•north286•roleApplied, 1
+- prefab: Player
+  type: say, shadow cancel
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>''
+    AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND (''<trim_<par>>'' = ''shadow cancel'')'
+  weight: 1e30
+  poke:
+  - self: true
+    pars: enigma•northTrade286•cancelIntent, <load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•item>, <load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op>
+- value: enigma•shadowTrade214•crop•carrot, Carrot
+- value: enigma•shadowTrade214•price•carrot, 100
+- prefab: Player
+  type: say, shadow buy carrot
+  condition: '''<trim_<par>>'' = ''shadow buy carrot'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'''
+  weight: 1e30
+  exec: <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•merchant> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation_<addlong_<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation=0>_1>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•body_<zdo>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending_carrot> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•choice>
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 0;3
+    pars: enigma•shadowTrade214•ensureLegacy
+  - self: true
+    delay: 0.2
+    pars: enigma•shadowTrade214•choose
+- value: enigma•shadowTrade214•crop•turnip, Turnip
+- value: enigma•shadowTrade214•price•turnip, 100
+- prefab: Player
+  type: say, shadow buy turnip
+  condition: '''<trim_<par>>'' = ''shadow buy turnip'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'''
+  weight: 1e30
+  exec: <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•merchant> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation_<addlong_<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation=0>_1>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•body_<zdo>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending_turnip> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•choice>
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 0;3
+    pars: enigma•shadowTrade214•ensureLegacy
+  - self: true
+    delay: 0.2
+    pars: enigma•shadowTrade214•choose
+- value: enigma•shadowTrade214•crop•onion, Onion
+- value: enigma•shadowTrade214•price•onion, 150
+- prefab: Player
+  type: say, shadow buy onion
+  condition: '''<trim_<par>>'' = ''shadow buy onion'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'''
+  weight: 1e30
+  exec: <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•merchant> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation_<addlong_<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation=0>_1>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•body_<zdo>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending_onion> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•choice>
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 0;3
+    pars: enigma•shadowTrade214•ensureLegacy
+  - self: true
+    delay: 0.2
+    pars: enigma•shadowTrade214•choose
+- value: enigma•shadowTrade214•crop•barley, Barley
+- value: enigma•shadowTrade214•price•barley, 150
+- prefab: Player
+  type: say, shadow buy barley
+  condition: '''<trim_<par>>'' = ''shadow buy barley'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'''
+  weight: 1e30
+  exec: <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•merchant> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation_<addlong_<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation=0>_1>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•body_<zdo>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending_barley> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•choice>
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 0;3
+    pars: enigma•shadowTrade214•ensureLegacy
+  - self: true
+    delay: 0.2
+    pars: enigma•shadowTrade214•choose
+- value: enigma•shadowTrade214•crop•flax, Flax
+- value: enigma•shadowTrade214•price•flax, 150
+- prefab: Player
+  type: say, shadow buy flax
+  condition: '''<trim_<par>>'' = ''shadow buy flax'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'''
+  weight: 1e30
+  exec: <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•merchant> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation_<addlong_<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation=0>_1>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•body_<zdo>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending_flax> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•choice>
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 0;3
+    pars: enigma•shadowTrade214•ensureLegacy
+  - self: true
+    delay: 0.2
+    pars: enigma•shadowTrade214•choose
+- value: enigma•shadowTrade214•crop•flour, BarleyFlour
+- value: enigma•shadowTrade214•price•flour, 200
+- prefab: Player
+  type: say, shadow buy flour
+  condition: '''<trim_<par>>'' = ''shadow buy flour'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'''
+  weight: 1e30
+  exec: <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•merchant> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation_<addlong_<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation=0>_1>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•body_<zdo>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending_flour> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•choice>
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 0;3
+    pars: enigma•shadowTrade214•ensureLegacy
+  - self: true
+    delay: 0.2
+    pars: enigma•shadowTrade214•choose
+- value: enigma•shadowTrade214•crop•puffs, MushroomJotunPuffs
+- value: enigma•shadowTrade214•price•puffs, 200
+- prefab: Player
+  type: say, shadow buy puffs
+  condition: '''<trim_<par>>'' = ''shadow buy puffs'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'''
+  weight: 1e30
+  exec: <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•merchant> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation_<addlong_<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation=0>_1>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•body_<zdo>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending_puffs> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•choice>
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 0;3
+    pars: enigma•shadowTrade214•ensureLegacy
+  - self: true
+    delay: 0.2
+    pars: enigma•shadowTrade214•choose
+- value: enigma•shadowTrade214•crop•magecap, MushroomMagecap
+- value: enigma•shadowTrade214•price•magecap, 200
+- prefab: Player
+  type: say, shadow buy magecap
+  condition: '''<trim_<par>>'' = ''shadow buy magecap'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'''
+  weight: 1e30
+  exec: <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•merchant> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation_<addlong_<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation=0>_1>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•body_<zdo>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending_magecap> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•choice>
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 0;3
+    pars: enigma•shadowTrade214•ensureLegacy
+  - self: true
+    delay: 0.2
+    pars: enigma•shadowTrade214•choose
+- prefab: Player
+  type: say, shadow buy *
+  condition: '''<trim_<par>>'' != ''shadow buy carrot'' AND ''<trim_<par>>'' != ''shadow buy turnip'' AND ''<trim_<par>>'' != ''shadow buy onion'' AND ''<trim_<par>>'' != ''shadow buy barley'' AND ''<trim_<par>>''
+    != ''shadow buy flax'' AND ''<trim_<par>>'' != ''shadow buy flour'' AND ''<trim_<par>>'' != ''shadow buy puffs'' AND ''<trim_<par>>'' != ''shadow buy magecap'''
+  weight: 1e30
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, Use /say wares to see what you can buy.
+    '3': int, 0
+- prefab: Player
+  type: poke, enigma•shadowTrade214•choose
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filters:
+    - int, enigma•shadow•admission180, 3
+    - int, enigma•shadowTrade214•ready, 1
+    - int, enigma•shadowTrade214•identityReady, 1
+    limit: 1
+    random: false
+    pars: enigma•shadowTrade214•bindQuote, <zdo>, <cid>, <load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending>, <load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation>, <x>, <z>, <y>
+  - self: <eq_merchant•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•merchant>_merchant•>
+    delay: 0.05
+    pars: enigma•shadowTrade214•quoteMissing, <load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation>
+  condition: '''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<cid>'' != ''cid•0'' AND ''cid•<cid>'' != ''cid•'' AND ''choice•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending>'' != ''choice•'' AND ''body•<zdo>'' = ''body•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•body>'' AND ''merchant•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•merchant>'' = ''merchant•'''
+  exec: <save_shadow214•body•<globalkey_enigma•world•id=unbound>•<cid>_<zdo>>
+- prefab: ShadowPerson
+  type: poke, enigma•shadowTrade214•bindQuote
+  filters:
+  - int, enigma•shadow•admission180, 3
+  - int, enigma•shadowTrade214•ready, 1
+  - int, enigma•shadowTrade214•identityReady, 1
+  condition: '''generation•<par4>'' = ''generation•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<par2>•generation>'' AND ''body•<par1>'' = ''body•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<par2>•body>'' AND ''choice•<par3>'' != ''choice•'' AND ''choice•<par3>'' = ''choice•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<par2>•pending>'''
+  exec: <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<par2>•merchant_<zdo>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<par2>•merchantID_<string_enigma•shadowTrade214•id>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<par2>•choice_<par3>>
+  poke:
+  - target: <par1>
+    pars: enigma•shadowTrade214•quoteBound, <zdo>, <par3>, <par4>
+  - self: true
+    pars: enigma•shadowTrade214•greet, <par1>, <par2>
+- prefab: Player
+  type: poke, enigma•shadowTrade214•quoteBound
+  condition: '''generation•<par3>'' = ''generation•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation>'' AND ''choice•<par2>'' = ''choice•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•choice>'' AND ''choice•<par2>'' = ''choice•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending>'''
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, Center
+    2: string, <color=white><enigmaText.ShadowTrading214.50AncientCoinsDropPaymentHereExtra></color><enigma•commandHud•upper>
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•shadowTrade214•quoteMissing
+  condition: '''generation•<par1>'' = ''generation•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation>'' AND ''merchant•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•merchant>''
+    = ''merchant•'' AND ''choice•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending>'' != ''choice•'''
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, Move within 6 m of a Northern Trader.
+    '3': int, 0
+- prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore
+  type: create
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: <int_pickedUp> = 1 AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND '<load_enigma•public282•body•<cid>>'
+    != '' AND <len_<byte_itemData>> >= 12 AND <int_enigma•shadowTrade214•outputKind> = 0)
+  objects:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 3
+  poke:
+  - self: true
+    pars: enigma•northTradeXXV•materialIngress, <realtime>, <load_north286•ingress•<globalkey_enigma•world•id=unbound>•<cid>=0>
+- prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore
+  type: poke, enigma•northTradeXXV•materialIngress
+  condition: <par1> >= <par2>
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•capture
+  - self: true
+    pars: enigma•shadowTrade214•resolvePayer
+  - self: true
+    pars: enigma•shadowTrade214•route
+  exec: <save_north286•ingress•<globalkey_enigma•world•id=unbound>•<cid>_<addlong_<realtime>_1>>
+- prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore,ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: poke, enigma•shadowTrade214•capture
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: <int_enigma•shadowTrade214•phase> = 0
+  data: enigma•shadowTrade214•captured
+  injectData: true
+  triggerRules: false
+- name: enigma•shadowTrade214•captured
+  strings:
+  - enigma•shadowTrade214•source, <zdo>
+  - enigma•shadowTrade214•operation, <globalkey_enigma•world•id=unbound>•<cid>•<zdo>
+  - enigma•shadowTrade214•cid, <cid>
+  - enigma•shadowTrade214•player, <load_enigma•public282•body•<cid>>
+  - enigma•shadowTrade214•world, <globalkey_enigma•world•id=unbound>
+  - enigma•shadowTrade214•inputPrefab, <prefab>
+  longs:
+  - enigma•shadowTrade214•originOwner, <owner>
+  ints:
+  - enigma•shadowTrade214•inputAmount, <int_stack>
+  bytes:
+  - enigma•shadowTrade214•snapshot, <byte_itemData>
+- prefab: AncientCoin
+  type: poke, enigma•shadowTrade214•route
+  condition: '''body•<string_enigma•shadowTrade214•player>'' = ''body•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•body>'' AND ''merchant•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•merchant>'' != ''merchant•'''
+  poke:
+  - target: <load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•merchant>
+    pars: enigma•shadowTrade214•buyRequest, <zdo>, <string_enigma•shadowTrade214•cid>, <load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•choice>, <load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•generation>, <x>, <z>, <y>, <string_enigma•shadowTrade214•player>
+  filters:
+  - int, enigma•shadowTrade214•payerBound, 1
+- prefab: AncientCoin
+  type: poke, enigma•shadowTrade214•route
+  condition: '''body•<string_enigma•shadowTrade214•player>'' != ''body•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•body>'' OR ''merchant•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•merchant>'' = ''merchant•'''
+  poke:
+  - target: <string_enigma•shadowTrade214•player>
+    pars: enigma•shadowTrade214•coinHint
+  filters:
+  - int, enigma•shadowTrade214•payerBound, 1
+- prefab: Player
+  type: poke, enigma•shadowTrade214•coinHint
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.ShadowTrading214.ChooseFarmSuppliesFirstShadowBuyCarrot>
+- value: enigma•shadowTrade214•rate•MooseHide, 6
+- prefab: MooseHide
+  type: poke, enigma•shadowTrade214•route
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 3
+    pars: enigma•shadowTrade214•ensure
+  - self: true
+    delay: 0.1
+    pars: enigma•shadowTrade214•findSeller
+  filters:
+  - int, enigma•shadowTrade214•payerBound, 1
+- value: enigma•shadowTrade214•rate•SealHide, 6
+- prefab: SealHide
+  type: poke, enigma•shadowTrade214•route
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 3
+    pars: enigma•shadowTrade214•ensure
+  - self: true
+    delay: 0.1
+    pars: enigma•shadowTrade214•findSeller
+  filters:
+  - int, enigma•shadowTrade214•payerBound, 1
+- value: enigma•shadowTrade214•rate•MooseSinew, 5
+- prefab: MooseSinew
+  type: poke, enigma•shadowTrade214•route
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 3
+    pars: enigma•shadowTrade214•ensure
+  - self: true
+    delay: 0.1
+    pars: enigma•shadowTrade214•findSeller
+  filters:
+  - int, enigma•shadowTrade214•payerBound, 1
+- value: enigma•shadowTrade214•rate•OozeMork, 5
+- prefab: OozeMork
+  type: poke, enigma•shadowTrade214•route
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 3
+    pars: enigma•shadowTrade214•ensure
+  - self: true
+    delay: 0.1
+    pars: enigma•shadowTrade214•findSeller
+  filters:
+  - int, enigma•shadowTrade214•payerBound, 1
+- value: enigma•shadowTrade214•rate•MoleClaws, 10
+- prefab: MoleClaws
+  type: poke, enigma•shadowTrade214•route
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 3
+    pars: enigma•shadowTrade214•ensure
+  - self: true
+    delay: 0.1
+    pars: enigma•shadowTrade214•findSeller
+  filters:
+  - int, enigma•shadowTrade214•payerBound, 1
+- value: enigma•shadowTrade214•rate•BarkaBranch, 10
+- prefab: BarkaBranch
+  type: poke, enigma•shadowTrade214•route
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 3
+    pars: enigma•shadowTrade214•ensure
+  - self: true
+    delay: 0.1
+    pars: enigma•shadowTrade214•findSeller
+  filters:
+  - int, enigma•shadowTrade214•payerBound, 1
+- value: enigma•shadowTrade214•rate•FrostCore, 15
+- prefab: FrostCore
+  type: poke, enigma•shadowTrade214•route
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 3
+    pars: enigma•shadowTrade214•ensure
+  - self: true
+    delay: 0.1
+    pars: enigma•shadowTrade214•findSeller
+  filters:
+  - int, enigma•shadowTrade214•payerBound, 1
+- prefab: MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore
+  type: poke, enigma•shadowTrade214•findSeller
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filters:
+    - int, enigma•shadow•admission180, 3
+    - int, enigma•shadowTrade214•ready, 1
+    - int, enigma•shadowTrade214•identityReady, 1
+    - int, enigma•north286•roleApplied, 1
+    limit: 1
+    random: false
+    pars: enigma•shadowTrade214•sellRequest, <zdo>, <string_enigma•shadowTrade214•cid>, <prefab>, 0, <x>, <z>, <y>, <string_enigma•shadowTrade214•player>
+- prefab: ShadowPerson
+  type: poke, enigma•shadowTrade214•buyRequest
+  filters:
+  - int, enigma•shadow•admission180, 3
+  - int, enigma•shadowTrade214•ready, 1
+  - int, enigma•shadowTrade214•identityReady, 1
+  - int, enigma•north286•roleApplied, 1
+  condition: <distance_<x>,<z>,0_<par5>,<par6>,0> <= 6 AND <abs_<sub_<y>_<par7>>> <= 6
+  objects:
+  - prefab: Player
+    maxDistance: 6
+    maxHeight: 6
+    filter: long, playerID, <par2>
+  poke:
+  - target: <par1>
+    pars: enigma•shadowTrade214•merchantOffer, <zdo>, <string_enigma•shadowTrade214•id>, <par2>, <par3>, <par4>, <par8>, buy, <x>, <z>, <y>
+- prefab: ShadowPerson
+  type: poke, enigma•shadowTrade214•sellRequest
+  filters:
+  - int, enigma•shadow•admission180, 3
+  - int, enigma•shadowTrade214•ready, 1
+  - int, enigma•shadowTrade214•identityReady, 1
+  - int, enigma•north286•roleApplied, 1
+  condition: <distance_<x>,<z>,0_<par5>,<par6>,0> <= 6 AND <abs_<sub_<y>_<par7>>> <= 6
+  objects:
+  - prefab: Player
+    maxDistance: 6
+    maxHeight: 6
+    filter: long, playerID, <par2>
+  poke:
+  - target: <par1>
+    pars: enigma•shadowTrade214•merchantOffer, <zdo>, <string_enigma•shadowTrade214•id>, <par2>, <par3>, <par4>, <par8>, sell, <x>, <z>, <y>
+- prefab: AncientCoin
+  type: poke, enigma•shadowTrade214•merchantOffer
+  filters:
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - playerPickedUp
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: (('<par4>' = 'carrot' OR '<par4>' = 'turnip' OR '<par4>' = 'onion' OR '<par4>' = 'barley' OR '<par4>' = 'flax' OR '<par4>' = 'flour' OR '<par4>' = 'puffs' OR '<par4>'
+    = 'magecap') AND <int_stack> >= <enigma•shadowTrade214•price•<lower_<trim_<par4>>>> AND 'cid•<par3>' = 'cid•<string_enigma•shadowTrade214•cid>' AND 'player•<par6>' = 'player•<string_enigma•shadowTrade214•player>'
+    AND 'world•<string_enigma•shadowTrade214•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND
+    <int_stack> = <int_enigma•shadowTrade214•inputAmount> AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND '<par7>'
+    = 'buy' AND 'merchant•<par1>' = 'merchant•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•merchant>' AND 'generation•<par5>'
+    = 'generation•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•generation>' AND 'body•<par6>' = 'body•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•body>'
+    AND 'choice•<par4>' = 'choice•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•choice>' AND 'choice•<par4>' = 'choice•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•pending>')
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•reserve, <par1>, <par2>, <par3>, <par6>, <par5>, <enigma•shadowTrade214•crop•<lower_<trim_<par4>>>>, 50, <sub_<int_stack>_<enigma•shadowTrade214•price•<lower_<trim_<par4>>>>>,
+      <lower_<trim_<par4>>>, <enigma•shadowTrade214•price•<lower_<trim_<par4>>>>
+- prefab: AncientCoin
+  type: poke, enigma•shadowTrade214•merchantOffer
+  condition: (('<par4>' = 'carrot' OR '<par4>' = 'turnip' OR '<par4>' = 'onion' OR '<par4>' = 'barley' OR '<par4>' = 'flax' OR '<par4>' = 'flour' OR '<par4>' = 'puffs' OR '<par4>'
+    = 'magecap') AND <int_stack> < <enigma•shadowTrade214•price•<lower_<trim_<par4>>>> AND 'cid•<par3>' = 'cid•<string_enigma•shadowTrade214•cid>' AND 'player•<par6>' = 'player•<string_enigma•shadowTrade214•player>'
+    AND 'world•<string_enigma•shadowTrade214•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND
+    <int_stack> = <int_enigma•shadowTrade214•inputAmount> AND <int_stack> > 0 AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase>
+    = 0 AND '<par7>' = 'buy' AND 'choice•<par4>' = 'choice•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•choice>' AND 'choice•<par4>'
+    = 'choice•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•pending>')
+  poke:
+  - target: <par6>
+    pars: enigma•shadowTrade214•underpaid, <enigma•shadowTrade214•price•<lower_<trim_<par4>>>>
+
+  # A declined/ambiguous quote leaves the physical source free; no custody was accepted.
+  # A declined/ambiguous quote leaves the physical source free; no custody was accepted.
+  # A declined/ambiguous quote leaves the physical source free; no custody was accepted.
+  # A declined/ambiguous quote leaves the physical source free; no custody was accepted.
+  # A declined/ambiguous quote leaves the physical source free; no custody was accepted.
+  # A declined/ambiguous quote leaves the physical source free; no custody was accepted.
+  # A declined/ambiguous quote leaves the physical source free; no custody was accepted.
+  # A declined/ambiguous quote leaves the physical source free; no custody was accepted.
+- prefab: MooseHide
+  type: poke, enigma•shadowTrade214•merchantOffer
+  filters:
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - playerPickedUp
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: ('cid•<par3>' = 'cid•<string_enigma•shadowTrade214•cid>' AND 'player•<par6>' = 'player•<string_enigma•shadowTrade214•player>' AND 'world•<string_enigma•shadowTrade214•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount>
+    AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND '<par7>' = 'sell' AND '<par4>' = '<prefab>' AND <int_stack>
+    = 10)
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•reserve, <par1>, <par2>, <par3>, <par6>, 0, AncientCoin, <mul_<floor_<div_<int_stack>_10>>_6>, <sub_<int_stack>_<mul_<floor_<div_<int_stack>_10>>_10>>, sell, 6
+  bannedObjects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: <add_0.001_<distance_<x> <z> 0_<par8> <par9> 0>>
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+  bannedObjectsLimit: '1'
+- prefab: MooseHide
+  type: poke, enigma•shadowTrade214•merchantOffer
+  condition: '''cid•<par3>'' = ''cid•<string_enigma•shadowTrade214•cid>'' AND ''player•<par6>'' = ''player•<string_enigma•shadowTrade214•player>'' AND ''world•<string_enigma•shadowTrade214•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''owner•<owner>'' = ''owner•<long_enigma•shadowTrade214•originOwner>'' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount> AND <int_stack> > 0 AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND ''<par7>'' = ''sell'' AND <int_stack> < 10'
+  poke:
+  - target: <par6>
+    pars: enigma•shadowTrade214•smallBundle, 6
+- prefab: SealHide
+  type: poke, enigma•shadowTrade214•merchantOffer
+  filters:
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - playerPickedUp
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: ('cid•<par3>' = 'cid•<string_enigma•shadowTrade214•cid>' AND 'player•<par6>' = 'player•<string_enigma•shadowTrade214•player>' AND 'world•<string_enigma•shadowTrade214•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount>
+    AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND '<par7>' = 'sell' AND '<par4>' = '<prefab>' AND <int_stack>
+    = 10)
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•reserve, <par1>, <par2>, <par3>, <par6>, 0, AncientCoin, <mul_<floor_<div_<int_stack>_10>>_6>, <sub_<int_stack>_<mul_<floor_<div_<int_stack>_10>>_10>>, sell, 6
+  bannedObjects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: <add_0.001_<distance_<x> <z> 0_<par8> <par9> 0>>
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+  bannedObjectsLimit: '1'
+- prefab: SealHide
+  type: poke, enigma•shadowTrade214•merchantOffer
+  condition: '''cid•<par3>'' = ''cid•<string_enigma•shadowTrade214•cid>'' AND ''player•<par6>'' = ''player•<string_enigma•shadowTrade214•player>'' AND ''world•<string_enigma•shadowTrade214•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''owner•<owner>'' = ''owner•<long_enigma•shadowTrade214•originOwner>'' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount> AND <int_stack> > 0 AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND ''<par7>'' = ''sell'' AND <int_stack> < 10'
+  poke:
+  - target: <par6>
+    pars: enigma•shadowTrade214•smallBundle, 6
+- prefab: MooseSinew
+  type: poke, enigma•shadowTrade214•merchantOffer
+  filters:
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - playerPickedUp
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: ('cid•<par3>' = 'cid•<string_enigma•shadowTrade214•cid>' AND 'player•<par6>' = 'player•<string_enigma•shadowTrade214•player>' AND 'world•<string_enigma•shadowTrade214•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount>
+    AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND '<par7>' = 'sell' AND '<par4>' = '<prefab>' AND <int_stack>
+    = 10)
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•reserve, <par1>, <par2>, <par3>, <par6>, 0, AncientCoin, <mul_<floor_<div_<int_stack>_10>>_5>, <sub_<int_stack>_<mul_<floor_<div_<int_stack>_10>>_10>>, sell, 5
+  bannedObjects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: <add_0.001_<distance_<x> <z> 0_<par8> <par9> 0>>
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+  bannedObjectsLimit: '1'
+- prefab: MooseSinew
+  type: poke, enigma•shadowTrade214•merchantOffer
+  condition: '''cid•<par3>'' = ''cid•<string_enigma•shadowTrade214•cid>'' AND ''player•<par6>'' = ''player•<string_enigma•shadowTrade214•player>'' AND ''world•<string_enigma•shadowTrade214•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''owner•<owner>'' = ''owner•<long_enigma•shadowTrade214•originOwner>'' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount> AND <int_stack> > 0 AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND ''<par7>'' = ''sell'' AND <int_stack> < 10'
+  poke:
+  - target: <par6>
+    pars: enigma•shadowTrade214•smallBundle, 5
+- prefab: OozeMork
+  type: poke, enigma•shadowTrade214•merchantOffer
+  filters:
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - playerPickedUp
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: ('cid•<par3>' = 'cid•<string_enigma•shadowTrade214•cid>' AND 'player•<par6>' = 'player•<string_enigma•shadowTrade214•player>' AND 'world•<string_enigma•shadowTrade214•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount>
+    AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND '<par7>' = 'sell' AND '<par4>' = '<prefab>' AND <int_stack>
+    = 10)
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•reserve, <par1>, <par2>, <par3>, <par6>, 0, AncientCoin, <mul_<floor_<div_<int_stack>_10>>_5>, <sub_<int_stack>_<mul_<floor_<div_<int_stack>_10>>_10>>, sell, 5
+  bannedObjects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: <add_0.001_<distance_<x> <z> 0_<par8> <par9> 0>>
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+  bannedObjectsLimit: '1'
+- prefab: OozeMork
+  type: poke, enigma•shadowTrade214•merchantOffer
+  condition: '''cid•<par3>'' = ''cid•<string_enigma•shadowTrade214•cid>'' AND ''player•<par6>'' = ''player•<string_enigma•shadowTrade214•player>'' AND ''world•<string_enigma•shadowTrade214•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''owner•<owner>'' = ''owner•<long_enigma•shadowTrade214•originOwner>'' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount> AND <int_stack> > 0 AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND ''<par7>'' = ''sell'' AND <int_stack> < 10'
+  poke:
+  - target: <par6>
+    pars: enigma•shadowTrade214•smallBundle, 5
+- prefab: MoleClaws
+  type: poke, enigma•shadowTrade214•merchantOffer
+  filters:
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - playerPickedUp
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: ('cid•<par3>' = 'cid•<string_enigma•shadowTrade214•cid>' AND 'player•<par6>' = 'player•<string_enigma•shadowTrade214•player>' AND 'world•<string_enigma•shadowTrade214•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount>
+    AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND '<par7>' = 'sell' AND '<par4>' = '<prefab>' AND <int_stack>
+    = 10)
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•reserve, <par1>, <par2>, <par3>, <par6>, 0, AncientCoin, <mul_<floor_<div_<int_stack>_10>>_10>, <sub_<int_stack>_<mul_<floor_<div_<int_stack>_10>>_10>>, sell, 10
+  bannedObjects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: <add_0.001_<distance_<x> <z> 0_<par8> <par9> 0>>
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+  bannedObjectsLimit: '1'
+- prefab: MoleClaws
+  type: poke, enigma•shadowTrade214•merchantOffer
+  condition: '''cid•<par3>'' = ''cid•<string_enigma•shadowTrade214•cid>'' AND ''player•<par6>'' = ''player•<string_enigma•shadowTrade214•player>'' AND ''world•<string_enigma•shadowTrade214•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''owner•<owner>'' = ''owner•<long_enigma•shadowTrade214•originOwner>'' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount> AND <int_stack> > 0 AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND ''<par7>'' = ''sell'' AND <int_stack> < 10'
+  poke:
+  - target: <par6>
+    pars: enigma•shadowTrade214•smallBundle, 10
+- prefab: BarkaBranch
+  type: poke, enigma•shadowTrade214•merchantOffer
+  filters:
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - playerPickedUp
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: ('cid•<par3>' = 'cid•<string_enigma•shadowTrade214•cid>' AND 'player•<par6>' = 'player•<string_enigma•shadowTrade214•player>' AND 'world•<string_enigma•shadowTrade214•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount>
+    AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND '<par7>' = 'sell' AND '<par4>' = '<prefab>' AND <int_stack>
+    = 10)
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•reserve, <par1>, <par2>, <par3>, <par6>, 0, AncientCoin, <mul_<floor_<div_<int_stack>_10>>_10>, <sub_<int_stack>_<mul_<floor_<div_<int_stack>_10>>_10>>, sell, 10
+  bannedObjects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: <add_0.001_<distance_<x> <z> 0_<par8> <par9> 0>>
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+  bannedObjectsLimit: '1'
+- prefab: BarkaBranch
+  type: poke, enigma•shadowTrade214•merchantOffer
+  condition: '''cid•<par3>'' = ''cid•<string_enigma•shadowTrade214•cid>'' AND ''player•<par6>'' = ''player•<string_enigma•shadowTrade214•player>'' AND ''world•<string_enigma•shadowTrade214•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''owner•<owner>'' = ''owner•<long_enigma•shadowTrade214•originOwner>'' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount> AND <int_stack> > 0 AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND ''<par7>'' = ''sell'' AND <int_stack> < 10'
+  poke:
+  - target: <par6>
+    pars: enigma•shadowTrade214•smallBundle, 10
+- prefab: FrostCore
+  type: poke, enigma•shadowTrade214•merchantOffer
+  filters:
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - playerPickedUp
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: ('cid•<par3>' = 'cid•<string_enigma•shadowTrade214•cid>' AND 'player•<par6>' = 'player•<string_enigma•shadowTrade214•player>' AND 'world•<string_enigma•shadowTrade214•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount>
+    AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND '<par7>' = 'sell' AND '<par4>' = '<prefab>' AND <int_stack>
+    = 10)
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•reserve, <par1>, <par2>, <par3>, <par6>, 0, AncientCoin, <mul_<floor_<div_<int_stack>_10>>_15>, <sub_<int_stack>_<mul_<floor_<div_<int_stack>_10>>_10>>, sell, 15
+  bannedObjects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: <add_0.001_<distance_<x> <z> 0_<par8> <par9> 0>>
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+  bannedObjectsLimit: '1'
+- prefab: FrostCore
+  type: poke, enigma•shadowTrade214•merchantOffer
+  condition: '''cid•<par3>'' = ''cid•<string_enigma•shadowTrade214•cid>'' AND ''player•<par6>'' = ''player•<string_enigma•shadowTrade214•player>'' AND ''world•<string_enigma•shadowTrade214•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''owner•<owner>'' = ''owner•<long_enigma•shadowTrade214•originOwner>'' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount> AND <int_stack> > 0 AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND ''<par7>'' = ''sell'' AND <int_stack> < 10'
+  poke:
+  - target: <par6>
+    pars: enigma•shadowTrade214•smallBundle, 15
+- prefab: Player
+  type: poke, enigma•shadowTrade214•underpaid
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.ShadowTrading214.ThisChoiceCostsAncientCoinsYourPayment>
+- prefab: Player
+  type: poke, enigma•shadowTrade214•smallBundle
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.ShadowTrading214.SellAtLeast10OfTheSame>
+- prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore,ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: poke, enigma•shadowTrade214•reserve
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: <int_enigma•shadowTrade214•phase> = 0
+  data: enigma•shadowTrade214•reserved
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•itemService•adopt68, ShadowTrade214, <string_enigma•shadowTrade214•operation>, <par3>, <par1>
+  - self: true
+    delay: 0.025
+    pars: enigma•shadowTrade214•captureOwner, <string_enigma•shadowTrade214•operation>
+  - self: true
+    delay: 0.05
+    pars: enigma•shadowTrade214•offered
+- name: enigma•shadowTrade214•reserved
+  ints:
+  - enigma•shadowTrade214•phase, 1
+  - enigma•shadowTrade214•rewardAmount, <par7>
+  - enigma•shadowTrade214•remainder, <par8>
+  - enigma•shadowTrade214•price, <par_10>
+  strings:
+  - enigma•shadowTrade214•merchant, <par1>
+  - enigma•shadowTrade214•merchantID, <par2>
+  - enigma•shadowTrade214•cid, <par3>
+  - enigma•shadowTrade214•player, <par4>
+  - enigma•shadowTrade214•generation, <par5>
+  - enigma•shadowTrade214•rewardPrefab, <par6>
+  - enigma•shadowTrade214•choice, <par9>
+- prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore,ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: poke, enigma•shadowTrade214•offered
+  filters:
+  - int, enigma•itemOperation•accepted, 1
+  - string, enigma•itemOperation•kind, ShadowTrade214
+  - string, enigma•itemOperation•id, <string_enigma•shadowTrade214•operation>
+  - string, enigma•itemOperation•owner, <string_enigma•shadowTrade214•cid>
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - enigma•itemService•snapshotMatches
+  condition: <int_enigma•shadowTrade214•phase> = 1 AND <int_enigma•north286•requested> = 0
+  poke:
+  - target: <string_enigma•shadowTrade214•player>
+    pars: enigma•northTrade286•appraise, <zdo>, <string_enigma•shadowTrade214•operation>
+  - self: true
+    pars: enigma•northTrade286•unquoted, <string_enigma•shadowTrade214•operation>
+    delay: 0.5
+  data: int, enigma•north286•requested, 1
+  injectData: true
+  triggerRules: false
+- prefab: Player
+  type: poke, enigma•shadowTrade214•offerNotice
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.ShadowTrading214.ShadowOfferPlusReturnedPickUpWithin>
+- prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore,ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: poke, enigma•shadowTrade214•commit
+  filters:
+  - int, enigma•itemOperation•accepted, 1
+  - string, enigma•itemOperation•kind, ShadowTrade214
+  - string, enigma•itemOperation•id, <string_enigma•shadowTrade214•operation>
+  - string, enigma•itemOperation•owner, <string_enigma•shadowTrade214•cid>
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - enigma•itemService•snapshotMatches
+  condition: <int_enigma•shadowTrade214•phase> = 1 AND 'world•<string_enigma•shadowTrade214•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND <int_stack>
+    = <int_enigma•shadowTrade214•inputAmount> AND ( ('choice•<string_enigma•shadowTrade214•choice>' = 'choice•sell' OR 'choice•<string_enigma•shadowTrade214•choice>'
+    = 'choice•gear') OR ('generation•<string_enigma•shadowTrade214•generation>' = 'generation•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•generation>'
+    AND 'merchant•<string_enigma•shadowTrade214•merchant>' = 'merchant•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•merchant>'
+    AND 'body•<string_enigma•shadowTrade214•player>' = 'body•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•body>'))
+    AND <load_shadow214•op•<string_enigma•shadowTrade214•operation>•state=0> = 0 AND 'body•<string_enigma•shadowTrade214•player>' = 'body•<load_shadow214•body•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>>'
+    AND <owner> != 0 AND 'native•<owner>' = 'native•<long_enigma•itemOperation•nativeOwner>' AND (('choice•<string_enigma•shadowTrade214•choice>' = 'choice•sell'
+    OR 'choice•<string_enigma•shadowTrade214•choice>' = 'choice•gear') OR ('choice•<string_enigma•shadowTrade214•choice>' = 'choice•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•choice>'
+    AND 'choice•<string_enigma•shadowTrade214•choice>' = 'choice•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•pending>'))
+    AND <int_enigma•north286•authorized> = 1 AND <long_enigma•north286•until> > <realtime> AND 'op•<string_enigma•shadowTrade214•operation>' = 'op•<load_north286•offer•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•op>'
+    AND 'item•<zdo>' = 'item•<load_north286•offer•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•item>' AND <load_north286•offer•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•phase=0>
+    = 2
+  exec: <save_shadow214•op•<string_enigma•shadowTrade214•operation>•state_1> <save_shadow214•op•<string_enigma•shadowTrade214•operation>•source_<zdo>> <save_shadow214•op•<string_enigma•shadowTrade214•operation>•merchant_<string_enigma•shadowTrade214•merchant>>
+    <save_shadow214•op•<string_enigma•shadowTrade214•operation>•merchantID_<string_enigma•shadowTrade214•merchantID>> <save_shadow214•op•<string_enigma•shadowTrade214•operation>•player_<string_enigma•shadowTrade214•player>>
+    <save_shadow214•op•<string_enigma•shadowTrade214•operation>•cid_<string_enigma•shadowTrade214•cid>> <save_shadow214•op•<string_enigma•shadowTrade214•operation>•world_<string_enigma•shadowTrade214•world>>
+    <save_shadow214•op•<string_enigma•shadowTrade214•operation>•inputPrefab_<prefab>> <save_shadow214•op•<string_enigma•shadowTrade214•operation>•inputAmount_<int_stack>>
+    <save_shadow214•op•<string_enigma•shadowTrade214•operation>•snapshot_<byte_enigma•shadowTrade214•snapshot>> <save_shadow214•op•<string_enigma•shadowTrade214•operation>•rewardPrefab_<string_enigma•shadowTrade214•rewardPrefab>>
+    <save_shadow214•op•<string_enigma•shadowTrade214•operation>•rewardAmount_<int_enigma•shadowTrade214•rewardAmount>> <save_shadow214•op•<string_enigma•shadowTrade214•operation>•remainder_<int_enigma•shadowTrade214•remainder>>
+    <save_shadow214•op•<string_enigma•shadowTrade214•operation>•x_<x>> <save_shadow214•op•<string_enigma•shadowTrade214•operation>•z_<z>> <save_shadow214•op•<string_enigma•shadowTrade214•operation>•y_<y>>
+    <save_shadow214•op•<string_enigma•shadowTrade214•operation>•choice_<string_enigma•shadowTrade214•choice>> <save_shadow214•last•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>_<string_enigma•shadowTrade214•operation>>
+  remove: true
+  triggerRules: false
+  poke:
+  - target: <string_enigma•shadowTrade214•merchant>
+    delay: 0.1
+    repeat: 9
+    repeatInterval: 0.5
+    pars: enigma•shadowTrade214•inputAbsent, <string_enigma•shadowTrade214•operation>
+- prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore,ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: poke, enigma•shadowTrade214•releaseUnconsumed
+  filters:
+  - int, enigma•itemOperation•accepted, 1
+  - string, enigma•itemOperation•kind, ShadowTrade214
+  - string, enigma•itemOperation•id, <string_enigma•shadowTrade214•operation>
+  - string, enigma•itemOperation•owner, <string_enigma•shadowTrade214•cid>
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - enigma•itemService•snapshotMatches
+  condition: <load_shadow214•op•<string_enigma•shadowTrade214•operation>•state=0> = 0 AND <int_enigma•shadowTrade214•phase> = 1
+  data: enigma•shadowTrade214•released
+  injectData: true
+  triggerRules: false
+  owner: '0'
+  poke:
+  - target: <string_enigma•shadowTrade214•player>
+    pars: enigma•shadowTrade214•cancelled, <string_enigma•shadowTrade214•operation>
+- name: enigma•shadowTrade214•released
+  ints:
+  - enigma•itemOperation•accepted, 0
+  - enigma•shadowTrade214•phase, 0
+  - enigma•north286•requested, 0
+  - enigma•north286•quoted, 0
+  - enigma•north286•authorized, 0
+- prefab: Player
+  type: poke, enigma•shadowTrade214•cancelled
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.ShadowTrading214.ShadowTradeWasNotConsumedPickUp>
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>''
+    AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''op•<par1>'' = ''op•<load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op>'''
+  exec: <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•item> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•body>
+    <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•until> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•phase>
+- prefab: ShadowPerson
+  type: poke, enigma•shadowTrade214•inputAbsent
+  filters:
+  - int, enigma•shadow•admission180, 3
+  - int, enigma•shadowTrade214•ready, 1
+  - int, enigma•shadowTrade214•identityReady, 1
+  condition: <load_shadow214•op•<par1>•state=0> = 1 AND 'world•<load_shadow214•op•<par1>•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'merchant•<load_shadow214•op•<par1>•merchantID>' = 'merchant•<string_enigma•shadowTrade214•id>'
+  bannedObjects:
+  - prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore,ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+    maxDistance: 30000
+    maxHeight: 30000
+    filters:
+    - string, enigma•shadowTrade214•source, <load_shadow214•op•<par1>•source>
+    - int, enigma•shadowTrade214•outputKind, 0
+  exec: <save_shadow214•op•<par1>•state_2>
+  spawn:
+  - prefab: <load_shadow214•op•<par1>•rewardPrefab>
+    data: enigma•shadowTrade214•reward
+    triggerRules: true
+    condition: '''choice•<load_shadow214•op•<par1>•choice>'' != ''choice•gear'''
+  - prefab: HildirKey_mountaincave
+    data: enigma•shadowGear216•reward
+    condition: '''choice•<load_shadow214•op•<par1>•choice>'' = ''choice•gear'''
+    triggerRules: true
+  - prefab: <load_shadow214•op•<par1>•inputPrefab>
+    data: enigma•shadowTrade214•remainder
+    condition: <load_shadow214•op•<par1>•remainder=0> > 0
+    triggerRules: true
+  poke:
+  - self: true
+    delay: 0.2
+    pars: enigma•shadowTrade214•settle, <par1>
+  - self: true
+    delay: 5
+    pars: enigma•shadowTrade214•hold, <par1>
+- name: enigma•shadowTrade214•reward
+  position: <load_shadow214•op•<par1>•x>,<load_shadow214•op•<par1>•z>,<load_shadow214•op•<par1>•y>
+  ints:
+  - stack, <load_shadow214•op•<par1>•rewardAmount>
+  - pickedUp, 0
+  - enigma•shadowTrade214•outputKind, 1
+  strings:
+  - enigma•shadowTrade214•operation, <par1>
+  - enigma•shadowTrade214•world, <load_shadow214•op•<par1>•world>
+  - enigma•shadowTrade214•cid, <load_shadow214•op•<par1>•cid>
+  - enigma•shadowTrade214•merchantID, <load_shadow214•op•<par1>•merchantID>
+  - enigma•shadowTrade214•expectedPrefab, <load_shadow214•op•<par1>•rewardPrefab>
+  - enigma•shadowTrade214•expectedAmount, <load_shadow214•op•<par1>•rewardAmount>
+- name: enigma•shadowTrade214•remainder
+  bytes:
+  - itemData, <load_shadow214•op•<par1>•snapshot>
+  position: <load_shadow214•op•<par1>•x>,<load_shadow214•op•<par1>•z>,<load_shadow214•op•<par1>•y>
+  ints:
+  - stack, <load_shadow214•op•<par1>•remainder>
+  - pickedUp, 0
+  - enigma•shadowTrade214•outputKind, 2
+  strings:
+  - enigma•shadowTrade214•operation, <par1>
+  - enigma•shadowTrade214•world, <load_shadow214•op•<par1>•world>
+  - enigma•shadowTrade214•cid, <load_shadow214•op•<par1>•cid>
+  - enigma•shadowTrade214•merchantID, <load_shadow214•op•<par1>•merchantID>
+  - enigma•shadowTrade214•expectedPrefab, <load_shadow214•op•<par1>•inputPrefab>
+  - enigma•shadowTrade214•expectedAmount, <load_shadow214•op•<par1>•remainder>
+- prefab: ItemDrop
+  type: create
+  filter: int, enigma•shadowTrade214•outputKind, 1;2
+  poke:
+  - self: true
+    delay: 0.05
+    pars: enigma•shadowTrade214•outputReadback
+- prefab: ItemDrop
+  type: poke, enigma•shadowTrade214•outputReadback
+  filter: int, enigma•shadowTrade214•outputKind, 1
+  condition: '''world•<string_enigma•shadowTrade214•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND (<load_shadow214•op•<string_enigma•shadowTrade214•operation>•state=0> = 2 OR <load_shadow214•op•<string_enigma•shadowTrade214•operation>•state=0> = 4) AND ''<prefab>'' = ''<load_shadow214•op•<string_enigma•shadowTrade214•operation>•rewardPrefab>'' AND <int_stack> = <load_shadow214•op•<string_enigma•shadowTrade214•operation>•rewardAmount=0> AND <int_stack> > 0 AND <load_shadow214•op•<string_enigma•shadowTrade214•operation>•observed1=0> = 0 AND ''choice•<load_shadow214•op•<string_enigma•shadowTrade214•operation>•choice>'' != ''choice•gear'''
+  exec: <save_shadow214•op•<string_enigma•shadowTrade214•operation>•observed1_1> <save_shadow214•op•<string_enigma•shadowTrade214•operation>•output1_<zdo>>
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•settleReadback, <string_enigma•shadowTrade214•operation>
+- prefab: ItemDrop
+  type: poke, enigma•shadowTrade214•outputReadback
+  filter: int, enigma•shadowTrade214•outputKind, 2
+  condition: '''world•<string_enigma•shadowTrade214•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND (<load_shadow214•op•<string_enigma•shadowTrade214•operation>•state=0> = 2 OR <load_shadow214•op•<string_enigma•shadowTrade214•operation>•state=0> = 4) AND ''<prefab>'' = ''<load_shadow214•op•<string_enigma•shadowTrade214•operation>•inputPrefab>'' AND <int_stack> = <load_shadow214•op•<string_enigma•shadowTrade214•operation>•remainder=0> AND <int_stack> > 0 AND <load_shadow214•op•<string_enigma•shadowTrade214•operation>•observed2=0> = 0'
+  exec: <save_shadow214•op•<string_enigma•shadowTrade214•operation>•observed2_1> <save_shadow214•op•<string_enigma•shadowTrade214•operation>•output2_<zdo>>
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•settleReadback, <string_enigma•shadowTrade214•operation>
+- prefab: ShadowPerson
+  type: poke, enigma•shadowTrade214•settle
+  filters:
+  - int, enigma•shadow•admission180, 3
+  - int, enigma•shadowTrade214•ready, 1
+  - int, enigma•shadowTrade214•identityReady, 1
+  condition: (<load_shadow214•op•<par1>•state=0> = 2 OR <load_shadow214•op•<par1>•state=0> = 4) AND <load_shadow214•op•<par1>•observed1=0> = 1 AND (<load_shadow214•op•<par1>•remainder=0> = 0 OR <load_shadow214•op•<par1>•observed2=0> = 1) AND 'merchant•<string_enigma•shadowTrade214•id>' = 'merchant•<load_shadow214•op•<par1>•merchantID>' AND 'world•<load_shadow214•op•<par1>•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+  exec: <save_shadow214•op•<par1>•state_3>
+  poke:
+  - target: <load_<load_shadow214•op•<par1>•cid>enigma•online•actor=0:0>
+    pars: <shadow214•completionNotice<eq_<load_shadow214•op•<par1>•choice>_gear>>, <par1>
+- prefab: Player
+  type: poke, enigma•shadowTrade214•complete
+  condition: >-
+    (<load_shadow214•op•<par1>•state=0> = 3 AND 'cid•<cid>' = 'cid•<load_shadow214•op•<par1>•cid>') AND (<owner> != 0 AND '<load_<cid>enigma•online•actor>' = '<zdo>' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'world•<load_shadow214•op•<par1>•world>' = 'world•<globalkey_enigma•world•id=unbound>')
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.ShadowTrading214.ShadowTradeCompleteAndReturnedOnThe>
+  poke:
+  - self: true
+    pars: enigma•northTrade286•clearOffer, <par1>
+- prefab: ShadowPerson
+  type: poke, enigma•shadowTrade214•hold
+  condition: <load_shadow214•op•<par1>•state=0> = 2 AND 'merchant•<string_enigma•shadowTrade214•id>' = 'merchant•<load_shadow214•op•<par1>•merchantID>'
+  exec: <save_shadow214•op•<par1>•state_4>
+  poke:
+  - target: <load_<load_shadow214•op•<par1>•cid>enigma•online•actor=0:0>
+    pars: enigma•shadowTrade214•held, <par1>
+- prefab: Player
+  type: poke, enigma•shadowTrade214•held
+  condition: >-
+    (<load_shadow214•op•<par1>•state=0> = 4 AND 'cid•<cid>' = 'cid•<load_shadow214•op•<par1>•cid>') AND (<owner> != 0 AND '<load_<cid>enigma•online•actor>' = '<zdo>' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'world•<load_shadow214•op•<par1>•world>' = 'world•<globalkey_enigma•world•id=unbound>')
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.ShadowTrading214.PaymentProcessedDeliveryNeedsCheckingDoNot>
+- prefab: Player
+  type: poke, enigma•shadowTrade214•recoverLast
+  condition: '(''operation•<load_shadow214•last•<globalkey_enigma•world•id=unbound>•<cid>>'' != ''operation•'') AND ''state•<load_shadow214•op•<load_shadow214•last•<globalkey_enigma•world•id=unbound>•<cid>>•state>'' != ''state•3'' AND (<load_shadow214•op•<load_shadow214•last•<globalkey_enigma•world•id=unbound>•<cid>>•state=0> = 1 OR <load_shadow214•op•<load_shadow214•last•<globalkey_enigma•world•id=unbound>•<cid>>•state=0> = 2 OR <load_shadow214•op•<load_shadow214•last•<globalkey_enigma•world•id=unbound>•<cid>>•state=0> = 4)'
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 30000
+    maxHeight: 30000
+    filter: string, enigma•shadowTrade214•id, <load_shadow214•op•<load_shadow214•last•<globalkey_enigma•world•id=unbound>•<cid>>•merchantID>
+    limit: 1
+    pars: enigma•shadowTrade214•recoverMerchant, <load_shadow214•last•<globalkey_enigma•world•id=unbound>•<cid>>
+  - prefab: ItemDrop
+    maxDistance: 30000
+    maxHeight: 30000
+    filter: string, enigma•shadowTrade214•operation, <load_shadow214•last•<globalkey_enigma•world•id=unbound>•<cid>>
+    pars: enigma•shadowTrade214•outputReadback
+- prefab: ShadowPerson
+  type: poke, enigma•shadowTrade214•recoverMerchant *
+  triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•inputAbsent, <par1>
+  - self: true
+    delay: 0.1
+    pars: enigma•shadowTrade214•settle, <par1>
+- prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore,ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: poke, enigma•shadowTrade214•captureOwner
+  filters:
+  - int, enigma•itemOperation•accepted, 1
+  - string, enigma•itemOperation•kind, ShadowTrade214
+  - string, enigma•itemOperation•id, <string_enigma•shadowTrade214•operation>
+  - string, enigma•itemOperation•owner, <string_enigma•shadowTrade214•cid>
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - enigma•itemService•snapshotMatches
+  condition: '''op•<par1>'' = ''op•<string_enigma•shadowTrade214•operation>'' AND <owner> != 0'
+  data: long, enigma•itemOperation•nativeOwner, <owner>
+  injectData: true
+  triggerRules: false
+- prefab: ShadowPerson
+  type: poke, enigma•shadowTrade214•markBirth
+  data: int, enigma•shadowTrade214•born214, 1
+  injectData: true
+  triggerRules: false
+- prefab: ShadowPerson
+  type: poke, enigma•shadowTrade214•ensureLegacy
+  condition: '''<string_enigma_shadow_mirror180>'' = '''''
+  poke:
+  - self: <eq_<int_enigma•shadow•admission180=0>_0>
+    pars: enigma•shadowTrade214•migrateLegacy
+  - self: true
+    delay: 0.02
+    pars: enigma•shadowTrade214•ensure
+- prefab: ShadowPerson
+  type: poke, enigma•shadowTrade214•migrateLegacy
+  filters:
+  - int, enigma•shadow•admission180, 0
+  - int, enigma•shadowTrade214•born214, 0
+  bannedFilters:
+  - int, enigma•pioneer, 1
+  - int, enigma•deepnorth•researcher, 1
+  - int, enigma•summer•ally, 1
+  - int, q130•owned, 1
+  condition: '''<string_enigma_shadow_mirror180>'' = '''''
+  data: enigma•shadowTrade214•legacyRetained
+  injectData: true
+  triggerRules: false
+- name: enigma•shadowTrade214•legacyRetained
+  ints:
+  - enigma•shadow•admission180, 3
+  - enigma•shadowTrade214•legacyRetained, 1
+- prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore,ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: poke, enigma•shadowTrade214•resolvePayer
+  condition: '''cid•<string_enigma•shadowTrade214•cid>'' != ''cid•'' AND ''cid•<string_enigma•shadowTrade214•cid>'' != ''cid•0'''
+  poke:
+  - prefab: Player
+    maxDistance: 6
+    maxHeight: 6
+    filter: long, playerID, <string_enigma•shadowTrade214•cid>
+    limit: 1
+    random: false
+    pars: enigma•shadowTrade214•payerWitness, <zdo>, <string_enigma•shadowTrade214•cid>, <long_enigma•shadowTrade214•originOwner>
+- prefab: Player
+  type: poke, enigma•shadowTrade214•payerWitness
+  condition: '''cid•<cid>'' = ''cid•<par2>'' AND ''cid•<long_playerID>'' = ''cid•<par2>'' AND ''owner•<owner>'' = ''owner•<par3>'''
+  exec: <save_shadow214•body•<globalkey_enigma•world•id=unbound>•<cid>_<zdo>> <save_north286•latestInput•<globalkey_enigma•world•id=unbound>•<cid>_<par1>>
+  poke:
+  - self: true
+    pars: enigma•northTrade286•beginOffering, <load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•item>, <load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op>
+  - target: <par1>
+    pars: enigma•shadowTrade214•bindPayer, <zdo>, <cid>, <owner>
+- prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore,ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: poke, enigma•shadowTrade214•bindPayer
+  condition: '''cid•<par2>'' = ''cid•<string_enigma•shadowTrade214•cid>'' AND ''owner•<par3>'' = ''owner•<long_enigma•shadowTrade214•originOwner>'' AND ''owner•<owner>'' = ''owner•<par3>'''
+  data: enigma•shadowTrade214•payerBound
+  injectData: true
+  triggerRules: false
+- name: enigma•shadowTrade214•payerBound
+  strings:
+  - enigma•shadowTrade214•player, <par1>
+  ints:
+  - enigma•shadowTrade214•payerBound, 1
+- prefab: MooseHide
+  type: poke, enigma•shadowTrade214•merchantOffer
+  filters:
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - playerPickedUp
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: ('cid•<par3>' = 'cid•<string_enigma•shadowTrade214•cid>' AND 'player•<par6>' = 'player•<string_enigma•shadowTrade214•player>' AND 'world•<string_enigma•shadowTrade214•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount>
+    AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND '<par7>' = 'sell' AND '<par4>' = '<prefab>' AND <int_stack>
+    >= 10 AND <int_stack> != 10)
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•reserve, <par1>, <par2>, <par3>, <par6>, 0, AncientCoin, <mul_<floor_<div_<int_stack>_10>>_6>, <sub_<int_stack>_<mul_<floor_<div_<int_stack>_10>>_10>>, sell, 6
+- prefab: MooseHide
+  type: poke, enigma•shadowTrade214•merchantOffer
+  filters:
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - playerPickedUp
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: ('cid•<par3>' = 'cid•<string_enigma•shadowTrade214•cid>' AND 'player•<par6>' = 'player•<string_enigma•shadowTrade214•player>' AND 'world•<string_enigma•shadowTrade214•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount>
+    AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND '<par7>' = 'sell' AND '<par4>' = '<prefab>' AND <int_stack>
+    = 10)
+  # A declined/ambiguous quote leaves the physical source free; no custody was accepted.
+  poke:
+  - target: <par6>
+    pars: enigma•shadowTrade214•materialAmbiguous
+  bannedObjects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: <sub_<distance_<x> <z> 0_<par8> <par9> 0>_0.001>
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+  bannedObjectsLimit: '1'
+  objects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: <add_0.001_<distance_<x> <z> 0_<par8> <par9> 0>>
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+    minDistance: <max_0_<sub_<distance_<x> <z> 0_<par8> <par9> 0>_0.001>>
+  objectsLimit: '1'
+- prefab: SealHide
+  type: poke, enigma•shadowTrade214•merchantOffer
+  filters:
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - playerPickedUp
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: ('cid•<par3>' = 'cid•<string_enigma•shadowTrade214•cid>' AND 'player•<par6>' = 'player•<string_enigma•shadowTrade214•player>' AND 'world•<string_enigma•shadowTrade214•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount>
+    AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND '<par7>' = 'sell' AND '<par4>' = '<prefab>' AND <int_stack>
+    >= 10 AND <int_stack> != 10)
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•reserve, <par1>, <par2>, <par3>, <par6>, 0, AncientCoin, <mul_<floor_<div_<int_stack>_10>>_6>, <sub_<int_stack>_<mul_<floor_<div_<int_stack>_10>>_10>>, sell, 6
+- prefab: SealHide
+  type: poke, enigma•shadowTrade214•merchantOffer
+  filters:
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - playerPickedUp
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: ('cid•<par3>' = 'cid•<string_enigma•shadowTrade214•cid>' AND 'player•<par6>' = 'player•<string_enigma•shadowTrade214•player>' AND 'world•<string_enigma•shadowTrade214•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount>
+    AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND '<par7>' = 'sell' AND '<par4>' = '<prefab>' AND <int_stack>
+    = 10)
+  # A declined/ambiguous quote leaves the physical source free; no custody was accepted.
+  poke:
+  - target: <par6>
+    pars: enigma•shadowTrade214•materialAmbiguous
+  bannedObjects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: <sub_<distance_<x> <z> 0_<par8> <par9> 0>_0.001>
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+  bannedObjectsLimit: '1'
+  objects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: <add_0.001_<distance_<x> <z> 0_<par8> <par9> 0>>
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+    minDistance: <max_0_<sub_<distance_<x> <z> 0_<par8> <par9> 0>_0.001>>
+  objectsLimit: '1'
+- prefab: MooseSinew
+  type: poke, enigma•shadowTrade214•merchantOffer
+  filters:
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - playerPickedUp
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: ('cid•<par3>' = 'cid•<string_enigma•shadowTrade214•cid>' AND 'player•<par6>' = 'player•<string_enigma•shadowTrade214•player>' AND 'world•<string_enigma•shadowTrade214•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount>
+    AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND '<par7>' = 'sell' AND '<par4>' = '<prefab>' AND <int_stack>
+    >= 10 AND <int_stack> != 10)
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•reserve, <par1>, <par2>, <par3>, <par6>, 0, AncientCoin, <mul_<floor_<div_<int_stack>_10>>_5>, <sub_<int_stack>_<mul_<floor_<div_<int_stack>_10>>_10>>, sell, 5
+- prefab: MooseSinew
+  type: poke, enigma•shadowTrade214•merchantOffer
+  filters:
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - playerPickedUp
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: ('cid•<par3>' = 'cid•<string_enigma•shadowTrade214•cid>' AND 'player•<par6>' = 'player•<string_enigma•shadowTrade214•player>' AND 'world•<string_enigma•shadowTrade214•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount>
+    AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND '<par7>' = 'sell' AND '<par4>' = '<prefab>' AND <int_stack>
+    = 10)
+  # A declined/ambiguous quote leaves the physical source free; no custody was accepted.
+  poke:
+  - target: <par6>
+    pars: enigma•shadowTrade214•materialAmbiguous
+  bannedObjects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: <sub_<distance_<x> <z> 0_<par8> <par9> 0>_0.001>
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+  bannedObjectsLimit: '1'
+  objects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: <add_0.001_<distance_<x> <z> 0_<par8> <par9> 0>>
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+    minDistance: <max_0_<sub_<distance_<x> <z> 0_<par8> <par9> 0>_0.001>>
+  objectsLimit: '1'
+- prefab: OozeMork
+  type: poke, enigma•shadowTrade214•merchantOffer
+  filters:
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - playerPickedUp
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: ('cid•<par3>' = 'cid•<string_enigma•shadowTrade214•cid>' AND 'player•<par6>' = 'player•<string_enigma•shadowTrade214•player>' AND 'world•<string_enigma•shadowTrade214•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount>
+    AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND '<par7>' = 'sell' AND '<par4>' = '<prefab>' AND <int_stack>
+    >= 10 AND <int_stack> != 10)
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•reserve, <par1>, <par2>, <par3>, <par6>, 0, AncientCoin, <mul_<floor_<div_<int_stack>_10>>_5>, <sub_<int_stack>_<mul_<floor_<div_<int_stack>_10>>_10>>, sell, 5
+- prefab: OozeMork
+  type: poke, enigma•shadowTrade214•merchantOffer
+  filters:
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - playerPickedUp
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: ('cid•<par3>' = 'cid•<string_enigma•shadowTrade214•cid>' AND 'player•<par6>' = 'player•<string_enigma•shadowTrade214•player>' AND 'world•<string_enigma•shadowTrade214•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount>
+    AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND '<par7>' = 'sell' AND '<par4>' = '<prefab>' AND <int_stack>
+    = 10)
+  # A declined/ambiguous quote leaves the physical source free; no custody was accepted.
+  poke:
+  - target: <par6>
+    pars: enigma•shadowTrade214•materialAmbiguous
+  bannedObjects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: <sub_<distance_<x> <z> 0_<par8> <par9> 0>_0.001>
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+  bannedObjectsLimit: '1'
+  objects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: <add_0.001_<distance_<x> <z> 0_<par8> <par9> 0>>
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+    minDistance: <max_0_<sub_<distance_<x> <z> 0_<par8> <par9> 0>_0.001>>
+  objectsLimit: '1'
+- prefab: MoleClaws
+  type: poke, enigma•shadowTrade214•merchantOffer
+  filters:
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - playerPickedUp
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: ('cid•<par3>' = 'cid•<string_enigma•shadowTrade214•cid>' AND 'player•<par6>' = 'player•<string_enigma•shadowTrade214•player>' AND 'world•<string_enigma•shadowTrade214•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount>
+    AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND '<par7>' = 'sell' AND '<par4>' = '<prefab>' AND <int_stack>
+    >= 10 AND <int_stack> != 10)
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•reserve, <par1>, <par2>, <par3>, <par6>, 0, AncientCoin, <mul_<floor_<div_<int_stack>_10>>_10>, <sub_<int_stack>_<mul_<floor_<div_<int_stack>_10>>_10>>, sell, 10
+- prefab: MoleClaws
+  type: poke, enigma•shadowTrade214•merchantOffer
+  filters:
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - playerPickedUp
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: ('cid•<par3>' = 'cid•<string_enigma•shadowTrade214•cid>' AND 'player•<par6>' = 'player•<string_enigma•shadowTrade214•player>' AND 'world•<string_enigma•shadowTrade214•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount>
+    AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND '<par7>' = 'sell' AND '<par4>' = '<prefab>' AND <int_stack>
+    = 10)
+  # A declined/ambiguous quote leaves the physical source free; no custody was accepted.
+  poke:
+  - target: <par6>
+    pars: enigma•shadowTrade214•materialAmbiguous
+  bannedObjects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: <sub_<distance_<x> <z> 0_<par8> <par9> 0>_0.001>
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+  bannedObjectsLimit: '1'
+  objects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: <add_0.001_<distance_<x> <z> 0_<par8> <par9> 0>>
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+    minDistance: <max_0_<sub_<distance_<x> <z> 0_<par8> <par9> 0>_0.001>>
+  objectsLimit: '1'
+- prefab: BarkaBranch
+  type: poke, enigma•shadowTrade214•merchantOffer
+  filters:
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - playerPickedUp
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: ('cid•<par3>' = 'cid•<string_enigma•shadowTrade214•cid>' AND 'player•<par6>' = 'player•<string_enigma•shadowTrade214•player>' AND 'world•<string_enigma•shadowTrade214•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount>
+    AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND '<par7>' = 'sell' AND '<par4>' = '<prefab>' AND <int_stack>
+    >= 10 AND <int_stack> != 10)
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•reserve, <par1>, <par2>, <par3>, <par6>, 0, AncientCoin, <mul_<floor_<div_<int_stack>_10>>_10>, <sub_<int_stack>_<mul_<floor_<div_<int_stack>_10>>_10>>, sell, 10
+- prefab: BarkaBranch
+  type: poke, enigma•shadowTrade214•merchantOffer
+  filters:
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - playerPickedUp
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: ('cid•<par3>' = 'cid•<string_enigma•shadowTrade214•cid>' AND 'player•<par6>' = 'player•<string_enigma•shadowTrade214•player>' AND 'world•<string_enigma•shadowTrade214•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount>
+    AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND '<par7>' = 'sell' AND '<par4>' = '<prefab>' AND <int_stack>
+    = 10)
+  # A declined/ambiguous quote leaves the physical source free; no custody was accepted.
+  poke:
+  - target: <par6>
+    pars: enigma•shadowTrade214•materialAmbiguous
+  bannedObjects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: <sub_<distance_<x> <z> 0_<par8> <par9> 0>_0.001>
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+  bannedObjectsLimit: '1'
+  objects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: <add_0.001_<distance_<x> <z> 0_<par8> <par9> 0>>
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+    minDistance: <max_0_<sub_<distance_<x> <z> 0_<par8> <par9> 0>_0.001>>
+  objectsLimit: '1'
+- prefab: FrostCore
+  type: poke, enigma•shadowTrade214•merchantOffer
+  filters:
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - playerPickedUp
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: ('cid•<par3>' = 'cid•<string_enigma•shadowTrade214•cid>' AND 'player•<par6>' = 'player•<string_enigma•shadowTrade214•player>' AND 'world•<string_enigma•shadowTrade214•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount>
+    AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND '<par7>' = 'sell' AND '<par4>' = '<prefab>' AND <int_stack>
+    >= 10 AND <int_stack> != 10)
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•reserve, <par1>, <par2>, <par3>, <par6>, 0, AncientCoin, <mul_<floor_<div_<int_stack>_10>>_15>, <sub_<int_stack>_<mul_<floor_<div_<int_stack>_10>>_10>>, sell, 15
+- prefab: FrostCore
+  type: poke, enigma•shadowTrade214•merchantOffer
+  filters:
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - playerPickedUp
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: ('cid•<par3>' = 'cid•<string_enigma•shadowTrade214•cid>' AND 'player•<par6>' = 'player•<string_enigma•shadowTrade214•player>' AND 'world•<string_enigma•shadowTrade214•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount>
+    AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND '<par7>' = 'sell' AND '<par4>' = '<prefab>' AND <int_stack>
+    = 10)
+  # A declined/ambiguous quote leaves the physical source free; no custody was accepted.
+  poke:
+  - target: <par6>
+    pars: enigma•shadowTrade214•materialAmbiguous
+  bannedObjects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: <sub_<distance_<x> <z> 0_<par8> <par9> 0>_0.001>
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+  bannedObjectsLimit: '1'
+  objects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: <add_0.001_<distance_<x> <z> 0_<par8> <par9> 0>>
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+    minDistance: <max_0_<sub_<distance_<x> <z> 0_<par8> <par9> 0>_0.001>>
+  objectsLimit: '1'
+- prefab: Player
+  type: poke, enigma•shadowTrade214•materialAmbiguous
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.ShadowTrading214.TwoDifferentTradersAreEquallyClosePick>
+- prefab: ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: create
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  - isEnigmaUnique
+  - isMastercraftedUnit
+  - long, crafterID, 123123123
+  - long, crafterID, 2087560593
+  - long, crafterID, 1231231234
+  condition: <int_pickedUp> = 1 AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND '<load_enigma•public282•body•<cid>>'
+    != '' AND <len_<byte_itemData>> >= 12 AND <int_enigma•shadowTrade214•outputKind> = 0 AND <int_quality> >= 1 AND <int_stack> = 1 AND <int_enigma•smith•phase> = 0 AND <int_enigma•scrapper•pending>
+    = 0 AND <int_enigma•cart•pickupReserved> = 0 AND (<int_enigma•gem•phase> < 2 OR <int_enigma•gem•phase> > 6))
+  objects:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 3
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+  poke:
+  - self: true
+    pars: enigma•northTradeXXV•gearIngress, <realtime>, <load_north286•ingress•<globalkey_enigma•world•id=unbound>•<cid>=0>
+  objectsLimit: '1'
+- prefab: ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: poke, enigma•northTradeXXV•gearIngress
+  condition: <par1> >= <par2>
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•capture
+  - self: true
+    pars: enigma•shadowTrade214•resolvePayer
+  - self: true
+    pars: enigma•shadowGear216•route
+  exec: <save_north286•ingress•<globalkey_enigma•world•id=unbound>•<cid>_<addlong_<realtime>_1>>
+- prefab: ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: poke, enigma•shadowGear216•route
+  filters:
+  - int, enigma•shadowTrade214•payerBound, 1
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 3
+    pars: enigma•shadowTrade214•ensure
+  - self: true
+    delay: 0.1
+    pars: enigma•shadowGear216•findMerchant
+- prefab: ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: poke, enigma•shadowGear216•findMerchant
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filters:
+    - int, enigma•shadow•admission180, 3
+    - int, enigma•shadowTrade214•ready, 1
+    - int, enigma•shadowTrade214•identityReady, 1
+    - int, enigma•north286•roleApplied, 1
+    limit: 1
+    random: false
+    pars: enigma•shadowGear216•request, <zdo>, <string_enigma•shadowTrade214•cid>, <prefab>, 0, <x>, <z>, <y>, <string_enigma•shadowTrade214•player>
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+    limit: 1
+    random: false
+    pars: enigma•shadowGear216•ordinaryRequest, <zdo>, <string_enigma•shadowTrade214•cid>, <x>, <z>, <y>, <string_enigma•shadowTrade214•player>
+- prefab: ShadowPerson
+  type: poke, enigma•shadowGear216•request
+  filters:
+  - int, enigma•shadow•admission180, 3
+  - int, enigma•shadowTrade214•ready, 1
+  - int, enigma•shadowTrade214•identityReady, 1
+  - int, enigma•north286•roleApplied, 1
+  condition: <distance_<x>,<z>,0_<par5>,<par6>,0> <= 6 AND <abs_<sub_<y>_<par7>>> <= 6
+  objects:
+  - prefab: Player
+    maxDistance: 6
+    maxHeight: 6
+    filter: long, playerID, <par2>
+  poke:
+  - target: <par1>
+    pars: enigma•shadowTrade214•merchantOffer, <zdo>, <string_enigma•shadowTrade214•id>, <par2>, <par3>, <par4>, <par8>, gear, <x>, <z>, <y>
+- prefab: ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: poke, enigma•shadowTrade214•merchantOffer
+  filters:
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - playerPickedUp
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  - isEnigmaUnique
+  - isMastercraftedUnit
+  - long, crafterID, 123123123
+  - long, crafterID, 2087560593
+  - long, crafterID, 1231231234
+  condition: ('cid•<par3>' = 'cid•<string_enigma•shadowTrade214•cid>' AND 'player•<par6>' = 'player•<string_enigma•shadowTrade214•player>' AND 'world•<string_enigma•shadowTrade214•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount>
+    AND <int_stack> = 1 AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND '<par7>' = 'gear' AND '<par4>' = '<prefab>'
+    AND <int_quality> >= 1 AND <int_enigma•smith•phase> = 0 AND <int_enigma•scrapper•pending> = 0 AND <int_enigma•cart•pickupReserved> = 0 AND (<int_enigma•gem•phase> < 2 OR <int_enigma•gem•phase>
+    > 6))
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•reserve, <par1>, <par2>, <par3>, <par6>, 0, HildirKey_mountaincave, 1, 0, gear, 1
+  bannedObjects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: <add_0.001_<distance_<x> <z> 0_<par8> <par9> 0>>
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+  bannedObjectsLimit: '1'
+- prefab: ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: poke, enigma•shadowTrade214•merchantOffer
+  filters:
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - playerPickedUp
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  - isEnigmaUnique
+  - isMastercraftedUnit
+  - long, crafterID, 123123123
+  - long, crafterID, 2087560593
+  - long, crafterID, 1231231234
+  condition: ('cid•<par3>' = 'cid•<string_enigma•shadowTrade214•cid>' AND 'player•<par6>' = 'player•<string_enigma•shadowTrade214•player>' AND 'world•<string_enigma•shadowTrade214•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND <int_stack> = <int_enigma•shadowTrade214•inputAmount>
+    AND <int_stack> = 1 AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•shadowTrade214•phase> = 0 AND '<par7>' = 'gear' AND '<par4>' = '<prefab>'
+    AND <int_quality> >= 1 AND <int_enigma•smith•phase> = 0 AND <int_enigma•scrapper•pending> = 0 AND <int_enigma•cart•pickupReserved> = 0 AND (<int_enigma•gem•phase> < 2 OR <int_enigma•gem•phase>
+    > 6))
+  poke:
+  - target: <par6>
+    pars: enigma•shadowGear216•ambiguous
+  bannedObjects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: <sub_<distance_<x> <z> 0_<par8> <par9> 0>_0.001>
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+  bannedObjectsLimit: '1'
+  objects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: <add_0.001_<distance_<x> <z> 0_<par8> <par9> 0>>
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+    minDistance: <max_0_<sub_<distance_<x> <z> 0_<par8> <par9> 0>_0.001>>
+  objectsLimit: '1'
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+  type: poke, enigma•shadowGear216•ordinaryRequest
+  filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+  bannedFilters:
+  - isAngry
+  - isCoinTrader
+  - int, isSwapTrader, 1
+  condition: <distance_<x>,<z>,0_<par3>,<par4>,0> <= 6 AND <abs_<sub_<y>_<par5>>> <= 6
+  poke:
+  - target: <par1>
+    pars: enigma•shadowGear216•ordinaryOffer, <zdo>, <x>, <z>, <y>
+- prefab: ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: poke, enigma•shadowGear216•ordinaryOffer
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  - isEnigmaUnique
+  - isMastercraftedUnit
+  - long, crafterID, 123123123
+  - long, crafterID, 2087560593
+  - long, crafterID, 1231231234
+  condition: <int_stack> = 1 AND <int_quality> >= 1 AND <int_enigma•smith•phase> = 0 AND <int_enigma•scrapper•pending> = 0 AND <int_enigma•cart•pickupReserved> = 0 AND (<int_enigma•gem•phase> < 2 OR <int_enigma•gem•phase> > 6) AND <int_enigma•shadowTrade214•phase> = 0 AND 'world•<string_enigma•shadowTrade214•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'owner•<owner>' = 'owner•<long_enigma•shadowTrade214•originOwner>' AND 'body•<string_enigma•shadowTrade214•player>' = 'body•<load_shadow214•body•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>>'
+  bannedObjects:
+  - prefab: ShadowPerson
+    maxDistance: <add_0.001_<distance_<x> <z> 0_<par2> <par3> 0>>
+    maxHeight: 6
+    filters:
+    - int, enigma•shadow•admission180, 3
+    - int, enigma•shadowTrade214•ready, 1
+    - int, enigma•shadowTrade214•identityReady, 1
+  - prefab: DvergerMageFire
+    filter: checkDvergrSmith
+    maxDistance: 9
+    maxHeight: 10
+  bannedObjectsLimit: '1'
+  poke:
+  - self: true
+    parameter: isGearToCoinsStartOffer
+    delay: 0
+  filters:
+  - enigma•itemService•sourceFree
+  - playerPickedUp
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+- name: enigma•shadowGear216•reward
+  position: <load_shadow214•op•<par1>•x>,<load_shadow214•op•<par1>•z>,<load_shadow214•op•<par1>•y>
+  ints:
+  - stack, <load_shadow214•op•<par1>•rewardAmount>
+  - pickedUp, 0
+  - enigma•shadowTrade214•outputKind, 1
+  strings:
+  - enigma•shadowTrade214•operation, <par1>
+  - enigma•shadowTrade214•world, <load_shadow214•op•<par1>•world>
+  - enigma•shadowTrade214•cid, <load_shadow214•op•<par1>•cid>
+  - enigma•shadowTrade214•merchantID, <load_shadow214•op•<par1>•merchantID>
+  - enigma•shadowTrade214•expectedPrefab, <load_shadow214•op•<par1>•rewardPrefab>
+  - enigma•shadowTrade214•expectedAmount, <load_shadow214•op•<par1>•rewardAmount>
+  - crafterName, <enigmaText.Label.Lore.enigmashadowGear216reward>✨</color></color>
+  longs:
+  - crafterID, 123123123
+- prefab: Player
+  type: poke, enigma•shadowGear216•offerNotice
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.ShadowTrading214.ShadowOffer1For1SlayerKey>
+- prefab: Player
+  type: poke, enigma•shadowGear216•ambiguous
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.ShadowTrading214.TwoDifferentTradersAreEquallyClosePick.2>
+- prefab: Player
+  type: poke, enigma•shadowGear216•help
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.ShadowTrading214.DropFinishedMoldForgedNorthernGearFor>
+- prefab: Player
+  type: poke, enigma•shadowGear216•complete
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.ShadowTrading214.ShadowTradeCompleteOneSlayerKeyIs>
+  condition: >-
+    (<load_shadow214•op•<par1>•state=0> = 3 AND 'cid•<cid>' = 'cid•<load_shadow214•op•<par1>•cid>') AND (<owner> != 0 AND '<load_<cid>enigma•online•actor>' = '<zdo>' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'world•<load_shadow214•op•<par1>•world>' = 'world•<globalkey_enigma•world•id=unbound>')
+  poke:
+  - self: true
+    pars: enigma•northTrade286•clearOffer, <par1>
+- prefab: ItemDrop
+  type: poke, enigma•shadowTrade214•outputReadback
+  condition: '''world•<string_enigma•shadowTrade214•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND (<load_shadow214•op•<string_enigma•shadowTrade214•operation>•state=0> = 2 OR <load_shadow214•op•<string_enigma•shadowTrade214•operation>•state=0> = 4) AND ''<prefab>'' = ''<load_shadow214•op•<string_enigma•shadowTrade214•operation>•rewardPrefab>'' AND <int_stack> = <load_shadow214•op•<string_enigma•shadowTrade214•operation>•rewardAmount=0> AND <int_stack> > 0 AND <load_shadow214•op•<string_enigma•shadowTrade214•operation>•observed1=0> = 0 AND ''choice•<load_shadow214•op•<string_enigma•shadowTrade214•operation>•choice>'' = ''choice•gear'''
+  exec: <save_shadow214•op•<string_enigma•shadowTrade214•operation>•observed1_1> <save_shadow214•op•<string_enigma•shadowTrade214•operation>•output1_<zdo>>
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•settleReadback, <string_enigma•shadowTrade214•operation>
+  filters:
+  - int, enigma•shadowTrade214•outputKind, 1
+  - SlayerKey
+- prefab: Player
+  type: say, wares carrot
+  condition: '''<trim_<par>>'' = ''wares carrot'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'''
+  weight: 1e30
+  exec: <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•merchant> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation_<addlong_<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation=0>_1>>
+    <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•body_<zdo>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending_carrot> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•choice>
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 0;3
+    pars: enigma•shadowTrade214•ensureLegacy
+  - self: true
+    delay: 0.2
+    pars: enigma•shadowTrade214•choose
+- prefab: Player
+  type: say, wares turnip
+  condition: '''<trim_<par>>'' = ''wares turnip'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'''
+  weight: 1e30
+  exec: <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•merchant> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation_<addlong_<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation=0>_1>>
+    <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•body_<zdo>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending_turnip> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•choice>
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 0;3
+    pars: enigma•shadowTrade214•ensureLegacy
+  - self: true
+    delay: 0.2
+    pars: enigma•shadowTrade214•choose
+- prefab: Player
+  type: say, wares onion
+  condition: '''<trim_<par>>'' = ''wares onion'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'''
+  weight: 1e30
+  exec: <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•merchant> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation_<addlong_<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation=0>_1>>
+    <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•body_<zdo>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending_onion> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•choice>
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 0;3
+    pars: enigma•shadowTrade214•ensureLegacy
+  - self: true
+    delay: 0.2
+    pars: enigma•shadowTrade214•choose
+- prefab: Player
+  type: say, wares barley
+  condition: '''<trim_<par>>'' = ''wares barley'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'''
+  weight: 1e30
+  exec: <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•merchant> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation_<addlong_<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation=0>_1>>
+    <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•body_<zdo>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending_barley> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•choice>
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 0;3
+    pars: enigma•shadowTrade214•ensureLegacy
+  - self: true
+    delay: 0.2
+    pars: enigma•shadowTrade214•choose
+- prefab: Player
+  type: say, wares flax
+  condition: '''<trim_<par>>'' = ''wares flax'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'''
+  weight: 1e30
+  exec: <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•merchant> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation_<addlong_<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation=0>_1>>
+    <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•body_<zdo>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending_flax> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•choice>
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 0;3
+    pars: enigma•shadowTrade214•ensureLegacy
+  - self: true
+    delay: 0.2
+    pars: enigma•shadowTrade214•choose
+- prefab: Player
+  type: say, wares flour
+  condition: '''<trim_<par>>'' = ''wares flour'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'''
+  weight: 1e30
+  exec: <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•merchant> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation_<addlong_<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation=0>_1>>
+    <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•body_<zdo>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending_flour> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•choice>
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 0;3
+    pars: enigma•shadowTrade214•ensureLegacy
+  - self: true
+    delay: 0.2
+    pars: enigma•shadowTrade214•choose
+- prefab: Player
+  type: say, wares puffs
+  condition: '''<trim_<par>>'' = ''wares puffs'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'''
+  weight: 1e30
+  exec: <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•merchant> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation_<addlong_<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation=0>_1>>
+    <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•body_<zdo>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending_puffs> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•choice>
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 0;3
+    pars: enigma•shadowTrade214•ensureLegacy
+  - self: true
+    delay: 0.2
+    pars: enigma•shadowTrade214•choose
+- prefab: Player
+  type: say, wares magecap
+  condition: '''<trim_<par>>'' = ''wares magecap'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'''
+  weight: 1e30
+  exec: <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•merchant> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation_<addlong_<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation=0>_1>>
+    <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•body_<zdo>> <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending_magecap> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•choice>
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 0;3
+    pars: enigma•shadowTrade214•ensureLegacy
+  - self: true
+    delay: 0.2
+    pars: enigma•shadowTrade214•choose
+- prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore
+  type: poke, enigma•northTradeXXV•materialIngress
+  condition: <par1> < <par2>
+  poke:
+  - prefab: Player
+    maxDistance: 6
+    maxHeight: 6
+    filter: long, playerID, <cid>
+    limit: 1
+    random: false
+    pars: enigma•northTrade286•slowDrop, <owner>, <zdo>
+- prefab: ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: poke, enigma•northTradeXXV•gearIngress
+  condition: <par1> < <par2>
+  poke:
+  - prefab: Player
+    maxDistance: 6
+    maxHeight: 6
+    filter: long, playerID, <cid>
+    limit: 1
+    random: false
+    pars: enigma•northTrade286•slowDrop, <owner>, <zdo>
+- prefab: Player
+  type: say, wares
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>''
+    AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND (''<trim_<par>>'' = ''wares'')'
+  weight: 1e30
+  objects:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filters:
+    - int, enigma•shadow•admission180, 3
+    - int, enigma•shadowTrade214•ready, 1
+    - int, enigma•shadowTrade214•identityReady, 1
+    - int, enigma•north286•roleApplied, 1
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.NorthernTrader286.Wares>
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 0;3
+    pars: enigma•shadowTrade214•ensureLegacy
+- prefab: Player
+  type: say, wares
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND
+    (''<trim_<par>>'' = ''wares'')'
+  weight: 1e30
+  bannedObjects:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filters:
+    - int, enigma•shadow•admission180, 3
+    - int, enigma•shadowTrade214•ready, 1
+    - int, enigma•shadowTrade214•identityReady, 1
+    - int, enigma•north286•roleApplied, 1
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 0;3
+    pars: enigma•shadowTrade214•ensureLegacy
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, Move within 6 m of a Northern Trader.
+    '3': int, 0
+- prefab: Player
+  type: say, shadow
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND
+    (''<trim_<par>>'' = ''shadow'')'
+  weight: 1e30
+  bannedObjects:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filters:
+    - int, enigma•shadow•admission180, 3
+    - int, enigma•shadowTrade214•ready, 1
+    - int, enigma•shadowTrade214•identityReady, 1
+    - int, enigma•north286•roleApplied, 1
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filter: int, enigma•shadow•admission180, 0;3
+    pars: enigma•shadowTrade214•ensureLegacy
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, Move within 6 m of a Northern Trader.
+    '3': int, 0
+- prefab: Player
+  type: say, wares *
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND
+    (''<trim_<par>>'' != ''wares carrot'' AND ''<trim_<par>>'' != ''wares turnip'' AND ''<trim_<par>>'' != ''wares onion'' AND ''<trim_<par>>'' != ''wares barley'' AND ''<trim_<par>>'' != ''wares flax'' AND ''<trim_<par>>''
+    != ''wares flour'' AND ''<trim_<par>>'' != ''wares puffs'' AND ''<trim_<par>>'' != ''wares magecap'' AND ''<trim_<par>>'' != ''wares accept'' AND ''<trim_<par>>'' != ''wares cancel'')'
+  weight: 1e30
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, Use /say wares to see what you can buy.
+    '3': int, 0
+- prefab: Player
+  type: say, cancel
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>''
+    AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND (''<trim_<par>>'' = ''cancel'')'
+  weight: 1e30
+  poke:
+  - self: true
+    pars: enigma•northTrade286•cancelIntent, <load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•item>, <load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op>
+- prefab: Player
+  type: say, wares cancel
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>''
+    AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND (''<trim_<par>>'' = ''wares cancel'')'
+  weight: 1e30
+  poke:
+  - self: true
+    pars: enigma•northTrade286•cancelIntent, <load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•item>, <load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op>
+- prefab: Player
+  type: say, accept
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>''
+    AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND (''<trim_<par>>'' = ''accept'')'
+  weight: 1e30
+  poke:
+  - self: true
+    pars: enigma•northTrade286•acceptIntent, <load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•item>, <load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op>
+- prefab: Player
+  type: say, wares accept
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>''
+    AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND (''<trim_<par>>'' = ''wares accept'')'
+  weight: 1e30
+  poke:
+  - self: true
+    pars: enigma•northTrade286•acceptIntent, <load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•item>, <load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op>
+- prefab: Player
+  type: poke, enigma•northTrade286•appraise
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>''
+    AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND (''body•<zdo>'' = ''body•<load_shadow214•body•<globalkey_enigma•world•id=unbound>•<cid>>'' AND ''<par1>'' !=
+    '''' AND ''<par2>'' != '''' AND ''item•<par1>'' = ''item•<load_north286•latestInput•<globalkey_enigma•world•id=unbound>•<cid>>'' AND (''op•<par2>'' != ''op•<load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op>''
+    OR ''item•<par1>'' != ''item•<load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•item>''))'
+  poke:
+  - self: true
+    pars: enigma•northTrade286•applyQuote, <load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•item>, <load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op>,
+      <par1>, <par2>
+- prefab: Player
+  type: poke, enigma•northTrade286•applyQuote
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>''
+    AND ''<cid>'' != '''' AND ''<cid>'' != ''0'''
+  exec: <save_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•item_<par3>> <save_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op_<par4>> <save_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•body_<zdo>>
+    <save_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•until_<addlong_<realtime>_30>> <save_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•phase_1>
+  poke:
+  - self: true
+    pars: enigma•northTrade286•cancelOld, <par1>, <par2>, <par4>
+  - target: <par3>
+    pars: enigma•northTrade286•quoteAccepted, <par4>, <cid>, <zdo>
+- prefab: Player
+  type: poke, enigma•northTrade286•cancelOld
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>''
+    AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND (''<par1>'' != '''' AND ''<par2>'' != '''' AND ''op•<par2>'' != ''op•<par3>'')'
+  poke:
+  - target: <par1>
+    pars: enigma•northTrade286•cancelItem, <par2>, <cid>
+- prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore,ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: poke, enigma•northTrade286•quoteAccepted
+  condition: <int_enigma•shadowTrade214•phase> = 1 AND 'op•<par1>' = 'op•<string_enigma•shadowTrade214•operation>' AND 'cid•<par2>' = 'cid•<string_enigma•shadowTrade214•cid>'
+    AND 'body•<par3>' = 'body•<string_enigma•shadowTrade214•player>' AND 'op•<par1>' = 'op•<load_north286•offer•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•op>'
+    AND 'item•<zdo>' = 'item•<load_north286•offer•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•item>'
+  filters:
+  - int, enigma•itemOperation•accepted, 1
+  - string, enigma•itemOperation•kind, ShadowTrade214
+  - string, enigma•itemOperation•id, <string_enigma•shadowTrade214•operation>
+  - string, enigma•itemOperation•owner, <string_enigma•shadowTrade214•cid>
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - enigma•itemService•snapshotMatches
+  - int, enigma•north286•quoted, 0
+  data: enigma•northTrade286•quoted
+  injectData: true
+  triggerRules: false
+  poke:
+  - target: <string_enigma•shadowTrade214•player>
+    pars: enigma•northTrade286•notice, <string_enigma•shadowTrade214•operation>, <int_enigma•shadowTrade214•rewardAmount>, <string_enigma•shadowTrade214•rewardPrefab>,
+      <int_enigma•shadowTrade214•remainder>, <int_enigma•shadowTrade214•inputAmount>, <prefab>, <int_quality>, <string_enigma•shadowTrade214•choice>
+  - self: true
+    pars: enigma•northTrade286•expire, <string_enigma•shadowTrade214•operation>
+    delay: 30
+- name: enigma•northTrade286•quoted
+  ints:
+  - enigma•north286•quoted, 1
+  longs:
+  - enigma•north286•until, <addlong_<realtime>_30>
+- prefab: Player
+  type: poke, enigma•northTrade286•notice
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>''
+    AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND (''op•<par1>'' = ''op•<load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op>'' AND ''<par8>'' = ''sell'')'
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.NorthernTrader286.MaterialOffer>
+- prefab: Player
+  type: poke, enigma•northTrade286•notice
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>''
+    AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND (''op•<par1>'' = ''op•<load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op>'' AND ''<par8>'' = ''gear'')'
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.NorthernTrader286.GearOffer>
+- prefab: Player
+  type: poke, enigma•northTrade286•notice
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>''
+    AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND (''op•<par1>'' = ''op•<load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op>'' AND ''<par8>'' !=
+    ''sell'' AND ''<par8>'' != ''gear'')'
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.NorthernTrader286.PurchaseOffer>
+- prefab: Player
+  type: poke, enigma•northTrade286•acceptIntent
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>''
+    AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND (''<par1>'' != '''' AND ''<par2>'' != '''' AND ''op•<par2>'' = ''op•<load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op>''
+    AND <load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•until=0> > <realtime> AND <load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•phase=0>
+    = 1 AND ''body•<zdo>'' = ''body•<load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•body>'')'
+  exec: <save_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•phase_2>
+  poke:
+  - target: <par1>
+    pars: enigma•northTrade286•acceptItem, <par2>, <cid>, <zdo>
+  - self: true
+    pars: enigma•northTrade286•acceptMissing, <par2>
+    delay: 0.6
+- prefab: Player
+  type: poke, enigma•northTrade286•acceptIntent
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND
+    (''<par1>'' = '''' OR ''<par2>'' = '''' OR <load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•until=0> <= <realtime>)'
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, Ask the Northern Trader for an appraisal first.
+    '3': int, 0
+- prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore,ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: poke, enigma•northTrade286•acceptItem
+  condition: <int_enigma•shadowTrade214•phase> = 1 AND 'op•<par1>' = 'op•<string_enigma•shadowTrade214•operation>' AND 'cid•<par2>' = 'cid•<string_enigma•shadowTrade214•cid>'
+    AND 'body•<par3>' = 'body•<string_enigma•shadowTrade214•player>' AND 'op•<par1>' = 'op•<load_north286•offer•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•op>'
+    AND 'item•<zdo>' = 'item•<load_north286•offer•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•item>' AND <load_north286•offer•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•phase=0>
+    = 2 AND <long_enigma•north286•until> > <realtime> AND <load_shadow214•op•<string_enigma•shadowTrade214•operation>•state=0> = 0
+  filters:
+  - int, enigma•itemOperation•accepted, 1
+  - string, enigma•itemOperation•kind, ShadowTrade214
+  - string, enigma•itemOperation•id, <string_enigma•shadowTrade214•operation>
+  - string, enigma•itemOperation•owner, <string_enigma•shadowTrade214•cid>
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - enigma•itemService•snapshotMatches
+  - int, enigma•north286•quoted, 1
+  - int, enigma•north286•authorized, 0
+  data: int, enigma•north286•authorized, 1
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•commit
+    delay: 0.01
+  - self: true
+    pars: enigma•shadowTrade214•releaseUnconsumed
+    delay: 0.5
+- prefab: Player
+  type: poke, enigma•northTrade286•acceptMissing
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND
+    (''op•<par1>'' = ''op•<load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op>'' AND <load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•phase=0> = 2 AND <load_shadow214•op•<par1>•state=0>
+    = 0)'
+  exec: <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•item> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•body>
+    <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•until> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•phase>
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, That appraisal expired; offer the item again.
+    '3': int, 0
+- prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore,ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: poke, enigma•northTrade286•unquoted
+  condition: <int_enigma•shadowTrade214•phase> = 1 AND 'op•<par1>' = 'op•<string_enigma•shadowTrade214•operation>' AND <load_shadow214•op•<string_enigma•shadowTrade214•operation>•state=0>
+    = 0 AND <int_enigma•north286•quoted> = 0
+  filters:
+  - int, enigma•itemOperation•accepted, 1
+  - string, enigma•itemOperation•kind, ShadowTrade214
+  - string, enigma•itemOperation•id, <string_enigma•shadowTrade214•operation>
+  - string, enigma•itemOperation•owner, <string_enigma•shadowTrade214•cid>
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - enigma•itemService•snapshotMatches
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•releaseUnconsumed
+- prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore,ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: poke, enigma•northTrade286•expire
+  condition: <int_enigma•shadowTrade214•phase> = 1 AND 'op•<par1>' = 'op•<string_enigma•shadowTrade214•operation>' AND <load_shadow214•op•<string_enigma•shadowTrade214•operation>•state=0>
+    = 0 AND <long_enigma•north286•until> <= <realtime>
+  filters:
+  - int, enigma•itemOperation•accepted, 1
+  - string, enigma•itemOperation•kind, ShadowTrade214
+  - string, enigma•itemOperation•id, <string_enigma•shadowTrade214•operation>
+  - string, enigma•itemOperation•owner, <string_enigma•shadowTrade214•cid>
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - enigma•itemService•snapshotMatches
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•releaseUnconsumed
+- prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore,ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: poke, enigma•northTrade286•cancelItem
+  condition: <int_enigma•shadowTrade214•phase> = 1 AND 'op•<par1>' = 'op•<string_enigma•shadowTrade214•operation>' AND <load_shadow214•op•<string_enigma•shadowTrade214•operation>•state=0>
+    = 0 AND 'cid•<par2>' = 'cid•<string_enigma•shadowTrade214•cid>'
+  filters:
+  - int, enigma•itemOperation•accepted, 1
+  - string, enigma•itemOperation•kind, ShadowTrade214
+  - string, enigma•itemOperation•id, <string_enigma•shadowTrade214•operation>
+  - string, enigma•itemOperation•owner, <string_enigma•shadowTrade214•cid>
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - enigma•itemService•snapshotMatches
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•releaseUnconsumed
+- prefab: Player
+  type: poke, enigma•northTrade286•cancelIntent
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND
+    (<load_shadow214•op•<par2>•state=0> > 0)'
+  exec: <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•item> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•body>
+    <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•until> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•phase> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•merchant>
+    <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation_<addlong_<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation=0>_1>> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending>
+    <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•choice>
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, Payment is already made and cannot be canceled.
+    '3': int, 0
+- prefab: Player
+  type: poke, enigma•northTrade286•cancelIntent
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND
+    (<load_shadow214•op•<par2>•state=0> = 0) AND (''trade•<par1>'' != ''trade•'' OR ''trade•<par2>'' != ''trade•'' OR ''trade•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending>'' != ''trade•''
+    OR ''trade•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•choice>'' != ''trade•'')'
+  exec: <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•item> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•body>
+    <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•until> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•phase> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•merchant>
+    <save_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation_<addlong_<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•generation=0>_1>> <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending>
+    <clear_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•choice>
+  poke:
+  - self: true
+    pars: enigma•northTrade286•cancelOld, <par1>, <par2>, cancelled
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 2
+    '2': string, <color=white>Trade canceled; your items were not spent.</color><enigma•commandHud•upper>
+    '3': int, 0
+- prefab: Player
+  type: poke, enigma•northTrade286•clearOffer
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>''
+    AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND (''op•<par1>'' = ''op•<load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op>'')'
+  exec: <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•item> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•body>
+    <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•until> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•phase>
+- prefab: Player
+  type: poke, enigma•northTrade286•beginOffering
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>''
+    AND ''<cid>'' != '''' AND ''<cid>'' != ''0'''
+  exec: <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•item> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•body>
+    <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•until> <clear_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•phase>
+  poke:
+  - self: true
+    pars: enigma•northTrade286•cancelOld, <par1>, <par2>, replaced
+- prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore,ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: poke, enigma•northTrade286•recoverQuote
+  condition: <int_enigma•shadowTrade214•phase> = 1 AND <load_shadow214•op•<string_enigma•shadowTrade214•operation>•state=0> = 0 AND 'world•<string_enigma•shadowTrade214•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND (<long_enigma•north286•until> <= <realtime> OR 'op•<string_enigma•shadowTrade214•operation>' != 'op•<load_north286•offer•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>•op>'
+    OR 'body•<string_enigma•shadowTrade214•player>' != 'body•<load_shadow214•body•<globalkey_enigma•world•id=unbound>•<string_enigma•shadowTrade214•cid>>')
+  filters:
+  - int, enigma•itemOperation•accepted, 1
+  - string, enigma•itemOperation•kind, ShadowTrade214
+  - string, enigma•itemOperation•id, <string_enigma•shadowTrade214•operation>
+  - string, enigma•itemOperation•owner, <string_enigma•shadowTrade214•cid>
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - enigma•itemService•snapshotMatches
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•releaseUnconsumed
+- prefab: ItemDrop
+  type: create
+  filters:
+  - int, enigma•itemOperation•accepted, 1
+  - string, enigma•itemOperation•kind, ShadowTrade214
+  - int, enigma•shadowTrade214•phase, 1
+  poke:
+  - self: true
+    pars: enigma•northTrade286•recoverQuote
+    delay: 0.1
+- prefab: ItemDrop
+  type: create
+  condition: <int_pickedUp> = 1 AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND <owner>
+    != 0 AND <int_stack> > 0 AND <int_enigma•shadowTrade214•outputKind> = 0)
+  excludePrefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore,ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire,Upgrader0Armor,Upgrader0Weapon,Upgrader1Armor,Upgrader1Weapon,Upgrader2Armor,Upgrader2Weapon,Upgrader3Armor,Upgrader3Weapon,Upgrader4Armor,Upgrader4Weapon,Upgrader5Armor,Upgrader5Weapon,Upgrader6Armor,Upgrader6Weapon,Upgrader7Armor,Upgrader7Weapon
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  objects:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filters:
+    - int, enigma•shadow•admission180, 3
+    - int, enigma•shadowTrade214•ready, 1
+    - int, enigma•shadowTrade214•identityReady, 1
+    - int, enigma•north286•roleApplied, 1
+  poke:
+  - prefab: Player
+    maxDistance: 6
+    maxHeight: 6
+    filter: long, playerID, <cid>
+    limit: 1
+    random: false
+    pars: enigma•northTrade286•refusalWitness, <owner>, <x>, <z>, <y>, <zdo>
+- prefab: ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: create
+  condition: >-
+    <int_pickedUp=0> = 1 AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND <owner> != 0 AND <int_stack> > 0 AND <int_enigma•shadowTrade214•outputKind> = 0)
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  objects:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filters:
+    - int, enigma•shadow•admission180, 3
+    - int, enigma•shadowTrade214•ready, 1
+    - int, enigma•shadowTrade214•identityReady, 1
+    - int, enigma•north286•roleApplied, 1
+  poke:
+  - prefab: Player
+    maxDistance: 6
+    maxHeight: 6
+    filter: long, playerID, <cid>
+    limit: 1
+    random: false
+    pars: enigma•northTrade286•refusalWitness, <owner>, <x>, <z>, <y>, <zdo>
+  filters:
+  - playerPickedUp
+  - isEnigmaUnique
+- prefab: ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: create
+  condition: >-
+    <int_pickedUp=0> = 1 AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND <owner> != 0 AND <int_stack> > 0 AND <int_enigma•shadowTrade214•outputKind> = 0)
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  - isEnigmaUnique
+  objects:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filters:
+    - int, enigma•shadow•admission180, 3
+    - int, enigma•shadowTrade214•ready, 1
+    - int, enigma•shadowTrade214•identityReady, 1
+    - int, enigma•north286•roleApplied, 1
+  poke:
+  - prefab: Player
+    maxDistance: 6
+    maxHeight: 6
+    filter: long, playerID, <cid>
+    limit: 1
+    random: false
+    pars: enigma•northTrade286•refusalWitness, <owner>, <x>, <z>, <y>, <zdo>
+  filters:
+  - playerPickedUp
+  - isMastercraftedUnit
+- prefab: ArmorDeepNorthHeavyChest,ArmorDeepNorthHeavylegs,ArmorDeepNorthMageChest,ArmorDeepNorthMagelegs,ArmorDeepNorthMediumChest,ArmorDeepNorthMediumlegs,AtgeirGold,AtgeirGold_BloodLightning,AtgeirGold_FrostFire,AxeGold,AxeGold_BloodLightning,AxeGold_FrostFire,BattleaxeGold,BattleaxeGold_BloodLightning,BattleaxeGold_FrostFire,BowGold,BowGold_BloodLightning,BowGold_FrostFire,CrossbowGold,CrossbowGold_BloodLightning,CrossbowGold_FrostFire,FistGold,FistGold_BloodLightning,FistGold_FrostFire,HelmetDNHeavy,HelmetDNMage,HelmetDNMediumHood,KnifeGold,KnifeGold_BloodLightning,KnifeGold_FrostFire,MaceGold,MaceGold_BloodLightning,MaceGold_FrostFire,ShieldGold,ShieldGoldBuckler,ShieldGoldTower,SledgeGold,SledgeGold_BloodLightning,SledgeGold_FrostFire,SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire,StaffFrostOrbs,StaffOrbofAhri,StaffSpiritCaller,StaffThunderBlood,SwordGold,SwordGold_BloodLightning,SwordGold_FrostFire,THSwordGold,THSwordGold_BloodLightning,THSwordGold_FrostFire
+  type: create
+  condition: <int_pickedUp> = 1 AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND <owner>
+    != 0 AND <int_stack> > 0 AND <int_enigma•shadowTrade214•outputKind> = 0 AND (<long_crafterID> = 123123123 OR <long_crafterID> = 2087560593 OR <long_crafterID> = 1231231234))
+  bannedFilters:
+  - int, enigma•itemOperation•accepted, 1
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  - isEnigmaUnique
+  - isMastercraftedUnit
+  objects:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filters:
+    - int, enigma•shadow•admission180, 3
+    - int, enigma•shadowTrade214•ready, 1
+    - int, enigma•shadowTrade214•identityReady, 1
+    - int, enigma•north286•roleApplied, 1
+  poke:
+  - prefab: Player
+    maxDistance: 6
+    maxHeight: 6
+    filter: long, playerID, <cid>
+    limit: 1
+    random: false
+    pars: enigma•northTrade286•refusalWitness, <owner>, <x>, <z>, <y>, <zdo>
+- prefab: Player
+  type: poke, enigma•northTrade286•refusalWitness
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>''
+    AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND (''peer•<owner>'' = ''peer•<par1>'')'
+  exec: <save_north286•latestInput•<globalkey_enigma•world•id=unbound>•<cid>_<par5>>
+  poke:
+  - self: true
+    pars: enigma•northTrade286•beginOffering, <load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•item>, <load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op>
+  - self: true
+    pars: enigma•northTrade286•refusalHint, <par1>, <par2>, <par3>, <par4>, <par5>
+- prefab: Player
+  type: poke, enigma•northTrade286•refusalHint
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>''
+    AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND (<realtime> >= <load_north286•refusal•<globalkey_enigma•world•id=unbound>•<cid>=0>)'
+  exec: <save_north286•refusal•<globalkey_enigma•world•id=unbound>•<cid>_<addlong_<realtime>_2>>
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 6
+    maxHeight: 6
+    filters:
+    - int, enigma•shadow•admission180, 3
+    - int, enigma•shadowTrade214•ready, 1
+    - int, enigma•shadowTrade214•identityReady, 1
+    - int, enigma•north286•roleApplied, 1
+    limit: 1
+    random: false
+    pars: enigma•northTrade286•refusalMerchant, <zdo>, <cid>, <par2>, <par3>, <par4>, <par5>, <par1>
+- prefab: ShadowPerson
+  type: poke, enigma•northTrade286•refusalMerchant
+  condition: <distance_<x>,<z>,0_<par3>,<par4>,0> <= 6 AND <abs_<sub_<y>_<par5>>> <= 6
+  filters:
+  - int, enigma•shadow•admission180, 3
+  - int, enigma•shadowTrade214•ready, 1
+  - int, enigma•shadowTrade214•identityReady, 1
+  - int, enigma•north286•roleApplied, 1
+  poke:
+  - target: <par6>
+    pars: enigma•northTrade286•refusalItem, <par1>, <par2>, <x>, <z>, <y>, <par7>
+- prefab: ItemDrop
+  type: poke, enigma•northTrade286•refusalItem
+  condition: <int_pickedUp=0> = 1 AND ('cid•<cid>' = 'cid•<par2>' AND 'peer•<owner>' = 'peer•<par6>' AND <int_enigma•shadowTrade214•outputKind> = 0)
+  bannedObjects:
+  - prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+    maxDistance: <add_0.001_<distance_<x> <z> 0_<par3> <par4> 0>>
+    maxHeight: 6
+    filter: int, enigma•dvergr•ordinarySaleBuyer, 1
+    bannedFilters:
+    - isAngry
+    - isCoinTrader
+    - int, isSwapTrader, 1
+  bannedObjectsLimit: '1'
+  poke:
+  - target: <par1>
+    pars: enigma•northTrade286•refused, <par2>, <prefab>
+- prefab: Player
+  type: poke, enigma•northTrade286•refused
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>''
+    AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND (''cid•<par1>'' = ''cid•<cid>'' AND ''<par2>'' = ''Coins'')'
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.NorthernTrader286.WrongCoin>
+- prefab: Player
+  type: poke, enigma•northTrade286•refused
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>''
+    AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND (''cid•<par1>'' = ''cid•<cid>'' AND ''<par2>'' != ''Coins'')'
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.NorthernTrader286.Refused>
+- prefab: Player
+  type: poke, enigma•northTrade286•slowDrop
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>''
+    AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND (''peer•<owner>'' = ''peer•<par1>'')'
+  exec: <save_north286•latestInput•<globalkey_enigma•world•id=unbound>•<cid>_<par2>>
+  poke:
+  - self: true
+    pars: enigma•northTrade286•beginOffering, <load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•item>, <load_north286•offer•<globalkey_enigma•world•id=unbound>•<cid>•op>
+  - self: true
+    pars: enigma•northTrade286•slowHint
+- prefab: Player
+  type: poke, enigma•northTrade286•slowHint
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>''
+    AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND (<realtime> >= <load_north286•slowHint•<globalkey_enigma•world•id=unbound>•<cid>=0>)'
+  exec: <save_north286•slowHint•<globalkey_enigma•world•id=unbound>•<cid>_<addlong_<realtime>_2>>
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.NorthernTrader286.WaitForQuote>
+# Declined offers accepted no service obligation. Release only unchanged,
+# phase-zero legacy holds of that exact kind; never reset a real ShadowTrade214.
+- prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore
+  types:
+  - create
+  - poke, enigma•shadow296•releaseDeclined
+  filters:
+  - int, enigma•itemOperation•accepted, 1
+  - string, enigma•itemOperation•kind, ShadowIntentHold214
+  - string, enigma•itemOperation•id, <string_enigma•shadowTrade214•operation>
+  - string, enigma•itemOperation•owner, <string_enigma•shadowTrade214•cid>
+  - bytes, itemData, <byte_enigma•shadowTrade214•snapshot>
+  - enigma•itemService•snapshotMatches
+  bannedFilters:
+  - int, enigma•itemOperation•restoredHold68, 1
+  - int, enigma•itemOperation•uncertain, 1
+  condition: <int_enigma•shadowTrade214•phase> = 0 AND <len_<string_enigma•shadowTrade214•operation>> > 0 AND <len_<byte_itemData>> >= 12 AND 'world•<string_enigma•shadowTrade214•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_enigma•shadowTrade214•world>' != 'unbound' AND '<string_enigma•shadowTrade214•world>' != '' AND '<string_enigma•shadowTrade214•cid>' != '' AND '<string_enigma•shadowTrade214•cid>' != '0' AND <load_shadow214•op•<string_enigma•shadowTrade214•operation>•state=0> = 0
+  data: enigma•shadowTrade214•released
+  injectData: true
+  triggerRules: false
+  owner: '0'
+- prefab: Player
+  type: say, wares cancel
+  condition: "'<trim_<par>>' = 'wares cancel' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'"
+  poke:
+  - prefab: AncientCoin,MooseHide,SealHide,MooseSinew,OozeMork,MoleClaws,BarkaBranch,FrostCore
+    maxDistance: 6
+    maxHeight: 6
+    limit: 10
+    filters:
+    - string, enigma•itemOperation•kind, ShadowIntentHold214
+    - string, enigma•itemOperation•owner, <cid>
+    parameter: enigma•shadow296•releaseDeclined
+
+- value: shadow214•completionNoticefalse, enigma•shadowTrade214•complete
+- value: shadow214•completionNoticetrue, enigma•shadowGear216•complete
+- prefab: ItemDrop
+  type: poke, enigma•shadowTrade214•settleReadback *
+  condition: >-
+    (<load_shadow214•op•<par1>•state=0> = 2 OR <load_shadow214•op•<par1>•state=0> = 4) AND <load_shadow214•op•<par1>•observed1=0> = 1 AND (<load_shadow214•op•<par1>•remainder=0> = 0 OR <load_shadow214•op•<par1>•observed2=0> = 1)
+    AND 'world•<load_shadow214•op•<par1>•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'op•<par1>' = 'op•<string_enigma•shadowTrade214•operation>'
+  poke:
+  - target: <load_shadow214•op•<par1>•merchant=0:0>
+    pars: enigma•shadowTrade214•settle, <par1>
+  - self: true
+    pars: enigma•shadowTrade214•settleReadbackFallback, <par1>
+  triggerRules: false
+- prefab: ItemDrop
+  type: poke, enigma•shadowTrade214•settleReadbackFallback *
+  condition: >-
+    (<load_shadow214•op•<par1>•state=0> = 2 OR <load_shadow214•op•<par1>•state=0> = 4) AND <load_shadow214•op•<par1>•observed1=0> = 1 AND (<load_shadow214•op•<par1>•remainder=0> = 0 OR <load_shadow214•op•<par1>•observed2=0> = 1)
+    AND 'world•<load_shadow214•op•<par1>•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'op•<par1>' = 'op•<string_enigma•shadowTrade214•operation>'
+  triggerRules: false
+  poke:
+  - prefab: ShadowPerson
+    maxDistance: 30000
+    maxHeight: 30000
+    filters:
+    - string, enigma•shadowTrade214•id, <string_enigma•shadowTrade214•merchantID>
+    - int, enigma•shadow•admission180, 3
+    - int, enigma•shadowTrade214•ready, 1
+    - int, enigma•shadowTrade214•identityReady, 1
+    limit: 1
+    pars: enigma•shadowTrade214•settle, <par1>
+- prefab: Player
+  type: poke, enigma•northTrade286•cancelIntent
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND
+    (<load_shadow214•op•<par2>•state=0> = 0) AND NOT (''trade•<par1>'' != ''trade•'' OR ''trade•<par2>'' != ''trade•'' OR ''trade•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•pending>'' != ''trade•''
+    OR ''trade•<load_shadow214•quote•<globalkey_enigma•world•id=unbound>•<cid>•choice>'' != ''trade•'')'
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, No trade to cancel.
+    '3': int, 0
+
+- name: enigma•shadow214•observeDeadline4702
+  longs:
+  - ewp_enigma•shadow214•observeAfter4702, <addlong_<ticks>_5000000>

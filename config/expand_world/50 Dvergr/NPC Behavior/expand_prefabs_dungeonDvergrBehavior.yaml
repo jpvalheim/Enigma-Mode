@@ -1,0 +1,43 @@
+
+
+# Causes Dverger in dungeons to notice the dungeon barrel and then set it as their spawn point
+# In a perfect world this causes the Dvergr to run to the entrance of the dungeon
+
+# Triggers when Dvergr in dungeons attack
+# Happens to all Dvergr in dungeons until they have successfully targeted a dungeon barrel
+- prefab: NpcTalk
+  type: state, *
+  bannedLocations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  bannedLocationDistance: 96
+  minY: 4000
+  poke:
+  - prefab: piece_chest_barrel
+    filter: isDungeonBarrel
+    limit: 1
+    maxDistance: 70
+    maxHeight: 600
+    parameter: findDungeonBarrelPOS <zdo>
+    delay: 0.1
+  condition: <int_hasDungeonBarrelHome=0> != 1 AND <int_enigma•summer•ally=0> != 1 AND (<ticks> >= <long_ewp_enigma•dvergr•barrelNextProbe3818=0> OR <long_ewp_enigma•dvergr•barrelNextProbe3818=0> > <addlong_<ticks>_20000000>)
+  data: long, ewp_enigma•dvergr•barrelNextProbe3818, <addlong_<ticks>_20000000>
+  injectData: true
+  triggerRules: false
+- prefab: piece_chest_barrel
+  type: poke, findDungeonBarrelPOS
+  poke:
+  - target: <par1>
+    parameter: returnDungeonBarrelPOS <pos>
+    delay: 0.1
+- prefab: NpcTalk
+  type: poke, returnDungeonBarrelPOS
+  bannedLocations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  bannedLocationDistance: 96
+  condition: <int_hasDungeonBarrelHome=0> != 1 AND <int_enigma•summer•ally=0> != 1
+  data: dungeonBarrelHomeSpot
+  injectData: true
+  poke:
+  - self: true
+    pars: 'enigma•positionedChat•relay, 0, 0, 1.2, nearby, <enigmaWorldId>, <dvergrNoticedBarrelRoller>'
+    delay: "2"

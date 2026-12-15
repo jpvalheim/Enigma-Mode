@@ -1,0 +1,45 @@
+# Save the test launcher’s position before the source spawn offset is applied.
+- name: br332DeveloperSource
+  ints:
+  - br332DeveloperSource, 1
+  vecs:
+  - br332EntrancePos, <x>,<z>,<y>
+
+# ╭─ Switching tests also checks for a pending arena whose owner has yet to register.
+# │ A registered attempt already has its own return path.
+- prefab: Player
+  type: poke, enigma•bossDev284•switchBegin
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND '<pid>' != '' AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND <par2> > 0 AND <par2> = <load_<cid>enigma•bossDev284•generation=0> AND <load_<cid>enigma•bossDev284•pending=0> = 1 AND <load_<cid>bossraidactive=0> != 1"
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 1
+    - int, bossRaidBossId, 1;7
+    - string, bossRaidOwnerCid, <cid>
+    maxDistance: 30000
+    maxHeight: 30000
+    pars: br332DeveloperEndPending, <cid>, <par2>
+
+# ╰─ Recheck ownership, test generation and registration before ending the pending attempt.
+# │ A companion may have registered first. End only this attempt’s participants.
+- prefab: Skull1
+  type: poke, br332DeveloperEndPending
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 1
+  - int, bossRaidBossId, 1;7
+  condition: "'<par1>' != '' AND '<par1>' != '0' AND 'cid•<par1>' = 'cid•<string_bossRaidOwnerCid>' AND <par2> > 0 AND <par2> = <load_<par1>enigma•bossDev284•generation=0> AND <load_<par1>enigma•bossDev284•pending=0> = 1 AND <load_<par1>bossraidactive=0> != 1"
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, bossRaidParticipantState, 1
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    filterLimit: 3
+    maxDistance: 300
+    maxHeight: 300
+    condition: "'<string_bossRaidAttemptZdo>' != '' AND '<string_bossRaidAttemptZdo>' != 'none'"
+    parameter: bossRaidParticipantEnd 0
+  - self: true
+    parameter: bossRaidDeveloperCleanup

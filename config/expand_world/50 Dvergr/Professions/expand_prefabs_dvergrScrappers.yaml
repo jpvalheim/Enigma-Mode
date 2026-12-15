@@ -1,0 +1,2298 @@
+# Raw-metal payments share the legacy balance. Reserve only whole stacks at or below the remaining amount.
+# Persist exact input prefab; missing metadata defaults to BlackMetalScrap for pre-update in-flight claims.
+- prefab: CopperOre, CopperScrap, TinOre, BronzeScrap, IronScrap, SilverOre, BlackMetalScrap, FlametalOreNew
+  type: create
+  condition: <int_pickedUp=0> = 1
+  poke:
+  - self: <eq_<int_pickedUp=0>_1>
+    pars: enigma•show156•ack
+  - self: <eq_<int_pickedUp=0>_1>
+    parameter: enigma•scrapper•evaluateThrownInput
+    delay: 0.25
+- prefab: CopperOre, CopperScrap, TinOre, BronzeScrap, IronScrap, SilverOre, BlackMetalScrap, FlametalOreNew
+  type: poke, enigma•scrapper•evaluateThrownInput
+  weight: 1e+30
+  objects:
+  - prefab: NpcTalk
+    maxDistance: 6
+    maxHeight: 5
+    filter: isDvergrScrapper
+  bannedObjects:
+  - prefab: fx_DvergerMage_Mistile_die
+    maxDistance: 8
+  spawns:
+  - sfx_haldor_greet
+  poke:
+  - self: true
+    parameter: scrapRemover
+    delay: 1.0e-06
+  condition: <int_pickedUp=0> = 1 AND ('<load_e7•wander•paid•<globalkey_enigma•world•id=unbound>•<zdo>>' = '' AND '<load_e8•wander•debitStarted•<globalkey_enigma•world•id=unbound>•<zdo>>' = '' AND <max_0_<sub_1_<min_1_<max_<int_enigma•itemOperation•restoredHold68>_<int_enigma•itemOperation•uncertain>>>>>
+    = 1 AND <int_stack> > 0 AND <int_stack> <= <int_ItemDrop.m_itemData.m_shared.m_maxStackSize> AND <int_enigma•scrapper•pending> = 0 AND "boot•<globalkey_enigma•world•id=unbound>" != "boot•unavailable" AND "boot•<globalkey_enigma•world•id=unbound>"
+    != "boot•" AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND '<pid>' != '' AND '<load_enigma•public282•body•<cid>>' != '' AND <int_enigma•itemOperation•accepted>
+    = 0)
+  data: e6•scrapper•inputIdentity
+  injectData: true
+- prefab: CopperOre, CopperScrap, TinOre, BronzeScrap, IronScrap, SilverOre, BlackMetalScrap, FlametalOreNew
+  type: poke, scrapRemover
+  commands:
+  - setkey enigma•scrapper•recoveryUsed
+  spawns:
+  - fx_DvergerMage_MistileSpawn
+  - vfx_Place_chest
+  poke:
+  - prefab: NpcTalk
+    limit: 1
+    maxDistance: 6
+    maxHeight: 5
+    filters:
+    - isDvergrScrapper
+    - int, CoinTrader, 0
+    - int, wantsBlackMetalScraps, <max_1_<int_stack>>;999
+    - int, enigma•scrapper•pending, 0
+    - int, enigma•scrapper•paid, 0
+    - int, alert, 0;1
+    bannedFilters:
+    - int, enigma•summer•ally, 1
+    - int, e21•reset•condemned, 1
+    - enigma•coinPay•alertedAndAggravated
+    pars: scrapTaker, <int_stack>, <zdo>, <enigmaWorldId>, <byte_e6•scrapper•snapshot>, <string_e6•scrapper•player>, <string_e6•scrapper•cid>, <string_e6•scrapper•pid>, <long_e6•scrapper•owner>, <string_e6•scrapper•token>, <string_e6•scrapper•playerName>, <prefab>
+    delay: 0.01
+  - self: <eq_<pokecount_1=0>_0>
+    parameter: e117•scrapper•nearestOversized
+  - self: true
+    pars: e9•scrapper•releaseUnclaimed, <string_e6•scrapper•token>, <string_e6•scrapper•world>
+    delay: 2.1
+  objects:
+  - prefab: NpcTalk
+    maxDistance: 6
+    maxHeight: 5
+    filters:
+    - isDvergrScrapper
+    - int, CoinTrader, 0
+    - moreThan0Scrap
+    - int, enigma•scrapper•pending, 0
+    - int, enigma•scrapper•paid, 0
+  data: e9•scrapper•preclaim
+  injectData: true
+  filter: enigma•itemService•sourceFree
+  condition: ( '<load_e7•wander•paid•<globalkey_enigma•world•id=unbound>•<zdo>>' = '' AND '<load_e8•wander•debitStarted•<globalkey_enigma•world•id=unbound>•<zdo>>' = '' AND <int_enigma•scrapper•pending> = 0 AND "boot•<globalkey_enigma•world•id=unbound>" != "boot•unavailable" AND "boot•<globalkey_enigma•world•id=unbound>" != "boot•" AND '<globalkey_enigma•world•id=unbound>' != 'unbound' )
+- prefab: CopperOre, CopperScrap, TinOre, BronzeScrap, IronScrap, SilverOre, BlackMetalScrap, FlametalOreNew
+  type: poke, e117•scrapper•nearestOversized
+  poke:
+  - prefab: NpcTalk
+    limit: 1
+    maxDistance: 6
+    maxHeight: 5
+    filters:
+    - isDvergrScrapper
+    - int, CoinTrader, 0
+    - moreThan0Scrap
+    - int, enigma•scrapper•pending, 0
+    - int, enigma•scrapper•paid, 0
+    bannedFilters:
+    - int, enigma•summer•ally, 1
+    - int, e21•reset•condemned, 1
+    pars: scrapTaker, <int_stack>, <zdo>, <enigmaWorldId>, <byte_e6•scrapper•snapshot>, <string_e6•scrapper•player>, <string_e6•scrapper•cid>, <string_e6•scrapper•pid>, <long_e6•scrapper•owner>, <string_e6•scrapper•token>, <string_e6•scrapper•playerName>, <prefab>
+    delay: 0.01
+- prefab: NpcTalk
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, CoinTrader, 1
+  type: poke, scrapTaker
+  data: m57•scrapperReserve
+  injectData: true
+  poke:
+  - target: <par2>
+    pars: enigma•itemService•adopt68, Scrapper, <par9>, <par6>, <zdo>
+  - target: <par5>
+    pars: e6•scrapper•ownerReady, <zdo>, <par3>, <par9>, <par4>, <par5>, <par6>, <par7>, <par8>, <par1>, <par2>
+    delay: 0.02
+  - self: true
+    pars: e6•scrapper•intakeTimeout, <par9>
+    delay: 16
+  spawn:
+  - prefab: vfx_coin_pile_destroyed
+    pos: 0,0,1
+  - prefab: fx_DvergerMage_MistileSpawn
+  - prefab: sfx_coins_destroyed
+  condition: '''<load_e7•wander•paid•<par3>•<par2>>'' = '''' AND ''<load_e8•wander•debitStarted•<par3>•<par2>>'' = '''' AND <par1> > 0 AND <par1> <= <int_wantsBlackMetalScraps>
+    AND "input•<par2>" != "input•" AND "input•<load_enigma•scrapper•input•<par2>>" = "input•" AND <int_wantsBlackMetalScraps> > 0 AND <int_enigma•scrapper•pending> = 0 AND
+    <int_enigma•scrapper•paid> = 0 AND "boot•<par3>" = "boot•<globalkey_enigma•world•id=unbound>" AND "boot•<globalkey_enigma•world•id=unbound>" != "boot•unavailable" AND
+    "boot•<globalkey_enigma•world•id=unbound>" != "boot•" AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound''
+    AND ''<par6>'' != '''' AND ''<par6>'' != ''0'' AND ''<par9>'' != '''' AND <int_e21•reset•condemned> != 1 AND (<int_alert> = 0 OR (<int_alert> = 1 AND <int_aggravated=0> != 1))'
+  objects:
+  - prefab: <par_11>
+    maxDistance: 6
+    maxHeight: 5
+    filters:
+    - string, enigma•scrapper•inputId, <par2>
+    - string, e6•scrapper•inputPrefab, <par_11>
+    - int, enigma•scrapper•pending, 1
+    - enigma•itemService•sourceFree
+    - int, stack, <par1>
+    - bytes, itemData, <par4>
+    - string, e6•scrapper•token, <par9>
+    - string, e6•scrapper•cid, <par6>
+  exec: <save_enigma•scrapper•input•<par2>_<zdo>>
+  filter: isDvergrScrapper
+  objectsLimit: 1;1
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•wander4795•route true
+  data: updateDvergrArcheologistSpecialist
+  injectData: false
+  filter: isArcheologistSpecialist
+  weight: 1
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, enigma•wander4795•route true
+  data: updateDvergrKeyholderSpecialist
+  injectData: false
+  filter: isKeyholderSpecialist
+  weight: 1
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, updateDvergrScrapperPoke
+  data: updateDvergrScrapperAxes
+  injectData: false
+  filter: isAxeBerzerkrScrapper
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, updateDvergrScrapperPoke
+  data: updateDvergrScrapperSpear
+  injectData: false
+  filter: isSpearSplitnerScrapper
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, updateDvergrScrapperPoke
+  data: updateDvergrScrapperSword
+  injectData: false
+  filter: isSwordNiedhoggScrapper
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, updateDvergrScrapperPoke
+  data: updateDvergrScrapperMace
+  injectData: false
+  filter: isMaceEldnerScrapper
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, updateDvergrScrapperPoke
+  data: updateDvergrScrapperShield
+  injectData: false
+  filter: isShieldFlametalScrapper
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, updateDvergrScrapperPoke
+  data: updateDvergrScrapperTowerShield
+  injectData: false
+  filter: isShieldFlametalTowerScrapper
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, updateDvergrScrapperPoke
+  data: updateDvergrScrapperTwoHander
+  injectData: false
+  filter: isTHSwordSlayerScrapper
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, updateDvergrScrapperPoke
+  data: updateDvergrScrapperBow
+  injectData: false
+  filter: isBowAshlandsScrapper
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, updateDvergrScrapperPoke
+  data: updateDvergrScrapperCrossbow
+  injectData: false
+  filter: isCrossbowRipperScrapper
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, updateDvergrScrapperPoke
+  data: updateDvergrTrollworker
+  injectData: false
+  filter: isArmorerTrollworker
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, updateDvergrScrapperPoke
+  data: updateDvergrRootworker
+  injectData: false
+  filter: isArmorerRootworker
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, updateDvergrScrapperPoke
+  data: updateDvergrFurworker
+  injectData: false
+  filter: isArmorerFurworker
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, updateDvergrScrapperPoke
+  data: updateDvergrBronzeworker
+  injectData: false
+  filter: isArmorerBronzeworker
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, updateDvergrScrapperPoke
+  data: updateDvergrIronworker
+  injectData: false
+  filter: isArmorerIronworker
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, updateDvergrScrapperPoke
+  data: updateDvergrHideworker
+  injectData: false
+  filter: isArmorerHideworker
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, updateDvergrScrapperPoke
+  data: updateDvergrClimberModerTears
+  injectData: false
+  filter: isADvergrClimber
+  weight: 1
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, updateDvergrScrapperPoke
+  data: updateDvergrSailorMajesticCarapace
+  injectData: false
+  filter: isADvergrSailor
+  weight: 1
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, updateDvergrScrapperPoke
+  data: updateDvergrArcheologistSpecialist
+  injectData: false
+  filter: isArcheologistSpecialist
+  weight: 1
+  condition: '''<load_e7•wander•completed•<globalkey_enigma•world•id=unbound>•<string_e8•wander•identity=<zdo>>>'' != ''1'' AND ''<load_e7•wander•pending•<globalkey_enigma•world•id=unbound>•<string_e8•wander•identity=<zdo>>>'' = '''''
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, updateDvergrScrapperPoke
+  data: updateDvergrKeyholderSpecialist
+  injectData: false
+  filter: isKeyholderSpecialist
+  weight: 1
+  condition: '''<load_e7•wander•completed•<globalkey_enigma•world•id=unbound>•<string_e8•wander•identity=<zdo>>>'' != ''1'' AND ''<load_e7•wander•pending•<globalkey_enigma•world•id=unbound>•<string_e8•wander•identity=<zdo>>>'' = '''''
+- prefab: Player
+  type: poke, tradeActualizerPlayerBypass
+  spawns:
+  - sfx_haldor_laugh
+  poke:
+  - prefab: fx_DvergerMage_Mistile_die
+    limit: 10
+    maxDistance: 10
+    maxHeight: 10
+    parameter: removeScrapperVFX
+    delay: 2
+- prefab: fx_DvergerMage_Mistile_die
+  type: poke, removeScrapperVFX
+  remove: true
+- prefab: NpcTalk
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•scrapper•paid, 1
+  type: poke, tradeActualizer
+  filter: moreThan0Scrap
+  weight: 1e+30
+  spawns:
+  - vfx_MeadTamer
+  poke:
+  - self: true
+    pars: enigma•tradeText129•scrapAccepted
+- prefab: NpcTalk
+  type: poke, tradeActualizer
+  filter: isAxeBerzerkrScrapper
+  weight: 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - moreThan0Scrap
+  spawn:
+  - prefab: vfx_LightFoot
+    data: int, blocksCompletion, 1
+    pos: 0,0,1
+    delay: 0
+    triggerRules: true
+  - prefab: fx_himminafl_hit
+    delay: 0.4
+  - prefab: vfx_Place_charcoalkiln
+    delay: 0.8
+  - prefab: blackmarble_column_2
+    pos: 0,0,0.15
+    delay: 1.3
+    data: enigma•scrapper64•pedestal
+    triggerRules: true
+  - prefab: AxeBerzerkr
+    pos: 0,0,0.7
+    data: m57•scrapperOutput•isAxeBerzerkrScrapper•0
+    delay: 0
+    condition: <int_enigma•merchant67•offer> != 1
+  - prefab: AxeBerzerkr
+    pos: 0,0,0.7
+    data: m67•scrapperOutput•isAxeBerzerkrScrapper•0
+    delay: 0
+    condition: <int_enigma•merchant67•offer> = 1
+  - prefab: LocationProxy
+    data: m57•scrapperWitness
+    delay: 0
+    triggerRules: false
+    owner: server
+  - prefab: FireFlies
+    data: ''
+    delay: 0
+    triggerRules: false
+  condition: <int_enigma•scrapper•started> = 1 AND <int_enigma•scrapper•paid> = 0 AND <int_wantsBlackMetalScraps> = 0 AND <int_enigma•scrapper•pending> = 0 AND <int_enigma•scrapper•consumed>
+    = 1 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>" AND <int_e6•scrapper•outputIssued> = 0 AND <addlong_0_<load_e6•scrapper•outputIssued•<string_e6•scrapper•token>>>
+    = 0
+  data: e6•scrapper•paid
+  injectData: true
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 0.02
+    maxHeight: 0.02
+    limit: 1
+    filters:
+    - int, enigma•scrapper•witness, 1
+    - string, enigma•scrapper•merchant, <zdo>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    parameter: m57•scrapperOutputProbe 0 local2712
+    delay: 0
+  - self: true
+    pars: e6•scrapper•outputTimeout, <string_e6•scrapper•token>
+    delay: 19
+  exec: <save_e6•scrapper•outputIssued•<string_e6•scrapper•token>_1>
+- prefab: NpcTalk
+  type: poke, tradeActualizer
+  filter: isShieldFlametalScrapper
+  weight: 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - moreThan0Scrap
+  spawn:
+  - prefab: vfx_LightFoot
+    data: int, blocksCompletion, 1
+    pos: 0,0,1
+    delay: 0
+    triggerRules: true
+  - prefab: fx_himminafl_hit
+    delay: 0.4
+  - prefab: vfx_Place_charcoalkiln
+    delay: 0.8
+  - prefab: blackmarble_column_2
+    pos: 0,0,0.15
+    delay: 1.3
+    data: enigma•scrapper64•pedestal
+    triggerRules: true
+  - prefab: ShieldFlametal
+    pos: 0,0,0.7
+    data: m57•scrapperOutput•isShieldFlametalScrapper•0
+    delay: 0
+    condition: <int_enigma•merchant67•offer> != 1
+  - prefab: ShieldFlametal
+    pos: 0,0,0.7
+    data: m67•scrapperOutput•isShieldFlametalScrapper•0
+    delay: 0
+    condition: <int_enigma•merchant67•offer> = 1
+  - prefab: LocationProxy
+    data: m57•scrapperWitness
+    delay: 0
+    triggerRules: false
+    owner: server
+  - prefab: FireFlies
+    data: ''
+    delay: 0
+    triggerRules: false
+  condition: <int_enigma•scrapper•started> = 1 AND <int_enigma•scrapper•paid> = 0 AND <int_wantsBlackMetalScraps> = 0 AND <int_enigma•scrapper•pending> = 0 AND <int_enigma•scrapper•consumed>
+    = 1 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>" AND <int_e6•scrapper•outputIssued> = 0 AND <addlong_0_<load_e6•scrapper•outputIssued•<string_e6•scrapper•token>>>
+    = 0
+  data: e6•scrapper•paid
+  injectData: true
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 0.02
+    maxHeight: 0.02
+    limit: 1
+    filters:
+    - int, enigma•scrapper•witness, 1
+    - string, enigma•scrapper•merchant, <zdo>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    parameter: m57•scrapperOutputProbe 0 local2712
+    delay: 0
+  - self: true
+    pars: e6•scrapper•outputTimeout, <string_e6•scrapper•token>
+    delay: 19
+  exec: <save_e6•scrapper•outputIssued•<string_e6•scrapper•token>_1>
+- prefab: NpcTalk
+  type: poke, tradeActualizer
+  filter: isSpearSplitnerScrapper
+  weight: 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - moreThan0Scrap
+  spawn:
+  - prefab: vfx_LightFoot
+    data: int, blocksCompletion, 1
+    pos: 0,0,1
+    delay: 0
+    triggerRules: true
+  - prefab: fx_himminafl_hit
+    delay: 0.4
+  - prefab: vfx_Place_charcoalkiln
+    delay: 0.8
+  - prefab: blackmarble_column_2
+    pos: 0,0,0.15
+    delay: 1.3
+    data: enigma•scrapper64•pedestal
+    triggerRules: true
+  - prefab: SpearSplitner
+    pos: 0,0,0.7
+    data: m57•scrapperOutput•isSpearSplitnerScrapper•0
+    delay: 0
+    condition: <int_enigma•merchant67•offer> != 1
+  - prefab: SpearSplitner
+    pos: 0,0,0.7
+    data: m67•scrapperOutput•isSpearSplitnerScrapper•0
+    delay: 0
+    condition: <int_enigma•merchant67•offer> = 1
+  - prefab: LocationProxy
+    data: m57•scrapperWitness
+    delay: 0
+    triggerRules: false
+    owner: server
+  - prefab: FireFlies
+    data: ''
+    delay: 0
+    triggerRules: false
+  condition: <int_enigma•scrapper•started> = 1 AND <int_enigma•scrapper•paid> = 0 AND <int_wantsBlackMetalScraps> = 0 AND <int_enigma•scrapper•pending> = 0 AND <int_enigma•scrapper•consumed>
+    = 1 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>" AND <int_e6•scrapper•outputIssued> = 0 AND <addlong_0_<load_e6•scrapper•outputIssued•<string_e6•scrapper•token>>>
+    = 0
+  data: e6•scrapper•paid
+  injectData: true
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 0.02
+    maxHeight: 0.02
+    limit: 1
+    filters:
+    - int, enigma•scrapper•witness, 1
+    - string, enigma•scrapper•merchant, <zdo>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    parameter: m57•scrapperOutputProbe 0 local2712
+    delay: 0
+  - self: true
+    pars: e6•scrapper•outputTimeout, <string_e6•scrapper•token>
+    delay: 19
+  exec: <save_e6•scrapper•outputIssued•<string_e6•scrapper•token>_1>
+- prefab: NpcTalk
+  type: poke, tradeActualizer
+  filter: isSwordNiedhoggScrapper
+  weight: 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - moreThan0Scrap
+  spawn:
+  - prefab: vfx_LightFoot
+    data: int, blocksCompletion, 1
+    pos: 0,0,1
+    delay: 0
+    triggerRules: true
+  - prefab: fx_himminafl_hit
+    delay: 0.4
+  - prefab: vfx_Place_charcoalkiln
+    delay: 0.8
+  - prefab: blackmarble_column_2
+    pos: 0,0,0.15
+    delay: 1.3
+    data: enigma•scrapper64•pedestal
+    triggerRules: true
+  - prefab: SwordNiedhogg
+    pos: 0,0,0.7
+    data: m57•scrapperOutput•isSwordNiedhoggScrapper•0
+    delay: 0
+    condition: <int_enigma•merchant67•offer> != 1
+  - prefab: SwordNiedhogg
+    pos: 0,0,0.7
+    data: m67•scrapperOutput•isSwordNiedhoggScrapper•0
+    delay: 0
+    condition: <int_enigma•merchant67•offer> = 1
+  - prefab: LocationProxy
+    data: m57•scrapperWitness
+    delay: 0
+    triggerRules: false
+    owner: server
+  - prefab: FireFlies
+    data: ''
+    delay: 0
+    triggerRules: false
+  condition: <int_enigma•scrapper•started> = 1 AND <int_enigma•scrapper•paid> = 0 AND <int_wantsBlackMetalScraps> = 0 AND <int_enigma•scrapper•pending> = 0 AND <int_enigma•scrapper•consumed>
+    = 1 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>" AND <int_e6•scrapper•outputIssued> = 0 AND <addlong_0_<load_e6•scrapper•outputIssued•<string_e6•scrapper•token>>>
+    = 0
+  data: e6•scrapper•paid
+  injectData: true
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 0.02
+    maxHeight: 0.02
+    limit: 1
+    filters:
+    - int, enigma•scrapper•witness, 1
+    - string, enigma•scrapper•merchant, <zdo>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    parameter: m57•scrapperOutputProbe 0 local2712
+    delay: 0
+  - self: true
+    pars: e6•scrapper•outputTimeout, <string_e6•scrapper•token>
+    delay: 19
+  exec: <save_e6•scrapper•outputIssued•<string_e6•scrapper•token>_1>
+- prefab: NpcTalk
+  type: poke, tradeActualizer
+  filter: isMaceEldnerScrapper
+  weight: 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - moreThan0Scrap
+  spawn:
+  - prefab: vfx_LightFoot
+    data: int, blocksCompletion, 1
+    pos: 0,0,1
+    delay: 0
+    triggerRules: true
+  - prefab: fx_himminafl_hit
+    delay: 0.4
+  - prefab: vfx_Place_charcoalkiln
+    delay: 0.8
+  - prefab: blackmarble_column_2
+    pos: 0,0,0.15
+    delay: 1.3
+    data: enigma•scrapper64•pedestal
+    triggerRules: true
+  - prefab: MaceEldner
+    pos: 0,0,0.7
+    data: m57•scrapperOutput•isMaceEldnerScrapper•0
+    delay: 0
+    condition: <int_enigma•merchant67•offer> != 1
+  - prefab: MaceEldner
+    pos: 0,0,0.7
+    data: m67•scrapperOutput•isMaceEldnerScrapper•0
+    delay: 0
+    condition: <int_enigma•merchant67•offer> = 1
+  - prefab: LocationProxy
+    data: m57•scrapperWitness
+    delay: 0
+    triggerRules: false
+    owner: server
+  - prefab: FireFlies
+    data: ''
+    delay: 0
+    triggerRules: false
+  condition: <int_enigma•scrapper•started> = 1 AND <int_enigma•scrapper•paid> = 0 AND <int_wantsBlackMetalScraps> = 0 AND <int_enigma•scrapper•pending> = 0 AND <int_enigma•scrapper•consumed>
+    = 1 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>" AND <int_e6•scrapper•outputIssued> = 0 AND <addlong_0_<load_e6•scrapper•outputIssued•<string_e6•scrapper•token>>>
+    = 0
+  data: e6•scrapper•paid
+  injectData: true
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 0.02
+    maxHeight: 0.02
+    limit: 1
+    filters:
+    - int, enigma•scrapper•witness, 1
+    - string, enigma•scrapper•merchant, <zdo>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    parameter: m57•scrapperOutputProbe 0 local2712
+    delay: 0
+  - self: true
+    pars: e6•scrapper•outputTimeout, <string_e6•scrapper•token>
+    delay: 19
+  exec: <save_e6•scrapper•outputIssued•<string_e6•scrapper•token>_1>
+- prefab: NpcTalk
+  type: poke, tradeActualizer
+  filter: isShieldFlametalTowerScrapper
+  weight: 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - moreThan0Scrap
+  spawn:
+  - prefab: vfx_LightFoot
+    data: int, blocksCompletion, 1
+    pos: 0,0,1
+    delay: 0
+    triggerRules: true
+  - prefab: fx_himminafl_hit
+    delay: 0.4
+  - prefab: vfx_Place_charcoalkiln
+    delay: 0.8
+  - prefab: blackmarble_column_2
+    pos: 0,0,0.15
+    delay: 1.3
+    data: enigma•scrapper64•pedestal
+    triggerRules: true
+  - prefab: ShieldFlametalTower
+    pos: 0,0,0.7
+    data: m57•scrapperOutput•isShieldFlametalTowerScrapper•0
+    delay: 0
+    condition: <int_enigma•merchant67•offer> != 1
+  - prefab: ShieldFlametalTower
+    pos: 0,0,0.7
+    data: m67•scrapperOutput•isShieldFlametalTowerScrapper•0
+    delay: 0
+    condition: <int_enigma•merchant67•offer> = 1
+  - prefab: LocationProxy
+    data: m57•scrapperWitness
+    delay: 0
+    triggerRules: false
+    owner: server
+  - prefab: FireFlies
+    data: ''
+    delay: 0
+    triggerRules: false
+  condition: <int_enigma•scrapper•started> = 1 AND <int_enigma•scrapper•paid> = 0 AND <int_wantsBlackMetalScraps> = 0 AND <int_enigma•scrapper•pending> = 0 AND <int_enigma•scrapper•consumed>
+    = 1 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>" AND <int_e6•scrapper•outputIssued> = 0 AND <addlong_0_<load_e6•scrapper•outputIssued•<string_e6•scrapper•token>>>
+    = 0
+  data: e6•scrapper•paid
+  injectData: true
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 0.02
+    maxHeight: 0.02
+    limit: 1
+    filters:
+    - int, enigma•scrapper•witness, 1
+    - string, enigma•scrapper•merchant, <zdo>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    parameter: m57•scrapperOutputProbe 0 local2712
+    delay: 0
+  - self: true
+    pars: e6•scrapper•outputTimeout, <string_e6•scrapper•token>
+    delay: 19
+  exec: <save_e6•scrapper•outputIssued•<string_e6•scrapper•token>_1>
+- prefab: NpcTalk
+  type: poke, tradeActualizer
+  filter: isTHSwordSlayerScrapper
+  weight: 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - moreThan0Scrap
+  spawn:
+  - prefab: vfx_LightFoot
+    data: int, blocksCompletion, 1
+    pos: 0,0,1
+    delay: 0
+    triggerRules: true
+  - prefab: fx_himminafl_hit
+    delay: 0.4
+  - prefab: vfx_Place_charcoalkiln
+    delay: 0.8
+  - prefab: blackmarble_column_2
+    pos: 0,0,0.15
+    delay: 1.3
+    data: enigma•scrapper64•pedestal
+    triggerRules: true
+  - prefab: THSwordSlayer
+    pos: 0,0,0.7
+    data: m57•scrapperOutput•isTHSwordSlayerScrapper•0
+    delay: 0
+    condition: <int_enigma•merchant67•offer> != 1
+  - prefab: THSwordSlayer
+    pos: 0,0,0.7
+    data: m67•scrapperOutput•isTHSwordSlayerScrapper•0
+    delay: 0
+    condition: <int_enigma•merchant67•offer> = 1
+  - prefab: LocationProxy
+    data: m57•scrapperWitness
+    delay: 0
+    triggerRules: false
+    owner: server
+  - prefab: FireFlies
+    data: ''
+    delay: 0
+    triggerRules: false
+  condition: <int_enigma•scrapper•started> = 1 AND <int_enigma•scrapper•paid> = 0 AND <int_wantsBlackMetalScraps> = 0 AND <int_enigma•scrapper•pending> = 0 AND <int_enigma•scrapper•consumed>
+    = 1 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>" AND <int_e6•scrapper•outputIssued> = 0 AND <addlong_0_<load_e6•scrapper•outputIssued•<string_e6•scrapper•token>>>
+    = 0
+  data: e6•scrapper•paid
+  injectData: true
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 0.02
+    maxHeight: 0.02
+    limit: 1
+    filters:
+    - int, enigma•scrapper•witness, 1
+    - string, enigma•scrapper•merchant, <zdo>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    parameter: m57•scrapperOutputProbe 0 local2712
+    delay: 0
+  - self: true
+    pars: e6•scrapper•outputTimeout, <string_e6•scrapper•token>
+    delay: 19
+  exec: <save_e6•scrapper•outputIssued•<string_e6•scrapper•token>_1>
+- prefab: NpcTalk
+  type: poke, tradeActualizer
+  filter: isBowAshlandsScrapper
+  weight: 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - moreThan0Scrap
+  spawn:
+  - prefab: vfx_LightFoot
+    data: int, blocksCompletion, 1
+    pos: 0,0,1
+    delay: 0
+    triggerRules: true
+  - prefab: fx_himminafl_hit
+    delay: 0.4
+  - prefab: vfx_Place_charcoalkiln
+    delay: 0.8
+  - prefab: blackmarble_column_2
+    pos: 0,0,0.15
+    delay: 1.3
+    data: enigma•scrapper64•pedestal
+    triggerRules: true
+  - prefab: BowAshlands
+    pos: 0,0,0.7
+    data: m57•scrapperOutput•isBowAshlandsScrapper•0
+    delay: 0
+    condition: <int_enigma•merchant67•offer> != 1
+  - prefab: BowAshlands
+    pos: 0,0,0.7
+    data: m67•scrapperOutput•isBowAshlandsScrapper•0
+    delay: 0
+    condition: <int_enigma•merchant67•offer> = 1
+  - prefab: LocationProxy
+    data: m57•scrapperWitness
+    delay: 0
+    triggerRules: false
+    owner: server
+  - prefab: FireFlies
+    data: ''
+    delay: 0
+    triggerRules: false
+  condition: <int_enigma•scrapper•started> = 1 AND <int_enigma•scrapper•paid> = 0 AND <int_wantsBlackMetalScraps> = 0 AND <int_enigma•scrapper•pending> = 0 AND <int_enigma•scrapper•consumed>
+    = 1 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>" AND <int_e6•scrapper•outputIssued> = 0 AND <addlong_0_<load_e6•scrapper•outputIssued•<string_e6•scrapper•token>>>
+    = 0
+  data: e6•scrapper•paid
+  injectData: true
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 0.02
+    maxHeight: 0.02
+    limit: 1
+    filters:
+    - int, enigma•scrapper•witness, 1
+    - string, enigma•scrapper•merchant, <zdo>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    parameter: m57•scrapperOutputProbe 0 local2712
+    delay: 0
+  - self: true
+    pars: e6•scrapper•outputTimeout, <string_e6•scrapper•token>
+    delay: 19
+  exec: <save_e6•scrapper•outputIssued•<string_e6•scrapper•token>_1>
+- prefab: NpcTalk
+  type: poke, tradeActualizer
+  filter: isCrossbowRipperScrapper
+  weight: 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - moreThan0Scrap
+  spawn:
+  - prefab: vfx_LightFoot
+    data: int, blocksCompletion, 1
+    pos: 0,0,1
+    delay: 0
+    triggerRules: true
+  - prefab: fx_himminafl_hit
+    delay: 0.4
+  - prefab: vfx_Place_charcoalkiln
+    delay: 0.8
+  - prefab: blackmarble_column_2
+    pos: 0,0,0.15
+    delay: 1.3
+    data: enigma•scrapper64•pedestal
+    triggerRules: true
+  - prefab: CrossbowRipper
+    pos: 0,0,0.7
+    data: m57•scrapperOutput•isCrossbowRipperScrapper•0
+    delay: 0
+    condition: <int_enigma•merchant67•offer> != 1
+  - prefab: CrossbowRipper
+    pos: 0,0,0.7
+    data: m67•scrapperOutput•isCrossbowRipperScrapper•0
+    delay: 0
+    condition: <int_enigma•merchant67•offer> = 1
+  - prefab: LocationProxy
+    data: m57•scrapperWitness
+    delay: 0
+    triggerRules: false
+    owner: server
+  - prefab: FireFlies
+    data: ''
+    delay: 0
+    triggerRules: false
+  condition: <int_enigma•scrapper•started> = 1 AND <int_enigma•scrapper•paid> = 0 AND <int_wantsBlackMetalScraps> = 0 AND <int_enigma•scrapper•pending> = 0 AND <int_enigma•scrapper•consumed>
+    = 1 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>" AND <int_e6•scrapper•outputIssued> = 0 AND <addlong_0_<load_e6•scrapper•outputIssued•<string_e6•scrapper•token>>>
+    = 0
+  data: e6•scrapper•paid
+  injectData: true
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 0.02
+    maxHeight: 0.02
+    limit: 1
+    filters:
+    - int, enigma•scrapper•witness, 1
+    - string, enigma•scrapper•merchant, <zdo>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    parameter: m57•scrapperOutputProbe 0 local2712
+    delay: 0
+  - self: true
+    pars: e6•scrapper•outputTimeout, <string_e6•scrapper•token>
+    delay: 19
+  exec: <save_e6•scrapper•outputIssued•<string_e6•scrapper•token>_1>
+- prefab: NpcTalk
+  type: poke, tradeActualizer
+  filter: isArmorerTrollworker
+  weight: 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - moreThan0Scrap
+  spawn:
+  - prefab: vfx_LightFoot
+    data: int, blocksCompletion, 1
+    pos: 0,0,1
+    delay: 0
+    triggerRules: true
+  - prefab: fx_himminafl_hit
+    delay: 0.4
+  - prefab: vfx_Place_charcoalkiln
+    delay: 0.8
+  - prefab: blackmarble_column_2
+    pos: 0,0,0.15
+    delay: 1.3
+    data: enigma•scrapper64•pedestal
+    triggerRules: true
+  - prefab: CargoCrate
+    pos: 0,0,0.7
+    data: m57•scrapperOutput•isArmorerTrollworker•0
+    delay: 0
+  - prefab: LocationProxy
+    data: m57•scrapperWitness
+    delay: 0
+    triggerRules: false
+    owner: server
+  - prefab: FireFlies
+    data: ''
+    delay: 0
+    triggerRules: false
+  condition: <int_enigma•scrapper•started> = 1 AND <int_enigma•scrapper•paid> = 0 AND <int_wantsBlackMetalScraps> = 0 AND <int_enigma•scrapper•pending> = 0 AND <int_enigma•scrapper•consumed>
+    = 1 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>" AND <int_e6•scrapper•outputIssued> = 0 AND <addlong_0_<load_e6•scrapper•outputIssued•<string_e6•scrapper•token>>>
+    = 0
+  data: e6•scrapper•paid
+  injectData: true
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 0.02
+    maxHeight: 0.02
+    limit: 1
+    filters:
+    - int, enigma•scrapper•witness, 1
+    - string, enigma•scrapper•merchant, <zdo>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    parameter: m57•scrapperOutputProbe 0 local2712
+    delay: 0
+  - self: true
+    pars: e6•scrapper•outputTimeout, <string_e6•scrapper•token>
+    delay: 19
+  exec: <save_e6•scrapper•outputIssued•<string_e6•scrapper•token>_1>
+- prefab: NpcTalk
+  type: poke, tradeActualizer
+  filter: isArmorerRootworker
+  weight: 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - moreThan0Scrap
+  spawn:
+  - prefab: vfx_LightFoot
+    data: int, blocksCompletion, 1
+    pos: 0,0,1
+    delay: 0
+    triggerRules: true
+  - prefab: fx_himminafl_hit
+    delay: 0.4
+  - prefab: vfx_Place_charcoalkiln
+    delay: 0.8
+  - prefab: blackmarble_column_2
+    pos: 0,0,0.15
+    delay: 1.3
+    data: enigma•scrapper64•pedestal
+    triggerRules: true
+  - prefab: CargoCrate
+    pos: 0,0,0.7
+    data: m57•scrapperOutput•isArmorerRootworker•0
+    delay: 0
+  - prefab: LocationProxy
+    data: m57•scrapperWitness
+    delay: 0
+    triggerRules: false
+    owner: server
+  - prefab: FireFlies
+    data: ''
+    delay: 0
+    triggerRules: false
+  condition: <int_enigma•scrapper•started> = 1 AND <int_enigma•scrapper•paid> = 0 AND <int_wantsBlackMetalScraps> = 0 AND <int_enigma•scrapper•pending> = 0 AND <int_enigma•scrapper•consumed>
+    = 1 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>" AND <int_e6•scrapper•outputIssued> = 0 AND <addlong_0_<load_e6•scrapper•outputIssued•<string_e6•scrapper•token>>>
+    = 0
+  data: e6•scrapper•paid
+  injectData: true
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 0.02
+    maxHeight: 0.02
+    limit: 1
+    filters:
+    - int, enigma•scrapper•witness, 1
+    - string, enigma•scrapper•merchant, <zdo>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    parameter: m57•scrapperOutputProbe 0 local2712
+    delay: 0
+  - self: true
+    pars: e6•scrapper•outputTimeout, <string_e6•scrapper•token>
+    delay: 19
+  exec: <save_e6•scrapper•outputIssued•<string_e6•scrapper•token>_1>
+- prefab: NpcTalk
+  type: poke, tradeActualizer
+  filter: isArmorerFurworker
+  weight: 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - moreThan0Scrap
+  spawn:
+  - prefab: vfx_LightFoot
+    data: int, blocksCompletion, 1
+    pos: 0,0,1
+    delay: 0
+    triggerRules: true
+  - prefab: fx_himminafl_hit
+    delay: 0.4
+  - prefab: vfx_Place_charcoalkiln
+    delay: 0.8
+  - prefab: blackmarble_column_2
+    pos: 0,0,0.15
+    delay: 1.3
+    data: enigma•scrapper64•pedestal
+    triggerRules: true
+  - prefab: CargoCrate
+    pos: 0,0,0.7
+    data: m57•scrapperOutput•isArmorerFurworker•0
+    delay: 0
+  - prefab: LocationProxy
+    data: m57•scrapperWitness
+    delay: 0
+    triggerRules: false
+    owner: server
+  - prefab: FireFlies
+    data: ''
+    delay: 0
+    triggerRules: false
+  condition: <int_enigma•scrapper•started> = 1 AND <int_enigma•scrapper•paid> = 0 AND <int_wantsBlackMetalScraps> = 0 AND <int_enigma•scrapper•pending> = 0 AND <int_enigma•scrapper•consumed>
+    = 1 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>" AND <int_e6•scrapper•outputIssued> = 0 AND <addlong_0_<load_e6•scrapper•outputIssued•<string_e6•scrapper•token>>>
+    = 0
+  data: e6•scrapper•paid
+  injectData: true
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 0.02
+    maxHeight: 0.02
+    limit: 1
+    filters:
+    - int, enigma•scrapper•witness, 1
+    - string, enigma•scrapper•merchant, <zdo>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    parameter: m57•scrapperOutputProbe 0 local2712
+    delay: 0
+  - self: true
+    pars: e6•scrapper•outputTimeout, <string_e6•scrapper•token>
+    delay: 19
+  exec: <save_e6•scrapper•outputIssued•<string_e6•scrapper•token>_1>
+- prefab: NpcTalk
+  type: poke, tradeActualizer
+  filter: isArmorerBronzeworker
+  weight: 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - moreThan0Scrap
+  spawn:
+  - prefab: vfx_LightFoot
+    data: int, blocksCompletion, 1
+    pos: 0,0,1
+    delay: 0
+    triggerRules: true
+  - prefab: fx_himminafl_hit
+    delay: 0.4
+  - prefab: vfx_Place_charcoalkiln
+    delay: 0.8
+  - prefab: blackmarble_column_2
+    pos: 0,0,0.15
+    delay: 1.3
+    data: enigma•scrapper64•pedestal
+    triggerRules: true
+  - prefab: CargoCrate
+    pos: 0,0,0.7
+    data: m57•scrapperOutput•isArmorerBronzeworker•0
+    delay: 0
+  - prefab: LocationProxy
+    data: m57•scrapperWitness
+    delay: 0
+    triggerRules: false
+    owner: server
+  - prefab: FireFlies
+    data: ''
+    delay: 0
+    triggerRules: false
+  condition: <int_enigma•scrapper•started> = 1 AND <int_enigma•scrapper•paid> = 0 AND <int_wantsBlackMetalScraps> = 0 AND <int_enigma•scrapper•pending> = 0 AND <int_enigma•scrapper•consumed>
+    = 1 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>" AND <int_e6•scrapper•outputIssued> = 0 AND <addlong_0_<load_e6•scrapper•outputIssued•<string_e6•scrapper•token>>>
+    = 0
+  data: e6•scrapper•paid
+  injectData: true
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 0.02
+    maxHeight: 0.02
+    limit: 1
+    filters:
+    - int, enigma•scrapper•witness, 1
+    - string, enigma•scrapper•merchant, <zdo>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    parameter: m57•scrapperOutputProbe 0 local2712
+    delay: 0
+  - self: true
+    pars: e6•scrapper•outputTimeout, <string_e6•scrapper•token>
+    delay: 19
+  exec: <save_e6•scrapper•outputIssued•<string_e6•scrapper•token>_1>
+- prefab: NpcTalk
+  type: poke, tradeActualizer
+  filter: isArmorerIronworker
+  weight: 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - moreThan0Scrap
+  spawn:
+  - prefab: vfx_LightFoot
+    data: int, blocksCompletion, 1
+    pos: 0,0,1
+    delay: 0
+    triggerRules: true
+  - prefab: fx_himminafl_hit
+    delay: 0.4
+  - prefab: vfx_Place_charcoalkiln
+    delay: 0.8
+  - prefab: blackmarble_column_2
+    pos: 0,0,0.15
+    delay: 1.3
+    data: enigma•scrapper64•pedestal
+    triggerRules: true
+  - prefab: CargoCrate
+    pos: 0,0,0.7
+    data: m57•scrapperOutput•isArmorerIronworker•0
+    delay: 0
+  - prefab: LocationProxy
+    data: m57•scrapperWitness
+    delay: 0
+    triggerRules: false
+    owner: server
+  - prefab: FireFlies
+    data: ''
+    delay: 0
+    triggerRules: false
+  condition: <int_enigma•scrapper•started> = 1 AND <int_enigma•scrapper•paid> = 0 AND <int_wantsBlackMetalScraps> = 0 AND <int_enigma•scrapper•pending> = 0 AND <int_enigma•scrapper•consumed>
+    = 1 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>" AND <int_e6•scrapper•outputIssued> = 0 AND <addlong_0_<load_e6•scrapper•outputIssued•<string_e6•scrapper•token>>>
+    = 0
+  data: e6•scrapper•paid
+  injectData: true
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 0.02
+    maxHeight: 0.02
+    limit: 1
+    filters:
+    - int, enigma•scrapper•witness, 1
+    - string, enigma•scrapper•merchant, <zdo>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    parameter: m57•scrapperOutputProbe 0 local2712
+    delay: 0
+  - self: true
+    pars: e6•scrapper•outputTimeout, <string_e6•scrapper•token>
+    delay: 19
+  exec: <save_e6•scrapper•outputIssued•<string_e6•scrapper•token>_1>
+- prefab: NpcTalk
+  type: poke, tradeActualizer
+  filter: isArmorerHideworker
+  weight: 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - moreThan0Scrap
+  spawn:
+  - prefab: vfx_LightFoot
+    data: int, blocksCompletion, 1
+    pos: 0,0,1
+    delay: 0
+    triggerRules: true
+  - prefab: fx_himminafl_hit
+    delay: 0.4
+  - prefab: vfx_Place_charcoalkiln
+    delay: 0.8
+  - prefab: blackmarble_column_2
+    pos: 0,0,0.15
+    delay: 1.3
+    data: enigma•scrapper64•pedestal
+    triggerRules: true
+  - prefab: CargoCrate
+    pos: 0,0,0.7
+    data: m57•scrapperOutput•isArmorerHideworker•0
+    delay: 0
+  - prefab: LocationProxy
+    data: m57•scrapperWitness
+    delay: 0
+    triggerRules: false
+    owner: server
+  - prefab: FireFlies
+    data: ''
+    delay: 0
+    triggerRules: false
+  condition: <int_enigma•scrapper•started> = 1 AND <int_enigma•scrapper•paid> = 0 AND <int_wantsBlackMetalScraps> = 0 AND <int_enigma•scrapper•pending> = 0 AND <int_enigma•scrapper•consumed>
+    = 1 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>" AND <int_e6•scrapper•outputIssued> = 0 AND <addlong_0_<load_e6•scrapper•outputIssued•<string_e6•scrapper•token>>>
+    = 0
+  data: e6•scrapper•paid
+  injectData: true
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 0.02
+    maxHeight: 0.02
+    limit: 1
+    filters:
+    - int, enigma•scrapper•witness, 1
+    - string, enigma•scrapper•merchant, <zdo>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    parameter: m57•scrapperOutputProbe 0 local2712
+    delay: 0
+  - self: true
+    pars: e6•scrapper•outputTimeout, <string_e6•scrapper•token>
+    delay: 19
+  exec: <save_e6•scrapper•outputIssued•<string_e6•scrapper•token>_1>
+- prefab: NpcTalk
+  type: poke, tradeActualizer
+  filter: isADvergrSailor
+  weight: 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - moreThan0Scrap
+  spawn:
+  - prefab: vfx_LightFoot
+    data: int, blocksCompletion, 1
+    pos: 0,0,1
+    delay: 0
+    triggerRules: true
+  - prefab: fx_himminafl_hit
+    delay: 0.4
+  - prefab: vfx_Place_charcoalkiln
+    delay: 0.8
+  - prefab: blackmarble_column_2
+    pos: 0,0,0.15
+    delay: 1.3
+    data: enigma•scrapper64•pedestal
+    triggerRules: true
+  - prefab: QueenDrop
+    pos: 0,0,0.7
+    delay: 0
+    data: m57•scrapperOutput•isADvergrSailor•0
+  - prefab: LocationProxy
+    data: m57•scrapperWitness
+    delay: 0
+    triggerRules: false
+    owner: server
+  - prefab: FireFlies
+    data: ''
+    delay: 0
+    triggerRules: false
+  condition: <int_enigma•scrapper•started> = 1 AND <int_enigma•scrapper•paid> = 0 AND <int_wantsBlackMetalScraps> = 0 AND <int_enigma•scrapper•pending> = 0 AND <int_enigma•scrapper•consumed>
+    = 1 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>" AND <int_e6•scrapper•outputIssued> = 0 AND <addlong_0_<load_e6•scrapper•outputIssued•<string_e6•scrapper•token>>>
+    = 0
+  data: e6•scrapper•paid
+  injectData: true
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 0.02
+    maxHeight: 0.02
+    limit: 1
+    filters:
+    - int, enigma•scrapper•witness, 1
+    - string, enigma•scrapper•merchant, <zdo>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    parameter: m57•scrapperOutputProbe 0 local2712
+    delay: 0
+  - self: true
+    pars: e6•scrapper•outputTimeout, <string_e6•scrapper•token>
+    delay: 19
+  exec: <save_e6•scrapper•outputIssued•<string_e6•scrapper•token>_1>
+- prefab: NpcTalk
+  type: poke, tradeActualizer
+  filter: isADvergrClimber
+  weight: 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - moreThan0Scrap
+  spawn:
+  - prefab: vfx_LightFoot
+    data: int, blocksCompletion, 1
+    pos: 0,0,1
+    delay: 0
+    triggerRules: true
+  - prefab: fx_himminafl_hit
+    delay: 0.4
+  - prefab: vfx_Place_charcoalkiln
+    delay: 0.8
+  - prefab: blackmarble_column_2
+    pos: 0,0,0.15
+    delay: 1.3
+    data: enigma•scrapper64•pedestal
+    triggerRules: true
+  - prefab: DragonTear
+    pos: 0,0.2,0.7
+    data: m57•scrapperOutput•isADvergrClimber•0
+    delay: 0
+  - prefab: DragonTear
+    pos: 0,-0.2,0.7
+    data: m57•scrapperOutput•isADvergrClimber•1
+    delay: 0
+  - prefab: LocationProxy
+    data: m57•scrapperWitness
+    delay: 0
+    triggerRules: false
+    owner: server
+  - prefab: FireFlies
+    data: ''
+    delay: 0
+    triggerRules: false
+  condition: <int_enigma•scrapper•started> = 1 AND <int_enigma•scrapper•paid> = 0 AND <int_wantsBlackMetalScraps> = 0 AND <int_enigma•scrapper•pending> = 0 AND <int_enigma•scrapper•consumed>
+    = 1 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>" AND <int_e6•scrapper•outputIssued> = 0 AND <addlong_0_<load_e6•scrapper•outputIssued•<string_e6•scrapper•token>>>
+    = 0
+  data: e6•scrapper•paid
+  injectData: true
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 0.02
+    maxHeight: 0.02
+    limit: 1
+    filters:
+    - int, enigma•scrapper•witness, 1
+    - string, enigma•scrapper•merchant, <zdo>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    parameter: m57•scrapperOutputProbe 0 local2712
+    delay: 0
+  - self: true
+    pars: e6•scrapper•outputTimeout, <string_e6•scrapper•token>
+    delay: 19
+  exec: <save_e6•scrapper•outputIssued•<string_e6•scrapper•token>_1>
+- prefab: NpcTalk
+  type: poke, tradeActualizer
+  filter: isArcheologistSpecialist
+  weight: 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - moreThan0Scrap
+  spawn:
+  - prefab: vfx_LightFoot
+    data: int, blocksCompletion, 1
+    pos: 0,0,1
+    delay: 0
+    triggerRules: true
+  - prefab: fx_himminafl_hit
+    delay: 0.4
+  - prefab: vfx_Place_charcoalkiln
+    delay: 0.8
+  - prefab: blackmarble_column_2
+    pos: 0,0,0.15
+    delay: 1.3
+    data: enigma•scrapper64•pedestal
+    triggerRules: true
+  - prefab: YagluthDrop
+    pos: 0,0,0.7
+    delay: 0
+    data: m57•scrapperOutput•isArcheologistSpecialist•0
+  - prefab: LocationProxy
+    data: m57•scrapperWitness
+    delay: 0
+    triggerRules: false
+    owner: server
+  - prefab: FireFlies
+    data: ''
+    delay: 0
+    triggerRules: false
+  condition: <int_enigma•scrapper•started> = 1 AND <int_enigma•scrapper•paid> = 0 AND <int_wantsBlackMetalScraps> = 0 AND <int_enigma•scrapper•pending> = 0 AND <int_enigma•scrapper•consumed>
+    = 1 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>" AND <int_e6•scrapper•outputIssued> = 0 AND <addlong_0_<load_e6•scrapper•outputIssued•<string_e6•scrapper•token>>>
+    = 0
+  data: e6•scrapper•paid
+  injectData: true
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 0.02
+    maxHeight: 0.02
+    limit: 1
+    filters:
+    - int, enigma•scrapper•witness, 1
+    - string, enigma•scrapper•merchant, <zdo>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    parameter: m57•scrapperOutputProbe 0 local2712
+    delay: 0
+  - self: true
+    pars: e6•scrapper•outputTimeout, <string_e6•scrapper•token>
+    delay: 19
+  exec: <save_e6•scrapper•outputIssued•<string_e6•scrapper•token>_1>
+- prefab: NpcTalk
+  type: poke, tradeActualizer
+  filter: isKeyholderSpecialist
+  weight: 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - moreThan0Scrap
+  spawn:
+  - prefab: vfx_LightFoot
+    data: int, blocksCompletion, 1
+    pos: 0,0,1
+    delay: 0
+    triggerRules: true
+  - prefab: fx_himminafl_hit
+    delay: 0.4
+  - prefab: vfx_Place_charcoalkiln
+    delay: 0.8
+  - prefab: blackmarble_column_2
+    pos: 0,0,0.15
+    delay: 1.3
+    data: enigma•scrapper64•pedestal
+    triggerRules: true
+  - prefab: CryptKey
+    pos: 0,0,0.7
+    delay: 0
+    data: m57•scrapperOutput•isKeyholderSpecialist•0
+  - prefab: LocationProxy
+    data: m57•scrapperWitness
+    delay: 0
+    triggerRules: false
+    owner: server
+  - prefab: FireFlies
+    data: ''
+    delay: 0
+    triggerRules: false
+  condition: <int_enigma•scrapper•started> = 1 AND <int_enigma•scrapper•paid> = 0 AND <int_wantsBlackMetalScraps> = 0 AND <int_enigma•scrapper•pending> = 0 AND <int_enigma•scrapper•consumed>
+    = 1 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>" AND <int_e6•scrapper•outputIssued> = 0 AND <addlong_0_<load_e6•scrapper•outputIssued•<string_e6•scrapper•token>>>
+    = 0
+  data: e6•scrapper•paid
+  injectData: true
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 0.02
+    maxHeight: 0.02
+    limit: 1
+    filters:
+    - int, enigma•scrapper•witness, 1
+    - string, enigma•scrapper•merchant, <zdo>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    parameter: m57•scrapperOutputProbe 0 local2712
+    delay: 0
+  - self: true
+    pars: e6•scrapper•outputTimeout, <string_e6•scrapper•token>
+    delay: 19
+  exec: <save_e6•scrapper•outputIssued•<string_e6•scrapper•token>_1>
+- name: enigma•scrapper•crafted96
+  ints:
+  - quality, 12
+  longs:
+  - crafterID, 1231231234
+  strings:
+  - crafterName, <enigmaText.Label.CrafterName.StatusPartiallyEmpoweredCraftedOnEnigmaModeFoundOnDay>
+- name: enigma•scrapper•crafted48
+  ints:
+  - quality, 12
+  longs:
+  - crafterID, 1231231234
+  strings:
+  - crafterName, <enigmaText.Label.CrafterName.StatusPartiallyEmpoweredCraftedOnEnigmaModeFoundOnDay>
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, m57•scrapperCommitProbe
+  filter: isDvergrScrapper
+  condition: "(<int_enigma•scrapper•pending> = 1) AND (\"input•<par1>\" = \"input•<string_enigma•scrapper•lastInput>\") AND (\"boot•<string_enigma•scrapper•boot>\" = \"boot•<globalkey_enigma•world•id=unbound>\") AND (((\"boot•<par2>\" = \"boot•<globalkey_enigma•world•id=unbound>\") AND (<addlong_0_<load_enigma•scrapper•consume•<par2>•<par1>>> = 1)) OR ((<par3> = 30)))"
+  triggerRules: false
+  poke:
+  - prefab: <string_e6•scrapper•inputPrefab=BlackMetalScrap>
+    maxDistance: 30000
+    maxHeight: 30000
+    filters:
+    - string, enigma•scrapper•inputId, <par1>
+    - string, e6•scrapper•world, <enigmaWorldId>
+    parameter: m57•scrapperCensusCandidate1774
+    limit: 2
+  - self: true
+    pars: m57•scrapperInputSeen1774, <par1>, <par2>, <par3>, <pokecount_1=0>
+
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, m57•scrapperInputSeen1774 * * * *
+  filter: isDvergrScrapper
+  condition: <int_enigma•scrapper•pending> = 1 AND "input•<par1>" = "input•<string_enigma•scrapper•lastInput>" AND "boot•<par2>" = "boot•<globalkey_enigma•world•id=unbound>"
+    AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>" AND <addlong_0_<load_enigma•scrapper•consume•<par2>•<par1>>> = 1 AND <par4> = 0
+  data: m57•scrapperCommit
+  injectData: true
+  poke:
+  - self: true
+    parameter: m57•scrapperPresentPartial
+    delay: 0.1
+  - self: true
+    parameter: tradeActualizer
+    delay: 0.05
+  - self: true
+    parameter: pt•scrapperBalanceReadback
+    delay: 1.0e-06
+  - self: true
+    parameter: pt•scrapperConsumeProof
+    delay: 1.0e-06
+
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, m57•scrapperInputSeen1774 * * * *
+  filter: isDvergrScrapper
+  condition: <int_enigma•scrapper•pending> = 1 AND "input•<par1>" = "input•<string_enigma•scrapper•lastInput>" AND "boot•<par2>" = "boot•<globalkey_enigma•world•id=unbound>"
+    AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>" AND <addlong_0_<load_enigma•scrapper•consume•<par2>•<par1>>> = 1 AND <par3> < 30
+    AND <par4> > 0
+  poke:
+  - self: true
+    parameter: m57•scrapperCommitProbe <par1> <par2> <add_<par3>_1>
+    delay: 0.5
+
+- prefab: LocationProxy
+  type: poke, m57•scrapperOutputProbe
+  condition: <int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•outputObserved> = 0 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>"
+    AND <int_isDvergrScrapperAxes=0> = 1
+  objects:
+  - prefab: AxeBerzerkr
+    maxDistance: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    maxHeight: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    filters:
+    - int, enigma•scrapper•output, 1
+    - int, enigma•scrapper•outputSlot, 0
+    - string, enigma•scrapper•merchant, <string_enigma•scrapper•merchant>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    - string, enigma•scrapper•boot, <enigmaWorldId>
+  data: int, enigma•scrapper•outputObserved, 1
+  injectData: true
+  poke:
+  - target: <string_enigma•scrapper•merchant>
+    parameter: m57•scrapperRetire <string_enigma•scrapper•lastInput> <string_enigma•scrapper•boot> <zdo>
+    delay: 1.0e-06
+  objectsLimit: 1;1
+- prefab: LocationProxy
+  type: poke, m57•scrapperOutputProbe
+  condition: <int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•outputObserved> = 0 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>"
+    AND <int_isDvergrScrapperShield=0> = 1
+  objects:
+  - prefab: ShieldFlametal
+    maxDistance: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    maxHeight: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    filters:
+    - int, enigma•scrapper•output, 1
+    - int, enigma•scrapper•outputSlot, 0
+    - string, enigma•scrapper•merchant, <string_enigma•scrapper•merchant>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    - string, enigma•scrapper•boot, <enigmaWorldId>
+  data: int, enigma•scrapper•outputObserved, 1
+  injectData: true
+  poke:
+  - target: <string_enigma•scrapper•merchant>
+    parameter: m57•scrapperRetire <string_enigma•scrapper•lastInput> <string_enigma•scrapper•boot> <zdo>
+    delay: 1.0e-06
+  objectsLimit: 1;1
+- prefab: LocationProxy
+  type: poke, m57•scrapperOutputProbe
+  condition: <int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•outputObserved> = 0 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>"
+    AND <int_isDvergrScrapperSpear=0> = 1
+  objects:
+  - prefab: SpearSplitner
+    maxDistance: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    maxHeight: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    filters:
+    - int, enigma•scrapper•output, 1
+    - int, enigma•scrapper•outputSlot, 0
+    - string, enigma•scrapper•merchant, <string_enigma•scrapper•merchant>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    - string, enigma•scrapper•boot, <enigmaWorldId>
+  data: int, enigma•scrapper•outputObserved, 1
+  injectData: true
+  poke:
+  - target: <string_enigma•scrapper•merchant>
+    parameter: m57•scrapperRetire <string_enigma•scrapper•lastInput> <string_enigma•scrapper•boot> <zdo>
+    delay: 1.0e-06
+  objectsLimit: 1;1
+- prefab: LocationProxy
+  type: poke, m57•scrapperOutputProbe
+  condition: <int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•outputObserved> = 0 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>"
+    AND <int_isDvergrScrapperSword=0> = 1
+  objects:
+  - prefab: SwordNiedhogg
+    maxDistance: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    maxHeight: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    filters:
+    - int, enigma•scrapper•output, 1
+    - int, enigma•scrapper•outputSlot, 0
+    - string, enigma•scrapper•merchant, <string_enigma•scrapper•merchant>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    - string, enigma•scrapper•boot, <enigmaWorldId>
+  data: int, enigma•scrapper•outputObserved, 1
+  injectData: true
+  poke:
+  - target: <string_enigma•scrapper•merchant>
+    parameter: m57•scrapperRetire <string_enigma•scrapper•lastInput> <string_enigma•scrapper•boot> <zdo>
+    delay: 1.0e-06
+  objectsLimit: 1;1
+- prefab: LocationProxy
+  type: poke, m57•scrapperOutputProbe
+  condition: <int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•outputObserved> = 0 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>"
+    AND <int_isDvergrScrapperMace=0> = 1
+  objects:
+  - prefab: MaceEldner
+    maxDistance: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    maxHeight: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    filters:
+    - int, enigma•scrapper•output, 1
+    - int, enigma•scrapper•outputSlot, 0
+    - string, enigma•scrapper•merchant, <string_enigma•scrapper•merchant>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    - string, enigma•scrapper•boot, <enigmaWorldId>
+  data: int, enigma•scrapper•outputObserved, 1
+  injectData: true
+  poke:
+  - target: <string_enigma•scrapper•merchant>
+    parameter: m57•scrapperRetire <string_enigma•scrapper•lastInput> <string_enigma•scrapper•boot> <zdo>
+    delay: 1.0e-06
+  objectsLimit: 1;1
+- prefab: LocationProxy
+  type: poke, m57•scrapperOutputProbe
+  condition: <int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•outputObserved> = 0 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>"
+    AND <int_isDvergrScrapperTowerShield=0> = 1
+  objects:
+  - prefab: ShieldFlametalTower
+    maxDistance: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    maxHeight: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    filters:
+    - int, enigma•scrapper•output, 1
+    - int, enigma•scrapper•outputSlot, 0
+    - string, enigma•scrapper•merchant, <string_enigma•scrapper•merchant>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    - string, enigma•scrapper•boot, <enigmaWorldId>
+  data: int, enigma•scrapper•outputObserved, 1
+  injectData: true
+  poke:
+  - target: <string_enigma•scrapper•merchant>
+    parameter: m57•scrapperRetire <string_enigma•scrapper•lastInput> <string_enigma•scrapper•boot> <zdo>
+    delay: 1.0e-06
+  objectsLimit: 1;1
+- prefab: LocationProxy
+  type: poke, m57•scrapperOutputProbe
+  condition: <int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•outputObserved> = 0 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>"
+    AND <int_isDvergrScrapperTwoHander=0> = 1
+  objects:
+  - prefab: THSwordSlayer
+    maxDistance: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    maxHeight: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    filters:
+    - int, enigma•scrapper•output, 1
+    - int, enigma•scrapper•outputSlot, 0
+    - string, enigma•scrapper•merchant, <string_enigma•scrapper•merchant>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    - string, enigma•scrapper•boot, <enigmaWorldId>
+  data: int, enigma•scrapper•outputObserved, 1
+  injectData: true
+  poke:
+  - target: <string_enigma•scrapper•merchant>
+    parameter: m57•scrapperRetire <string_enigma•scrapper•lastInput> <string_enigma•scrapper•boot> <zdo>
+    delay: 1.0e-06
+  objectsLimit: 1;1
+- prefab: LocationProxy
+  type: poke, m57•scrapperOutputProbe
+  condition: <int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•outputObserved> = 0 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>"
+    AND <int_isDvergrScrapperBow=0> = 1
+  objects:
+  - prefab: BowAshlands
+    maxDistance: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    maxHeight: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    filters:
+    - int, enigma•scrapper•output, 1
+    - int, enigma•scrapper•outputSlot, 0
+    - string, enigma•scrapper•merchant, <string_enigma•scrapper•merchant>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    - string, enigma•scrapper•boot, <enigmaWorldId>
+  data: int, enigma•scrapper•outputObserved, 1
+  injectData: true
+  poke:
+  - target: <string_enigma•scrapper•merchant>
+    parameter: m57•scrapperRetire <string_enigma•scrapper•lastInput> <string_enigma•scrapper•boot> <zdo>
+    delay: 1.0e-06
+  objectsLimit: 1;1
+- prefab: LocationProxy
+  type: poke, m57•scrapperOutputProbe
+  condition: <int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•outputObserved> = 0 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>"
+    AND <int_isDvergrScrapperCrossbow=0> = 1
+  objects:
+  - prefab: CrossbowRipper
+    maxDistance: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    maxHeight: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    filters:
+    - int, enigma•scrapper•output, 1
+    - int, enigma•scrapper•outputSlot, 0
+    - string, enigma•scrapper•merchant, <string_enigma•scrapper•merchant>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    - string, enigma•scrapper•boot, <enigmaWorldId>
+  data: int, enigma•scrapper•outputObserved, 1
+  injectData: true
+  poke:
+  - target: <string_enigma•scrapper•merchant>
+    parameter: m57•scrapperRetire <string_enigma•scrapper•lastInput> <string_enigma•scrapper•boot> <zdo>
+    delay: 1.0e-06
+  objectsLimit: 1;1
+- prefab: LocationProxy
+  type: poke, m57•scrapperOutputProbe
+  condition: <int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•outputObserved> = 0 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>"
+    AND <int_isDvergrTrollworker=0> = 1
+  objects:
+  - prefab: CargoCrate
+    maxDistance: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    maxHeight: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    filters:
+    - int, enigma•scrapper•output, 1
+    - int, enigma•scrapper•outputSlot, 0
+    - string, enigma•scrapper•merchant, <string_enigma•scrapper•merchant>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    - string, enigma•scrapper•boot, <enigmaWorldId>
+  data: int, enigma•scrapper•outputObserved, 1
+  injectData: true
+  poke:
+  - target: <string_enigma•scrapper•merchant>
+    parameter: m57•scrapperRetire <string_enigma•scrapper•lastInput> <string_enigma•scrapper•boot> <zdo>
+    delay: 1.0e-06
+  objectsLimit: 1;1
+- prefab: LocationProxy
+  type: poke, m57•scrapperOutputProbe
+  condition: <int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•outputObserved> = 0 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>"
+    AND <int_isDvergrRootworker=0> = 1
+  objects:
+  - prefab: CargoCrate
+    maxDistance: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    maxHeight: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    filters:
+    - int, enigma•scrapper•output, 1
+    - int, enigma•scrapper•outputSlot, 0
+    - string, enigma•scrapper•merchant, <string_enigma•scrapper•merchant>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    - string, enigma•scrapper•boot, <enigmaWorldId>
+  data: int, enigma•scrapper•outputObserved, 1
+  injectData: true
+  poke:
+  - target: <string_enigma•scrapper•merchant>
+    parameter: m57•scrapperRetire <string_enigma•scrapper•lastInput> <string_enigma•scrapper•boot> <zdo>
+    delay: 1.0e-06
+  objectsLimit: 1;1
+- prefab: LocationProxy
+  type: poke, m57•scrapperOutputProbe
+  condition: <int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•outputObserved> = 0 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>"
+    AND <int_isDvergrFurworker=0> = 1
+  objects:
+  - prefab: CargoCrate
+    maxDistance: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    maxHeight: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    filters:
+    - int, enigma•scrapper•output, 1
+    - int, enigma•scrapper•outputSlot, 0
+    - string, enigma•scrapper•merchant, <string_enigma•scrapper•merchant>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    - string, enigma•scrapper•boot, <enigmaWorldId>
+  data: int, enigma•scrapper•outputObserved, 1
+  injectData: true
+  poke:
+  - target: <string_enigma•scrapper•merchant>
+    parameter: m57•scrapperRetire <string_enigma•scrapper•lastInput> <string_enigma•scrapper•boot> <zdo>
+    delay: 1.0e-06
+  objectsLimit: 1;1
+- prefab: LocationProxy
+  type: poke, m57•scrapperOutputProbe
+  condition: <int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•outputObserved> = 0 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>"
+    AND <int_isDvergrBronzeworker=0> = 1
+  objects:
+  - prefab: CargoCrate
+    maxDistance: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    maxHeight: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    filters:
+    - int, enigma•scrapper•output, 1
+    - int, enigma•scrapper•outputSlot, 0
+    - string, enigma•scrapper•merchant, <string_enigma•scrapper•merchant>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    - string, enigma•scrapper•boot, <enigmaWorldId>
+  data: int, enigma•scrapper•outputObserved, 1
+  injectData: true
+  poke:
+  - target: <string_enigma•scrapper•merchant>
+    parameter: m57•scrapperRetire <string_enigma•scrapper•lastInput> <string_enigma•scrapper•boot> <zdo>
+    delay: 1.0e-06
+  objectsLimit: 1;1
+- prefab: LocationProxy
+  type: poke, m57•scrapperOutputProbe
+  condition: <int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•outputObserved> = 0 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>"
+    AND <int_isDvergrIronworker=0> = 1
+  objects:
+  - prefab: CargoCrate
+    maxDistance: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    maxHeight: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    filters:
+    - int, enigma•scrapper•output, 1
+    - int, enigma•scrapper•outputSlot, 0
+    - string, enigma•scrapper•merchant, <string_enigma•scrapper•merchant>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    - string, enigma•scrapper•boot, <enigmaWorldId>
+  data: int, enigma•scrapper•outputObserved, 1
+  injectData: true
+  poke:
+  - target: <string_enigma•scrapper•merchant>
+    parameter: m57•scrapperRetire <string_enigma•scrapper•lastInput> <string_enigma•scrapper•boot> <zdo>
+    delay: 1.0e-06
+  objectsLimit: 1;1
+- prefab: LocationProxy
+  type: poke, m57•scrapperOutputProbe
+  condition: <int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•outputObserved> = 0 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>"
+    AND <int_isDvergrHideworker=0> = 1
+  objects:
+  - prefab: CargoCrate
+    maxDistance: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    maxHeight: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    filters:
+    - int, enigma•scrapper•output, 1
+    - int, enigma•scrapper•outputSlot, 0
+    - string, enigma•scrapper•merchant, <string_enigma•scrapper•merchant>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    - string, enigma•scrapper•boot, <enigmaWorldId>
+  data: int, enigma•scrapper•outputObserved, 1
+  injectData: true
+  poke:
+  - target: <string_enigma•scrapper•merchant>
+    parameter: m57•scrapperRetire <string_enigma•scrapper•lastInput> <string_enigma•scrapper•boot> <zdo>
+    delay: 1.0e-06
+  objectsLimit: 1;1
+- prefab: LocationProxy
+  type: poke, m57•scrapperOutputProbe
+  condition: <int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•outputObserved> = 0 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>"
+    AND <int_isDvergrSailor=0> = 1
+  objects:
+  - prefab: QueenDrop
+    maxDistance: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    maxHeight: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    filters:
+    - int, enigma•scrapper•output, 1
+    - int, enigma•scrapper•outputSlot, 0
+    - string, enigma•scrapper•merchant, <string_enigma•scrapper•merchant>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    - string, enigma•scrapper•boot, <enigmaWorldId>
+  data: int, enigma•scrapper•outputObserved, 1
+  injectData: true
+  poke:
+  - target: <string_enigma•scrapper•merchant>
+    parameter: m57•scrapperRetire <string_enigma•scrapper•lastInput> <string_enigma•scrapper•boot> <zdo>
+    delay: 1.0e-06
+  objectsLimit: 1;1
+- prefab: LocationProxy
+  type: poke, m57•scrapperOutputProbe
+  condition: <int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•outputObserved> = 0 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>"
+    AND <int_isDvergrClimber=0> = 1
+  objects:
+  - prefab: DragonTear
+    maxDistance: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    maxHeight: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    filters:
+    - int, enigma•scrapper•output, 1
+    - int, enigma•scrapper•outputSlot, 0
+    - string, enigma•scrapper•merchant, <string_enigma•scrapper•merchant>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    - string, enigma•scrapper•boot, <enigmaWorldId>
+  - prefab: DragonTear
+    maxDistance: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    maxHeight: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    filters:
+    - int, enigma•scrapper•output, 1
+    - int, enigma•scrapper•outputSlot, 1
+    - string, enigma•scrapper•merchant, <string_enigma•scrapper•merchant>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    - string, enigma•scrapper•boot, <enigmaWorldId>
+  data: int, enigma•scrapper•outputObserved, 1
+  injectData: true
+  poke:
+  - target: <string_enigma•scrapper•merchant>
+    parameter: m57•scrapperRetire <string_enigma•scrapper•lastInput> <string_enigma•scrapper•boot> <zdo>
+    delay: 1.0e-06
+- prefab: LocationProxy
+  type: poke, m57•scrapperOutputProbe
+  condition: <int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•outputObserved> = 0 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>"
+    AND <int_isDvergrArcheologistSpecialist=0> = 1
+  objects:
+  - prefab: YagluthDrop
+    maxDistance: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    maxHeight: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    filters:
+    - int, enigma•scrapper•output, 1
+    - int, enigma•scrapper•outputSlot, 0
+    - string, enigma•scrapper•merchant, <string_enigma•scrapper•merchant>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    - string, enigma•scrapper•boot, <enigmaWorldId>
+  data: int, enigma•scrapper•outputObserved, 1
+  injectData: true
+  poke:
+  - target: <string_enigma•scrapper•merchant>
+    parameter: m57•scrapperRetire <string_enigma•scrapper•lastInput> <string_enigma•scrapper•boot> <zdo>
+    delay: 1.0e-06
+  objectsLimit: 1;1
+- prefab: LocationProxy
+  type: poke, m57•scrapperOutputProbe
+  condition: <int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•outputObserved> = 0 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>"
+    AND <int_isDvergrKeyholderSpecialist=0> = 1
+  objects:
+  - prefab: CryptKey
+    maxDistance: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    maxHeight: <m57•scrapperProbe2712Reach<eq_<par_2>_local2712>>
+    filters:
+    - int, enigma•scrapper•output, 1
+    - int, enigma•scrapper•outputSlot, 0
+    - string, enigma•scrapper•merchant, <string_enigma•scrapper•merchant>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    - string, enigma•scrapper•boot, <enigmaWorldId>
+  data: int, enigma•scrapper•outputObserved, 1
+  injectData: true
+  poke:
+  - target: <string_enigma•scrapper•merchant>
+    parameter: m57•scrapperRetire <string_enigma•scrapper•lastInput> <string_enigma•scrapper•boot> <zdo>
+    delay: 1.0e-06
+  objectsLimit: 1;1
+- prefab: LocationProxy
+  type: poke, m57•scrapperOutputProbe
+  fallback: true
+  condition: '''<par_2>'' != ''local2712'' AND (<int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•outputObserved> = 0 AND <par1> < 30 AND "boot•<string_enigma•scrapper•boot>"
+    = "boot•<globalkey_enigma•world•id=unbound>")'
+  poke:
+  - self: true
+    parameter: m57•scrapperOutputProbe <add_<par1>_1>
+    delay: 0.5
+- prefab: LocationProxy
+  type: poke, m57•scrapperOutputProbe 0 local2712
+  fallback: true
+  condition: <int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•outputObserved> = 0 AND <par1> < 30 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>"
+  poke:
+  - self: true
+    parameter: m57•scrapperOutputProbe 0
+    delay: 0.001
+
+- prefab: LocationProxy
+  type: poke, m57•scrapperOutputProbe
+  condition: <int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•outputObserved> = 0 AND <par1> = 30 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>"
+  poke:
+  - self: true
+    pars: e6•scrapper•held, <string_e6•scrapper•token>
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, m57•scrapperRetire
+  filter: isDvergrScrapper
+  condition: <int_enigma•scrapper•paid> = 1 AND <int_wantsBlackMetalScraps> = 0 AND "input•<par1>" = "input•<string_enigma•scrapper•lastInput>" AND "boot•<par2>" = "boot•<globalkey_enigma•world•id=unbound>"
+    AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>"
+  remove: true
+  triggerRules: false
+  poke:
+  - target: <par3>
+    parameter: m57•scrapperRetirementAccepted <par1> <par2>
+    delay: 0
+  spawn:
+  - prefab: vfx_Place_chest
+    pos: 0,0,1
+    data: enigma•trade64•smallVanish
+    triggerRules: false
+  removeDelay: 0.2
+  objects:
+  - prefab: LocationProxy
+    maxDistance: 1
+    maxHeight: 1
+    filters:
+    - int, enigma•scrapper•witness, 1
+    - int, enigma•scrapper•outputObserved, 1
+    - string, enigma•scrapper•merchant, <zdo>
+    - string, enigma•scrapper•lastInput, <par1>
+    - string, e6•scrapper•token, <string_e6•scrapper•token>
+  objectsLimit: 1;1
+- prefab: LocationProxy
+  type: poke, m57•scrapperWitnessEnd
+  triggerRules: false
+  condition: "(<int_enigma•scrapper•witness> = 1) AND (<int_enigma•scrapper•outputObserved> = 1) AND (\"boot•<string_enigma•scrapper•boot>\" = \"boot•<globalkey_enigma•world•id=unbound>\") AND (<int_enigma•scrapper•retirementAccepted> = 1) AND ((('terminal•<load_e6•scrapper•terminal•<string_e6•scrapper•token>>' = 'terminal•' OR 'terminal•<load_e6•scrapper•terminal•<string_e6•scrapper•token>>' = 'terminal•held')) OR ((<par1> < 30)) OR ((<par1> = 30)))"
+  poke:
+  - prefab: NpcTalk
+    maxDistance: 30000
+    maxHeight: 30000
+    filters:
+    - isDvergrScrapper
+    - string, e6•scrapper•merchant, <string_enigma•scrapper•merchant>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    - string, enigma•scrapper•boot, <enigmaWorldId>
+    parameter: m57•scrapperCensusCandidate1774
+    limit: 2
+  - self: true
+    pars: m57•scrapperMerchantSeen1774, <par1>, <pokecount_1=0>
+
+- prefab: LocationProxy
+  type: poke, m57•scrapperMerchantSeen1774 * *
+  condition: <int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•outputObserved> = 1 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>"
+    AND <int_enigma•scrapper•retirementAccepted> = 1 AND ('terminal•<load_e6•scrapper•terminal•<string_e6•scrapper•token>>' = 'terminal•' OR 'terminal•<load_e6•scrapper•terminal•<string_e6•scrapper•token>>'
+    = 'terminal•held') AND <par2> = 0
+  remove: true
+  triggerRules: false
+  exec: <save_e6•scrapper•terminal•<string_e6•scrapper•token>_complete>
+  poke:
+  - target: <load_<string_e6•scrapper•cid>enigma•online•actor=0:0>
+    pars: e6•scrapper•complete, <string_e6•scrapper•token>, <enigmaWorldId>, <string_e6•scrapper•cid>, <x>, <z>, <y>
+
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, m57•scrapperPresentPartial
+  filter: isDvergrScrapper
+  condition: <int_wantsBlackMetalScraps> > 0 AND <int_enigma•scrapper•pending> = 0 AND <int_enigma•scrapper•paid> = 0 AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>"
+  poke:
+  - self: true
+    parameter: updateDvergrScrapperPoke
+- prefab: LocationProxy
+  type: poke, m57•scrapperRetirementAccepted
+  condition: <int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•outputObserved> = 1 AND "input•<par1>" = "input•<string_enigma•scrapper•lastInput>" AND "boot•<par2>"
+    = "boot•<globalkey_enigma•world•id=unbound>" AND "boot•<string_enigma•scrapper•boot>" = "boot•<globalkey_enigma•world•id=unbound>"
+  data: int, enigma•scrapper•retirementAccepted, 1
+  injectData: true
+  poke:
+  - self: true
+    parameter: m57•scrapperWitnessEnd 0
+    delay: 0.1
+  objects:
+  - prefab: NpcTalk
+    maxDistance: 1
+    maxHeight: 1
+    filters:
+    - isDvergrScrapper
+    - int, enigma•scrapper•paid, 1
+    - string, e6•scrapper•merchant, <string_enigma•scrapper•merchant>
+    - string, enigma•scrapper•lastInput, <par1>
+    - string, e6•scrapper•token, <string_e6•scrapper•token>
+  objectsLimit: 1;1
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, m57•scrapperInputSeen1774 * * * *
+  filter: isDvergrScrapper
+  condition: <int_enigma•scrapper•pending> = 1 AND <par3> = 30 AND "input•<par1>" = "input•<string_enigma•scrapper•lastInput>" AND "boot•<string_enigma•scrapper•boot>" =
+    "boot•<globalkey_enigma•world•id=unbound>" AND <par4> > 0
+  poke:
+  - self: true
+    pars: e6•scrapper•held, <string_e6•scrapper•token>
+
+- prefab: LocationProxy
+  type: poke, m57•scrapperMerchantSeen1774 * *
+  condition: <int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•retirementAccepted> = 1 AND <int_enigma•scrapper•outputObserved> = 1 AND <par1> < 30 AND "boot•<string_enigma•scrapper•boot>"
+    = "boot•<globalkey_enigma•world•id=unbound>" AND <par2> > 0
+  poke:
+  - self: true
+    parameter: m57•scrapperWitnessEnd <add_<par1>_1>
+    delay: 0.5
+
+- prefab: LocationProxy
+  type: poke, m57•scrapperMerchantSeen1774 * *
+  condition: <int_enigma•scrapper•witness> = 1 AND <int_enigma•scrapper•retirementAccepted> = 1 AND <int_enigma•scrapper•outputObserved> = 1 AND <par1> = 30 AND "boot•<string_enigma•scrapper•boot>"
+    = "boot•<globalkey_enigma•world•id=unbound>" AND <par2> > 0
+  poke:
+  - self: true
+    pars: e6•scrapper•held, <string_e6•scrapper•token>
+
+- prefab: Player
+  type: poke, e6•scrapper•ownerReady
+  condition: '''<zdo>'' = ''<par5>'' AND ''identity•<cid>'' = ''identity•<par6>'' AND ''identity•<long_playerID>'' = ''identity•<par6>'' AND ''identity•<pid>'' = ''identity•<par7>'' AND ''identity•<owner>'' = ''identity•<par8>'' AND ''world•<par2>'' = ''world•<globalkey_enigma•world•id=unbound>'''
+  objects:
+  - prefab: NpcTalk
+    maxDistance: 10
+    maxHeight: 6
+    filters:
+    - isDvergrScrapper
+    - int, enigma•scrapper•pending, 1
+    - int, enigma•scrapper•acceptedAmount, <par9>
+    - string, e6•scrapper•merchant, <par1>
+    - string, e6•scrapper•token, <par3>
+    - string, e6•scrapper•cid, <par6>
+    - string, enigma•scrapper•boot, <par2>
+  - prefab: CopperOre, CopperScrap, TinOre, BronzeScrap, IronScrap, SilverOre, BlackMetalScrap, FlametalOreNew
+    maxDistance: 10
+    maxHeight: 6
+    filters:
+    - int, enigma•itemOperation•accepted, 1
+    - string, enigma•itemOperation•id, <par3>
+    - string, enigma•itemOperation•owner, <par6>
+    - string, enigma•itemOperation•kind, Scrapper
+    - string, enigma•scrapper•inputId, <par_10>
+    - int, stack, <par9>
+    - bytes, itemData, <par4>
+  poke:
+  - target: <par_10>
+    pars: e6•scrapper•consume, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>, <par9>, <par_10>
+- prefab: CopperOre, CopperScrap, TinOre, BronzeScrap, IronScrap, SilverOre, BlackMetalScrap, FlametalOreNew
+  type: poke, e6•scrapper•consume
+  condition: "<int_enigma•itemOperation•accepted> = 1 AND (( '<prefab>' = '<string_e6•scrapper•inputPrefab=BlackMetalScrap>' AND '<zdo>' = '<par_10>' AND <int_enigma•scrapper•pending> = 1 AND 'world•<string_e6•scrapper•world>' = 'world•<par2>' AND 'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_e6•scrapper•token>' = '<par3>' AND '<load_enigma•scrapper•input•<zdo>>' = '<par1>' AND <int_stack> = <par9> AND <int_pickedUp> = 1 AND <addlong_0_<load_enigma•scrapper•consume•<par2>•<zdo>>> = 0 ))"
+  filters:
+  - enigma•itemService•snapshotMatches
+  - int, enigma•itemOperation•accepted, 1
+  - string, enigma•itemOperation•id, <par3>
+  - string, enigma•itemOperation•kind, Scrapper
+  - string, enigma•itemOperation•owner, <par6>
+  - bytes, itemData, <par4>
+  objects:
+  - prefab: NpcTalk
+    bannedFilter: int, e21•reset•condemned, 1
+    maxDistance: 10
+    maxHeight: 6
+    filters:
+    - isDvergrScrapper
+    - int, enigma•scrapper•pending, 1
+    - int, enigma•scrapper•acceptedAmount, <par9>
+    - string, e6•scrapper•merchant, <par1>
+    - string, e6•scrapper•token, <par3>
+    - string, enigma•scrapper•lastInput, <zdo>
+    - string, e6•scrapper•cid, <par6>
+    - string, enigma•scrapper•boot, <par2>
+  exec: <save_enigma•scrapper•consume•<par2>•<zdo>_1>
+  remove: true
+  triggerRules: false
+  poke:
+  - target: <par1>
+    pars: m57•scrapperCommitProbe, <zdo>, <par2>, 0
+    delay: 0.1
+  objectsLimit: 1;1
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, e6•scrapper•intakeTimeout
+  filter: isDvergrScrapper
+  condition: <int_enigma•scrapper•pending> = 1 AND '<string_e6•scrapper•token>' = '<par1>' AND 'world•<string_enigma•scrapper•boot>' = 'world•<globalkey_enigma•world•id=unbound>' AND <addlong_0_<load_enigma•scrapper•consume•<globalkey_enigma•world•id=unbound>•<string_enigma•scrapper•lastInput>>> = 0
+  objects:
+  - prefab: <string_e6•scrapper•inputPrefab=BlackMetalScrap>
+    maxDistance: 10
+    maxHeight: 6
+    filters:
+    - string, e6•scrapper•token, <par1>
+    - bytes, itemData, <byte_e6•scrapper•snapshot>
+  exec: <clear_enigma•scrapper•input•<string_enigma•scrapper•lastInput>>
+  data: int, enigma•scrapper•pending, 0
+  injectData: true
+  poke:
+  - target: <string_enigma•scrapper•lastInput>
+    pars: e6•scrapper•release, <par1>
+  - target: <load_<string_e6•scrapper•cid>enigma•online•actor=0:0>
+    pars: e6•scrapper•unissued, <par1>, <enigmaWorldId>, <string_e6•scrapper•cid>
+  objectsLimit: 1;1
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, e6•scrapper•intakeTimeout
+  filter: isDvergrScrapper
+  condition: <int_enigma•scrapper•pending> = 1 AND '<string_e6•scrapper•token>' = '<par1>' AND <addlong_0_<load_enigma•scrapper•consume•<globalkey_enigma•world•id=unbound>•<string_enigma•scrapper•lastInput>>> = 1
+  poke:
+  - self: true
+    pars: e6•scrapper•held, <par1>
+- prefab: CopperOre, CopperScrap, TinOre, BronzeScrap, IronScrap, SilverOre, BlackMetalScrap, FlametalOreNew
+  type: poke, e6•scrapper•release
+  condition: ( '<prefab>' = '<string_e6•scrapper•inputPrefab=BlackMetalScrap>' AND <int_enigma•scrapper•pending> = 1 AND '<string_e6•scrapper•token>' = '<par1>' AND <addlong_0_<load_enigma•scrapper•consume•<globalkey_enigma•world•id=unbound>•<zdo>>> = 0 )
+  filters:
+  - enigma•itemService•snapshotMatches
+  - int, enigma•itemOperation•accepted, 1
+  - string, enigma•itemOperation•kind, Scrapper
+  - string, enigma•itemOperation•id, <par1>
+  - string, enigma•itemOperation•owner, <string_e6•scrapper•cid>
+  data: e6•scrapper•released
+  injectData: true
+  owner: '0'
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, e6•scrapper•outputTimeout
+  condition: <int_enigma•scrapper•paid> = 1 AND <int_e6•scrapper•outputIssued> = 1 AND '<string_e6•scrapper•token>' = '<par1>'
+  poke:
+  - self: true
+    pars: e6•scrapper•held, <par1>
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, e6•scrapper•held
+  condition: '''<string_e6•scrapper•token>'' = ''<par1>'' AND ''world•<string_enigma•scrapper•boot>'' = ''world•<globalkey_enigma•world•id=unbound>'''
+  bannedKeys: e6•scrapper•terminal•<par1>
+  exec: <save_e6•scrapper•terminal•<par1>_held>
+  poke:
+  - target: <load_<string_e6•scrapper•cid>enigma•online•actor=0:0>
+    pars: e6•scrapper•heldNotice, <par1>, <enigmaWorldId>, <string_e6•scrapper•cid>
+- prefab: LocationProxy
+  type: poke, e6•scrapper•held
+  condition: '''<string_e6•scrapper•token>'' = ''<par1>'' AND ''world•<string_enigma•scrapper•boot>'' = ''world•<globalkey_enigma•world•id=unbound>'''
+  bannedKeys: e6•scrapper•terminal•<par1>
+  exec: <save_e6•scrapper•terminal•<par1>_held>
+  poke:
+  - target: <load_<string_e6•scrapper•cid>enigma•online•actor=0:0>
+    pars: e6•scrapper•heldNotice, <par1>, <enigmaWorldId>, <string_e6•scrapper•cid>
+- prefab: Player
+  type: poke, e6•scrapper•complete
+  condition: >-
+    'identity•<cid>' = 'identity•<par3>' AND 'identity•<long_playerID>' = 'identity•<par3>' AND 'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<load_e6•scrapper•terminal•<par1>>' = 'complete' AND (<owner> != 0 AND '<load_<par3>enigma•online•actor>' = '<zdo>')
+  bannedKeys: enigma•tradeText129•scrapperShown•<par1>
+  exec: <save_enigma•tradeText129•scrapperShown•<par1>_1>
+  poke:
+  - self: true
+    pars: enigma•tradeText129•scrapperRetiredSpeak, <par_1>, <par_2>, <par_3>, <par_4>, <par_5>, <par_6>, <add_<time>_5>
+    delay: 0.01
+- prefab: Player
+  type: poke, e6•scrapper•heldNotice
+  condition: >-
+    ('identity•<cid>' = 'identity•<par3>' AND 'identity•<long_playerID>' = 'identity•<par3>' AND 'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>') AND (<owner> != 0 AND '<load_<cid>enigma•online•actor>' = '<zdo>' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<par3>' = 'cid•<cid>' AND 'cid•<cid>' = 'cid•<long_playerID>')
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.DvergrScrappers.ScrapperTradeNeedsRecoveryCheckForYour>
+- prefab: Player
+  type: poke, e6•scrapper•unissued
+  condition: >-
+    ('identity•<cid>' = 'identity•<par3>' AND 'identity•<long_playerID>' = 'identity•<par3>' AND 'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>') AND (<owner> != 0 AND '<load_<cid>enigma•online•actor>' = '<zdo>' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<par3>' = 'cid•<cid>' AND 'cid•<cid>' = 'cid•<long_playerID>')
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.DvergrScrappers.TradeDidNotStartPickUpYour>
+- prefab: Player
+  type: state, resetcloth
+  globalKeys: enigma•scrapper•recoveryUsed
+  condition: "(<realtime> >= <load_enigma•serverCadence2065•<globalkey_enigma•world•id=unbound>•<long_playerID=0>•e6•scrapper•scanAfter=0> AND <realtime> >= <long_ewp_e6•scrapper•scanAfter> AND <realtime> >= <long_e6•scrapper•scanAfter>)"
+  exec: <save_enigma•serverCadence2065•<globalkey_enigma•world•id=unbound>•<long_playerID=0>•e6•scrapper•scanAfter_<addlong_<realtime>_10>>
+  poke:
+  - prefab: NpcTalk
+    maxDistance: 12
+    maxHeight: 8
+    filters:
+    - isDvergrScrapper
+    - string, e6•scrapper•cid, <cid>
+    parameter: e6•scrapper•recover
+  - prefab: LocationProxy
+    maxDistance: 12
+    maxHeight: 8
+    filters:
+    - int, enigma•scrapper•witness, 1
+    - string, e6•scrapper•cid, <cid>
+    parameter: e6•scrapper•recoverWitness
+  - prefab: CopperOre, CopperScrap, TinOre, BronzeScrap, IronScrap, SilverOre, BlackMetalScrap, FlametalOreNew
+    maxDistance: 12
+    maxHeight: 8
+    filters:
+    - string, e6•scrapper•cid, <cid>
+    - int, enigma•itemOperation•accepted, 0
+    - int, enigma•scrapper•pending, 1
+    - long, e9•scrapper•unclaimedAfter, 1;<realtime>
+    parameter: e9•scrapper•recoverUnclaimed
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, e6•scrapper•recover
+  condition: '''world•<string_enigma•scrapper•boot>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND <int_enigma•scrapper•pending> = 1'
+  poke:
+  - self: true
+    pars: m57•scrapperCommitProbe, <string_enigma•scrapper•lastInput>, <enigmaWorldId>, 0
+    delay: 0.02
+  - self: true
+    pars: e6•scrapper•intakeTimeout, <string_e6•scrapper•token>
+    delay: 16
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  type: poke, e6•scrapper•recover
+  condition: '''world•<string_enigma•scrapper•boot>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND <int_enigma•scrapper•pending> = 0 AND <int_enigma•scrapper•consumed> = 1 AND <int_enigma•scrapper•paid> = 0 AND <int_wantsBlackMetalScraps> = 0 AND <int_e6•scrapper•outputIssued> = 0 AND <addlong_0_<load_e6•scrapper•outputIssued•<string_e6•scrapper•token>>> = 0'
+  poke:
+  - self: true
+    parameter: tradeActualizer
+    delay: 0.02
+- prefab: LocationProxy
+  type: poke, e6•scrapper•recoverWitness
+  condition: <int_enigma•scrapper•witness> = 1 AND 'world•<string_enigma•scrapper•boot>' = 'world•<globalkey_enigma•world•id=unbound>'
+  poke:
+  - self: true
+    parameter: m57•scrapperOutputProbe 0
+    delay: 0.02
+  - self: true
+    parameter: m57•scrapperWitnessEnd 0
+    delay: 0.03
+- name: e9•scrapper•preclaim
+  ints:
+  - enigma•scrapper•pending, 1
+  longs:
+  - e9•scrapper•unclaimedAfter, <addlong_<realtime>_2>
+- prefab: CopperOre, CopperScrap, TinOre, BronzeScrap, IronScrap, SilverOre, BlackMetalScrap, FlametalOreNew
+  type: poke, e9•scrapper•releaseUnclaimed
+  condition: ( '<prefab>' = '<string_e6•scrapper•inputPrefab=BlackMetalScrap>' AND (<int_enigma•scrapper•pending> = 1) AND ('<par1>' != '') AND ('<string_e6•scrapper•token>' = '<par1>') AND ('<string_enigma•scrapper•inputId>' = '<zdo>') AND ('world•<string_e6•scrapper•world>' = 'world•<par2>') AND ('world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>') AND ('<par2>' != '') AND ('<par2>' != 'unbound') AND (<long_e9•scrapper•unclaimedAfter> > 0) AND (<realtime> >= <long_e9•scrapper•unclaimedAfter>) AND (<int_enigma•itemOperation•accepted> = 0) AND (<int_enigma•itemOperation•restoredHold68> = 0) AND (<int_enigma•itemOperation•uncertain> = 0) AND (<int_enigma•cart•pickupReserved> = 0) AND ('<load_enigma•scrapper•input•<zdo>>' = '') AND (<addlong_0_<load_enigma•scrapper•consume•<par2>•<zdo>>> = 0) AND (<len_<byte_e6•scrapper•snapshot>> >= 12) )
+  data: int, enigma•scrapper•pending, 0
+  injectData: true
+- prefab: CopperOre, CopperScrap, TinOre, BronzeScrap, IronScrap, SilverOre, BlackMetalScrap, FlametalOreNew
+  type: poke, e9•scrapper•recoverUnclaimed
+  condition: <int_enigma•scrapper•pending> = 1 AND <int_enigma•itemOperation•accepted> = 0 AND <long_e9•scrapper•unclaimedAfter> > 0 AND <realtime> >= <long_e9•scrapper•unclaimedAfter>
+  poke:
+  - self: true
+    pars: e9•scrapper•releaseUnclaimed, <string_e6•scrapper•token>, <string_e6•scrapper•world>
+    delay: 0.01
+- prefab: Player
+  type: poke, enigma•tradeText129•scrapperRetiredSpeak
+  condition: '''identity•<cid>'' = ''identity•<par3>'' AND ''identity•<long_playerID>'' = ''identity•<par3>'' AND ''world•<par2>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''<load_e6•scrapper•terminal•<par1>>'' = ''complete'' AND <time> <= <par_7>'
+  keys: enigma•tradeText129•scrapperShown•<par1> 1
+
+# Oversized stacks are not reserved or consumed. The existing unclaimed timeout releases the preclaim.
+  poke:
+  - prefab: Player
+    self: true
+    position: <par_4>,<par_5>,<add_1.2_<par_6>>
+    maxDistance: 30
+    maxHeight: 30
+    pars: 'enigma•dvergrResponse83•deliver, <par_4>, <par_5>, <add_1.2_<par_6>>, nearby, <enigmaText.DvergrScrappers.TradeCompleteCollectYourRewardHere>'
+- prefab: NpcTalk
+  type: poke, scrapTaker
+  filter: isDvergrScrapper
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, e21•reset•condemned, 1
+  - int, CoinTrader, 1
+  condition: ( '<load_e7•wander•paid•<par3>•<par2>>' = '' AND '<load_e8•wander•debitStarted•<par3>•<par2>>' = '' AND <par1> > <int_wantsBlackMetalScraps> AND <int_wantsBlackMetalScraps> > 0 AND <int_enigma•scrapper•pending> = 0 AND <int_enigma•scrapper•paid> = 0 AND '<par3>' = '<globalkey_enigma•world•id=unbound>' AND '<par9>' != '' AND '<par6>' != '' AND '<par6>' != '0' AND '<par8>' != '' AND '<par8>' != '0' AND 'peer•<left_<par2>_<search_:_<par2>>>' = 'peer•<par8>' )
+  objects:
+  - prefab: <par_11>
+    maxDistance: 6
+    maxHeight: 5
+    filters:
+    - string, enigma•scrapper•inputId, <par2>
+    - string, e6•scrapper•token, <par9>
+    - string, e6•scrapper•cid, <par6>
+    - int, stack, <par1>
+  poke:
+  - target: <par5>
+    pars: e117•scrapper•oversizePayer, <par5>, <par6>, <par7>, <par8>, <par3>, <x>, <z>, <add_<y>_0.7>
+    delay: "0.6"
+
+# The trade feedback belongs to the original live payer, not the NPC owner.
+- prefab: Player
+  type: poke, e117•scrapper•oversizePayer
+  condition: >-
+    'body•<zdo>' = 'body•<par1>' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'
+    AND 'cid•<cid>' = 'cid•<par2>' AND '<pid>' != '' AND 'peer•<pid>' = 'peer•<par3>' AND <owner> != 0
+    AND 'owner•<owner>' = 'owner•<par4>' AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'))
+    AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0
+    AND '<par5>' != '' AND '<par5>' != 'unbound' AND 'world•<par5>' = 'world•<globalkey_enigma•world•id=unbound>'
+  poke:
+  - self: true
+    pars: 'enigma•dvergrResponse83•deliver, <par6>, <par7>, <par8>, private, <enigmaText.DvergrScrappers.StackTooLarge>'
+
+- value: m57•scrapperProbe2712Reachtrue, 10
+- value: m57•scrapperProbe2712Reachfalse, 30000

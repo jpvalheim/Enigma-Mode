@@ -1,0 +1,121 @@
+
+# 348: optional close-witness miss conversion only. Synchronous public EWP pokes authenticate a living connected Player and commit state 1→2 before the one extra draw; duplicate/multiple witnesses cannot reroll. No helper, timer, global key or per-item observer. Presence is not damage contribution. Original wide participation, idol/unique routes, paid outputs, shared custody and victory rights are unchanged.
+- prefab: MonsterAI
+  type: poke, loot348•starMiss
+  condition: <loot348Enabled> = 1 AND <int_enigma•loot348•starState> = 0 AND (<par1> = 1 OR <par1> = 2) AND 'source•<par2>' = 'source•<zdo>' AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound'
+  poke:
+  - self: true
+    pars: loot348•starArm, <par1>, <par2>, <par3>
+  - prefab: Player
+    maxDistance: <max_1_<min_60_<loot348CloseRadius>>>
+    maxHeight: <max_1_<min_60_<loot348CloseHeight>>>
+    pars: loot348•starWitness, <par2>, <par1>, <par3>
+  - self: <eq_<int_enigma•loot348•starState=0>_1>
+    parameter: loot348•starFinishEmpty
+- prefab: MonsterAI
+  type: poke, loot348•starArm
+  condition: <loot348Enabled> = 1 AND <int_enigma•loot348•starState> = 0 AND (<par1> = 1 OR <par1> = 2) AND 'source•<par2>' = 'source•<zdo>' AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound'
+  data: loot348•starArmed
+  injectData: true
+- name: loot348•starArmed
+  ints:
+  - enigma•loot348•starState, 1
+  - enigma•loot348•starRank, <par1>
+  strings:
+  - enigma•loot348•starSource, <par2>
+  - enigma•loot348•starWorld, <par3>
+- prefab: Player
+  type: poke, loot348•starWitness
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>''
+    = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''world•<par3>'' = ''world•<globalkey_enigma•world•id=unbound>''
+    AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'''
+  poke:
+  - target: <par1>
+    pars: loot348•starAccept, <par2>, <par3>, <par1>, <cid>, <zdo>
+- prefab: MonsterAI
+  type: poke, loot348•starAccept
+  condition: <int_enigma•loot348•starState> = 1 AND <par1> = <int_enigma•loot348•starRank> AND 'source•<par3>' = 'source•<zdo>' AND 'source•<par3>' = 'source•<string_enigma•loot348•starSource>' AND 'world•<par2>' = 'world•<string_enigma•loot348•starWorld>' AND 'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>'
+  objects:
+  - prefab: Player
+    filter: long, playerID, <par4>
+    maxDistance: <max_1_<min_60_<loot348CloseRadius>>>
+    maxHeight: <max_1_<min_60_<loot348CloseHeight>>>
+  objectsLimit: 1;1
+  poke:
+  - self: true
+    parameter: loot348•starConsume
+  - self: true
+    parameter: loot348•starExtra<par1>
+  - target: <par5>
+    pars: enigma•meleeSignals•planHint, <par2>, <zdo>, <par4>, <par5>, <pos>, <prefab>, <int_CoinTrader>, <y>
+- prefab: MonsterAI
+  type: poke, loot348•starConsume
+  condition: <int_enigma•loot348•starState> = 1
+  data: int, enigma•loot348•starState, 2
+  injectData: true
+- prefab: MonsterAI
+  type: poke, loot348•starFinishEmpty
+  condition: <int_enigma•loot348•starState> = 1
+  data: int, enigma•loot348•starState, 3
+  injectData: true
+  poke:
+  - self: <eq_<int_enigma•loot348•starRank=0>_2>
+    pars: loot348•starTerminal, <int_enigma•loot348•starRank>
+- prefab: MonsterAI
+  type: poke, loot348•starExtra1
+  condition: <int_enigma•loot348•starState> = 2 AND <int_enigma•loot348•starRank> = 1 AND 'world•<string_enigma•loot348•starWorld>' = 'world•<globalkey_enigma•world•id=unbound>'
+  data: int, enigma•loot348•starState, 3
+  injectData: true
+  weight: 1
+  poke:
+  - self: true
+    pars: enigma•starLoot•chest•award, 1, close348
+- prefab: MonsterAI
+  type: poke, loot348•starExtra1
+  condition: <int_enigma•loot348•starState> = 2 AND <int_enigma•loot348•starRank> = 1 AND 'world•<string_enigma•loot348•starWorld>' = 'world•<globalkey_enigma•world•id=unbound>'
+  data: int, enigma•loot348•starState, 3
+  injectData: true
+  weight: <max_1_<loot348StarMissWeight1>>
+- prefab: MonsterAI
+  type: poke, loot348•starExtra2
+  condition: <int_enigma•loot348•starState> = 2 AND <int_enigma•loot348•starRank> = 2 AND 'world•<string_enigma•loot348•starWorld>' = 'world•<globalkey_enigma•world•id=unbound>'
+  data: int, enigma•loot348•starState, 3
+  injectData: true
+  weight: 1
+  poke:
+  - self: true
+    pars: enigma•starLoot•chest•award, 2, close348
+- prefab: MonsterAI
+  type: poke, loot348•starExtra2
+  condition: <int_enigma•loot348•starState> = 2 AND <int_enigma•loot348•starRank> = 2 AND 'world•<string_enigma•loot348•starWorld>' = 'world•<globalkey_enigma•world•id=unbound>'
+  data: int, enigma•loot348•starState, 3
+  injectData: true
+  weight: <max_1_<loot348StarMissWeight2>>
+  poke:
+  - self: true
+    pars: loot348•starTerminal, 2
+
+# Audio only on a terminal two-star miss, including when the close bonus is off.
+- prefab: MonsterAI
+  type: poke, loot348•starMiss
+  condition: <loot348Enabled> != 1 AND <int_enigma•loot348•starState> = 0 AND (<par1> = 1 OR <par1> = 2) AND 'source•<par2>'
+    = 'source•<zdo>' AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<globalkey_enigma•world•id=unbound>'
+    != 'world•' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound'
+  data: int, enigma•loot348•starState, 3
+  injectData: true
+  poke:
+  - self: true
+    pars: loot348•starTerminal, <par1>
+- prefab: MonsterAI
+  type: poke, loot348•starLaugh
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: <par1> = 2 AND <float_health=1> <= 0 AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND
+    'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'source•<load_enigma•preview•source•<globalkey_enigma•world•id=unbound>•monster•<zdo>>'
+    = 'source•'
+  chance: 0.12
+  spawn:
+  - prefab: sfx_goblin_idle
+    triggerRules: false
+    removeDelay: 10

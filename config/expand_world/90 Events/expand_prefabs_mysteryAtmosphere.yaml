@@ -1,0 +1,126 @@
+- prefab: LocationProxy
+  type: create
+  filter: hash, location, PlaceofMystery1,PlaceofMystery1:Extras,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery1:ExtrasDeepNorth,PlaceofMystery1:ExtrasMistlands,PlaceofMystery1:ExtrasPlains,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2,PlaceofMystery2:Extras,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery2:ExtrasDeepNorth,PlaceofMystery2:ExtrasMistlands,PlaceofMystery2:ExtrasPlains,PlaceofMystery2:ExtrasSwamp,PlaceofMystery3,PlaceofMystery3:Extras,PlaceofMystery3:ExtrasBlackForest,PlaceofMystery3:ExtrasDeepNorth,PlaceofMystery3:ExtrasMistlands,PlaceofMystery3:ExtrasPlains,PlaceofMystery3:ExtrasSwamp
+  poke:
+  - self: true
+    parameter: mystery129•ensure
+    delay: 2
+- prefab: Player
+  type: state, resetcloth
+  condition: "<ticks> >= <long_ewp_mystery129•scanAfter> AND ('<config_Enigma_mode>' != 'Playing' OR <y> < 4000 OR <y> > 6000) AND <ticks> >= <long_mystery129•scanAfter>"
+  data: enigma•clock4690•mysteryAtmosphere
+  injectData: true
+  poke:
+  - self: true
+    pars: mystery129•scanNear4341
+
+# The cold path scans the shared neighborhood once. A hit keeps the exact old order,
+# including verifying an atmosphere just spawned by the parent check.
+- prefab: Player
+  type: poke, mystery129•scanNear4341
+  objectsLimit: 1;0
+  objects:
+  - prefab: LocationProxy
+    maxDistance: 120
+    maxHeight: 80
+    filters:
+    - hash, location, PlaceofMystery1,PlaceofMystery1:Extras,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery1:ExtrasDeepNorth,PlaceofMystery1:ExtrasMistlands,PlaceofMystery1:ExtrasPlains,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2,PlaceofMystery2:Extras,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery2:ExtrasDeepNorth,PlaceofMystery2:ExtrasMistlands,PlaceofMystery2:ExtrasPlains,PlaceofMystery2:ExtrasSwamp,PlaceofMystery3,PlaceofMystery3:Extras,PlaceofMystery3:ExtrasBlackForest,PlaceofMystery3:ExtrasDeepNorth,PlaceofMystery3:ExtrasMistlands,PlaceofMystery3:ExtrasPlains,PlaceofMystery3:ExtrasSwamp
+  - prefab: eventzone_fader
+    maxDistance: 120
+    maxHeight: 80
+    filters:
+    - int, mystery129•owned, 1
+  poke:
+  - prefab: LocationProxy
+    filter: hash, location, PlaceofMystery1,PlaceofMystery1:Extras,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery1:ExtrasDeepNorth,PlaceofMystery1:ExtrasMistlands,PlaceofMystery1:ExtrasPlains,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2,PlaceofMystery2:Extras,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery2:ExtrasDeepNorth,PlaceofMystery2:ExtrasMistlands,PlaceofMystery2:ExtrasPlains,PlaceofMystery2:ExtrasSwamp,PlaceofMystery3,PlaceofMystery3:Extras,PlaceofMystery3:ExtrasBlackForest,PlaceofMystery3:ExtrasDeepNorth,PlaceofMystery3:ExtrasMistlands,PlaceofMystery3:ExtrasPlains,PlaceofMystery3:ExtrasSwamp
+    maxDistance: 120
+    maxHeight: 80
+    limit: 8
+    parameter: mystery129•ensure
+  - prefab: eventzone_fader
+    filter: int, mystery129•owned, 1
+    maxDistance: 120
+    maxHeight: 80
+    limit: 16
+    pars: mystery129•verify, <ticks>
+- prefab: LocationProxy
+  type: poke, mystery129•ensure
+  filter: hash, location, PlaceofMystery1,PlaceofMystery1:Extras,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery1:ExtrasDeepNorth,PlaceofMystery1:ExtrasMistlands,PlaceofMystery1:ExtrasPlains,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2,PlaceofMystery2:Extras,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery2:ExtrasDeepNorth,PlaceofMystery2:ExtrasMistlands,PlaceofMystery2:ExtrasPlains,PlaceofMystery2:ExtrasSwamp,PlaceofMystery3,PlaceofMystery3:Extras,PlaceofMystery3:ExtrasBlackForest,PlaceofMystery3:ExtrasDeepNorth,PlaceofMystery3:ExtrasMistlands,PlaceofMystery3:ExtrasPlains,PlaceofMystery3:ExtrasSwamp
+  condition: <ticks> >= <long_mystery129•spawnAfter>
+  data: long, mystery129•spawnAfter, <addlong_<ticks>_50000000>
+  injectData: true
+  bannedObjects:
+  - prefab: eventzone_fader
+    maxDistance: 2
+    maxHeight: 2
+    filters:
+    - int, mystery129•owned, 1
+    - mystery129•attachedToSource
+  spawn:
+  - prefab: eventzone_fader
+    attach: <zdo>
+    data: enigma219•attach•mystery129•zone
+    triggerRules: false
+- name: mystery129•zone
+  persistent: true
+  bools:
+  - TimedDestruction.m_triggerOnAwake, false
+  ints:
+  - mystery129•owned, 1
+  strings:
+  - mystery129•originalSite, <zdo>
+  vecs:
+  - relPos, 0,0,0
+- name: mystery129•attachedToSource
+  connection: SyncTransform, <zdo>
+- prefab: LocationProxy
+  type: destroy
+  filter: hash, location, PlaceofMystery1,PlaceofMystery1:Extras,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery1:ExtrasDeepNorth,PlaceofMystery1:ExtrasMistlands,PlaceofMystery1:ExtrasPlains,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2,PlaceofMystery2:Extras,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery2:ExtrasDeepNorth,PlaceofMystery2:ExtrasMistlands,PlaceofMystery2:ExtrasPlains,PlaceofMystery2:ExtrasSwamp,PlaceofMystery3,PlaceofMystery3:Extras,PlaceofMystery3:ExtrasBlackForest,PlaceofMystery3:ExtrasDeepNorth,PlaceofMystery3:ExtrasMistlands,PlaceofMystery3:ExtrasPlains,PlaceofMystery3:ExtrasSwamp
+  poke:
+  - connected: true
+    parameter: mystery129•remove
+- prefab: eventzone_fader
+  type: poke, mystery129•remove
+  filter: int, mystery129•owned, 1
+  remove: true
+  triggerRules: false
+- prefab: eventzone_fader
+  type: poke, mystery129•verify
+  filter: int, mystery129•owned, 1
+  condition: <ticks> >= <long_mystery129•verifyAfter>
+  data: mystery129•probe
+  injectData: true
+  poke:
+  - target: <connected>
+    pars: mystery129•verifySite, <zdo>, <par1>
+    delay: 0.01
+  - self: true
+    pars: mystery129•verdict, <par1>
+    delay: 2
+- name: mystery129•probe
+  longs:
+  - mystery129•verifyAfter, <addlong_<ticks>_100000000>
+  strings:
+  - mystery129•probe, <par1>
+- prefab: LocationProxy
+  type: poke, mystery129•verifySite
+  filter: hash, location, PlaceofMystery1,PlaceofMystery1:Extras,PlaceofMystery1:ExtrasBlackForest,PlaceofMystery1:ExtrasDeepNorth,PlaceofMystery1:ExtrasMistlands,PlaceofMystery1:ExtrasPlains,PlaceofMystery1:ExtrasSwamp,PlaceofMystery2,PlaceofMystery2:Extras,PlaceofMystery2:ExtrasBlackForest,PlaceofMystery2:ExtrasDeepNorth,PlaceofMystery2:ExtrasMistlands,PlaceofMystery2:ExtrasPlains,PlaceofMystery2:ExtrasSwamp,PlaceofMystery3,PlaceofMystery3:Extras,PlaceofMystery3:ExtrasBlackForest,PlaceofMystery3:ExtrasDeepNorth,PlaceofMystery3:ExtrasMistlands,PlaceofMystery3:ExtrasPlains,PlaceofMystery3:ExtrasSwamp
+  poke:
+  - target: <par1>
+    pars: mystery129•ack, <zdo>, <par2>
+- prefab: eventzone_fader
+  type: poke, mystery129•ack
+  filter: int, mystery129•owned, 1
+  condition: '''parent•<connected>'' = ''parent•<par1>'' AND ''probe•<string_mystery129•probe>'' = ''probe•<par2>'''
+  data: string, mystery129•ack, <par2>
+  injectData: true
+- prefab: eventzone_fader
+  type: poke, mystery129•verdict
+  filter: int, mystery129•owned, 1
+  condition: '''probe•<string_mystery129•probe>'' = ''probe•<par1>'' AND ''probe•<string_mystery129•ack>'' != ''probe•<par1>'''
+  remove: true
+  triggerRules: false
+
+- name: enigma•clock4690•mysteryAtmosphere
+  longs:
+  - ewp_mystery129•scanAfter, <addlong_<ticks>_100000000>

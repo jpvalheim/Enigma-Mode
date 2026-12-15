@@ -1,0 +1,59 @@
+# Authored for Jack's Enigma with OpenAI. Fresh Eye decorations only.
+# Shared roll keeps uniform scale; no polling or existing-world reconstruction.
+- prefab: Morkhalla_Eye1,Morkhalla_Eye2,Morkhalla_Eye3,Morkhalla_Eye4,Morkhalla_Eye5_gemstone,Morkhalla_Eye6_gemstone,Morkhalla_Eye7_gemstone
+  type: create
+  condition: <y> >= 4000
+  chance: 0.1
+  poke:
+  - self: true
+    pars: enigma•mork49•eyeIce, <randf_1_1.2>
+- prefab: Morkhalla_Eye1,Morkhalla_Eye2,Morkhalla_Eye3,Morkhalla_Eye4,Morkhalla_Eye5_gemstone,Morkhalla_Eye6_gemstone,Morkhalla_Eye7_gemstone
+  type: poke, enigma•mork49•eyeIce
+  condition: <y> >= 4000
+  spawn:
+  - prefab: ice_rock1
+    data: enigma•mork49•eyeIce
+    triggerRules: false
+  poke:
+  - prefab: Morkhalla_firepit
+    maxDistance: 10
+    maxHeight: 10
+    pars: enigma•mork49•clearFirepit, <pos>
+    filter: long, creator, 0
+- name: enigma•mork49•eyeIce
+  persistent: true
+  rotation: <randi_0_360>,0,0
+  ints:
+  - enigma•mork49•eyeIce, 1
+  bools:
+  - ZSyncTransform.m_syncScale, true
+  vecs:
+  - scale, <par1>,<par1>,<par1>
+# Catch firepits generated after the Eye as well as those already present.
+- prefab: Morkhalla_firepit
+  type: create
+  condition: <y> >= 4000
+  poke:
+  - prefab: ice_rock1
+    filter: int, enigma•mork49•eyeIce, 1
+    maxDistance: 10
+    maxHeight: 10
+    delay: 0.1
+    pars: enigma•mork49•checkFirepit, <pos>
+  filter: long, creator, 0
+- prefab: ice_rock1
+  type: poke, enigma•mork49•checkFirepit
+  filter: int, enigma•mork49•eyeIce, 1
+  condition: <distance_<pos>_<par1>> <= 10
+  poke:
+  - prefab: Morkhalla_firepit
+    maxDistance: 10
+    maxHeight: 10
+    pars: enigma•mork49•clearFirepit, <pos>
+    filter: long, creator, 0
+- prefab: Morkhalla_firepit
+  type: poke, enigma•mork49•clearFirepit
+  condition: <y> >= 4000 AND <distance_<pos>_<par1>> <= 10
+  remove: true
+  triggerRules: false
+  filter: long, creator, 0

@@ -1,0 +1,151 @@
+- prefab: Player
+  types:
+  - state, *
+  - poke, enigma•flight•resumeEvidence214
+  filter: int, DebugFly, 1
+  bannedFilter: hasPointyHat
+  condition: <int_ewp_enigma•flight•private214> = 1 AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND (<realtime> >= <long_ewp_enigma•flight•nextEvidence>))
+  data: enigmaFlightCursed
+  injectData: true
+  exec: <save++_<cid>▬<pname>▬cheated> <save++_<pid>▬cheated> <save_<cid>▬playerid_<pid>> <save_<cid>▬flyingcheat_true>
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.KickerFlying.TheWorldSawYouFlyItDislikes></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+  clientRpc: []
+  poke:
+  - self: true
+    parameter: immuneFlightEvidence 25
+    delay: 0.1
+- prefab: Player
+  types:
+  - state, action *
+  - poke, enigma•flight•resumePrank214
+  condition: <int_ewp_enigma•flight•private214> = 1 AND (<realtime> < <long_ewp_enigma•flight•cursedUntil> AND <realtime> >= <long_ewp_enigma•flight•nextPrank>)
+  data: enigmaFlightPrankLock
+  injectData: true
+  # Four finite generated-terrain candidates; rejected candidates never teleport the Player.
+  spawn:
+  - prefab: FireFlies
+    data: enigma•flight319•probe
+    pos: <randi_-24_24>,<randi_-24_24>,0
+    snap: true
+    delay: 0.01
+    triggerRules: true
+  - prefab: FireFlies
+    data: enigma•flight319•probe
+    pos: <randi_-24_24>,<randi_-24_24>,0
+    snap: true
+    delay: 0.06
+    triggerRules: true
+  - prefab: FireFlies
+    data: enigma•flight319•probe
+    pos: <randi_-24_24>,<randi_-24_24>,0
+    snap: true
+    delay: 0.11
+    triggerRules: true
+  - prefab: FireFlies
+    data: enigma•flight319•probe
+    pos: <randi_-24_24>,<randi_-24_24>,0
+    snap: true
+    delay: 0.16
+    triggerRules: true
+  maxY: 3000
+- name: enigmaFlightCursed
+  longs:
+  - ewp_enigma•flight•cursedUntil, <addlong_<realtime>_300>
+  - ewp_enigma•flight•nextEvidence, <addlong_<realtime>_30>
+- name: enigmaFlightPrankLock
+  longs:
+  - ewp_enigma•flight319•generation, <addlong_<long_ewp_enigma•flight319•generation>_1>
+  - ewp_enigma•flight•nextPrank, <addlong_<realtime>_1>
+- prefab: Player
+  type: state, *
+  filter: int, DebugFly, 1
+  bannedFilter: hasPointyHat
+  condition: <int_ewp_enigma•flight•private214> != 1 AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'
+  data: enigma•flight•privateImport214
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•flight•resumeEvidence214
+    delay: 0.1
+- prefab: Player
+  type: state, action *
+  condition: <int_ewp_enigma•flight•private214> != 1 AND <realtime> < <long_enigma•flight•cursedUntil>
+  data: enigma•flight•privateImport214
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•flight•resumePrank214
+    delay: 0.1
+- name: enigma•flight•privateImport214
+  ints:
+  - ewp_enigma•flight•private214, 1
+  longs:
+  - ewp_enigma•flight•cursedUntil, <long_enigma•flight•cursedUntil>
+  - ewp_enigma•flight•nextEvidence, <long_enigma•flight•nextEvidence>
+  - ewp_enigma•flight•nextPrank, <long_enigma•flight•nextPrank>
+
+# Generated height is not an actual collider/navmesh clearance result. Conservatively reject dry-ground
+# candidates near known structures, trees, rocks, boats and terrain-edit records; no valid candidate means no teleport.
+- name: enigma•flight319•probe
+  persistent: false
+  ints:
+  - enigma•flight319•probe, 1
+  - ZNetView.m_persistent, 0
+  longs:
+  # Spawn data is evaluated before same-rule Player injection in the inspected public consumer.
+  - enigma•flight319•generation, <addlong_<long_ewp_enigma•flight319•generation>_1>
+  strings:
+  - enigma•flight319•actor, <zdo>
+  - enigma•flight319•cid, <cid>
+- prefab: FireFlies
+  condition: "<int_enigma•flight319•probe> = 1"
+  type: create
+  minAltitude: 2
+  maxY: 3000
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Piece,TreeBase,TreeLog,MineRock,MineRock5,Destructible,StaticPhysics,Ship
+    maxDistance: 6
+    maxHeight: 12
+  - prefab: _TerrainCompiler,TerrainModifier
+    maxDistance: 100
+    maxHeight: 3000
+  poke:
+  - target: <string_enigma•flight319•actor>
+    pars: enigma•flight319•offer, <long_enigma•flight319•generation>, <string_enigma•flight319•cid>, <x>, <z>, <add_<y>_1>
+- prefab: FireFlies
+  type: create
+  filter: int, enigma•flight319•probe, 1
+  remove: true
+  removeDelay: 1
+  triggerRules: false
+- prefab: Player
+  type: poke, enigma•flight319•offer
+  maxY: 3000
+  condition: "<int_ewp_enigma•flight•private214> = 1 AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<cid>' = 'cid•<par2>' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND 'parent•<connected>' = 'parent•0:0' AND <realtime> < <long_ewp_enigma•flight•cursedUntil> AND <par1> = <long_ewp_enigma•flight319•generation> AND <par1> > <long_ewp_enigma•flight319•admitted> AND <abs_<sub_<x>_<par3>>> <= 36 AND <abs_<sub_<z>_<par4>>> <= 36"
+  data: long, ewp_enigma•flight319•admitted, <par1>
+  injectData: true
+  spawn:
+  # Standard goblin idle/cackle candidate; audible content still needs native confirmation.
+  - prefab: sfx_goblin_idle
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•flight319•dispatch, <par1>, <par2>, <par3>, <par4>, <par5>
+    delay: 0.3
+- prefab: Player
+  type: poke, enigma•flight319•dispatch
+  maxY: 3000
+  condition: "<int_ewp_enigma•flight•private214> = 1 AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<cid>' = 'cid•<par2>' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND 'parent•<connected>' = 'parent•0:0' AND <realtime> < <long_ewp_enigma•flight•cursedUntil> AND <par1> = <long_ewp_enigma•flight319•generation> AND <par1> = <long_ewp_enigma•flight319•admitted> AND <par1> > <long_ewp_enigma•flight319•delivered> AND <abs_<sub_<x>_<par3>>> <= 36 AND <abs_<sub_<z>_<par4>>> <= 36"
+  data: long, ewp_enigma•flight319•delivered, <par1>
+  injectData: true
+  clientRpc:
+  - name: RPC_TeleportPlayer
+    1: vec, <par3>,<par4>,<par5>
+    2: quat, 1
+    3: bool, false

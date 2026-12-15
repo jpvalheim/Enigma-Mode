@@ -1,0 +1,256 @@
+- prefab: Skull1
+  type: poke, townfall•prep1Status
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•state, 60
+  - int, townfall•hibernateCheckArmed, 0
+  data: townfall•hibernation•arm
+  injectData: true
+  poke:
+  - self: true
+    parameter: townfall•autoHibernateCheck
+    delay: 60
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, townfall•prep2Status
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•state, 70
+  - int, townfall•hibernateCheckArmed, 0
+  data: townfall•hibernation•arm
+  injectData: true
+  poke:
+  - self: true
+    parameter: townfall•autoHibernateCheck
+    delay: 60
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, townfall•autoHibernateAdmitted
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•state, 60;70
+  - int, townfall•hibernateCheckArmed, 1
+  objectsLimit: 1
+  objects:
+  - prefab: Player
+    maxDistance: 200
+    maxHeight: 80
+  poke:
+  - self: <ne_<int_townfall•hibernateAbsentMinutes=0>_0>
+    parameter: townfall•prepAbsenceReset4634
+  - self: true
+    parameter: townfall•autoHibernateCheck
+    delay: 60
+  condition: ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')
+- prefab: Skull1
+  type: poke, townfall•prepAbsenceReset4634
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•state, 60;70
+  - int, townfall•hibernateCheckArmed, 1
+  condition: ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0') AND <int_townfall•hibernateAbsentMinutes=0> != 0
+  data: int, townfall•hibernateAbsentMinutes, 0
+  injectData: true
+- prefab: Skull1
+  type: poke, townfall•autoHibernateAdmitted
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•state, 60;70
+  - int, townfall•hibernateCheckArmed, 1
+  - int, townfall•hibernateAbsentMinutes, 0;13
+  data: townfall•hibernation•absentMinute
+  injectData: true
+  poke:
+  - self: true
+    parameter: townfall•autoHibernateCheck
+    delay: 60
+  condition: ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')
+  fallback: true
+- prefab: Skull1
+  type: poke, townfall•autoHibernateAdmitted
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•state, 60;70
+  - int, townfall•hibernateCheckArmed, 1
+  - int, townfall•hibernateAbsentMinutes, 14;2147483647
+  poke:
+  - self: true
+    parameter: townfall•enterHibernate
+  condition: ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')
+  fallback: true
+- prefab: Skull1
+  type: poke, townfall•requestHibernate
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•state, 60;70
+  objectsLimit: 1
+  objects:
+  - prefab: Player
+    maxDistance: 200
+    maxHeight: 80
+  data: townfall•hibernation•present
+  injectData: true
+  poke:
+  - self: true
+    parameter: townfall•autoHibernateCheck
+    delay: 60
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, townfall•requestHibernate
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•state, 60;70
+  poke:
+  - self: true
+    parameter: townfall•enterHibernate
+  condition: ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')
+  fallback: true
+- prefab: Skull1
+  type: poke, townfall•enterHibernate
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•state, 60;70
+  data: townfall•controller•hibernating
+  injectData: true
+  poke:
+  - prefab: MonsterAI,AnimalAI,NpcTalk
+    filters:
+    - int, townfall•systemActor, 1
+    - string, townfall•controllerZdo, <string_townfall•controllerZdo>
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+    bannedFilter: int, townfall•utilityDvergr, 1
+    limit: 220
+    maxDistance: 1000
+    maxHeight: 1000
+    parameter: townfall•hibernateRemove
+  - prefab: FireFlies
+    filters:
+    - int, townfall•spawnProbe, 1
+    - string, townfall•controllerZdo, <string_townfall•controllerZdo>
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+    limit: 64
+    maxDistance: 1000
+    maxHeight: 1000
+    parameter: townfall•hibernateRemove
+  - prefab: FireFlies
+    filters:
+    - int, townfall•rewardProbe, 1
+    - string, townfall•controllerZdo, <string_townfall•controllerZdo>
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+    limit: 64
+    maxDistance: 1000
+    maxHeight: 1000
+    parameter: townfall•hibernateRemove
+  - prefab: FireFlies
+    filters:
+    - int, townfall•channelMarker, 1
+    - string, townfall•controllerZdo, <string_townfall•controllerZdo>
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+    limit: 64
+    maxDistance: 1000
+    maxHeight: 1000
+    parameter: townfall•hibernateRemove
+  - prefab: Player
+    maxDistance: 200
+    maxHeight: 80
+    parameter: townfall•hibernateComplete
+    filters:
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: MonsterAI,AnimalAI,NpcTalk,FireFlies
+  type: poke, townfall•hibernateRemove
+  remove: true
+  removeDelay: 0.2
+  condition: "NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0'))"
+  triggerRules: false
+- prefab: Player
+  type: poke, townfall•hibernateComplete
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.TownfallHibernation.THETOWNSLEEPSBuildingsRemainADefenderReturning>
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, townfall•requestResume
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•state, 140
+  data: townfall•controller•resuming
+  injectData: true
+  poke:
+  - prefab: Player
+    maxDistance: 200
+    maxHeight: 80
+    parameter: townfall•resumeCountdown
+    filters:
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+  - self: true
+    parameter: townfall•resumeVerify
+    delay: 30
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Player
+  type: poke, townfall•resumeCountdown
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.TownfallHibernation.THETOWNISWAKINGPreparationResumesInThirty>
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, townfall•resumeVerify
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•state, 150
+  poke:
+  - self: true
+    parameter: enigma•townfall•commitBeforeRoute•townfall•controller•prep1
+  - self: true
+    parameter: townfall•setWarDeadline
+  - self: true
+    parameter: townfall•prep1Status
+    delay: 0.2
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Skull1
+  type: poke, townfall•autoHibernateCheck
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•state, 60;70
+  - int, townfall•hibernateCheckArmed, 1
+  condition: "(<ticks> >= <long_ewp_townfall•hibernateNextTicks=<long_townfall•hibernateNextTicks=0>>) AND ('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+  data: long, ewp_townfall•hibernateNextTicks, <addlong_<ticks>_600000000>
+  injectData: true
+  poke:
+  - self: true
+    parameter: townfall•autoHibernateAdmitted
+    delay: 0.01

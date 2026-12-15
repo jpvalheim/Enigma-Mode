@@ -1,0 +1,21 @@
+- prefab: Bjorn,Bjorn_sleeping,Unbjorn
+  # Authored hunting reward: 10 / 20 / 40 Honey at 0 / 1 / 2 stars.
+  # Native level is stars + 1; clamped to 1..5 for at most sixteen ten-item stacks.
+  # Four or more stars yield 160 Honey; keep extreme custom levels bounded.
+  # Match existing bear loot: destroy with a player within twenty horizontal metres and twenty vertical metres.
+  # Do not gate on cached health: remote final health can lag the destroy packet.
+  # Marked departures and tame/fixture/arena cleanup do not pay.
+  # Unmarked external/admin deletion near a player can still pay, as with existing loot.
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: "<int_enigma•creatureBirth24•retiring> != 1 AND <int_tamed> != 1 AND <int_enigma•nonKillDeparture> != 1 AND <int_bf132•owned> != 1 AND <int_arena•entity> != 1 AND <int_enigma•bosstest33•owned> != 1"
+  objects:
+  - prefab: Player
+    maxDistance: 20
+    maxHeight: 20
+  spawn:
+  - prefab: Honey
+    data: int, stack, 10
+    repeat: <sub_<pow_2_<sub_<min_5_<max_1_<int_level=1>>>_1>>_1>
+    # Avoid hive-adjacent Honey create bonuses; retain all existing bear drops.
+    triggerRules: false

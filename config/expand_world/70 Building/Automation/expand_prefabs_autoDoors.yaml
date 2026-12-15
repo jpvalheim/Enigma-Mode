@@ -1,0 +1,169 @@
+- prefab: NpcTalk
+  type: change, aggravated true false
+  spawn:
+  - prefab: fx_ShieldCharge_3
+    pos: 0,0,1.5
+  condition: <int_tfAFK•fixture> != 1
+- prefab: wood_door,flametal_gate,iron_grate,ashwood_door,piece_hexagonal_door,darkwood_gate,wood_gate
+  type: change, state true false
+  data: enigma•door•advance
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•door•closeTick <addlong_1_<long_enigma•door•sequence>> natural_change <ticks>
+    delay: 10
+- prefab: wood_door,flametal_gate,iron_grate,ashwood_door,piece_hexagonal_door,darkwood_gate,wood_gate
+  type: poke, enigma•door•closeTick
+  condition: <int_state> != 0 AND <par1> = <long_enigma•door•sequence>
+  data: enigma•door•closed
+  injectData: true
+  fallback: true
+- prefab: wood_door,flametal_gate,iron_grate,ashwood_door,piece_hexagonal_door,darkwood_gate,wood_gate
+  type: poke, enigma•door•closeTick
+  condition: <int_state> != 0 AND <par1> = <long_enigma•door•sequence>
+  data: enigma•door•advance
+  injectData: true
+  objectsLimit: 1
+  objects:
+  - prefab: Cart
+    maxDistance: 2
+    maxHeight: 6
+  - prefab: Player
+    maxDistance: 3
+    maxHeight: 6
+  - prefab: Dverger,DvergerAshlands,DvergerMageFire,DvergerMageIce,DvergerMageSupport,Goblin,DvergerDeepNorth,DvergerMage,GoblinBrute,GoblinShaman,JotunWarrior
+    maxDistance: 1
+    maxHeight: 3
+  poke:
+  - self: true
+    parameter: enigma•door•closeTick <addlong_1_<long_enigma•door•sequence>> natural_blocked <ticks>
+    delay: 10
+  - self: true
+    parameter: enigma•door•reportBlocker <addlong_1_<long_enigma•door•sequence>>
+    delay: 0.3
+- prefab: wood_door,flametal_gate,iron_grate,ashwood_door,piece_hexagonal_door,darkwood_gate,wood_gate
+  type: poke, enigma•door•reportBlocker
+  condition: <int_state> != 0 AND <par1> = <long_enigma•door•sequence>
+  weight: 1
+  objects:
+  - prefab: Cart
+    maxDistance: 2
+    maxHeight: 6
+  poke:
+  - prefab: Cart
+    parameter: getTheDoorBlockingObjectName <zdo> <par1>
+    maxDistance: 2
+    maxHeight: 6
+    limit: 1
+- prefab: wood_door,flametal_gate,iron_grate,ashwood_door,piece_hexagonal_door,darkwood_gate,wood_gate
+  type: poke, enigma•door•reportBlocker
+  condition: <int_state> != 0 AND <par1> = <long_enigma•door•sequence>
+  weight: 1
+  objects:
+  - prefab: Player
+    maxDistance: 3
+    maxHeight: 6
+  poke:
+  - prefab: Player
+    parameter: getTheDoorBlockingObjectName <zdo> <par1>
+    maxDistance: 3
+    maxHeight: 6
+    limit: 1
+- prefab: wood_door,flametal_gate,iron_grate,ashwood_door,piece_hexagonal_door,darkwood_gate,wood_gate
+  type: poke, enigma•door•reportBlocker
+  condition: <int_state> != 0 AND <par1> = <long_enigma•door•sequence>
+  weight: 1
+  objects:
+  - prefab: Dverger,DvergerAshlands,DvergerMageFire,DvergerMageIce,DvergerMageSupport,Goblin,DvergerDeepNorth,DvergerMage,GoblinBrute,GoblinShaman,JotunWarrior
+    maxDistance: 1
+    maxHeight: 3
+  poke:
+  - prefab: Dverger,DvergerAshlands,DvergerMageFire,DvergerMageIce,DvergerMageSupport,Goblin,DvergerDeepNorth,DvergerMage,GoblinBrute,GoblinShaman,JotunWarrior
+    parameter: getTheDoorBlockingObjectName <zdo> <par1>
+    maxDistance: 1
+    maxHeight: 3
+    limit: 1
+- prefab: Dverger,DvergerAshlands,DvergerMageFire,DvergerMageIce,DvergerMageSupport,Goblin,DvergerDeepNorth,DvergerMage,GoblinBrute,GoblinShaman,JotunWarrior,Cart,Player
+  type: poke, getTheDoorBlockingObjectName
+  poke:
+  - target: <par_1>
+    parameter: returnDoorBlockingObjectName <prefab> <par2>
+- prefab: wood_door,flametal_gate,iron_grate,ashwood_door,piece_hexagonal_door,darkwood_gate,wood_gate
+  type: poke, returnDoorBlockingObjectName
+  condition: <par2> = <long_enigma•door•sequence>
+  bannedFilter: int, state, 0
+  objects:
+  - prefab: Player
+    maxDistance: 20
+    maxHeight: 10
+  clientRpc:
+  - name: RPC_DamageText
+    target: all
+    packaged: true
+    1: enum_damagetext, 0
+    2: vec, <x>,<z>,<add_0.9_<y>>
+    3: string, <enigmaText.AutoDoors.By>
+    4: bool, false
+    delay: 3.133333
+  poke:
+  - self: true
+    pars: "enigma•floating23•all, 0, 0, 0.5, 0, false, <owner>, <enigmaWorldId>, <add_<time>_5.4>, <enigmaText.AutoDoors.Blocked>"
+    delay: "2.4"
+- prefab: Player
+  types:
+  - destroy
+  - create
+  maxY: 1000
+  poke:
+  - prefab: wood_door,flametal_gate,iron_grate,ashwood_door,piece_hexagonal_door,darkwood_gate,wood_gate
+    parameter: closeTheDoorFool
+    bannedFilter: int, state, 0
+    limit: 10
+    maxDistance: 20
+    maxHeight: 100
+- prefab: Goblin*,Dverger*,Jotun*
+  type: state, *
+  chance: <max_0.04_<min_1_<max_0_<int_enigma•guided269•forceDoor=0>>>>
+  poke:
+  - prefab: wood_door,flametal_gate,iron_grate,ashwood_door,piece_hexagonal_door,darkwood_gate,wood_gate
+    parameter: openTheDoorHauntingNPC <prefab>
+    filter: int, state, 0
+    limit: 1
+    maxDistance: 4
+    maxHeight: 3
+- prefab: Elaking*
+  type: state, *
+  chance: <max_0.2_<min_1_<max_0_<int_enigma•guided269•forceDoor=0>>>>
+  poke:
+  - prefab: wood_door,flametal_gate,iron_grate,ashwood_door,piece_hexagonal_door,darkwood_gate,wood_gate
+    parameter: openTheDoorHauntingNPC <prefab>
+    filter: int, state, 0
+    limit: 1
+    maxDistance: 4
+    maxHeight: 3
+- prefab: wood_door,flametal_gate,iron_grate,ashwood_door,piece_hexagonal_door,darkwood_gate,wood_gate
+  type: poke, openTheDoorHauntingNPC
+  data: int, state, 1
+  injectData: true
+  bannedFilter: int, state, 1
+  triggerRules: true
+- prefab: wood_door,flametal_gate,iron_grate,ashwood_door,piece_hexagonal_door,darkwood_gate,wood_gate
+  type: poke, closeTheDoorFool
+  bannedFilter: int, state, 0
+  poke:
+  - self: true
+    parameter: enigma•door•advance
+  - self: true
+    parameter: enigma•door•closeTick <long_enigma•door•sequence>
+- prefab: wood_door,flametal_gate,iron_grate,ashwood_door,piece_hexagonal_door,darkwood_gate,wood_gate
+  type: poke, enigma•door•advance
+  data: enigma•door•advance
+  injectData: true
+- name: enigma•door•advance
+  longs:
+  - enigma•door•sequence, <addlong_1_<long_enigma•door•sequence>>
+- name: enigma•door•closed
+  ints:
+  - state, 0
+  longs:
+  - enigma•door•sequence, <addlong_1_<long_enigma•door•sequence>>

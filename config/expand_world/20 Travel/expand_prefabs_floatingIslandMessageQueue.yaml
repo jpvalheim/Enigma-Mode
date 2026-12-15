@@ -1,0 +1,93 @@
+
+#  Expand World Prefabs is developed by Jere Kuusela
+
+# Floating Island requests retain their priority lane before entering the
+# shared Player HUD queue. Their old release only advances local pending work.
+# Requests commit a pending receipt and ask the exact Player to handoff it.
+# A release occurs only after the complete read window and then advances one
+# pending screen by priority. Join and leave clear interrupted transient state.
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  types:
+  - state, join
+  - state, leave
+  exec: <clear_<cid>enigma•floatingIslandMessages•busy> <clear_<cid>enigma•floatingIslandMessages•pendingSkyPath> <clear_<cid>enigma•floatingIslandMessages•pendingDesigner> <clear_<cid>enigma•floatingIslandMessages•pendingAshenius>
+    <clear_<cid>enigma•floatingIslandMessages•pendingFragment> <clear_<cid>enigma•floatingIslandMessages•pendingTravelHint>
+- prefab: Player
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'"
+  type: poke, enigma•floatingIslandMessages•requestAshenius
+  exec: <save_<cid>enigma•floatingIslandMessages•pendingAshenius_1>
+  poke:
+  - self: true
+    parameter: enigma•floatingIslandMessages•dispatch
+    delay: 0.2
+- prefab: Player
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'"
+  type: poke, enigma•floatingIslandMessages•requestFragment
+  exec: <save_<cid>enigma•floatingIslandMessages•pendingFragment_1>
+  poke:
+  - self: true
+    parameter: enigma•floatingIslandMessages•dispatch
+    delay: 0.2
+- prefab: Player
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'"
+  type: poke, enigma•floatingIslandMessages•release
+  exec: <clear_<cid>enigma•floatingIslandMessages•busy>
+  poke:
+  - self: true
+    parameter: enigma•floatingIslandMessages•dispatch
+    delay: 0.2
+- prefab: Player
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'"
+  type: poke, enigma•floatingIslandMessages•dispatch
+  keys: <cid>enigma•floatingIslandMessages•pendingDesigner 1
+  bannedKeys: <cid>enigma•floatingIslandMessages•busy 1
+  exec: <clear_<cid>enigma•floatingIslandMessages•pendingDesigner> <save_<cid>enigma•floatingIslandMessages•busy_1>
+  poke:
+  - self: true
+    pars: "enigma•hud•enqueue, <color=white><enigmaHudIII.enigmaText.Relay.HudEnqueue.ThisIslandWasBuiltBy></color>, 5.1, 16, 0.3"
+  - self: true
+    parameter: enigma•floatingIslandMessages•release
+    delay: 5.1
+- prefab: Player
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'"
+  type: poke, enigma•floatingIslandMessages•dispatch
+  keys: <cid>enigma•floatingIslandMessages•pendingAshenius 1
+  bannedKeys: <cid>enigma•floatingIslandMessages•busy 1, <cid>enigma•floatingIslandMessages•pendingDesigner 1
+  exec: <clear_<cid>enigma•floatingIslandMessages•pendingAshenius> <save_<cid>enigma•floatingIslandMessages•busy_1>
+  poke:
+  - self: true
+    pars: "enigma•hud•enqueue, <color=white><enigmaHudIII.enigmaText.Relay.HudEnqueue.IslandsByAshenius></color>, 5.1, 16, 0.3"
+  - self: true
+    parameter: enigma•floatingIslandMessages•release
+    delay: 5.1
+- prefab: Player
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'"
+  type: poke, enigma•floatingIslandMessages•dispatch
+  keys: <cid>enigma•floatingIslandMessages•pendingFragment 1
+  bannedKeys: <cid>enigma•floatingIslandMessages•busy 1, <cid>enigma•floatingIslandMessages•pendingDesigner 1, <cid>enigma•floatingIslandMessages•pendingAshenius 1
+  exec: <clear_<cid>enigma•floatingIslandMessages•pendingFragment> <save_<cid>enigma•floatingIslandMessages•busy_1>
+  poke:
+  - self: true
+    pars: "enigma•hud•enqueue, <color=white><enigmaHudIII.enigmaText.Relay.HudEnqueue.WorldSerpentFragment></color>, 5.1, 16, 0.3"
+  - self: true
+    parameter: enigma•floatingIslandMessages•release
+    delay: 5.1
+- prefab: Player
+  type: poke, enigma•floatingIslandMessages•dispatch
+  keys: <cid>enigma•floatingIslandMessages•pendingTravelHint 1
+  bannedKeys: <cid>enigma•floatingIslandMessages•busy 1, <cid>enigma•floatingIslandMessages•pendingDesigner 1, <cid>enigma•floatingIslandMessages•pendingAshenius 1, <cid>enigma•floatingIslandMessages•pendingFragment 1
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND (<addlong_0_<load_<cid>enigma•floatingIslandTravel•hintCount>> < 3)"
+  exec: <clear_<cid>enigma•floatingIslandMessages•pendingTravelHint> <save_<cid>enigma•floatingIslandMessages•busy_1> <save_<cid>enigma•floatingIslandTravel•hintCount_<add_<load_<cid>enigma•floatingIslandTravel•hintCount>_1>>
+  poke:
+  - self: true
+    pars: "enigma•hud•enqueue, <color=white><enigmaHudIII.enigmaText.Relay.HudEnqueue.FloatingIslandReturnHint></color>, 22.5, 74, 0.3"
+  - self: true
+    parameter: enigma•floatingIslandMessages•release
+    delay: 22.5
+- prefab: Player
+  type: poke, enigma•floatingIslandMessages•dispatch
+  keys: <cid>enigma•floatingIslandMessages•pendingTravelHint 1
+  bannedKeys: <cid>enigma•floatingIslandMessages•busy 1
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND (<addlong_0_<load_<cid>enigma•floatingIslandTravel•hintCount>> >= 3)"
+  exec: <clear_<cid>enigma•floatingIslandMessages•pendingTravelHint>

@@ -1,0 +1,601 @@
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: state, death
+  bannedKeys: <cid>diedonce 1
+  exec: <save_<cid>diedonce_1>
+- prefab: Player
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>'
+    != 'unbound')) AND (<addlong_0_<load_<cid>deathcounter=0>> >= 10)
+  type: poke, enigma•death•counted
+  keys: <cid>diedonce 1
+  bannedKeys: <enigmaWorldId>•<cid>claimedCentralGrave 1
+  exec: <save_<enigmaWorldId>•<cid>enigma•memorial•claimPending_1>
+  bannedObjects:
+  - prefab: ashwood_pole_1m
+    filter: string, longpid, <cid>
+    maxDistance: 30000
+    maxHeight: 12000
+  poke:
+  - prefab: ashwood_pole_1m
+    pars: claimGravePoke, <cid>, <pname>, <pid>
+    limit: 1
+    position: <add_<load_<enigmaWorldId>•enigma•graveyard•x=9496>_0.000>,<add_<load_<enigmaWorldId>•enigma•graveyard•z=-3929>_0.000>,100
+    maxDistance: 66
+    maxHeight: 41
+    filter: vacantGraveChecker
+
+- prefab: ashwood_pole_1m
+  type: poke, claimGravePoke
+  bannedObjects:
+  - prefab: ashwood_pole_1m
+    filter: string, longpid, <par1>
+    maxDistance: 30000
+    maxHeight: 12000
+  filter: vacantGraveChecker
+  condition: ((<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<par1>claimedCentralGrave>> != 1) AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>'
+    != 'unbound') AND ('<par1>' != '' AND '<par1>' != '0') AND <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<par1>enigma•memorial•claimLease423>> <=
+    <realtime>) AND (<addlong_0_<load_<par1>deathcounter=0>> >= 10)
+  exec: <save_<globalkey_enigma•world•id=unbound>•<par1>enigma•memorial•claimLease423_<addlong_<realtime>_15>>
+  data: applyClaimGraveData1
+  injectData: true
+  commands:
+  - s            <enigmaText.PlayerMemorialDeathReactor.ASpotWasChosenForInThe>
+  poke:
+  - prefab: Player
+    filter: long, playerID, <par1>
+    maxDistance: 30000
+    maxHeight: 12000
+    pars: enigma•memorial•verifyClaim, <par1>
+    delay: 4
+  swap:
+  - prefab: ashwood_pole_1m
+    rot: 180,0,0
+    data: enigma•memorial•stampFreshClaim423
+
+- prefab: Player
+  type: poke, enigma•death•counted
+  weight: 1e+30
+  keys: <cid>deathcounter 1
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, Rebirth rank 1."
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•death•counted
+  weight: 1e+30
+  keys: <cid>deathcounter 3
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, Rebirth rank 2."
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•death•counted
+  weight: 1e+30
+  keys: <cid>deathcounter 6
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, Rebirth rank 3."
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•death•counted
+  weight: 1e+30
+  keys: <cid>deathcounter 10
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, Rebirth rank 4."
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•death•counted
+  weight: 1e+30
+  keys: <cid>deathcounter 22
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, Rebirths: <load_<cid>deathcounter>."
+    3: int, 0
+  poke:
+  - prefab: ashwood_pole_1m
+    limit: 1
+    maxDistance: 30000
+    maxHeight: 12000
+    filter: checkOwnershipGraveDataLPID
+    pars: upgraveGravePoke5, <cid>, <pname>, <pid>
+- prefab: ashwood_pole_1m
+  type: poke, upgraveGravePoke5
+  filter: checkOwnershipGraveDataPAR1
+  data: applyClaimGraveData5
+  injectData: true
+  commands:
+  - s            <enigmaText.PlayerMemorialDeathReactor.IsNowEligibleForARank5>
+  poke:
+  - self: true
+    delay: 0
+    pars: deleteGravePartsStarter, <par1>, <addlong_<long_enigma•memorial•upgrade>_1>, memorial•<x>•<z>•<y>
+  - self: true
+    delay: 3
+    pars: buildGrave5, <par1>, <par2>, <par3>, <long_enigma•memorial•upgrade>
+- prefab: Player
+  type: poke, enigma•death•counted
+  weight: 1e+30
+  keys: <cid>deathcounter 35
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, Rebirths: <load_<cid>deathcounter>."
+    3: int, 0
+  poke:
+  - prefab: ashwood_pole_1m
+    limit: 1
+    maxDistance: 30000
+    maxHeight: 12000
+    filter: checkOwnershipGraveDataLPID
+    pars: upgraveGravePoke6, <cid>, <pname>, <pid>
+- prefab: ashwood_pole_1m
+  type: poke, upgraveGravePoke6
+  filter: checkOwnershipGraveDataPAR1
+  data: applyClaimGraveData6
+  injectData: true
+  commands:
+  - s            <enigmaText.PlayerMemorialDeathReactor.IsNowEligibleForARank6>
+  poke:
+  - self: true
+    delay: 0
+    pars: deleteGravePartsStarter, <par1>, <addlong_<long_enigma•memorial•upgrade>_1>, memorial•<x>•<z>•<y>
+  - self: true
+    delay: 3
+    pars: buildGrave6, <par1>, <par2>, <par3>, <long_enigma•memorial•upgrade>
+- prefab: Player
+  type: poke, enigma•death•counted
+  weight: 1e+30
+  keys: <cid>deathcounter 50
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, Rebirths: <load_<cid>deathcounter>."
+    3: int, 0
+  poke:
+  - prefab: ashwood_pole_1m
+    limit: 1
+    maxDistance: 30000
+    maxHeight: 12000
+    filter: checkOwnershipGraveDataLPID
+    pars: upgraveGravePoke7, <cid>, <pname>, <pid>
+- prefab: ashwood_pole_1m
+  type: poke, upgraveGravePoke7
+  filter: checkOwnershipGraveDataPAR1
+  data: applyClaimGraveData7
+  injectData: true
+  commands:
+  - s            <enigmaText.PlayerMemorialDeathReactor.IsNowEligibleForARank7>
+  poke:
+  - self: true
+    delay: 0
+    pars: deleteGravePartsStarter, <par1>, <addlong_<long_enigma•memorial•upgrade>_1>, memorial•<x>•<z>•<y>
+  - self: true
+    delay: 3
+    pars: buildGrave7, <par1>, <par2>, <par3>, <long_enigma•memorial•upgrade>
+- prefab: Player
+  type: poke, enigma•death•counted
+  weight: 1e+30
+  keys: <cid>deathcounter 100
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, Rebirths: <load_<cid>deathcounter>."
+    3: int, 0
+  poke:
+  - prefab: ashwood_pole_1m
+    limit: 1
+    maxDistance: 30000
+    maxHeight: 12000
+    filter: checkOwnershipGraveDataLPID
+    pars: upgraveGravePoke8, <cid>, <pname>, <pid>
+- prefab: ashwood_pole_1m
+  type: poke, upgraveGravePoke8
+  filter: checkOwnershipGraveDataPAR1
+  data: applyClaimGraveData8
+  injectData: true
+  commands:
+  - s            <enigmaText.PlayerMemorialDeathReactor.IsNowEligibleForARank8>
+  poke:
+  - self: true
+    delay: 0
+    pars: deleteGravePartsStarter, <par1>, <addlong_<long_enigma•memorial•upgrade>_1>, memorial•<x>•<z>•<y>
+  - self: true
+    delay: 3
+    pars: buildGrave8, <par1>, <par2>, <par3>, <long_enigma•memorial•upgrade>
+- prefab: Player
+  type: poke, enigma•death•counted
+  weight: 1e+30
+  keys: <cid>deathcounter 150
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, Rebirths: <load_<cid>deathcounter>."
+    3: int, 0
+  poke:
+  - prefab: ashwood_pole_1m
+    limit: 1
+    maxDistance: 30000
+    maxHeight: 12000
+    filter: checkOwnershipGraveDataLPID
+    pars: upgraveGravePoke9, <cid>, <pname>, <pid>
+- prefab: ashwood_pole_1m
+  type: poke, upgraveGravePoke9
+  filter: checkOwnershipGraveDataPAR1
+  data: applyClaimGraveData9
+  injectData: true
+  commands:
+  - s            <enigmaText.PlayerMemorialDeathReactor.IsNowEligibleForARank9>
+  poke:
+  - self: true
+    delay: 0
+    pars: deleteGravePartsStarter, <par1>, <addlong_<long_enigma•memorial•upgrade>_1>, memorial•<x>•<z>•<y>
+  - self: true
+    delay: 3
+    pars: buildGrave9, <par1>, <par2>, <par3>, <long_enigma•memorial•upgrade>
+- prefab: Player
+  type: poke, enigma•death•counted
+  weight: 1e+30
+  keys: <cid>deathcounter 200
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, Rebirths: <load_<cid>deathcounter>."
+    3: int, 0
+  poke:
+  - prefab: ashwood_pole_1m
+    limit: 1
+    maxDistance: 30000
+    maxHeight: 12000
+    filter: checkOwnershipGraveDataLPID
+    pars: upgraveGravePoke10, <cid>, <pname>, <pid>
+- prefab: ashwood_pole_1m
+  type: poke, upgraveGravePoke10
+  filter: checkOwnershipGraveDataPAR1
+  data: applyClaimGraveData10
+  injectData: true
+  commands:
+  - s            <enigmaText.PlayerMemorialDeathReactor.IsNowEligibleForARank10>
+  poke:
+  - self: true
+    delay: 0
+    pars: deleteGravePartsStarter, <par1>, <addlong_<long_enigma•memorial•upgrade>_1>, memorial•<x>•<z>•<y>
+  - self: true
+    delay: 3
+    pars: buildGrave10, <par1>, <par2>, <par3>, <long_enigma•memorial•upgrade>
+- prefab: Player
+  type: poke, enigma•death•counted
+  weight: 1e+30
+  keys: <cid>deathcounter 250
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, Rebirths: <load_<cid>deathcounter>."
+    3: int, 0
+  poke:
+  - prefab: ashwood_pole_1m
+    limit: 1
+    maxDistance: 30000
+    maxHeight: 12000
+    filter: checkOwnershipGraveDataLPID
+    pars: upgraveGravePoke11, <cid>, <pname>, <pid>
+- prefab: ashwood_pole_1m
+  type: poke, upgraveGravePoke11
+  filter: checkOwnershipGraveDataPAR1
+  data: applyClaimGraveData11
+  injectData: true
+  commands:
+  - s            <enigmaText.PlayerMemorialDeathReactor.IsNowEligibleForARank11>
+  poke:
+  - self: true
+    delay: 0
+    pars: deleteGravePartsStarter, <par1>, <addlong_<long_enigma•memorial•upgrade>_1>, memorial•<x>•<z>•<y>
+  - self: true
+    delay: 3
+    pars: buildGrave11, <par1>, <par2>, <par3>, <long_enigma•memorial•upgrade>
+- prefab: Player
+  type: poke, enigma•death•counted
+  weight: 1e+30
+  keys: <cid>deathcounter 300
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, Rebirths: <load_<cid>deathcounter>."
+    3: int, 0
+  poke:
+  - prefab: ashwood_pole_1m
+    limit: 1
+    maxDistance: 30000
+    maxHeight: 12000
+    filter: checkOwnershipGraveDataLPID
+    pars: upgraveGravePoke12, <cid>, <pname>, <pid>
+- prefab: ashwood_pole_1m
+  type: poke, upgraveGravePoke12
+  filter: checkOwnershipGraveDataPAR1
+  data: applyClaimGraveData12
+  injectData: true
+  commands:
+  - s            <enigmaText.PlayerMemorialDeathReactor.IsNowEligibleForARank12>
+  poke:
+  - self: true
+    delay: 0
+    pars: deleteGravePartsStarter, <par1>, <addlong_<long_enigma•memorial•upgrade>_1>, memorial•<x>•<z>•<y>
+  - self: true
+    delay: 3
+    pars: buildGrave12, <par1>, <par2>, <par3>, <long_enigma•memorial•upgrade>
+- prefab: Player
+  type: poke, enigma•death•counted
+  weight: 1e+30
+  keys: <cid>deathcounter 400
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, Rebirths: <load_<cid>deathcounter>."
+    3: int, 0
+  poke:
+  - prefab: ashwood_pole_1m
+    limit: 1
+    maxDistance: 30000
+    maxHeight: 12000
+    filter: checkOwnershipGraveDataLPID
+    pars: upgraveGravePoke13, <cid>, <pname>, <pid>
+- prefab: ashwood_pole_1m
+  type: poke, upgraveGravePoke13
+  filter: checkOwnershipGraveDataPAR1
+  data: applyClaimGraveData13
+  injectData: true
+  commands:
+  - s            <enigmaText.PlayerMemorialDeathReactor.IsNowEligibleForARank13>
+  poke:
+  - self: true
+    delay: 0
+    pars: deleteGravePartsStarter, <par1>, <addlong_<long_enigma•memorial•upgrade>_1>, memorial•<x>•<z>•<y>
+  - self: true
+    delay: 3
+    pars: buildGrave13, <par1>, <par2>, <par3>, <long_enigma•memorial•upgrade>
+- prefab: Player
+  type: poke, enigma•death•counted
+  weight: 1e+30
+  keys: <cid>deathcounter 500
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, Rebirths: <load_<cid>deathcounter>."
+    3: int, 0
+  poke:
+  - prefab: ashwood_pole_1m
+    limit: 1
+    maxDistance: 30000
+    maxHeight: 12000
+    filter: checkOwnershipGraveDataLPID
+    pars: upgraveGravePoke14, <cid>, <pname>, <pid>
+- prefab: ashwood_pole_1m
+  type: poke, upgraveGravePoke14
+  filter: checkOwnershipGraveDataPAR1
+  data: applyClaimGraveData14
+  injectData: true
+  commands:
+  - s            <enigmaText.PlayerMemorialDeathReactor.IsNowEligibleForARank14>
+  poke:
+  - self: true
+    delay: 0
+    pars: deleteGravePartsStarter, <par1>, <addlong_<long_enigma•memorial•upgrade>_1>, memorial•<x>•<z>•<y>
+  - self: true
+    delay: 3
+    pars: buildGrave14, <par1>, <par2>, <par3>, <long_enigma•memorial•upgrade>
+- prefab: Player
+  type: poke, enigma•death•counted
+  weight: 1e+30
+  keys: <cid>deathcounter 600
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, Rebirths: <load_<cid>deathcounter>."
+    3: int, 0
+  poke:
+  - prefab: ashwood_pole_1m
+    limit: 1
+    maxDistance: 30000
+    maxHeight: 12000
+    filter: checkOwnershipGraveDataLPID
+    pars: upgraveGravePoke15, <cid>, <pname>, <pid>
+- prefab: ashwood_pole_1m
+  type: poke, upgraveGravePoke15
+  filter: checkOwnershipGraveDataPAR1
+  data: applyClaimGraveData15
+  injectData: true
+  commands:
+  - s            <enigmaText.PlayerMemorialDeathReactor.IsNowEligibleForARank15>
+  poke:
+  - self: true
+    delay: 0
+    pars: deleteGravePartsStarter, <par1>, <addlong_<long_enigma•memorial•upgrade>_1>, memorial•<x>•<z>•<y>
+  - self: true
+    delay: 3
+    pars: buildGrave15, <par1>, <par2>, <par3>, <long_enigma•memorial•upgrade>
+- prefab: Player
+  type: poke, enigma•death•counted
+  weight: 1e+30
+  keys: <cid>deathcounter 700
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, Rebirths: <load_<cid>deathcounter>."
+    3: int, 0
+  poke:
+  - prefab: ashwood_pole_1m
+    limit: 1
+    maxDistance: 30000
+    maxHeight: 12000
+    filter: checkOwnershipGraveDataLPID
+    pars: upgraveGravePoke16, <cid>, <pname>, <pid>
+- prefab: ashwood_pole_1m
+  type: poke, upgraveGravePoke16
+  filter: checkOwnershipGraveDataPAR1
+  data: applyClaimGraveData16
+  injectData: true
+  commands:
+  - s            <enigmaText.PlayerMemorialDeathReactor.IsNowEligibleForARank16>
+  poke:
+  - self: true
+    delay: 0
+    pars: deleteGravePartsStarter, <par1>, <addlong_<long_enigma•memorial•upgrade>_1>, memorial•<x>•<z>•<y>
+  - self: true
+    delay: 3
+    pars: buildGrave16, <par1>, <par2>, <par3>, <long_enigma•memorial•upgrade>
+- prefab: Player
+  type: poke, enigma•death•counted
+  weight: 1e+30
+  keys: <cid>deathcounter 800
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, Rebirths: <load_<cid>deathcounter>."
+    3: int, 0
+  poke:
+  - prefab: ashwood_pole_1m
+    limit: 1
+    maxDistance: 30000
+    maxHeight: 12000
+    filter: checkOwnershipGraveDataLPID
+    pars: upgraveGravePoke17, <cid>, <pname>, <pid>
+- prefab: ashwood_pole_1m
+  type: poke, upgraveGravePoke17
+  filter: checkOwnershipGraveDataPAR1
+  data: applyClaimGraveData17
+  injectData: true
+  commands:
+  - s            <enigmaText.PlayerMemorialDeathReactor.IsNowEligibleForARank17>
+  poke:
+  - self: true
+    delay: 0
+    pars: deleteGravePartsStarter, <par1>, <addlong_<long_enigma•memorial•upgrade>_1>, memorial•<x>•<z>•<y>
+  - self: true
+    delay: 3
+    pars: buildGrave17, <par1>, <par2>, <par3>, <long_enigma•memorial•upgrade>
+- prefab: Player
+  type: poke, enigma•death•counted
+  weight: 1e+30
+  keys: <cid>deathcounter 1000
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, Rebirths: <load_<cid>deathcounter>."
+    3: int, 0
+  poke:
+  - prefab: ashwood_pole_1m
+    limit: 1
+    maxDistance: 30000
+    maxHeight: 12000
+    filter: checkOwnershipGraveDataLPID
+    pars: upgraveGravePoke18, <cid>, <pname>, <pid>
+- prefab: ashwood_pole_1m
+  type: poke, upgraveGravePoke18
+  filter: checkOwnershipGraveDataPAR1
+  data: applyClaimGraveData18
+  injectData: true
+  commands:
+  - s            <enigmaText.PlayerMemorialDeathReactor.IsNowEligibleForARank18>
+  poke:
+  - self: true
+    delay: 0
+    pars: deleteGravePartsStarter, <par1>, <addlong_<long_enigma•memorial•upgrade>_1>, memorial•<x>•<z>•<y>
+  - self: true
+    delay: 3
+    pars: buildGrave18, <par1>, <par2>, <par3>, <long_enigma•memorial•upgrade>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: state, death
+  poke:
+  - self: true
+    parameter: enigma•death•recordNative
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  types:
+  - state, respawn
+  - state, join
+  - state, resetcloth
+  keys: <cid>enigma•death•fallbackPending 1
+  exec: <clear_<cid>enigma•death•fallbackPending>
+  poke:
+  - self: true
+    parameter: enigma•death•counted
+    delay: 0.1
+- prefab: Player
+  type: poke, enigma•death•counted
+  condition: "('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND <load_<cid>deathcounter> >= 10"
+  poke:
+  - self: true
+    parameter: startDeathLeaderboardCalc <load_<cid>deathcounter> <cid>
+    delay: 1
+- prefab: Player
+  type: state, step
+  maxY: 3999.99
+  poke:
+  - prefab: ArmorStand_Male,ArmorStand_Female
+    filter: checkMemorialMannequin
+    limit: 1
+    maxDistance: 1.5
+    maxHeight: 8
+    pars: findPlayersDeaths, <zdo>, <long_playerID>
+  condition: "(<long_playerID> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0) AND ('w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•') AND NOT ('‖d•<sublong_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•enigma•memorial•nextVisitorCue=0>_<realtime>>‖' IN '‖d•1‖,‖d•2‖,‖d•3‖,‖d•4‖,‖d•5‖')"
+- prefab: ArmorStand_Male,ArmorStand_Female
+  type: poke, findPlayersDeaths * *
+  spawns:
+  - sfx_kvastur_death
+  - vfx_LightFoot, 0,0,1.3
+  - vfx_lightningstaff_fire, 0,0,1.3
+  poke:
+  - target: <par1>
+    pars: returnPlayersDeaths, <string_nameOfSoul>, <string_longpid>, <par2>, <par1>
+  condition: '''actor•<par1>'' != ''actor•'' AND ''actor•<par1>'' != ''actor•0:0'' AND ''cid•<par2>'' != ''cid•'' AND ''cid•<par2>'' != ''cid•0'''
+
+- prefab: Player
+  type: poke, returnPlayersDeaths * * * *
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>•enigma•memorial•nextVisitorCue_<addlong_<realtime>_5>>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.PlayerMemorialDeathReactor.TheSoulOfHasExperiencedRebirths>
+  condition: "('body•<par4>' = 'body•<zdo>' AND 'cid•<par3>' = 'cid•<cid>' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<cid>' != '' AND '<cid>' != '0' AND <owner> != 0) AND ('w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•') AND NOT ('‖d•<sublong_<load_<globalkey_enigma•world•id=unbound>•<cid>•enigma•memorial•nextVisitorCue=0>_<realtime>>‖' IN '‖d•1‖,‖d•2‖,‖d•3‖,‖d•4‖,‖d•5‖')"
+# Rank milestones already announce the count. Ordinary rebirths still get one short line.
+- prefab: Player
+  type: poke, enigma•death•counted
+  bannedKeys: <cid>deathcounter 1, <cid>deathcounter 3, <cid>deathcounter 6, <cid>deathcounter 10, <cid>deathcounter 22, <cid>deathcounter 35, <cid>deathcounter 50, <cid>deathcounter 100, <cid>deathcounter 150, <cid>deathcounter 200, <cid>deathcounter 250, <cid>deathcounter 300, <cid>deathcounter 400, <cid>deathcounter 500, <cid>deathcounter 600, <cid>deathcounter 700, <cid>deathcounter 800, <cid>deathcounter 1000
+  commands:
+  - wait 6000; s            <enigmaText.Delayed285.PlayerMemorialDeathReactor.RebirthLoadDeathcounter.24d04ab4d2>
+
+# Mark the actual publication only; pre-existing occupied poles do not qualify.
+- name: enigma•memorial•stampFreshClaim423
+  ints:
+  - enigma•memorial•freshClaim423, 1
+  strings:
+  - enigma•memorial•freshClaim423•world, <globalkey_enigma•world•id=unbound>
+  - enigma•memorial•freshClaim423•cid, <par1>

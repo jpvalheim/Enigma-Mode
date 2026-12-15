@@ -1,0 +1,826 @@
+- prefab: MonsterAI
+  type: poke, enigma•alarmist•expiryReaction
+  filters:
+  - alarmistCheck
+  - int, alarmistTriggered, 1
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: "(<float_enigma•alarmist•expiresAt> > 0 AND <time> >= <float_enigma•alarmist•expiresAt>)"
+  bannedGlobalKeys: enigma•reaction•disabled
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 120
+    maxHeight: 80
+    parameter: enigma•reaction•arm•alarmist
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•reaction•arm•alarmist
+  bannedGlobalKeys: enigma•reaction•disabled
+  exec: <save_<cid>enigma•reaction•pending•any_1> <save_<cid>enigma•reaction•pending•alarmist_1>
+- prefab: Player
+  condition: (((((('<cid>' != '' AND '<cid>' != '0') AND 'cid•<cid>' = 'cid•<long_playerID>') AND '<par_7>' != '') AND <distance_<x>,<z>,0_<par_5>,<par_6>,0> <= 8) AND <abs_<sub_<y>_<par_7>>> <= 20) AND (((((((('cid•<cid>' != 'cid•' AND 'cid•<cid>' !=
+    'cid•0') AND <owner> != 0) AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND <int_dead> = 0) AND 'parent•<connected>' = 'parent•0:0') AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•') AND 'world•<globalkey_enigma•world•id=unbound>'
+    != 'world•unbound') AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>'))))
+  type: poke, riftTeleportEvent
+  bannedFilter: int, dead, 1
+  locations: StoneCircle,StoneCircle:Main,StoneCircle:AshLands,StoneCircle:DeepNorth,StoneCircle:Polar1North,StoneCircle:Polar1South,StoneCircle:Polar2North,StoneCircle:Polar2South,StoneCircle:Polar3North,StoneCircle:Polar3South
+  locationDistance: 8
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•07
+  objectsLimit: 1;1
+  objects:
+  - prefab: LocationProxy
+    position: <par_1>,<par_2>,<par_3>
+    maxDistance: 0.1
+    maxHeight: 0.1
+    filters:
+    - int, isConnectedRift, 1
+    - string, riftID, <par8>
+  exec: <save_<cid>enigma•reaction•pending•rift_1>
+- prefab: Player_tombstone
+  type: poke, enigma•graveWarden•recallCompleted
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•08
+  exec: <save_<long_owner>enigma•reaction•pending•tombstoneEcho_1>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, taskCompletionCheck
+  keys: <cid>slayertaskcounter 1
+  bannedKeys: <cid>slayertaskcomplete 1
+  bannedGlobalKeys: enigma•reaction•disabled
+  exec: <clear_<cid>enigma•reaction•pending•rumor•blueprint> <save_<cid>enigma•reaction•pending•rumor_1> <save_<cid>enigma•reaction•pending•rumor•slayer_1>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•reaction•arm•blueprint
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•11
+  exec: <save_<cid>enigma•reaction•pending•blueprint_1> <clear_<cid>enigma•reaction•pending•rumor•slayer> <save_<cid>enigma•reaction•pending•rumor_1> <save_<cid>enigma•reaction•pending•rumor•blueprint_1>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, clearSlayerKeys
+  keys: <cid>slayerontask 1
+  bannedKeys: <cid>slayertaskcomplete 1
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•17
+  exec: <save_<cid>enigma•reaction•pending•any_1> <save_<cid>enigma•reaction•pending•slayerUnresolved_1>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, immune•player•targetedEvidence
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•18
+  exec: <save_<cid>enigma•reaction•pending•immuneWitness_1>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, immuneCleanAudit
+  keys: <cid>enigma•reaction•pending•immuneWitness 1
+  exec: <clear_<cid>enigma•reaction•pending•immuneWitness>
+# Expired optional flavor must release its ingress flag as well as suppress its message.
+# Runs on the existing player state event; no timer, spatial query, or delayed chain.
+- prefab: Player
+  type: state, resetcloth
+  condition: >-
+    ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND <realtime> > <addlong_0_<load_<cid>enigma•reaction•lootBunnyUntil>>
+  keys: <cid>enigma•reaction•pending•lootBunny 1
+  exec: <clear_<cid>enigma•reaction•pending•lootBunny> <clear_<cid>enigma•reaction•lootBunnyUntil>
+# Only these three families produce pending•any. Keep other queued reactions intact.
+# This may settle on the next state event if rules were selected before the clear above.
+- prefab: Player
+  type: state, resetcloth
+  condition: >-
+    '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'
+  keys: <cid>enigma•reaction•pending•any 1
+  bannedKeys: <cid>enigma•reaction•pending•lootBunny 1, <cid>enigma•reaction•pending•alarmist 1, <cid>enigma•reaction•pending•slayerUnresolved 1
+  exec: <clear_<cid>enigma•reaction•pending•any>
+- prefab: Player
+  type: state, resetcloth
+  minDistance: 500
+  maxDistance: 15000
+  maxY: 3999
+  biomes: Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands,AshLands,DeepNorth
+  keys: <cid>enigma•reaction•pending•any 1
+  bannedKeys: <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>
+  bannedGlobalKeys: enigma•reaction•disabled
+  chance: 0.02
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: NpcTalk,piece_workbench,bed,piece_bed02,ashwood_bed,forge,blackforge,piece_cauldron,charcoal_kiln,smelter,eitrrefinery,piece_magetable,piece_stonecutter,windmill,piece_spinningwheel,piece_beehive,piece_oven,fermenter
+    maxDistance: 35
+    maxHeight: 50
+  - prefab: Eikthyr,gd_king,Bonemass,Dragon,GoblinKing,SeekerQueen,Fader,FrozenKing,FrozenKing_p2,FrozenKing_p3
+    maxDistance: 120
+    maxHeight: 160
+  - prefab: Skull1
+    filter: int, isRecallGravePoint, 1
+    maxDistance: 90
+    maxHeight: 120
+  - prefab: LocationProxy
+    filter: int, meet248•anchor, 1
+    maxDistance: 120
+    maxHeight: 120
+  poke:
+  - self: true
+    parameter: enigma•reaction•evaluate•wilderness
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•reaction•evaluate•wilderness
+  keys: <cid>enigma•reaction•pending•alarmist 1
+  bannedKeys: <cid>enigma•reaction•family•pursuit <realtime_yyyyMMdd>, <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•01
+  weight: 1
+  exec: <save_<cid>enigma•reaction•cooldown_<realtime_yyyyMMddHH>> <save_<cid>enigma•reaction•family•pursuit_<realtime_yyyyMMdd>> <clear_<cid>enigma•reaction•pending•alarmist> <clear_<cid>enigma•reaction•pending•any> <clear_<cid>enigma•reaction•pending•blueprint> <clear_<cid>enigma•reaction•pending•immuneWitness> <clear_<cid>enigma•reaction•pending•lootBunny> <clear_<cid>enigma•reaction•pending•rift> <clear_<cid>enigma•reaction•pending•rumor> <clear_<cid>enigma•reaction•pending•rumor•blueprint> <clear_<cid>enigma•reaction•pending•rumor•slayer> <clear_<cid>enigma•reaction•pending•slayerUnresolved> <clear_<cid>enigma•reaction•pending•tombstoneEcho>
+  spawn:
+  - prefab: sfx_greydwarf_alerted
+    pos: -18,12,2
+    triggerRules: false
+  - prefab: sfx_wolf_alerted
+    pos: 20,-8,2
+    delay: 0.8
+    triggerRules: false
+  - prefab: vfx_spawn_small
+    pos: 0,14,1
+    delay: 1.6
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: enigma•reaction•barker•present•deferredPursuit <enigma•reaction•barker•deferredPursuit>
+    delay: 2.1
+- prefab: Player
+  type: poke, enigma•reaction•barker•present•deferredPursuit
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•01
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, <rest_1>
+    3: int, 0
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•reaction•evaluate•wilderness
+  keys: <cid>enigma•reaction•pending•alarmist 1
+  bannedKeys: <cid>enigma•reaction•family•return <realtime_yyyyMMdd>, <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•04
+  weight: 1
+  exec: <save_<cid>enigma•reaction•cooldown_<realtime_yyyyMMddHH>> <save_<cid>enigma•reaction•family•return_<realtime_yyyyMMdd>> <clear_<cid>enigma•reaction•pending•alarmist> <clear_<cid>enigma•reaction•pending•any> <clear_<cid>enigma•reaction•pending•blueprint> <clear_<cid>enigma•reaction•pending•immuneWitness> <clear_<cid>enigma•reaction•pending•lootBunny> <clear_<cid>enigma•reaction•pending•rift> <clear_<cid>enigma•reaction•pending•rumor> <clear_<cid>enigma•reaction•pending•rumor•blueprint> <clear_<cid>enigma•reaction•pending•rumor•slayer> <clear_<cid>enigma•reaction•pending•slayerUnresolved> <clear_<cid>enigma•reaction•pending•tombstoneEcho>
+  spawn:
+  - prefab: sfx_hatchling_idle
+    pos: 0,18,3
+    triggerRules: false
+  - prefab: fx_ShieldCharge_3
+    pos: 0,14,1
+    rot: <randi_1_180>,<randi_1_180>,<randi_1_180>
+    delay: 0.8
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: enigma•reaction•barker•present•namedReturn <enigma•reaction•barker•namedReturn>
+    delay: 1.2
+- prefab: Player
+  type: poke, enigma•reaction•barker•present•namedReturn
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•04
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, <rest_1>
+    3: int, 0
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•reaction•evaluate•wilderness
+  keys: <cid>enigma•reaction•pending•slayerUnresolved 1
+  bannedKeys: <cid>enigma•reaction•family•slayerReturn <realtime_yyyyMMdd>, <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•17
+  weight: 1
+  exec: <save_<cid>enigma•reaction•cooldown_<realtime_yyyyMMddHH>> <save_<cid>enigma•reaction•family•slayerReturn_<realtime_yyyyMMdd>> <clear_<cid>enigma•reaction•pending•alarmist> <clear_<cid>enigma•reaction•pending•any> <clear_<cid>enigma•reaction•pending•blueprint> <clear_<cid>enigma•reaction•pending•immuneWitness> <clear_<cid>enigma•reaction•pending•lootBunny> <clear_<cid>enigma•reaction•pending•rift> <clear_<cid>enigma•reaction•pending•rumor> <clear_<cid>enigma•reaction•pending•rumor•blueprint> <clear_<cid>enigma•reaction•pending•rumor•slayer> <clear_<cid>enigma•reaction•pending•slayerUnresolved> <clear_<cid>enigma•reaction•pending•tombstoneEcho>
+  spawn:
+  - prefab: vfx_prespawn
+    pos: 0,18,1
+    triggerRules: false
+  - prefab: sfx_greydwarf_alerted
+    pos: 0,20,2
+    delay: 0.5
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: enigma•reaction•barker•present•returnedSlayerTarget <enigma•reaction•barker•returnedSlayerTarget>
+    delay: 1
+- prefab: Player
+  type: poke, enigma•reaction•barker•present•returnedSlayerTarget
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•17
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, <rest_1>
+    3: int, 0
+- prefab: Player
+  type: poke, blackSmithDroppedGearIntroduction
+  keys: <cid>enigma•reaction•pending•rumor 1
+  bannedKeys: <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>, <cid>enigma•reaction•family•rumor <realtime_yyyyMMdd>
+  bannedGlobalKeys: enigma•reaction•disabled
+  chance: 0.25
+  poke:
+  - self: true
+    parameter: enigma•reaction•evaluate•rumor
+    delay: 4
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•reaction•evaluate•rumor
+  keys: <cid>enigma•reaction•pending•rumor 1
+  bannedKeys: <cid>enigma•reaction•pending•rumor•slayer 1, <cid>enigma•reaction•pending•rumor•blueprint 1
+  bannedGlobalKeys: enigma•reaction•disabled
+  exec: <clear_<cid>enigma•reaction•pending•rumor>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•reaction•evaluate•rumor
+  keys: <cid>enigma•reaction•pending•rumor 1,<cid>enigma•reaction•pending•rumor•slayer 1
+  bannedKeys: <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>, <cid>enigma•reaction•family•rumor <realtime_yyyyMMdd>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•03
+  weight: 1
+  exec: <clear_<cid>enigma•reaction•pending•rumor> <clear_<cid>enigma•reaction•pending•rumor•slayer> <clear_<cid>enigma•reaction•pending•rumor•blueprint> <save_<cid>enigma•reaction•cooldown_<realtime_yyyyMMddHH>> <save_<cid>enigma•reaction•family•rumor_<realtime_yyyyMMdd>>
+  poke:
+  - self: true
+    parameter: enigma•reaction•barker•present•rumorWake <enigma•reaction•barker•rumorWake>
+- prefab: Player
+  type: poke, enigma•reaction•barker•present•rumorWake
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•03
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, <rest_1>
+    3: int, 0
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•reaction•evaluate•rumor
+  keys: <cid>enigma•reaction•pending•rumor 1,<cid>enigma•reaction•pending•rumor•slayer 1
+  bannedKeys: <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>, <cid>enigma•reaction•family•rumor <realtime_yyyyMMdd>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•10
+  weight: 1
+  exec: <clear_<cid>enigma•reaction•pending•rumor> <clear_<cid>enigma•reaction•pending•rumor•slayer> <clear_<cid>enigma•reaction•pending•rumor•blueprint> <save_<cid>enigma•reaction•cooldown_<realtime_yyyyMMddHH>> <save_<cid>enigma•reaction•family•rumor_<realtime_yyyyMMdd>>
+  spawn:
+  - prefab: sfx_haldor_greet
+    pos: 0,4,1
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: enigma•reaction•barker•present•traderGossip <enigma•reaction•barker•traderGossip>
+- prefab: Player
+  type: poke, enigma•reaction•barker•present•traderGossip
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•10
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, <rest_1>
+    3: int, 0
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•reaction•evaluate•rumor
+  keys: <cid>enigma•reaction•pending•rumor 1,<cid>enigma•reaction•pending•rumor•slayer 1
+  bannedKeys: <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>, <cid>enigma•reaction•family•rumor <realtime_yyyyMMdd>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•16
+  weight: 1
+  exec: <clear_<cid>enigma•reaction•pending•rumor> <clear_<cid>enigma•reaction•pending•rumor•slayer> <clear_<cid>enigma•reaction•pending•rumor•blueprint> <save_<cid>enigma•reaction•cooldown_<realtime_yyyyMMddHH>> <save_<cid>enigma•reaction•family•rumor_<realtime_yyyyMMdd>>
+  poke:
+  - self: true
+    parameter: enigma•reaction•barker•present•worldMisremembers <enigma•reaction•barker•worldMisremembers>
+- prefab: Player
+  type: poke, enigma•reaction•barker•present•worldMisremembers
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•16
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, <rest_1>
+    3: int, 0
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•reaction•evaluate•rumor
+  keys: <cid>enigma•reaction•pending•rumor 1,<cid>enigma•reaction•pending•rumor•blueprint 1
+  bannedKeys: <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>, <cid>enigma•reaction•family•rumor <realtime_yyyyMMdd>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•03
+  weight: 1
+  exec: <clear_<cid>enigma•reaction•pending•rumor> <clear_<cid>enigma•reaction•pending•rumor•slayer> <clear_<cid>enigma•reaction•pending•rumor•blueprint> <save_<cid>enigma•reaction•cooldown_<realtime_yyyyMMddHH>> <save_<cid>enigma•reaction•family•rumor_<realtime_yyyyMMdd>>
+  poke:
+  - self: true
+    parameter: enigma•reaction•barker•present•rumorWake <enigma•reaction•barker•rumorWakeBlueprint>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•reaction•evaluate•rumor
+  keys: <cid>enigma•reaction•pending•rumor 1,<cid>enigma•reaction•pending•rumor•blueprint 1
+  bannedKeys: <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>, <cid>enigma•reaction•family•rumor <realtime_yyyyMMdd>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•10
+  weight: 1
+  exec: <clear_<cid>enigma•reaction•pending•rumor> <clear_<cid>enigma•reaction•pending•rumor•slayer> <clear_<cid>enigma•reaction•pending•rumor•blueprint> <save_<cid>enigma•reaction•cooldown_<realtime_yyyyMMddHH>> <save_<cid>enigma•reaction•family•rumor_<realtime_yyyyMMdd>>
+  spawn:
+  - prefab: sfx_haldor_greet
+    pos: 0,4,1
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: enigma•reaction•barker•present•traderGossip <enigma•reaction•barker•traderGossipBlueprint>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•reaction•evaluate•rumor
+  keys: <cid>enigma•reaction•pending•rumor 1,<cid>enigma•reaction•pending•rumor•blueprint 1
+  bannedKeys: <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>, <cid>enigma•reaction•family•rumor <realtime_yyyyMMdd>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•16
+  weight: 1
+  exec: <clear_<cid>enigma•reaction•pending•rumor> <clear_<cid>enigma•reaction•pending•rumor•slayer> <clear_<cid>enigma•reaction•pending•rumor•blueprint> <save_<cid>enigma•reaction•cooldown_<realtime_yyyyMMddHH>> <save_<cid>enigma•reaction•family•rumor_<realtime_yyyyMMdd>>
+  poke:
+  - self: true
+    parameter: enigma•reaction•barker•present•worldMisremembers <enigma•reaction•barker•worldMisremembersBlueprint>
+- prefab: LocationProxy
+  type: create
+  filter: hash, location, StoneCircle
+  bannedFilter: int, enigma•reaction•expedition•used, 1
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•05
+  chance: 0.05
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 100
+    maxHeight: 100
+    parameter: enigma•reaction•candidate•expedition <zdo>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•reaction•candidate•expedition
+  bannedKeys: <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>, <cid>enigma•reaction•family•expedition <realtime_yyyyMMdd>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•05
+  poke:
+  - target: <par1>
+    parameter: enigma•reaction•commit•expedition <zdo>
+- prefab: LocationProxy
+  type: poke, enigma•reaction•commit•expedition
+  filter: hash, location, StoneCircle
+  bannedFilter: int, enigma•reaction•expedition•used, 1
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•05
+  data: int, enigma•reaction•expedition•used, 1
+  injectData: true
+  spawn:
+  - prefab: vfx_Place_smallitem
+    pos: -3,2,0
+    triggerRules: false
+  - prefab: vfx_Place_smallitem
+    pos: 0,4,0
+    delay: 0.2
+    triggerRules: false
+  - prefab: vfx_Place_smallitem
+    pos: 3,1,0
+    delay: 0.4
+    triggerRules: false
+  poke:
+  - target: <par1>
+    parameter: enigma•reaction•message•expedition
+- prefab: Player
+  type: poke, enigma•reaction•message•expedition
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•05
+  poke:
+  - self: true
+    parameter: enigma•reaction•barker•present•rivalExpeditionEvidence <enigma•reaction•barker•rivalExpeditionEvidence>
+  exec: <save_<cid>enigma•reaction•cooldown_<realtime_yyyyMMddHH>> <save_<cid>enigma•reaction•family•expedition_<realtime_yyyyMMdd>>
+- prefab: Player
+  type: poke, enigma•reaction•barker•present•rivalExpeditionEvidence
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•05
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, <rest_1>
+    3: int, 0
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: state, resetcloth
+  minY: 4000
+  keys: <cid>enigma•reaction•pending•rift 1
+  bannedKeys: <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>, <cid>enigma•reaction•family•rift <realtime_yyyyMMdd>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•07
+  chance: 0.04
+  poke:
+  - self: true
+    parameter: enigma•reaction•accept•rift
+- prefab: Player
+  type: poke, enigma•reaction•barker•present•stoneCircleRiftEcho
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•07
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, <rest_1>
+    3: int, 0
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: state, resetcloth
+  maxY: 3999
+  keys: <cid>enigma•reaction•pending•tombstoneEcho 1
+  bannedKeys: <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>, <cid>enigma•reaction•family•memorial <realtime_yyyyMMdd>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•08
+  chance: 0.08
+  objects:
+  - prefab: Skull1
+    filter: int, isRecallGravePoint, 1
+    maxDistance: 90
+    maxHeight: 120
+  poke:
+  - self: true
+    parameter: enigma•reaction•accept•tombstoneEcho
+- prefab: Player
+  type: poke, enigma•reaction•barker•present•tombstoneEchoes
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•08
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, <rest_1>
+    3: int, 0
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: state, resetcloth
+  maxY: 3999
+  keys: <cid>enigma•reaction•pending•blueprint 1
+  bannedKeys: <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>, <cid>enigma•reaction•family•builderEvidence <realtime_yyyyMMdd>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•11
+  chance: 0.04
+  objects:
+  - prefab: piece_workbench
+    maxDistance: 18
+    maxHeight: 25
+  poke:
+  - self: true
+    parameter: enigma•reaction•accept•blueprint
+- prefab: Player
+  type: poke, enigma•reaction•barker•present•rivalBlueprintBuilders
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•11
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, <rest_1>
+    3: int, 0
+- prefab: Feast
+  type: poke, enigma•feast•decay
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•12
+  chance: 0.02
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 22
+    maxHeight: 25
+    parameter: enigma•reaction•candidate•feastGuest
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•reaction•candidate•feastGuest
+  bannedKeys: <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>, <cid>enigma•reaction•family•feast <realtime_yyyyMMdd>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•12
+  exec: <save_<cid>enigma•reaction•cooldown_<realtime_yyyyMMddHH>> <save_<cid>enigma•reaction•family•feast_<realtime_yyyyMMdd>>
+  spawn:
+  - prefab: sfx_haldor_laugh
+    pos: 0,8,1
+    triggerRules: false
+  - prefab: vfx_Place_smallitem
+    pos: 0,3,0
+    delay: 0.4
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: enigma•reaction•barker•present•feastGuests <enigma•reaction•barker•feastGuests>
+    delay: 0.7
+- prefab: Player
+  type: poke, enigma•reaction•barker•present•feastGuests
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•12
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, <rest_1>
+    3: int, 0
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: state, resetcloth
+  maxY: 3999
+  # Meet anchor is fixed at x=9464; its required search radius is 100 m.
+  minX: 9300
+  bannedKeys: <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>, <cid>enigma•reaction•family•memorial <realtime_yyyyMMdd>, enigma•reaction•graveyard•used 1
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•13
+  chance: 0.04
+  objects:
+  - prefab: LocationProxy
+    filter: int, meet248•anchor, 1
+    maxDistance: 100
+    maxHeight: 120
+  - prefab: Chest
+    filter: int, enigma•graveyard•relocated, 1
+    maxDistance: 100
+    maxHeight: 120
+  poke:
+  - self: true
+    parameter: enigma•reaction•accept•graveyard
+- prefab: Player
+  type: poke, enigma•reaction•barker•present•graveyardVisitors
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•13
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, <rest_1>
+    3: int, 0
+- prefab: LocationProxy
+  type: create
+  filter: int, enigma•ravineNext•pad, 1
+  bannedFilter: int, enigma•reaction•ravine•used, 1
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•14
+  chance: 0.08
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 100
+    maxHeight: 160
+    parameter: enigma•reaction•candidate•ravine <zdo>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•reaction•candidate•ravine
+  bannedKeys: <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>, <cid>enigma•reaction•family•expedition <realtime_yyyyMMdd>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•14
+  poke:
+  - target: <par1>
+    parameter: enigma•reaction•commit•ravine <zdo>
+- prefab: LocationProxy
+  type: poke, enigma•reaction•commit•ravine
+  filter: int, enigma•ravineNext•pad, 1
+  bannedFilter: int, enigma•reaction•ravine•used, 1
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•14
+  data: int, enigma•reaction•ravine•used, 1
+  injectData: true
+  spawn:
+  - prefab: vfx_Place_smallitem
+    pos: -2,2,0
+    triggerRules: false
+  - prefab: sfx_dverger_vo_idle
+    pos: 5,4,1
+    delay: 0.3
+    triggerRules: false
+  poke:
+  - target: <par1>
+    parameter: enigma•reaction•message•ravine
+- prefab: Player
+  type: poke, enigma•reaction•message•ravine
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•14
+  poke:
+  - self: true
+    parameter: enigma•reaction•barker•present•ravineProspectors <enigma•reaction•barker•ravineProspectors>
+  exec: <save_<cid>enigma•reaction•cooldown_<realtime_yyyyMMddHH>> <save_<cid>enigma•reaction•family•expedition_<realtime_yyyyMMdd>>
+- prefab: Player
+  type: poke, enigma•reaction•barker•present•ravineProspectors
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•14
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, <rest_1>
+    3: int, 0
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, recoverToSkyPath
+  bannedKeys: <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>, <cid>enigma•reaction•family•skypath <realtime_yyyyMMdd>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•15
+  chance: 0.18
+  exec: <save_<cid>enigma•reaction•cooldown_<realtime_yyyyMMddHH>> <save_<cid>enigma•reaction•family•skypath_<realtime_yyyyMMdd>>
+  poke:
+  - self: true
+    parameter: enigma•reaction•present•skypath
+    delay: 0.5
+- prefab: Player
+  type: poke, enigma•reaction•present•skypath
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•15
+  spawn:
+  - prefab: fx_BonusYield
+    pos: 0,5,1
+    triggerRules: false
+  - prefab: sfx_charred_mage_spawn_staff
+    pos: 0,8,1
+    delay: 0.3
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: enigma•reaction•barker•present•skypathPredecessors <enigma•reaction•barker•skypathPredecessors>
+    delay: 0.5
+- prefab: Player
+  type: poke, enigma•reaction•barker•present•skypathPredecessors
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•15
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><size=75%><color=white><rest_1></color></size><br><br><br><br><br><br><br><br><br><br><br></color>"
+    3: int, 0
+    overwrite: true
+    repeat: 10
+    repeatInterval: 0.3
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: state, resetcloth
+  keys: <cid>enigma•reaction•pending•immuneWitness 1
+  bannedKeys: <cid>enigma•reaction•pending•any 1, <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>, <cid>enigma•reaction•family•witness <realtime_yyyyMMdd>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•18
+  filter: int, ewp_immunePlayerSessionSuspicion, 1;24
+  chance: 0.04
+  poke:
+  - self: true
+    parameter: enigma•reaction•accept•witness
+- prefab: Player
+  type: poke, enigma•reaction•barker•present•antiDuplicationWitnesses
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•18
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, <rest_1>
+    3: int, 0
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: state, resetcloth
+  keys: <cid>enigma•reaction•pending•immuneWitness 1
+  filter: int, ewp_immunePlayerSessionSuspicion, 25;2147483647
+  exec: <clear_<cid>enigma•reaction•pending•immuneWitness>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, evaluateDvergrBloodDebt
+  keys: <cid>dvergrblooddebt 100;999999
+  bannedKeys: <cid>dvergrkiller 1, <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>, <cid>enigma•reaction•family•bloodDebt <realtime_yyyyMMdd>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•19
+  exec: <save_<cid>enigma•reaction•cooldown_<realtime_yyyyMMddHH>> <save_<cid>enigma•reaction•family•bloodDebt_<realtime_yyyyMMdd>>
+  spawn:
+  - prefab: sfx_dverger_vo_idle
+    pos: -12,8,1
+    triggerRules: false
+  - prefab: sfx_dverger_vo_attack
+    pos: 12,-8,1
+    delay: 0.35
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: enigma•reaction•barker•present•dvergrBloodDebtMessenger <enigma•reaction•barker•dvergrBloodDebtMessenger>
+    delay: 0.6
+- prefab: Player
+  type: poke, enigma•reaction•barker•present•dvergrBloodDebtMessenger
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•19
+  poke:
+  - prefab: Player
+    self: true
+    position: <x>,<z>,<add_2_<y>>
+    maxDistance: 96
+    maxHeight: 96
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_2_<y>>, nearby, <rest_1>'
+    delay: 1.4
+- prefab: flying_core
+  type: poke, teleportToFloatingIslandDown
+  filter: int, isFloatingIslandEntranceCore, 1
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•20
+  poke:
+  - prefab: LocationProxy
+    filter: int, floatingIslandBlueprintTriggerSkull, 1
+    limit: 1
+    maxDistance: 150
+    maxHeight: 2300
+    parameter: enigma•reaction•island•markDeparted
+- prefab: LocationProxy
+  type: poke, enigma•reaction•island•markDeparted
+  filter: int, floatingIslandBlueprintTriggerSkull, 1
+  bannedFilter: int, enigma•reaction•island•departed, 1
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•20
+  data: int, enigma•reaction•island•departed, 1
+  injectData: true
+- prefab: LocationProxy
+  type: poke, teleportToFloatingIslandUp
+  filters:
+  - int, floatingIslandBlueprintTriggerSkull, 1
+  - int, enigma•reaction•island•departed, 1
+  bannedFilter: int, enigma•reaction•island•aftermathUsed, 1
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•20
+  poke:
+  - target: <par1>
+    parameter: enigma•reaction•candidate•islandAftermath <zdo>
+    delay: 1
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•reaction•candidate•islandAftermath
+  bannedKeys: <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>, <cid>enigma•reaction•family•island <realtime_yyyyMMdd>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•20
+  chance: 0.2
+  poke:
+  - target: <par1>
+    parameter: enigma•reaction•commit•islandAftermath <zdo>
+- prefab: LocationProxy
+  type: poke, enigma•reaction•commit•islandAftermath
+  filters:
+  - int, floatingIslandBlueprintTriggerSkull, 1
+  - int, enigma•reaction•island•departed, 1
+  bannedFilter: int, enigma•reaction•island•aftermathUsed, 1
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•20
+  data: int, enigma•reaction•island•aftermathUsed, 1
+  injectData: true
+  spawn:
+  - prefab: fx_BonusYield
+    pos: 0,5,1
+    triggerRules: false
+  - prefab: vfx_pick_wisp
+    pos: 4,2,1
+    delay: 0.4
+    triggerRules: false
+  poke:
+  - target: <par1>
+    parameter: enigma•reaction•message•islandAftermath
+- prefab: Player
+  type: poke, enigma•reaction•message•islandAftermath
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•20
+  poke:
+  - self: true
+    parameter: enigma•reaction•barker•present•builderIslandAftermath <enigma•reaction•barker•builderIslandAftermath>
+  exec: <save_<cid>enigma•reaction•cooldown_<realtime_yyyyMMddHH>> <save_<cid>enigma•reaction•family•island_<realtime_yyyyMMdd>>
+- prefab: Player
+  type: poke, enigma•reaction•barker•present•builderIslandAftermath
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•20
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><size=75%><color=white><rest_1></color></size><br><br><br><br><br><br><br><br><br><br><br></color>"
+    3: int, 0
+    overwrite: true
+    repeat: 10
+    repeatInterval: 0.3
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•reaction•accept•rift
+  minY: 4000
+  keys: <cid>enigma•reaction•pending•rift 1
+  bannedKeys: <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>, <cid>enigma•reaction•family•rift <realtime_yyyyMMdd>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•07
+  exec: <clear_<cid>enigma•reaction•pending•rift> <save_<cid>enigma•reaction•cooldown_<realtime_yyyyMMddHH>> <save_<cid>enigma•reaction•family•rift_<realtime_yyyyMMdd>>
+  spawn:
+  - prefab: vfx_pick_wisp
+    pos: 0,8,1
+    triggerRules: false
+  - prefab: fx_ShieldCharge_2
+    pos: 5,2,1
+    rot: <randi_1_180>,<randi_1_180>,<randi_1_180>
+    delay: 0.5
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: enigma•reaction•barker•present•stoneCircleRiftEcho <enigma•reaction•barker•stoneCircleRiftEcho>
+    delay: 0.8
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•reaction•accept•tombstoneEcho
+  maxY: 3999
+  keys: <cid>enigma•reaction•pending•tombstoneEcho 1
+  bannedKeys: <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>, <cid>enigma•reaction•family•memorial <realtime_yyyyMMdd>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•08
+  exec: <clear_<cid>enigma•reaction•pending•tombstoneEcho> <save_<cid>enigma•reaction•cooldown_<realtime_yyyyMMddHH>> <save_<cid>enigma•reaction•family•memorial_<realtime_yyyyMMdd>>
+  spawn:
+  - prefab: vfx_pick_wisp
+    pos: 0,5,1
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: enigma•reaction•barker•present•tombstoneEchoes <enigma•reaction•barker•tombstoneEchoes>
+    delay: 0.5
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•reaction•accept•blueprint
+  maxY: 3999
+  keys: <cid>enigma•reaction•pending•blueprint 1
+  bannedKeys: <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>, <cid>enigma•reaction•family•builderEvidence <realtime_yyyyMMdd>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•11
+  exec: <clear_<cid>enigma•reaction•pending•blueprint> <save_<cid>enigma•reaction•cooldown_<realtime_yyyyMMddHH>> <save_<cid>enigma•reaction•family•builderEvidence_<realtime_yyyyMMdd>>
+  spawn:
+  - prefab: vfx_Place_smallitem
+    pos: -2,3,0
+    triggerRules: false
+  - prefab: vfx_Place_smallitem
+    pos: 2,3,0
+    delay: 0.3
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: enigma•reaction•barker•present•rivalBlueprintBuilders <enigma•reaction•barker•rivalBlueprintBuilders>
+    delay: 0.6
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•reaction•accept•graveyard
+  maxY: 3999
+  bannedKeys: <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>, <cid>enigma•reaction•family•memorial <realtime_yyyyMMdd>, enigma•reaction•graveyard•used 1
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•13
+  exec: <save_enigma•reaction•graveyard•used_1> <save_<cid>enigma•reaction•cooldown_<realtime_yyyyMMddHH>> <save_<cid>enigma•reaction•family•memorial_<realtime_yyyyMMdd>>
+  spawn:
+  - prefab: vfx_pick_wisp
+    pos: 0,6,1
+    triggerRules: false
+  - prefab: fx_BonusYield
+    pos: 3,2,0
+    delay: 0.5
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: enigma•reaction•barker•present•graveyardVisitors <enigma•reaction•barker•graveyardVisitors>
+    delay: 0.8
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•reaction•accept•witness
+  keys: <cid>enigma•reaction•pending•immuneWitness 1
+  bannedKeys: <cid>enigma•reaction•pending•any 1, <cid>enigma•reaction•cooldown <realtime_yyyyMMddHH>, <cid>enigma•reaction•family•witness <realtime_yyyyMMdd>
+  bannedGlobalKeys: enigma•reaction•disabled,enigma•reaction•disable•18
+  filter: int, ewp_immunePlayerSessionSuspicion, 1;24
+  exec: <clear_<cid>enigma•reaction•pending•immuneWitness> <save_<cid>enigma•reaction•cooldown_<realtime_yyyyMMddHH>> <save_<cid>enigma•reaction•family•witness_<realtime_yyyyMMdd>>
+  spawn:
+  - prefab: vfx_spawn_small
+    pos: -12,8,2
+    triggerRules: false
+  - prefab: vfx_spawn_small
+    pos: 13,-7,2
+    delay: 0.8
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: enigma•reaction•barker•present•antiDuplicationWitnesses <enigma•reaction•barker•antiDuplicationWitnesses>
+    delay: 1.1

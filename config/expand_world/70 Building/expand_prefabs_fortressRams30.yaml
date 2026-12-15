@@ -1,0 +1,55 @@
+# Players bring their own siege engines. Existing supplied rams still follow fortress cleanup.
+- prefab: BatteringRam
+  type: poke, enigma•fort30ram•vanish
+  filters:
+  - int, enigma•skyStarter•owned, 1
+  - int, enigma•fort30ram•supplied, 1
+  - long, creator, 0
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_enigma•skyStarter•run>'''
+  objects:
+  - prefab: LocationProxy
+    maxDistance: 380
+    maxHeight: 1000
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 30
+    - int, enigma•skyStarter•state, 7
+    - string, enigma•skyStarter•run, <par1>
+    - long, enigma•fort30•collapseAt, 1;<ticks>
+  objectsLimit: 1;1
+  data: int, enigma•nonKillDeparture, 1
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•fort30ram•commit, <par1>
+    delay: 0.05
+# ╰─ Recheck the cleanup mark, then quietly remove the supplied ram.
+- prefab: BatteringRam
+  type: poke, enigma•fort30ram•commit
+  filters:
+  - int, enigma•skyStarter•owned, 1
+  - int, enigma•fort30ram•supplied, 1
+  - long, creator, 0
+  - int, enigma•nonKillDeparture, 1
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_enigma•skyStarter•run>'''
+  remove: true
+  triggerRules: false
+- prefab: BatteringRam
+  type: poke, enigma•fort30ram•adminClear
+  filters:
+  - int, enigma•skyStarter•owned, 1
+  - int, enigma•fort30ram•supplied, 1
+  - long, creator, 0
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_enigma•skyStarter•run>'''
+  remove: true
+  triggerRules: false
+  objects:
+  - prefab: LocationProxy
+    maxDistance: 380
+    maxHeight: 1000
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 30
+    - int, enigma•skyStarter•state, 3
+    - string, enigma•skyStarter•run, <par1>
+  objectsLimit: 1;1

@@ -1,0 +1,161 @@
+# Existing encounter wakes repair nearby tree coverage at most once per120s per run; legacy250m restoration remains intact.
+- name: enigma•fortVI•treeSmall
+  persistent: true
+  floats:
+  - enigma•fortVI•treeScalar, <float_scaleScalar=1>
+  - scaleScalar, <mul_<float_scaleScalar=1>_0.1>
+  ints:
+  - enigma•fortVI•treeSmall, 1
+  strings:
+  - enigma•fortVI•treeRun, <par1>
+  vecs:
+  - enigma•fortVI•treeScale, <vec_scale=<float_scaleScalar=1>,<float_scaleScalar=1>,<float_scaleScalar=1>>
+  - scale, <enigma•fort4020•treeScale>
+- name: enigma•fortVI•treeRestore
+  persistent: true
+  floats:
+  - scaleScalar, <float_enigma•fortVI•treeScalar=1>
+  ints:
+  - enigma•fortVI•treeSmall, 0
+  vecs:
+  - scale, <vec_enigma•fortVI•treeScale>
+- prefab: LocationProxy
+  separate: true
+  type: poke, enigma•fort29•wake
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 30
+  - int, enigma•skyStarter•state, 2
+  bannedFilter: int, e21•reset•condemned, 1
+  condition: '''<string_enigma•skyStarter•run>'' != '''' AND (''<string_enigma•fortXLIX•treeScanRun>'' != ''<string_enigma•skyStarter•run>'' OR <ticks> >= <long_enigma•fortXLIX•nextTreeScan>)'
+  data: enigma•fortXLIX•treeScanReceipt
+  injectData: true
+  poke:
+  - prefab: BlackIce_Core
+    maxDistance: 2
+    maxHeight: 75
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - string, enigma•blackIce•run, <string_enigma•skyStarter•coreRun>
+    - float, health, 0.001;1000000000
+    limit: 1
+    pars: enigma•fort49•treeScope, <string_enigma•skyStarter•run>, <string_enigma•skyStarter•coreRun>
+  objects:
+  - prefab: Player
+    maxDistance: 128
+    maxHeight: 330
+    filters:
+    - int, dead, 0
+    - float, health, 0.001;1E30
+  - prefab: BlackIce_Core
+    maxDistance: 2
+    maxHeight: 75
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - string, enigma•blackIce•run, <string_enigma•skyStarter•coreRun>
+    - float, health, 0.001;1000000000
+  bannedObjects:
+  - prefab: BlackIce_Core
+    maxDistance: 2
+    maxHeight: 75
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - string, enigma•blackIce•run, <string_enigma•skyStarter•coreRun>
+    - float, health, 0.001;1000000000
+  bannedObjectsLimit: 2
+- prefab: TreeBase,SnowFirTree_small,FirTree_small
+  type: poke, enigma•fortVI•treeShrink
+  bannedFilter: int, enigma•fortVI•treeSmall, 1
+  condition: '''<par1>'' != '''' AND <distance_<pos>_<par2>> <= 240'
+  swap:
+  - prefab: <prefab>
+    data: enigma•fortVI•treeSmall
+    triggerRules: false
+  triggerRules: false
+- prefab: LocationProxy
+  separate: true
+  types:
+  - poke, enigma•skyAuto•cleanup
+  - poke, enigma•skyAuto•recover
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 30
+  - int, enigma•skyStarter•state, 7;9
+  condition: (<int_enigma•skyStarter•state> != 7 OR (<ticks> >= <long_enigma•fort30•collapseAt=0> AND (<int_enigma•fort30•passes=0> > 0 OR <int_enigma•fort30•band=0> >= 26)))
+  poke:
+  - prefab: TreeBase,SnowFirTree_small,FirTree_small
+    maxDistance: 250
+    maxHeight: 1000
+    filters:
+    - int, enigma•fortVI•treeSmall, 1
+    - string, enigma•fortVI•treeRun, <string_enigma•skyStarter•run>
+    pars: enigma•fortVI•treeRestore, <string_enigma•skyStarter•run>
+- prefab: LocationProxy
+  separate: true
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 30
+  - int, enigma•skyStarter•state, 7;9
+  poke:
+  - prefab: TreeBase,SnowFirTree_small,FirTree_small
+    maxDistance: 250
+    maxHeight: 1000
+    filters:
+    - int, enigma•fortVI•treeSmall, 1
+    - string, enigma•fortVI•treeRun, <string_enigma•skyStarter•run>
+    pars: enigma•fortVI•treeRestore, <string_enigma•skyStarter•run>
+  type: poke, enigma•fort30•collapseWake
+  condition: (<int_enigma•skyStarter•state> != 7 OR (<ticks> >= <long_enigma•fort30•collapseAt=0> AND (<int_enigma•fort30•passes=0> > 0 OR <int_enigma•fort30•band=0> >= 26))) AND ((<int_enigma•skyStarter•state> = 7 AND <int_enigma•fort30•band> >= 0 AND <int_enigma•fort30•band> <= 25) AND (<long_ewp_enigma•fort4963•treeScanAfter=0> <= <ticks> OR <long_ewp_enigma•fort4963•treeScanAfter=0> > <addlong_<ticks>_10000000>))
+  data: long, ewp_enigma•fort4963•treeScanAfter, <addlong_<ticks>_10000000>
+  injectData: true
+  triggerRules: false
+- prefab: LocationProxy
+  separate: true
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 30
+  - int, enigma•skyStarter•state, 7;9
+  poke:
+  - prefab: TreeBase,SnowFirTree_small,FirTree_small
+    maxDistance: 250
+    maxHeight: 1000
+    filters:
+    - int, enigma•fortVI•treeSmall, 1
+    - string, enigma•fortVI•treeRun, <string_enigma•skyStarter•run>
+    pars: enigma•fortVI•treeRestore, <string_enigma•skyStarter•run>
+  type: poke, enigma•fort30•collapseWake
+  condition: (<int_enigma•skyStarter•state> != 7 OR (<ticks> >= <long_enigma•fort30•collapseAt=0> AND (<int_enigma•fort30•passes=0> > 0 OR <int_enigma•fort30•band=0> >= 26))) AND (NOT (<int_enigma•skyStarter•state> = 7 AND <int_enigma•fort30•band> >= 0 AND <int_enigma•fort30•band> <= 25))
+- prefab: TreeBase,SnowFirTree_small,FirTree_small
+  type: poke, enigma•fortVI•treeRestore
+  filter: int, enigma•fortVI•treeSmall, 1
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_enigma•fortVI•treeRun>'''
+  swap:
+  - prefab: <prefab>
+    data: enigma•fortVI•treeRestore
+    triggerRules: false
+  triggerRules: false
+
+- name: enigma•fortXLIX•treeScanReceipt
+  strings:
+  - enigma•fortXLIX•treeScanRun, <string_enigma•skyStarter•run>
+  longs:
+  - enigma•fortXLIX•nextTreeScan, <addlong_<ticks>_1200000000>
+
+# Measure the full requested sphere from the live heart, not its ground anchor.
+- prefab: BlackIce_Core
+  type: poke, enigma•fort49•treeScope
+  filter: int, enigma•blackIce•heart, 1
+  bannedFilter: int, e21•reset•condemned, 1
+  condition: '''<par1>'' != '''' AND ''<par2>'' != '''' AND ''<par2>'' = ''<string_enigma•blackIce•run>'' AND <float_health=0> > 0 AND ''<string_e6•reset•clearOperation>'' = '''''
+  poke:
+  - prefab: TreeBase,SnowFirTree_small
+    maxDistance: 240
+    maxHeight: 240
+    bannedFilter: int, enigma•fortVI•treeSmall, 1
+    pars: enigma•fortVI•treeShrink, <par1>, <pos>
+  - prefab: FirTree_small
+    maxDistance: 60
+    maxHeight: 240
+    filter: long, creator, 0
+    bannedFilter: int, enigma•fortVI•treeSmall, 1
+    pars: enigma•fortVI•treeShrink, <par1>, <pos>

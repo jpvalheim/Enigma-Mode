@@ -1,0 +1,104 @@
+# Lower Skuggs awaken only after the existing genuine-defeat receipt.
+# Reuse fortress recovery; no new timer, global scan, or change to upper crossfire.
+- prefab: LocationProxy
+  types:
+  - poke, enigma•fortVI•armSkuggs
+  - poke, enigma•fort29•wake
+  - poke, enigma•skyAuto•recover
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 30
+  - int, enigma•skyStarter•state, 2
+  bannedFilter: int, e21•reset•condemned, 1
+  condition: '''<string_enigma•skyStarter•run>'' != '''' AND <load_enigma•fort29•paid•<string_enigma•skyStarter•run>•gammelfather=0> = 1 AND <load_enigma•fort29•corePaid•<string_enigma•skyStarter•coreRun>=0>
+    = 0'
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 60
+    maxHeight: 70
+    filters:
+    - int, enigma•fortVI•skuggPlaceholder, 1
+    - string, enigma•skyStarter•run, <string_enigma•skyStarter•run>
+    limit: 11
+    pars: enigma•fortVI•awakenSkugg, <string_enigma•skyStarter•run>
+# Small independent delays spread the native swaps; commit rechecks original defeat/reset conditions.
+- prefab: LocationProxy
+  type: poke, enigma•fortVI•awakenSkugg
+  filter: int, enigma•fortVI•skuggPlaceholder, 1
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_enigma•skyStarter•run>'' AND <load_enigma•fort29•paid•<par1>•gammelfather=0> = 1 AND <load_enigma•fort29•corePaid•<string_enigma•skyStarter•coreRun>=0>
+    = 0'
+  bannedFilter: int, e21•reset•condemned, 1
+  poke:
+  - self: true
+    pars: enigma•fortVI•awakenSkuggCommit, <par1>
+    delay: <randf_0_0.7>
+- prefab: LocationProxy
+  type: poke, enigma•fortVI•awakenSkuggCommit
+  filter: int, enigma•fortVI•skuggPlaceholder, 1
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_enigma•skyStarter•run>'' AND <load_enigma•fort29•paid•<par1>•gammelfather=0> = 1 AND <load_enigma•fort29•corePaid•<string_enigma•skyStarter•coreRun>=0>
+    = 0'
+  bannedFilter: int, e21•reset•condemned, 1
+  swap:
+  - prefab: piece_Charred_Balista
+    data: enigma•fort30•spot•<string_enigma•skyStarter•id>
+    owner: 0
+    triggerRules: false
+  triggerRules: false
+- prefab: LocationProxy
+  types:
+  - poke, enigma•skyAuto•cleanup
+  - poke, enigma•skyAuto•recover
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 30
+  - int, enigma•skyStarter•state, 7;9
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 60
+    maxHeight: 70
+    filters:
+    - int, enigma•fortVI•skuggPlaceholder, 1
+    - string, enigma•skyStarter•run, <string_enigma•skyStarter•run>
+    limit: 11
+    pars: enigma•fortVI•clearSkugg, <string_enigma•skyStarter•run>
+- prefab: LocationProxy
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 30
+  - int, enigma•skyStarter•state, 7;9
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 60
+    maxHeight: 70
+    filters:
+    - int, enigma•fortVI•skuggPlaceholder, 1
+    - string, enigma•skyStarter•run, <string_enigma•skyStarter•run>
+    limit: 11
+    pars: enigma•fortVI•clearSkugg, <string_enigma•skyStarter•run>
+  type: poke, enigma•fort30•collapseWake
+  condition: (<int_enigma•skyStarter•state> = 7 AND <int_enigma•fort30•band> >= 0 AND <int_enigma•fort30•band> <= 25) AND (<long_ewp_enigma•fort4963•skuggScanAfter=0> <= <ticks> OR <long_ewp_enigma•fort4963•skuggScanAfter=0> > <addlong_<ticks>_10000000>)
+  data: long, ewp_enigma•fort4963•skuggScanAfter, <addlong_<ticks>_10000000>
+  injectData: true
+  triggerRules: false
+- prefab: LocationProxy
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 30
+  - int, enigma•skyStarter•state, 7;9
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 60
+    maxHeight: 70
+    filters:
+    - int, enigma•fortVI•skuggPlaceholder, 1
+    - string, enigma•skyStarter•run, <string_enigma•skyStarter•run>
+    limit: 11
+    pars: enigma•fortVI•clearSkugg, <string_enigma•skyStarter•run>
+  type: poke, enigma•fort30•collapseWake
+  condition: NOT (<int_enigma•skyStarter•state> = 7 AND <int_enigma•fort30•band> >= 0 AND <int_enigma•fort30•band> <= 25)
+- prefab: LocationProxy
+  type: poke, enigma•fortVI•clearSkugg
+  filter: int, enigma•fortVI•skuggPlaceholder, 1
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_enigma•skyStarter•run>'''
+  remove: true
+  triggerRules: false

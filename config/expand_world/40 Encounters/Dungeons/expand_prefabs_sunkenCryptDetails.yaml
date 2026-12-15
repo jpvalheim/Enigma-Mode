@@ -1,0 +1,152 @@
+# One title handshake per barrel; one 0.6s props-only mining AoE per Writhan per3s. No terrain/character damage.
+- prefab: piece_chest_barrel
+  type: create
+  filters:
+  - int, enigma•dungeon•entranceReceipt, 1
+  - string, enigma•encounter•family, sunken
+  bannedFilter: int, enigma•crypt289•tier, 1;3
+  poke:
+  - self: true
+    pars: enigma•crypt289•requestTitle
+    delay: 2
+- prefab: piece_chest_barrel
+  type: poke, enigma•crypt289•requestTitle
+  filter: string, enigma•encounter•family, sunken
+  bannedFilter: int, enigma•crypt289•tier, 1;3
+  poke:
+  - prefab: CastleKit_groundtorch_green,CastleKit_groundtorch_blue,CastleKit_groundtorch
+    filter: int, sunkenCryptTier, 1;3
+    maxDistance: 64
+    maxHeight: 6000
+    random: false
+    limit: 1
+    pars: enigma•crypt289•replyTitle, <zdo>
+- prefab: CastleKit_groundtorch_green,CastleKit_groundtorch_blue,CastleKit_groundtorch
+  type: poke, enigma•crypt289•replyTitle
+  filter: int, sunkenCryptTier, 1;3
+  poke:
+  - target: <par1>
+    pars: enigma•crypt289•commitTitle, <int_sunkenCryptTier>
+- prefab: piece_chest_barrel
+  type: poke, enigma•crypt289•commitTitle
+  filter: string, enigma•encounter•family, sunken
+  condition: <par1> >= 1 AND <par1> <= 3 AND <int_enigma•crypt289•tier> != <par1>
+  data: int, enigma•crypt289•tier, <par1>
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•crypt289•refreshTitle, <par1>
+    delay: 0.01
+# Modern barrels are born with this exact title. Keep tier data without replacing an already titled chest.
+- prefab: piece_chest_barrel
+  type: poke, enigma•crypt289•refreshTitle
+  filter: int, enigma•crypt289•tier, <par1>
+  condition: '"title•<string_Container.m_name>" != "title•<enigmaText.MorkBarrel369.Name>"'
+  data: enigma•crypt289•title
+  injectData: false
+  triggerRules: false
+- name: enigma•crypt289•title
+  ints:
+  - enigma•crypt289•tier, <par1>
+  strings:
+  - Container.m_name, <enigmaText.MorkBarrel369.Name>
+- prefab: Writhan
+  type: state, action *
+  globalKeys: allowspicers
+  locations: SunkenCrypt4
+  locationDistance: 70
+  minY: 4000
+  condition: ('attack' IN '<lower_<par>>' OR 'bite' IN '<lower_<par>>') AND <realtime> >= <long_enigma•crypt289•strikeAfter> AND <int_dead=0> = 0 AND <float_health=<float_max_health=1>> > 0
+  data: long, enigma•crypt289•strikeAfter, <addlong_<realtime>_3>
+  injectData: true
+  spawn:
+  - prefab: troll_groundslam_aoe
+    pos: 0,1.5,0
+    data: enigma•crypt289•miningStrike
+    delay: 0.45
+    triggerRules: false
+    removeDelay: 1.5
+- name: enigma•crypt289•miningStrike
+  persistent: false
+  ints:
+  - Aoe.m_hitProps, 1
+  - Aoe.m_hitCharacters, 0
+  - Aoe.m_hitOwner, 0
+  - Aoe.m_hitParent, 0
+  - Aoe.m_hitFriendly, 0
+  - Aoe.m_hitEnemy, 0
+  - Aoe.m_hitSame, 0
+  - Aoe.m_hitTerrain, 0
+  - Aoe.m_toolTier, 3
+  - Aoe.m_useAttackSettings, 0
+  - Aoe.m_hitOnEnable, 1
+  - Aoe.m_useTriggers, 0
+  floats:
+  - Aoe.m_radius, 3
+  - Aoe.m_ttl, 0.6
+  - Aoe.m_activationDelay, 0.05
+  - Aoe.m_hitInterval, 0
+  - Aoe.m_damageSelf, 0
+- prefab: WitheredBone
+  globalKeys: allowspicers
+  type: create
+  locations: SunkenCrypt4
+  locationDistance: 70
+  minY: 4000
+  bannedFilter: playerPickedUp
+  chance: 0.9
+  swap:
+  - prefab: IronScrap
+    triggerRules: false
+- prefab: TreasureChest_sunkencrypt,TreasureChest_ashland_stone
+  type: change, InUse 1
+  globalKeys: allowspicers
+  locations: SunkenCrypt4
+  locationDistance: 70
+  minY: 4000
+  bannedFilters:
+  - int, enigma•crypt289•bonesRolled, 1
+  data: int, enigma•crypt289•bonesRolled, 1
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•crypt289•chestBones
+    delay: 0.01
+  filter: long, creator, 0
+- prefab: TreasureChest_sunkencrypt,TreasureChest_ashland_stone
+  type: poke, enigma•crypt289•chestBones
+  filter: int, enigma•crypt289•bonesRolled, 1
+  chance: 0.9
+  condition: <amount_WitheredBone> > 0
+  data: int, enigma•crypt289•boneCount, <amount_WitheredBone>
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•crypt289•replaceBones
+    delay: 0.01
+- prefab: TreasureChest_sunkencrypt,TreasureChest_ashland_stone
+  type: poke, enigma•crypt289•replaceBones
+  filters:
+  - int, enigma•crypt289•bonesRolled, 1
+  - int, InUse, 0
+  bannedFilter: int, enigma•crypt289•bonesReplaced, 1
+  condition: <int_enigma•crypt289•boneCount> > 0 AND <amount_WitheredBone> = <int_enigma•crypt289•boneCount>
+  removeItems: WitheredBone, <int_enigma•crypt289•boneCount>
+  addItems: IronScrap, <int_enigma•crypt289•boneCount>
+  data: int, enigma•crypt289•bonesReplaced, 1
+  injectData: true
+# The first opening owns the existing one-time roll and quantity. An open chest
+# keeps that result dormant; closing wakes only the pending commit, never the roll.
+# A quick close before the original delayed commit is also safe: bonesReplaced
+# makes the two deliveries idempotent. Changed bone quantities remain untouched.
+- prefab: TreasureChest_sunkencrypt,TreasureChest_ashland_stone
+  type: change, InUse 0
+  filters:
+  - int, enigma•crypt289•bonesRolled, 1
+  - int, enigma•crypt289•bonesReplaced, 0
+  - int, InUse, 0
+  condition: <int_enigma•crypt289•boneCount> > 0
+  poke:
+  - self: true
+    pars: enigma•crypt289•replaceBones
+    delay: 0.01

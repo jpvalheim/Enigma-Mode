@@ -1,0 +1,119 @@
+
+# Fishing notifier router
+- prefab: sfx_fishingrod_swing
+  type: create
+  chance: 0.4
+  condition: ('stamp•<load_notifierfishingmessage3blocked30minutes<biome>>' != 'stamp•<load_enigma•notifierStage•epoch=1>') OR ('stamp•<load_notifierfishingmessage3blocked30minutesPocket>'
+    != 'stamp•<load_enigma•notifierStage•epoch=1>')
+  poke:
+  - self: true
+    parameter: checkFishingNotifier
+
+- prefab: sfx_fishingrod_swing
+  type: poke, checkFishingNotifierScopedXXVIII
+  condition: '''stamp•<load_notifierfishingmessage1blocked30minutes<par1>>'' != ''stamp•<load_enigma•notifierStage•epoch=1>'''
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: vfx_LightFoot
+    filter: int, blocksfishingprog, 1
+    maxDistance: 20
+  spawn:
+  - prefab: vfx_LightFoot
+    pos: 0,0,-12
+    data: int, blocksfishingprog, 1
+  exec: <save_notifierfishingmessage1blocked30minutes<par1>_<load_enigma•notifierStage•epoch=1>>
+
+- prefab: sfx_fishingrod_swing
+  type: poke, checkFishingNotifierScopedXXVIII
+  chance: 0.75
+  condition: '''stamp•<load_notifierfishingmessage1blocked30minutes<par1>>'' = ''stamp•<load_enigma•notifierStage•epoch=1>'' AND ''stamp•<load_notifierfishingmessage2blocked30minutes<par1>>''
+    != ''stamp•<load_enigma•notifierStage•epoch=1>'''
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: vfx_LightFoot
+    filter: int, blocksfishingprog, 1
+    maxDistance: 20
+  spawn:
+  - prefab: vfx_LightFoot
+    pos: 0,0,-12
+    data: int, blocksfishingprog, 1
+  poke:
+  - self: true
+    parameter: applyFishingNotifierSpice
+  exec: <save_notifierfishingmessage2blocked30minutes<par1>_<load_enigma•notifierStage•epoch=1>>
+
+- prefab: sfx_fishingrod_swing
+  type: poke, checkFishingNotifierScopedXXVIII
+  chance: 0.125
+  condition: '''stamp•<load_notifierfishingmessage2blocked30minutes<par1>>'' = ''stamp•<load_enigma•notifierStage•epoch=1>'' AND ''stamp•<load_notifierfishingmessage3blocked30minutes<par1>>''
+    != ''stamp•<load_enigma•notifierStage•epoch=1>'''
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: vfx_LightFoot
+    filter: int, blocksfishingprog, 1
+    maxDistance: 20
+  spawn:
+  - prefab: vfx_LightFoot
+    pos: 0,0,-12
+    data: int, blocksfishingprog, 1
+  poke:
+  - self: true
+    parameter: applyFishingNotifierSpice
+  exec: <save_notifierfishingmessage3blocked30minutes<par1>_<load_enigma•notifierStage•epoch=1>>
+
+- prefab: sfx_fishingrod_swing
+  type: poke, applyFishingNotifierSpice
+  biomes: Meadows,BlackForest
+  spawn:
+  - prefab: SpiceForests
+    pos: 0,0,-12
+- prefab: sfx_fishingrod_swing
+  type: poke, applyFishingNotifierSpice
+  biomes: Swamp,Ocean
+  spawn:
+  - prefab: SpiceOceans
+    pos: 0,0,-12
+- prefab: sfx_fishingrod_swing
+  type: poke, applyFishingNotifierSpice
+  biomes: Mountain
+  spawn:
+  - prefab: SpiceMountains
+    pos: 0,0,-12
+- prefab: sfx_fishingrod_swing
+  type: poke, applyFishingNotifierSpice
+  biomes: Plains
+  spawn:
+  - prefab: SpicePlains
+    pos: 0,0,-12
+- prefab: sfx_fishingrod_swing
+  type: poke, applyFishingNotifierSpice
+  biomes: Mistlands
+  spawn:
+  - prefab: SpiceMistlands
+    pos: 0,0,-12
+- prefab: sfx_fishingrod_swing
+  type: poke, applyFishingNotifierSpice
+  biomes: AshLands
+  spawn:
+  - prefab: SpiceAshlands
+    pos: 0,0,-12
+
+# Pocket activity has independent stage keys; classify only admitted notifier callbacks.
+- prefab: sfx_fishingrod_swing
+  type: poke, checkFishingNotifier
+  objects:
+  - prefab: LocationProxy,Skull1
+    filter: int, pocket•anchor, 1
+    maxDistance: 205
+    maxHeight: 200
+  objectsLimit: 1
+  poke:
+  - self: true
+    pars: checkFishingNotifierScopedXXVIII, Pocket
+  separate: true
+- prefab: sfx_fishingrod_swing
+  type: poke, checkFishingNotifier
+  poke:
+  - self: true
+    pars: checkFishingNotifierScopedXXVIII, <biome>
+  fallback: true

@@ -1,0 +1,310 @@
+#  Expand World Prefabs is developed by Jere Kuusela
+
+# Moose and Seal families settle near a Lingonberry patch.
+# Spawned family members cannot trigger another family spawn.
+# One-shot seed admission; retained families keep their original composition.
+- prefab: Moose
+  type: create
+  biomes: DeepNorth
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, dropsUnique, 1
+  - int, enigma•deepnorth•family•joined, 1
+  - int, enigma•deepnorth•family•admissionPending, 1
+  - int, tamed, 1
+  data: int, enigma•deepnorth•family•admissionPending, 1
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•deepnorth•family•admitMoose
+    delay: 0.05
+- prefab: Moose
+  type: poke, enigma•deepnorth•family•admitMoose
+  filter: int, enigma•deepnorth•family•admissionPending, 1
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, dropsUnique, 1
+  - int, enigma•deepnorth•family•joined, 1
+  - int, tamed, 1
+  weight: 2
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Moose
+  type: poke, enigma•deepnorth•family•admitMoose
+  weight: 1
+  filter: int, enigma•deepnorth•family•admissionPending, 1
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, dropsUnique, 1
+  - int, enigma•deepnorth•family•joined, 1
+  - int, tamed, 1
+  data: enigma•deepnorth•family•mooseLeader
+  injectData: true
+  spawn:
+  - prefab: Moose
+    data: enigma•deepnorth•family•mooseLevel3
+    pos: 3,2,0
+    rot: <randi_0_359>,0,0
+    triggerRules: true
+  poke:
+  - self: true
+    parameter: enigma•deepnorth•family•rollMooseExtra
+    chance: 0.2
+    delay: 0.4
+  - self: true
+    parameter: enigma•deepnorth•family•rollMooseExtra
+    chance: 0.2
+    delay: 0.8
+- prefab: Moose
+  type: poke, enigma•deepnorth•family•rollMooseExtra
+  filter: int, enigma•deepnorth•family•leader, 1
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, dropsUnique, 1
+  weight: 1
+  spawn:
+  - prefab: Moose
+    data: enigma•deepnorth•family•mooseMember
+    pos: <randi_-5_5>,<randi_-5_5>,0
+    rot: <randi_0_359>,0,0
+    triggerRules: true
+- prefab: Moose
+  type: poke, enigma•deepnorth•family•rollMooseExtra
+  filter: int, enigma•deepnorth•family•leader, 1
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, dropsUnique, 1
+  weight: 1
+  spawn:
+  - prefab: Moose_calf
+    data: enigma•deepnorth•family•mooseCalfMember
+    pos: <randi_-5_5>,<randi_-5_5>,0
+    rot: <randi_0_359>,0,0
+    triggerRules: true
+- prefab: Seal
+  type: create
+  bannedFilters:
+  - int, enigma•deepnorth•family•joined, 1
+  - int, enigma•deepnorth•family•admissionPending, 1
+  - int, tamed, 1
+  data: int, enigma•deepnorth•family•admissionPending, 1
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•deepnorth•family•admitSeal
+    delay: 0.05
+- prefab: Seal
+  type: poke, enigma•deepnorth•family•admitSeal
+  filter: int, enigma•deepnorth•family•admissionPending, 1
+  bannedFilters:
+  - int, enigma•deepnorth•family•joined, 1
+  - int, tamed, 1
+  weight: 2
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Seal
+  type: poke, enigma•deepnorth•family•admitSeal
+  weight: 3
+  filter: int, enigma•deepnorth•family•admissionPending, 1
+  bannedFilters:
+  - int, enigma•deepnorth•family•joined, 1
+  - int, tamed, 1
+  data: enigma•deepnorth•family•sealLeaderPending
+  injectData: true
+  spawn:
+  - prefab: Seal
+    data: enigma•deepnorth•family•sealLevel3
+    pos: 3,2,0
+    rot: <randi_0_359>,0,0
+    triggerRules: true
+  poke:
+  - self: true
+    parameter: enigma•deepnorth•family•rollSealExtra
+    chance: 0.2
+    delay: 0.4
+  - self: true
+    parameter: enigma•deepnorth•family•rollSealExtra
+    chance: 0.2
+    delay: 0.8
+  - self: true
+    parameter: enigma•deepnorth•family•finalizeSealFemale
+    delay: 2.5
+- prefab: Seal
+  type: poke, enigma•deepnorth•family•rollSealExtra
+  filter: int, enigma•deepnorth•family•leader, 1
+  weight: 1
+  spawn:
+  - prefab: Seal
+    data: enigma•deepnorth•family•sealLevel5
+    pos: <randi_-5_5>,<randi_-5_5>,0
+    rot: <randi_0_359>,0,0
+    triggerRules: true
+- prefab: Seal
+  type: poke, enigma•deepnorth•family•rollSealExtra
+  filter: int, enigma•deepnorth•family•leader, 1
+  weight: 1
+  spawn:
+  - prefab: Seal_Pup
+    data: enigma•deepnorth•family•sealPupMember
+    pos: <randi_-5_5>,<randi_-5_5>,0
+    rot: <randi_0_359>,0,0
+    triggerRules: true
+- prefab: Seal
+  type: poke, enigma•deepnorth•family•finalizeSealFemale
+  filters:
+  - int, enigma•deepnorth•family•leader, 1
+  - int, enigma•deepnorth•family•sealFemalePending, 1
+  data: enigma•deepnorth•family•sealLevel5Leader
+  injectData: false
+- prefab: Moose,Moose_calf,Seal,Seal_Pup
+  type: create
+  bannedFilter: int, enigma•deepnorth•family•homeSet, 1
+  poke:
+  - prefab: LingonberryBush
+    limit: 1
+    maxDistance: 120
+    maxHeight: 120
+    parameter: enigma•deepnorth•family•returnHome <zdo>
+    delay: 1
+- prefab: LingonberryBush
+  type: poke, enigma•deepnorth•family•returnHome
+  poke:
+  - target: <par_1>
+    parameter: enigma•deepnorth•family•commitHome <pos>
+- prefab: Moose,Moose_calf,Seal,Seal_Pup
+  type: poke, enigma•deepnorth•family•commitHome
+  bannedFilter: int, enigma•deepnorth•family•homeSet, 1
+  data: enigma•deepnorth•family•home
+  injectData: true
+- prefab: Softtissue
+  type: create
+  filter: int, pickedUp, 0
+  bannedFilter: int, enigma•deepnorth•mooseFeed•claimed, 1
+  poke:
+  - prefab: Moose,Moose_calf
+    bannedFilter: int, dead, 1
+    limit: 1
+    maxDistance: 12
+    maxHeight: 8
+    parameter: enigma•deepnorth•mooseFeed•consume <zdo>
+- prefab: Moose,Moose_calf
+  type: poke, enigma•deepnorth•mooseFeed•consume
+  bannedFilter: int, dead, 1
+  objectRpc:
+  - name: RPC_Heal
+    1: float, 250
+    2: bool, 1
+  spawn:
+  - prefab: sfx_eat
+    triggerRules: false
+  poke:
+  - target: <par_1>
+    parameter: enigma•deepnorth•mooseFeed•remove
+- prefab: Softtissue
+  type: poke, enigma•deepnorth•mooseFeed•remove
+  filter: int, pickedUp, 0
+  bannedFilter: int, enigma•deepnorth•mooseFeed•claimed, 1
+  remove: true
+  removeDelay: 0.05
+  triggerRules: false
+
+#  Datas
+  poke:
+  - self: true
+    pars: enigma•terminal•commit•2ff981a26528, <par1>
+- name: enigma•deepnorth•family•mooseMember
+  ints:
+  - enigma•deepnorth•family•joined, 1
+  - hasName, 1
+  - enigma•identity•baseSchema, 1
+  strings:
+  - "Character.m_name, <enigmaText.Display281.NorthernMoose.4e40e9de427e>"
+  - "Humanoid.m_name, <enigmaText.Display281.NorthernMoose.4e40e9de427e>"
+  - "enigma•identity•displayBase, <enigmaText.Display281.NorthernMoose.4e40e9de427e>"
+  rotation: <randi_0_359>,0,0
+
+- name: enigma•deepnorth•family•mooseCalfMember
+  ints:
+  - enigma•deepnorth•family•joined, 1
+  - hasName, 1
+  - enigma•identity•baseSchema, 1
+  strings:
+  - "Character.m_name, <enigmaText.Display281.NorthernMooseCalf.d3a3a2e39713>"
+  - "Humanoid.m_name, <enigmaText.Display281.NorthernMooseCalf.d3a3a2e39713>"
+  - "enigma•identity•displayBase, <enigmaText.Display281.NorthernMooseCalf.d3a3a2e39713>"
+  rotation: <randi_0_359>,0,0
+
+- name: enigma•deepnorth•family•sealPupMember
+  ints:
+  - enigma•deepnorth•family•joined, 1
+  rotation: <randi_0_359>,0,0
+
+- name: enigma•deepnorth•family•mooseLeader
+  ints:
+  - enigma•deepnorth•family•joined, 1
+  - enigma•deepnorth•family•leader, 1
+  - level, 1
+  - hasName, 1
+  - enigma•identity•baseSchema, 1
+  strings:
+  - "Character.m_name, <enigmaText.Display281.NorthernMoose.4e40e9de427e>"
+  - "Humanoid.m_name, <enigmaText.Display281.NorthernMoose.4e40e9de427e>"
+  - "enigma•identity•displayBase, <enigmaText.Display281.NorthernMoose.4e40e9de427e>"
+  rotation: <randi_0_359>,0,0
+
+- name: enigma•deepnorth•family•mooseLevel3
+  ints:
+  - enigma•deepnorth•family•joined, 1
+  - level, 3
+  - hasName, 1
+  - enigma•identity•baseSchema, 1
+  strings:
+  - "Character.m_name, <enigmaText.Display281.NorthernMoose.4e40e9de427e>"
+  - "Humanoid.m_name, <enigmaText.Display281.NorthernMoose.4e40e9de427e>"
+  - "enigma•identity•displayBase, <enigmaText.Display281.NorthernMoose.4e40e9de427e>"
+  rotation: <randi_0_359>,0,0
+
+- name: enigma•deepnorth•family•sealLeaderPending
+  ints:
+  - enigma•deepnorth•family•joined, 1
+  - enigma•deepnorth•family•leader, 1
+  - enigma•deepnorth•family•sealFemalePending, 1
+  rotation: <randi_0_359>,0,0
+
+- name: enigma•deepnorth•family•sealLevel3
+  ints:
+  - enigma•deepnorth•family•joined, 1
+  - level, 3
+  rotation: <randi_0_359>,0,0
+
+- name: enigma•deepnorth•family•sealLevel5
+  ints:
+  - enigma•deepnorth•family•joined, 1
+  - level, 3
+  rotation: <randi_0_359>,0,0
+
+- name: enigma•deepnorth•family•sealLevel5Leader
+  ints:
+  - enigma•deepnorth•family•joined, 1
+  - enigma•deepnorth•family•leader, 1
+  - enigma•deepnorth•family•sealFemalePending, 0
+  - level, 3
+
+- name: enigma•deepnorth•family•home
+  ints:
+  - enigma•deepnorth•family•homeSet, 1
+  vecs:
+  - spawnpoint, <par_1>
+
+- name: enigma•deepnorth•mooseFeed•claimedData
+  ints:
+  - enigma•deepnorth•mooseFeed•claimed, 1
+
+# Commit terminal guards synchronously before scheduling the original removal.
+# Parent data is retained for child-spawn inheritance; remove:true skips its write.
+- prefab: Softtissue
+  type: poke, enigma•terminal•commit•2ff981a26528
+  data: enigma•deepnorth•mooseFeed•claimedData
+  injectData: true

@@ -1,0 +1,95 @@
+# Delayed removals are not saved across restarts. Retire expired death helpers
+# when players return; ordinary flies and building-support skulls are untouched.
+- prefab: Flies,Skull1
+  type: poke, enigma•deathHelper•expire
+  condition: (<int_enigma•magic•corpse> = 1 AND <long_enigma•magic•corpseUntil> <= <realtime>) OR (<int_isUberSkull> = 1 AND <long_enigma•uber•helperUntil> <= <realtime>)
+  remove: true
+  triggerRules: true
+- prefab: Player
+  type: poke, enigma•pathRecovery424•expiredHelpers
+  condition: (<y> < 4000 OR <y> > 6000 OR ('<config_Enigma_mode>' = 'Development' AND <load_enigma•privateTest•enabled•<globalkey_enigma•world•id=unbound>=0> = 1)) AND ('w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'cid•<cid>' != 'cid•' AND 'cid•<cid>' != 'cid•0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> = 0 AND 'w•<par1>' = 'w•<globalkey_enigma•world•id=unbound>' AND 'body•<par2>' = 'body•<zdo>' AND 'peer•<par3>' = 'peer•<owner>' AND <distance_<pos>_<par4>> <= 40)
+  poke:
+  - prefab: Flies,Skull1
+    maxDistance: 80
+    maxHeight: 80
+    limit: 65
+    filters:
+    - enigma•deathHelper•corpsesDue
+    - enigma•deathHelper•uberDue
+    filterLimit: 1
+    pars: enigma•deathHelper•expireBatch, <pokecount_1=0>
+  - self: <ge_<pokecount_1=0>_65>
+    pars: enigma•pathRecovery424•expiredHelperOverflow, <par1>, <par2>, <par3>, <par4>
+  - prefab: Flies
+    maxDistance: 192
+    maxHeight: 192
+    limit: 16
+    filters:
+    - int, rc123•probe, 1
+    - int, rc123•index, 1;4
+    - long, rc123•until, 1;<sublong_<realtime>_65>
+    - string, rc123•world, <globalkey_enigma•world•id=unbound>
+    pars: rc123•retire, revisit
+  - prefab: Skull1
+    maxDistance: 80
+    maxHeight: 64
+    limit: 2
+    filters:
+    - int, p10ds•anchor, 1
+    - int, p10ds•complete, 0
+    - string, p10ds•world, <globalkey_enigma•world•id=unbound>
+    - int, p10ds•variant, 1;8
+    - long, p10ds•retryAfter, -9223372036854775808;<addlong_<realtime>_1>
+    pars: p10ds•resume263, revisit
+    delay: 0.25
+- prefab: Player
+  type: poke, enigma•pathRecovery424•expiredHelpers
+  condition: NOT (<y> < 4000 OR <y> > 6000 OR ('<config_Enigma_mode>' = 'Development' AND <load_enigma•privateTest•enabled•<globalkey_enigma•world•id=unbound>=0> = 1)) AND ('w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'cid•<cid>' != 'cid•' AND 'cid•<cid>' != 'cid•0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> = 0 AND 'w•<par1>' = 'w•<globalkey_enigma•world•id=unbound>' AND 'body•<par2>' = 'body•<zdo>' AND 'peer•<par3>' = 'peer•<owner>' AND <distance_<pos>_<par4>> <= 40)
+  poke:
+  - prefab: Flies,Skull1
+    maxDistance: 80
+    maxHeight: 80
+    limit: 65
+    filters:
+    - enigma•deathHelper•corpsesDue
+    - enigma•deathHelper•uberDue
+    filterLimit: 1
+    pars: enigma•deathHelper•expireBatch, <pokecount_1=0>
+  - self: <ge_<pokecount_1=0>_65>
+    pars: enigma•pathRecovery424•expiredHelperOverflow, <par1>, <par2>, <par3>, <par4>
+- prefab: Player
+  type: poke, enigma•pathRecovery424•expiredHelperOverflow
+  condition: '''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•'' AND ''cid•<cid>'' != ''cid•'' AND ''cid•<cid>'' != ''cid•0'' AND ''cid•<cid>'' = ''cid•<long_playerID>''
+    AND <owner> != 0 AND <int_dead=0> = 0 AND ''w•<par1>'' = ''w•<globalkey_enigma•world•id=unbound>'' AND ''body•<par2>'' = ''body•<zdo>'' AND ''peer•<par3>'' = ''peer•<owner>'' AND <distance_<pos>_<par4>> <= 40'
+  poke:
+  - prefab: Flies,Skull1
+    maxDistance: 80
+    maxHeight: 80
+    limit: 64
+    filters:
+    - int, enigma•magic•corpse, 1
+    - long, enigma•magic•corpseUntil, -9223372036854775808;<realtime>
+    pars: enigma•deathHelper•expire
+  - prefab: Flies,Skull1
+    maxDistance: 80
+    maxHeight: 80
+    limit: 64
+    filters:
+    - int, isUberSkull, 1
+    - long, enigma•uber•helperUntil, -9223372036854775808;<realtime>
+    pars: enigma•deathHelper•expire
+- prefab: Flies,Skull1
+  type: poke, enigma•deathHelper•expireBatch
+  condition: (<par1> >= 1 AND <par1> <= 64) AND ((<int_enigma•magic•corpse> = 1 AND <long_enigma•magic•corpseUntil> <= <realtime>) OR (<int_isUberSkull> = 1 AND <long_enigma•uber•helperUntil> <= <realtime>))
+  remove: true
+  triggerRules: true
+- name: enigma•deathHelper•corpsesDue
+  ints:
+  - enigma•magic•corpse, 1
+  longs:
+  - enigma•magic•corpseUntil, -9223372036854775808;<realtime>
+- name: enigma•deathHelper•uberDue
+  ints:
+  - isUberSkull, 1
+  longs:
+  - enigma•uber•helperUntil, -9223372036854775808;<realtime>

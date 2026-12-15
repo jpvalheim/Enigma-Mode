@@ -1,0 +1,435 @@
+- prefab: Lox
+  type: poke, enigma•pack348•init
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND <float_health=<float_max_health=<float_Humanoid.m_health=0>>> > 0 AND <int_dead> = 0 AND <distance_<pos>_<par3>=999999> <= 8)
+  filter: int, packLoxen, 1
+  data: enigma•pack348•mount
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•packlox346•inspect, <par1>, <par2>, <par3>, <par4>
+    delay: 0.05
+- prefab: Lox
+  type: poke, enigma•pack348•offer
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND <float_health=<float_max_health=<float_Humanoid.m_health=0>>>
+    > 0 AND <int_dead> = 0 AND <distance_<pos>_<par3>=999999> <= 8) AND <load_enigma•pack348•<string_enigma•pack348•mount>•busy=0> != 0
+  filter: int, packLoxen, 1
+  poke:
+  - target: <par1>
+    pars: enigma•packlox4157•hint, <par2>, Stack untouched. Wait for the current transfer.
+- prefab: Lox
+  filter: int, packLoxen, 1
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND <float_health=<float_max_health=<float_Humanoid.m_health=0>>>
+    > 0 AND <int_dead> = 0 AND <distance_<pos>_<par3>=999999> <= 8) AND <long_user=0> = 0 AND '<string_enigma•pack348•mount>' = ''
+  poke:
+  - self: true
+    pars: enigma•pack348•init, <par1>, <par2>, <par3>, <par4>
+    delay: 0.01
+  types:
+  - poke, enigma•packlox346•inspect
+  - poke, enigma•pack3603•inspectIfSingle * * * * 1
+
+- prefab: Lox
+  filter: int, packLoxen, 1
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND <float_health=<float_max_health=<float_Humanoid.m_health=0>>>
+    > 0 AND <int_dead> = 0 AND <distance_<pos>_<par3>=999999> <= 8) AND <long_user=0> = 0 AND '<string_enigma•pack348•mount>' != ''
+  poke:
+  - self: true
+    pars: enigma•pack348•offer, <par1>, <par2>, <par3>, <par4>
+    delay: 0.01
+  types:
+  - poke, enigma•packlox346•inspect
+  - poke, enigma•pack3603•inspectIfSingle * * * * 1
+
+- prefab: ItemDrop
+  type: poke, enigma•pack348•claim
+  condition: <long_enigma•glutton•claimUntil=0> <= <realtime> AND <int_enigma•transaction•state=0> = 0 AND <int_enigma•scrapper•pending=0> = 0 AND <int_enigma•gem•phase=0> = 0 AND <int_stack=0> > 0 AND <len_<byte_itemData>> > 0 AND <mul_<div_<len_<byte_itemData>>_4>_3> <= 2048 AND <load_enigma•pack348•<par3>•count=0> < 18 AND <add_<load_enigma•pack348•<par3>•bytes=0>_<add_<mul_<div_<len_<byte_itemData>>_4>_3>_4>> <= 8186 AND <load_enigma•pack348•<par3>•busy=0> = 0
+  excludePrefab: Raspberry,Blueberries,Cloudberry,Vineberry,Lingonberry,Carrot,Turnip,Onion,Barley,Flax,Kale,Poteitr,Oat,FreshSeaweed,Fiddleheadfern,MushroomJotunPuffs,MushroomMagecap,Mushroom,MushroomYellow,Thistle,Dandelion,Root
+  filter: enigma•itemService•sourceFree
+  bannedFilters:
+  - int, enigma•load340•pending, 1;2
+  - int, enigma•conveyor21•moving, 1
+  exec: <save_enigma•pack348•<par3>•busy_1> <save_enigma•pack348•<par3>•count_<add_<load_enigma•pack348•<par3>•count=0>_1>> <save_enigma•pack348•<par3>•bytes_<add_<load_enigma•pack348•<par3>•bytes=0>_<add_<mul_<div_<len_<byte_itemData>>_4>_3>_4>>>
+  data: enigma•pack348•claimed
+  injectData: true
+  owner: server
+  poke:
+  - self: true
+    pars: enigma•pack348•capture
+    delay: 0.05
+- prefab: ItemDrop
+  type: poke, enigma•pack348•claim
+  excludePrefab: Raspberry,Blueberries,Cloudberry,Vineberry,Lingonberry,Carrot,Turnip,Onion,Barley,Flax,Kale,Poteitr,Oat,FreshSeaweed,Fiddleheadfern,MushroomJotunPuffs,MushroomMagecap,Mushroom,MushroomYellow,Thistle,Dandelion,Root
+  poke:
+  - target: <par1>
+    pars: enigma•packlox4157•hint, <par2>, Stack untouched. The pack is full or busy.
+  fallback: true
+- prefab: ItemDrop
+  type: poke, enigma•pack348•capture
+  condition: <int_enigma•pack348•claim> = 1 AND <owner> != 0 AND <int_ewp_server_owned=0> = 1 AND ((<addlong_0_<cid>> = 0 AND 'pid•<pid>' = 'pid•') OR ('pid•<pid>' = 'pid•Server' AND 'cid•<cid>' != 'cid•' AND 'cid•<cid>' != 'cid•0' AND 'cid•<pchar>' = 'cid•<cid>'))
+  filter: bytes, itemData, <byte_enigma•pack348•before>
+  spawn:
+  - prefab: LocationProxy
+    data: enigma•pack348•helper
+    owner: server
+    triggerRules: false
+  poke:
+  - prefab: LocationProxy
+    filters:
+    - int, enigma•pack348•helper, 1
+    - string, enigma•pack348•operation, <string_enigma•pack348•operation>
+    maxDistance: 3
+    maxHeight: 3
+    limit: 2
+    pars: enigma•pack348•start, <pokecount_**>
+    delay: 0.1
+- prefab: LocationProxy
+  type: poke, enigma•pack348•start
+  condition: <par1> = 1 AND <int_enigma•pack348•phase> = 1
+  poke:
+  - self: true
+    pars: enigma•packLox347•codec•start, <string_enigma•pack348•operation>
+    delay: 0.01
+- prefab: LocationProxy
+  type: poke, enigma•pack348•validated
+  condition: <int_enigma•pack348•phase> = 1 AND <int_enigma•packLox347•codec•phase> = 2 AND <int_enigma•pack348•bite> = 0
+  poke:
+  - target: <string_enigma•pack348•source>
+    pars: enigma•pack348•debit, <zdo>, <string_enigma•pack348•operation>, <byte_enigma•pack348•before>
+- prefab: ItemDrop
+  type: poke, enigma•pack348•debit
+  condition: <int_enigma•pack348•claim> = 1 AND <owner> != 0 AND <int_ewp_server_owned=0> = 1 AND ((<addlong_0_<cid>> = 0 AND 'pid•<pid>' = 'pid•') OR ('pid•<pid>' = 'pid•Server' AND 'cid•<cid>' != 'cid•' AND 'cid•<cid>' != 'cid•0' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<string_enigma•pack348•operation>' = '<par2>'
+  filter: bytes, itemData, <par3>
+  exec: <save_enigma•pack348•<string_enigma•pack348•operation>•debitIssued_1>
+  poke:
+  - target: <par1>
+    pars: enigma•pack348•issued, <par2>
+    delay: 0.1
+  remove: true
+  triggerRules: false
+- prefab: LocationProxy
+  type: poke, enigma•pack348•issued
+  condition: <int_enigma•pack348•phase> = 1 AND '<string_enigma•pack348•operation>' = '<par1>' AND <int_enigma•pack348•slots> = 1
+  bannedObjects:
+  - prefab: ItemDrop
+    filters:
+    - string, enigma•pack348•operation, <par1>
+    position: 0,0,0
+    maxDistance: 50000
+    maxHeight: 30000
+  data: enigma•pack348•stored
+  injectData: true
+  exec: <save_enigma•pack348•<string_enigma•pack348•mount>•busy_0> <save_enigma•packlox346•<globalkey_enigma•world•id>•<string_enigma•pack348•lox>•revision_<add_<load_enigma•packlox346•<globalkey_enigma•world•id>•<string_enigma•pack348•lox>•revision=0>_1>>
+  poke:
+  - target: <string_enigma•pack348•player>
+    pars: enigma•packlox4157•hint, <string_enigma•pack348•cid>, Stack loaded. Pet twice to unload.
+  - target: <string_enigma•pack348•lox>
+    pars: enigma•pack348•heal, <string_enigma•pack348•operation>, <string_enigma•pack348•mount>, <int_enigma•pack348•bite>
+  - self: <eq_<load_enigma•pack348•<string_enigma•pack348•mount>•death=0>_1>
+    pars: enigma•pack350•wakeAfterCargo3768
+- prefab: Lox
+  type: poke, enigma•pack348•release
+  condition: <int_dead> = 0 AND <long_user=0> = 0 AND '<string_enigma•pack348•mount>' != '' AND <load_enigma•pack348•<string_enigma•pack348•mount>•busy=0> = 0
+  filter: int, packLoxen, 1
+  bannedObjects:
+  - prefab: Piece
+    maxDistance: 8
+    maxHeight: 8
+    excludePrefab: Pukeberries,Lingonberry,Bread
+  poke:
+  - prefab: LocationProxy
+    filters:
+    - int, enigma•pack348•helper, 1
+    - string, enigma•pack348•mount, <string_enigma•pack348•mount>
+    - int, enigma•pack348•phase, 3
+    position: 0,0,0
+    maxDistance: 50000
+    maxHeight: 30000
+    limit: 1
+    pars: enigma•pack348•publish, <pos>, <rot>, <par1>, <par2>
+- prefab: LocationProxy
+  type: poke, enigma•pack348•publish
+  condition: <int_enigma•pack348•phase> = 3
+  exec: <save_enigma•pack348•<string_enigma•pack348•mount>•busy_1>
+  data: enigma•pack348•publishing
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•pack348•publishNow
+    delay: 0.05
+- prefab: LocationProxy
+  type: poke, enigma•pack348•publishNow
+  condition: <int_enigma•pack348•phase> = 31
+  data: enigma•pack348•outputIssued
+  injectData: true
+  spawn:
+  - prefab: <string_enigma•pack348•prefab>
+    data: enigma•pack348•output
+    pos: 0,-3.3,1.3
+    snap: true
+    owner: server
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•pack348•outputReadback
+    delay: 0.2
+- prefab: LocationProxy
+  type: poke, enigma•pack348•outputReadback
+  condition: <int_enigma•pack348•phase> = 4 AND 'r•<string_enigma•pack348•operation>' != 'r•' AND ('r•<par2=legacy>' = 'r•legacy' OR 'r•<par2>' = 'r•<string_enigma•pack348•operation>')
+  poke:
+  - prefab: ItemDrop
+    filters:
+    - string, enigma•pack348•output, <string_enigma•pack348•operation>
+    - bytes, itemData, <byte_enigma•pack348•payload>
+    position: 0,0,0
+    maxDistance: 50000
+    maxHeight: 30000
+    limit: 2
+    pars: enigma•pack348•outputReadback•candidate1778, <zdo>, <string_enigma•pack348•operation>, <pokecount_1=0>
+  - self: <eq_<lt_<par1=0>_2>•<pokecount_1=0>_true•0>
+    pars: enigma•pack348•outputReadback, <addlong_<par1=0>_1>, <string_enigma•pack348•operation>
+    delay: 0.6
+  triggerRules: false
+- prefab: ItemDrop
+  type: poke, enigma•pack348•outputReadback•candidate1778
+  condition: <par3> = 1 AND '<par1>' != '' AND '<par1>' != '0:0' AND 'r•<par2>' = 'r•<string_enigma•pack348•output>'
+  poke:
+  - target: <par1>
+    pars: enigma•pack348•outputReadback•commit1778, <zdo>, <par2>
+  triggerRules: false
+- prefab: LocationProxy
+  type: poke, enigma•pack348•outputReadback•commit1778
+  condition: (<int_enigma•pack348•phase> = 4) AND 'r•<par2>' = 'r•<string_enigma•pack348•operation>'
+  data: enigma•pack348•delivered
+  injectData: true
+  exec: <save_enigma•pack348•<string_enigma•pack348•mount>•busy_0> <save_enigma•pack348•<string_enigma•pack348•mount>•count_<sub_<load_enigma•pack348•<string_enigma•pack348•mount>•count=0>_1>>
+    <save_enigma•pack348•<string_enigma•pack348•mount>•bytes_<sub_<load_enigma•pack348•<string_enigma•pack348•mount>•bytes=0>_<float_enigma•pack348•byteCount>>>
+    <save_enigma•pack348•<string_enigma•pack348•operation>•terminal_5>
+  poke:
+  - target: <par1>
+    pars: enigma•pack348•outputSettled
+  - self: <eq_<load_enigma•pack348•<string_enigma•pack348•mount>•death=0>_1>
+    pars: enigma•pack350•wakeAfterCargo3768
+  - self: true
+    pars: enigma•pack353•retire, <string_enigma•pack348•operation>
+    delay: 2
+  - target: <string_enigma•pack348•releaseActor=0:0>
+    pars: enigma•packlox4157•hint, <string_enigma•pack348•releaseCID=0>, Cargo unloaded.
+- prefab: ItemDrop
+  type: poke, enigma•pack348•outputSettled
+  condition: <int_enigma•pack348•outputHold> = 1
+  data: enigma•pack348•outputSettled
+  injectData: true
+  owner: 0
+- prefab: Lox
+  type: poke, enigma•pack356•cancelCargoIfSingle4157 * * * 1
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND <float_health=<float_max_health=<float_Humanoid.m_health=0>>>
+    > 0 AND <int_dead> = 0 AND <distance_<pos>_<par3>=999999> <= 8) AND 'cid•<par2>' != 'cid•' AND 'cid•<par2>' != 'cid•0'
+  filter: int, packLoxen, 1
+  poke:
+  - prefab: LocationProxy
+    filters:
+    - int, enigma•pack348•helper, 1
+    - string, enigma•pack348•mount, <string_enigma•pack348•mount>
+    - int, enigma•pack348•phase, 1
+    - string, enigma•pack348•cid, <par2>
+    position: 0,0,0
+    maxDistance: 50000
+    maxHeight: 30000
+    limit: 2
+    pars: enigma•pack348•cancelByDepositor4157, <par2>, <pokecount_1=0>
+    bannedFilters:
+    - int, enigma•packLox347•codec•phase, 2
+  - self: <ne_<pokecount_1=0>_1>
+    pars: enigma•pack348•noCancelable4157, <par1>, <par2>
+- prefab: Lox
+  type: poke, enigma•pack348•noCancelable4157 * *
+  filter: int, packLoxen, 1
+  condition: '''cid•<par2>'' != ''cid•'' AND ''cid•<par2>'' != ''cid•0'''
+  poke:
+  - target: <par1>
+    pars: enigma•packlox4157•hint, <par2>, No pending load of yours can be canceled.
+- prefab: LocationProxy
+  type: poke, enigma•pack348•cancelRequest
+  condition: <int_enigma•pack348•phase> = 1 AND <int_enigma•packLox347•codec•phase> != 2
+  poke:
+  - target: <string_enigma•pack348•source>
+    pars: enigma•pack348•abortSource, <zdo>, <string_enigma•pack348•operation>
+- prefab: LocationProxy
+  type: poke, enigma•pack348•cancelByDepositor4157 * 1
+  condition: <int_enigma•pack348•phase> = 1 AND <int_enigma•packLox347•codec•phase> != 2 AND 'cid•<par1>' = 'cid•<string_enigma•pack348•cid>'
+  poke:
+  - target: <string_enigma•pack348•source>
+    pars: enigma•pack348•abortSource, <zdo>, <string_enigma•pack348•operation>
+- prefab: ItemDrop
+  type: poke, enigma•pack348•abortSource
+  condition: <int_enigma•pack348•claim> = 1 AND '<string_enigma•pack348•operation>' = '<par2>' AND <load_enigma•pack348•<string_enigma•pack348•operation>•debitIssued=0> = 0
+  data: enigma•pack348•sourceReleased
+  injectData: true
+  owner: 0
+  poke:
+  - target: <par1>
+    pars: enigma•pack348•cancelled, <par2>
+    delay: 0.1
+- prefab: LocationProxy
+  type: poke, enigma•pack348•cancelled
+  condition: <int_enigma•pack348•phase> = 1 AND '<string_enigma•pack348•operation>' = '<par1>'
+  data: enigma•pack348•cancelled
+  injectData: true
+  exec: <save_enigma•pack348•<string_enigma•pack348•mount>•busy_0> <save_enigma•pack348•<string_enigma•pack348•mount>•count_<sub_<load_enigma•pack348•<string_enigma•pack348•mount>•count=0>_<int_enigma•pack348•slots>>>
+    <save_enigma•pack348•<string_enigma•pack348•mount>•bytes_<sub_<load_enigma•pack348•<string_enigma•pack348•mount>•bytes=0>_<float_enigma•pack348•byteCount>>>
+    <save_enigma•pack348•<string_enigma•pack348•operation>•terminal_9>
+  poke:
+  - target: <string_enigma•pack348•player>
+    pars: enigma•packlox4157•hint, <string_enigma•pack348•cid>, Load canceled. Your stack stayed on the ground.
+  - self: <eq_<load_enigma•pack348•<string_enigma•pack348•mount>•death=0>_1>
+    pars: enigma•pack350•wakeAfterCargo3768
+  - self: true
+    pars: enigma•pack353•retire, <string_enigma•pack348•operation>
+    delay: 2
+- prefab: Raspberry,Blueberries,Cloudberry,Vineberry,Lingonberry,Carrot,Turnip,Onion,Barley,Flax,Kale,Poteitr,Oat,FreshSeaweed,Fiddleheadfern,MushroomJotunPuffs,MushroomMagecap,Mushroom,MushroomYellow,Thistle,Dandelion,Root
+  type: poke, enigma•pack348•claim
+  condition: <par6> = 0 AND <long_enigma•glutton•claimUntil=0> <= <realtime> AND <int_enigma•transaction•state=0> = 0 AND <int_enigma•scrapper•pending=0> = 0 AND <int_enigma•gem•phase=0> = 0 AND <int_stack=0> > 0 AND <len_<byte_itemData>> > 0 AND <mul_<div_<len_<byte_itemData>>_4>_3> <= 2048 AND <load_enigma•pack348•<par3>•count=0> < 18 AND <add_<load_enigma•pack348•<par3>•bytes=0>_<add_<mul_<div_<len_<byte_itemData>>_4>_3>_4>> <= 8186 AND <load_enigma•pack348•<par3>•busy=0> = 0
+  filter: enigma•itemService•sourceFree
+  bannedFilters:
+  - int, enigma•load340•pending, 1;2
+  - int, enigma•conveyor21•moving, 1
+  exec: <save_enigma•pack348•<par3>•busy_1> <save_enigma•pack348•<par3>•count_<add_<load_enigma•pack348•<par3>•count=0>_1>> <save_enigma•pack348•<par3>•bytes_<add_<load_enigma•pack348•<par3>•bytes=0>_<add_<mul_<div_<len_<byte_itemData>>_4>_3>_4>>>
+  data: enigma•pack348•claimed
+  injectData: true
+  owner: server
+  poke:
+  - self: true
+    pars: enigma•pack348•capture
+    delay: 0.05
+- prefab: Raspberry,Blueberries,Cloudberry,Vineberry,Lingonberry,Carrot,Turnip,Onion,Barley,Flax,Kale,Poteitr,Oat,FreshSeaweed,Fiddleheadfern,MushroomJotunPuffs,MushroomMagecap,Mushroom,MushroomYellow,Thistle,Dandelion,Root
+  type: poke, enigma•pack348•claim
+  condition: <par6> = 1 AND <int_stack> > 1 AND <long_enigma•glutton•claimUntil=0> <= <realtime> AND <int_enigma•transaction•state=0> = 0 AND <int_enigma•scrapper•pending=0> = 0 AND <int_enigma•gem•phase=0> = 0 AND <int_stack=0> > 0 AND <len_<byte_itemData>> > 0 AND <mul_<div_<len_<byte_itemData>>_4>_3> <= 2048 AND <load_enigma•pack348•<par3>•count=0> < 18 AND <add_<load_enigma•pack348•<par3>•bytes=0>_<add_<mul_<div_<len_<byte_itemData>>_4>_3>_4>> <= 8186 AND <load_enigma•pack348•<par3>•busy=0> = 0
+  filter: enigma•itemService•sourceFree
+  bannedFilters:
+  - int, enigma•load340•pending, 1;2
+  - int, enigma•conveyor21•moving, 1
+  exec: <save_enigma•pack348•<par3>•busy_1> <save_enigma•pack348•<par3>•count_<add_<load_enigma•pack348•<par3>•count=0>_1>> <save_enigma•pack348•<par3>•bytes_<add_<load_enigma•pack348•<par3>•bytes=0>_<add_<mul_<div_<len_<byte_itemData>>_4>_3>_4>>>
+  data: enigma•pack348•claimedFood
+  injectData: true
+  owner: server
+  poke:
+  - self: true
+    pars: enigma•pack348•capture
+    delay: 0.05
+- prefab: Raspberry,Blueberries,Cloudberry,Vineberry,Lingonberry,Carrot,Turnip,Onion,Barley,Flax,Kale,Poteitr,Oat,FreshSeaweed,Fiddleheadfern,MushroomJotunPuffs,MushroomMagecap,Mushroom,MushroomYellow,Thistle,Dandelion,Root
+  type: poke, enigma•pack348•claim
+  condition: <par6> = 1 AND <int_stack> = 1 AND <long_enigma•glutton•claimUntil=0> <= <realtime> AND <int_enigma•transaction•state=0> = 0 AND <int_enigma•scrapper•pending=0> = 0 AND <int_enigma•gem•phase=0> = 0 AND <int_stack=0> > 0 AND <len_<byte_itemData>> > 0 AND <mul_<div_<len_<byte_itemData>>_4>_3> <= 2048 AND <load_enigma•pack348•<par3>•busy=0> = 0
+  filter: enigma•itemService•sourceFree
+  bannedFilters:
+  - int, enigma•load340•pending, 1;2
+  - int, enigma•conveyor21•moving, 1
+  exec: <save_enigma•pack348•<par3>•busy_1>
+  data: enigma•pack348•claimedBite
+  injectData: true
+  owner: server
+  poke:
+  - self: true
+    pars: enigma•pack348•capture
+    delay: 0.05
+- prefab: Raspberry,Blueberries,Cloudberry,Vineberry,Lingonberry,Carrot,Turnip,Onion,Barley,Flax,Kale,Poteitr,Oat,FreshSeaweed,Fiddleheadfern,MushroomJotunPuffs,MushroomMagecap,Mushroom,MushroomYellow,Thistle,Dandelion,Root
+  type: poke, enigma•pack348•claim
+  condition: <par6> = 0 AND NOT (<long_enigma•glutton•claimUntil=0> <= <realtime> AND <int_enigma•transaction•state=0> = 0 AND <int_enigma•scrapper•pending=0> = 0 AND <int_enigma•gem•phase=0> = 0 AND <int_stack=0> > 0 AND <len_<byte_itemData>> > 0 AND <mul_<div_<len_<byte_itemData>>_4>_3> <= 2048 AND <load_enigma•pack348•<par3>•count=0> < 18 AND <add_<load_enigma•pack348•<par3>•bytes=0>_<add_<mul_<div_<len_<byte_itemData>>_4>_3>_4>> <= 8186 AND <load_enigma•pack348•<par3>•busy=0> = 0)
+  filter: enigma•itemService•sourceFree
+  poke:
+  - target: <par1>
+    pars: enigma•packlox4157•hint, <par2>, Stack untouched. The pack is full or busy.
+- prefab: Raspberry,Blueberries,Cloudberry,Vineberry,Lingonberry,Carrot,Turnip,Onion,Barley,Flax,Kale,Poteitr,Oat,FreshSeaweed,Fiddleheadfern,MushroomJotunPuffs,MushroomMagecap,Mushroom,MushroomYellow,Thistle,Dandelion,Root
+  type: poke, enigma•pack348•claim
+  condition: <par6> = 1 AND <int_stack> > 1 AND NOT (<long_enigma•glutton•claimUntil=0> <= <realtime> AND <int_enigma•transaction•state=0> = 0 AND <int_enigma•scrapper•pending=0> = 0 AND <int_enigma•gem•phase=0> = 0 AND <int_stack=0> > 0 AND <len_<byte_itemData>> > 0 AND <mul_<div_<len_<byte_itemData>>_4>_3> <= 2048 AND <load_enigma•pack348•<par3>•count=0> < 18 AND <add_<load_enigma•pack348•<par3>•bytes=0>_<add_<mul_<div_<len_<byte_itemData>>_4>_3>_4>> <= 8186 AND <load_enigma•pack348•<par3>•busy=0> = 0)
+  filter: enigma•itemService•sourceFree
+  poke:
+  - target: <par1>
+    pars: enigma•packlox4157•hint, <par2>, Stack untouched. Offer one item to heal.
+- prefab: LocationProxy
+  type: poke, enigma•pack348•validated
+  condition: <int_enigma•pack348•phase> = 1 AND <int_enigma•packLox347•codec•phase> = 2 AND <int_enigma•pack348•bite> = 1 AND <int_enigma•pack348•remaining> > 0
+  data: enigma•pack348•prepareRemainder
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•pack348•remainderReady
+    delay: 0.05
+- prefab: LocationProxy
+  type: poke, enigma•pack348•remainderReady
+  condition: <int_enigma•pack348•phase> = 1 AND <int_enigma•packLox347•codec•phase> = 2 AND <int_enigma•pack348•bite> = 1 AND <len_<byte_itemData>> > 0 AND <mul_<div_<len_<byte_itemData>>_4>_3> <= <float_enigma•pack348•byteCount>
+  data: enigma•pack348•remainderReady
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•pack348•debitFood
+    delay: 0.05
+- prefab: LocationProxy
+  type: poke, enigma•pack348•validated
+  condition: <int_enigma•pack348•phase> = 1 AND <int_enigma•packLox347•codec•phase> = 2 AND <int_enigma•pack348•bite> = 1 AND <int_enigma•pack348•remaining> = 0
+  poke:
+  - self: true
+    pars: enigma•pack348•debitFood
+    delay: 0.05
+- prefab: LocationProxy
+  type: poke, enigma•pack348•debitFood
+  condition: <int_enigma•pack348•phase> = 1 AND <int_enigma•packLox347•codec•phase> = 2 AND <int_enigma•pack348•bite> = 1
+  poke:
+  - target: <string_enigma•pack348•source>
+    pars: enigma•pack348•debit, <zdo>, <string_enigma•pack348•operation>, <byte_enigma•pack348•before>
+- prefab: LocationProxy
+  type: poke, enigma•pack348•issued
+  condition: <int_enigma•pack348•phase> = 1 AND '<string_enigma•pack348•operation>' = '<par1>' AND <int_enigma•pack348•slots> = 0
+  bannedObjects:
+  - prefab: ItemDrop
+    filters:
+    - string, enigma•pack348•operation, <par1>
+    position: 0,0,0
+    maxDistance: 50000
+    maxHeight: 30000
+  data: enigma•pack348•biteDone
+  injectData: true
+  exec: <save_enigma•pack348•<string_enigma•pack348•mount>•busy_0> <save_enigma•packlox346•<globalkey_enigma•world•id>•<string_enigma•pack348•lox>•revision_<add_<load_enigma•packlox346•<globalkey_enigma•world•id>•<string_enigma•pack348•lox>•revision=0>_1>>
+    <save_enigma•pack348•<string_enigma•pack348•operation>•terminal_6>
+  poke:
+  - target: <string_enigma•pack348•lox>
+    pars: enigma•pack348•heal, <string_enigma•pack348•operation>, <string_enigma•pack348•mount>, <int_enigma•pack348•bite>
+  - self: <eq_<load_enigma•pack348•<string_enigma•pack348•mount>•death=0>_1>
+    pars: enigma•pack350•wakeAfterCargo3768
+  - self: true
+    pars: enigma•pack353•retire, <string_enigma•pack348•operation>
+    delay: 2
+- prefab: Lox
+  type: poke, enigma•pack348•heal
+  filter: int, packLoxen, 1
+  condition: <par3> = 1 AND '<string_enigma•pack348•mount>' = '<par2>' AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Humanoid.m_health=0>>> > 0 AND <load_enigma•pack348•<par1>•healIssued=0> = 0
+  exec: <save_enigma•pack348•<par1>•healIssued_1>
+  objectRpc:
+  - name: RPC_Heal
+    target: owner
+    '1': float, 1000
+    '2': bool, true
+
+# No second neighborhood query: the only ordinary release rule checks clearance first.
+- prefab: Lox
+  type: poke, enigma•pack348•release
+  filter: int, packLoxen, 1
+  condition: <int_dead> = 0 AND <long_user=0> = 0 AND '<string_enigma•pack348•mount>' != '' AND <load_enigma•pack348•<string_enigma•pack348•mount>•busy=0> = 0
+  poke:
+  - target: <par1>
+    pars: enigma•packlox4157•hint, <par2>, Move 8 m clear of buildings to unload.
+  fallback: true
+- prefab: LocationProxy
+  type: poke, enigma•pack350•wakeAfterCargo3768
+  condition: '''<string_enigma•pack348•mount>'' != '''' AND <load_enigma•pack348•<string_enigma•pack348•mount>•death=0> = 1'
+  poke:
+  - prefab: LocationProxy
+    position: 0,0,0
+    maxDistance: 50000
+    maxHeight: 30000
+    limit: 2
+    filters:
+    - int, enigma•pack350•master, 1
+    - string, enigma•pack348•mount, <string_enigma•pack348•mount>
+    pars: enigma•pack350•collect
+    delay: 0.1
+  triggerRules: false

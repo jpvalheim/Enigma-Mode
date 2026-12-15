@@ -1,0 +1,684 @@
+- prefab: Player
+  type: state, step
+  locations: DN_Bossroom
+  locationDistance: 15
+  maxY: 3000
+  poke:
+  - self: true
+    pars: enigma•bossChest•placeDeepNorth38
+- prefab: Player
+  type: poke, enigma•bossChest•placeDeepNorth38
+  maxY: 3000
+  condition: <realtime> >= <load_enigma•deepNorthChest•birthPending280=0>
+  exec: <save_enigma•deepNorthChest•birthPending280_<addlong_<realtime>_2>>
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Container
+    filter: isBossChest
+    maxDistance: 60
+    maxHeight: 100
+  - prefab: vfx_Place_charcoalkiln,fx_Fader_CorpseExplosion,fx_lightningstaffprojectile_hit
+    maxDistance: 12
+  spawn:
+  - prefab: vfx_Place_charcoalkiln
+  - prefab: fx_frozenking_tendrilspawn
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+  - prefab: piece_chest_blackmetal
+    data: DeepNorthChest
+    delay: 0.4
+    pos: 0,0,-0.4
+    triggerRules: true
+  terrain:
+  # Keep the chest spawn height; counter EWP 1.66's fixed -0.5m world X/Z paint offset.
+  - paint: Dirt
+    pos: <mul_0.5_<sub_<cos_<a>deg>_<sin_<a>deg>>>,<mul_0.5_<add_<sin_<a>deg>_<cos_<a>deg>>>,-0.4
+    paintRadius: 3
+    delay: 0.5
+  poke:
+  - self: true
+    parameter: br366•chestSeed 8
+  - prefab: guard_stone
+    limit: 999
+    maxDistance: 34
+    parameter: clearWards
+  - self: true
+    parameter: creditBossChestDeepNorthFound
+  - self: true
+    parameter: enigma•karl•openGate
+- prefab: piece_chest_blackmetal
+  type: create
+  filter: int, Bosschest, 1
+  bannedFilter: int, enigma•bossChest•serviceSchema, 1
+  locations: DN_Bossroom
+  locationDistance: 60
+  data: enigma•bossChest•service•deepnorth
+  injectData: true
+- prefab: Player
+  type: poke, enigma•bossChest•checkDeepNorthCMXXVII
+  locations: DN_Bossroom
+  locationDistance: 60
+  poke:
+  - prefab: Container
+    filter: int, Bosschest, 1
+    bannedFilter: int, enigma•bossChest•serviceSchema, 1
+    limit: 1
+    maxDistance: 60
+    maxHeight: 100
+    parameter: enigma•bossChest•repairDeepNorthService
+  - prefab: Container
+    filters:
+    - int, Bosschest, 1
+    - string, Container.m_name, <enigmaText.Display281.InvulnerableChest.802fb61a27b5>
+    - int, InUse, 0
+    limit: 1
+    maxDistance: 60
+    maxHeight: 100
+    parameter: enigma•deepNorth•restoreTitle
+  condition: ('w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'cid•<cid>' != 'cid•' AND 'cid•<cid>' != 'cid•0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner>
+    != 0 AND <int_dead> = 0) AND (<sublong_<realtime>_<load_enigma•deepNorthChest•maintenance•<globalkey_enigma•world•id=unbound>•<cid>=0>> >= 0 OR <sublong_<load_enigma•deepNorthChest•maintenance•<globalkey_enigma•world•id=unbound>•<cid>=0>_<realtime>>
+    > 2)
+  exec: <save_enigma•deepNorthChest•maintenance•<globalkey_enigma•world•id=unbound>•<cid>_<addlong_<realtime>_2>>
+- prefab: Container
+  type: poke, enigma•bossChest•repairDeepNorthService
+  filters:
+  - int, Bosschest, 1
+  bannedFilter: int, enigma•bossChest•serviceSchema, 1
+  data: enigma•bossChest•service•deepnorth
+  injectData: true
+- prefab: Container
+  type: poke, enigma•deepNorth•restoreTitle
+  condition: <int_InUse> = 0
+  filters:
+  - int, Bosschest, 1
+  - string, Container.m_name, <enigmaText.Display281.InvulnerableChest.802fb61a27b5>
+  data: enigma•deepNorth•originalTitle
+  injectData: false
+- prefab: Player
+  type: poke, enigma•bossChest•checkDeepNorthCMXXVII
+  locations: DN_Bossroom
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬deepnorth
+  poke:
+  - self: true
+    parameter: enigma•bossChest•localDeepNorthFound
+- prefab: Player
+  type: poke, enigma•bossChest•localDeepNorthFound
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬deepnorth
+  objects:
+  - Container, 12, isBossChest
+  poke:
+  - self: true
+    parameter: creditBossChestDeepNorthFound
+- prefab: Player
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'')'
+  type: poke, creditBossChestDeepNorthFound
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬deepnorth
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬deepnorth_1>
+  poke:
+  - self: true
+    parameter: triggerPlayerProgressionVisualDeepNorth
+    delay: 0.15
+  - pars: enigma•bossChest291•foundShout, <enigma•hud•bossText018a506017>
+    delay: 6
+    self: true
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•bosschest, deepnorth, 1, <x>, <z>, <y>, <biome>, <realtime>, <cid>, <zdo>, <ticks>
+    delay: 0.01
+- prefab: Player
+  type: say, chest
+  condition: "('<trim_<par>>' = 'chest')"
+  cancel: true
+  locations: DN_Bossroom
+  locationDistance: 80
+  weight: 1e+30
+  poke:
+  - self: true
+    pars: "enigma•hud•enqueue, <color=white><enigmaHudIII.enigma•hud•text0018></color>, <max_4_<add_<mul_32_0.5>_3>>, 32, 0.5"
+    delay: 0.2
+# Recheck closed custody at this stage: a reopened owner must keep the offer untouched.
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'''
+  type: poke, enigma•deepNorth•selectPayer
+  poke:
+  - target: <par1>
+    parameter: enigma•deepNorth•commit <zdo> <pid> <cid>
+    delay: 0.05
+# Recheck closed custody at this stage: a reopened owner must keep the offer untouched.
+- prefab: Container
+  type: poke, enigma•deepNorth•commit
+  filters:
+  - enigma•deepNorth•exactOfferPair4197
+  condition: '''<string_enigma•bossChest•serviceId>'' = ''deepnorth'' AND <int_enigma•deepNorth•paid> = 0 AND <int_InUse> = 0'
+  exec: <save++_enigma•deepNorth•groupSerial•<zdo>>
+  poke:
+  - prefab: Player
+    limit: 0
+    maxDistance: 15
+    maxHeight: 15
+    parameter: enigma•deepNorth•captureGroupCandidate <zdo>•<load_enigma•deepNorth•groupSerial•<zdo>>
+- prefab: Container
+  type: poke, enigma•deepNorth•settle
+  filters:
+  - int, enigma•deepNorth•paid, 1
+  - int, enigma•bossChest•outputApplied, 1
+  - int, enigma•deepNorth•settled, 0
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (<int_enigma•deepNorth•groupSchema> = 0 AND ''<string_enigma•deepNorth•payerCID>'' != '''')'
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<string_enigma•deepNorth•payerCID>•enigma•bossChest•milestone•deepnorth_1> <save_enigma•worldProgress•<enigmaWorldId>•<string_enigma•deepNorth•payerCID>•bosschest▬deepnorth_<max_2_<load_enigma•worldProgress•<enigmaWorldId>•<string_enigma•deepNorth•payerCID>•bosschest▬deepnorth>>>
+    <save_enigma•worldProgress•<enigmaWorldId>•<string_enigma•deepNorth•payerCID>•hasperk▬deepnorth_1>
+  data: int, enigma•deepNorth•settled, 1
+  injectData: true
+  poke:
+  - target: <string_enigma•deepNorth•payerZdo>
+    parameter: enigma•deepNorth•completionNotice
+    delay: 0.1
+  - self: true
+    parameter: enigma•deepNorth•finishTreasury
+    delay: 0.2
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•deepNorthSettled, <string_enigma•deepNorth•payerCID>, <x>, <z>, <y>, <ticks>
+    delay: 0.01
+- prefab: Container
+  types:
+  - poke, enigma•deepNorth•finishTreasury
+  - change, InUse 0
+  condition: <int_InUse> = 0 AND <int_enigma•deepNorth•presentationReady> = 0
+  filters:
+  - int, enigma•deepNorth•paid, 1
+  - int, enigma•deepNorth•settled, 1
+  data: enigma•deepNorth•treasuryPresentation
+  injectData: false
+- prefab: Player
+  type: state, join
+  poke:
+  - self: true
+    pars: enigma•deepNorth•recoveryCensus
+  - self: true
+    parameter: enigma•deepNorth•completionNotice
+    delay: 8
+  - self: true
+    parameter: enigma•deepNorth•grantGroupCredit
+    delay: 3
+- prefab: Player
+  type: poke, enigma•deepNorth•recoveryCensus
+  poke:
+  - prefab: Container
+    filters:
+    - enigma•deepNorth•recoverySettle
+    - enigma•deepNorth•recoveryPresentation
+    filterLimit: 1
+    maxDistance: 22000
+    maxHeight: 10000
+    limit: 17
+    pars: enigma•deepNorth•recoveryDispatch, <pokecount_1=0>
+  - self: <ge_<pokecount_1=0>_17>
+    pars: enigma•deepNorth•recoveryOverflow
+- prefab: Container
+  type: poke, enigma•deepNorth•recoveryDispatch *
+  condition: <par1> >= 1 AND <par1> <= 16
+  filters:
+  - int, enigma•deepNorth•paid, 1
+  - int, enigma•deepNorth•settled, 0
+  poke:
+  - self: true
+    pars: enigma•deepNorth•settle
+    delay: 1
+- prefab: Container
+  type: poke, enigma•deepNorth•recoveryDispatch *
+  condition: <par1> >= 1 AND <par1> <= 16
+  filters:
+  - int, enigma•deepNorth•settled, 1
+  - int, enigma•deepNorth•presentationReady, 0
+  poke:
+  - self: true
+    pars: enigma•deepNorth•finishTreasury
+    delay: 2
+- prefab: Player
+  type: poke, enigma•deepNorth•recoveryOverflow
+  poke:
+  - prefab: Container
+    filters:
+    - int, enigma•deepNorth•paid, 1
+    - int, enigma•deepNorth•settled, 0
+    limit: 16
+    maxDistance: 22000
+    maxHeight: 10000
+    parameter: enigma•deepNorth•settle
+    delay: 1
+  - prefab: Container
+    filters:
+    - int, enigma•deepNorth•settled, 1
+    - int, enigma•deepNorth•presentationReady, 0
+    limit: 16
+    maxDistance: 22000
+    maxHeight: 10000
+    parameter: enigma•deepNorth•finishTreasury
+    delay: 2
+- name: enigma•deepNorth•recoverySettle
+  ints:
+  - enigma•deepNorth•paid, 1
+  - enigma•deepNorth•settled, 0
+- name: enigma•deepNorth•recoveryPresentation
+  ints:
+  - enigma•deepNorth•settled, 1
+  - enigma•deepNorth•presentationReady, 0
+- prefab: Player
+  type: poke, enigma•deepNorth•completionNotice
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND (<addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬deepnorth>>
+    >= 2)) AND (''receipt•<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•completedbosschest▬deepnorth>'' = ''receipt•1'' OR ''receipt•<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•enigma•bossChest•milestone•deepnorth>'' = ''receipt•1'')'
+  bannedKeys: enigma•worldProgress•<enigmaWorldId>•<cid>•enigma•deepNorth•noticeShown 1
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•enigma•deepNorth•noticeShown_1>
+  spawn:
+  - prefab: fx_JotunWitch_LightningBolt_Explosion
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    triggerRules: false
+    delay: 1
+  - prefab: fx_icefloor_destruction
+    triggerRules: false
+    delay: 4
+  - prefab: sfx_dragon_alerted
+    triggerRules: false
+    delay: 5
+  poke:
+  - self: true
+    pars: triggerPlayerProgressionVisualDeepNorth, reward
+    delay: 0.15
+- prefab: Player
+  type: state, join
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND (<add_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬deepnorth>>
+    >= 2 AND <add_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•hasperk▬deepnorth>> < 1)) AND (''receipt•<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•completedbosschest▬deepnorth>'' = ''receipt•1'' OR ''receipt•<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•enigma•bossChest•milestone•deepnorth>'' = ''receipt•1'')'
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬deepnorth_1>
+- prefab: Player
+  type: poke, triggerPlayerProgressionVisualDeepNorth
+  poke:
+  - prefab: Skull1
+    position: <enigmaSessionBankX>,<enigmaSessionBankZ>,<enigmaSessionBankY>
+    maxDistance: 4
+    maxHeight: 4
+    limit: 1
+    filters:
+    - int, enigma•session•schema, 1
+    - string, enigma•session•kind, character
+    - string, enigma•session•owner, <cid>
+    pars: enigma•chronicle•boss•deepnorth, <add_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬deepnorth>>, <zdo>, <pname>, <biome>, <realtime>
+  - self: <ne_<par1=show>_reward>
+    pars: enigma•hud•enqueue, <enigma•hud•text0019>, 4.5, 8, 0.4
+    delay: 0.02
+- prefab: Player
+  type: state, join
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (<add_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬deepnorth>> >= 1)'
+  poke:
+  - prefab: Skull1
+    position: <enigmaSessionBankX>,<enigmaSessionBankZ>,<enigmaSessionBankY>
+    maxDistance: 4
+    maxHeight: 4
+    limit: 1
+    filters:
+    - int, enigma•session•schema, 1
+    - string, enigma•session•kind, character
+    - string, enigma•session•owner, <cid>
+    pars: enigma•chronicle•boss•deepnorth, <add_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬deepnorth>>, <zdo>, <pname>, <biome>, <realtime>
+    delay: 5
+- prefab: Skull1
+  type: poke, enigma•chronicle•boss•deepnorth
+  filters:
+  - int, enigma•session•schema, 1
+  - string, enigma•session•kind, character
+  condition: <par_1> > <int_enigma•chronicle•boss•deepnorth>
+  data: enigmaChronicleBossDeepNorthCommit
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•chronicle•privateCommit, boss•deepnorth•<par_1>, bosschest, deepnorth, <par_3>, state=<par_1>•biome=<par_4>, <par_5>
+  - prefab: Skull1
+    position: <enigmaSessionBankX>,<enigmaSessionBankZ>,<enigmaSessionBankY>
+    maxDistance: 4
+    maxHeight: 4
+    limit: 1
+    filters:
+    - int, enigma•session•schema, 1
+    - string, enigma•session•kind, world
+    pars: enigma•chronicle•publicCommit, boss•<string_enigma•session•owner>•deepnorth•<par_1>, bosschest, deepnorth, <par_3>, state=<par_1>•biome=<par_4>, <par_5>
+- prefab: Player
+  type: poke, enigma•deepNorth•repeatGroup
+  poke:
+  - self: true
+    pars: "enigma•hud•enqueue, <color=white><enigmaHudIII.enigma•hud•text0024></color>, <max_4_<add_<mul_17_0.3>_3>>, 17, 0.3"
+    delay: 0.05
+- name: DeepNorthChest
+  ints:
+  - isLatestBosschest, 1
+  - Container.m_height, 3
+  - Container.m_width, 8
+  - HasFields, 1
+  - InUse, 0
+  - Piece.m_primaryTarget, 0
+  - Piece.m_randomTarget, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - HasFieldsStaticTarget, 1
+  - HasFieldsWearNTear, 1
+  - Piece.m_canBeRemoved, 0
+  - Bosschest, 1
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  strings:
+  - Container.m_name, <enigmaText.Display281.DeepNorthBosschestTwinMasterworksOneGoldBlood.1f75299e3586>
+- name: DeepNorthChestOutput
+  ints:
+  - Container.m_autoDestroyEmpty, 0
+  - Container.m_height, 5
+  - Container.m_width, 8
+  - enigma•deepNorth•paid, 1
+  - enigma•deepNorth•groupSchema, 1
+  - enigma•deepNorth•settled, 0
+  - enigma•bossChest•outputApplied, 1
+  strings:
+  - enigma•deepNorth•payerZdo, <par1>
+  - enigma•deepNorth•payerPID, <par2>
+  - enigma•deepNorth•payerCID, <par3>
+  - enigma•deepNorth•groupReceipt, <par4>
+  items:
+  - prefab: Frostwood
+    pickedUp: true
+    pos: 0,0
+    stack: 50
+  - prefab: Frostwood
+    pickedUp: true
+    pos: 1,0
+    stack: 50
+  - prefab: GemstoneBlue
+    pos: 2,0
+    stack: 10
+  - prefab: GemstoneGreen
+    pos: 3,0
+    stack: 10
+  - prefab: GemstoneRed
+    pos: 4,0
+    stack: 10
+  - prefab: BlackCore
+    pickedUp: true
+    pos: 5,0
+    stack: 20
+  - prefab: MoltenCore
+    pos: 6,0
+    stack: 20
+  - prefab: DvergrNeedle
+    pos: 7,0
+    stack: 10
+  - prefab: Coins
+    pos: 0,1
+    stack: 999
+  - prefab: Coins
+    pos: 1,1
+    stack: 999
+  - prefab: Ruby
+    pos: 2,1
+    stack: 20
+  - prefab: Ruby
+    pos: 3,1
+    stack: 20
+  - prefab: Ruby
+    pos: 4,1
+    stack: 20
+  - prefab: Ruby
+    pos: 5,1
+    stack: 20
+  - prefab: SilverNecklace
+    pos: 6,1
+    stack: 20
+  - prefab: SilverNecklace
+    pos: 7,1
+    stack: 20
+  - prefab: Silver
+    pos: 0,2
+    stack: 30
+  - prefab: Silver
+    pos: 1,2
+    stack: 30
+  - prefab: Silver
+    pos: 2,2
+    stack: 30
+  - prefab: FlametalNew
+    pos: 3,2
+    stack: 30
+  - prefab: FlametalNew
+    pos: 4,2
+    stack: 30
+  - prefab: FlametalNew
+    pos: 5,2
+    stack: 30
+  - prefab: Eitr
+    pos: 6,2
+    stack: 30
+  - prefab: Eitr
+    pos: 7,2
+    stack: 30
+  - prefab: Eitr
+    pos: 0,3
+    stack: 30
+  - prefab: Softtissue
+    pos: 1,3
+    stack: 40
+  - prefab: Sap
+    pos: 2,3
+    stack: 50
+  - prefab: CelestialFeather
+    pos: 3,3
+    stack: 50
+  - prefab: Grausten
+    pickedUp: true
+    pos: 4,3
+    stack: 50
+  - prefab: BlackMarble
+    pickedUp: true
+    pos: 5,3
+    stack: 50
+  - prefab: PiquantPie
+    pos: 6,3
+    stack: 10
+  - prefab: ScorchingMedley
+    pos: 7,3
+    stack: 10
+  - prefab: Coins
+    pos: 0,4
+    stack: 999
+- name: enigma•bossChest•rewardShell•DeepNorthChestOutput
+  ints:
+  - enigma•bossChest•rewardShell•DeepNorthChestOutput, 1
+  - enigma•bossChest•rewardReceipt, 1
+  - enigma•rewardTxn•schema, 1
+  - enigma•rewardTxn•routeVersion, 1
+  - enigma•rewardTxn•state, 3
+  - Container.m_height, 4
+  - Container.m_width, 8
+  strings:
+  - enigma•rewardTxn•family, bossChest
+  - enigma•rewardTxn•sourceZdo, <zdo>
+  - enigma•rewardTxn•txnId, <string_enigma•rewardTxn•txnId>
+  - enigma•rewardTxn•serviceId, <string_enigma•rewardTxn•serviceId>
+  - enigma•rewardTxn•quote, DeepNorthChestOutput
+  - enigma•rewardTxn•playerZdo, <string_enigma•rewardTxn•playerZdo>
+  - enigma•rewardTxn•playerPID, <string_enigma•rewardTxn•playerPID>
+  - enigma•rewardTxn•playerCID, <string_enigma•rewardTxn•playerCID>
+  - Container.m_name, <enigmaText.Display281.TheGrandEmpoweringCacheResourcestoreshape.82521db5ed54>
+- name: enigma•bossChest•service•deepnorth
+  ints:
+  - enigma•bossChest•serviceSchema, 1
+  - enigma•rewardTxn•state, 0
+  strings:
+  - enigma•bossChest•serviceId, deepnorth
+- name: enigmaChronicleBossDeepNorthCommit
+  ints:
+  - enigma•chronicle•boss•deepnorth, <par_1>
+- name: enigma•deepNorth•treasuryPresentation
+  ints:
+  - enigma•deepNorth•presentationReady, 1
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 5
+  - Container.m_width, 8
+  strings:
+  - Container.m_name, <enigmaText.Display281.TheGrandEmpoweringChestResourcestoreshape.1196d816ece8>
+- value: deepnorthprogression0, <color=white><middcapl>○<middcapr></color>
+- value: deepnorthprogression1, <color=#66FFFF><middcapl>○<middcapr></color>
+- value: deepnorthprogression2, <color=#66FFFF><middcapl>◎<middcapr></color>
+- value: "deepnorthprogression3, <color=#66FFFF><middcapl>\U0001F31F<middcapr></color>"
+- prefab: Player
+  type: poke, enigma•deepNorth•captureGroupCandidate
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'''
+  poke:
+  - self: true
+    parameter: enigma•deepNorth•grantGroupCredit
+  - self: true
+    parameter: enigma•deepNorth•recordGroupCandidate <par1>
+- prefab: Player
+  type: poke, enigma•deepNorth•recordGroupCandidate
+  condition: >-
+    'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND ('<cid>' != '' AND '<cid>' != '0' AND
+    'cid•<cid>' = 'cid•<long_playerID>' AND (<addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬deepnorth>> < 2 AND
+    <load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•enigma•bossChest•milestone•deepnorth=0> < 1 AND
+    <addlong_0_<load_enigma•deepNorth•groupMember•<par1>•<cid>>> = 0))
+  exec: <save_enigma•deepNorth•groupMember•<par1>•<cid>_1> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•enigma•deepNorth•pendingGroup_<par1>> <save++_enigma•deepNorth•groupCount•<par1>>
+
+
+- prefab: Container
+  type: poke, enigma•deepNorth•settle
+  filters:
+  - int, enigma•deepNorth•paid, 1
+  - int, enigma•bossChest•outputApplied, 1
+  - int, enigma•deepNorth•settled, 0
+  - int, enigma•deepNorth•groupSchema, 1
+  condition: '''<string_enigma•deepNorth•groupReceipt>'' != '''' AND <load_enigma•deepNorth•groupCount•<string_enigma•deepNorth•groupReceipt>> > 0'
+  exec: <save_enigma•deepNorth•groupPaid•<string_enigma•deepNorth•groupReceipt>_1>
+  data: int, enigma•deepNorth•settled, 1
+  injectData: true
+  poke:
+  - prefab: Player
+    limit: 0
+    maxDistance: 22000
+    maxHeight: 12000
+    parameter: enigma•deepNorth•grantGroupCredit
+  - self: true
+    parameter: enigma•deepNorth•finishTreasury
+    delay: 0.2
+- prefab: Player
+  type: poke, enigma•deepNorth•grantGroupCredit
+  condition: >-
+    'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND ('<cid>' != '' AND '<cid>' != '0' AND
+    'cid•<cid>' = 'cid•<long_playerID>' AND ('<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•enigma•deepNorth•pendingGroup>' != '' AND
+    <load_enigma•deepNorth•groupPaid•<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•enigma•deepNorth•pendingGroup>> = 1 AND
+    <load_enigma•deepNorth•groupMember•<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•enigma•deepNorth•pendingGroup>•<cid>> = 1))
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•enigma•bossChest•milestone•deepnorth_1> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬deepnorth_<max_2_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬deepnorth>>>
+    <save_enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬deepnorth_1> <clear_enigma•worldProgress•<enigmaWorldId>•<cid>•enigma•deepNorth•pendingGroup>
+  poke:
+  - self: true
+    parameter: enigma•deepNorth•completionNotice
+    delay: 0.1
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•bosschest, deepnorth, 2, <x>, <z>, <y>, <biome>, <realtime>, <cid>, <zdo>, <ticks>
+    delay: 0.01
+- name: enigma•deepNorth•originalTitle
+  strings:
+  - Container.m_name, <enigmaText.Display281.DeepNorthBosschestTwinMasterworksOneGoldBlood.1f75299e3586>
+- prefab: Player
+  types:
+  - state, join
+  - state, respawn
+  - poke, enigma•online361•hostJoined
+  poke:
+  - self: true
+    parameter: enigma•deepNorth•rearmUnpaidQ40
+    delay: 1
+- prefab: Player
+  type: poke, enigma•deepNorth•rearmUnpaidQ40
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•enigma•deepNorth•pendingGroup>''
+    != '''' AND <addlong_0_<load_enigma•deepNorth•groupPaid•<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•enigma•deepNorth•pendingGroup>>> != 1)'
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Container
+    position: 0,0,0
+    maxDistance: 50000
+    maxHeight: 30000
+    filters:
+    - int, enigma•deepNorth•paid, 1
+    - string, enigma•deepNorth•groupReceipt, <load_enigma•worldProgress•<enigmaWorldId>•<cid>•enigma•deepNorth•pendingGroup>
+  exec: <clear_enigma•worldProgress•<enigmaWorldId>•<cid>•enigma•deepNorth•pendingGroup>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.DeepNorthBosschest.DeepNorthTributeNeedsTwoEligibleWeapons>
+- prefab: Container
+  type: change, InUse 0
+  filters:
+  - int, Bosschest, 1
+  - string, enigma•bossChest•serviceId, deepnorth
+  - string, Container.m_name, <enigmaText.Display281.InvulnerableChest.802fb61a27b5>
+  bannedFilter: int, enigma•deepNorth•paid, 1
+  condition: <int_InUse> = 0
+  poke:
+  - self: true
+    parameter: enigma•deepNorth•restoreTitle
+
+# Initial world identity readiness; no shared unbound progression bucket.
+- prefab: Player
+  type: poke, enigma•worldProgress•startup5
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND (<add_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬deepnorth>>
+    >= 2 AND <add_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•hasperk▬deepnorth>> < 1)) AND (''receipt•<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•completedbosschest▬deepnorth>'' = ''receipt•1'' OR ''receipt•<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•enigma•bossChest•milestone•deepnorth>'' = ''receipt•1'')'
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬deepnorth_1>
+- prefab: Player
+  types:
+  - state, join
+  - poke, enigma•worldProgress•startup5
+  separate: true
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' = ''world•unbound'' OR ''world•<globalkey_enigma•world•id=unbound>'' = ''world•'''
+  poke:
+  - self: true
+    parameter: enigma•worldProgress•startup5
+    delay: 0.25
+- prefab: Player
+  type: poke, enigma•worldProgress•startup6
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (<add_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬deepnorth>> >= 1)'
+  poke:
+  - prefab: Skull1
+    position: <enigmaSessionBankX>,<enigmaSessionBankZ>,<enigmaSessionBankY>
+    maxDistance: 4
+    maxHeight: 4
+    limit: 1
+    filters:
+    - int, enigma•session•schema, 1
+    - string, enigma•session•kind, character
+    - string, enigma•session•owner, <cid>
+    pars: enigma•chronicle•boss•deepnorth, <add_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬deepnorth>>, <zdo>, <pname>, <biome>, <realtime>
+    delay: 5
+- prefab: Player
+  types:
+  - state, join
+  - poke, enigma•worldProgress•startup6
+  separate: true
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' = ''world•unbound'' OR ''world•<globalkey_enigma•world•id=unbound>'' = ''world•'''
+  poke:
+  - self: true
+    parameter: enigma•worldProgress•startup6
+    delay: 0.25
+
+- prefab: Player
+  type: state, resetcloth
+  separate: true
+  locations: DN_Bossroom
+  locationDistance: 60
+  poke:
+  - self: true
+    parameter: enigma•bossChest•checkDeepNorthCMXXVII
+- prefab: Player
+  type: poke, enigma•online361•hostJoined
+  condition: '''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•'' AND ''g•<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•enigma•deepNorth•pendingGroup=none>''
+    != ''g•none'''
+  poke:
+  - self: true
+    parameter: enigma•deepNorth•grantGroupCredit
+    delay: 3

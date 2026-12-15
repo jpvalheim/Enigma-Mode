@@ -1,0 +1,173 @@
+# Native weather field is inverse of its tempting English reading: false disables missing-roof wear.
+# Lighting preserves fuel and earlier gemstone payment routes; no heat/smelter upgrades.
+- prefab: piece_groundtorch_blue,piece_brazierfloor02,piece_groundtorch_green,piece_walltorch,piece_brazierfloor01,piece_groundtorch,piece_groundtorch_wood,piece_brazierceiling01,piece_jackoturnip
+  type: create
+  separate: true
+  condition: <long_creator> != 0 AND <load_<long_creator>•builder•experience=0> >= 80 AND <bool_Fireplace.m_infiniteFuel> = false
+  poke:
+  - self: true
+    pars: enigma•care347•light
+    delay: 1
+- prefab: piece_groundtorch_blue,piece_brazierfloor02,piece_groundtorch_green,piece_walltorch,piece_brazierfloor01,piece_groundtorch,piece_groundtorch_wood,piece_brazierceiling01,piece_jackoturnip
+  type: poke, enigma•care347•light
+  condition: <long_creator> != 0 AND <load_<long_creator>•builder•experience=0> >= 80 AND <bool_Fireplace.m_infiniteFuel> = false AND (<int_enigma•fuel•phase=0> != 1 OR <long_ewp_enigma•gemLight•until=0>
+    <= <realtime>)
+  data: enigma•care347•light
+  injectData: false
+  triggerRules: false
+- prefab: piece_groundtorch_blue,piece_brazierfloor02,piece_groundtorch_green,piece_walltorch,piece_brazierfloor01,piece_groundtorch,piece_groundtorch_wood,piece_brazierceiling01,piece_jackoturnip
+  type: poke, enigma•care347•light
+  condition: <long_creator> != 0 AND <load_<long_creator>•builder•experience=0> >= 80 AND <bool_Fireplace.m_infiniteFuel> = false AND <int_enigma•fuel•phase=0> = 1 AND <long_ewp_enigma•gemLight•until=0>
+    > <realtime>
+  poke:
+  - self: true
+    pars: enigma•care347•light
+    delay: 2.1
+- name: enigma•care347•light
+  ints:
+  - HasFields, 1
+  - HasFieldsFireplace, 1
+  - Fireplace.m_infiniteFuel, 1
+  strings:
+  - ewp_enigma•care347•lightReceipt, <par5=none>
+- prefab: Player
+  type: say, builder lights
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>'' AND <owner> != 0 AND <int_dead>
+    = 0 AND ''<trim_<par>>'' = ''builder lights'' AND <min_320_<max_0_<load_<builderXP.Account>•experience=<mullong_<builderXP.Bool•<eq_platform•<load_builderXP•legacyClaim•<pid>=<platform>>_platform•<platform>>>_<load_<pid>•builder•experience=0>>>>> >= 80 AND ''<pid>'' != '''' AND ''<platform>'' != '''''
+  cancel: true
+  poke:
+  - prefab: piece_groundtorch_blue,piece_brazierfloor02,piece_groundtorch_green,piece_walltorch,piece_brazierfloor01,piece_groundtorch,piece_groundtorch_wood,piece_brazierceiling01,piece_jackoturnip
+    maxDistance: 3
+    maxHeight: 3
+    filter: long, creator, <cid>
+    pars: enigma•care347•lightInScope, <pokecount_1=0>, <cid>, <zdo>, <owner>, <zdo>•<ticks>
+    limit: 2
+  - self: <ne_<pokecount_1=0>_1>
+    pars: enigma•care347•lightReply, <cid>, <zdo>, <pokecount_1=0>
+  exec:
+  - function: <save_<cid>•builder•experience_<builderXP.Current>>
+    condition: <load_<cid>•builder•experience=0> != <min_320_<max_0_<load_<builderXP.Account>•experience=<mullong_<builderXP.Bool•<eq_platform•<load_builderXP•legacyClaim•<pid>=<platform>>_platform•<platform>>>_<load_<pid>•builder•experience=0>>>>>
+- prefab: Player
+  type: say, builder lights
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>'' AND <owner> != 0 AND <int_dead>
+    = 0 AND ''<trim_<par>>'' = ''builder lights'' AND <min_320_<max_0_<load_<builderXP.Account>•experience=<mullong_<builderXP.Bool•<eq_platform•<load_builderXP•legacyClaim•<pid>=<platform>>_platform•<platform>>>_<load_<pid>•builder•experience=0>>>>> < 80 AND ''<pid>'' != '''' AND ''<platform>'' != '''''
+  cancel: true
+  exec:
+  - function: <save_<cid>•builder•experience_<builderXP.Current>>
+    condition: <load_<cid>•builder•experience=0> != <min_320_<max_0_<load_<builderXP.Account>•experience=<mullong_<builderXP.Bool•<eq_platform•<load_builderXP•legacyClaim•<pid>=<platform>>_platform•<platform>>>_<load_<pid>•builder•experience=0>>>>>
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Permanent lights unlock at 80 Builder XP.
+    3: int, 0
+- prefab: piece_groundtorch_blue,piece_brazierfloor02,piece_groundtorch_green,piece_walltorch,piece_brazierfloor01,piece_groundtorch,piece_groundtorch_wood,piece_brazierceiling01,piece_jackoturnip
+  type: poke, enigma•care347•lightInScope
+  condition: <par1> = 1 AND '<par2>' != '' AND '<par2>' != '0' AND <bool_Fireplace.m_infiniteFuel> = false AND NOT (<int_enigma•fuel•phase=0> = 1 AND <long_ewp_enigma•gemLight•until=0>
+    > <realtime>) AND <load_<long_creator>•builder•experience=0> >= 80 AND '<par5>' != '' AND '<par4>' != '0'
+  poke:
+  - target: <par3>
+    pars: enigma•care347•verifyLight, <par2>, <par3>, <par4>, <par5>, <x>, <z>, <y>
+    delay: 0.12
+  filter: long, creator, <par2>
+  data: enigma•care347•light
+  injectData: false
+  triggerRules: false
+- prefab: piece_groundtorch_blue,piece_brazierfloor02,piece_groundtorch_green,piece_walltorch,piece_brazierfloor01,piece_groundtorch,piece_groundtorch_wood,piece_brazierceiling01,piece_jackoturnip
+  type: poke, enigma•care347•lightInScope
+  condition: <par1> = 1 AND '<par2>' != '' AND '<par2>' != '0' AND <bool_Fireplace.m_infiniteFuel> = true
+  poke:
+  - target: <par3>
+    pars: enigma•care347•lightAlready, <par2>, <par3>, 1
+  filter: long, creator, <par2>
+- prefab: Player
+  type: poke, enigma•care347•lightAlready
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>'' AND <owner> != 0 AND <int_dead>
+    = 0 AND ''cid•<par1>'' = ''cid•<cid>'' AND ''<zdo>'' = ''<par2>'' AND <par3> = 1'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>This light is already permanent.</color><enigma•commandHud•upper>
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•care347•lightReply * * 0
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>'' AND <owner> != 0 AND <int_dead>
+    = 0 AND ''cid•<par1>'' = ''cid•<cid>'' AND ''<zdo>'' = ''<par2>'' AND <par3> = 0'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Stand within 3 m of a light you built.
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•care347•lightReply * * 2
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>'' AND <owner> != 0 AND <int_dead>
+    = 0 AND ''cid•<par1>'' = ''cid•<cid>'' AND ''<zdo>'' = ''<par2>'' AND <par3> = 2'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Too many lights nearby.
+    3: int, 0
+- prefab: piece_groundtorch_blue,piece_brazierfloor02,piece_groundtorch_green,piece_walltorch,piece_brazierfloor01,piece_groundtorch,piece_groundtorch_wood,piece_brazierceiling01,piece_jackoturnip
+  type: poke, enigma•care347•lightInScope
+  condition: <par1> = 1 AND '<par2>' != '' AND '<par2>' != '0' AND <bool_Fireplace.m_infiniteFuel> = false AND (<int_enigma•fuel•phase=0> = 1 AND <long_ewp_enigma•gemLight•until=0>
+    > <realtime>)
+  poke:
+  - target: <par3>
+    pars: enigma•care347•lightUnfinished, <par2>, <par3>, <par4>, busy
+  filter: long, creator, <par2>
+- prefab: Player
+  type: poke, enigma•care347•verifyLight * * * * * * *
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>'' AND <owner> != 0 AND <int_dead>
+    = 0 AND ''cid•<par1>'' = ''cid•<cid>'' AND ''<zdo>'' = ''<par2>'' AND ''peer•<par3>'' = ''peer•<owner>'' AND ''<par4>'' != '''' AND ''<par4>'' != ''none'''
+  poke:
+  - prefab: piece_groundtorch_blue,piece_brazierfloor02,piece_groundtorch_green,piece_walltorch,piece_brazierfloor01,piece_groundtorch,piece_groundtorch_wood,piece_brazierceiling01,piece_jackoturnip
+    position: <par5>,<par6>,<par7>
+    maxDistance: 0.1
+    maxHeight: 0.1
+    filters:
+    - long, creator, <par1>
+    - string, ewp_enigma•care347•lightReceipt, <par4>
+    - bool, Fireplace.m_infiniteFuel, true
+    limit: 2
+    pars: enigma•care347•lightReceiptPresence
+  - self: <eq_<pokecount_1=0>_1>
+    pars: enigma•care347•lightComplete, <par1>, <par2>, <par3>
+  - self: <ne_<pokecount_1=0>_1>
+    pars: enigma•care347•lightUnfinished, <par1>, <par2>, <par3>, unconfirmed
+  triggerRules: false
+- prefab: piece_groundtorch_blue,piece_brazierfloor02,piece_groundtorch_green,piece_walltorch,piece_brazierfloor01,piece_groundtorch,piece_groundtorch_wood,piece_brazierceiling01,piece_jackoturnip
+  type: poke, enigma•care347•lightReceiptPresence
+  triggerRules: false
+- prefab: Player
+  type: poke, enigma•care347•lightComplete * * *
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>'' AND <owner> != 0 AND <int_dead>
+    = 0 AND ''cid•<par1>'' = ''cid•<cid>'' AND ''<zdo>'' = ''<par2>'' AND ''peer•<par3>'' = ''peer•<owner>'''
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Your light is now permanent.</color><enigma•commandHud•upper>
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•care347•lightUnfinished * * * busy
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>'' AND <owner> != 0 AND <int_dead>
+    = 0 AND ''cid•<par1>'' = ''cid•<cid>'' AND ''<zdo>'' = ''<par2>'' AND ''peer•<par3>'' = ''peer•<owner>'''
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, This light has a Gemstone Fuel upgrade in progress.
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•care347•lightUnfinished * * * unconfirmed
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>'' AND <owner> != 0 AND <int_dead>
+    = 0 AND ''cid•<par1>'' = ''cid•<cid>'' AND ''<zdo>'' = ''<par2>'' AND ''peer•<par3>'' = ''peer•<owner>'''
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Couldn’t confirm the light upgrade; try again.
+    3: int, 0

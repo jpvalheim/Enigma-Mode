@@ -1,0 +1,62 @@
+- prefab: Skull1
+  type: poke, townfall•retire
+  filters:
+  - int, townfall•controller, 1
+  - int, townfall•circuit, 2;999
+  - int, townfall•state, 60;70
+  - int, townfall•terminal, 0
+  data: townfall•retired
+  injectData: true
+  poke:
+  - prefab: MonsterAI,AnimalAI
+    filters:
+    - int, townfall•hostile, 1
+    - string, townfall•controllerZdo, <string_townfall•controllerZdo>
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+    limit: 200
+    maxDistance: 1000
+    maxHeight: 1000
+    parameter: townfall•cleanupRemove
+  - prefab: Player
+    limit: 1
+    maxDistance: 30000
+    maxHeight: 30000
+    pars: townfall•retireComplete, <enigmaWorldId>, <string_townfall•ownerCid>
+    filters:
+    - long, playerID, <string_townfall•ownerCid>
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Player
+  type: poke, townfall•retireComplete * *
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.TownfallCompletion.TOWNFALLRETIREDThisSettlementIsPermanentNoWars>
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+  poke:
+  - self: true
+    pars: townfall•clearOwnership, <par1>, <par2>
+- name: townfall•retired
+  persistent: true
+  ints:
+  - townfall•state, 180
+  - townfall•heartState, 8
+  - townfall•ownershipState, 1
+  - townfall•terminal, 1
+  - townfall•retired, 1
+  - townfall•power, 0
+  - townfall•rewardTier, 0
+  strings:
+  - townfall•recovery, retired permanent settlement

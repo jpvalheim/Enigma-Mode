@@ -1,0 +1,39 @@
+# A raised Serpent Scale Shield checks one ocean Serpent with a frost brace.
+- prefab: Player
+  type: change, IsBlocking true false
+  separate: true
+  filter: hasShieldSerpentscaleLeft
+  condition: <int_IsBlocking> = 1 AND <long_playerID> != 0 AND <owner> != 0 AND <float_health=<float_max_health=<float_Humanoid.m_health=0>>> > 0 AND <int_dead> !=
+    1
+  poke:
+  - prefab: Serpent
+    maxDistance: 9
+    maxHeight: 5
+    limit: 1
+    random: false
+    bannedFilters: &id001
+    - int, tamed, 1
+    - int, enigma•moldLoot•ineligible, 1
+    - int, arena•entity, 1
+    - int, bossRaidEntity, 1
+    - int, bossRaidAdd, 1
+    - int, isUberMonster, 1
+    - int, enigma•behavior•test, 1
+    - int, enigma•nonKillDeparture, 1
+    - bool, Humanoid.m_flying, true
+    pars: enigma•serpentBrace•apply, <zdo>
+- prefab: Serpent
+  type: poke, enigma•serpentBrace•apply
+  bannedFilters: *id001
+  condition: <owner> != 0 AND <int_dead> != 1 AND <float_health=<float_max_health=<float_Humanoid.m_health=0>>> > 0 AND <realtime> >= <long_ewp_enigma•serpentBrace•nextAt>
+  objectRpc:
+  - name: RPC_Damage
+    target: owner
+    '1': hit, frost=20 attacker=<par1>
+  data: long, ewp_enigma•serpentBrace•nextAt, <addlong_<realtime>_15>
+  injectData: true
+  spawn:
+  - prefab: vfx_HitSparks
+    triggerRules: false
+  - prefab: sfx_metal_shield_blocked
+    triggerRules: false

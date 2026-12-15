@@ -1,0 +1,239 @@
+# ordinary player activity and committed progression; Playing is supported.
+# Native General/Rule logging gates optional producers before queries and formatting.
+# No permanent logger objects or repeating timers. Samples: one/body/30s on activity.
+# Building triggers: one/body/600s, including capped builders; XP awards log separately.
+# Trigger coordinates describe the original tool/build effect; actor is the existing selected recipient.
+# A dispatch log is admission, not proof of arrival. Boss death requires destroy plus health <= 0.
+# The game reference emits state/death for Player only; do not use it to observe monster deaths.
+- prefab: Player
+  separate: true
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugSTATE293DC885DEF S0001 entry actor=<zdo>♡─╯
+  types:
+  - state, step
+  - state, resetcloth
+  - state, action attack
+  - state, join
+  - state, respawn
+  condition: "'<modconfig_expand_world_prefabs_General_Rule logging>' = 'true' AND <realtime> >= <load_enigma•serverCadence2065•<globalkey_enigma•world•id=unbound>•<long_playerID=0>•enigma•log293•nextSample=0> AND <realtime> >= <long_ewp_enigma•log293•nextSample> AND <long_playerID> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0"
+
+  exec: <save_enigma•serverCadence2065•<globalkey_enigma•world•id=unbound>•<long_playerID=0>•enigma•log293•nextSample_<addlong_<realtime>_30>>
+  log: EJ4|schema=4|event=sample|utc=<realtime>|observed_at=<realtime>|world_id=<enigmaDiagnosticWorldId>|run_id=<enigmaDiagnosticRun>|build=<enigmaJourneyBuild>|cid=<cid>|pid=<pid>|player_name=<pname>|actor=<zdo>|peer=<owner>|x=<x>|z=<z>|y=<y>|biome=<biome>|evidence=server_position_observed|event_id=sample:<zdo>:<ticks>|session_id=<load_<cid>enigma•journey•session=unknown>|connection_id=<load_<cid>enigma•journey•connection=unknown>|movement_segment=<load_<cid>enigma•journey•movement=0>
+  poke:
+  - prefab: Skull1
+    position: <enigmaSessionBankX>,<enigmaSessionBankZ>,<enigmaSessionBankY>
+    maxDistance: 4
+    maxHeight: 4
+    limit: 1
+    filters:
+    - int, enigma•session•schema, 1
+    - string, enigma•session•kind, character
+    - string, enigma•session•owner, <cid>
+    - string, enigma•session•actor, <zdo>
+    - int, enigma•session•active, 1
+    - int, enigma•session•pendingLogout, 0
+    pars: enigma•journey•activity293, <zdo>, <cid>, <realtime>
+  logFile: heatmap,player_log
+- prefab: Skull1
+  type: poke, enigma•journey•activity293
+  condition: '''<modconfig_expand_world_prefabs_General_Rule logging>'' = ''true'''
+  filters:
+  - int, enigma•session•schema, 1
+  - string, enigma•session•kind, character
+  - int, enigma•session•active, 1
+  - int, enigma•session•pendingLogout, 0
+  - string, enigma•session•actor, <par1>
+  - string, enigma•session•owner, <par2>
+  data: enigma•journey•sampleLastSeen4786
+  injectData: true
+- prefab: Player
+  separate: true
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugSTATE293DC885DEF S0003 entry actor=<zdo>♡─╯
+  type: state, join
+  condition: '''<modconfig_expand_world_prefabs_General_Rule logging>'' = ''true'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner>
+    != 0'
+  log: EJ4|schema=4|event=player_join|utc=<realtime>|observed_at=<realtime>|world_id=<enigmaDiagnosticWorldId>|run_id=<enigmaDiagnosticRun>|build=<enigmaJourneyBuild>|cid=<cid>|pid=<pid>|player_name=<pname>|actor=<zdo>|peer=<owner>|x=<x>|z=<z>|y=<y>|biome=<biome>|evidence=native_player_event|event_id=join:<zdo>:<ticks>|session_id=<load_<cid>enigma•journey•session=unknown>|connection_id=<load_<cid>enigma•journey•connection=unknown>|movement_segment=<load_<cid>enigma•journey•movement=0>
+  logFile: heatmap,player_log
+- prefab: Player
+  separate: true
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugSTATE293DC885DEF S0004 entry actor=<zdo>♡─╯
+  type: state, respawn
+  condition: '''<modconfig_expand_world_prefabs_General_Rule logging>'' = ''true'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner>
+    != 0'
+  log: EJ4|schema=4|event=player_respawn|utc=<realtime>|observed_at=<realtime>|world_id=<enigmaDiagnosticWorldId>|run_id=<enigmaDiagnosticRun>|build=<enigmaJourneyBuild>|cid=<cid>|pid=<pid>|player_name=<pname>|actor=<zdo>|peer=<owner>|x=<x>|z=<z>|y=<y>|biome=<biome>|evidence=native_player_event|event_id=respawn:<zdo>:<ticks>|session_id=<load_<cid>enigma•journey•session=unknown>|connection_id=<load_<cid>enigma•journey•connection=unknown>|movement_segment=<load_<cid>enigma•journey•movement=0>
+  logFile: heatmap,player_log
+- prefab: Player
+  separate: true
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugSTATE293DC885DEF S0005 entry actor=<zdo>♡─╯
+  type: state, death
+  condition: '''<modconfig_expand_world_prefabs_General_Rule logging>'' = ''true'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner>
+    != 0'
+  log: EJ4|schema=4|event=player_death|utc=<realtime>|observed_at=<realtime>|world_id=<enigmaDiagnosticWorldId>|run_id=<enigmaDiagnosticRun>|build=<enigmaJourneyBuild>|cid=<cid>|pid=<pid>|player_name=<pname>|actor=<zdo>|peer=<owner>|x=<x>|z=<z>|y=<y>|biome=<biome>|evidence=native_player_event|event_id=death:<zdo>:<ticks>|session_id=<load_<cid>enigma•journey•session=unknown>|connection_id=<load_<cid>enigma•journey•connection=unknown>|movement_segment=<load_<cid>enigma•journey•movement=0>
+  logFile: heatmap,player_log
+- prefab: Player
+  separate: true
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugSTATE293DC885DEF S0006 entry actor=<zdo>♡─╯
+  type: state, leave
+  condition: '''<modconfig_expand_world_prefabs_General_Rule logging>'' = ''true'' AND <long_playerID> != 0'
+  log: EJ4|schema=4|event=player_leave|utc=<realtime>|observed_at=<realtime>|world_id=<enigmaDiagnosticWorldId>|run_id=<enigmaDiagnosticRun>|build=<enigmaJourneyBuild>|cid=<long_playerID>|actor=<zdo>|peer=<owner>|player_name=<string_playerName=unknown>|x=<x>|z=<z>|y=<y>|biome=<biome>|evidence=native_player_event|event_id=leave:<zdo>:<ticks>|session_id=<load_<cid>enigma•journey•session=unknown>|connection_id=<load_<cid>enigma•journey•connection=unknown>|movement_segment=<load_<cid>enigma•journey•movement=0>
+  logFile: heatmap,player_log
+- prefab: Player
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugSTATE293DC885DEF S0007 entry actor=<zdo>♡─╯
+  type: poke, enigma•playingLog•welcomeRequest *
+  condition: '''<modconfig_expand_world_prefabs_General_Rule logging>'' = ''true'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner>
+    != 0 AND (''<par1>'' = ''red'' OR ''<par1>'' = ''blue'' OR ''<par1>'' = ''green'' OR ''<par1>'' = ''yellow'')'
+  log: EJ4|schema=4|event=welcome_request|utc=<realtime>|observed_at=<realtime>|world_id=<enigmaDiagnosticWorldId>|run_id=<enigmaDiagnosticRun>|build=<enigmaJourneyBuild>|cid=<cid>|pid=<pid>|player_name=<pname>|actor=<zdo>|peer=<owner>|x=<x>|z=<z>|y=<y>|biome=<biome>|evidence=server_chat_ingress|event_id=welcome-request:<zdo>:<ticks>|command=<par1>|pchar=<pchar>|connected=<connected>|health=<float_health>|dead=<int_dead>|convoy_phase=<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•convoy21•phase=0>|convoy_until=<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•convoy21•until=0>|convoy_token=<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•convoy21•token>|session_id=<load_<cid>enigma•journey•session=unknown>|connection_id=<load_<cid>enigma•journey•connection=unknown>|movement_segment=<load_<cid>enigma•journey•movement=0>
+  logFile: heatmap,player_log
+- prefab: Player
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugSTATE293DC885DEF S0008 entry actor=<zdo>♡─╯
+  type: poke, enigma•playingLog•bosschest
+  condition: '''<modconfig_expand_world_prefabs_General_Rule logging>'' = ''true'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner>
+    != 0 AND <par2> = 1 AND ''cid•<par8>'' = ''cid•<cid>'' AND ''actor•<par9>'' = ''actor•<zdo>'' AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬<par1>>> >= <par2> AND <realtime> >= <long_ewp_enigma•log293•bosschest•<par1>•<par2>>'
+  data: long, ewp_enigma•log293•bosschest•<par1>•<par2>, <addlong_<realtime>_1>
+  injectData: true
+  log: EJ4|schema=4|event=bosschest_found|utc=<realtime>|observed_at=<realtime>|world_id=<enigmaDiagnosticWorldId>|run_id=<enigmaDiagnosticRun>|build=<enigmaJourneyBuild>|cid=<cid>|pid=<pid>|player_name=<pname>|actor=<zdo>|peer=<owner>|x=<par3>|z=<par4>|y=<par5>|biome=<par6>|position_subject=player_at_credit|evidence=character_progress_readback|subject=<par1>|stage=<par2>|event_time=<par7>|event_id=bosschest:<par1>:<par2>:<par9>:<par_10>|session_id=<load_<cid>enigma•journey•session=unknown>|connection_id=<load_<cid>enigma•journey•connection=unknown>|movement_segment=<load_<cid>enigma•journey•movement=0>
+  logFile: heatmap,player_log
+- prefab: Player
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugSTATE293DC885DEF S0009 entry actor=<zdo>♡─╯
+  type: poke, enigma•playingLog•bosschest
+  condition: '''<modconfig_expand_world_prefabs_General_Rule logging>'' = ''true'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner>
+    != 0 AND <par2> = 2 AND ''cid•<par8>'' = ''cid•<cid>'' AND ''actor•<par9>'' = ''actor•<zdo>'' AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬<par1>>> >= <par2> AND <realtime> >= <long_ewp_enigma•log293•bosschest•<par1>•<par2>>'
+  data: long, ewp_enigma•log293•bosschest•<par1>•<par2>, <addlong_<realtime>_1>
+  injectData: true
+  log: EJ4|schema=4|event=bosschest_completed|utc=<realtime>|observed_at=<realtime>|world_id=<enigmaDiagnosticWorldId>|run_id=<enigmaDiagnosticRun>|build=<enigmaJourneyBuild>|cid=<cid>|pid=<pid>|player_name=<pname>|actor=<zdo>|peer=<owner>|x=<par3>|z=<par4>|y=<par5>|biome=<par6>|position_subject=player_at_credit|evidence=character_progress_readback|subject=<par1>|stage=<par2>|event_time=<par7>|event_id=bosschest:<par1>:<par2>:<par9>:<par_10>|session_id=<load_<cid>enigma•journey•session=unknown>|connection_id=<load_<cid>enigma•journey•connection=unknown>|movement_segment=<load_<cid>enigma•journey•movement=0>
+  logFile: heatmap,player_log
+- prefab: Player
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugSTATE293DC885DEF S0010 entry actor=<zdo>♡─╯
+  type: poke, enigma•playingLog•bosschest
+  condition: '''<modconfig_expand_world_prefabs_General_Rule logging>'' = ''true'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner>
+    != 0 AND <par2> = 3 AND ''cid•<par8>'' = ''cid•<cid>'' AND ''actor•<par9>'' = ''actor•<zdo>'' AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬<par1>>> >= <par2> AND <realtime> >= <long_ewp_enigma•log293•bosschest•<par1>•<par2>>'
+  data: long, ewp_enigma•log293•bosschest•<par1>•<par2>, <addlong_<realtime>_1>
+  injectData: true
+  log: EJ4|schema=4|event=boss_victory_credited|utc=<realtime>|observed_at=<realtime>|world_id=<enigmaDiagnosticWorldId>|run_id=<enigmaDiagnosticRun>|build=<enigmaJourneyBuild>|cid=<cid>|pid=<pid>|player_name=<pname>|actor=<zdo>|peer=<owner>|x=<par3>|z=<par4>|y=<par5>|biome=<par6>|position_subject=player_at_credit|evidence=character_progress_readback|subject=<par1>|stage=<par2>|event_time=<par7>|event_id=bosschest:<par1>:<par2>:<par9>:<par_10>|session_id=<load_<cid>enigma•journey•session=unknown>|connection_id=<load_<cid>enigma•journey•connection=unknown>|movement_segment=<load_<cid>enigma•journey•movement=0>
+  logFile: heatmap,player_log
+- prefab: Container
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugSTATE293DC885DEF S0011 entry actor=<zdo>♡─╯
+  type: poke, enigma•playingLog•deepNorthSettled
+  condition: '''<modconfig_expand_world_prefabs_General_Rule logging>'' = ''true'' AND ''<par1>'' != '''' AND ''<par1>'' != ''0'' AND <load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<par1>•enigma•bossChest•milestone•deepnorth=0>
+    = 1 AND <load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<par1>•bosschest▬deepnorth=0> >= 2'
+  log: EJ4|schema=4|event=bosschest_completed|utc=<realtime>|observed_at=<realtime>|world_id=<enigmaDiagnosticWorldId>|run_id=<enigmaDiagnosticRun>|build=<enigmaJourneyBuild>|cid=<par1>|chest=<zdo>|x=<par2>|z=<par3>|y=<par4>|position_subject=settled_chest|evidence=payer_settlement_readback|subject=deepnorth|stage=2|event_id=deepnorth:<zdo>:<par5>
+  logFile: heatmap,player_log
+- prefab: Player
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugSTATE293DC885DEF S0012 entry actor=<zdo>♡─╯
+  type: poke, increaseBuilderExperience
+  separate: true
+  condition: '''<modconfig_expand_world_prefabs_General_Rule logging>'' = ''true'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner>
+    != 0 AND <realtime> >= <long_ewp_enigma•log293•nextBuildingTrigger>'
+  data: long, ewp_enigma•log293•nextBuildingTrigger, <addlong_<realtime>_600>
+  injectData: true
+  log: EJ4|schema=4|event=building_activity|utc=<realtime>|observed_at=<realtime>|world_id=<enigmaDiagnosticWorldId>|run_id=<enigmaDiagnosticRun>|build=<enigmaJourneyBuild>|cid=<cid>|pid=<pid>|player_name=<pname>|actor=<zdo>|peer=<owner>|x=<x>|z=<z>|y=<y>|biome=<biome>|evidence=building_xp_trigger|event_id=building:<zdo>:<ticks>|experience_before=<sublong_<par_11>_1>|source_prefab=<par1=unknown>|trigger_x=<par2=unknown>|trigger_z=<par3=unknown>|trigger_y=<par4=unknown>|source_zdo=<par5=unknown>|trigger_time=<par6=unknown>|attribution=stamped_acting_player|session_id=<load_<cid>enigma•journey•session=unknown>|connection_id=<load_<cid>enigma•journey•connection=unknown>|movement_segment=<load_<cid>enigma•journey•movement=0>
+  logFile: heatmap,player_log
+- prefab: Player
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugSTATE293DC885DEF S0013 entry actor=<zdo>♡─╯
+  type: poke, enigma•playingLog•builderAward
+  condition: '''<modconfig_expand_world_prefabs_General_Rule logging>'' = ''true'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner>
+    != 0 AND ''cid•<par8>'' = ''cid•<cid>'' AND ''actor•<par9>'' = ''actor•<zdo>'' AND <par1> >= 1 AND <par1> <= 320 AND <min_320_<max_0_<load_<builderXP.Account>•experience=<mullong_<builderXP.Bool•<eq_platform•<load_builderXP•legacyClaim•<pid>=<platform>>_platform•<platform>>>_<load_<pid>•builder•experience=0>>>>> >= <par1> AND <load_<cid>•builder•experience=0>
+    >= <par1> AND <int_ewp_enigma•log293•builderAward> < <par1>'
+  data: int, ewp_enigma•log293•builderAward, <par1>
+  injectData: true
+  log: EJ4|schema=4|event=building_experience_awarded|utc=<realtime>|observed_at=<realtime>|world_id=<enigmaDiagnosticWorldId>|run_id=<enigmaDiagnosticRun>|build=<enigmaJourneyBuild>|cid=<cid>|pid=<pid>|player_name=<pname>|actor=<zdo>|peer=<owner>|x=<x>|z=<z>|y=<y>|biome=<biome>|evidence=experience_store_readback|event_id=builder-award:<zdo>:<par1>:<par_10>|experience=<par1>|source_prefab=<par2=unknown>|trigger_x=<par3=unknown>|trigger_z=<par4=unknown>|trigger_y=<par5=unknown>|source_zdo=<par6=unknown>|trigger_time=<par7=unknown>|session_id=<load_<cid>enigma•journey•session=unknown>|connection_id=<load_<cid>enigma•journey•connection=unknown>|movement_segment=<load_<cid>enigma•journey•movement=0>
+  logFile: heatmap,player_log
+- prefab: Skull1
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugSTATE293DC885DEF S0014 entry actor=<zdo>♡─╯
+  type: poke, enigma•playingLog•arenaState
+  filter: int, bossRaidController, 1
+  condition: '''<modconfig_expand_world_prefabs_General_Rule logging>'' = ''true'' AND ''<par3>'' != '''' AND ''attempt•<par3>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND <int_bossRaidState>
+    = <par2> AND (<int_ewp_enigma•log293•arenaState> != <par2> OR ''attempt•<string_ewp_enigma•log293•arenaAttempt>'' != ''attempt•<par3>'')'
+  data: enigma•log293•arenaObserved
+  injectData: true
+  log: EJ4|schema=4|event=<par1>|utc=<realtime>|observed_at=<realtime>|world_id=<enigmaDiagnosticWorldId>|run_id=<enigmaDiagnosticRun>|build=<enigmaJourneyBuild>|cid=<string_bossRaidOwnerCid>|owner_actor=<string_bossRaidOwnerPlayerZdo>|controller=<zdo>|x=<x>|z=<z>|y=<y>|biome=<biome>|evidence=arena_state_readback|event_time=<par4>|event_id=arena:<par3>:<par2>|subject=<string_bossRaidBossSlug>|attempt=<par3>|state=<par2>|victory=<int_bossRaidVictory>|group_size=<int_bossRaidGroupSize>|score=<int_bossRaidScore>|position_subject=arena_controller
+  logFile: heatmap,player_log
+- name: enigma•log293•arenaObserved
+  ints:
+  - ewp_enigma•log293•arenaState, <par2>
+  strings:
+  - ewp_enigma•log293•arenaAttempt, <par3>
+- prefab: Skull1
+  separate: true
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugSTATE293DC885DEF S0015 entry actor=<zdo>♡─╯
+  type: create
+  filter: int, bossRaidParticipant, 1
+  condition: '''<modconfig_expand_world_prefabs_General_Rule logging>'' = ''true'''
+  log: EJ4|schema=4|event=boss_participant_registered|utc=<realtime>|observed_at=<realtime>|world_id=<enigmaDiagnosticWorldId>|run_id=<enigmaDiagnosticRun>|build=<enigmaJourneyBuild>|cid=<string_bossRaidParticipantCid>|pid=<string_bossRaidParticipantPid>|actor=<string_bossRaidParticipantPlayerZdo>|participant=<zdo>|x=<x>|z=<z>|y=<y>|biome=<biome>|evidence=participant_created|event_id=participant:<zdo>|subject=<string_bossRaidParticipantBoss>|attempt=<string_bossRaidAttemptZdo>|position_subject=participant_marker
+  logFile: heatmap,player_log
+- prefab: Eikthyr,gd_king,Bonemass,Dragon,GoblinKing,SeekerQueen,Fader,FrozenKing,FrozenKing_p2,FrozenKing_p3
+  separate: true
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugSTATE293DC885DEF S0016 entry actor=<zdo>♡─╯
+  type: destroy
+  condition: '''<modconfig_expand_world_prefabs_General_Rule logging>'' = ''true'' AND (<int_bossRaidBoss> = 1 OR <int_bossNemesis> = 1) AND <float_health=1> <= 0 AND <int_enigma•nonKillDeparture>
+    != 1 AND <int_enigma•bossNemesis•departing> != 1 AND <int_bf132•owned> != 1'
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  log: EJ4|schema=4|event=boss_killed|utc=<realtime>|observed_at=<realtime>|world_id=<enigmaDiagnosticWorldId>|run_id=<enigmaDiagnosticRun>|build=<enigmaJourneyBuild>|boss_zdo=<zdo>|owner_cid=<string_bossRaidOwnerCid>|sponsor_id=<long_enigma•bossNemesis•sponsorId>|x=<x>|z=<z>|y=<y>|biome=<biome>|evidence=destroy_with_nonpositive_health|event_id=boss-death:<zdo>:<ticks>|boss_prefab=<prefab>|level=<int_level>|stars=<sub_<int_level>_1>|attempt=<string_bossRaidAttemptZdo>|nemesis=<int_bossNemesis>|role=<string_enigmaBossRole>|killer_attribution=not_observed
+  logFile: heatmap,player_log
+- prefab: Eikthyr,gd_king,Bonemass,Dragon,GoblinKing,SeekerQueen,Fader,FrozenKing,FrozenKing_p2,FrozenKing_p3
+  separate: true
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugSTATE293DC885DEF S0017 entry actor=<zdo>♡─╯
+  type: create
+  filter: int, bossRaidBoss, 1
+  condition: '''<modconfig_expand_world_prefabs_General_Rule logging>'' = ''true'''
+  log: EJ4|schema=4|event=boss_spawned|utc=<realtime>|observed_at=<realtime>|world_id=<enigmaDiagnosticWorldId>|run_id=<enigmaDiagnosticRun>|build=<enigmaJourneyBuild>|boss_zdo=<zdo>|x=<x>|z=<z>|y=<y>|biome=<biome>|evidence=boss_created|event_id=boss-spawn:<zdo>|boss_prefab=<prefab>|level=<int_level>|stars=<sub_<int_level>_1>|attempt=<string_bossRaidAttemptZdo>|position_subject=boss|sample_stage=create_zdo|level_semantics=raw_zdo|initialized_level=unknown|initialized_stars=unknown
+  logFile: heatmap,player_log
+- prefab: Dragon,Fader,FrozenKing
+  separate: true
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugSTATE293DC885DEF S0018 entry actor=<zdo>♡─╯
+  type: create
+  filter: int, bossNemesis, 1
+  condition: '''<modconfig_expand_world_prefabs_General_Rule logging>'' = ''true'''
+  log: EJ4|schema=4|event=nemesis_spawned|utc=<realtime>|observed_at=<realtime>|world_id=<enigmaDiagnosticWorldId>|run_id=<enigmaDiagnosticRun>|build=<enigmaJourneyBuild>|boss_zdo=<zdo>|x=<x>|z=<z>|y=<y>|biome=<biome>|evidence=boss_created|event_id=nemesis:<zdo>|boss_prefab=<prefab>|level=<int_level>|sponsor_id=<long_enigma•bossNemesis•sponsorId>|sample_stage=create_zdo|level_semantics=raw_zdo|initialized_level=unknown|initialized_stars=unknown
+  logFile: heatmap,player_log
+- prefab: Player
+  separate: true
+  condition: ('<modconfig_expand_world_prefabs_General_Rule logging>' = 'true' AND (((('<cid>' != '' AND '<cid>' != '0') AND 'cid•<cid>' = 'cid•<long_playerID>') AND (((((((('cid•<cid>' != 'cid•' AND 'cid•<cid>' != 'cid•0') AND <owner> != 0) AND <float_health=<float_max_health=<float_Player.m_health=0>>>
+    > 0) AND <int_dead> = 0) AND 'parent•<connected>' = 'parent•0:0') AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•') AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound') AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>' =
+    'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')))) AND (('cid•<par5>' = 'cid•<cid>' AND 'peer•<par6>' = 'peer•<owner>') AND 'actor•<par7>' = 'actor•<zdo>')))
+  type: poke, welcomeCenterTeleportEvent
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filter: int, isAnyWelcomeSkull, 1
+    position: <par_1>,<par_2>,<par_3>
+    maxDistance: 0.1
+    maxHeight: 2
+  log: EJ4|schema=4|event=welcome_destination_admitted|utc=<realtime>|observed_at=<realtime>|world_id=<enigmaDiagnosticWorldId>|run_id=<enigmaDiagnosticRun>|build=<enigmaJourneyBuild>|cid=<cid>|pid=<pid>|player_name=<pname>|actor=<zdo>|peer=<owner>|x=<x>|z=<z>|y=<y>|biome=<biome>|evidence=matching_stage_predicate|event_id=welcome-stage:<zdo>:<ticks>|args=<par>|pchar=<pchar>|connected=<connected>|health=<float_health>|dead=<int_dead>|destination_token=<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•welcome21•destination•token>|session_id=<load_<cid>enigma•journey•session=unknown>|connection_id=<load_<cid>enigma•journey•connection=unknown>|movement_segment=<load_<cid>enigma•journey•movement=0>
+  logFile: heatmap,player_log
+- name: enigma•journey•sampleLastSeen4786
+  longs:
+  - enigma•journey•lastSeen, <par3>

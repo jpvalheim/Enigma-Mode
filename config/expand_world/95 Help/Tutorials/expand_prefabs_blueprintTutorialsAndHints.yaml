@@ -1,0 +1,105 @@
+- prefab: Player
+  type: poke, enigma•overlay•lesson
+  bannedFilters:
+  - int, dead, 1
+  - int, ewp_enigma•overlay•busy, 1
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: MonsterAI,AnimalAI
+    bannedFilter: int, tamed, 1
+    maxDistance: 15
+    maxHeight: 12
+  exec: <save++_<cid>enigma•overlay•<par1>•exposures> <save_<cid>enigma•overlay•<par1>•cooldownDay_<add_<day>_<randi_1_3>>>
+  data: enigma•overlay•reserveLesson19
+  injectData: true
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><size=75%><color=white><rest_2></color></size><br><br><br><br><br><br><br><br><br><br><br></color>"
+    3: int, 0
+    overwrite: false
+  poke:
+  - self: true
+    pars: enigma•overlay•lessonDraw, <long_ewp_enigma•hud•session>, <addlong_<long_ewp_enigma•hud•queuedSlot>_1>, <size=75%><color=white><rest_2></color></size><br><br><br><br><br><br><br><br><br><br><br>, <long_ewp_enigma•hud•quietRevision>, <add_<time>_12>
+    delay: 0.3
+    repeat: 38
+    repeatInterval: 0.3
+  - self: true
+    pars: enigma•hud•clearOptionalSlot, <long_ewp_enigma•hud•session>, <addlong_<long_ewp_enigma•hud•queuedSlot>_1>, <long_ewp_enigma•hud•quietRevision>
+    delay: 12
+  - self: true
+    parameter: enigma•overlay•release
+    delay: 20
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ((<addlong_0_<load_<cid>enigma•overlay•<par1>•exposures>> >= 0 AND <addlong_0_<load_<cid>enigma•overlay•<par1>•exposures>> <= 9) AND <addlong_0_<load_<cid>enigma•overlay•<par1>•mastered>> = 0 AND (<addlong_0_<load_<cid>enigma•overlay•<par1>•cooldownDay>> >= 0 AND <addlong_0_<load_<cid>enigma•overlay•<par1>•cooldownDay>> <= <sub_<day>_1>)) AND <addlong_0_<load_<pid>lesshelp>> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND <time> >= <add_<max_<float_ewp_enigma•hud•busyUntil>_<float_ewp_enigma•hud•next>>_<enigma•hud•quietSeconds>>'
+- prefab: Player
+  type: poke, enigma•overlay•release
+  data: enigma•overlay•released
+  injectData: true
+- prefab: Piece
+  type: create
+  keys: <long_creator>•builder•experience 30;999999
+  chance: 0.08
+  poke:
+  - prefab: Player
+    filter: long, playerID, <long_creator>
+    limit: 1
+    maxDistance: 20
+    maxHeight: 40
+    parameter: enigma•overlay•lesson blueprint <enigmaText.LegacyFeedback.EnigmaOverlayLesson.MoveABuildIntoStorageSayBlueprint>
+  condition: "NOT (('<prefab>' = 'bar_iron_stack' OR '<prefab>' = 'wood_window' OR '<prefab>' = 'sign') AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND ((<addlong_0_<load_<long_creator>enigma•tutorial•blueprintStage>> = 0 AND (<addlong_0_<load_<long_creator>enigma•overlay•blueprint•exposures>> >= 0 AND <addlong_0_<load_<long_creator>enigma•overlay•blueprint•exposures>> <= 9)) AND (<int_tfAFK•fixture> != 1))"
+- prefab: Player
+  type: poke, enigma•tutorial•blueprintSaved
+  exec: <save_<cid>enigma•tutorial•blueprintName_<par2>> <save_<cid>enigma•tutorial•blueprintToken_<par3>> <save_<cid>enigma•tutorial•blueprintStage_2>
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<cid>' = 'cid•<par1>' AND '<par2>' != '' AND '<par3>' != '' AND 'token•<par3>' != 'token•0' AND <addlong_0_<load_<cid>enigma•tutorial•blueprintStage>> <= 3"
+- prefab: Skull1
+  type: poke, bp4ListEntry
+  filters:
+  - int, bp4•schema, 4
+  - string, bp4•kind, header
+  - string, bp4•failure, none
+  - string, bp4•state, ready
+  poke:
+  - target: <par1>
+    pars: enigma•tutorial•blueprintListed, <string_bp4•owner>, <string_bp4•name>, <long_bp4•token>, <string_bp4•display>
+- prefab: Player
+  type: poke, enigma•tutorial•blueprintListed
+  keys: <cid>enigma•tutorial•blueprintStage 2
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<cid>' = 'cid•<par1>' AND 'name•<par2>' = 'name•<load_<cid>enigma•tutorial•blueprintName>' AND '<par3>' != '' AND 'token•<par3>' != 'token•0' AND 'token•<par3>' = 'token•<load_<cid>enigma•tutorial•blueprintToken>'"
+  exec: <save_<cid>enigma•tutorial•blueprintStage_3>
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 6.6
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.EnigmaChunk11TelegraphAndBlueprintTutorial.UseSayBlueprintPlaceTwiceWithin20s></color>"
+    3: int, 0
+    repeat: 12
+    repeatInterval: 0.3
+- prefab: Player
+  type: poke, enigma•tutorial•blueprintPlaced
+  keys: <cid>enigma•tutorial•blueprintStage 2;3
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<cid>' = 'cid•<par1>' AND 'name•<par2>' = 'name•<load_<cid>enigma•tutorial•blueprintName>' AND '<par3>' != '' AND 'token•<par3>' != 'token•0' AND 'token•<par3>' = 'token•<load_<cid>enigma•tutorial•blueprintToken>'"
+  exec: <save_<cid>enigma•tutorial•blueprintStage_4> <save_<cid>enigma•overlay•blueprint•mastered_1>
+- name: enigma•overlay•reserveLesson19
+  ints:
+  - ewp_enigma•overlay•busy, 1
+  longs:
+  - ewp_enigma•hud•queuedSlot, <addlong_<long_ewp_enigma•hud•queuedSlot>_1>
+  - ewp_enigma•hud•displayedSlot, <addlong_<long_ewp_enigma•hud•queuedSlot>_1>
+  floats:
+  - ewp_enigma•hud•next, <add_<time>_22.3>
+  - ewp_enigma•hud•dedupUntil, <add_<time>_2>
+  strings:
+  - ewp_enigma•hud•lastText, <size=75%><color=white><rest_2></color></size><br><br><br><br><br><br><br><br><br><br><br>
+
+# Lesson-only expiry prevents delayed redraws from restoring text after the clear.
+- prefab: Player
+  type: poke, enigma•overlay•lessonDraw
+  condition: (<time> < <par5>) AND (<par1> = <long_ewp_enigma•hud•session>) AND (<par2> = <long_ewp_enigma•hud•queuedSlot>) AND (<par2> = <long_ewp_enigma•hud•displayedSlot>) AND (<par4> = <long_ewp_enigma•hud•quietRevision>) AND (<addlong_0_<load_<pid>lesshelp>> = 0)
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><par3></color>"
+    3: int, 0
+    overwrite: false

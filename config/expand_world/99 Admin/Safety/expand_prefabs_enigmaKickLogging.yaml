@@ -1,0 +1,20 @@
+# Kick attempts are recorded in Playing mode too; admins are not exempt.
+- prefab: Player
+  type: poke, enigma•kickNext•commit
+  condition: "'<par1>' != '' AND '<par1>' != 'antigrief' AND '<pid>' = '<par2>' AND 'cid•<cid>' = 'cid•<par3>' AND '<zdo>' = '<par4>' AND '<pid>' != '' AND <owner> != 0 AND ('<par1>' != 'health-limit' OR (<float_health=0> >= 1201 AND <float_health=0> <= 99999999999))"
+  log: ENIGMA_KICK|event=dispatch-attempt|reason=<par1>|utc=<realtime>|world=<globalkey_enigma•world•id>|name=<pname>|cid=<cid>|pid=<pid>|health=<float_health>|outcome=unverified
+  logFile: player_log
+  commands:
+  - kick <pid>
+
+# A recovered health reading is not cause for a delayed kick. Let a later,
+# genuinely over-limit reading arm a new check on the same player body.
+- prefab: Player
+  type: poke, enigma•kickNext•commit
+  fallback: true
+  condition: "('<par1>' != '' AND '<par1>' != 'antigrief' AND '<pid>' = '<par2>' AND 'cid•<cid>' = 'cid•<par3>' AND '<zdo>' = '<par4>' AND '<pid>' != '' AND <owner> != 0) AND '<par1>' = 'health-limit' AND NOT (<float_health=0> >= 1201 AND <float_health=0> <= 99999999999)"
+  filter: int, ewp_isBeingKickedNow, 1
+  data: int, ewp_isBeingKickedNow, 0
+  injectData: true
+  log: ENIGMA_KICK|event=recovered-before-dispatch|reason=health-limit|utc=<realtime>|world=<globalkey_enigma•world•id>|name=<pname>|health=<float_health>
+  logFile: player_log

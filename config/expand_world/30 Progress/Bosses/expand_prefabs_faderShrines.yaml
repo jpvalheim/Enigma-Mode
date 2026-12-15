@@ -1,0 +1,983 @@
+- prefab: Charred_altar_bellfragment
+  type: create
+  triggerRules: true
+  objects:
+  - fader_bellholder, 3
+  spawn:
+  - prefab: Spawner_Fish4
+    pos: 0,0,0
+    rot: 0,0,0
+    triggerRules: true
+    data: faderShrineRaidSpawner
+  condition: <int_tfAFK•fixture> != 1
+  poke:
+  - self: true
+    pars: enigma•faderShrine•bindHelper, <globalkey_enigma•world•id=unbound>, <zdo>•<ticks>
+- prefab: Charred_altar_bellfragment
+  type: poke, enigma•faderShrine•bindHelper
+  condition: "'world•<par1>' != 'world•' AND 'world•<par1>' != 'world•unbound' AND 'world•<par1>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_enigma•faderShrine•linkedHelper>' = ''"
+  objectsLimit: 1;1
+  objects:
+  - prefab: Spawner_Fish4
+    maxDistance: 0.1
+    maxHeight: 0.1
+    filters:
+    - int, enigma•faderShrine•helper, 1
+    - string, enigma•faderShrine•helperWorld, <par1>
+    - string, enigma•faderShrine•helperBirth, <par2>
+  data: enigma•faderShrine•boundHelper
+  injectData: true
+  triggerRules: false
+- name: enigma•faderShrine•boundHelper
+  strings:
+  - enigma•faderShrine•linkedWorld, <par1>
+  - enigma•faderShrine•linkedHelper, <par2>
+- prefab: sfx_fader_bell
+  type: create
+  objects:
+  - Charred_altar_bellfragment, 3
+  spawns:
+  - fx_Fader_Roar
+  triggerRules: true
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 20
+    parameter: randomEvent
+- prefab: Player
+  type: poke, randomEvent
+  poke:
+  - self: true
+    pars: enigma•gjall145•raidSelected, <oneOfAllEvents>
+  weight: 0.1
+- prefab: Charred_altar_bellfragment
+  type: destroy
+  triggerRules: true
+  condition: "<int_tfAFK•fixture> != 1 AND 'world•<string_enigma•faderShrine•linkedWorld>' != 'world•' AND 'world•<string_enigma•faderShrine•linkedWorld>' != 'world•unbound' AND 'world•<string_enigma•faderShrine•linkedWorld>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'label•<string_enigma•faderShrine•linkedHelper>' != 'label•'"
+  objectsLimit: 1;1
+  objects:
+  - prefab: Spawner_Fish4
+    maxDistance: 10
+    filters:
+    - int, enigma•faderShrine•helper, 1
+    - string, enigma•faderShrine•helperWorld, <string_enigma•faderShrine•linkedWorld>
+    - string, enigma•faderShrine•helperBirth, <string_enigma•faderShrine•linkedHelper>
+  poke:
+  - prefab: Spawner_Fish4
+    limit: 4
+    maxDistance: 10
+    filters:
+    - int, enigma•faderShrine•helper, 1
+    - string, enigma•faderShrine•helperWorld, <string_enigma•faderShrine•linkedWorld>
+    - string, enigma•faderShrine•helperBirth, <string_enigma•faderShrine•linkedHelper>
+    pars: enigma•faderShrine•retireHelper, <string_enigma•faderShrine•linkedWorld>, <string_enigma•faderShrine•linkedHelper>
+- prefab: Spawner_Fish4
+  type: poke, enigma•faderShrine•retireHelper
+  filters:
+  - int, enigma•faderShrine•helper, 1
+  - string, enigma•faderShrine•helperWorld, <par1>
+  - string, enigma•faderShrine•helperBirth, <par2>
+  condition: "'world•<par1>' != 'world•' AND 'world•<par1>' != 'world•unbound' AND 'world•<par1>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'label•<par2>' != 'label•'"
+  remove: true
+- prefab: fader_bellholder
+  type: poke, spawnBeacon
+  filter: string, item, <par1>
+  condition: '''str•<par1>'' != ''str•'' AND ''str•<par1>'' != ''str•Bell'''
+  triggerRules: true
+  spawns:
+  - Charred_altar_bellfragment, 0,0,0, 0,0,0, invincible
+- prefab: TrophyAbomination
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyAbomination
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyAbomination
+    parameter: spawnBeacon TrophyAbomination
+- prefab: TrophyAsksvin
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyAsksvin
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyAsksvin
+    parameter: spawnBeacon TrophyAsksvin
+- prefab: TrophyBlob
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyBlob
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyBlob
+    parameter: spawnBeacon TrophyBlob
+- prefab: TrophyBoar
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyBoar
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyBoar
+    parameter: spawnBeacon TrophyBoar
+  condition: <int_tfAFK•fixture> != 1 AND NOT (<ticks> <= <load_tfAFK•lootUntil=0> AND 'r•<load_tfAFK•lootRun=absent>' = 'r•<load_enigma•privateTest•activeRun>' AND 'w•<load_tfAFK•lootWorld=absent>' = 'w•<globalkey_enigma•world•id=unbound>' AND 's•<load_tfAFK•status•<load_tfAFK•lootRun=absent>=absent>' = 's•running' AND <load_tfAFK•active•<load_tfAFK•lootRun=absent>•<load_tfAFK•lootCase=0>=0> = 1 AND <distance_<x>,<z>,<y>_<load_tfAFK•lootX=0>,<load_tfAFK•lootZ=0>,<load_tfAFK•lootY=0>> <= 8)
+- prefab: TrophyBonemawSerpent
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyBonemawSerpent
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyBonemawSerpent
+    parameter: spawnBeacon TrophyBonemawSerpent
+- prefab: TrophyCharredArcher
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyCharredArcher
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyCharredArcher
+    parameter: spawnBeacon TrophyCharredArcher
+- prefab: TrophyCharredMage
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyCharredMage
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyCharredMage
+    parameter: spawnBeacon TrophyCharredMage
+- prefab: TrophyCharredMelee
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyCharredMelee
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyCharredMelee
+    parameter: spawnBeacon TrophyCharredMelee
+- prefab: TrophyCultist
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyCultist
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyCultist
+    parameter: spawnBeacon TrophyCultist
+- prefab: TrophyCultist_Hildir
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyCultist_Hildir
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyCultist_Hildir
+    parameter: spawnBeacon TrophyCultist_Hildir
+- prefab: TrophyDeathsquito
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyDeathsquito
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyDeathsquito
+    parameter: spawnBeacon TrophyDeathsquito
+- prefab: TrophyDeer
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyDeer
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyDeer
+    parameter: spawnBeacon TrophyDeer
+- prefab: TrophyDraugr
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyDraugr
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyDraugr
+    parameter: spawnBeacon TrophyDraugr
+- prefab: TrophyDraugrFem
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyDraugrFem
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyDraugrFem
+    parameter: spawnBeacon TrophyDraugrFem
+- prefab: TrophyDraugrElite
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyDraugrElite
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyDraugrElite
+    parameter: spawnBeacon TrophyDraugrElite
+- prefab: TrophyDvergr
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyDvergr
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyDvergr
+    parameter: spawnBeacon TrophyDvergr
+- prefab: TrophyFallenValkyrie
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyFallenValkyrie
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyFallenValkyrie
+    parameter: spawnBeacon TrophyFallenValkyrie
+- prefab: TrophyFenring
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyFenring
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyFenring
+    parameter: spawnBeacon TrophyFenring
+- prefab: TrophyFrostTroll
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyFrostTroll
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyFrostTroll
+    parameter: spawnBeacon TrophyFrostTroll
+- prefab: TrophyGjall
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyGjall
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyGjall
+    parameter: spawnBeacon TrophyGjall
+- prefab: TrophyGoblin
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyGoblin
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyGoblin
+    parameter: spawnBeacon TrophyGoblin
+- prefab: TrophyGoblinBrute
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyGoblinBrute
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyGoblinBrute
+    parameter: spawnBeacon TrophyGoblinBrute
+- prefab: TrophyGoblinBruteBrosBrute
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyGoblinBruteBrosBrute
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyGoblinBruteBrosBrute
+    parameter: spawnBeacon TrophyGoblinBruteBrosBrute
+- prefab: TrophyGoblinBruteBrosShaman
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyGoblinBruteBrosShaman
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyGoblinBruteBrosShaman
+    parameter: spawnBeacon TrophyGoblinBruteBrosShaman
+- prefab: TrophyGoblinShaman
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyGoblinShaman
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyGoblinShaman
+    parameter: spawnBeacon TrophyGoblinShaman
+- prefab: TrophyGreydwarf
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyGreydwarf
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyGreydwarf
+    parameter: spawnBeacon TrophyGreydwarf
+- prefab: TrophyGreydwarfBrute
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyGreydwarfBrute
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyGreydwarfBrute
+    parameter: spawnBeacon TrophyGreydwarfBrute
+- prefab: TrophyGreydwarfShaman
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyGreydwarfShaman
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyGreydwarfShaman
+    parameter: spawnBeacon TrophyGreydwarfShaman
+- prefab: TrophyGrowth
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyGrowth
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyGrowth
+    parameter: spawnBeacon TrophyGrowth
+- prefab: TrophyHare
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyHare
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyHare
+    parameter: spawnBeacon TrophyHare
+- prefab: TrophyHatchling
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyHatchling
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyHatchling
+    parameter: spawnBeacon TrophyHatchling
+- prefab: TrophyKvastur
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyKvastur
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyKvastur
+    parameter: spawnBeacon TrophyKvastur
+- prefab: TrophyLeech
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyLeech
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyLeech
+    parameter: spawnBeacon TrophyLeech
+- prefab: TrophyLox
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyLox
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyLox
+    parameter: spawnBeacon TrophyLox
+- prefab: TrophyMorgen
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyMorgen
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyMorgen
+    parameter: spawnBeacon TrophyMorgen
+- prefab: TrophyNeck
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyNeck
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyNeck
+    parameter: spawnBeacon TrophyNeck
+  condition: <int_tfAFK•fixture> != 1 AND NOT (<ticks> <= <load_tfAFK•lootUntil=0> AND 'r•<load_tfAFK•lootRun=absent>' = 'r•<load_enigma•privateTest•activeRun>' AND 'w•<load_tfAFK•lootWorld=absent>' = 'w•<globalkey_enigma•world•id=unbound>' AND 's•<load_tfAFK•status•<load_tfAFK•lootRun=absent>=absent>' = 's•running' AND <load_tfAFK•active•<load_tfAFK•lootRun=absent>•<load_tfAFK•lootCase=0>=0> = 1 AND <distance_<x>,<z>,<y>_<load_tfAFK•lootX=0>,<load_tfAFK•lootZ=0>,<load_tfAFK•lootY=0>> <= 8)
+- prefab: TrophySeeker
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophySeeker
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophySeeker
+    parameter: spawnBeacon TrophySeeker
+- prefab: TrophySeekerBrute
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophySeekerBrute
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophySeekerBrute
+    parameter: spawnBeacon TrophySeekerBrute
+- prefab: TrophySerpent
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophySerpent
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophySerpent
+    parameter: spawnBeacon TrophySerpent
+- prefab: TrophySGolem
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophySGolem
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophySGolem
+    parameter: spawnBeacon TrophySGolem
+- prefab: TrophySkeleton
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophySkeleton
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophySkeleton
+    parameter: spawnBeacon TrophySkeleton
+- prefab: TrophySkeletonHildir
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophySkeletonHildir
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophySkeletonHildir
+    parameter: spawnBeacon TrophySkeletonHildir
+- prefab: TrophySkeletonPoison
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophySkeletonPoison
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophySkeletonPoison
+    parameter: spawnBeacon TrophySkeletonPoison
+- prefab: TrophySurtling
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophySurtling
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophySurtling
+    parameter: spawnBeacon TrophySurtling
+- prefab: TrophyTick
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyTick
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyTick
+    parameter: spawnBeacon TrophyTick
+- prefab: TrophyUlv
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyUlv
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyUlv
+    parameter: spawnBeacon TrophyUlv
+- prefab: TrophyWolf
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyWolf
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyWolf
+    parameter: spawnBeacon TrophyWolf
+- prefab: TrophyVolture
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyVolture
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyVolture
+    parameter: spawnBeacon TrophyVolture
+- prefab: TrophyWraith
+  type: create
+  objects:
+  - fader_bellholder, 3, hasTrophyWraith
+  remove: true
+  removeDelay: 0.1
+  spawns:
+  - fx_lightningstaffprojectile_hit
+  spawnDelay: 0.1
+  triggerRules: true
+  commands:
+  - s            <enigmaText.FaderShrines.TheWasConsumedByTheShrine>
+  poke:
+  - prefab: fader_bellholder
+    limit: 1
+    maxDistance: 3
+    filter: hasTrophyWraith
+    parameter: spawnBeacon TrophyWraith
+- prefab: Player
+  type: poke, enigma•gjall145•raidSelected
+  condition: '''<par1>'' != ''army_gjall'''
+  commands:
+  - event <par1> <x> <z>
+- prefab: Player
+  type: poke, enigma•gjall145•raidSelected
+  condition: '''<par1>'' = ''army_gjall'''
+  chance: 0.5
+  commands:
+  - event <par1> <x> <z>

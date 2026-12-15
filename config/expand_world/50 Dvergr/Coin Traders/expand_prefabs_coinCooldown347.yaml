@@ -1,0 +1,19 @@
+# UTC calendar buckets preserve the shared Cointrader/Shoo allowance. No rolling timer or wildcard reset.
+# A legacy bit with no timestamp is conservatively adopted into the first observed bucket,
+# where it consumes the first use until the next UTC even-hour boundary. The bit is read-only.
+# This separate migration coalesces because immediate exec commits before another event.
+- prefab: Player
+  types:
+  - create
+  - state, join
+  - say, deal
+  - say, shoo
+  - poke, enigma•coinPay•authorize
+  - poke, enigma•coinPay•finalCheck
+  separate: true
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND <load_<cid>cointraderBucket347=-1> < 0 AND <load_<cid>cointradercooldown=0> = 1
+  exec: <save_<cid>cointraderBucket347_<divlong_<realtime>_7200>>
+
+- value: enigma•coinCooldown•period622, <divlong_<realtime>_7200>
+- value: enigma•coinCooldown•writeField622•false, cointraderBucket347
+- value: enigma•coinCooldown•writeField622•true, cointraderSecond622

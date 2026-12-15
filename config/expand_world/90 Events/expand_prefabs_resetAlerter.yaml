@@ -1,0 +1,24 @@
+
+# Automatic reset alerts are disabled due to their impact on location resets
+# Reset-pause requests are logged before the native key change is applied.
+
+- type: globalkey, disablemessagesresets
+  remove: false
+  log:
+  - logFile: ewp_log
+    log: DUNGEON_RESET_MODE|state=disabled|evidence=key_request
+- type: globalkey, disablemessagesresets
+  remove: true
+  log:
+  - logFile: ewp_log
+    log: DUNGEON_RESET_MODE|state=enabled|evidence=key_request
+- type: globalkey, removespawners
+  remove: false
+  commands:
+  - objects_remove Spawner_*
+  - "s            <enigmaText.ResetAlerter.SpawnersWipedAFullLocationsRestartIs>"
+- type: globalkey, removeundead
+  remove: false
+  commands:
+  - objects_remove Skeleton,Draugr,Draugr_Ranged,Draugr_Elite,Wraith,Blob
+  - "s            <enigmaText.ResetAlerter.AllSkeletonsDraugrWraithsAndBlobsRemoved>"

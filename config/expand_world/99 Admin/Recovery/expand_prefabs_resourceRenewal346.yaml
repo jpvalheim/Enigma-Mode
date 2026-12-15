@@ -1,0 +1,659 @@
+# Retained natural renewal. Maturity is stable; blocked records sleep. Local wakes only, not guaranteed remote recovery.
+# State 2 is a legacy reservation. Only state 3 may have issued its replacement.
+# Retire either state only on the exact physical receipt; never replay state 3.
+- prefab: Flies
+  type: create
+  condition: <int_rg346•schema> = 1
+  poke:
+  - self: true
+    pars: rg346•wake
+    delay: <max_0_<sub_<float_rg346•due>_<time>>>
+  filters:
+  - rg346•holder•holdingRegrowthData
+  - rg346•holder•holdingRegrowthDataRocks
+  - rg346•holder•holdingRegrowthDataMetals
+  filterLimit: 1
+
+- prefab: Flies
+  type: poke, resolveRegrowth 1
+  filter: int, holdingRegrowthData, 1
+  condition: <int_rg346•schema> = 0
+  data: rg346•legacy
+  injectData: true
+  poke:
+  - self: true
+    pars: rg346•wake
+    delay: 0.05
+- prefab: Flies
+  type: poke, resolveRegrowth 2
+  filter: int, holdingRegrowthDataRocks, 1
+  condition: <int_rg346•schema> = 0
+  data: rg346•legacy
+  injectData: true
+  poke:
+  - self: true
+    pars: rg346•wake
+    delay: 0.05
+- prefab: Flies
+  type: poke, resolveRegrowth 3
+  filter: int, holdingRegrowthDataMetals, 1
+  condition: <int_rg346•schema> = 0
+  data: rg346•legacy
+  injectData: true
+  poke:
+  - self: true
+    pars: rg346•wake
+    delay: 0.05
+# Restore a lost pre-publication callback on the existing local wake. The
+# original commit rechecks every terrain, player and construction veto.
+- prefab: Flies
+  type: poke, rg346•wake
+  filter: int, rg346•schema, 1
+  condition: "'id:<string_rg346•identity>' != 'id:' AND 'prefab:<string_prefabID>' != 'prefab:' AND <int_rg346•state> = 2 AND <time> >= <float_rg346•due> AND (<int_holdingRegrowthData> = 1 OR <int_holdingRegrowthDataRocks> = 1 OR <int_holdingRegrowthDataMetals> = 1)"
+  globalKeys: regrowth
+  fallback: true
+  poke:
+  - self: true
+    pars: rg346•commit
+- prefab: Player
+  type: poke, enigma•observation•accepted
+  separate: true
+  globalKeys: regrowth
+  condition: (<y> < 4000 OR <y> > 6000 OR ('<config_Enigma_mode>' = 'Development' AND <load_enigma•privateTest•enabled•<globalkey_enigma•world•id=unbound>=0> = 1)) AND ((<long_playerID> != 0 AND (NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> = 0)) AND ('observer•<globalkey_enigma•world•id=unbound>•<long_playerID>•<zdo>' != '<string_ewp_rg346•idleObserver3725•pose>' OR NOT ('‖<sublong_<long_ewp_rg346•idleObserver3725•realUntil=0>_<realtime>>‖' IN '‖3‖4‖5‖6‖7‖8‖9‖10‖11‖12‖13‖14‖15‖') OR <string_ewp_rg346•idleObserver3725•worldUntil=0> <= <add_<time>_1> OR <string_ewp_rg346•idleObserver3725•worldUntil=0> > <add_<time>_15> OR <distance_<x>,<z>,<y>_<string_ewp_rg346•idleObserver3725•position=999999,999999,999999>> > 15))
+  poke:
+  - self: true
+    pars: rg346•observeReady, <globalkey_enigma•world•id=unbound>, <long_playerID>, <x>, <z>, <y>
+    delay: 0.23
+- prefab: Player
+  type: poke, rg346•observeReady * * * * *
+  globalKeys: regrowth
+  triggerRules: false
+  condition: (<par5> < 4000 OR <par5> > 6000 OR ('<config_Enigma_mode>' = 'Development' AND <load_enigma•privateTest•enabled•<globalkey_enigma•world•id=unbound>=0> = 1)) AND ('w•<par1>' = 'w•<globalkey_enigma•world•id=unbound>' AND 'w•<par1>' != 'w•unbound' AND 'w•<par1>' != 'w•' AND 'cid•<par2>' != 'cid•0' AND 'cid•<par2>' = 'cid•<long_playerID>' AND 'cid•<cid>' = 'cid•<par2>' AND <owner> != 0 AND <int_dead=0> = 0 AND ('observer•<par1>•<par2>•<zdo>' != '<string_ewp_rg346•idleObserver3725•pose>' OR NOT ('‖<sublong_<long_ewp_rg346•idleObserver3725•realUntil=0>_<realtime>>‖' IN '‖1‖2‖3‖4‖5‖6‖7‖8‖9‖10‖11‖12‖13‖14‖15‖') OR <time> >= <string_ewp_rg346•idleObserver3725•worldUntil=0> OR <string_ewp_rg346•idleObserver3725•worldUntil=0> > <add_<time>_15> OR <distance_<par3>,<par4>,<par5>_<string_ewp_rg346•idleObserver3725•position=999999,999999,999999>> > 15))
+  poke:
+  - prefab: Flies
+    filterLimit: 1
+    filters:
+    - rg346•observerDueSoon
+    - rg346•observerReceipt
+    position: <par3>,<par4>,<par5>
+    maxDistance: 120.02
+    maxHeight: 120.02
+    pars: rg346•observeWithin320, <par1>, <par3>, <par4>, <par5>
+  data: rg346•observationCache3725
+  injectData: true
+- prefab: Flies
+  type: poke, rg346•observeWithin320 * * * *
+  globalKeys: regrowth
+  triggerRules: false
+  filter: int, rg346•schema, 1
+  condition: '''<par1>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<par1>'' != ''unbound'' AND ''<par1>'' != '''' AND <distance_<x>,<z>,0_<par2>,<par3>,0> <= 120 AND <abs_<sub_<y>_<par4>>>
+    <= 120 AND ((<int_rg346•state> = 1 AND <time> >= <float_rg346•due> AND (NOT (''id•<string_rg346•identity>'' != ''id•'') OR (<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<string_rg346•identity>•pending=0>
+    = 0 AND <ticks> >= <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<string_rg346•identity>•retryUntil=0>))) OR <int_rg346•state> = 2 OR (<int_rg346•state> = 3 AND (NOT (''id•<string_rg346•identity>''
+    != ''id•'') OR <realtime> >= <load_rg346•proofHint•<globalkey_enigma•world•id=unbound>•<string_rg346•identity>=0>)))'
+  poke:
+  - self: true
+    pars: <rg346•observeWake•<eq_<int_rg346•state=0>_3>>
+- value: rg346•observerWait5813•true, 2
+- value: rg346•observerWait5813•false, 15
+- name: rg346•observationCache3725
+  strings:
+  - ewp_rg346•idleObserver3725•pose, observer•<par1>•<par2>•<zdo>
+  - ewp_rg346•idleObserver3725•position, <par3> <par4> <par5>
+  - ewp_rg346•idleObserver3725•worldUntil, <add_<time>_<rg346•observerWait5813•<gt_<pokecount_1=0>_0>>>
+  longs:
+  - ewp_rg346•idleObserver3725•realUntil, <addlong_<realtime>_<rg346•observerWait5813•<gt_<pokecount_1=0>_0>>>
+- value: rg346•observeWake•true, rg346•hint
+- value: rg346•observeWake•false, rg346•wake
+- name: rg346•observerDueSoon
+  ints:
+  - rg346•schema, 1
+  - rg346•state, 1
+  floats:
+  - rg346•due, -1E30;<add_<time>_15>
+- name: rg346•observerReady
+  ints:
+  - rg346•schema, 1
+  - rg346•state, 1
+  floats:
+  - rg346•due, -1E30;<time>
+- name: rg346•observerReceipt
+  ints:
+  - rg346•schema, 1
+  - rg346•state, 2;3
+# One waiting job per cell. Once its scan starts, another removal can queue a successor.
+# Every old 60 m/120 m hit fits inside the 8 m cell-centered 66 m/124 m search.
+- prefab: Piece
+  type: destroy
+  globalKeys: regrowth
+  separate: true
+  condition: NOT ((<int_enigma•freebuild•station> = 1 AND <int_fb347•slot> >= 1 AND <int_fb347•slot> <= 3 AND '<string_fb347•world>' != '' AND '<string_fb347•world>' != 'unbound' AND '<string_fb347•world>' = '<globalkey_enigma•world•id=unbound>'
+    AND <long_creator> != 0 AND 'cid•<long_creator>' = 'cid•<string_fb347•cid>' AND '<string_fb347•token>' != '' AND '<string_fb347•token>' != 'none' AND 'receipt•<load_fb347•<string_fb347•world>•<string_fb347•cid>•<int_fb347•slot>•retire•<safeprefab>=none>'
+    = 'receipt•<zdo>•<string_fb347•token>' AND <load_fb347•<string_fb347•world>•<string_fb347•cid>•<int_fb347•slot>•state=0> = 3 AND '<string_fb347•token>' = '<load_fb347•<string_fb347•world>•<string_fb347•cid>•<int_fb347•slot>•token=none>' AND
+    '<zdo>' = '<load_fb347•<string_fb347•world>•<string_fb347•cid>•<int_fb347•slot>•member•<safeprefab>=none>'))
+  poke:
+  - self: true
+    pars: rg346•considerPieceCell2801, <globalkey_enigma•world•id=unbound>, <floor_<div_<x>_8>>, <floor_<div_<z>_8>>, <floor_<div_<y>_8>>, <load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•cell•<floor_<div_<x>_8>>•<floor_<div_<z>_8>>•<floor_<div_<y>_8>>=0>
+  excludePrefab: Pukeberries,Lingonberry,Bread
+- type: realtime, second
+  globalKeys: regrowth
+  condition: >-
+    ('w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound') AND <addlong_<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•done=0>_1> <= <load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•tail=0> AND <load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•done=0>_1>•ready=0> > 0 AND <load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•done=0>_1>•ready=0> <= <par1> AND (<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•scan=0> = 0 OR 's•<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•scan=0>' = 's•<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•hit=0>')
+  exec: <save_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•scan_<par1>>
+  poke:
+  - prefab: Flies
+    filter: int, rg346•schema, 1
+    bannedFilters:
+    - rg346•pieceBatch•covered
+    - rg346•pieceBatch•visited
+    maxDistance: 66
+    maxHeight: 124
+    position: <load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•done=0>_1>•posx=0>,<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•done=0>_1>•posz=0>,<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•done=0>_1>•posy=0>
+    limit: 4
+    pars: rg346•pieceBatch•visit, <globalkey_enigma•world•id=unbound>, <addlong_<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•done=0>_1>, <par1>
+- type: realtime, second
+  globalKeys: regrowth
+  condition: "('w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound') AND <load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•scan=0> > 0 AND <addlong_<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•done=0>_1> <= <load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•tail=0> AND <load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•done=0>_1>•ready=0> > 0 AND <load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•done=0>_1>•ready=0> <= <par1> AND 's•<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•scan=0>' != 's•<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•hit=0>'"
+  exec:
+  - function: <clear_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•cell•<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•done=0>_1>•cell=missing>>
+    condition: >-
+      <load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•cell•<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•done=0>_1>•cell=missing>=0> = <addlong_<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•done=0>_1>
+  - function: <clear_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•done=0>_1>•posx>
+  - function: <clear_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•done=0>_1>•posz>
+  - function: <clear_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•done=0>_1>•posy>
+  - function: <clear_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•done=0>_1>•cell>
+  - function: <clear_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•done=0>_1>•ready>
+  - function: <clear_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•done=0>_1>•cutoff>
+  - function: <clear_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•scan>
+  - function: <clear_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•hit>
+  - function: <save++_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•done>
+- prefab: Flies
+  type: poke, rg346•pieceBatch•visit
+  filter: int, rg346•schema, 1
+  condition: >-
+    ('w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound') AND 'w•<par1>' = 'w•<globalkey_enigma•world•id=unbound>' AND 'q•<par2>' = 'q•<addlong_<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•done=0>_1>' AND 's•<par3>' = 's•<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•scan=0>' AND <par3> > 0
+  exec: <save_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•hit_<par3>>
+  data: rg346•pieceBatch•stamp
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    pars: rg346•hint
+    delay: 1
+- name: rg346•pieceBatch•covered
+  longs:
+  - ewp_rg346•pieceCoveredThrough, <load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•done=0>_1>•cutoff=0>;9223372036854775807
+- name: rg346•pieceBatch•visited
+  longs:
+  - ewp_rg346•pieceVisitedTicket, <addlong_<load_rg346•pieceBatch•<globalkey_enigma•world•id=unbound>•done=0>_1>
+- name: rg346•pieceBatch•stamp
+  longs:
+  - ewp_rg346•pieceCoveredThrough, <par3>
+  - ewp_rg346•pieceVisitedTicket, <par2>
+- prefab: Player
+  types:
+  - state, leave
+  - state, death
+  - destroy
+  separate: true
+  globalKeys: regrowth
+  poke:
+  - prefab: Flies
+    filter: int, rg346•schema, 1
+    maxDistance: 120
+    maxHeight: 120
+    pars: rg346•hint
+    delay: 1
+# One queued attempt per holder; expensive local checks run in four-item batches.
+- prefab: Flies
+  type: poke, rg346•wake
+  filter: int, rg346•schema, 1
+  condition: '''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•'' AND ''id•<string_rg346•identity>'' != ''id•''
+    AND <int_rg346•state> = 1 AND <time> >= <float_rg346•due> AND <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<string_rg346•identity>•pending=0> = 0 AND
+    <ticks> >= <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<string_rg346•identity>•retryUntil=0>'
+  globalKeys: regrowth
+  triggerRules: false
+  exec:
+  - function: <save++_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•tail>
+  poke:
+  - self: true
+    pars: rg346•storeReadyJob2805, <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•tail=0>, 0
+- prefab: Flies
+  type: poke, rg346•hint
+  filter: int, rg346•schema, 1
+  condition: '''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•'' AND ''id•<string_rg346•identity>'' != ''id•''
+    AND <int_rg346•state> = 1 AND <time> >= <float_rg346•due> AND <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<string_rg346•identity>•pending=0> = 0'
+  globalKeys: regrowth
+  triggerRules: false
+  exec:
+  - function: <save++_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•tail>
+  poke:
+  - self: true
+    pars: rg346•storeReadyJob2805, <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•tail=0>, 0
+- prefab: Flies
+  type: poke, rg346•queueRetry *
+  filter: int, rg346•schema, 1
+  condition: ('src•<string_prefabID>' = 'src•rock1_mountain' OR 'src•<string_prefabID>' = 'src•rock2_mountain' OR 'src•<string_prefabID>' = 'src•rock3_mountain' OR 'src•<string_prefabID>' = 'src•rock2_heath' OR 'src•<string_prefabID>' = 'src•cliff_mistlands2') AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'id•<string_rg346•identity>' != 'id•' AND <int_rg346•state> = 1 AND <time> >= <float_rg346•due> AND <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<string_rg346•identity>•pending=0> = 0 AND <par1> > 0 AND <ticks> >= <par1> AND 'deadline•<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<string_rg346•identity>•retryUntil=0>' = 'deadline•<par1>'
+  globalKeys: regrowth
+  triggerRules: false
+  objects:
+  - prefab: <string_prefabID>_frac
+    maxDistance: 0.05
+    maxHeight: 0.05
+  exec: <save_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<string_rg346•identity>•retryUntil_<addlong_<ticks>_600000000>>
+- prefab: Flies
+  type: poke, rg346•queueRetry *
+  filter: int, rg346•schema, 1
+  condition: ('src•<string_prefabID>' = 'src•Birch2' OR 'src•<string_prefabID>' = 'src•Beech_small1' OR 'src•<string_prefabID>' = 'src•Pinetree_Snow_dead') AND <int_holdingRegrowthData=0> = 1 AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'id•<string_rg346•identity>' != 'id•' AND <int_rg346•state> = 1 AND <time> >= <float_rg346•due> AND <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<string_rg346•identity>•pending=0> = 0 AND <par1> > 0 AND <ticks> >= <par1> AND 'deadline•<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<string_rg346•identity>•retryUntil=0>' = 'deadline•<par1>'
+  globalKeys: regrowth
+  triggerRules: false
+  objects:
+  - prefab: Piece
+    maxDistance: 10
+    excludePrefab: Pukeberries,Lingonberry,Bread
+  exec: <save_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<string_rg346•identity>•retryUntil_<addlong_<ticks>_600000000>>
+- prefab: Flies
+  type: poke, rg346•queueRetry *
+  filter: int, rg346•schema, 1
+  condition: ('src•<string_prefabID>' = 'src•Ashlands_Pillar4') AND <int_holdingRegrowthDataRocks=0> = 1 AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'id•<string_rg346•identity>' != 'id•' AND <int_rg346•state> = 1 AND <time> >= <float_rg346•due> AND <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<string_rg346•identity>•pending=0> = 0 AND <par1> > 0 AND <ticks> >= <par1> AND 'deadline•<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<string_rg346•identity>•retryUntil=0>' = 'deadline•<par1>'
+  globalKeys: regrowth
+  triggerRules: false
+  objects:
+  - prefab: Ashlands_Pillar4
+    maxDistance: 15
+    maxHeight: 100
+  exec: <save_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<string_rg346•identity>•retryUntil_<addlong_<ticks>_600000000>>
+- prefab: Flies
+  type: poke, rg346•queueRetry *
+  fallback: true
+  filter: int, rg346•schema, 1
+  condition: '''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•'' AND ''id•<string_rg346•identity>'' != ''id•''
+    AND <int_rg346•state> = 1 AND <time> >= <float_rg346•due> AND <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<string_rg346•identity>•pending=0> = 0 AND
+    <par1> > 0 AND <ticks> >= <par1> AND ''deadline•<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<string_rg346•identity>•retryUntil=0>'' = ''deadline•<par1>'''
+  globalKeys: regrowth
+  triggerRules: false
+  exec:
+  - function: <save++_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•tail>
+  poke:
+  - self: true
+    pars: rg346•storeReadyJob2805, <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•tail=0>, 1
+- prefab: rock1_mountain_frac,rock2_mountain_frac,rock3_mountain_frac
+  type: destroy
+  globalKeys: regrowth
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  separate: true
+  poke:
+  - prefab: Flies
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filters:
+    - int, rg346•schema, 1
+    - int, holdingRegrowthDataRocks, 1
+    - int, rg346•state, 1
+    - string, prefabID, <left_<prefab>_14>
+    pars: rg346•hint
+    delay: 0.2
+- prefab: cliff_mistlands2_frac
+  type: destroy
+  globalKeys: regrowth
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  separate: true
+  poke:
+  - prefab: Flies
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filters:
+    - int, rg346•schema, 1
+    - int, holdingRegrowthDataRocks, 1
+    - int, rg346•state, 1
+    - string, prefabID, cliff_mistlands2
+    pars: rg346•hint
+    delay: 0.2
+- prefab: rock2_heath_frac
+  type: destroy
+  globalKeys: regrowth
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  separate: true
+  poke:
+  - prefab: Flies
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filters:
+    - int, rg346•schema, 1
+    - int, holdingRegrowthDataRocks, 1
+    - int, rg346•state, 1
+    - string, prefabID, rock2_heath
+    pars: rg346•hint
+    delay: 0.2
+- prefab: Flies
+  types:
+  - poke, rg346•wake
+  - poke, rg346•hint
+  filter: int, rg346•schema, 1
+  condition: >-
+    'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'id•<string_rg346•identity>' = 'id•' AND <int_rg346•state> = 1 AND <time> >= <float_rg346•due>
+  globalKeys: regrowth
+  triggerRules: false
+  data: string, rg346•identity, rg346:<globalkey_enigma•world•id=unbound>:<zdo>:<ticks>
+  injectData: true
+  poke:
+  - self: true
+    pars: rg346•wake
+    delay: 0.05
+- prefab: Flies
+  type: poke, rg346•hint
+  filter: int, rg346•schema, 1
+  condition: <int_rg346•state=0> = 2 OR (<int_rg346•state=0> = 3 AND NOT ('w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'id•<string_rg346•identity>' != 'id•'))
+  poke:
+  - self: true
+    pars: rg346•wake
+    delay: 0.05
+- prefab: Flies
+  type: poke, rg346•hint
+  filter: int, rg346•schema, 1
+  condition: <int_rg346•state=0> = 3 AND ('w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'id•<string_rg346•identity>' != 'id•') AND <realtime> >= <load_rg346•proofHint•<globalkey_enigma•world•id=unbound>•<string_rg346•identity>=0>
+  poke:
+  - self: true
+    pars: rg346•wake
+    delay: 0.05
+  exec: <save_rg346•proofHint•<globalkey_enigma•world•id=unbound>•<string_rg346•identity>_<addlong_<realtime>_30>>
+- type: realtime, second
+  globalKeys: regrowth
+  separate: true
+  condition: '''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•'' AND (<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0> < <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•done=0> OR <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•done=0> < <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•tail=0>)'
+  exec:
+  - function: <clear_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_1>•actor=none>•pending>
+    condition: <addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_1> <= <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•done=0> AND <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_1>•actor=none>•pending=0> = <addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_1>
+  - function: <clear_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_1>•actor> <clear_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_1>•x> <clear_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_1>•z> <clear_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_1>•y> <clear_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_1>•retry>
+    condition: <addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_1> <= <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•done=0>
+  - function: <clear_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_2>•actor=none>•pending>
+    condition: <addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_2> <= <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•done=0> AND <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_2>•actor=none>•pending=0> = <addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_2>
+  - function: <clear_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_2>•actor> <clear_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_2>•x> <clear_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_2>•z> <clear_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_2>•y> <clear_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_2>•retry>
+    condition: <addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_2> <= <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•done=0>
+  - function: <clear_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_3>•actor=none>•pending>
+    condition: <addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_3> <= <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•done=0> AND <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_3>•actor=none>•pending=0> = <addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_3>
+  - function: <clear_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_3>•actor> <clear_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_3>•x> <clear_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_3>•z> <clear_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_3>•y> <clear_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_3>•retry>
+    condition: <addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_3> <= <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•done=0>
+  - function: <clear_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_4>•actor=none>•pending>
+    condition: <addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_4> <= <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•done=0> AND <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_4>•actor=none>•pending=0> = <addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_4>
+  - function: <clear_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_4>•actor> <clear_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_4>•x> <clear_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_4>•z> <clear_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_4>•y> <clear_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_4>•retry>
+    condition: <addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_4> <= <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•done=0>
+  - function: <save_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•done=0>>
+  - function: <save_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•done_<min_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•tail=0>_<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•done=0>_4>>>
+  poke:
+  - prefab: Flies
+    maxDistance: 0.1
+    maxHeight: 0.1
+    position: <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_1>•x=0>,<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_1>•z=0>,<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_1>•y=0>
+    chance: <rg346•queueChance•<le_<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_1>_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•done=0>>>
+    pars: rg346•runQueued, <globalkey_enigma•world•id=unbound>, <addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_1>, <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_1>•actor=none>, <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_1>•retry=0>
+    filters:
+    - int, rg346•schema, 1
+    - string, rg346•identity, <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_1>•actor=none>
+  - prefab: Flies
+    maxDistance: 0.1
+    maxHeight: 0.1
+    position: <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_2>•x=0>,<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_2>•z=0>,<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_2>•y=0>
+    chance: <rg346•queueChance•<le_<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_2>_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•done=0>>>
+    pars: rg346•runQueued, <globalkey_enigma•world•id=unbound>, <addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_2>, <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_2>•actor=none>, <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_2>•retry=0>
+    filters:
+    - int, rg346•schema, 1
+    - string, rg346•identity, <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_2>•actor=none>
+  - prefab: Flies
+    maxDistance: 0.1
+    maxHeight: 0.1
+    position: <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_3>•x=0>,<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_3>•z=0>,<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_3>•y=0>
+    chance: <rg346•queueChance•<le_<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_3>_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•done=0>>>
+    pars: rg346•runQueued, <globalkey_enigma•world•id=unbound>, <addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_3>, <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_3>•actor=none>, <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_3>•retry=0>
+    filters:
+    - int, rg346•schema, 1
+    - string, rg346•identity, <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_3>•actor=none>
+  - prefab: Flies
+    maxDistance: 0.1
+    maxHeight: 0.1
+    position: <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_4>•x=0>,<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_4>•z=0>,<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_4>•y=0>
+    chance: <rg346•queueChance•<le_<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_4>_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•done=0>>>
+    pars: rg346•runQueued, <globalkey_enigma•world•id=unbound>, <addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_4>, <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_4>•actor=none>, <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_4>•retry=0>
+    filters:
+    - int, rg346•schema, 1
+    - string, rg346•identity, <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<addlong_<load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0>_4>•actor=none>
+- value: rg346•queueChance•true, 1
+- value: rg346•queueChance•false, -1
+- prefab: Flies
+  type: poke, rg346•runQueued * * * *
+  filter: int, rg346•schema, 1
+  globalKeys: regrowth
+  triggerRules: false
+  condition: >-
+    'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'w•<par1>' = 'w•<globalkey_enigma•world•id=unbound>' AND 'actor•<par3>' = 'actor•<string_rg346•identity>'
+    AND <par2> > <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•head=0> AND <par2> <= <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•done=0> AND <par2> = <load_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<string_rg346•identity>•pending=0>
+    AND <int_rg346•state> = 1 AND <time> >= <float_rg346•due>
+  exec:
+  - function: <save_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<string_rg346•identity>•retryUntil_<addlong_<ticks>_150000000>>
+    condition: <par4> = 0
+  - function: <save_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<string_rg346•identity>•retryUntil_<addlong_<ticks>_600000000>>
+    condition: <par4> = 1
+  poke:
+  - self: true
+    pars: rg346•attempt
+    delay: 0.10
+  - self: true
+    chance: <rg346•queueChance•<eq_<par4>_0>>
+    pars: rg346•queueRetry, <addlong_<ticks>_150000000>
+    delay: 15.05
+- prefab: Flies
+  types:
+  - poke, rg346•attempt
+  - poke, rg346•commit
+  condition: <int_rg346•schema=0> = 1 AND <int_holdingRegrowthData=0> = 1 AND (<int_rg346•state=0> = 2 OR (<int_rg346•state=0> = 1 AND <time> >= <float_rg346•due> AND 'id•<string_rg346•identity>' != 'id•'))
+  filters:
+  - int, rg346•state, 1;2
+  data: int, rg346•state, 3
+  injectData: true
+  spawn:
+  - prefab: <string_prefabID>
+    data: rg346•replacement
+    snap: true
+    triggerRules: true
+  poke:
+  - self: true
+    pars: rg346•receipt
+    delay: 0.2
+  globalKeys: regrowth
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: TreeBase
+    maxDistance: 1.1
+  - prefab: Piece,rock3_mountain,rock4_coast,rock4_forest,rock4_copper
+    maxDistance: 10
+    excludePrefab: Pukeberries,Lingonberry,Bread
+  - prefab: piece_groundtorch_mist
+    maxDistance: 20
+  - prefab: Skull1
+    maxDistance: 3
+    filterLimit: 1
+    filters:
+    - enigma•recall•vegetationProtection89
+    - enigma•recall•vegetationProtection89•persistent
+  - prefab: Player_tombstone
+    maxDistance: 3
+  - prefab: Player,Cart,Karve,VikingShip,VikingShip_Ashlands,Raft
+    maxDistance: 10
+    maxHeight: 15
+  - prefab: <string_prefabID>
+    filters:
+    - int, rg346•replacement, 1
+    - string, rg346•holder, <string_rg346•identity=<zdo>>
+    maxDistance: 1
+    maxHeight: 20
+  bannedLocations: StartTemple:Red,StartTemple:Main,StartTemple
+  bannedLocationDistance: 20
+  minY: 30
+- prefab: Flies
+  types:
+  - poke, rg346•attempt
+  - poke, rg346•commit
+  condition: <int_rg346•schema=0> = 1 AND (<int_holdingRegrowthDataRocks=0> = 1 OR <int_holdingRegrowthDataMetals=0> = 1) AND (<int_rg346•state=0> = 2 OR (<int_rg346•state=0> = 1 AND <time> >= <float_rg346•due> AND 'id•<string_rg346•identity>'
+    != 'id•'))
+  filters:
+  - rg346•mineralReady•holdingRegrowthDataRocks
+  - rg346•mineralReady•holdingRegrowthDataMetals
+  data: int, rg346•state, 3
+  injectData: true
+  spawn:
+  - prefab: <string_prefabID>
+    data: rg346•replacement
+    triggerRules: true
+  poke:
+  - self: true
+    pars: rg346•receipt
+    delay: 0.2
+  globalKeys: regrowth
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 50
+    maxHeight: 30
+  - prefab: Piece
+    maxDistance: 60
+    maxHeight: 100
+    bannedFilter: long, creator, 0
+    excludePrefab: Pukeberries,Lingonberry,Bread
+  - prefab: blackmarble_1x1
+    maxDistance: 60
+    filter: bunkerPiece
+  - prefab: Skull1
+    maxDistance: 60
+    maxHeight: 100
+    filter: int, enigma•refuge•surface, 1
+  - prefab: Player_tombstone
+    maxDistance: 10
+    maxHeight: 30
+  - prefab: Cart,Karve,VikingShip,VikingShip_Ashlands,Raft
+    maxDistance: 15
+    maxHeight: 30
+  - prefab: <string_prefabID>,<string_prefabID>_frac*
+    maxDistance: 15
+    maxHeight: 100
+  - prefab: MineRock5
+    maxDistance: 15
+    maxHeight: 100
+  bannedLocations: StartTemple:Red,StartTemple:Main,StartTemple
+  bannedLocationDistance: 20
+  filterLimit: 1
+- prefab: Flies
+  type: poke, rg346•commit
+  fallback: true
+  filter: int, rg346•state, 2
+  data: int, rg346•state, 1
+  injectData: true
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: <string_prefabID>
+    filters:
+    - int, rg346•replacement, 1
+    - string, rg346•holder, <string_rg346•identity=<zdo>>
+    maxDistance: 1
+    maxHeight: 20
+- prefab: Flies
+  filter: int, rg346•schema, 1
+  condition: (<int_rg346•state> = 2 OR <int_rg346•state> = 3)
+  objects:
+  - prefab: <string_prefabID>
+    filters:
+    - int, rg346•replacement, 1
+    - string, rg346•holder, <string_rg346•identity=<zdo>>
+    maxDistance: 1
+    maxHeight: 20
+  exec:
+  - function: <clear_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<string_rg346•identity>•retryUntil>
+  - function: <clear_rg346•proofHint•<globalkey_enigma•world•id=unbound>•<string_rg346•identity>>
+    condition: ('w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'id•<string_rg346•identity>' != 'id•')
+  remove: true
+  triggerRules: false
+  types:
+  - poke, rg346•receipt
+  - poke, rg346•wake
+
+- name: rg346•holder•holdingRegrowthData
+  ints:
+  - holdingRegrowthData, 1
+- name: rg346•holder•holdingRegrowthDataRocks
+  ints:
+  - holdingRegrowthDataRocks, 1
+- name: rg346•holder•holdingRegrowthDataMetals
+  ints:
+  - holdingRegrowthDataMetals, 1
+- name: rg346•mineralReady•holdingRegrowthDataRocks
+  ints:
+  - rg346•schema, 1
+  - holdingRegrowthDataRocks, 1
+  - rg346•state, 1;2
+- name: rg346•mineralReady•holdingRegrowthDataMetals
+  ints:
+  - rg346•schema, 1
+  - holdingRegrowthDataMetals, 1
+  - rg346•state, 1;2
+
+
+- prefab: Piece
+  type: poke, rg346•considerPieceCell2801 * * * * *
+  globalKeys: regrowth
+  condition: ((('w•<par1>' = 'w•<globalkey_enigma•world•id=unbound>') AND ('w•<par1>' != 'w•' AND 'w•<par1>' != 'w•unbound')) AND (<par5> = 0 OR (<par5> > 0 AND <par5> = <addlong_<load_rg346•pieceBatch•<par1>•done=0>_1> AND
+    <load_rg346•pieceBatch•<par1>•scan=0> > 0)))
+  exec:
+  - function: <save++_rg346•pieceBatch•<par1>•tail>
+  - function: <save_rg346•pieceBatch•<par1>•cell•<par2>•<par3>•<par4>_<load_rg346•pieceBatch•<par1>•tail=0>>
+  - function: <save_rg346•pieceBatch•<par1>•job•<load_rg346•pieceBatch•<par1>•tail=0>•cell_<par2>•<par3>•<par4>>
+  - function: <save_rg346•pieceBatch•<par1>•job•<load_rg346•pieceBatch•<par1>•tail=0>•posx_<addlong_<mullong_<par2>_8>_4>>
+  - function: <save_rg346•pieceBatch•<par1>•job•<load_rg346•pieceBatch•<par1>•tail=0>•posz_<addlong_<mullong_<par3>_8>_4>>
+  - function: <save_rg346•pieceBatch•<par1>•job•<load_rg346•pieceBatch•<par1>•tail=0>•posy_<addlong_<mullong_<par4>_8>_4>>
+  - function: <save_rg346•pieceBatch•<par1>•job•<load_rg346•pieceBatch•<par1>•tail=0>•cutoff_<addlong_<realtime>_1>>
+  - function: <save_rg346•pieceBatch•<par1>•job•<load_rg346•pieceBatch•<par1>•tail=0>•ready_<addlong_<realtime>_2>>
+  triggerRules: false
+- prefab: Piece
+  type: poke, rg346•considerPieceCell2801 * * * * *
+  globalKeys: regrowth
+  condition: "((('w•<par1>' = 'w•<globalkey_enigma•world•id=unbound>') AND ('w•<par1>' != 'w•' AND 'w•<par1>' != 'w•unbound')) AND <par5> > 0 AND NOT ((<par5> = <addlong_<load_rg346•pieceBatch•<par1>•done=0>_1> AND <load_rg346•pieceBatch•<par1>•scan=0> > 0)) AND <load_rg346•pieceBatch•<par1>•job•<par5>•cutoff=0> < <addlong_<realtime>_1>)"
+  exec: <save_rg346•pieceBatch•<par1>•job•<par5>•cutoff_<addlong_<realtime>_1>>
+  triggerRules: false
+- prefab: Piece
+  type: poke, rg346•considerPieceCell2801 * * * * *
+  globalKeys: regrowth
+  condition: NOT (('w•<par1>' != 'w•' AND 'w•<par1>' != 'w•unbound'))
+  poke:
+  - prefab: Flies
+    filter: int, rg346•schema, 1
+    maxDistance: 60
+    maxHeight: 120
+    pars: rg346•hint
+    delay: 1
+
+- prefab: Flies
+  type: poke, rg346•storeReadyJob2805 * *
+  filter: int, rg346•schema, 1
+  globalKeys: regrowth
+  triggerRules: false
+  exec: >-
+    <save_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•actor•<string_rg346•identity>•pending_<par1>>
+    <save_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<par1>•actor_<string_rg346•identity>>
+    <save_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<par1>•x_<x>>
+    <save_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<par1>•z_<z>>
+    <save_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<par1>•y_<y>>
+    <save_rg346•readyQueue•<globalkey_enigma•world•id=unbound>•job•<par1>•retry_<par2>>
+- prefab: Ashlands_Pillar4
+  type: destroy
+  globalKeys: regrowth
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  separate: true
+  poke:
+  - prefab: Flies
+    maxDistance: 15
+    maxHeight: 100
+    limit: 4
+    filters:
+    - int, rg346•schema, 1
+    - int, holdingRegrowthDataRocks, 1
+    - int, rg346•state, 1
+    - string, prefabID, Ashlands_Pillar4
+    pars: rg346•hint
+    delay: 0.2

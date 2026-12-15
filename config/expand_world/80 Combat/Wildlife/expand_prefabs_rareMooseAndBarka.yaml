@@ -1,0 +1,130 @@
+- prefab: Wolf
+  globalKeys: allowspicers
+  type: create
+  condition: <int_tamed=0> = 0
+  bannedFilter: int, arena•entity, 1
+  biomes: Mountain
+  chance: 0.005
+  remove: true
+  spawn:
+  - prefab: Moose
+    data: enigma•moose•standardLevel1
+    rot: <randi_0_359>,0,0
+    triggerRules: false
+- prefab: Greydwarf
+  bannedBiomes: Dark Forest
+  globalKeys: allowspicers
+  type: create
+  bannedFilter: int, arena•entity, 1
+  biomes: BlackForest
+  chance: 0.0008333333333333334
+  remove: true
+  spawn:
+  - prefab: Moose
+    data: enigma•moose•standardLevel1
+    rot: <randi_0_359>,0,0
+    triggerRules: false
+- prefab: Moose,Moose_calf
+  types:
+  - create
+  - state, step
+  - state, action *
+  bannedFilter: int, enigma•moose•senses3, 1
+  # A missed apply may be retried by a later real movement or action.
+  condition: <int_enigma•moose•normalizing3> != 1 OR (<ticks> >= <addlong_<long_enigma•moose•normalizeReadyAt3>_30000000> AND <float_Humanoid.m_runSpeed> > 0)
+  data: enigma•moose•normalizationPending3
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•moose•normalize3
+    delay: 2
+- prefab: Moose,Moose_calf
+  type: poke, enigma•moose•normalize3
+  bannedFilter: int, enigma•moose•senses3, 1
+  condition: <float_Humanoid.m_runSpeed> > 0 AND <ticks> >= <long_enigma•moose•normalizeReadyAt3>
+  data: enigma•moose•sensesData3
+  injectData: false
+- prefab: FirTree,FirTree_small
+  globalKeys: allowspicers
+  type: create
+  biomes: Mountain
+  chance: 0.005
+  spawn:
+  - prefab: Barka
+    pos: 1,0,0
+    data: enigma•barka•mountainLevel1
+    triggerRules: false
+- prefab: Barka
+  globalKeys: allowspicers
+  type: create
+  biomes: DeepNorth
+  bannedFilter: int, enigma•deepnorth•barka•variantApplied, 1
+  poke:
+  - self: true
+    parameter: enigma•deepnorth•barka•rollBehavior
+    delay: 0.6
+- prefab: Barka
+  globalKeys: allowspicers
+  type: poke, initiateBehaviorAdjustmentProcess
+  biomes: DeepNorth
+  weight: 1e+30
+- prefab: Barka
+  globalKeys: allowspicers
+  type: state, action *
+  biomes: DeepNorth
+  bannedFilter: int, enigma•deepnorth•barka•variantApplied, 1
+  poke:
+  - self: true
+    parameter: enigma•deepnorth•barka•rollBehavior
+- prefab: Barka
+  type: poke, enigma•deepnorth•barka•rollBehavior
+  bannedFilter: int, enigma•deepnorth•barka•variantApplied, 1
+  weight: 1
+  data: enigma•deepnorth•barka•conductor
+  injectData: false
+- name: enigma•moose•standardLevel1
+  ints:
+  - level, 1
+  floats:
+  - MonsterAI.m_maxChaseDistance, 20
+- name: enigma•barka•mountainLevel1
+  ints:
+  - level, 1
+- name: enigma•deepnorth•barka•conductor
+  persistent: true
+  ints:
+  - enigma•deepnorth•barka•variantApplied, 1
+  - conductor, 1
+  - hasMonsterVariantName, 1
+  - hasVariants, 1
+  - thisBlocksEmpowerSystem, 1
+  - enigma•identity•baseSchema, 1
+  strings:
+  - enigma•identity•displayBase, <enigmaText.Display281.Barka.1976a5863e7c>
+  - Humanoid.m_name, <enigmaText.Display281.BarkaConductor.d3f98eab1862>
+- name: enigma•moose•sensesData3
+  ints:
+  - enigma•moose•senses3, 1
+  - enigma•moose•normalizing3, 0
+  floats:
+  - enigma•moose•originalRunSpeed3, <float_Humanoid.m_runSpeed>
+  - Humanoid.m_runSpeed, <mul_<float_Humanoid.m_runSpeed>_0.5>
+  - MonsterAI.m_maxChaseDistance, 20
+  - MonsterAI.m_viewAngle, 90
+  - MonsterAI.m_viewRange, 10
+  - MonsterAI.m_hearRange, 10
+- name: enigma•moose•normalizationPending3
+  ints:
+  - enigma•moose•normalizing3, 1
+  longs:
+  - enigma•moose•normalizeReadyAt3, <addlong_<ticks>_20000000>
+- prefab: Barka
+  type: poke, enigma•deepnorth•barka•rollBehavior
+  bannedFilter: int, enigma•deepnorth•barka•variantApplied, 1
+  weight: 2
+  data: enigma•ordinary97•barka
+  injectData: false
+- name: enigma•ordinary97•barka
+  persistent: true
+  ints:
+  - enigma•deepnorth•barka•variantApplied, 1

@@ -1,0 +1,216 @@
+
+# Lordbreaker, Super-Lord stage, Openings prototype,
+# and Armor Floor prototype. Global and subsystem disable keys are independent.
+
+# Lordbreaker
+# The Lord owns the cooldown. freezeframe observes a real health reaction and the
+# bounded Player object gate restricts activation to close combat. Exact hit-source
+# attribution is not inferred when several players share the fight.
+
+- prefab: MonsterAI
+  condition: "<int_isSlayerLord> = 1 AND <int_enigma•lordbreaker•cooling> != 1"
+  type: state, freezeframe
+  filter: isSlayerLord
+  bannedGlobalKeys: enigma•combat•disabled,enigma•lordbreaker•disabled
+  objectsLimit: 1
+  objects:
+  - prefab: Player
+    maxDistance: 4
+    maxHeight: 5
+  data: enigma•lordbreaker•cooldown
+  injectData: true
+  objectRpc:
+  - name: RPC_Damage
+    1: hit, damage=<max_1_<mul_<float_max_health>_<enigma•lordbreaker•fraction>>>
+  spawn:
+  - prefab: fx_himminafl_hit
+  - prefab: fx_guardstone_permitted_removed
+  poke:
+  - self: true
+    parameter: enigma•lordbreaker•release
+    delay: 6
+- prefab: MonsterAI
+  condition: "<int_isSuperSlayerLord> = 1 AND <int_enigma•lordbreaker•cooling> != 1"
+  type: state, freezeframe
+  filter: isSuperSlayerLord
+  bannedGlobalKeys: enigma•combat•disabled,enigma•lordbreaker•disabled
+  objectsLimit: 1
+  objects:
+  - prefab: Player
+    maxDistance: 4
+    maxHeight: 5
+  data: enigma•lordbreaker•cooldown
+  injectData: true
+  objectRpc:
+  - name: RPC_Damage
+    1: hit, damage=<max_1_<mul_<float_max_health>_<enigma•lordbreaker•fraction>>>
+  spawn:
+  - prefab: fx_himminafl_hit
+  - prefab: fx_guardstone_permitted_removed
+  poke:
+  - self: true
+    parameter: enigma•lordbreaker•release
+    delay: 8
+- prefab: MonsterAI
+  type: poke, enigma•lordbreaker•release
+  data: int, enigma•lordbreaker•cooling, 0
+  injectData: true
+- prefab: MonsterAI
+  type: state, freezeframe
+  filterLimit: 1
+  filters:
+  - isSuperSlayerLord
+  bannedGlobalKeys: enigma•combat•disabled,enigma•superStage•disabled
+  bannedFilter: int, enigma•superStage•active, 1
+  data: enigma•superStage•active
+  injectData: true
+  spawn:
+  - prefab: lightningAOE
+    data: visualfx
+  - prefab: fx_ShieldCharge_5
+    pos: 0,1,0
+  - prefab: <prefab>
+    pos: 4,0,2
+    data: enigma•superStage•reinforcement
+    delay: 0.8
+    condition: "'<prefab>' != 'Gjall'"
+  - prefab: <prefab>
+    pos: 4,0,2
+    data: enigma•superStage•reinforcement
+    delay: 0.8
+    condition: "'<prefab>' = 'Gjall'"
+    chance: 0.5
+  - prefab: <prefab>
+    pos: -4,0,-2
+    data: enigma•superStage•reinforcement
+    delay: 1.1
+    condition: "'<prefab>' != 'Gjall'"
+  - prefab: <prefab>
+    pos: -4,0,-2
+    data: enigma•superStage•reinforcement
+    delay: 1.1
+    condition: "'<prefab>' = 'Gjall'"
+    chance: 0.5
+  condition: "<float_max_health> > 0 AND <float_health=<float_max_health>> >= 0 AND <float_health=<float_max_health>> <= <mul_<float_max_health>_0.50>"
+  poke:
+  - self: true
+    pars: "enigma•positionedChat•relay, 0, 0, 3, nearby, <enigmaWorldId>, <enigmaText.EnigmaChunk4CombatSystems.THELORDCALLSITSKIN>"
+    delay: "2"
+- name: enigma•lordbreaker•cooldown
+  ints:
+  - enigma•lordbreaker•cooling, 1
+
+- name: enigma•superStage•active
+  ints:
+  - enigma•superStage•active, 1
+
+- name: enigma•superStage•reinforcement
+  ints:
+  - enigma•superStage•reinforcement, 1
+  - thisBlocksEmpowerSystem, 1
+  strings:
+  - "Humanoid.m_name, <enigmaText.Display281.Lordbound.cb692cac4efa>"
+
+- valueGroup: enigma•lordbreaker•fraction
+  values:
+  - 0.03
+
+- prefab: GoblinBrute
+  type: change, health
+  bannedGlobalKeys: enigma•combat•disabled,enigma•openings•disabled
+  condition: "<par2> > <par1> AND <par1> > 0 AND <par1> = <float_health> AND <int_dead> = 0"
+  poke:
+  - self: true
+    pars: enigma•openings•observe, <par1>, <par2>, <realtime_ssfff_0>, <realtime>
+- prefab: GoblinBrute
+  type: poke, enigma•openings•observe
+  bannedGlobalKeys: enigma•combat•disabled,enigma•openings•disabled
+  condition: "<par2> > <par1> AND <par1> > 0 AND <par1> = <float_health> AND <int_dead> = 0 AND <par4> >= <long_ewp_enigma•openings•nextCueEpoch>"
+  poke:
+  - self: true
+    pars: enigma•openings•arm, <par1>, <par2>, <par3>, <par4>
+  - self: true
+    pars: enigma•openings•cue, <par3>, <par4>
+- prefab: GoblinBrute
+  type: poke, enigma•openings•arm
+  bannedGlobalKeys: enigma•combat•disabled,enigma•openings•disabled
+  condition: "<par2> > <par1> AND <par1> > 0 AND <par1> = <float_health> AND <int_dead> = 0 AND <par4> >= <long_ewp_enigma•openings•nextCueEpoch>"
+  data: enigma•openings•armed
+  injectData: true
+- prefab: GoblinBrute
+  type: poke, enigma•openings•cue
+  bannedGlobalKeys: enigma•combat•disabled,enigma•openings•disabled
+  condition: <int_ewp_enigma•openings•phase> = 1 AND <long_ewp_enigma•openings•armedMs> = <par1> AND <long_ewp_enigma•openings•armedEpoch> = <par2> AND <float_health> > 0
+  spawn:
+  - prefab: vfx_archerytarget_bullseye
+    pos: 0,0,2
+    triggerRules: false
+- prefab: GoblinBrute
+  type: poke, enigma•openings•observe
+  bannedGlobalKeys: enigma•combat•disabled,enigma•openings•disabled
+  condition: "<par2> > <par1> AND <par1> > 0 AND <par1> = <float_health> AND <int_dead> = 0 AND <int_ewp_enigma•openings•phase> = 1 AND <sublong_<par4>_<long_ewp_enigma•openings•armedEpoch>> >= 0 AND <sublong_<par4>_<long_ewp_enigma•openings•armedEpoch>> <= 4 AND <modlong_<addlong_<sublong_<par3>_<long_ewp_enigma•openings•armedMs>>_60000>_60000> <= 3000 AND NOT (<par1> = <float_ewp_enigma•openings•armedNewHp> AND <par2> = <float_ewp_enigma•openings•armedOldHp>)"
+  poke:
+  - prefab: Player
+    maxDistance: 10
+    maxHeight: 10
+    bannedFilter: int, dead, 1
+    pars: enigma•openings•witness, <zdo>, <string_ewp_enigma•openings•token>, <par3>, <par4>, <pos>, <par1>
+- prefab: Player
+  type: poke, enigma•openings•witness
+  bannedGlobalKeys: enigma•combat•disabled,enigma•openings•disabled
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND ''<par1>'' != '''' AND ''<par2>'' != '''' AND <distance_<pos>_<par5>> <= 10'
+  poke:
+  - target: <par1>
+    pars: enigma•openings•claim, <par2>, <par3>, <par4>, <par6>, <pos>, <zdo>
+- prefab: GoblinBrute
+  type: poke, enigma•openings•claim
+  bannedGlobalKeys: enigma•combat•disabled,enigma•openings•disabled
+  condition: <int_ewp_enigma•openings•phase> = 1 AND '<par1>' = '<string_ewp_enigma•openings•token>' AND <par4> > 0 AND <par4> = <float_health> AND <float_max_health> > 0 AND <int_dead> = 0 AND <distance_<pos>_<par5>> <= 10 AND <sublong_<par3>_<long_ewp_enigma•openings•armedEpoch>> >= 0 AND <sublong_<par3>_<long_ewp_enigma•openings•armedEpoch>> <= 4 AND <modlong_<addlong_<sublong_<par2>_<long_ewp_enigma•openings•armedMs>>_60000>_60000> <= 3000 AND <sublong_<realtime>_<long_ewp_enigma•openings•armedEpoch>> >= 0 AND <sublong_<realtime>_<long_ewp_enigma•openings•armedEpoch>> <= 4 AND <modlong_<addlong_<sublong_<realtime_ssfff_0>_<long_ewp_enigma•openings•armedMs>>_60000>_60000> <= 3000
+  poke:
+  - self: true
+    pars: enigma•openings•consume, <par1>
+  - self: true
+    pars: enigma•openings•pay, <par1>
+- prefab: GoblinBrute
+  type: poke, enigma•openings•consume
+  bannedGlobalKeys: enigma•combat•disabled,enigma•openings•disabled
+  condition: <int_ewp_enigma•openings•phase> = 1 AND '<par1>' = '<string_ewp_enigma•openings•token>'
+  data: int, ewp_enigma•openings•phase, 2
+  injectData: true
+- prefab: GoblinBrute
+  type: poke, enigma•openings•pay
+  bannedGlobalKeys: enigma•combat•disabled,enigma•openings•disabled
+  condition: <int_ewp_enigma•openings•phase> = 2 AND '<par1>' = '<string_ewp_enigma•openings•token>' AND <float_health> > 0 AND <float_max_health> > 0 AND <int_dead> = 0
+  objectRpc:
+  - name: RPC_Damage
+    target: owner
+    '1': hit, damage=<mul_0.5_<float_max_health>>
+  spawn:
+  - prefab: vfx_BloodHit
+    pos: 0,0,1.7
+    triggerRules: false
+  data: int, ewp_enigma•openings•phase, 3
+  injectData: true
+- name: enigma•openings•armed
+  ints:
+  - ewp_enigma•openings•phase, 1
+  longs:
+  - ewp_enigma•openings•armedMs, <par3>
+  - ewp_enigma•openings•armedEpoch, <par4>
+  - ewp_enigma•openings•nextCueEpoch, <addlong_<par4>_<addlong_4_<enigma•openings•delay>>>
+  floats:
+  - ewp_enigma•openings•armedNewHp, <par1>
+  - ewp_enigma•openings•armedOldHp, <par2>
+  strings:
+  - ewp_enigma•openings•token, <zdo>•<par4>•<par3>
+- valueGroup: enigma•openings•delay
+  values:
+  - 4
+  - 6
+  - 8
+  - 10
+  - 12
+  - 14
+  - 16
+  - 18
+  - 20

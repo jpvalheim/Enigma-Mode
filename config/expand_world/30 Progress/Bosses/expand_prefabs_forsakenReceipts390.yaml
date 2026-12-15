@@ -1,0 +1,42 @@
+- prefab: Skull1
+  type: poke, fr390BindAttemptOrigin
+  filter: int, bossRaidController, 1
+  condition: '''<string_bossRaidAttemptZdo>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'''
+  exec: <save_fr390•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•test_<load_fr390•source•<string_bossRaidSourceZdo>•test=0>>
+- prefab: Skull1
+  type: poke, fr390PublishVictory
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 3
+  - int, bossRaidVictory, 1
+  condition: '''<string_bossRaidAttemptZdo>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'''
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, br318Arrived, 1
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 30000
+    maxHeight: 30000
+    parameter: fr390AcceptVictory <string_bossRaidBossSlug> <string_bossRaidAttemptZdo> <zdo> standalone
+- prefab: Skull1
+  type: poke, fr390AcceptVictory
+  filters:
+  - int, bossRaidParticipant, 1
+  - int, br318Arrived, 1
+  - int, fr390Withdrawn, 0
+  - int, fr390TestParticipant, 0
+  - string, bossRaidAttemptZdo, <par2>
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<string_bossRaidParticipantCid>'' != '''' AND ''<string_bossRaidParticipantCid>'' != ''0''
+    AND ''<par2>'' != '''' AND ''<par3>'' != '''' AND <load_fr390•<globalkey_enigma•world•id=unbound>•<par2>•test=0> != 1 AND <load_fr390•source•<string_br332SourceZdo>•test=0>
+    != 1 AND <load_fr390•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•<string_bossRaidParticipantCid>•accepted=0> != 1'
+  exec: <save_fr390•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•<string_bossRaidParticipantCid>•accepted_1> <save_fr390•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•<string_bossRaidParticipantCid>•origin_production>
+    <save_fr390•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•<string_bossRaidParticipantCid>•proof_<par3>> <save_fr390•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•<string_bossRaidParticipantCid>•utc_<realtime>>
+    <save_fr390•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•<string_bossRaidParticipantCid>•route_<par4>> <save_fr390•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•<string_bossRaidParticipantCid>•policy393_1>
+  poke:
+  - self: true
+    parameter: bf393AcceptClear <par1> <par2> <par3>
+  - self: true
+    pars: enigma•progressBoard•forsaken, <globalkey_enigma•world•id=unbound>, <string_bossRaidParticipantCid>, <par1>, <par2>, production, <par3>
+    delay: 0.01
+  log: FR390|accepted|world=<globalkey_enigma•world•id=unbound>|attempt=<par2>|boss=<par1>|cid=<string_bossRaidParticipantCid>|proof=<par3>|origin=production|utc=<realtime>

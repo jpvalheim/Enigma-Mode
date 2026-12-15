@@ -1,0 +1,120 @@
+# Opt-in daily restart notices and protective logout; configure the host separately.
+# 11:23 UTC warnings, 11:53 logout, noon host restart. Friday is skipped ONLY when weekly maintenance is enabled.
+# Independent clock stages survive a missed initial warning; late joiners get the current countdown.
+- type: realtime, second
+  condition: '''<config_Enigma_dailyRestartEnabled>'' = ''true'' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ((<modlong_<divlong_<par1>_86400>_7>
+    != 1 OR ''<config_Enigma_weeklyMaintenanceEnabled>'' != ''true'')) AND ''|<divlong_<modlong_<par1>_86400>_10>|'' IN ''|4098|,|4218|,|4248|,|4260|,|4266|,|4272|,|4275|'' AND <load_enigma•restartNext•<globalkey_enigma•world•id=unbound>•warn<sublong_42780_<mullong_<divlong_<modlong_<par1>_86400>_10>_10>>=-1>
+    != <divlong_<par1>_86400>'
+  exec: <save_enigma•restartNext•<globalkey_enigma•world•id=unbound>•warn<sublong_42780_<mullong_<divlong_<modlong_<par1>_86400>_10>_10>>_<divlong_<par1>_86400>>
+  clientRpc:
+  - name: ShowMessage
+    target: all
+    '1': enum_message, Center
+    '2': string, <color=white><enigma•restart2870•daily•hud•<sublong_42780_<mullong_<divlong_<modlong_<par1>_86400>_10>_10>>></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>
+  log: ENIGMA_RESTART|event=warning-dispatch|utc=<par1>|world=<globalkey_enigma•world•id>|remaining=<sublong_42780_<mullong_<divlong_<modlong_<par1>_86400>_10>_10>>|outcome=unverified
+  logFile: player_log
+  commands:
+  - s            <enigma•restart2870•daily•chat•<sublong_42780_<mullong_<divlong_<modlong_<par1>_86400>_10>_10>>>
+- value: enigma•restart2870•daily•chat•1800, <enigmaText.RestartCountdown.Minutes30>
+- value: enigma•restart2870•daily•hud•1800, <enigmaHudIII.enigmaText.RestartCountdown.Minutes30>
+- value: enigma•restart2870•daily•chat•600, <enigmaText.RestartCountdown.Minutes10>
+- value: enigma•restart2870•daily•hud•600, <enigmaHudIII.enigmaText.RestartCountdown.Minutes10>
+- value: enigma•restart2870•daily•chat•300, <enigmaText.RestartCountdown.Minutes5>
+- value: enigma•restart2870•daily•hud•300, <enigmaHudIII.enigmaText.RestartCountdown.Minutes5>
+- value: enigma•restart2870•daily•chat•180, <enigmaText.RestartCountdown.Minutes3>
+- value: enigma•restart2870•daily•hud•180, <enigmaHudIII.enigmaText.RestartCountdown.Minutes3>
+- value: enigma•restart2870•daily•chat•120, <enigmaText.RestartCountdown.Minutes2>
+- value: enigma•restart2870•daily•hud•120, <enigmaHudIII.enigmaText.RestartCountdown.Minutes2>
+- value: enigma•restart2870•daily•chat•60, <enigmaText.RestartCountdown.Minutes1>
+- value: enigma•restart2870•daily•hud•60, <enigmaHudIII.enigmaText.RestartCountdown.Minutes1>
+- value: enigma•restart2870•daily•chat•30, <enigmaText.RestartCountdown.Seconds30>
+- value: enigma•restart2870•daily•hud•30, <enigmaHudIII.enigmaText.RestartCountdown.Seconds30>
+
+- type: realtime, minute
+  condition: ('<config_Enigma_dailyRestartEnabled>' = 'true') AND ((<modlong_<realtime>_86400> >= 42780 AND <modlong_<realtime>_86400> < 43200) AND ((<modlong_<divlong_<realtime>_86400>_7>
+    != 1 OR '<config_Enigma_weeklyMaintenanceEnabled>' != 'true')))
+  exec: <save_enigma•restart•deadline_<addlong_<mullong_<divlong_<realtime>_86400>_86400>_43200>>
+  poke:
+  - prefab: Player
+    limit: 200
+    maxDistance: 30000
+    maxHeight: 11000
+    parameter: enigma•restart•kickNotice
+- prefab: Player
+  types:
+  - state, join
+  - state, respawn
+  condition: ('<config_Enigma_dailyRestartEnabled>' = 'true') AND (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<pid>' !=
+    '' AND <owner> != 0 AND (<modlong_<realtime>_86400> >= 42780 AND <modlong_<realtime>_86400> < 43200)) AND ((<modlong_<divlong_<realtime>_86400>_7>
+    != 1 OR '<config_Enigma_weeklyMaintenanceEnabled>' != 'true')))
+  exec: <save_enigma•restart•deadline_<addlong_<mullong_<divlong_<realtime>_86400>_86400>_43200>>
+  poke:
+  - self: true
+    parameter: enigma•restart•kickNotice
+    delay: 1
+- type: globalkey, blockplayersjoiningrestart
+  remove: false
+  condition: ('<config_Enigma_dailyRestartEnabled>' = 'true') AND ((<modlong_<realtime>_86400> >= 42780 AND <modlong_<realtime>_86400> < 43200) AND ((<modlong_<divlong_<realtime>_86400>_7>
+    != 1 OR '<config_Enigma_weeklyMaintenanceEnabled>' != 'true')))
+  exec: <save_enigma•restart•deadline_<addlong_<mullong_<divlong_<realtime>_86400>_86400>_43200>>
+  poke:
+  - prefab: Player
+    limit: 200
+    maxDistance: 30000
+    maxHeight: 11000
+    parameter: enigma•restart•kickNotice
+- prefab: Player
+  type: poke, enigma•restart•kickNotice
+  bannedFilter: hasPointyHat
+  condition: ('<config_Enigma_dailyRestartEnabled>' = 'true') AND (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<pid>' !=
+    '' AND <owner> != 0 AND '<load_<cid>enigma•online•actor>' = '<zdo>' AND (<load_enigma•restart•deadline> = <addlong_<mullong_<divlong_<realtime>_86400>_86400>_43200>
+    AND <realtime> < <load_enigma•restart•deadline>) AND (<modlong_<realtime>_86400> >= 42780 AND <modlong_<realtime>_86400> < 43200) AND <load_enigma•restartNext•<globalkey_enigma•world•id>•<cid>•kickAfter=0>
+    <= <realtime>) AND ((<modlong_<divlong_<realtime>_86400>_7> != 1 OR '<config_Enigma_weeklyMaintenanceEnabled>' != 'true')))
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.RestartCountdown.JoinBlocked>
+  - name: ShowMessage
+    target: owner
+    '1': enum_message, Center
+    '2': "string, <color=white><enigmaHudIII.enigmaText.RestartCountdown.JoinBlocked></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+  poke:
+  - self: true
+    pars: enigma•restart•kickCommit, <zdo>, <cid>, <load_enigma•restart•deadline>
+    delay: 4
+  exec: <save_enigma•restartNext•<globalkey_enigma•world•id>•<cid>•kickAfter_<addlong_<realtime>_15>>
+  log: ENIGMA_KICK|event=scheduled|reason=daily-restart|utc=<realtime>|world=<globalkey_enigma•world•id>|name=<pname>|cid=<cid>|pid=<pid>|delay=4|restart=<load_enigma•restart•deadline>
+  logFile: player_log
+- prefab: Player
+  type: poke, enigma•restart•kickCommit
+  bannedFilter: hasPointyHat
+  condition: ('<config_Enigma_dailyRestartEnabled>' = 'true') AND (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<pid>' !=
+    '' AND <owner> != 0 AND '<load_<cid>enigma•online•actor>' = '<zdo>' AND (<load_enigma•restart•deadline> = <addlong_<mullong_<divlong_<realtime>_86400>_86400>_43200>
+    AND <realtime> < <load_enigma•restart•deadline>) AND (<modlong_<realtime>_86400> >= 42780 AND <modlong_<realtime>_86400> < 43200) AND '<par1>' = '<zdo>' AND 'cid•<par2>'
+    = 'cid•<cid>' AND <par3> = <load_enigma•restart•deadline>) AND ((<modlong_<divlong_<realtime>_86400>_7> != 1 OR '<config_Enigma_weeklyMaintenanceEnabled>'
+    != 'true')))
+  commands:
+  - kick <pid>
+  log: ENIGMA_KICK|event=dispatch-attempt|reason=daily-restart|utc=<realtime>|world=<globalkey_enigma•world•id>|name=<pname>|cid=<cid>|pid=<pid>|outcome=unverified
+  logFile: player_log
+- prefab: Player
+  types:
+  - state, join
+  - state, respawn
+  condition: '''<config_Enigma_dailyRestartEnabled>'' = ''true'' AND ((<modlong_<divlong_<realtime>_86400>_7> != 1 OR ''<config_Enigma_weeklyMaintenanceEnabled>''
+    != ''true'')) AND <modlong_<realtime>_86400> >= 40980 AND <modlong_<realtime>_86400> < 42780 AND ''<pid>'' != '''' AND <owner> != 0'
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.MaintenanceJoin.DailyMinutes>
+  - name: ShowMessage
+    target: owner
+    '1': enum_message, Center
+    '2': "string, <color=white><enigmaHudIII.enigmaText.MaintenanceJoin.DailyMinutes></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"

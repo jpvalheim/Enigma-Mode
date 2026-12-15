@@ -1,0 +1,166 @@
+# Only native birth starts a bounded poll. Later field readiness may arrive
+# in either order and still gets a fresh attempt, not another polling chain.
+- prefab: Player_tombstone
+  type: create
+  bannedFilter: int, ewp_tombBackupCaptured, 1
+  poke:
+  - self: true
+    pars: enigma•tombBackup•capture, 0
+    delay: 0.05
+- prefab: Player_tombstone
+  types:
+  - change, items
+  - change, owner
+  bannedFilter: int, ewp_tombBackupCaptured, 1
+  poke:
+  - self: true
+    pars: enigma•tombBackup•capture, -1
+    delay: 0.05
+- prefab: Player_tombstone
+  type: poke, enigma•tombBackup•capture
+  condition: <int_ewp_tombBackupCaptured> != 1 AND <long_owner> != 0 AND <sub_<len_•<string_items>>_1> > 8
+  commands:
+  - setkey enigma•tombBackup•enabled
+  data: enigma•tombBackup•freeze
+  injectData: true
+  log:
+  - logFile: tombstonebackups
+    log: 'ENIGMA_LOG_ROUTE|to=tombstonebackups|TB1|world=<enigmaJourneyWorld>|build=<enigmaJourneyBuild>|event=inventory_begin|id=<zdo>|cid=<long_owner>|utc=<realtime>|chars=<len_<string_items>>|parts=<ceil_<div_<len_<trim_<string_items>=0>>_6000>>|padding=<sub_<len_<string_items>>_<len_<trim_<string_items>=0>>>|codec=base64_zdo_items_unpadded|x=<x>|y=<y>|z=<z>|owner_name=<string_ownerName>
+
+      '
+  - logFile: heatmap
+    log: 'ENIGMA_LOG_ROUTE|to=heatmap|EJ4|world=<enigmaJourneyWorld>|build=<enigmaJourneyBuild>|event=tombstone_created|evidence=inventory_available|utc=<realtime>|tick=<ticks>|day=<day>|cid=<long_owner>|actor=<zdo>|x=<x>|y=<y>|z=<z>|zi=<i>|zj=<j>|biome=<biome>|owner_name=<string_ownerName>|schema=4|event_time=<realtime>|observed_at=<realtime>|world_id=<enigmaDiagnosticWorldId>|world_display=<enigmaJourneyWorld>|run_id=<load_enigma•journey•runId>|player_name=unknown|event_id=tombstone_created:<long_owner>:<zdo>:<ticks>|session_id=<load_<long_owner>enigma•journey•session>|connection_id=<load_<long_owner>enigma•journey•connection>|movement_segment=<load_<long_owner>enigma•journey•movement>
+
+      '
+  exec: <clear_enigma•tombBackup•quietUntil2830•<globalkey_enigma•world•id=unbound>>
+  poke:
+  - self: true
+    pars: enigma•tombBackup•part, 0, <zdo>
+    delay: 0.05
+- prefab: Player_tombstone
+  type: poke, enigma•tombBackup•capture
+  condition: <int_ewp_tombBackupCaptured> != 1 AND <par1> >= 0 AND <par1> < 30 AND (<long_owner> = 0 OR <sub_<len_•<string_items>>_1> <= 8)
+  poke:
+  - self: true
+    pars: enigma•tombBackup•capture, <add_<par1>_1>
+    delay: 1
+- prefab: Player_tombstone
+  type: poke, enigma•tombBackup•part
+  filters:
+  - int, ewp_tombBackupCaptured, 1
+  - int, ewp_tombBackupDone, 0
+  condition: '''<par2>'' = ''<string_ewp_tombBackupId>'' AND <par1> = <int_ewp_tombBackupNextPart> AND <par1> >= 0 AND <par1> < <int_ewp_tombBackupParts> AND <len_<string_ewp_tombBackupItems>> > 0'
+  log:
+  - logFile: tombstonebackups
+    log: 'ENIGMA_LOG_ROUTE|to=tombstonebackups|TB1|world=<enigmaJourneyWorld>|build=<enigmaJourneyBuild>|id=<string_ewp_tombBackupId>|cid=<long_ewp_tombBackupOwner>|utc=<long_ewp_tombBackupUtc>|event=inventory_part|part=<add_<par1>_1>|parts=<int_ewp_tombBackupParts>|chars=<int_ewp_tombBackupFullChars>|padding=<int_ewp_tombBackupPadding>|items=<mid_<string_ewp_tombBackupItems>_<mullong_<par1>_6000>_6000>
+
+      '
+  data: int, ewp_tombBackupNextPart, <add_<par1>_1>
+  injectData: true
+  poke:
+  - self: <ne_<par3=regular>_maintenance>
+    pars: enigma•tombBackup•part, <add_<par1>_1>, <par2>
+    delay: 0.1
+- prefab: Player_tombstone
+  type: poke, enigma•tombBackup•part
+  filters:
+  - int, ewp_tombBackupCaptured, 1
+  - int, ewp_tombBackupDone, 0
+  condition: '''<par2>'' = ''<string_ewp_tombBackupId>'' AND <par1> = <int_ewp_tombBackupNextPart> AND <int_ewp_tombBackupParts> > 0 AND <par1> = <int_ewp_tombBackupParts>'
+  log:
+  - logFile: tombstonebackups
+    log: 'ENIGMA_LOG_ROUTE|to=tombstonebackups|TB1|world=<enigmaJourneyWorld>|build=<enigmaJourneyBuild>|id=<string_ewp_tombBackupId>|cid=<long_ewp_tombBackupOwner>|utc=<long_ewp_tombBackupUtc>|event=inventory_end|parts=<int_ewp_tombBackupParts>|chars=<int_ewp_tombBackupFullChars>|padding=<int_ewp_tombBackupPadding>
+
+      '
+  data: int, ewp_tombBackupDone, 1
+  injectData: true
+- prefab: Player_tombstone
+  filters:
+  - int, ewp_tombBackupCaptured, 1
+  - int, ewp_tombBackupDone, 0
+  condition: <int_ewp_tombBackupParts> > 0 AND <len_<string_ewp_tombBackupItems>> > 0
+  exec: <clear_enigma•tombBackup•quietUntil2830•<globalkey_enigma•world•id=unbound>>
+  poke:
+  - self: true
+    pars: enigma•tombBackup•part, <int_ewp_tombBackupNextPart>, <string_ewp_tombBackupId>
+    delay: 0.05
+  type: create
+- prefab: Player_tombstone
+  filters:
+  - int, ewp_tombBackupCaptured, 1
+  - int, ewp_tombBackupDone, 0
+  condition: <int_ewp_tombBackupParts> > 0 AND <len_<string_ewp_tombBackupItems>> > 0
+  exec: <clear_enigma•tombBackup•quietUntil2830•<globalkey_enigma•world•id=unbound>>
+  poke:
+  - self: true
+    pars: enigma•tombBackup•part, <int_ewp_tombBackupNextPart>, <string_ewp_tombBackupId>, maintenance
+  type: poke, enigma•tombBackup•resume
+- type: realtime, minute
+  globalKeys: enigma•tombBackup•enabled
+  condition: (<realtime> >= <load_enigma•tombBackup•quietUntil2830•<globalkey_enigma•world•id=unbound>=0>) OR (<load_enigma•tombBackup•quietUntil2830•<globalkey_enigma•world•id=unbound>=0> > <addlong_<realtime>_300>)
+  exec: <clear_enigma•tombBackup•minuteAnchor•<globalkey_enigma•world•id=unbound>> <save_enigma•tombBackup•quietUntil2830•<globalkey_enigma•world•id=unbound>_<addlong_<realtime>_300>>
+  poke:
+  - prefab: Skull1
+    position: 7360,7420,5100
+    maxDistance: 2
+    maxHeight: 2
+    limit: 1
+    filter: int, enigma•maintenance•controller, 1
+    parameter: enigma•tombBackup•scanOnController
+  - prefab: Player_tombstone
+    filters:
+    - int, ewp_tombBackupCaptured, 1
+    - int, ewp_tombBackupDone, 0
+    maxDistance: 30000
+    maxHeight: 11000
+    limit: 8
+    parameter: enigma•tombBackup•resume
+    chance: <sub_1_<mul_2_<min_1_<load_enigma•tombBackup•minuteAnchor•<globalkey_enigma•world•id=unbound>=0>>>>
+- prefab: Skull1
+  type: poke, enigma•tombBackup•scanOnController
+  filter: int, enigma•maintenance•controller, 1
+  globalKeys: enigma•tombBackup•enabled
+  triggerRules: false
+  exec: <save_enigma•tombBackup•minuteAnchor•<globalkey_enigma•world•id=unbound>_1>
+  poke:
+  - prefab: Player_tombstone
+    filters:
+    - int, ewp_tombBackupCaptured, 1
+    - int, ewp_tombBackupDone, 0
+    maxDistance: 30000
+    maxHeight: 11000
+    limit: 8
+    parameter: enigma•tombBackup•resume
+  - self: true
+    pars: enigma•tombBackup•scanned, <pokecount_1=0>
+- prefab: Skull1
+  type: poke, enigma•tombBackup•scanned *
+  filter: int, enigma•maintenance•controller, 1
+  globalKeys: enigma•tombBackup•enabled
+  condition: <par1> = 0
+  commands:
+  - removekey enigma•tombBackup•enabled
+- name: enigma•tombBackup•freeze
+  ints:
+  - ewp_tombBackupCaptured, 1
+  - ewp_tombBackupDone, 0
+  - ewp_tombBackupNextPart, 0
+  - ewp_tombBackupParts, <ceil_<div_<len_<trim_<string_items>=0>>_6000>>
+  - ewp_tombBackupFullChars, <len_<string_items>>
+  - ewp_tombBackupPadding, <sub_<len_<string_items>>_<len_<trim_<string_items>=0>>>
+  strings:
+  - ewp_tombBackupId, <zdo>
+  - ewp_tombBackupItems, <trim_<string_items>=0>
+  longs:
+  - ewp_tombBackupOwner, <long_owner>
+  - ewp_tombBackupUtc, <realtime>
+- prefab: Player_tombstone
+  type: poke, enigma•tombBackup•capture
+  condition: <int_ewp_tombBackupCaptured> != 1 AND <int_ewp_tombBackupUnavailable> != 1 AND <par1> >= 30 AND (<long_owner> = 0 OR <sub_<len_•<string_items>>_1> <= 8)
+  log:
+  - logFile: tombstonebackups
+    log: 'ENIGMA_LOG_ROUTE|to=ewp_log,tombstonebackups|TB1|world=<enigmaJourneyWorld>|build=<enigmaJourneyBuild>|event=inventory_unavailable|id=<zdo>|cid=<long_owner>|utc=<realtime>|chars=<sub_<len_•<string_items>>_1>|x=<x>|y=<y>|z=<z>
+
+      '
+  data: int, ewp_tombBackupUnavailable, 1
+  injectData: true

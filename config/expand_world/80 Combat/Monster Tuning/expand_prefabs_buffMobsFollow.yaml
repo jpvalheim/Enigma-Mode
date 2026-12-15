@@ -1,0 +1,145 @@
+- prefab: Boar,Hen
+  type: create
+  data: canFollow
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•creatureBirth24•arm
+- prefab: Lox
+  type: create
+  bannedFilter: int, enigma•p01•followPrepared, 1
+  data: enigma•publicTravel•loxPrepare
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•publicTravel•prepareSpecialCreature
+    delay: 0.01
+  - self: true
+    pars: enigma•p01•followPresentation
+    delay: 0.1
+- prefab: Asksvin
+  type: create
+  bannedFilter: int, enigma•p01•presentationPrepared, 1
+  data: enigma•publicTravel•creaturePrepare
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•p01•followPresentation
+    delay: 0.1
+- prefab: Lox,Asksvin
+  type: poke, enigma•p01•followPresentation
+  filter: int, enigma•p01•followPending, 1
+  data: enigma•publicTravel•followApplied
+  injectData: false
+- name: enigma•creatureBirth24•departing
+  ints:
+  - enigma•creatureBirth24•retiring, 1
+  - enigma•creatureBirth24•pending, 0
+- prefab: MonsterAI,NpcTalk,Hen,Hare,Deer
+  type: poke, enigma•creatureBirth24•depart
+  data: enigma•creatureBirth24•departing
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•birthReceipt24•register, <par1>, 1, enigma•creatureBirth24•expire<par2>, <prefab>
+- prefab: MonsterAI,NpcTalk,Hen,Hare,Deer
+  type: poke, enigma•creatureBirth24•arm
+  condition: "'prefab•<prefab>' != 'prefab•GoblinShaman' OR <int_enigma•ruintaker•guard=0> != 1"
+  bannedFilters:
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, enigma•creatureBirth24•pending, 1
+  data: int, enigma•creatureBirth24•pending, 1
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•creatureBirth24•refresh
+    delay: 0.05
+- prefab: MonsterAI,NpcTalk,Hen,Hare,Deer
+  type: poke, enigma•creatureBirth24•refresh
+  filter: int, enigma•creatureBirth24•pending, 1
+  bannedFilters:
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, enigma•p01•followPending, 1
+  data: int, enigma•creatureBirth24•pending, 0
+  injectData: false
+  triggerRules: false
+- prefab: Lox,Asksvin,Gjall
+  type: poke, enigma•creatureBirth24•refresh
+  filters:
+  - int, enigma•creatureBirth24•pending, 1
+  - int, enigma•p01•followPending, 1
+  bannedFilter: int, enigma•creatureBirth24•retiring, 1
+  data: int, enigma•creatureBirth24•pending, 0
+  injectData: true
+- prefab: Player
+  type: state, join
+  poke:
+  - prefab: MonsterAI,NpcTalk,Hen,Hare,Deer
+    filter: int, enigma•creatureBirth24•pending, 1
+    bannedFilter: int, enigma•creatureBirth24•retiring, 1
+    maxDistance: 64
+    maxHeight: 64
+    limit: 16
+    parameter: enigma•creatureBirth24•refresh
+    delay: 0.2
+- prefab: Player
+  type: state, resetcloth
+  condition: <long_ewp_enigma•creatureBirth24•legacyRetryAfter=0> <= <realtime>
+  data: enigma•clock4690•buffMobsFollow
+  injectData: true
+  poke:
+  - prefab: MonsterAI,NpcTalk,Hen,Hare,Deer
+    filter: int, enigma•creatureBirth24•pending, 1
+    bannedFilter: int, enigma•creatureBirth24•retiring, 1
+    maxDistance: 64
+    maxHeight: 64
+    limit: 16
+    parameter: enigma•creatureBirth24•refresh
+    delay: 0.2
+- prefab: MonsterAI,NpcTalk,Hen,Hare,Deer
+  type: poke, enigma•creatureBirth24•expire0
+  filter: int, enigma•creatureBirth24•retiring, 1
+  condition: '''<par1>'' = ''<prefab>'''
+  remove: true
+  triggerRules: false
+- prefab: MonsterAI,NpcTalk,Hen,Hare,Deer
+  type: poke, enigma•creatureBirth24•expire1
+  filter: int, enigma•creatureBirth24•retiring, 1
+  condition: '''<par1>'' = ''<prefab>'''
+  remove: true
+  triggerRules: true
+- prefab: Boar,Deer,Hare,Neck,Greydwarf,Greydwarf_Elite,Greydwarf_Shaman,Skeleton,Draugr,Draugr_Elite,Blob,BlobElite,Wolf,Fenring,Goblin,GoblinBrute,GoblinShaman,Seeker,SeekerBrute
+  type: poke, enigma•creatureBirth24•arm
+  condition: "<int_enigma•world133•faced> != 1 AND <int_tamed> = 0 AND <int_arena•entity> != 1 AND '<string_enigma•encounter•site>' = '' AND <int_enigma•creatureBirth24•retiring> != 1"
+  data: enigma•world133•initialFacing
+  injectData: true
+- name: enigma•world133•initialFacing
+  rotation: <randi_0_359>,0,0
+  ints:
+  - enigma•world133•faced, 1
+
+- prefab: Boar
+  type: create
+  filters:
+  - int, enigma•temple•residentBoar3360, 1
+  - int, tamed, 1
+  bannedFilters:
+  - int, patrol, 1
+  - int, enigma•temple•residentBoarHomeApplied3360, 1
+  data: enigma•temple•boarHome3360
+  injectData: true
+  triggerRules: false
+- name: enigma•temple•boarHome3360
+  ints:
+  - patrol, 1
+  - enigma•temple•residentBoarHomeApplied3360, 1
+  - HasFields, 1
+  - HasFieldsMonsterAI, 1
+  vecs:
+  - patrolPoint, <pos>
+  floats:
+  - MonsterAI.m_randomMoveRange, 8
+
+- name: enigma•clock4690•buffMobsFollow
+  longs:
+  - ewp_enigma•creatureBirth24•legacyRetryAfter, <addlong_<realtime>_15>

@@ -1,0 +1,363 @@
+- prefab: GoblinDeepNorth,GoblinShaman,GoblinBrute
+  type: create
+  filter: int, enigma•ruintaker•guard, 1
+  poke:
+  - self: <ne_<int_enigma•fulingName•schema=0>_1>
+    delay: 0.05
+    pars: enigma•ruintaker•name, <enigmaFulingPersonalNames>, Ruintaker, -1, <floor_<div_<add_<x>_32>_64>>, <floor_<div_<add_<z>_32>_64>>
+  - self: true
+    pars: enigma•ruintaker•bindGuard
+    delay: 0.2
+- prefab: GoblinDeepNorth
+  type: poke, enigma•ruintaker•name
+  filter: int, enigma•ruintaker•guard, 1
+  bannedFilter: int, enigma•fulingName•schema, 1
+  data: enigma•fulingName•goblin
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•ruintaker•refreshDeepName3843
+    delay: 0.85
+- prefab: GoblinShaman
+  type: poke, enigma•ruintaker•name
+  filter: int, enigma•ruintaker•guard, 1
+  bannedFilter: int, enigma•fulingName•schema, 1
+  data: enigma•fulingName•shaman
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•identity•behaviorResume
+    delay: 0.2
+  - self: true
+    parameter: enigma•fulingName•refreshVisibleName
+    delay: 0.8
+- prefab: GoblinBrute
+  type: poke, enigma•ruintaker•name
+  filter: int, enigma•ruintaker•guard, 1
+  bannedFilter: int, enigma•fulingName•schema, 1
+  data: enigma•fulingName•berserker
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•identity•behaviorResume
+    delay: 0.2
+  - self: true
+    parameter: enigma•fulingName•refreshVisibleName
+    delay: 0.8
+- prefab: LocationProxy
+  type: create
+  separate: true
+  filter: hash, locationreference, NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+  poke:
+  - self: true
+    pars: e6•encounter•bindProxy
+- prefab: LocationProxy
+  type: poke, e6•encounter•bindProxy
+  filter: hash, locationreference, NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+  condition: '''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•'''
+  bannedFilter: e6•encounter•proxy•goblin
+  data: e6•encounter•proxy•goblin
+  injectData: true
+  exec: <save_e6•ruintaker•proxy•<e6EncounterProxySite>_<zdo>> <save_e6•ruintaker•mode3845•<e6EncounterProxySite>_<add_1_<enigmaPublic282Bool•<eq_<int_locationreference>_<hashof_NorthVillage:PlainsBrute>>>_<mul_2_<enigmaPublic282Bool•<eq_<int_locationreference>_<hashof_NorthVillage:PlainsShaman>>>>>>
+- prefab: LocationProxy
+  type: poke, e6•encounter•bindProxy
+  filter: hash, locationreference, NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+  condition: NOT ('w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•')
+  poke:
+  - self: true
+    pars: e6•encounter•bindProxy
+    delay: 1
+- prefab: LocationProxy
+  type: poke, e6•encounter•bindProxy
+  condition: '''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•'' AND (''<load_e6•ruintaker•proxy•<globalkey_enigma•world•id=unbound>•<int_location>•<x>•<z>>'' != ''<zdo>''
+    OR <load_e6•ruintaker•mode3845•<globalkey_enigma•world•id=unbound>•<int_location>•<x>•<z>=0> = 0)'
+  filters:
+  - hash, locationreference, NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+  - int, enigma•encounter•schema, 1
+  exec: <save_e6•ruintaker•proxy•<e6EncounterProxySite>_<zdo>> <save_e6•ruintaker•mode3845•<e6EncounterProxySite>_<add_1_<enigmaPublic282Bool•<eq_<int_locationreference>_<hashof_NorthVillage:PlainsBrute>>>_<mul_2_<enigmaPublic282Bool•<eq_<int_locationreference>_<hashof_NorthVillage:PlainsShaman>>>>>>
+- prefab: GoblinDeepNorth,GoblinShaman,GoblinBrute
+  type: poke, enigma•ruintaker•bindGuard
+  condition: (<int_enigma•ruintaker•guard=0> = 1) AND ('w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND <int_enigma•encounter•schema> != 1)
+  poke:
+  - prefab: LocationProxy
+    filter: hash, locationreference, NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+    maxDistance: 55
+    maxHeight: 28
+    limit: 1
+    pars: e6•encounter•bindSource, <zdo>, <pokecount_1>, 0, <prefab>
+- prefab: GoblinDeepNorth,GoblinShaman,GoblinBrute
+  type: destroy
+  globalKeys: allowspicers
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  chance: 0.35
+  condition: (<int_enigma•ruintaker•guard=0> = 1) AND ('w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'w•<string_e6•encounter•world>' = 'w•<globalkey_enigma•world•id=unbound>' AND '<string_enigma•encounter•site>' != '' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>> AND <load_e6•encounter•suspended•<string_enigma•encounter•site>=0> = 0 AND '<string_enigma•encounter•family>' = 'goblin' AND '<string_e6•encounter•actor>' != '' AND <realtime> >= <load_e6•ruintaker•next•<string_enigma•encounter•site>•<int_enigma•encounter•generation>=0>)
+  poke:
+  - prefab: Player
+    maxDistance: 26
+    maxHeight: 15
+    limit: 1
+    pars: enigma•ruintaker•alert, <globalkey_enigma•world•id=unbound>, <string_enigma•encounter•site>, <int_enigma•encounter•generation>, <string_e6•encounter•actor>
+- prefab: Player
+  type: poke, enigma•ruintaker•alert * * * *
+  locations: NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+  locationDistance: 65
+  condition: '''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•'' AND ''w•<par1>'' = ''w•<globalkey_enigma•world•id=unbound>'' AND
+    ''<par2>'' != '''' AND <par3> >= 1 AND ''<par4>'' != '''' AND <realtime> >= <load_e6•ruintaker•next•<par2>•<par3>=0>'
+  poke:
+  - target: <load_e6•ruintaker•proxy•<par2>>
+    pars: enigma•ruintaker•rally, <par1>, <par2>, <par3>, <par4>
+- prefab: LocationProxy
+  type: poke, enigma•ruintaker•rally * * * *
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: BlackIce_Core
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - float, health, 0.001001;1000000000
+    bannedFilter: int, e21•reset•condemned, 1
+    maxDistance: 120
+    maxHeight: 120
+  globalKeys: allowspicers
+  filter: hash, locationreference, NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+  condition: '''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•'' AND ''w•<string_e6•encounter•world>'' = ''w•<globalkey_enigma•world•id=unbound>''
+    AND ''<string_enigma•encounter•site>'' != '''' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>
+    AND <load_e6•encounter•suspended•<string_enigma•encounter•site>=0> = 0 AND ''<string_enigma•encounter•family>'' = ''goblin'' AND ''w•<par1>'' = ''w•<globalkey_enigma•world•id=unbound>'' AND
+    ''<par2>'' = ''<string_enigma•encounter•site>'' AND <par3> = <int_enigma•encounter•generation> AND ''<par4>'' != '''' AND <realtime> >= <load_e6•ruintaker•next•<string_enigma•encounter•site>•<int_enigma•encounter•generation>=0>'
+  weight: 2
+  exec: <save_e6•ruintaker•next•<string_enigma•encounter•site>•<int_enigma•encounter•generation>_<addlong_<realtime>_75>>
+  poke:
+  - self: true
+    pars: e6•encounter•freeze•camp27, <par4>
+  - self: true
+    delay: 0.08
+    pars: enigma•ruintaker•plan, camp27, <par1>, <par2>, <par3>, <par4>
+- prefab: LocationProxy
+  type: poke, enigma•ruintaker•plan camp27 * * * *
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: BlackIce_Core
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - float, health, 0.001001;1000000000
+    bannedFilter: int, e21•reset•condemned, 1
+    maxDistance: 120
+    maxHeight: 120
+  globalKeys: allowspicers
+  filter: hash, locationreference, NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+  condition: '''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•'' AND ''w•<string_e6•encounter•world>'' = ''w•<globalkey_enigma•world•id=unbound>''
+    AND ''<string_enigma•encounter•site>'' != '''' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>
+    AND <load_e6•encounter•suspended•<string_enigma•encounter•site>=0> = 0 AND ''<string_enigma•encounter•family>'' = ''goblin'' AND ''w•<par2>'' = ''w•<globalkey_enigma•world•id=unbound>'' AND
+    ''<par3>'' = ''<string_enigma•encounter•site>'' AND <par4> = <int_enigma•encounter•generation> AND ''<par5>'' != '''''
+  poke:
+  - self: true
+    pars: e6•encounter•planAtSite•camp27, <par5>
+- prefab: LocationProxy
+  type: poke, enigma•ruintaker•rally * * * *
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: BlackIce_Core
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - float, health, 0.001001;1000000000
+    bannedFilter: int, e21•reset•condemned, 1
+    maxDistance: 120
+    maxHeight: 120
+  globalKeys: allowspicers
+  filter: hash, locationreference, NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+  condition: '''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•'' AND ''w•<string_e6•encounter•world>'' = ''w•<globalkey_enigma•world•id=unbound>''
+    AND ''<string_enigma•encounter•site>'' != '''' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>
+    AND <load_e6•encounter•suspended•<string_enigma•encounter•site>=0> = 0 AND ''<string_enigma•encounter•family>'' = ''goblin'' AND ''w•<par1>'' = ''w•<globalkey_enigma•world•id=unbound>'' AND
+    ''<par2>'' = ''<string_enigma•encounter•site>'' AND <par3> = <int_enigma•encounter•generation> AND ''<par4>'' != '''' AND <realtime> >= <load_e6•ruintaker•next•<string_enigma•encounter•site>•<int_enigma•encounter•generation>=0>'
+  weight: 3
+  exec: <save_e6•ruintaker•next•<string_enigma•encounter•site>•<int_enigma•encounter•generation>_<addlong_<realtime>_75>>
+  poke:
+  - self: true
+    pars: e6•encounter•freeze•camp33, <par4>
+  - self: true
+    delay: 0.08
+    pars: enigma•ruintaker•plan, camp33, <par1>, <par2>, <par3>, <par4>
+- prefab: LocationProxy
+  type: poke, enigma•ruintaker•plan camp33 * * * *
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: BlackIce_Core
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - float, health, 0.001001;1000000000
+    bannedFilter: int, e21•reset•condemned, 1
+    maxDistance: 120
+    maxHeight: 120
+  globalKeys: allowspicers
+  filter: hash, locationreference, NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+  condition: '''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•'' AND ''w•<string_e6•encounter•world>'' = ''w•<globalkey_enigma•world•id=unbound>''
+    AND ''<string_enigma•encounter•site>'' != '''' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>
+    AND <load_e6•encounter•suspended•<string_enigma•encounter•site>=0> = 0 AND ''<string_enigma•encounter•family>'' = ''goblin'' AND ''w•<par2>'' = ''w•<globalkey_enigma•world•id=unbound>'' AND
+    ''<par3>'' = ''<string_enigma•encounter•site>'' AND <par4> = <int_enigma•encounter•generation> AND ''<par5>'' != '''''
+  poke:
+  - self: true
+    pars: e6•encounter•planAtSite•camp33, <par5>
+- prefab: GoblinDeepNorth
+  type: poke, enigma•ruintaker•refreshDeepName3843
+  filters:
+  - int, enigma•ruintaker•guard, 1
+  - int, enigma•fulingName•schema, 1
+  - string, enigma•fulingName•clan, Ruintaker
+  bannedFilter: int, enigma•fulingName•visibleRefreshed, 1
+  data: enigma•fulingName•refreshCurrentDisplay
+  injectData: false
+  triggerRules: false
+- prefab: stone_stair
+  filter: int, enigma•ruintaker•interior3845, 1
+  bannedFilter: int, enigma•ruintaker•interiorUsed3845, 1
+  type: create
+  chance: 0.38
+  poke:
+  - self: true
+    pars: enigma•ruintaker•interiorReady3845
+    delay: <randf_0.6_1.4>
+- prefab: stone_stair
+  filter: int, enigma•ruintaker•interior3845, 1
+  bannedFilter: int, enigma•ruintaker•interiorUsed3845, 1
+  type: poke, enigma•ruintaker•interiorReady3845
+  condition: '''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•'''
+  objectsLimit: 2;9999
+  objects:
+  - prefab: stone_wall_2x1,stone_wall_1x1,stone_wall_4x2,stone_arch
+    maxDistance: 4
+    maxHeight: 3
+    filter: long, creator, 0
+  poke:
+  - prefab: LocationProxy
+    filter: hash, locationreference, NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+    maxDistance: 42
+    maxHeight: 26
+    limit: 1
+    pars: enigma•ruintaker•interiorPick3845, <zdo>, <pos>
+# Spend the site allowance only after the selected stair proves it can emit its guard.
+- prefab: LocationProxy
+  filter: hash, locationreference, NorthVillage:Plains,NorthVillage:PlainsBrute,NorthVillage:PlainsShaman
+  type: poke, enigma•ruintaker•interiorPick3845 * *
+  condition: '''<par1>'' != ''0:0'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•'' AND <distance_<pos>_<par2>>
+    <= 49 AND <load_e6•ruintaker•interior3845•<globalkey_enigma•world•id=unbound>•<int_location>•<x>•<z>=0> < 2'
+  poke:
+  - target: <par1>
+    pars: enigma•ruintaker•interiorSpawn3845, <globalkey_enigma•world•id=unbound>, <add_1_<enigmaPublic282Bool•<eq_<int_locationreference>_<hashof_NorthVillage:PlainsBrute>>>_<mul_2_<enigmaPublic282Bool•<eq_<int_locationreference>_<hashof_NorthVillage:PlainsShaman>>>>>,
+      <abs_<modlong_<divlong_<hashof_<globalkey_enigma•world•id=unbound>•<par2>•interior>_17>_30>>, <e6EncounterProxySite>
+- prefab: stone_stair
+  filter: int, enigma•ruintaker•interior3845, 1
+  bannedFilter: int, enigma•ruintaker•interiorUsed3845, 1
+  type: poke, enigma•ruintaker•interiorSpawn3845 * * * *
+  condition: '''w•<par1>'' = ''w•<globalkey_enigma•world•id=unbound>'' AND <par2> >= 1 AND <par2> <= 3 AND <par3> >= 0 AND <par3> <= 29 AND ''<par4>'' != '''' AND ''<par4>'' !=
+    ''0'' AND <load_e6•ruintaker•interior3845•<par4>=0> < 2'
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 3
+    maxHeight: 3
+  data: int, enigma•ruintaker•interiorUsed3845, 1
+  injectData: true
+  spawn:
+  - prefab: <e6RuintakerInterior3845•<par2>•<par3>>
+    pos: 0,1.2,0.8
+    data: <enigma•ruintaker•interiorGuard6046•<eq_<par2>_2>>
+    triggerRules: true
+  exec: <save_e6•ruintaker•interior3845•<par4>_<addlong_<load_e6•ruintaker•interior3845•<par4>=0>_1>>
+
+- prefab: Bush01_deepnorth
+  type: create
+  filter: int, enigma•ruintaker•biomeBush5244, 1
+  biomes: Plains
+  swap: CloudberryBush
+  triggerRules: true
+- prefab: Bush01_deepnorth
+  type: create
+  filter: int, enigma•ruintaker•biomeBush5244, 1
+  biomes: Meadows
+  swap: RaspberryBush
+  triggerRules: true
+- prefab: Bush01_deepnorth
+  type: create
+  filter: int, enigma•ruintaker•biomeBush5244, 1
+  biomes: BlackForest
+  swap: BlueberryBush
+  triggerRules: true
+
+- prefab: darkwood_gate
+  type: create
+  separate: true
+  filter: int, enigma•ruintakerBruteGate5252, 1
+  poke:
+  - self: true
+    pars: enigma•ruintakerBruteGate5252•clear
+    delay: 0.6
+- prefab: darkwood_gate
+  type: poke, enigma•ruintakerBruteGate5252•clear
+  filters:
+  - int, enigma•ruintakerBruteGate5252, 1
+  - long, creator, 0
+  remove: true
+  triggerRules: false
+  poke:
+  - prefab: scale_wall_2x2
+    offset: 0,0,5
+    maxDistance: 0.18
+    maxHeight: 0.2
+    limit: 1
+    filters:
+    - int, enigma•ruintakerBruteGate5252•panel, 1
+    - long, creator, 0
+    pars: enigma•ruintakerBruteGate5252•clear
+- prefab: scale_wall_2x2
+  type: poke, enigma•ruintakerBruteGate5252•clear
+  filters:
+  - int, enigma•ruintakerBruteGate5252•panel, 1
+  - long, creator, 0
+  remove: true
+  triggerRules: false
+
+- prefab: wood_door
+  type: create
+  separate: true
+  filters:
+  - int, enigma•ruintakerDoor6037, 1
+  - long, creator, 0
+  poke:
+  - self: true
+    pars: enigma•ruintakerDoor6037•clear
+    delay: 0.6
+- prefab: wood_door
+  type: poke, enigma•ruintakerDoor6037•clear
+  filters:
+  - int, enigma•ruintakerDoor6037, 1
+  - long, creator, 0
+  remove: true
+  triggerRules: false
+  poke:
+  - prefab: scale_halfwall_1x2
+    offset: 0,0,1
+    maxDistance: 0.18
+    maxHeight: 0.15
+    limit: 1
+    filters:
+    - int, enigma•ruintakerDoor6037•header, 1
+    - long, creator, 0
+    pars: enigma•ruintakerDoor6037•clearHeader
+  - prefab: stave_beam_2m
+    offset: 0,0,1.25
+    maxDistance: 0.18
+    maxHeight: 0.15
+    limit: 1
+    filters:
+    - int, enigma•ruintakerDoor6037•header, 1
+    - long, creator, 0
+    pars: enigma•ruintakerDoor6037•clearHeader
+- prefab: scale_halfwall_1x2,stave_beam_2m
+  type: poke, enigma•ruintakerDoor6037•clearHeader
+  filters:
+  - int, enigma•ruintakerDoor6037•header, 1
+  - long, creator, 0
+  remove: true
+  triggerRules: false
+
+- value: enigma•ruintaker•interiorGuard6046•false, enigma•ruintaker•newGuard
+- value: enigma•ruintaker•interiorGuard6046•true, enigma•ruintaker•newGuard•brute6046

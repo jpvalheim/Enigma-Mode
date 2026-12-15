@@ -1,0 +1,114 @@
+# Add a visible Northern Trader role once, preserving Shadow Indexx identity.
+# Native Humanoid name fields require regeneration. Keep the canonical merchant
+# identity intact; new trade requests wait until roleApplied is set.
+# Install at: config/expand_world/80 Combat/Monster Variants/expand_prefabs_shadowTraderIdentity.yaml
+- prefab: ShadowPerson
+  type: poke, enigma•shadowTrade214•ready
+  filters:
+  - int, enigma•shadowTrade214•ready, 1
+  - int, enigma•shadowTrade214•identityReady, 0
+  - int, enigma•shadow•admission180, 3
+  - int, enigma•shadowIndexx214•draw, 0
+  condition: '''<string_enigma_shadow_mirror180>'' = '''''
+  data: int, enigma•shadowIndexx214•draw, <randi_1_121>
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    parameter: enigma•shadowIndexx214•apply
+    delay: 0.02
+- prefab: ShadowPerson
+  type: poke, enigma•shadowTrade214•ready
+  filters:
+  - int, enigma•shadowTrade214•ready, 1
+  - int, enigma•shadowTrade214•identityReady, 0
+  - int, enigma•shadow•admission180, 3
+  condition: '''<string_enigma_shadow_mirror180>'' = '''' AND <int_enigma•shadowIndexx214•draw> >= 1 AND <int_enigma•shadowIndexx214•draw> <= 120'
+  poke:
+  - self: true
+    parameter: enigma•shadowIndexx214•apply
+- prefab: ShadowPerson
+  type: poke, enigma•shadowIndexx214•apply
+  filters:
+  - int, enigma•shadowTrade214•ready, 1
+  - int, enigma•shadowTrade214•identityReady, 0
+  - int, enigma•shadow•admission180, 3
+  - int, enigma•shadowIndexx214•draw, 1
+  - int, enigma•shadowIndexx214•identity, 0
+  condition: '''<string_enigma_shadow_mirror180>'' = '''''
+  data: enigma•shadowIndexx214•identity
+  injectData: false
+  triggerRules: false
+- prefab: ShadowPerson
+  type: poke, enigma•shadowIndexx214•apply
+  filters:
+  - int, enigma•shadowTrade214•ready, 1
+  - int, enigma•shadowTrade214•identityReady, 0
+  - int, enigma•shadow•admission180, 3
+  condition: '''<string_enigma_shadow_mirror180>'' = '''' AND <int_enigma•shadowIndexx214•draw> >= 2 AND <int_enigma•shadowIndexx214•draw> <= 120'
+  data: int, enigma•shadowTrade214•identityReady, 1
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•shadowTrade214•ready
+    delay: 0.02
+- prefab: ShadowPerson
+  type: poke, enigma•shadowTrade214•greet
+  filters:
+  - int, enigma•shadowTrade214•ready, 1
+  - int, enigma•shadowTrade214•identityReady, 1
+  - int, enigma•shadow•admission180, 3
+  - int, enigma•shadowIndexx214•identity, 1
+  condition: '''<string_enigma_shadow_mirror180>'' = '''' AND <ticks> >= <long_enigma•shadowIndexx214•speakAfter>'
+  data: long, enigma•shadowIndexx214•speakAfter, <addlong_<ticks>_300000000>
+  injectData: true
+  triggerRules: false
+  poke:
+  - target: <par1>
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_1.6_<y>>, private, <enigma•shadowIndexx214•dialogue>'
+    delay: 1.4
+- name: enigma•shadowIndexx214•identity
+  ints:
+  - enigma•shadowTrade214•identityReady, 1
+  - HasFields, 1
+  - HasFieldsHumanoid, 1
+  - enigma•shadowIndexx214•identity, 1
+  strings:
+  - Humanoid.m_name, <enigmaText.Display281.ShadowIndexx.dc29b69f6adb>
+- prefab: ShadowPerson
+  type: poke, enigma•shadowTrade214•ready
+  condition: '''<string_enigma_shadow_mirror180>'' = '''' AND <int_enigma•shadowIndexx214•identity> != 1'
+  filters:
+  - int, enigma•shadow•admission180, 3
+  - int, enigma•shadowTrade214•ready, 1
+  - int, enigma•shadowTrade214•identityReady, 1
+  - int, enigma•north286•roleApplied, 0
+  data: enigma•northTrade286•role
+  injectData: false
+  triggerRules: false
+- name: enigma•northTrade286•role
+  ints:
+  - HasFields, 1
+  - HasFieldsHumanoid, 1
+  - enigma•north286•roleApplied, 1
+  strings:
+  - Humanoid.m_name, <enigmaText.NorthernTrader286.Role>
+- prefab: ShadowPerson
+  type: poke, enigma•shadowTrade214•ready
+  condition: '''<string_enigma_shadow_mirror180>'' = '''' AND <int_enigma•shadowIndexx214•identity> = 1'
+  filters:
+  - int, enigma•shadow•admission180, 3
+  - int, enigma•shadowTrade214•ready, 1
+  - int, enigma•shadowTrade214•identityReady, 1
+  - int, enigma•north286•roleApplied, 0
+  data: enigma•northTrade286•roleIndexx
+  injectData: false
+  triggerRules: false
+- name: enigma•northTrade286•roleIndexx
+  ints:
+  - HasFields, 1
+  - HasFieldsHumanoid, 1
+  - enigma•north286•roleApplied, 1
+  strings:
+  - Humanoid.m_name, <enigmaText.NorthernTrader286.IndexxRole>

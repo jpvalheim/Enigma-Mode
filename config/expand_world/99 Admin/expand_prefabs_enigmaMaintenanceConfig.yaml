@@ -1,0 +1,53 @@
+- types:
+  - realtime, second
+  - config, Enigma weeklyMaintenanceEnabled
+  condition: '''<config_Enigma_weeklyMaintenanceEnabled>'' != ''true'' AND ("status•<globalkey_enigma•maintenance144•status=none>" != "status•disabled-config-manual-keys-preserved" OR <globalkey_enigma•maintenance•stage=40> != 40 OR <load_weeklymaintenanceuntil=0> > 0)'
+  commands:
+  - removekey enigma•maintenance•cleanup
+  - removekey enigma•maintenance•creatureCull
+  - removekey enigma•maintenance144•resetPause
+  - removekey enigma•host•weeklyMaintenance
+  - removekey enigma•maintenance144•joinBlock
+  - setkey enigma•maintenance•stage 40
+  - setkey enigma•maintenance144•epoch <addlong_<globalkey_enigma•maintenance144•epoch=0>_1>
+  - setkey enigma•maintenance144•status disabled-config-manual-keys-preserved
+  - setkey enigma•maintenance144•disabledByConfig•manualBlocksPreserved
+  - removekey enigma•maintenance144•enabledByExplicitHostConfig
+  exec: <clear_weeklymaintenanceuntil>
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_MAINTENANCE144|state=disabled|reason=host-config-false|future_jobs=blocked|future_steps=cancelled|already_issued_native_work=not_reverted|owned_join_block=removed|legacy_manual_join_block=preserved|manual_message_regrowth_policy=preserved
+- types:
+  - realtime, second
+  - config, Enigma weeklyMaintenanceEnabled
+  condition: '''<config_Enigma_weeklyMaintenanceEnabled>'' != ''true'''
+  globalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - removekey enigma•host•weeklyMaintenance
+  - removekey enigma•maintenance144•joinBlock
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_MAINTENANCE144|state=disabled|reason=stale-optin-removed
+- types:
+  - realtime, second
+  - config, Enigma weeklyMaintenanceEnabled
+  condition: '''<config_Enigma_weeklyMaintenanceEnabled>'' != ''true'''
+  globalKeys: enigma•maintenance144•joinBlock
+  commands:
+  - removekey enigma•maintenance144•joinBlock
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_MAINTENANCE144|state=disabled|reason=stale-owned-join-block-removed
+- types:
+  - realtime, second
+  - config, Enigma weeklyMaintenanceEnabled
+  condition: '''<config_Enigma_weeklyMaintenanceEnabled>'' = ''true'''
+  bannedGlobalKeys: enigma•host•weeklyMaintenance
+  commands:
+  - setkey enigma•host•weeklyMaintenance
+  - setkey enigma•maintenance144•status enabled-friday-0130UTC-warnings-manual-keys-preserved
+  - setkey enigma•maintenance144•enabledByExplicitHostConfig
+  - removekey enigma•maintenance144•disabledByConfig•manualBlocksPreserved
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_MAINTENANCE144|state=enabled|reason=explicit-host-config-true|schedule=Friday-0130UTC-warning-start|join_block=dedicated-owned-key

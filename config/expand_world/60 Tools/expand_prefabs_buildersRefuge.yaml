@@ -1,0 +1,4212 @@
+- prefab: Player
+  condition: ('<trim_<par>>' = 'refuge?')
+  type: say, refuge?
+  poke:
+  - self: true
+    pars: enigma•requestedHelp280•show, help1991•4•1, <enigmaHudIII.enigmaText.BuildersRefuge.BuilderSRefugeThreeCreditsPerSteamAccount>, <enigmaHelpPageSeconds.help339•refuge•1>
+- prefab: Player
+  type: state, join
+  poke:
+  - self: true
+    pars: enigma•refuge•bootstrap, <zdo>, <pid>
+    delay: 1
+- prefab: Player
+  type: create
+  poke:
+  - self: true
+    pars: enigma•refuge•bootstrap, <zdo>, <pid>
+    delay: 2
+- prefab: Player
+  type: state, respawn
+  poke:
+  - self: true
+    pars: enigma•refuge•bootstrap, <zdo>, <pid>
+    delay: 1
+- prefab: Player
+  type: poke, enigma•refuge•bootstrap
+  bannedObjects:
+  - prefab: Skull1
+    position: <enigmaRefugeBankX>,<enigmaRefugeBankZ>,<enigmaRefugeBankY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, enigma•refuge•ledger, 1
+    - int, enigma•refuge•schema, 11
+    - string, enigma•refuge•kind, account
+    - string, enigma•refuge•owner, <par_2>
+  spawn:
+  - prefab: Skull1
+    data: enigmaRefugeLedgerInit
+    owner: server
+    triggerRules: false
+  condition: >-
+    (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND ('<pid>' != '') AND (<owner> != 0) AND (('<pid>'
+    = 'Server' OR 'actor•<pchar>' = 'actor•<zdo>'))) AND ('actor•<zdo>' = 'actor•<par1>') AND ('pid•<pid>' = 'pid•<par2>')
+- prefab: Player
+  type: poke, enigma•refuge•bootstrap
+  poke:
+  - self: true
+    pars: enigma•refuge•resolveLedger, <par_1>, <par_2>
+    delay: 0.75
+  - self: true
+    pars: enigma•refuge•resolveLedger, <par_1>, <par_2>
+    delay: 2
+  condition: >-
+    (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND ('<pid>' != '') AND (<owner> != 0) AND (('<pid>'
+    = 'Server' OR 'actor•<pchar>' = 'actor•<zdo>'))) AND ('actor•<zdo>' = 'actor•<par1>') AND ('pid•<pid>' = 'pid•<par2>')
+- prefab: Player
+  type: poke, enigma•refuge•resolveLedger
+  poke:
+  - prefab: Skull1
+    position: <enigmaRefugeBankX>,<enigmaRefugeBankZ>,<enigmaRefugeBankY>
+    maxDistance: 4
+    maxHeight: 4
+    limit: 2
+    filters:
+    - int, enigma•refuge•ledger, 1
+    - int, enigma•refuge•schema, 11
+    - string, enigma•refuge•kind, account
+    - string, enigma•refuge•owner, <par_2>
+    pars: enigma•refuge•actorRefresh, <par_1>, <par_2>, <pokecount_1=0>
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND ('<pid>' != '') AND (<owner> != 0) AND
+    (('<pid>' = 'Server' OR 'actor•<pchar>' = 'actor•<zdo>'))) AND ('actor•<zdo>' = 'actor•<par1>') AND ('pid•<pid>' = 'pid•<par2>')
+- prefab: Skull1
+  type: poke, enigma•refuge•actorRefresh * * *
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•kind, account
+  - string, enigma•refuge•owner, <par_2>
+  - int, ewp_server_owned, 0
+  owner: server
+  triggerRules: false
+  condition: <par3> = 1
+- prefab: Skull1
+  type: poke, enigma•refuge•actorRefresh * * *
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•kind, account
+  - string, enigma•refuge•owner, <par_2>
+  data: enigmaRefugeLedgerActorRefresh
+  injectData: true
+  poke:
+  - self: <ne_<eq_<string_enigma•refuge•transaction>_placementCommitted>•<eq_<string_enigma•refuge•transaction>_placementReconciling>_false•false>
+    parameter: enigma•refuge•placementRetry211
+    delay: 0.1
+  - self: <ne_id•<string_enigma•refuge•lastCancelledGenerator211>_id•>
+    parameter: enigma•refuge•placementRetireRecovery211
+    delay: 0.2
+  - self: <ne_<int_enigma•refuge•creditCap=0>_3>
+    parameter: enigma•refuge•migrateCreditCap
+    delay: 0.1
+  bannedFilters:
+  - string, enigma•refuge•transaction, placementPending
+  condition: <par3> = 1
+- prefab: Skull1
+  type: poke, enigma•refuge•actorRefresh * * *
+  condition: <par3> = 1 AND (<realtime> >= <long_enigma•refuge•pendingUntil>)
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•kind, account
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, placementPending
+  poke:
+  - self: true
+    pars: enigma•refuge•placementPendingTimeout, <par1>, <long_enigma•refuge•placementGeneration>
+- prefab: Skull1
+  type: poke, enigma•refuge•migrateCreditCap
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•credits, 0
+  bannedFilter: int, enigma•refuge•creditCap, 3
+  data: enigmaRefugeLedgerMigrateZeroToOne
+  injectData: true
+- prefab: Skull1
+  type: poke, enigma•refuge•migrateCreditCap
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•credits, 1
+  bannedFilter: int, enigma•refuge•creditCap, 3
+  data: enigmaRefugeLedgerMigrateOneToTwo
+  injectData: true
+- prefab: Skull1
+  type: poke, enigma•refuge•migrateCreditCap
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•credits, 2
+  bannedFilter: int, enigma•refuge•creditCap, 3
+  data: enigmaRefugeLedgerMigrateTwoToThree
+  injectData: true
+- prefab: Player
+  type: say, refuge
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND ('<pid>' != '') AND (<owner> != 0) AND (('<pid>' = 'Server' OR 'actor•<pchar>' = 'actor•<zdo>')))
+    AND (('<trim_<par>>' = 'refuge'))
+  weight: 1e+30
+  triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•refuge•registeredFortress4096
+- prefab: Player
+  type: poke, enigma•refuge•registeredFortress4096
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND ('<pid>' != '') AND (<owner> != 0) AND (('<pid>' = 'Server' OR 'actor•<pchar>' = 'actor•<zdo>')))
+  triggerRules: false
+  locations: CharredFortress,CharredFortress:Mountains,CharredFortress:Plains,OceanCharredFortress
+  locationDistance: 299.75
+  maxY: 1000
+  poke:
+  - self: true
+    pars: enigma•refuge•dispatchRegistered4096, Fortress
+- prefab: Player
+  type: poke, enigma•refuge•registeredFortress4096
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND ('<pid>' != '') AND (<owner> != 0) AND (('<pid>' = 'Server' OR 'actor•<pchar>' = 'actor•<zdo>')))
+  triggerRules: false
+  fallback: true
+  poke:
+  - self: true
+    pars: enigma•refuge•registeredCamp4096
+- prefab: Player
+  type: poke, enigma•refuge•registeredCamp4096
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND ('<pid>' != '') AND (<owner> != 0) AND (('<pid>' = 'Server' OR 'actor•<pchar>' = 'actor•<zdo>')))
+  triggerRules: false
+  locations: GoblinCamp2,GoblinCamp2:BlackForest,GoblinCamp2_1,GoblinCamp2_1:BlackForest
+  locationDistance: 119.75
+  maxY: 1000
+  poke:
+  - self: true
+    pars: enigma•refuge•dispatchRegistered4096, Camp
+- prefab: Player
+  type: poke, enigma•refuge•registeredCamp4096
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND ('<pid>' != '') AND (<owner> != 0) AND (('<pid>' = 'Server' OR 'actor•<pchar>' = 'actor•<zdo>')))
+  triggerRules: false
+  fallback: true
+  poke:
+  - self: true
+    pars: enigma•refuge•dispatchRegistered4096, Clear
+- prefab: Player
+  type: poke, enigma•refuge•dispatchRegistered4096 *
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND ('<pid>' != '') AND (<owner> != 0) AND (('<pid>' = 'Server' OR 'actor•<pchar>' = 'actor•<zdo>')))
+    AND ("<par1>" = "Clear" OR "<par1>" = "Fortress" OR "<par1>" = "Camp")
+  triggerRules: false
+  poke:
+  - prefab: Skull1
+    position: <enigmaRefugeBankX>,<enigmaRefugeBankZ>,<enigmaRefugeBankY>
+    maxDistance: 4
+    maxHeight: 4
+    limit: 2
+    filters:
+    - int, enigma•refuge•ledger, 1
+    - int, enigma•refuge•schema, 11
+    - string, enigma•refuge•kind, account
+    - string, enigma•refuge•owner, <pid>
+    pars: enigma•refuge•oneLedger320, <zdo>, <pid>, <add_<x>_<mul_0.25_<sin_<rad>>>>, <add_<z>_<mul_0.25_<cos_<rad>>>>, <sub_<y>_3>, <rot>, <pokecount_1=0>, <par1>
+  - self: <eq_<pokecount_1=0>_1>
+    parameter: enigma•refuge•command320•one
+  - self: <gt_<pokecount_1=0>_1>
+    parameter: enigma•refuge•command320•conflict
+  - self: <eq_<pokecount_1=0>_0>
+    parameter: enigma•refuge•command320•prepare
+- prefab: Skull1
+  type: poke, enigma•refuge•oneLedger320 * * * * * * *
+  triggerRules: false
+  condition: '''<par1>'' != '''' AND ''<par1>'' != ''0:0'' AND ''<par2>'' != '''' AND <par7> = 1'
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•kind, account
+  - string, enigma•refuge•owner, <par2>
+  poke:
+  - self: true
+    pars: enigma•refuge•request, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par8=Clear>
+- prefab: Player
+  type: poke, enigma•refuge•command320•one
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND ('<pid>' != '') AND (<owner> != 0) AND (('<pid>' = 'Server' OR 'actor•<pchar>' = 'actor•<zdo>')))
+  triggerRules: false
+  exec: <clear_enigma•refuge•prepare••<globalkey_enigma•world•id=unbound>•<cid>•actor> <clear_enigma•refuge•prepare••<globalkey_enigma•world•id=unbound>•<cid>•until>
+- prefab: Player
+  type: poke, enigma•refuge•command320•conflict
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND ('<pid>' != '') AND (<owner> != 0) AND (('<pid>' = 'Server' OR 'actor•<pchar>' = 'actor•<zdo>')))
+  triggerRules: false
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Your Refuge records conflict.
+    3: int, 0
+    overwrite: true
+- prefab: Player
+  type: poke, enigma•refuge•command320•prepare
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Preparing your Refuge record.</color><enigma•commandHud•upper>
+    3: int, 0
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND ('<pid>' != '') AND (<owner> != 0) AND (('<pid>' = 'Server' OR 'actor•<pchar>' = 'actor•<zdo>')))
+    AND ('actor•<load_enigma•refuge•prepare••<globalkey_enigma•world•id=unbound>•<cid>•actor>' != 'actor•<zdo>' OR <sublong_<load_enigma•refuge•prepare••<globalkey_enigma•world•id=unbound>•<cid>•until=0>_<realtime>>
+    <= 0 OR <sublong_<load_enigma•refuge•prepare••<globalkey_enigma•world•id=unbound>•<cid>•until=0>_<realtime>> > 4)
+  poke:
+  - self: true
+    pars: enigma•hud•activity, <add_0_<add_<mul_16_0.3>_3>>
+    delay: 0.05
+  - self: true
+    pars: enigma•refuge•bootstrap, <zdo>, <pid>
+  - self: true
+    pars: enigma•placement•refugePrepared, <zdo>, <pid>
+    delay: 2.2
+  exec: <save_enigma•refuge•prepare••<globalkey_enigma•world•id=unbound>•<cid>•actor_<zdo>> <save_enigma•refuge•prepare••<globalkey_enigma•world•id=unbound>•<cid>•until_<addlong_<realtime>_4>>
+  spawns:
+  - vfx_Place_bed
+  - sfx_haldor_yea
+- prefab: Skull1
+  type: poke, enigma•refuge•request
+  weight: 1e+30
+  filters:
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, idle
+  - int, enigma•refuge•credits, 1;3
+  condition: <int_enigma•refuge•credits=0> >= 1 AND <int_enigma•refuge•credits=0> <= 3 AND 'state•<string_enigma•refuge•transaction>' = 'state•idle' AND (<int_enigma•refuge•ledger>
+    = 1 AND <int_enigma•refuge•schema> = 11 AND (<realtime> < <long_enigma•refuge•cooldownUntil>))
+  bannedObjectsLimit: 1;0
+  bannedObjects:
+  - prefab: Skull1
+    position: <par_3>,<par_4>,<par_5>
+    filters:
+    - int, isAnyWelcomeSkull, 1
+    - int, isWelcomeSkull, 1
+    maxDistance: <enigma•temple288•stationRadius1>
+    maxHeight: 100
+  - prefab: Skull1
+    position: <par_3>,<par_4>,<par_5>
+    filters:
+    - int, isAnyWelcomeSkull, 1
+    - int, isWelcomeSkull, 2;3
+    maxDistance: <enigma•temple288•stationRadius2>
+    maxHeight: 100
+  - prefab: piece_shieldgenerator
+    position: <par_3>,<par_4>,<par_5>
+    maxDistance: 40
+    maxHeight: 40
+    filterLimit: 4
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 1
+    - string, enigma•refuge•state, active
+  poke:
+  - target: <par_1>
+    pars: enigma•refuge•cooldownMessage, <max_1_<sublong_<long_enigma•refuge•cooldownUntil>_<realtime>>>, <int_enigma•refuge•credits>
+- prefab: Skull1
+  type: poke, enigma•refuge•request
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, idle
+  - int, enigma•refuge•credits, 0
+  poke:
+  - target: <par_1>
+    parameter: enigma•refuge•noCreditsMessage
+- prefab: Skull1
+  type: poke, enigma•refuge•request
+  weight: 1e+30
+  filters:
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, idle
+  - int, enigma•refuge•credits, 1;3
+  condition: '"<par7=Clear>" = "Clear" AND (<int_enigma•refuge•credits=0> >= 1 AND <int_enigma•refuge•credits=0> <= 3 AND ''state•<string_enigma•refuge•transaction>'' = ''state•idle''
+    AND (<int_enigma•refuge•ledger> = 1 AND <int_enigma•refuge•schema> = 11 AND (<realtime> >= <long_enigma•refuge•cooldownUntil> AND (<realtime> > <long_enigma•refuge•armUntil> OR <int_enigma•refuge•expansion=0>
+    = 1))))'
+  bannedObjectsLimit: 1;0
+  bannedObjects:
+  - prefab: Skull1
+    position: <par_3>,<par_4>,<par_5>
+    filters:
+    - int, isAnyWelcomeSkull, 1
+    - int, isWelcomeSkull, 1
+    maxDistance: <enigma•temple288•stationRadius1>
+    maxHeight: 100
+  - prefab: Skull1
+    position: <par_3>,<par_4>,<par_5>
+    filters:
+    - int, isAnyWelcomeSkull, 1
+    - int, isWelcomeSkull, 2;3
+    maxDistance: <enigma•temple288•stationRadius2>
+    maxHeight: 100
+  - prefab: piece_shieldgenerator
+    position: <par_3>,<par_4>,<par_5>
+    maxDistance: 40
+    maxHeight: 40
+    filterLimit: 4
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 1
+    - string, enigma•refuge•state, active
+  - prefab: LocationProxy
+    position: <par_3>,<par_4>,<par_5>
+    filters:
+    - enigma•buildSites4256•1
+    maxDistance: 120
+    maxHeight: 1000
+  - prefab: LocationProxy
+    position: <par_3>,<par_4>,<par_5>
+    filters:
+    - enigma•buildSites4256•2
+    maxDistance: 300
+    maxHeight: 1000
+  data: enigmaRefugeLedgerArmStandalone
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•refuge•armMessageDispatch
+    delay: 0.1
+- prefab: Skull1
+  type: poke, enigma•refuge•request
+  weight: 1e+30
+  filters:
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, idle
+  - int, enigma•refuge•credits, 1;3
+  condition: '"<par7=Clear>" = "Clear" AND (<int_enigma•refuge•credits=0> >= 1 AND <int_enigma•refuge•credits=0> <= 3 AND ''state•<string_enigma•refuge•transaction>'' = ''state•idle''
+    AND (<int_enigma•refuge•ledger> = 1 AND <int_enigma•refuge•schema> = 11 AND (<realtime> > <long_enigma•refuge•armUntil> OR <int_enigma•refuge•expansion=0> = 0)))'
+  objects:
+  - prefab: piece_shieldgenerator
+    position: <par_3>,<par_4>,<par_5>
+    maxDistance: 40
+    maxHeight: 40
+    filterLimit: 4
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 1
+    - string, enigma•refuge•state, active
+  bannedObjectsLimit: 1;0
+  bannedObjects:
+  - prefab: Skull1
+    position: <par_3>,<par_4>,<par_5>
+    filters:
+    - int, isAnyWelcomeSkull, 1
+    - int, isWelcomeSkull, 1
+    maxDistance: <enigma•temple288•stationRadius1>
+    maxHeight: 100
+  - prefab: Skull1
+    position: <par_3>,<par_4>,<par_5>
+    filters:
+    - int, isAnyWelcomeSkull, 1
+    - int, isWelcomeSkull, 2;3
+    maxDistance: <enigma•temple288•stationRadius2>
+    maxHeight: 100
+  - prefab: LocationProxy
+    position: <par_3>,<par_4>,<par_5>
+    filters:
+    - enigma•buildSites4256•1
+    maxDistance: 120
+    maxHeight: 1000
+  - prefab: LocationProxy
+    position: <par_3>,<par_4>,<par_5>
+    filters:
+    - enigma•buildSites4256•2
+    maxDistance: 300
+    maxHeight: 1000
+  data: enigmaRefugeLedgerArmExpansion
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•refuge•armMessageDispatch
+    delay: 0.1
+- prefab: Skull1
+  type: poke, enigma•refuge•armMessageDispatch
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•transaction, idle
+  condition: <realtime> <= <long_enigma•refuge•armUntil>
+  poke:
+  - target: <string_enigma•refuge•actor>
+    pars: enigma•refuge•armedMessage, <int_enigma•refuge•credits>
+- prefab: Skull1
+  type: poke, enigma•refuge•request
+  weight: 1e+30
+  filters:
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, idle
+  - int, enigma•refuge•credits, 1;3
+  condition: '"<par7=Clear>" = "Clear" AND (<int_enigma•refuge•credits=0> >= 1 AND <int_enigma•refuge•credits=0> <= 3 AND ''state•<string_enigma•refuge•transaction>'' = ''state•idle''
+    AND <int_enigma•refuge•expansion=0> = 0 AND (<int_enigma•refuge•ledger> = 1 AND <int_enigma•refuge•schema> = 11 AND (<realtime> >= <long_enigma•refuge•cooldownUntil> AND <realtime>
+    <= <long_enigma•refuge•armUntil>)))'
+  bannedObjectsLimit: 1;0
+  bannedObjects:
+  - prefab: Skull1
+    position: <par_3>,<par_4>,<par_5>
+    filters:
+    - int, isAnyWelcomeSkull, 1
+    - int, isWelcomeSkull, 1
+    maxDistance: <enigma•temple288•stationRadius1>
+    maxHeight: 100
+  - prefab: Skull1
+    position: <par_3>,<par_4>,<par_5>
+    filters:
+    - int, isAnyWelcomeSkull, 1
+    - int, isWelcomeSkull, 2;3
+    maxDistance: <enigma•temple288•stationRadius2>
+    maxHeight: 100
+  - prefab: piece_shieldgenerator
+    position: <par_3>,<par_4>,<par_5>
+    maxDistance: 40
+    maxHeight: 40
+    filterLimit: 4
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 1
+    - string, enigma•refuge•state, active
+  - prefab: LocationProxy
+    position: <par_3>,<par_4>,<par_5>
+    filters:
+    - enigma•buildSites4256•1
+    maxDistance: 120
+    maxHeight: 1000
+  - prefab: LocationProxy
+    position: <par_3>,<par_4>,<par_5>
+    filters:
+    - enigma•buildSites4256•2
+    maxDistance: 300
+    maxHeight: 1000
+  data: enigmaRefugeLedgerBeginPlacement
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•placementDispatch, <addlong_<long_enigma•refuge•placementGeneration>_1>
+    delay: 0.1
+  - self: true
+    pars: enigma•refuge•placementPendingTimeout, <par_1>, <addlong_<long_enigma•refuge•placementGeneration>_1>
+    delay: 12
+- prefab: Skull1
+  type: poke, enigma•refuge•request
+  weight: 1e+30
+  filters:
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, idle
+  - int, enigma•refuge•credits, 1;3
+  condition: '"<par7=Clear>" = "Clear" AND (<int_enigma•refuge•credits=0> >= 1 AND <int_enigma•refuge•credits=0> <= 3 AND ''state•<string_enigma•refuge•transaction>'' = ''state•idle''
+    AND (<int_enigma•refuge•ledger> = 1 AND <int_enigma•refuge•schema> = 11 AND <int_enigma•refuge•expansion> = 1 AND (<realtime> <= <long_enigma•refuge•armUntil>)))'
+  objects:
+  - prefab: piece_shieldgenerator
+    position: <par_3>,<par_4>,<par_5>
+    maxDistance: 40
+    maxHeight: 40
+    filterLimit: 4
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 1
+    - string, enigma•refuge•state, active
+  bannedObjectsLimit: 1;0
+  bannedObjects:
+  - prefab: Skull1
+    position: <par_3>,<par_4>,<par_5>
+    filters:
+    - int, isAnyWelcomeSkull, 1
+    - int, isWelcomeSkull, 1
+    maxDistance: <enigma•temple288•stationRadius1>
+    maxHeight: 100
+  - prefab: Skull1
+    position: <par_3>,<par_4>,<par_5>
+    filters:
+    - int, isAnyWelcomeSkull, 1
+    - int, isWelcomeSkull, 2;3
+    maxDistance: <enigma•temple288•stationRadius2>
+    maxHeight: 100
+  - prefab: LocationProxy
+    position: <par_3>,<par_4>,<par_5>
+    filters:
+    - enigma•buildSites4256•1
+    maxDistance: 120
+    maxHeight: 1000
+  - prefab: LocationProxy
+    position: <par_3>,<par_4>,<par_5>
+    filters:
+    - enigma•buildSites4256•2
+    maxDistance: 300
+    maxHeight: 1000
+  data: enigmaRefugeLedgerBeginPlacement
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•placementDispatch, <addlong_<long_enigma•refuge•placementGeneration>_1>
+    delay: 0.1
+  - self: true
+    pars: enigma•refuge•placementPendingTimeout, <par_1>, <addlong_<long_enigma•refuge•placementGeneration>_1>
+    delay: 12
+- prefab: Skull1
+  type: poke, enigma•refuge•request
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, placementPending
+  condition: <realtime> < <long_enigma•refuge•pendingUntil>
+  poke:
+  - target: <par_1>
+    parameter: enigma•refuge•placementBusyMessage
+- prefab: Skull1
+  type: poke, enigma•refuge•request
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, placementPending
+  condition: <realtime> >= <long_enigma•refuge•pendingUntil>
+  data: enigmaRefugeLedgerPlacementExpired
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•placementExpiredDispatch, <long_enigma•refuge•placementGeneration>
+    delay: 0.1
+- prefab: Skull1
+  type: poke, enigma•refuge•request
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, placementCommitted
+  condition: <realtime> < <long_enigma•refuge•pendingUntil>
+  data: enigmaRefugeLedgerActorRefresh
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•placementCommitDispatch, <long_enigma•refuge•placementGeneration>
+    delay: 0.1
+- prefab: Skull1
+  type: poke, enigma•refuge•request
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, placementCommitted
+  condition: <realtime> >= <long_enigma•refuge•pendingUntil>
+  data: enigmaRefugeLedgerBeginPlacementReconcile
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•placementReconcileDispatch, <long_enigma•refuge•placementGeneration>
+    delay: 0.1
+  - self: true
+    pars: enigma•refuge•placementReconcileTimeout, <par_1>, <long_enigma•refuge•placementGeneration>
+    delay: 5
+- prefab: Skull1
+  type: poke, enigma•refuge•request
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, placementReconciling
+  condition: <realtime> < <long_enigma•refuge•pendingUntil>
+  data: enigmaRefugeLedgerActorRefresh
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•placementReconcileDispatch, <long_enigma•refuge•placementGeneration>
+    delay: 0.1
+  - target: <par_1>
+    parameter: enigma•refuge•placementBusyMessage
+- prefab: Skull1
+  type: poke, enigma•refuge•request
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, placementReconciling
+  - int, enigma•refuge•credits, 2
+  condition: <realtime> >= <long_enigma•refuge•pendingUntil>
+  data: enigmaRefugeLedgerRetryPlacementCommand211
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•refuge•placementRetry211
+    delay: 0.01
+  - target: <par_1>
+    pars: enigma•refuge•placementPendingCommand211, <par_1>
+- prefab: Skull1
+  type: poke, enigma•refuge•request
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, placementReconciling
+  - int, enigma•refuge•credits, 1
+  condition: <realtime> >= <long_enigma•refuge•pendingUntil>
+  data: enigmaRefugeLedgerRetryPlacementCommand211
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•refuge•placementRetry211
+    delay: 0.01
+  - target: <par_1>
+    pars: enigma•refuge•placementPendingCommand211, <par_1>
+- prefab: Skull1
+  type: poke, enigma•refuge•request
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, placementReconciling
+  - int, enigma•refuge•credits, 0
+  condition: <realtime> >= <long_enigma•refuge•pendingUntil>
+  data: enigmaRefugeLedgerRetryPlacementCommand211
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•refuge•placementRetry211
+    delay: 0.01
+  - target: <par_1>
+    pars: enigma•refuge•placementPendingCommand211, <par_1>
+- prefab: Skull1
+  type: poke, enigma•refuge•request
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, refundPending
+  condition: <realtime> < <long_enigma•refuge•pendingUntil>
+  poke:
+  - target: <par_1>
+    parameter: enigma•refuge•refundBusyMessage
+- prefab: Skull1
+  type: poke, enigma•refuge•request
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, refundPending
+  condition: <realtime> >= <long_enigma•refuge•pendingUntil>
+  data: enigmaRefugeLedgerActorRefresh
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•refuge•refundTimeout
+    delay: 0.01
+- prefab: Skull1
+  type: poke, enigma•refuge•request
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, refundCommitted
+  data: enigmaRefugeLedgerActorRefresh
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•refuge•refundCommitDispatch
+    delay: 0.1
+- prefab: Skull1
+  type: poke, enigma•refuge•request
+  fallback: true
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, idle
+  - int, enigma•refuge•credits, 1;3
+  poke:
+  - self: true
+    pars: enigma•refuge•blockedSite, <par1>, <par2>, <par3>, <par4>, <par5>, <par7=Clear>
+- prefab: Skull1
+  condition: <int_enigma•refuge•ledger> = 1 AND <int_enigma•refuge•schema> = 11
+  type: poke, enigma•refuge•blockedSite * * * * *
+  filters:
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, idle
+  objectsLimit: 1;0
+  objects:
+  - prefab: Skull1
+    position: <par3>,<par4>,<par5>
+    filters:
+    - int, isAnyWelcomeSkull, 1
+    - int, isWelcomeSkull, 1
+    maxDistance: <enigma•temple288•stationRadius1>
+    maxHeight: 100
+  poke:
+  - target: <par1>
+    pars: enigma•refuge•blockedTempleMessage, <enigma•temple288•stationRadius1>
+- prefab: Skull1
+  condition: <int_enigma•refuge•ledger> = 1 AND <int_enigma•refuge•schema> = 11
+  type: poke, enigma•refuge•blockedSite * * * * *
+  filters:
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, idle
+  objectsLimit: 1;0
+  objects:
+  - prefab: Skull1
+    position: <par3>,<par4>,<par5>
+    filters:
+    - int, isAnyWelcomeSkull, 1
+    - int, isWelcomeSkull, 2;3
+    maxDistance: <enigma•temple288•stationRadius2>
+    maxHeight: 100
+  poke:
+  - target: <par1>
+    pars: enigma•refuge•blockedTempleMessage, <enigma•temple288•stationRadius2>
+  bannedObjectsLimit: 1;0
+  bannedObjects:
+  - prefab: Skull1
+    position: <par3>,<par4>,<par5>
+    filters:
+    - int, isAnyWelcomeSkull, 1
+    - int, isWelcomeSkull, 1
+    maxDistance: <enigma•temple288•stationRadius1>
+    maxHeight: 100
+- prefab: Skull1
+  condition: '"<par6=Clear>" != "Fortress" AND (<int_enigma•refuge•ledger> = 1 AND <int_enigma•refuge•schema> = 11)'
+  type: poke, enigma•refuge•blockedSite * * * * *
+  filters:
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, idle
+  objectsLimit: 1;0
+  objects:
+  - prefab: LocationProxy
+    position: <par3>,<par4>,<par5>
+    maxDistance: 300
+    maxHeight: 1000
+    filters:
+    - enigma•buildSites4256•2
+  bannedObjectsLimit: 1;0
+  bannedObjects:
+  - prefab: Skull1
+    position: <par3>,<par4>,<par5>
+    filters:
+    - int, isAnyWelcomeSkull, 1
+    - int, isWelcomeSkull, 1
+    maxDistance: <enigma•temple288•stationRadius1>
+    maxHeight: 100
+  - prefab: Skull1
+    position: <par3>,<par4>,<par5>
+    filters:
+    - int, isAnyWelcomeSkull, 1
+    - int, isWelcomeSkull, 2;3
+    maxDistance: <enigma•temple288•stationRadius2>
+    maxHeight: 100
+  poke:
+  - target: <par1>
+    parameter: enigma•refuge•blockedFortressMessage
+- prefab: Skull1
+  condition: '"<par6=Clear>" = "Fortress" AND (<int_enigma•refuge•ledger> = 1 AND <int_enigma•refuge•schema> = 11)'
+  type: poke, enigma•refuge•blockedSite * * * * *
+  filters:
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, idle
+  bannedObjectsLimit: 1;0
+  bannedObjects:
+  - prefab: Skull1
+    position: <par3>,<par4>,<par5>
+    filters:
+    - int, isAnyWelcomeSkull, 1
+    - int, isWelcomeSkull, 1
+    maxDistance: <enigma•temple288•stationRadius1>
+    maxHeight: 100
+  - prefab: Skull1
+    position: <par3>,<par4>,<par5>
+    filters:
+    - int, isAnyWelcomeSkull, 1
+    - int, isWelcomeSkull, 2;3
+    maxDistance: <enigma•temple288•stationRadius2>
+    maxHeight: 100
+  poke:
+  - target: <par1>
+    parameter: enigma•refuge•blockedFortressMessage
+- prefab: Skull1
+  type: poke, enigma•refuge•blockedSite * * * * *
+  fallback: true
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, idle
+  poke:
+  - self: true
+    pars: enigma•refuge•explainCamp3605, <par1>, <par2>, <par3>, <par4>, <par5>, <par6=Clear>
+- prefab: Skull1
+  type: poke, enigma•refuge•explainCamp3605 * * * * *
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, idle
+  poke:
+  - target: <par1>
+    parameter: enigma•refuge•blockedCampMessage3605
+  objects:
+  - prefab: LocationProxy
+    position: <par3>,<par4>,<par5>
+    filters:
+    - enigma•buildSites4256•1
+    maxDistance: 120
+    maxHeight: 1000
+  objectsLimit: 1;0
+  condition: '"<par6=Clear>" != "Camp"'
+- prefab: Skull1
+  type: poke, enigma•refuge•explainCamp3605 * * * * *
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, idle
+  poke:
+  - target: <par1>
+    parameter: enigma•refuge•blockedCampMessage3605
+  condition: '"<par6=Clear>" = "Camp"'
+- prefab: Skull1
+  type: poke, enigma•refuge•explainCamp3605 * * * * *
+  fallback: true
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, idle
+  poke:
+  - target: <par1>
+    pars: enigma•refuge•blockedMessage, <int_enigma•refuge•credits>
+
+- prefab: Player
+  type: poke, enigma•refuge•armedMessage
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Repeat <color=yellow>/say refuge</color> within 10 seconds to build here for 1 credit.</color><enigma•commandHud•upper>
+    3: int, 0
+    overwrite: true
+  poke:
+  - self: true
+    pars: enigma•hud•activity, <add_0_<add_<mul_16_0.3>_3>>
+  spawns:
+  - vfx_Place_bed
+  - sfx_haldor_yea
+- prefab: Player
+  type: poke, enigma•refuge•cooldownMessage
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Move within 40 m of a Refuge or wait <divlong_<max_1_<par1>>_60>m <modlong_<max_1_<par1>>_60>s.
+    3: int, 0
+  poke:
+  - self: true
+    pars: enigma•hud•activity, <add_0_<add_<mul_16_0.3>_3>>
+    delay: 0.05
+- prefab: Player
+  type: poke, enigma•refuge•noCreditsMessage
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, All 3 credits are in use; /say myrefuge finds one.
+    3: int, 0
+  poke:
+  - self: true
+    pars: enigma•hud•activity, <add_0_<add_<mul_16_0.3>_3>>
+    delay: 0.05
+- prefab: Player
+  type: poke, enigma•refuge•blockedMessage
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Choose another spot for your Refuge.
+    3: int, 0
+  poke:
+  - self: true
+    pars: enigma•hud•activity, <add_0_<add_<mul_16_0.3>_3>>
+    delay: 0.05
+- prefab: Player
+  type: poke, enigma•refuge•blockedCampMessage3605
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Move at least 120 m from the Goblin camp.
+    3: int, 0
+  poke:
+  - self: true
+    pars: enigma•hud•activity, <add_0_<add_<mul_16_0.3>_3>>
+    delay: 0.05
+
+- prefab: Player
+  type: poke, enigma•refuge•blockedTempleMessage
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Build outside this Start Temple’s <par1=180> m radius.
+    3: int, 0
+  triggerRules: false
+- prefab: Player
+  type: poke, enigma•refuge•blockedFortressMessage
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Move at least 300 m from the Charred Fortress.
+    3: int, 0
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 7.8
+    delay: 0.05
+- prefab: Player
+  type: poke, enigma•refuge•placementBusyMessage
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Your Refuge is still forming.
+    3: int, 0
+  poke:
+  - self: true
+    pars: enigma•hud•activity, <add_0_<add_<mul_16_0.3>_3>>
+    delay: 0.05
+- prefab: Player
+  type: poke, enigma•refuge•refundBusyMessage
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Wait until your Refuge finishes being removed.
+    3: int, 0
+  poke:
+  - self: true
+    pars: enigma•hud•activity, <add_0_<add_<mul_16_0.3>_3>>
+    delay: 0.05
+# ╭─ Once the bank ledger reserves a placement, dispatch one generator birth for that request.
+- prefab: Player
+  types:
+  - poke, enigma•refuge•placementFailedMessage
+  - poke, enigma•refuge•refundFailedMessage
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Try again; your Refuge credit is intact.
+    3: int, 0
+  poke:
+  - self: true
+    pars: enigma•hud•activity, <add_0_<add_<mul_16_0.3>_3>>
+    delay: 0.05
+- prefab: Skull1
+  type: poke, enigma•refuge•placementDispatch
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•transaction, placementPending
+  condition: ((<realtime> < <long_enigma•refuge•pendingUntil>) AND ('<par1>' != '' AND 'generation•<par1>' = 'generation•<long_enigma•refuge•placementGeneration>')) AND (<int_enigma•refuge•birthIssued211> = 0)
+  data: int, enigma•refuge•birthIssued211, 1
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•placementBirthDispatch211, <long_enigma•refuge•placementGeneration>
+    delay: 0.01
+# ├─ Use the saved confirmation point and heading to place the generator once.
+# Match one account ledger and the intact rotation before claiming a birth.
+- prefab: Player
+  type: poke, enigma•refuge•placementAuthorized
+  commands:
+  - setkey enigma•refuge•used
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<pid>'' != '''' AND <owner> != 0 AND (''<pid>'' = ''Server'' OR ''actor•<pchar>''
+    = ''actor•<zdo>'') AND ''pid•<pid>'' = ''pid•<par_2>'' AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND <par3> > 0 AND ''generation•<load_enigma•refuge•birthClaim211•<par_1>=none>''
+    != ''generation•<par3>'' AND ''<par4>'' != '''' AND ''<par5>'' != '''' AND ''<par6>'' != '''' AND ''<par7>'' != '''''
+  exec: <save_enigma•refuge•birthClaim211•<par_1>_<par3>>
+  poke:
+  - self: true
+    pars: enigma•refuge•placementRecovery, <par_1>, <par_2>, <par3>, <par4>, <par5>, <par6>
+    delay: 1
+  - self: true
+    pars: enigma•refuge•placementRecovery, <par_1>, <par_2>, <par3>, <par4>, <par5>, <par6>
+    delay: 3
+  spawn:
+  - prefab: piece_shieldgenerator
+    data: enigma•refuge•generator
+    triggerRules: true
+  - prefab: Skull1
+    data: enigma•refuge•placementMarker339
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    position: <enigmaRefugeBankX>,<enigmaRefugeBankZ>,<enigmaRefugeBankY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, enigma•refuge•ledger, 1
+    - int, enigma•refuge•schema, 11
+    - string, enigma•refuge•kind, account
+    - string, enigma•refuge•owner, <par_2>
+    - long, enigma•refuge•placementGeneration, <par3>
+    - string, enigma•refuge•transaction, placementPending
+    - string, enigma•refuge•actor, <zdo>
+    - int, enigma•refuge•birthIssued211, 2
+    - string, enigma•refuge•authorizationLedger211, <par_1>
+    - int, enigma•refuge•placementAnchor339, 1
+    - float, enigma•refuge•requestX, <par4>
+    - float, enigma•refuge•requestZ, <par5>
+    - float, enigma•refuge•requestY, <par6>
+    - enigmaRefugePlacementRotationMatch08
+    - long, enigma•refuge•pendingUntil, <addlong_<realtime>_1>;9223372036854775807
+  bannedObjectsLimit: 2
+  bannedObjects:
+  - prefab: Skull1
+    position: <enigmaRefugeBankX>,<enigmaRefugeBankZ>,<enigmaRefugeBankY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, enigma•refuge•ledger, 1
+    - int, enigma•refuge•schema, 11
+    - string, enigma•refuge•kind, account
+    - string, enigma•refuge•owner, <par_2>
+  log: Refuge placement receiver accepted ledger=<par1> generation=<par3> actor=<zdo>
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Building your Refuge.</color><enigma•commandHud•upper>
+    3: int, 0
+- prefab: Player
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugENIGMA365 S03000042 poke, enigma•refuge•placementAuthorized entered receiver=<zdo>♡─╯
+  type: poke, enigma•refuge•placementAuthorized
+  condition: >-
+    ((('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND ('<pid>' != '') AND (<owner> != 0) AND (('<pid>'
+    = 'Server' OR 'actor•<pchar>' = 'actor•<zdo>'))) AND ('pid•<pid>' = 'pid•<par_2>') AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead>
+    = 0)) AND (<par3> > 0) AND ('generation•<load_enigma•refuge•birthClaim211•<par_1>=none>' != 'generation•<par3>')
+  fallback: true
+  log: Refuge placement receiver did not admit ledger=<par1> generation=<par3> actor=<zdo>
+- prefab: Player
+  type: poke, enigma•refuge•placementRecovery
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<pid>'' != '''' AND <owner> != 0 AND (''<pid>'' = ''Server'' OR ''actor•<pchar>''
+    = ''actor•<zdo>'') AND ''pid•<pid>'' = ''pid•<par_2>'' AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND ''<par3>'' != '''' AND ''<par4>''
+    != '''' AND ''<par5>'' != '''' AND ''<par6>'' != '''''
+  poke:
+  - prefab: piece_shieldgenerator
+    maxDistance: 10
+    maxHeight: 10
+    limit: 1
+    filterLimit: 6
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 0
+    - string, enigma•refuge•owner, <par_2>
+    - string, enigma•refuge•ledgerZdo, <par_1>
+    - long, enigma•refuge•placementGeneration, <par3>
+    parameter: enigma•refuge•placementReceiptRetry
+    position: <par4>,<par5>,<par6>
+- prefab: piece_shieldgenerator
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugENIGMA365 S03000044 create entered receiver=<zdo>♡─╯
+  type: create
+  filterLimit: 3
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCommitted, 0
+  poke:
+  - target: <string_enigma•refuge•ledgerZdo>
+    pars: >-
+      enigma•refuge•placementReceipt, <zdo>, <string_enigma•refuge•owner>, <string_enigma•refuge•actor>, <x>, <z>, <y>, <long_enigma•refuge•placementGeneration>
+    delay: 0.1
+  - target: <string_enigma•refuge•ledgerZdo>
+    pars: >-
+      enigma•refuge•placementReceipt, <zdo>, <string_enigma•refuge•owner>, <string_enigma•refuge•actor>, <x>, <z>, <y>, <long_enigma•refuge•placementGeneration>
+    delay: 2
+  - self: true
+    pars: enigma•refuge•placementGeneratorTimeout, <long_enigma•refuge•placementGeneration>
+    delay: 12
+  log: >-
+    Refuge generator birth observed generator=<zdo> ledger=<string_enigma•refuge•ledgerZdo> generation=<long_enigma•refuge•placementGeneration>
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•placementReceiptRetry
+  filterLimit: 3
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCommitted, 0
+  poke:
+  - target: <string_enigma•refuge•ledgerZdo>
+    pars: enigma•refuge•placementReceipt, <zdo>, <string_enigma•refuge•owner>, <string_enigma•refuge•actor>, <x>, <z>, <y>, <long_enigma•refuge•placementGeneration>
+# ├─ Match the new generator to its ledger and placement generation before committing the credit.
+- prefab: Skull1
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugENIGMA365 S03000046 poke, enigma•refuge•placementReceipt entered receiver=<zdo>♡─╯
+  condition: >-
+    ('<par7>' != '' AND 'generation•<par7>' = 'generation•<long_enigma•refuge•placementGeneration>' AND <realtime> < <long_enigma•refuge•pendingUntil>)
+    AND ('<par1>' != '') AND (<int_enigma•refuge•credits> = 3) AND (<int_enigma•refuge•expansion> = 0) AND (<int_enigma•refuge•slot1Active>
+    = 0) AND ('generation•<load_enigma•refuge•birthClaim211•<zdo>=none>' = 'generation•<par7>') AND (<abs_<sub_<par4>_<float_enigma•refuge•requestX>>>
+    <= 0.1) AND (<abs_<sub_<par5>_<float_enigma•refuge•requestZ>>> <= 0.1) AND (<abs_<sub_<par6>_<float_enigma•refuge•requestY>>>
+    <= 0.1)
+  type: poke, enigma•refuge•placementReceipt
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•actor, <par_3>
+  - string, enigma•refuge•transaction, placementPending
+  - string, enigma•refuge•kind, account
+  - int, enigma•refuge•birthIssued211, 2
+  data: enigmaRefugeLedgerPlacementToTwo
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•placementCommitDispatch, <long_enigma•refuge•placementGeneration>
+    delay: 0.1
+  - self: true
+    pars: enigma•refuge•placementCommitDispatch, <long_enigma•refuge•placementGeneration>
+    delay: 1
+  - self: true
+    pars: enigma•refuge•placementCommitDispatch, <long_enigma•refuge•placementGeneration>
+    delay: 3
+  - self: true
+    pars: enigma•refuge•placementCommitTimeout, <string_enigma•refuge•actor>, <long_enigma•refuge•placementGeneration>
+    delay: 12
+  objectsLimit: 1;1
+  objects:
+  - prefab: piece_shieldgenerator
+    position: <float_enigma•refuge•requestX>,<float_enigma•refuge•requestZ>,<float_enigma•refuge•requestY>
+    maxDistance: 0.15
+    maxHeight: 0.1
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 0
+    - string, enigma•refuge•owner, <par2>
+    - string, enigma•refuge•ledgerZdo, <zdo>
+    - string, enigma•refuge•actor, <par3>
+    - long, enigma•refuge•placementGeneration, <par7>
+    - int, enigma•refuge•placementCancelled211, 0
+  log: Refuge generator receipt accepted ledger=<zdo> generation=<par7> generator=<par1> creditsBefore=<int_enigma•refuge•credits>
+- prefab: Skull1
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugENIGMA365 S03000047 poke, enigma•refuge•placementReceipt entered receiver=<zdo>♡─╯
+  condition: >-
+    ('<par7>' != '' AND 'generation•<par7>' = 'generation•<long_enigma•refuge•placementGeneration>' AND <realtime> < <long_enigma•refuge•pendingUntil>)
+    AND ('<par1>' != '') AND (<int_enigma•refuge•credits> = 2) AND (<int_enigma•refuge•expansion> = 0) AND (<int_enigma•refuge•slot2Active>
+    = 0) AND ('generation•<load_enigma•refuge•birthClaim211•<zdo>=none>' = 'generation•<par7>') AND (<abs_<sub_<par4>_<float_enigma•refuge•requestX>>>
+    <= 0.1) AND (<abs_<sub_<par5>_<float_enigma•refuge•requestZ>>> <= 0.1) AND (<abs_<sub_<par6>_<float_enigma•refuge•requestY>>>
+    <= 0.1)
+  type: poke, enigma•refuge•placementReceipt
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•actor, <par_3>
+  - string, enigma•refuge•transaction, placementPending
+  - string, enigma•refuge•kind, account
+  - int, enigma•refuge•birthIssued211, 2
+  data: enigmaRefugeLedgerPlacementToOne
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•placementCommitDispatch, <long_enigma•refuge•placementGeneration>
+    delay: 0.1
+  - self: true
+    pars: enigma•refuge•placementCommitDispatch, <long_enigma•refuge•placementGeneration>
+    delay: 1
+  - self: true
+    pars: enigma•refuge•placementCommitDispatch, <long_enigma•refuge•placementGeneration>
+    delay: 3
+  - self: true
+    pars: enigma•refuge•placementCommitTimeout, <string_enigma•refuge•actor>, <long_enigma•refuge•placementGeneration>
+    delay: 12
+  objectsLimit: 1;1
+  objects:
+  - prefab: piece_shieldgenerator
+    position: <float_enigma•refuge•requestX>,<float_enigma•refuge•requestZ>,<float_enigma•refuge•requestY>
+    maxDistance: 0.15
+    maxHeight: 0.1
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 0
+    - string, enigma•refuge•owner, <par2>
+    - string, enigma•refuge•ledgerZdo, <zdo>
+    - string, enigma•refuge•actor, <par3>
+    - long, enigma•refuge•placementGeneration, <par7>
+    - int, enigma•refuge•placementCancelled211, 0
+  log: Refuge generator receipt accepted ledger=<zdo> generation=<par7> generator=<par1> creditsBefore=<int_enigma•refuge•credits>
+- prefab: Skull1
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugENIGMA365 S03000048 poke, enigma•refuge•placementReceipt entered receiver=<zdo>♡─╯
+  condition: >-
+    ('<par7>' != '' AND 'generation•<par7>' = 'generation•<long_enigma•refuge•placementGeneration>' AND <realtime> < <long_enigma•refuge•pendingUntil>)
+    AND ('<par1>' != '') AND (<int_enigma•refuge•credits> = 1) AND (<int_enigma•refuge•expansion> = 0) AND (<int_enigma•refuge•slot3Active>
+    = 0) AND ('generation•<load_enigma•refuge•birthClaim211•<zdo>=none>' = 'generation•<par7>') AND (<abs_<sub_<par4>_<float_enigma•refuge•requestX>>>
+    <= 0.1) AND (<abs_<sub_<par5>_<float_enigma•refuge•requestZ>>> <= 0.1) AND (<abs_<sub_<par6>_<float_enigma•refuge•requestY>>>
+    <= 0.1)
+  type: poke, enigma•refuge•placementReceipt
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•actor, <par_3>
+  - string, enigma•refuge•transaction, placementPending
+  - string, enigma•refuge•kind, account
+  - int, enigma•refuge•birthIssued211, 2
+  data: enigmaRefugeLedgerPlacementToZero
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•placementCommitDispatch, <long_enigma•refuge•placementGeneration>
+    delay: 0.1
+  - self: true
+    pars: enigma•refuge•placementCommitDispatch, <long_enigma•refuge•placementGeneration>
+    delay: 1
+  - self: true
+    pars: enigma•refuge•placementCommitDispatch, <long_enigma•refuge•placementGeneration>
+    delay: 3
+  - self: true
+    pars: enigma•refuge•placementCommitTimeout, <string_enigma•refuge•actor>, <long_enigma•refuge•placementGeneration>
+    delay: 12
+  objectsLimit: 1;1
+  objects:
+  - prefab: piece_shieldgenerator
+    position: <float_enigma•refuge•requestX>,<float_enigma•refuge•requestZ>,<float_enigma•refuge•requestY>
+    maxDistance: 0.15
+    maxHeight: 0.1
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 0
+    - string, enigma•refuge•owner, <par2>
+    - string, enigma•refuge•ledgerZdo, <zdo>
+    - string, enigma•refuge•actor, <par3>
+    - long, enigma•refuge•placementGeneration, <par7>
+    - int, enigma•refuge•placementCancelled211, 0
+  log: Refuge generator receipt accepted ledger=<zdo> generation=<par7> generator=<par1> creditsBefore=<int_enigma•refuge•credits>
+- prefab: Skull1
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugENIGMA365 S03000049 poke, enigma•refuge•placementReceipt entered receiver=<zdo>♡─╯
+  condition: >-
+    ('<par7>' != '' AND 'generation•<par7>' = 'generation•<long_enigma•refuge•placementGeneration>' AND <realtime> < <long_enigma•refuge•pendingUntil>)
+    AND ('<par1>' != '') AND (<int_enigma•refuge•credits> = 3) AND (<int_enigma•refuge•expansion> = 1) AND (<int_enigma•refuge•slot1Active>
+    = 0) AND ('generation•<load_enigma•refuge•birthClaim211•<zdo>=none>' = 'generation•<par7>') AND (<abs_<sub_<par4>_<float_enigma•refuge•requestX>>>
+    <= 0.1) AND (<abs_<sub_<par5>_<float_enigma•refuge•requestZ>>> <= 0.1) AND (<abs_<sub_<par6>_<float_enigma•refuge•requestY>>>
+    <= 0.1)
+  type: poke, enigma•refuge•placementReceipt
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•actor, <par_3>
+  - string, enigma•refuge•transaction, placementPending
+  - string, enigma•refuge•kind, account
+  - int, enigma•refuge•birthIssued211, 2
+  data: enigmaRefugeLedgerExpansionToTwo
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•placementCommitDispatch, <long_enigma•refuge•placementGeneration>
+    delay: 0.1
+  - self: true
+    pars: enigma•refuge•placementCommitDispatch, <long_enigma•refuge•placementGeneration>
+    delay: 1
+  - self: true
+    pars: enigma•refuge•placementCommitDispatch, <long_enigma•refuge•placementGeneration>
+    delay: 3
+  - self: true
+    pars: enigma•refuge•placementCommitTimeout, <string_enigma•refuge•actor>, <long_enigma•refuge•placementGeneration>
+    delay: 12
+  objectsLimit: 1;1
+  objects:
+  - prefab: piece_shieldgenerator
+    position: <float_enigma•refuge•requestX>,<float_enigma•refuge•requestZ>,<float_enigma•refuge•requestY>
+    maxDistance: 0.15
+    maxHeight: 0.1
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 0
+    - string, enigma•refuge•owner, <par2>
+    - string, enigma•refuge•ledgerZdo, <zdo>
+    - string, enigma•refuge•actor, <par3>
+    - long, enigma•refuge•placementGeneration, <par7>
+    - int, enigma•refuge•placementCancelled211, 0
+  log: Refuge generator receipt accepted ledger=<zdo> generation=<par7> generator=<par1> creditsBefore=<int_enigma•refuge•credits>
+- prefab: Skull1
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugENIGMA365 S03000050 poke, enigma•refuge•placementReceipt entered receiver=<zdo>♡─╯
+  condition: >-
+    ('<par7>' != '' AND 'generation•<par7>' = 'generation•<long_enigma•refuge•placementGeneration>' AND <realtime> < <long_enigma•refuge•pendingUntil>)
+    AND ('<par1>' != '') AND (<int_enigma•refuge•credits> = 2) AND (<int_enigma•refuge•expansion> = 1) AND (<int_enigma•refuge•slot2Active>
+    = 0) AND ('generation•<load_enigma•refuge•birthClaim211•<zdo>=none>' = 'generation•<par7>') AND (<abs_<sub_<par4>_<float_enigma•refuge•requestX>>>
+    <= 0.1) AND (<abs_<sub_<par5>_<float_enigma•refuge•requestZ>>> <= 0.1) AND (<abs_<sub_<par6>_<float_enigma•refuge•requestY>>>
+    <= 0.1)
+  type: poke, enigma•refuge•placementReceipt
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•actor, <par_3>
+  - string, enigma•refuge•transaction, placementPending
+  - string, enigma•refuge•kind, account
+  - int, enigma•refuge•birthIssued211, 2
+  data: enigmaRefugeLedgerExpansionToOne
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•placementCommitDispatch, <long_enigma•refuge•placementGeneration>
+    delay: 0.1
+  - self: true
+    pars: enigma•refuge•placementCommitDispatch, <long_enigma•refuge•placementGeneration>
+    delay: 1
+  - self: true
+    pars: enigma•refuge•placementCommitDispatch, <long_enigma•refuge•placementGeneration>
+    delay: 3
+  - self: true
+    pars: enigma•refuge•placementCommitTimeout, <string_enigma•refuge•actor>, <long_enigma•refuge•placementGeneration>
+    delay: 12
+  objectsLimit: 1;1
+  objects:
+  - prefab: piece_shieldgenerator
+    position: <float_enigma•refuge•requestX>,<float_enigma•refuge•requestZ>,<float_enigma•refuge•requestY>
+    maxDistance: 0.15
+    maxHeight: 0.1
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 0
+    - string, enigma•refuge•owner, <par2>
+    - string, enigma•refuge•ledgerZdo, <zdo>
+    - string, enigma•refuge•actor, <par3>
+    - long, enigma•refuge•placementGeneration, <par7>
+    - int, enigma•refuge•placementCancelled211, 0
+  log: Refuge generator receipt accepted ledger=<zdo> generation=<par7> generator=<par1> creditsBefore=<int_enigma•refuge•credits>
+- prefab: Skull1
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugENIGMA365 S03000051 poke, enigma•refuge•placementReceipt entered receiver=<zdo>♡─╯
+  condition: >-
+    ('<par7>' != '' AND 'generation•<par7>' = 'generation•<long_enigma•refuge•placementGeneration>' AND <realtime> < <long_enigma•refuge•pendingUntil>)
+    AND ('<par1>' != '') AND (<int_enigma•refuge•credits> = 1) AND (<int_enigma•refuge•expansion> = 1) AND (<int_enigma•refuge•slot3Active>
+    = 0) AND ('generation•<load_enigma•refuge•birthClaim211•<zdo>=none>' = 'generation•<par7>') AND (<abs_<sub_<par4>_<float_enigma•refuge•requestX>>>
+    <= 0.1) AND (<abs_<sub_<par5>_<float_enigma•refuge•requestZ>>> <= 0.1) AND (<abs_<sub_<par6>_<float_enigma•refuge•requestY>>>
+    <= 0.1)
+  type: poke, enigma•refuge•placementReceipt
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•actor, <par_3>
+  - string, enigma•refuge•transaction, placementPending
+  - string, enigma•refuge•kind, account
+  - int, enigma•refuge•birthIssued211, 2
+  data: enigmaRefugeLedgerExpansionToZero
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•placementCommitDispatch, <long_enigma•refuge•placementGeneration>
+    delay: 0.1
+  - self: true
+    pars: enigma•refuge•placementCommitDispatch, <long_enigma•refuge•placementGeneration>
+    delay: 1
+  - self: true
+    pars: enigma•refuge•placementCommitDispatch, <long_enigma•refuge•placementGeneration>
+    delay: 3
+  - self: true
+    pars: enigma•refuge•placementCommitTimeout, <string_enigma•refuge•actor>, <long_enigma•refuge•placementGeneration>
+    delay: 12
+  objectsLimit: 1;1
+  objects:
+  - prefab: piece_shieldgenerator
+    position: <float_enigma•refuge•requestX>,<float_enigma•refuge•requestZ>,<float_enigma•refuge•requestY>
+    maxDistance: 0.15
+    maxHeight: 0.1
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 0
+    - string, enigma•refuge•owner, <par2>
+    - string, enigma•refuge•ledgerZdo, <zdo>
+    - string, enigma•refuge•actor, <par3>
+    - long, enigma•refuge•placementGeneration, <par7>
+    - int, enigma•refuge•placementCancelled211, 0
+  log: Refuge generator receipt accepted ledger=<zdo> generation=<par7> generator=<par1> creditsBefore=<int_enigma•refuge•credits>
+- prefab: Skull1
+  type: poke, enigma•refuge•placementCommitDispatch
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•transaction, placementCommitted
+  condition: (<realtime> < <long_enigma•refuge•pendingUntil>) AND ('<par1>' != '' AND 'generation•<par1>' = 'generation•<long_enigma•refuge•placementGeneration>')
+  poke:
+  - target: <string_enigma•refuge•placementGenerator>
+    pars: enigma•refuge•placementCommitted, <zdo>, <string_enigma•refuge•owner>, <long_enigma•refuge•placementGeneration>
+- prefab: piece_shieldgenerator
+  condition: <int_enigma•refuge•placementCommitted=0> = 0 AND (('<par3>' != '' AND 'generation•<par3>' = 'generation•<long_enigma•refuge•placementGeneration>') AND
+    (<int_enigma•refuge•placementCancelled211> = 0))
+  type: poke, enigma•refuge•placementCommitted
+  filterLimit: 4
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•ledgerZdo, <par_1>
+  data: enigma•refuge•generatorPlacementCommitted
+  injectData: true
+  # One visual on the first accepted generator commit, before decoration.
+  spawn:
+  - prefab: fx_frozenking_tendrils_summoning
+    data: enigma•refuge•placementVisual5708
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•refuge•placementFinalize, <long_enigma•refuge•placementGeneration>
+    delay: 0.1
+  - self: true
+    pars: enigma•refuge•sweep
+    delay: 0.001
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    position: <enigmaRefugeBankX>,<enigmaRefugeBankZ>,<enigmaRefugeBankY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, enigma•refuge•ledger, 1
+    - int, enigma•refuge•schema, 11
+    - string, enigma•refuge•owner, <par_2>
+    - long, enigma•refuge•placementGeneration, <par3>
+    - string, enigma•refuge•placementGenerator, <zdo>
+    - string, enigma•refuge•transaction, placementCommitted
+  - prefab: Skull1
+    position: <enigmaRefugeBankX>,<enigmaRefugeBankZ>,<enigmaRefugeBankY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, enigma•refuge•ledger, 1
+    - int, enigma•refuge•schema, 11
+    - string, enigma•refuge•owner, <par_2>
+    - long, enigma•refuge•placementGeneration, <par3>
+    - string, enigma•refuge•placementGenerator, <zdo>
+    - string, enigma•refuge•transaction, placementReconciling
+
+- prefab: piece_shieldgenerator
+  condition: <int_enigma•refuge•placementCommitted=0> = 1 AND (('<par3>' != '' AND 'generation•<par3>' = 'generation•<long_enigma•refuge•placementGeneration>') AND
+    (<int_enigma•refuge•placementCancelled211> = 0))
+  type: poke, enigma•refuge•placementCommitted
+  filterLimit: 4
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•ledgerZdo, <par_1>
+  poke:
+  - self: true
+    pars: enigma•refuge•placementFinalize, <long_enigma•refuge•placementGeneration>
+    delay: 0.1
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    position: <enigmaRefugeBankX>,<enigmaRefugeBankZ>,<enigmaRefugeBankY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, enigma•refuge•ledger, 1
+    - int, enigma•refuge•schema, 11
+    - string, enigma•refuge•owner, <par_2>
+    - long, enigma•refuge•placementGeneration, <par3>
+    - string, enigma•refuge•placementGenerator, <zdo>
+    - string, enigma•refuge•transaction, placementCommitted
+  - prefab: Skull1
+    position: <enigmaRefugeBankX>,<enigmaRefugeBankZ>,<enigmaRefugeBankY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, enigma•refuge•ledger, 1
+    - int, enigma•refuge•schema, 11
+    - string, enigma•refuge•owner, <par_2>
+    - long, enigma•refuge•placementGeneration, <par3>
+    - string, enigma•refuge•placementGenerator, <zdo>
+    - string, enigma•refuge•transaction, placementReconciling
+
+# ├─ Add decorations once after the generator has accepted the ledger’s commit.
+- prefab: piece_shieldgenerator
+  condition: '''<par1>'' != '''' AND ''generation•<par1>'' = ''generation•<long_enigma•refuge•placementGeneration>'' AND <int_enigma•refuge•placementCancelled211> = 0'
+  type: poke, enigma•refuge•placementFinalize
+  filterLimit: 4
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCommitted, 1
+  - int, enigma•refuge•decorationsCreated, 0
+  data: enigma•refuge•generatorFinalized
+  injectData: true
+  spawn:
+  - prefab: piece_banner11
+    data: enigma•refuge•decoration
+    pos: 0,0,6
+    rot: 90,0,0
+    triggerRules: false
+  - prefab: ashwood_beam_1m
+    data: enigma•refuge•decoration
+    pos: 0,0,6
+    rot: 90,0,0
+    triggerRules: false
+  - prefab: piece_banner11
+    data: enigma•refuge•decoration
+    pos: 0,0,6
+    triggerRules: false
+  - prefab: ashwood_beam_1m
+    data: enigma•refuge•decoration
+    pos: 0,0,6
+    triggerRules: false
+  - prefab: piece_groundtorch_mist
+    data: enigma•refuge•decoration
+    pos: 0,0,5.7
+    triggerRules: false
+  poke:
+  - target: <string_enigma•refuge•ledgerZdo>
+    pars: enigma•refuge•placementAccepted, <zdo>, <string_enigma•refuge•owner>, <long_enigma•refuge•placementGeneration>
+    delay: 0.1
+  - self: true
+    parameter: enigma•refuge•placementAckRetry
+    delay: 1
+  - self: true
+    parameter: enigma•refuge•placementAckRetry
+    delay: 3
+- prefab: piece_shieldgenerator
+  condition: '''<par1>'' != '''' AND ''generation•<par1>'' = ''generation•<long_enigma•refuge•placementGeneration>'' AND <int_enigma•refuge•placementCancelled211> = 0'
+  type: poke, enigma•refuge•placementFinalize
+  filterLimit: 4
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCommitted, 1
+  - int, enigma•refuge•decorationsCreated, 1
+  poke:
+  - target: <string_enigma•refuge•ledgerZdo>
+    pars: enigma•refuge•placementAccepted, <zdo>, <string_enigma•refuge•owner>, <long_enigma•refuge•placementGeneration>
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•placementAckRetry
+  filterLimit: 4
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCommitted, 1
+  - int, enigma•refuge•decorationsCreated, 1
+  poke:
+  - target: <string_enigma•refuge•ledgerZdo>
+    pars: enigma•refuge•placementAccepted, <zdo>, <string_enigma•refuge•owner>, <long_enigma•refuge•placementGeneration>
+# ╰─ A matching acknowledgement closes the placement and lets the bank report the balance.
+- prefab: Skull1
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugENIGMA365 S03000058 poke, enigma•refuge•placementAccepted entered receiver=<zdo>♡─╯
+  condition: '''<par3>'' != '''' AND ''generation•<par3>'' = ''generation•<long_enigma•refuge•placementGeneration>'''
+  type: poke, enigma•refuge•placementAccepted
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, placementCommitted
+  - string, enigma•refuge•placementGenerator, <par_1>
+  - int, enigma•refuge•credits, 2
+  data: enigmaRefugeLedgerPlacementAcceptedSlot1211
+  injectData: true
+  poke:
+  - target: <string_enigma•refuge•actor>
+    parameter: enigma•refuge•placementSuccessTwo
+  log: Refuge placement acknowledged ledger=<zdo> generation=<par3> generator=<par1> credits=<int_enigma•refuge•credits>
+- prefab: Skull1
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugENIGMA365 S03000059 poke, enigma•refuge•placementAccepted entered receiver=<zdo>♡─╯
+  condition: '''<par3>'' != '''' AND ''generation•<par3>'' = ''generation•<long_enigma•refuge•placementGeneration>'''
+  type: poke, enigma•refuge•placementAccepted
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, placementCommitted
+  - string, enigma•refuge•placementGenerator, <par_1>
+  - int, enigma•refuge•credits, 1
+  data: enigmaRefugeLedgerPlacementAcceptedSlot2211
+  injectData: true
+  poke:
+  - target: <string_enigma•refuge•actor>
+    parameter: enigma•refuge•placementSuccessOne
+  log: Refuge placement acknowledged ledger=<zdo> generation=<par3> generator=<par1> credits=<int_enigma•refuge•credits>
+- prefab: Skull1
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugENIGMA365 S03000060 poke, enigma•refuge•placementAccepted entered receiver=<zdo>♡─╯
+  condition: '''<par3>'' != '''' AND ''generation•<par3>'' = ''generation•<long_enigma•refuge•placementGeneration>'''
+  type: poke, enigma•refuge•placementAccepted
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, placementCommitted
+  - string, enigma•refuge•placementGenerator, <par_1>
+  - int, enigma•refuge•credits, 0
+  data: enigmaRefugeLedgerPlacementAcceptedSlot3211
+  injectData: true
+  poke:
+  - target: <string_enigma•refuge•actor>
+    parameter: enigma•refuge•placementSuccessZero
+  log: Refuge placement acknowledged ledger=<zdo> generation=<par3> generator=<par1> credits=<int_enigma•refuge•credits>
+- prefab: Skull1
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugENIGMA365 S03000061 poke, enigma•refuge•placementAccepted entered receiver=<zdo>♡─╯
+  condition: '''<par3>'' != '''' AND ''generation•<par3>'' = ''generation•<long_enigma•refuge•placementGeneration>'''
+  type: poke, enigma•refuge•placementAccepted
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, placementReconciling
+  - string, enigma•refuge•placementGenerator, <par_1>
+  - int, enigma•refuge•credits, 2
+  data: enigmaRefugeLedgerPlacementAcceptedSlot1211
+  injectData: true
+  poke:
+  - target: <string_enigma•refuge•actor>
+    parameter: enigma•refuge•placementSuccessTwo
+  log: Refuge placement acknowledged ledger=<zdo> generation=<par3> generator=<par1> credits=<int_enigma•refuge•credits>
+- prefab: Skull1
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugENIGMA365 S03000062 poke, enigma•refuge•placementAccepted entered receiver=<zdo>♡─╯
+  condition: '''<par3>'' != '''' AND ''generation•<par3>'' = ''generation•<long_enigma•refuge•placementGeneration>'''
+  type: poke, enigma•refuge•placementAccepted
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, placementReconciling
+  - string, enigma•refuge•placementGenerator, <par_1>
+  - int, enigma•refuge•credits, 1
+  data: enigmaRefugeLedgerPlacementAcceptedSlot2211
+  injectData: true
+  poke:
+  - target: <string_enigma•refuge•actor>
+    parameter: enigma•refuge•placementSuccessOne
+  log: Refuge placement acknowledged ledger=<zdo> generation=<par3> generator=<par1> credits=<int_enigma•refuge•credits>
+- prefab: Skull1
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugENIGMA365 S03000063 poke, enigma•refuge•placementAccepted entered receiver=<zdo>♡─╯
+  condition: '''<par3>'' != '''' AND ''generation•<par3>'' = ''generation•<long_enigma•refuge•placementGeneration>'''
+  type: poke, enigma•refuge•placementAccepted
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, placementReconciling
+  - string, enigma•refuge•placementGenerator, <par_1>
+  - int, enigma•refuge•credits, 0
+  data: enigmaRefugeLedgerPlacementAcceptedSlot3211
+  injectData: true
+  poke:
+  - target: <string_enigma•refuge•actor>
+    parameter: enigma•refuge•placementSuccessZero
+  log: Refuge placement acknowledged ledger=<zdo> generation=<par3> generator=<par1> credits=<int_enigma•refuge•credits>
+- prefab: Player
+  type: poke, enigma•refuge•placementSuccessTwo
+  commands:
+  - s            <enigmaText.BuildersRefuge.ClaimedARefugeInThe>
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Refuge built with 2 credits left.</color><enigma•commandHud•upper>
+    3: int, 0
+  poke:
+  - self: true
+    pars: enigma•hud•activity, <add_0_<add_<mul_16_0.3>_3>>
+    delay: 0.05
+- prefab: Player
+  type: poke, enigma•refuge•placementSuccessOne
+  commands:
+  - s            <enigmaText.BuildersRefuge.ClaimedARefugeInThe>
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Refuge built with 1 credit left.</color><enigma•commandHud•upper>
+    3: int, 0
+  poke:
+  - self: true
+    pars: enigma•hud•activity, <add_0_<add_<mul_16_0.3>_3>>
+    delay: 0.05
+- prefab: Player
+  type: poke, enigma•refuge•placementSuccessZero
+  commands:
+  - s            <enigmaText.BuildersRefuge.ClaimedARefugeInThe>
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Refuge built with no credits left.</color><enigma•commandHud•upper>
+    3: int, 0
+  poke:
+  - self: true
+    pars: enigma•hud•activity, <add_0_<add_<mul_16_0.3>_3>>
+    delay: 0.05
+- prefab: Skull1
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugENIGMA365 S03000067 poke, enigma•refuge•placementPendingTimeout entered receiver=<zdo>♡─╯
+  type: poke, enigma•refuge•placementPendingTimeout
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•transaction, placementPending
+  condition: >-
+    (<realtime> >= <long_enigma•refuge•pendingUntil>) AND ('<par2>' != '' AND 'generation•<par2>' = 'generation•<long_enigma•refuge•placementGeneration>')
+  data: enigmaRefugeLedgerPlacementExpired
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•placementExpiredDispatch, <long_enigma•refuge•placementGeneration>
+    delay: 0.1
+  log: >-
+    Refuge pending placement expired ledger=<zdo> generation=<par2> dispatchStage=<int_enigma•refuge•birthIssued211> claim=<load_enigma•refuge•birthClaim211•<zdo>=none>
+- prefab: Skull1
+  condition: '''<par1>'' != '''' AND ''generation•<par1>'' = ''generation•<long_enigma•refuge•placementGeneration>'''
+  type: poke, enigma•refuge•placementExpiredDispatch
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•transaction, idle
+  poke:
+  - prefab: piece_shieldgenerator
+    position: <float_enigma•refuge•requestX>,<float_enigma•refuge•requestZ>,<float_enigma•refuge•requestY>
+    maxDistance: 10
+    maxHeight: 10
+    limit: 2
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 0
+    - string, enigma•refuge•ledgerZdo, <zdo>
+    - long, enigma•refuge•placementGeneration, <par1>
+    pars: enigma•refuge•placementAbort, <par1>
+  - target: <string_enigma•refuge•actor>
+    parameter: enigma•refuge•placementFailedMessage
+- prefab: Skull1
+  type: poke, enigma•refuge•placementCommitTimeout
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•transaction, placementCommitted
+  condition: (<realtime> >= <long_enigma•refuge•pendingUntil>) AND ('<par2>' != '' AND 'generation•<par2>' = 'generation•<long_enigma•refuge•placementGeneration>')
+  data: enigmaRefugeLedgerBeginPlacementReconcile
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•placementReconcileDispatch, <long_enigma•refuge•placementGeneration>
+    delay: 0.1
+  - self: true
+    pars: enigma•refuge•placementReconcileTimeout, <par_1>, <long_enigma•refuge•placementGeneration>
+    delay: 5
+# If a commit acknowledgement is late, ask the exact generator what it saved before reversing credit.
+- prefab: Skull1
+  type: poke, enigma•refuge•placementReconcileDispatch
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•transaction, placementReconciling
+  condition: (<realtime> < <long_enigma•refuge•pendingUntil>) AND ('<par1>' != '' AND 'generation•<par1>' = 'generation•<long_enigma•refuge•placementGeneration>')
+  poke:
+  - self: true
+    pars: enigma•refuge•placementKnown1958, <long_enigma•refuge•placementGeneration>
+    delay: 0.01
+  - self: true
+    pars: enigma•refuge•placementQuery211, <long_enigma•refuge•placementGeneration>
+    delay: 1.5
+- prefab: piece_shieldgenerator
+  condition: (('<par3>' != '' AND 'generation•<par3>' = 'generation•<long_enigma•refuge•placementGeneration>') AND (<long_enigma•refuge•placementGeneration> > 0 OR 'id•<string_enigma•refuge•ledgerZdo>' = 'id•<par_1>')) AND (<int_enigma•refuge•placementCancelled211> = 0)
+  type: poke, enigma•refuge•placementStatus
+  filterLimit: 4
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCommitted, 0
+  - string, enigma•refuge•owner, <par_2>
+  poke:
+  - target: <par_1>
+    pars: enigma•refuge•placementNotCommitted, <zdo>, <string_enigma•refuge•owner>, <long_enigma•refuge•placementGeneration>
+- prefab: piece_shieldgenerator
+  condition: ('<par3>' != '' AND 'generation•<par3>' = 'generation•<long_enigma•refuge•placementGeneration>') AND (<long_enigma•refuge•placementGeneration> > 0 OR 'id•<string_enigma•refuge•ledgerZdo>' = 'id•<par_1>')
+  type: poke, enigma•refuge•placementStatus
+  filterLimit: 5
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCommitted, 1
+  - int, enigma•refuge•decorationsCreated, 0
+  - string, enigma•refuge•owner, <par_2>
+  data: string, enigma•refuge•ledgerZdo, <par_1>
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•placementFinalize, <long_enigma•refuge•placementGeneration>
+    delay: 0.01
+- prefab: piece_shieldgenerator
+  condition: ('<par3>' != '' AND 'generation•<par3>' = 'generation•<long_enigma•refuge•placementGeneration>') AND (<long_enigma•refuge•placementGeneration> > 0 OR 'id•<string_enigma•refuge•ledgerZdo>' = 'id•<par_1>')
+  type: poke, enigma•refuge•placementStatus
+  filterLimit: 5
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCommitted, 1
+  - int, enigma•refuge•decorationsCreated, 1
+  - string, enigma•refuge•owner, <par_2>
+  poke:
+  - target: <par_1>
+    pars: enigma•refuge•placementRecovered, <zdo>, <string_enigma•refuge•owner>, <long_enigma•refuge•placementGeneration>
+- prefab: Skull1
+  condition: '''<par3>'' != '''' AND ''generation•<par3>'' = ''generation•<long_enigma•refuge•placementGeneration>'''
+  type: poke, enigma•refuge•placementRecovered
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, placementReconciling
+  - string, enigma•refuge•placementGenerator, <par_1>
+  - int, enigma•refuge•credits, 2
+  data: enigmaRefugeLedgerPlacementAcceptedSlot1211
+  injectData: true
+  poke:
+  - target: <string_enigma•refuge•actor>
+    parameter: enigma•refuge•placementSuccessTwo
+- prefab: Skull1
+  condition: '''<par3>'' != '''' AND ''generation•<par3>'' = ''generation•<long_enigma•refuge•placementGeneration>'''
+  type: poke, enigma•refuge•placementRecovered
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, placementReconciling
+  - string, enigma•refuge•placementGenerator, <par_1>
+  - int, enigma•refuge•credits, 1
+  data: enigmaRefugeLedgerPlacementAcceptedSlot2211
+  injectData: true
+  poke:
+  - target: <string_enigma•refuge•actor>
+    parameter: enigma•refuge•placementSuccessOne
+- prefab: Skull1
+  condition: '''<par3>'' != '''' AND ''generation•<par3>'' = ''generation•<long_enigma•refuge•placementGeneration>'''
+  type: poke, enigma•refuge•placementRecovered
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, placementReconciling
+  - string, enigma•refuge•placementGenerator, <par_1>
+  - int, enigma•refuge•credits, 0
+  data: enigmaRefugeLedgerPlacementAcceptedSlot3211
+  injectData: true
+  poke:
+  - target: <string_enigma•refuge•actor>
+    parameter: enigma•refuge•placementSuccessZero
+- prefab: Skull1
+  condition: '''<par3>'' != '''' AND ''generation•<par3>'' = ''generation•<long_enigma•refuge•placementGeneration>'''
+  type: poke, enigma•refuge•placementNotCommitted
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, placementReconciling
+  - string, enigma•refuge•placementGenerator, <par_1>
+  - int, enigma•refuge•credits, 1;2
+  poke:
+  - target: <par_1>
+    pars: enigma•refuge•placementCancel211, <zdo>, <string_enigma•refuge•owner>, <long_enigma•refuge•placementGeneration>
+    delay: 0.01
+- prefab: Skull1
+  condition: '''<par3>'' != '''' AND ''generation•<par3>'' = ''generation•<long_enigma•refuge•placementGeneration>'''
+  type: poke, enigma•refuge•placementNotCommitted
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, placementReconciling
+  - string, enigma•refuge•placementGenerator, <par_1>
+  - int, enigma•refuge•credits, 0
+  poke:
+  - target: <par_1>
+    pars: enigma•refuge•placementCancel211, <zdo>, <string_enigma•refuge•owner>, <long_enigma•refuge•placementGeneration>
+    delay: 0.01
+- prefab: Skull1
+  type: poke, enigma•refuge•placementReconcileTimeout
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•transaction, placementReconciling
+  - int, enigma•refuge•credits, 1;2
+  condition: (<realtime> >= <long_enigma•refuge•pendingUntil>) AND ('<par2>' != '' AND 'generation•<par2>' = 'generation•<long_enigma•refuge•placementGeneration>')
+  data: enigmaRefugeLedgerRetryPlacement211
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•refuge•placementRetry211
+    delay: 0.01
+  - target: <string_enigma•refuge•actor>
+    parameter: enigma•refuge•placementUncertainNotice211
+- prefab: Skull1
+  type: poke, enigma•refuge•placementReconcileTimeout
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•transaction, placementReconciling
+  - int, enigma•refuge•credits, 0
+  condition: (<realtime> >= <long_enigma•refuge•pendingUntil>) AND ('<par2>' != '' AND 'generation•<par2>' = 'generation•<long_enigma•refuge•placementGeneration>')
+  data: enigmaRefugeLedgerRetryPlacement211
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•refuge•placementRetry211
+    delay: 0.01
+  - target: <string_enigma•refuge•actor>
+    parameter: enigma•refuge•placementUncertainNotice211
+- prefab: Skull1
+  type: poke, enigma•refuge•placementRollbackDispatch
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•transaction, idle
+  poke:
+  - target: <string_enigma•refuge•placementGenerator>
+    pars: enigma•refuge•placementAbort, <long_enigma•refuge•placementGeneration>
+  - target: <string_enigma•refuge•actor>
+    parameter: enigma•refuge•placementFailedMessage
+- prefab: piece_shieldgenerator
+  types:
+  - poke, enigma•refuge•placementGeneratorTimeout
+  - poke, enigma•refuge•placementAbort
+  filterLimit: 3
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCommitted, 0
+  spawn:
+  - prefab: fx_ShieldCharge_3
+    triggerRules: false
+  bannedFilters:
+  - int, tamed, 1
+  poke:
+  - self: true
+    pars: enigma•refuge•guardedRemoval81, <par1>
+    delay: 0.2
+  condition: <int_enigma•refuge•placementCancelled211> = 0 AND '<par1>' != '' AND 'generation•<par1>' = 'generation•<long_enigma•refuge•placementGeneration>'
+- prefab: piece_shieldgenerator
+  type: state, damage
+  weight: 1e+30
+  filterLimit: 4
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCommitted, 1
+  - string, enigma•refuge•state, active
+  bannedFilter: int, enigma•refuge•toggleBusy, 1
+  data: enigmaRefugeToggleStart252
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•toggleCommit, <addlong_<long_enigma•refuge•toggleGeneration>_1>
+    delay: 0.08
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•toggleCommit
+  condition: <int_enigma•refuge•toggleBusy> = 1 AND 'generation•<par1>' = 'generation•<long_enigma•refuge•toggleGeneration>'
+  weight: 1e+30
+  filterLimit: 5
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCommitted, 1
+  - string, enigma•refuge•state, active
+  - float, fuel, 0;1e30
+  bannedFilter: float, fuel, 0
+  data: enigmaRefugeToggleOff
+  injectData: true
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•toggleCommit
+  condition: <int_enigma•refuge•toggleBusy> = 1 AND 'generation•<par1>' = 'generation•<long_enigma•refuge•toggleGeneration>'
+  weight: 1e+30
+  filterLimit: 5
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCommitted, 1
+  - string, enigma•refuge•state, active
+  - float, fuel, 0
+  data: enigmaRefugeToggleOn
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•sweep
+    delay: 0.001
+- prefab: Player
+  condition: ('<trim_<par>>' = 'red')
+  type: say, red
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Skull1
+    filter: int, isAnyWelcomeSkull, 1
+    maxDistance: 14
+    maxHeight: 5
+  objects:
+  - prefab: piece_shieldgenerator
+    maxDistance: 5
+    maxHeight: 5
+    filterLimit: 4
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 1
+    - string, enigma•refuge•state, active
+  poke:
+  - prefab: piece_shieldgenerator
+    limit: 1
+    maxDistance: 5
+    maxHeight: 5
+    filterLimit: 4
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 1
+    - string, enigma•refuge•state, active
+    parameter: enigma•refuge•setRed
+- prefab: Player
+  condition: ('<trim_<par>>' = 'white')
+  type: say, white
+  poke:
+  - prefab: piece_shieldgenerator
+    limit: 1
+    maxDistance: 5
+    maxHeight: 5
+    filterLimit: 4
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 1
+    - string, enigma•refuge•state, active
+    parameter: enigma•refuge•setWhite
+- prefab: Player
+  condition: ('<trim_<par>>' = 'blue')
+  type: say, blue
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Skull1
+    filter: int, isAnyWelcomeSkull, 1
+    maxDistance: 14
+    maxHeight: 5
+  objects:
+  - prefab: piece_shieldgenerator
+    maxDistance: 5
+    maxHeight: 5
+    filterLimit: 4
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 1
+    - string, enigma•refuge•state, active
+  poke:
+  - prefab: piece_shieldgenerator
+    limit: 1
+    maxDistance: 5
+    maxHeight: 5
+    filterLimit: 4
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 1
+    - string, enigma•refuge•state, active
+    parameter: enigma•refuge•setBlue
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•setRed
+  filterLimit: 4
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCommitted, 1
+  - string, enigma•refuge•state, active
+  data: float, fuel, 2
+  injectData: true
+  poke:
+  - self: <lt_<abs_<float_fuel=0>>_0.001>
+    pars: enigma•refuge•sweep
+    delay: 0.001
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•setWhite
+  filterLimit: 4
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCommitted, 1
+  - string, enigma•refuge•state, active
+  data: float, fuel, 5
+  injectData: true
+  poke:
+  - self: <lt_<abs_<float_fuel=0>>_0.001>
+    pars: enigma•refuge•sweep
+    delay: 0.001
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•setBlue
+  filterLimit: 4
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCommitted, 1
+  - string, enigma•refuge•state, active
+  data: float, fuel, 10
+  injectData: true
+  poke:
+  - self: <lt_<abs_<float_fuel=0>>_0.001>
+    pars: enigma•refuge•sweep
+    delay: 0.001
+- prefab: MonsterAI
+  type: poke, enigma•refuge•removeHostile
+  condition: <int_enigma•bosstest33•owned> != 1 AND <int_tfAFK•fixture> != 1 AND <int_bf132•owned> != 1 AND (<int_CoinTrader> != 1 OR (<int_playerTradedOnce> != 1 AND <int_enigma•coinDeal•paid> != 1 AND <long_enigma•coinDeal•leaseUntil> <= <realtime>))
+  excludePrefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageSupport,DvergerMageIce,DvergerAshlands,DvergerTest,Deathsquito
+  bannedFilters:
+  - int, tamed, 1
+  - int, enigma•refuge•removalPending, 1
+  data: enigma•refuge•removalLease5157
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•refuge•removeHostileFinalize
+    delay: 0.1
+- prefab: MonsterAI
+  type: poke, enigma•refuge•removeHostile
+  excludePrefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageSupport,DvergerMageIce,DvergerAshlands,DvergerTest,Deathsquito
+  condition: <int_enigma•refuge•removalPending=0> = 1 AND <realtime> >= <long_enigma•refuge•removalDue=0> AND <int_tamed=0> != 1 AND (<int_enigma•bosstest33•owned> != 1 AND <int_tfAFK•fixture> != 1 AND <int_bf132•owned> != 1 AND (<int_CoinTrader> != 1 OR (<int_playerTradedOnce> != 1 AND <int_enigma•coinDeal•paid> != 1 AND <long_enigma•coinDeal•leaseUntil> <= <realtime>)))
+  poke:
+  - self: true
+    parameter: enigma•refuge•removeHostileFinalize
+- name: enigma•refuge•removalLease5157
+  ints:
+  - enigma•refuge•removalPending, 1
+  longs:
+  - enigma•refuge•removalDue, <addlong_<realtime>_2>
+- prefab: MonsterAI
+  type: poke, enigma•refuge•removeHostileVisual
+  excludePrefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageSupport,DvergerMageIce,DvergerAshlands,DvergerTest
+  bannedFilter: int, tamed, 1
+  filter: int, enigma•refuge•removalPending, 1
+  spawn:
+  - prefab: fx_ShieldCharge_3
+    rot: <randi_1_180>,<randi_1_180>,<randi_1_180>
+    triggerRules: false
+- prefab: MonsterAI
+  type: poke, enigma•refuge•removeHostileFinalize
+  excludePrefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageSupport,DvergerMageIce,DvergerAshlands,DvergerTest
+  bannedFilter: int, tamed, 1
+  filter: int, enigma•refuge•removalPending, 1
+  poke:
+  - self: true
+    parameter: enigma•refuge•removeHostileVisual
+  remove: true
+  triggerRules: false
+  condition: <int_enigma•bosstest33•owned> != 1 AND <int_tfAFK•fixture> != 1 AND <int_bf132•owned> != 1 AND (<int_CoinTrader> != 1 OR (<int_playerTradedOnce> != 1 AND <int_enigma•coinDeal•paid> != 1 AND <long_enigma•coinDeal•leaseUntil> <= <realtime>))
+# Flying threats do not need to win a weighted action or wait for a delayed removal.
+- globalKeys: enigma•refuge•used
+  objects:
+  - prefab: piece_shieldgenerator
+    filterLimit: 5
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 1
+    - string, enigma•refuge•state, active
+    - float, fuel, 0;10
+    bannedFilter: float, fuel, 0
+    maxDistance: 36
+    maxHeight: 36
+  condition: (((<int_enigma•bosstest33•owned> != 1) AND (<int_tfAFK•fixture> != 1)) AND (<int_bf132•owned> != 1)) AND (<int_tamed> != 1) AND (<int_CoinTrader> != 1 OR (<int_playerTradedOnce> != 1 AND <int_enigma•coinDeal•paid> != 1 AND <long_enigma•coinDeal•leaseUntil> <= <realtime>))
+  prefab: Deathsquito
+  types:
+  - create
+  - state, action *
+  - state, step
+  - poke, enigma•refuge•removeHostile
+  - change, alert 1 0
+  separate: true
+  remove: true
+  triggerRules: false
+  spawn:
+  - prefab: fx_ShieldCharge_3
+    rot: <randi_1_180>,<randi_1_180>,<randi_1_180>
+    triggerRules: false
+- prefab: MonsterAI
+  globalKeys: enigma•refuge•used
+  condition: (((<int_enigma•bosstest33•owned> != 1) AND (<int_tfAFK•fixture> != 1)) AND (<int_bf132•owned> != 1)) AND (<int_tamed> != 1) AND (<int_CoinTrader> != 1 OR (<int_playerTradedOnce> != 1 AND <int_enigma•coinDeal•paid> != 1 AND <long_enigma•coinDeal•leaseUntil> <= <realtime>))
+  type: state, action *
+  excludePrefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageSupport,DvergerMageIce,DvergerAshlands,DvergerTest,Deathsquito
+  objects:
+  - prefab: piece_shieldgenerator
+    filterLimit: 5
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 1
+    - string, enigma•refuge•state, active
+    - float, fuel, 0;10
+    bannedFilter: float, fuel, 0
+    maxDistance: 36
+    maxHeight: 36
+  poke:
+  - self: true
+    parameter: enigma•refuge•removeHostile
+- prefab: MonsterAI
+  globalKeys: enigma•refuge•used
+  condition: (((<int_enigma•bosstest33•owned> != 1) AND (<int_tfAFK•fixture> != 1)) AND (<int_bf132•owned> != 1)) AND (<int_tamed> != 1 AND <int_enigma•refuge•removalPending> != 1) AND (<int_CoinTrader> != 1 OR (<int_playerTradedOnce> != 1 AND <int_enigma•coinDeal•paid> != 1 AND <long_enigma•coinDeal•leaseUntil> <= <realtime>))
+  type: state, step
+  excludePrefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageSupport,DvergerMageIce,DvergerAshlands,DvergerTest,Deathsquito
+  objects:
+  - prefab: piece_shieldgenerator
+    filterLimit: 5
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 1
+    - string, enigma•refuge•state, active
+    - float, fuel, 0;10
+    bannedFilter: float, fuel, 0
+    maxDistance: 36
+    maxHeight: 36
+  poke:
+  - self: true
+    parameter: enigma•refuge•removeHostile
+# Shared occupied-cell discovery; native monster response and site sweep cadence remain unchanged.
+- prefab: Player
+  type: state, step
+  globalKeys: enigma•refuge•used
+  poke:
+  - prefab: piece_shieldgenerator
+    filterLimit: 5
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 1
+    - string, enigma•refuge•state, active
+    - float, fuel, 0;10
+    bannedFilter: float, fuel, 0
+    maxDistance: 82
+    maxHeight: 68
+    parameter: enigma•refuge•sweep
+    position: <add_<mul_<floor_<div_<x>_64>>_64>_32>,<add_<mul_<floor_<div_<z>_64>>_64>_32>,<add_<mul_<floor_<div_<y>_64>>_64>_32>
+  condition: "'<load_refCell28•<globalkey_enigma•world•id=unbound>•<modlong_<addlong_<modlong_<add_<mul_<floor_<div_<x>_64>>_31>_<add_<mul_<floor_<div_<z>_64>>_17>_<floor_<div_<y>_64>>>>_256>_256>_256>•cell>' != 'cell•<floor_<div_<x>_64>>•<floor_<div_<z>_64>>•<floor_<div_<y>_64>>•due•<addlong_<realtime>_1>'"
+  exec: <save_refCell28•<globalkey_enigma•world•id=unbound>•<modlong_<addlong_<modlong_<add_<mul_<floor_<div_<x>_64>>_31>_<add_<mul_<floor_<div_<z>_64>>_17>_<floor_<div_<y>_64>>>>_256>_256>_256>•cell_cell•<floor_<div_<x>_64>>•<floor_<div_<z>_64>>•<floor_<div_<y>_64>>•due•<addlong_<realtime>_1>>
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•sweep
+  filterLimit: 5
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCommitted, 1
+  - string, enigma•refuge•state, active
+  - float, fuel, 0;10
+  bannedFilter: float, fuel, 0
+  poke:
+  - prefab: MonsterAI
+    limit: 100
+    maxDistance: 36
+    maxHeight: 36
+    parameter: enigma•refuge•removeHostile
+    bannedFilters:
+    - enigma•refuge•sweepSkip5012•tame
+    - enigma•refuge•sweepSkip5012•bossFixture
+    - enigma•refuge•sweepSkip5012•privateFixture
+    - enigma•refuge•sweepSkip5012•buildFixture
+  condition: <realtime> >= <long_ewp_enigma•refuge•nextSweep=<long_enigma•refuge•nextSweep=0>>
+  data: long, ewp_enigma•refuge•nextSweep, <addlong_<realtime>_1>
+  injectData: true
+- prefab: piece_shieldgenerator
+  type: destroy
+  filterLimit: 3
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCommitted, 1
+  spawn:
+  - prefab: FireFlies
+    data: enigma•refuge•destroyRefundHelper
+    triggerRules: true
+  poke:
+  - prefab: Piece
+    filters:
+    - int, enigma•refuge•decoration, 1
+    - string, enigma•refuge•parent, <string_enigma•refuge•decorationSite=<zdo>>
+    - string, enigma•refuge•owner, <string_enigma•refuge•owner>
+    - long, enigma•refuge•placementGeneration, <long_enigma•refuge•placementGeneration>
+    maxDistance: 35
+    maxHeight: 35
+    pars: enigma•refuge•destroyedCleanup, <string_enigma•refuge•decorationSite=<zdo>>, <string_enigma•refuge•owner>, <long_enigma•refuge•placementGeneration>
+- prefab: FireFlies
+  type: create
+  filter: int, enigma•refuge•destroyRefundHelper, 1
+  poke:
+  - self: true
+    parameter: enigma•refuge•destroyRefundRetry
+  - self: true
+    parameter: enigma•refuge•destroyRefundRetry
+    delay: 10
+    repeat: 6
+    repeatInterval: 10
+  condition: <int_tfAFK•fixture> != 1
+- prefab: FireFlies
+  type: poke, enigma•refuge•destroyRefundRetry
+  filter: int, enigma•refuge•destroyRefundHelper, 1
+  poke:
+  - target: <string_enigma•refuge•ledgerZdo>
+    pars: enigma•refuge•destroyRefund, <string_enigma•refuge•destroyedGenerator>, <string_enigma•refuge•owner>, <zdo>, <long_enigma•refuge•placementGeneration>, <x>, <z>, <y>, coords
+  - prefab: Skull1
+    position: <enigmaRefugeBankX>,<enigmaRefugeBankZ>,<enigmaRefugeBankY>
+    maxDistance: 4
+    maxHeight: 4
+    limit: 1
+    filters:
+    - int, enigma•refuge•ledger, 1
+    - int, enigma•refuge•schema, 11
+    - string, enigma•refuge•owner, <string_enigma•refuge•owner>
+    pars: enigma•refuge•destroyRefund, <string_enigma•refuge•destroyedGenerator>, <string_enigma•refuge•owner>, <zdo>, <long_enigma•refuge•placementGeneration>, <x>, <z>, <y>, coords
+- prefab: FireFlies
+  type: poke, enigma•refuge•destroyRefundComplete
+  filter: int, enigma•refuge•destroyRefundHelper, 1
+  bannedFilters:
+  - int, tamed, 1
+  poke:
+  - self: true
+    parameter: enigma•refuge•guardedRemoval104
+    delay: 0.1
+- prefab: Piece
+  type: poke, enigma•refuge•destroyedCleanup
+  filters:
+  - int, enigma•refuge•decoration, 1
+  - string, enigma•refuge•parent, <par1>
+  - string, enigma•refuge•owner, <par2>
+  - long, enigma•refuge•placementGeneration, <par3>
+  condition: '''<par1>'' != '''' AND ''<par2>'' != '''' AND <par3> > 0'
+  remove: true
+  triggerRules: false
+  bannedFilters:
+  - int, tamed, 1
+- prefab: Skull1
+  type: poke, enigma•refuge•destroyRefund
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•lastDestroyedGenerator, <par_1>
+  poke:
+  - target: <par_3>
+    parameter: enigma•refuge•destroyRefundComplete
+- prefab: Skull1
+  type: poke, enigma•refuge•destroyRefund
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•refundGenerator, <par_1>
+  - string, enigma•refuge•refundOutcome, credited
+  poke:
+  - target: <par_3>
+    parameter: enigma•refuge•destroyRefundComplete
+- prefab: Skull1
+  type: poke, enigma•refuge•destroyRefund
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, idle
+  - int, enigma•refuge•slot1Active, 1
+  condition: >-
+    ('id•<string_enigma•refuge•refundGenerator>' != 'id•<par_1>' OR '<string_enigma•refuge•refundOutcome>' = 'cancelled') AND ((('tag•<par8=legacy>' = 'tag•coords') AND (<int_enigma•refuge•slot1Active> = 1 AND <distance_<float_enigma•refuge•slot1X>,<float_enigma•refuge•slot1Z>,0_<par5>,<par6>,0> <= 0.08 AND <abs_<sub_<float_enigma•refuge•slot1Y>_<par7>>> <= 0.08) AND NOT ((<int_enigma•refuge•slot2Active> = 1 AND <distance_<float_enigma•refuge•slot2X>,<float_enigma•refuge•slot2Z>,0_<par5>,<par6>,0> <= 0.08 AND <abs_<sub_<float_enigma•refuge•slot2Y>_<par7>>> <= 0.08) OR (<int_enigma•refuge•slot3Active> = 1 AND <distance_<float_enigma•refuge•slot3X>,<float_enigma•refuge•slot3Z>,0_<par5>,<par6>,0> <= 0.08 AND <abs_<sub_<float_enigma•refuge•slot3Y>_<par7>>> <= 0.08))) OR (('tag•<par8=legacy>' = 'tag•legacy') AND 'id•<string_enigma•refuge•slot1Zdo>' = 'id•<par_1>'))
+  bannedFilters:
+  - string, enigma•refuge•lastDestroyedGenerator, <par_1>
+  data: enigmaRefugeLedgerRemoveSlotOne
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•destroyRefundCredit, <par_1>, <par_2>, <par_3>
+    delay: 0.1
+- prefab: Skull1
+  type: poke, enigma•refuge•destroyRefund
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, idle
+  - int, enigma•refuge•slot2Active, 1
+  condition: >-
+    ('id•<string_enigma•refuge•refundGenerator>' != 'id•<par_1>' OR '<string_enigma•refuge•refundOutcome>' = 'cancelled') AND ((('tag•<par8=legacy>' = 'tag•coords') AND (<int_enigma•refuge•slot2Active> = 1 AND <distance_<float_enigma•refuge•slot2X>,<float_enigma•refuge•slot2Z>,0_<par5>,<par6>,0> <= 0.08 AND <abs_<sub_<float_enigma•refuge•slot2Y>_<par7>>> <= 0.08) AND NOT ((<int_enigma•refuge•slot1Active> = 1 AND <distance_<float_enigma•refuge•slot1X>,<float_enigma•refuge•slot1Z>,0_<par5>,<par6>,0> <= 0.08 AND <abs_<sub_<float_enigma•refuge•slot1Y>_<par7>>> <= 0.08) OR (<int_enigma•refuge•slot3Active> = 1 AND <distance_<float_enigma•refuge•slot3X>,<float_enigma•refuge•slot3Z>,0_<par5>,<par6>,0> <= 0.08 AND <abs_<sub_<float_enigma•refuge•slot3Y>_<par7>>> <= 0.08))) OR (('tag•<par8=legacy>' = 'tag•legacy') AND 'id•<string_enigma•refuge•slot2Zdo>' = 'id•<par_1>'))
+  bannedFilters:
+  - string, enigma•refuge•lastDestroyedGenerator, <par_1>
+  data: enigmaRefugeLedgerRemoveSlotTwo
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•destroyRefundCredit, <par_1>, <par_2>, <par_3>
+    delay: 0.1
+- prefab: Skull1
+  type: poke, enigma•refuge•destroyRefund
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, idle
+  - int, enigma•refuge•slot3Active, 1
+  condition: >-
+    ('id•<string_enigma•refuge•refundGenerator>' != 'id•<par_1>' OR '<string_enigma•refuge•refundOutcome>' = 'cancelled') AND ((('tag•<par8=legacy>' = 'tag•coords') AND (<int_enigma•refuge•slot3Active> = 1 AND <distance_<float_enigma•refuge•slot3X>,<float_enigma•refuge•slot3Z>,0_<par5>,<par6>,0> <= 0.08 AND <abs_<sub_<float_enigma•refuge•slot3Y>_<par7>>> <= 0.08) AND NOT ((<int_enigma•refuge•slot1Active> = 1 AND <distance_<float_enigma•refuge•slot1X>,<float_enigma•refuge•slot1Z>,0_<par5>,<par6>,0> <= 0.08 AND <abs_<sub_<float_enigma•refuge•slot1Y>_<par7>>> <= 0.08) OR (<int_enigma•refuge•slot2Active> = 1 AND <distance_<float_enigma•refuge•slot2X>,<float_enigma•refuge•slot2Z>,0_<par5>,<par6>,0> <= 0.08 AND <abs_<sub_<float_enigma•refuge•slot2Y>_<par7>>> <= 0.08))) OR (('tag•<par8=legacy>' = 'tag•legacy') AND 'id•<string_enigma•refuge•slot3Zdo>' = 'id•<par_1>'))
+  bannedFilters:
+  - string, enigma•refuge•lastDestroyedGenerator, <par_1>
+  data: enigmaRefugeLedgerRemoveSlotThree
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•destroyRefundCredit, <par_1>, <par_2>, <par_3>
+    delay: 0.1
+- prefab: Skull1
+  type: poke, enigma•refuge•destroyRefund
+  fallback: true
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, idle
+  condition: >-
+    'id•<string_enigma•refuge•refundGenerator>' != 'id•<par_1>' OR '<string_enigma•refuge•refundOutcome>' = 'cancelled'
+  bannedFilters:
+  - string, enigma•refuge•lastDestroyedGenerator, <par_1>
+  poke:
+  - self: true
+    pars: enigma•refuge•destroyRefundCredit, <par_1>, <par_2>, <par_3>
+- prefab: Skull1
+  type: poke, enigma•refuge•destroyRefundCredit
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, idle
+  - int, enigma•refuge•credits, 0
+  condition: >-
+    'id•<string_enigma•refuge•refundGenerator>' != 'id•<par_1>' OR '<string_enigma•refuge•refundOutcome>' = 'cancelled'
+  bannedFilters:
+  - string, enigma•refuge•lastDestroyedGenerator, <par_1>
+  data: enigma•refuge•destroyRefundToOne
+  injectData: true
+  poke:
+  - target: <par_3>
+    parameter: enigma•refuge•destroyRefundComplete
+- prefab: Skull1
+  type: poke, enigma•refuge•destroyRefundCredit
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, idle
+  - int, enigma•refuge•credits, 1
+  condition: >-
+    'id•<string_enigma•refuge•refundGenerator>' != 'id•<par_1>' OR '<string_enigma•refuge•refundOutcome>' = 'cancelled'
+  bannedFilters:
+  - string, enigma•refuge•lastDestroyedGenerator, <par_1>
+  data: enigma•refuge•destroyRefundToTwo
+  injectData: true
+  poke:
+  - target: <par_3>
+    parameter: enigma•refuge•destroyRefundComplete
+- prefab: Skull1
+  type: poke, enigma•refuge•destroyRefundCredit
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, idle
+  - int, enigma•refuge•credits, 2
+  condition: >-
+    'id•<string_enigma•refuge•refundGenerator>' != 'id•<par_1>' OR '<string_enigma•refuge•refundOutcome>' = 'cancelled'
+  bannedFilters:
+  - string, enigma•refuge•lastDestroyedGenerator, <par_1>
+  data: enigma•refuge•destroyRefundToThree
+  injectData: true
+  poke:
+  - target: <par_3>
+    parameter: enigma•refuge•destroyRefundComplete
+- prefab: Skull1
+  type: poke, enigma•refuge•destroyRefundCredit
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, idle
+  - int, enigma•refuge•credits, 3
+  condition: >-
+    'id•<string_enigma•refuge•refundGenerator>' != 'id•<par_1>' OR '<string_enigma•refuge•refundOutcome>' = 'cancelled'
+  bannedFilters:
+  - string, enigma•refuge•lastDestroyedGenerator, <par_1>
+  data: enigma•refuge•destroyRefundCapped
+  injectData: true
+  poke:
+  - target: <par_3>
+    parameter: enigma•refuge•destroyRefundComplete
+- prefab: Player
+  weight: 1
+  objects:
+  - prefab: piece_shieldgenerator
+    maxDistance: 35
+    maxHeight: 35
+    filterLimit: 4
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - string, enigma•refuge•owner, <pid>
+    - string, enigma•refuge•state, active
+  poke:
+  - prefab: piece_shieldgenerator
+    limit: 1
+    maxDistance: 35
+    maxHeight: 35
+    filterLimit: 4
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - string, enigma•refuge•owner, <pid>
+    - string, enigma•refuge•state, active
+    pars: enigma•refuge•toggleRemoval, <zdo>, <pid>
+  types:
+  - say, remove refuge
+  - say, refuge remove
+  - say, refugeremove
+  - say, removerefuge
+  condition: "('<trim_<par>>' = 'remove refuge' OR '<trim_<par>>' = 'refuge remove' OR '<trim_<par>>' = 'refugeremove' OR '<trim_<par>>' = 'removerefuge')"
+  cancel: true
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•toggleRemoval
+  filterLimit: 4
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•state, active
+  data: enigma•refuge•pendingRemoval
+  injectData: true
+  poke:
+  - target: <par_1>
+    parameter: enigma•refuge•removalArmedMessage
+  - self: true
+    parameter: enigma•refuge•expireRemoval
+    delay: 10.05
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•rearmRemoval
+  filterLimit: 4
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•state, pending
+  condition: <realtime> >= <long_enigma•refuge•removalConfirmUntil=0>
+  data: enigma•refuge•pendingRemoval
+  injectData: true
+  poke:
+  - target: <par_1>
+    parameter: enigma•refuge•removalArmedMessage
+  - self: true
+    parameter: enigma•refuge•expireRemoval
+    delay: 10.05
+- prefab: Player
+  type: poke, enigma•refuge•removalArmedMessage
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Repeat <color=yellow>/say remove refuge</color> within 10 seconds to recover 1 credit.</color><enigma•commandHud•upper>
+    3: int, 0
+  poke:
+  - self: true
+    pars: enigma•hud•activity, <add_0_<add_<mul_16_0.3>_3>>
+    delay: 0.05
+- prefab: Player
+  weight: 1e+30
+  objects:
+  - prefab: piece_shieldgenerator
+    maxDistance: 35
+    maxHeight: 35
+    filterLimit: 4
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - string, enigma•refuge•owner, <pid>
+    - string, enigma•refuge•state, pending
+  poke:
+  - prefab: piece_shieldgenerator
+    limit: 1
+    maxDistance: 35
+    maxHeight: 35
+    filterLimit: 4
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - string, enigma•refuge•owner, <pid>
+    - string, enigma•refuge•state, pending
+    pars: enigma•refuge•requestRefund, <zdo>, <pid>
+  types:
+  - say, remove refuge
+  - say, refuge remove
+  - say, refugeremove
+  - say, removerefuge
+  condition: "('<trim_<par>>' = 'remove refuge' OR '<trim_<par>>' = 'refuge remove' OR '<trim_<par>>' = 'refugeremove' OR '<trim_<par>>' = 'removerefuge')"
+  cancel: true
+- prefab: Player
+  weight: 1e+30
+  objects:
+  - prefab: piece_shieldgenerator
+    maxDistance: 35
+    maxHeight: 35
+    filterLimit: 5
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•removalCommitted, 1
+    - string, enigma•refuge•owner, <pid>
+    - string, enigma•refuge•state, removing
+  poke:
+  - prefab: piece_shieldgenerator
+    limit: 1
+    maxDistance: 35
+    maxHeight: 35
+    filterLimit: 5
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•removalCommitted, 1
+    - string, enigma•refuge•owner, <pid>
+    - string, enigma•refuge•state, removing
+    pars: enigma•refuge•requestRemovalRecovery, <zdo>, <pid>
+  types:
+  - say, remove refuge
+  - say, refuge remove
+  - say, refugeremove
+  - say, removerefuge
+  condition: "('<trim_<par>>' = 'remove refuge' OR '<trim_<par>>' = 'refuge remove' OR '<trim_<par>>' = 'refugeremove' OR '<trim_<par>>' = 'removerefuge')"
+  cancel: true
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•requestRefund
+  filterLimit: 4
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•state, pending
+  condition: <realtime> < <long_enigma•refuge•removalConfirmUntil=0>
+  data: enigmaRefugeGeneratorActorRefresh
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•locateRemovalLedger, <par_1>, <par_2>, refundRequest
+    delay: 0.1
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•requestRefund
+  filterLimit: 4
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•state, pending
+  condition: <realtime> >= <long_enigma•refuge•removalConfirmUntil=0>
+  poke:
+  - self: true
+    pars: enigma•refuge•rearmRemoval, <par_1>, <par_2>
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•requestRemovalRecovery
+  filterLimit: 5
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•removalCommitted, 1
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•state, removing
+  data: enigmaRefugeGeneratorActorRefresh
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•locateRemovalLedger, <par_1>, <par_2>, removalRecoveryRequest
+    delay: 0.1
+- prefab: Player
+  type: poke, enigma•refuge•removalRecoveryWorkingMessage
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Finishing Refuge removal.</color><enigma•commandHud•upper>
+    3: int, 0
+  poke:
+  - self: true
+    pars: enigma•hud•activity, <add_0_<add_<mul_16_0.3>_3>>
+    delay: 0.05
+- prefab: Skull1
+  type: poke, enigma•refuge•refundRequest
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_3>
+  - string, enigma•refuge•transaction, idle
+  - int, enigma•refuge•credits, 0;3
+  data: enigmaRefugeLedgerBeginRefund
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•refuge•refundAuthorizeDispatch
+    delay: 0.1
+  - self: true
+    parameter: enigma•refuge•refundAuthorizeDispatch
+    delay: 1
+  - self: true
+    parameter: enigma•refuge•refundAuthorizeDispatch
+    delay: 3
+  - self: true
+    parameter: enigma•refuge•refundTimeout
+    delay: 12
+- prefab: Skull1
+  types:
+  - poke, enigma•refuge•refundRequest
+  - poke, enigma•refuge•removalRecoveryRequest
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_3>
+  - string, enigma•refuge•transaction, refundPending
+  - string, enigma•refuge•refundGenerator, <par_1>
+  data: enigmaRefugeLedgerRefundActorRefresh
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•refuge•refundAuthorizeDispatch
+    delay: 0.1
+- prefab: Skull1
+  type: poke, enigma•refuge•removalRecoveryRequest
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_3>
+  - string, enigma•refuge•transaction, refundCommitted
+  - string, enigma•refuge•refundGenerator, <par_1>
+  data: enigmaRefugeLedgerRefundActorRefresh
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•refuge•refundCommitDispatch
+    delay: 0.1
+- prefab: Skull1
+  type: poke, enigma•refuge•removalRecoveryRequest
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_3>
+  - string, enigma•refuge•transaction, idle
+  - string, enigma•refuge•refundGenerator, <par_1>
+  - string, enigma•refuge•refundOutcome, credited
+  data: enigmaRefugeLedgerRefundActorRefresh
+  injectData: true
+  poke:
+  - target: <par_1>
+    parameter: enigma•refuge•removeCommitted
+  - target: <par_2>
+    pars: enigma•refuge•removalRecoveryMessage, <int_enigma•refuge•credits>, <max_0_<ceil_<div_<sublong_<long_enigma•refuge•cooldownUntil>_<realtime>>_60>>>
+- prefab: Skull1
+  type: poke, enigma•refuge•removalRecoveryRequest
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_3>
+  - string, enigma•refuge•transaction, idle
+  - string, enigma•refuge•refundGenerator, <par_1>
+  - string, enigma•refuge•refundOutcome, cancelled
+  - int, enigma•refuge•credits, 0;3
+  data: enigmaRefugeLedgerBeginRefund
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•refuge•refundAuthorizeDispatch
+    delay: 0.1
+  - self: true
+    parameter: enigma•refuge•refundAuthorizeDispatch
+    delay: 1
+  - self: true
+    parameter: enigma•refuge•refundAuthorizeDispatch
+    delay: 3
+  - self: true
+    parameter: enigma•refuge•refundTimeout
+    delay: 12
+- prefab: Skull1
+  type: poke, enigma•refuge•refundAuthorizeDispatch
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•transaction, refundPending
+  poke:
+  - target: <string_enigma•refuge•refundGenerator>
+    pars: enigma•refuge•refundAuthorized, <zdo>, <string_enigma•refuge•owner>
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•refundAuthorized
+  filterLimit: 5
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•ledgerZdo, <par_1>
+  - string, enigma•refuge•state, pending
+  data: enigma•refuge•removalAuthorized
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•refuge•refundApplied
+    delay: 0.1
+  - self: true
+    parameter: enigma•refuge•refundApplied
+    delay: 1
+  - self: true
+    parameter: enigma•refuge•refundApplied
+    delay: 3
+  - self: true
+    parameter: enigma•refuge•refundApplied
+    delay: 5
+  - self: true
+    parameter: enigma•refuge•removalCommittedTimeout
+    delay: 15
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•refundAuthorized
+  filterLimit: 6
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•removalCommitted, 1
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•ledgerZdo, <par_1>
+  - string, enigma•refuge•state, removing
+  poke:
+  - self: true
+    parameter: enigma•refuge•refundApplied
+    delay: 0.1
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•refundApplied
+  filterLimit: 4
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•removalCommitted, 1
+  - string, enigma•refuge•state, removing
+  poke:
+  - target: <string_enigma•refuge•ledgerZdo>
+    pars: enigma•refuge•refundReceipt, <zdo>, <string_enigma•refuge•owner>, <x>, <z>, <y>, coords
+- prefab: Skull1
+  type: poke, enigma•refuge•refundReceipt
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, refundPending
+  - string, enigma•refuge•refundGenerator, <par_1>
+  - int, enigma•refuge•slot1Active, 1
+  condition: >-
+    (('tag•<par6=legacy>' = 'tag•coords') AND (<int_enigma•refuge•slot1Active> = 1 AND <distance_<float_enigma•refuge•slot1X>,<float_enigma•refuge•slot1Z>,0_<par3>,<par4>,0> <= 0.08 AND <abs_<sub_<float_enigma•refuge•slot1Y>_<par5>>> <= 0.08) AND NOT ((<int_enigma•refuge•slot2Active> = 1 AND <distance_<float_enigma•refuge•slot2X>,<float_enigma•refuge•slot2Z>,0_<par3>,<par4>,0> <= 0.08 AND <abs_<sub_<float_enigma•refuge•slot2Y>_<par5>>> <= 0.08) OR (<int_enigma•refuge•slot3Active> = 1 AND <distance_<float_enigma•refuge•slot3X>,<float_enigma•refuge•slot3Z>,0_<par3>,<par4>,0> <= 0.08 AND <abs_<sub_<float_enigma•refuge•slot3Y>_<par5>>> <= 0.08))) OR (('tag•<par6=legacy>' = 'tag•legacy') AND 'id•<string_enigma•refuge•slot1Zdo>' = 'id•<par_1>')
+  data: enigmaRefugeLedgerRemoveSlotOne
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•refundCreditReceipt, <par_1>, <par_2>
+    delay: 0.1
+- prefab: Skull1
+  type: poke, enigma•refuge•refundReceipt
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, refundPending
+  - string, enigma•refuge•refundGenerator, <par_1>
+  - int, enigma•refuge•slot2Active, 1
+  condition: >-
+    (('tag•<par6=legacy>' = 'tag•coords') AND (<int_enigma•refuge•slot2Active> = 1 AND <distance_<float_enigma•refuge•slot2X>,<float_enigma•refuge•slot2Z>,0_<par3>,<par4>,0> <= 0.08 AND <abs_<sub_<float_enigma•refuge•slot2Y>_<par5>>> <= 0.08) AND NOT ((<int_enigma•refuge•slot1Active> = 1 AND <distance_<float_enigma•refuge•slot1X>,<float_enigma•refuge•slot1Z>,0_<par3>,<par4>,0> <= 0.08 AND <abs_<sub_<float_enigma•refuge•slot1Y>_<par5>>> <= 0.08) OR (<int_enigma•refuge•slot3Active> = 1 AND <distance_<float_enigma•refuge•slot3X>,<float_enigma•refuge•slot3Z>,0_<par3>,<par4>,0> <= 0.08 AND <abs_<sub_<float_enigma•refuge•slot3Y>_<par5>>> <= 0.08))) OR (('tag•<par6=legacy>' = 'tag•legacy') AND 'id•<string_enigma•refuge•slot2Zdo>' = 'id•<par_1>')
+  data: enigmaRefugeLedgerRemoveSlotTwo
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•refundCreditReceipt, <par_1>, <par_2>
+    delay: 0.1
+- prefab: Skull1
+  type: poke, enigma•refuge•refundReceipt
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, refundPending
+  - string, enigma•refuge•refundGenerator, <par_1>
+  - int, enigma•refuge•slot3Active, 1
+  condition: >-
+    (('tag•<par6=legacy>' = 'tag•coords') AND (<int_enigma•refuge•slot3Active> = 1 AND <distance_<float_enigma•refuge•slot3X>,<float_enigma•refuge•slot3Z>,0_<par3>,<par4>,0> <= 0.08 AND <abs_<sub_<float_enigma•refuge•slot3Y>_<par5>>> <= 0.08) AND NOT ((<int_enigma•refuge•slot1Active> = 1 AND <distance_<float_enigma•refuge•slot1X>,<float_enigma•refuge•slot1Z>,0_<par3>,<par4>,0> <= 0.08 AND <abs_<sub_<float_enigma•refuge•slot1Y>_<par5>>> <= 0.08) OR (<int_enigma•refuge•slot2Active> = 1 AND <distance_<float_enigma•refuge•slot2X>,<float_enigma•refuge•slot2Z>,0_<par3>,<par4>,0> <= 0.08 AND <abs_<sub_<float_enigma•refuge•slot2Y>_<par5>>> <= 0.08))) OR (('tag•<par6=legacy>' = 'tag•legacy') AND 'id•<string_enigma•refuge•slot3Zdo>' = 'id•<par_1>')
+  data: enigmaRefugeLedgerRemoveSlotThree
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•refundCreditReceipt, <par_1>, <par_2>
+    delay: 0.1
+- prefab: Skull1
+  type: poke, enigma•refuge•refundReceipt
+  fallback: true
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, refundPending
+  - string, enigma•refuge•refundGenerator, <par_1>
+  poke:
+  - self: true
+    pars: enigma•refuge•refundCreditReceipt, <par_1>, <par_2>
+- prefab: Skull1
+  type: poke, enigma•refuge•refundCreditReceipt
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, refundPending
+  - string, enigma•refuge•refundGenerator, <par_1>
+  - int, enigma•refuge•credits, 0
+  data: enigmaRefugeLedgerRefundToOne
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•refuge•refundCommitDispatch
+    delay: 0.1
+- prefab: Skull1
+  type: poke, enigma•refuge•refundCreditReceipt
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, refundPending
+  - string, enigma•refuge•refundGenerator, <par_1>
+  - int, enigma•refuge•credits, 1
+  data: enigmaRefugeLedgerRefundToTwo
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•refuge•refundCommitDispatch
+    delay: 0.1
+- prefab: Skull1
+  type: poke, enigma•refuge•refundCreditReceipt
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - string, enigma•refuge•transaction, refundPending
+  - string, enigma•refuge•refundGenerator, <par_1>
+  - int, enigma•refuge•credits, 2;3
+  data: enigmaRefugeLedgerRefundToThree
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•refuge•refundCommitDispatch
+    delay: 0.1
+- prefab: Skull1
+  type: poke, enigma•refuge•refundCommitDispatch
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•transaction, refundCommitted
+  data: enigmaRefugeLedgerRefundAccepted
+  injectData: true
+  poke:
+  - target: <string_enigma•refuge•refundGenerator>
+    parameter: enigma•refuge•removeCommitted
+  - target: <string_enigma•refuge•actor>
+    pars: enigma•refuge•creditReturnedMessage, <int_enigma•refuge•credits>, <max_0_<ceil_<div_<sublong_<long_enigma•refuge•cooldownUntil>_<realtime>>_60>>>
+- prefab: Skull1
+  type: poke, enigma•refuge•refundTimeout
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•transaction, refundPending
+  condition: <realtime> >= <long_enigma•refuge•pendingUntil>
+  data: enigmaRefugeLedgerRefundCancelled
+  injectData: true
+  poke:
+  - target: <string_enigma•refuge•refundGenerator>
+    parameter: enigma•refuge•refundCancelled
+  - target: <string_enigma•refuge•actor>
+    parameter: enigma•refuge•refundFailedMessage
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•refundCancelled
+  filterLimit: 3
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•state, pending
+  data: enigma•refuge•active
+  injectData: true
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•refundCancelled
+  filterLimit: 3
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•state, removing
+  data: enigma•refuge•active
+  injectData: true
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•removalCommittedTimeout
+  filterLimit: 4
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•removalCommitted, 1
+  - string, enigma•refuge•state, removing
+  poke:
+  - target: <string_enigma•refuge•ledgerZdo>
+    pars: enigma•refuge•removalRecoveryRequest, <zdo>, <string_enigma•refuge•actor>, <string_enigma•refuge•owner>
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•removeCommitted
+  filterLimit: 4
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•removalCommitted, 1
+  - string, enigma•refuge•state, removing
+  spawn:
+  - prefab: fx_ShieldCharge_3
+    triggerRules: false
+  poke:
+  - prefab: piece_banner11,ashwood_beam_1m,piece_groundtorch_mist
+    limit: 20
+    maxDistance: 12
+    maxHeight: 12
+    filters:
+    - int, enigma•refuge•decoration, 1
+    - string, enigma•refuge•parent, <string_enigma•refuge•decorationSite=<zdo>>
+    - string, enigma•refuge•owner, <string_enigma•refuge•owner>
+    - long, enigma•refuge•placementGeneration, <long_enigma•refuge•placementGeneration>
+    pars: enigma•refuge•removeDecoration, <string_enigma•refuge•decorationSite=<zdo>>, <string_enigma•refuge•owner>, <long_enigma•refuge•placementGeneration>
+  - self: true
+    parameter: enigma•refuge•guardedRemoval146
+    delay: 0.75
+- prefab: piece_banner11,ashwood_beam_1m,piece_groundtorch_mist
+  type: poke, enigma•refuge•removeDecoration
+  filters:
+  - int, enigma•refuge•decoration, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•parent, <par1>
+  - string, enigma•refuge•owner, <par2>
+  - long, enigma•refuge•placementGeneration, <par3>
+  condition: '''<par1>'' != '''' AND ''<par2>'' != '''' AND <par3> > 0'
+  remove: true
+  triggerRules: false
+- prefab: Player
+  type: poke, enigma•refuge•creditReturnedMessage
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>One Refuge credit returned (<par1> available).</color><enigma•commandHud•upper>
+    3: int, 0
+  poke:
+  - self: true
+    pars: enigma•hud•activity, <add_0_<add_<mul_16_0.3>_3>>
+    delay: 0.05
+- prefab: Player
+  type: poke, enigma•refuge•removalRecoveryMessage
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Finishing Refuge removal (<par1> credits available).</color><enigma•commandHud•upper>
+    3: int, 0
+  poke:
+  - self: true
+    pars: enigma•hud•activity, <add_0_<add_<mul_16_0.3>_3>>
+    delay: 0.05
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•expireRemoval
+  filterLimit: 3
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•state, pending
+  condition: <realtime> >= <long_enigma•refuge•removalConfirmUntil=0>
+  data: enigma•refuge•active
+  injectData: true
+  poke:
+  - target: <string_enigma•refuge•actor>
+    parameter: enigma•refuge•removalExpiredNotice
+- prefab: Player
+  fallback: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Stand beside your Refuge generator to remove it.
+    3: int, 0
+  types:
+  - say, remove refuge
+  - say, refuge remove
+  - say, refugeremove
+  - say, removerefuge
+  condition: "('<trim_<par>>' = 'remove refuge' OR '<trim_<par>>' = 'refuge remove' OR '<trim_<par>>' = 'refugeremove' OR '<trim_<par>>' = 'removerefuge')"
+  cancel: true
+  poke:
+  - self: true
+    pars: enigma•hud•activity, <add_0_<add_<mul_16_0.3>_3>>
+    delay: 0.05
+- prefab: piece_shieldgenerator
+  type: create
+  filterLimit: 4
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCommitted, 1
+  - string, enigma•refuge•state, active
+  poke:
+  - target: <string_enigma•refuge•ledgerZdo>
+    pars: enigma•refuge•registerRefuge, <zdo>, <string_enigma•refuge•owner>, <x>, <z>, <y>
+    delay: 0.5
+- prefab: Skull1
+  type: poke, enigma•refuge•registerRefuge
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - int, enigma•refuge•slot1Active, 0
+  bannedFilters:
+  - string, enigma•refuge•slot2Zdo, <par_1>
+  - string, enigma•refuge•slot3Zdo, <par_1>
+  data: enigmaRefugeLedgerRegisterSlotOne
+  injectData: true
+- prefab: Skull1
+  type: poke, enigma•refuge•registerRefuge
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - int, enigma•refuge•slot1Active, 1
+  - int, enigma•refuge•slot2Active, 0
+  bannedFilters:
+  - string, enigma•refuge•slot1Zdo, <par_1>
+  - string, enigma•refuge•slot3Zdo, <par_1>
+  data: enigmaRefugeLedgerRegisterSlotTwo
+  injectData: true
+- prefab: Skull1
+  type: poke, enigma•refuge•registerRefuge
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  - int, enigma•refuge•slot1Active, 1
+  - int, enigma•refuge•slot2Active, 1
+  - int, enigma•refuge•slot3Active, 0
+  bannedFilters:
+  - string, enigma•refuge•slot1Zdo, <par_1>
+  - string, enigma•refuge•slot2Zdo, <par_1>
+  data: enigmaRefugeLedgerRegisterSlotThree
+  injectData: true
+- prefab: Player
+  condition: (('<trim_<par>>' = 'myrefuge' OR '<trim_<par>>' = 'my refuge' OR '<trim_<par>>' = 'findrefuge' OR '<trim_<par>>' = 'find refuge'))
+    AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND '<pid>' != '' AND ('<pchar>' = '<zdo>'
+    OR ('<pid>' = 'Server' AND '<pchar>' = '<cid>'))
+  types:
+  - say, myrefuge
+  - say, my refuge
+  - say, findrefuge
+  - say, find refuge
+  poke:
+  - self: true
+    pars: enigma•refuge•finderLookup321
+  cancel: true
+- prefab: Player
+  type: poke, enigma•refuge•finderLookup321
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != ''''
+    AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''<pchar>'' = ''<cid>''))'
+  triggerRules: false
+  poke:
+  - prefab: Skull1
+    position: <enigmaRefugeBankX>,<enigmaRefugeBankZ>,<enigmaRefugeBankY>
+    maxDistance: 4
+    maxHeight: 4
+    limit: 2
+    filters:
+    - int, enigma•refuge•ledger, 1
+    - int, enigma•refuge•schema, 11
+    - string, enigma•refuge•owner, <pid>
+    - string, enigma•refuge•kind, account
+    pars: enigma•refuge•finderRelay321, <zdo>, <pid>, <x>, <z>, <y>, <pokecount_1=0>
+  - self: <ne_<pokecount_1=0>_1>
+    pars: enigma•refuge•finderResult321, <pokecount_1=0>
+- prefab: Skull1
+  type: poke, enigma•refuge•finderRelay321 * * * * * *
+  triggerRules: false
+  condition: <par6> = 1
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par2>
+  - string, enigma•refuge•kind, account
+  poke:
+  - self: true
+    pars: enigma•refuge•findNearest2804, <par1>, <par2>, <par3>, <par4>, <par5>, <distance_<float_enigma•refuge•slot1X> 0 <float_enigma•refuge•slot1Z>_<par3> 0 <par4>>, <distance_<float_enigma•refuge•slot2X> 0 <float_enigma•refuge•slot2Z>_<par3> 0 <par4>>, <distance_<float_enigma•refuge•slot3X> 0 <float_enigma•refuge•slot3Z>_<par3> 0 <par4>>
+- prefab: Player
+  type: poke, enigma•refuge•finderResult321 *
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != ''''
+    AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''<pchar>'' = ''<cid>'')) AND <par1> = 0'
+  triggerRules: false
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Your Refuge record is unavailable.
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•refuge•finderResult321 *
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != ''''
+    AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''<pchar>'' = ''<cid>'')) AND <par1> = 2'
+  triggerRules: false
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Your Refuge records conflict.
+    3: int, 0
+- prefab: Skull1
+  type: poke, enigma•refuge•findNearest2804 * * * * * * * *
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - string, enigma•refuge•owner, <par_2>
+  - int, enigma•refuge•slot1Active, 1
+  - int, enigma•refuge•slot2Active, 0
+  - int, enigma•refuge•slot3Active, 0
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•kind, account
+  poke:
+  - self: true
+    pars: enigma•refuge•finderSlot, <par1>, <par2>, <string_enigma•refuge•slot1Zdo>, <float_enigma•refuge•slot1X>, <float_enigma•refuge•slot1Z>, <float_enigma•refuge•slot1Y>, <round_<par6>>
+- prefab: Skull1
+  type: poke, enigma•refuge•findNearest2804 * * * * * * * *
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - string, enigma•refuge•owner, <par_2>
+  - int, enigma•refuge•slot1Active, 0
+  - int, enigma•refuge•slot2Active, 1
+  - int, enigma•refuge•slot3Active, 0
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•kind, account
+  poke:
+  - self: true
+    pars: enigma•refuge•finderSlot, <par1>, <par2>, <string_enigma•refuge•slot2Zdo>, <float_enigma•refuge•slot2X>, <float_enigma•refuge•slot2Z>, <float_enigma•refuge•slot2Y>, <round_<par7>>
+- prefab: Skull1
+  type: poke, enigma•refuge•findNearest2804 * * * * * * * *
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - string, enigma•refuge•owner, <par_2>
+  - int, enigma•refuge•slot1Active, 0
+  - int, enigma•refuge•slot2Active, 0
+  - int, enigma•refuge•slot3Active, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•kind, account
+  poke:
+  - self: true
+    pars: enigma•refuge•finderSlot, <par1>, <par2>, <string_enigma•refuge•slot3Zdo>, <float_enigma•refuge•slot3X>, <float_enigma•refuge•slot3Z>, <float_enigma•refuge•slot3Y>, <round_<par8>>
+- prefab: Skull1
+  type: poke, enigma•refuge•findNearest2804 * * * * * * * *
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - string, enigma•refuge•owner, <par_2>
+  - int, enigma•refuge•slot1Active, 1
+  - int, enigma•refuge•slot2Active, 1
+  - int, enigma•refuge•slot3Active, 0
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•kind, account
+  condition: <par6> <= <par7>
+  poke:
+  - self: true
+    pars: enigma•refuge•finderSlot, <par1>, <par2>, <string_enigma•refuge•slot1Zdo>, <float_enigma•refuge•slot1X>, <float_enigma•refuge•slot1Z>, <float_enigma•refuge•slot1Y>, <round_<par6>>
+- prefab: Skull1
+  type: poke, enigma•refuge•findNearest2804 * * * * * * * *
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - string, enigma•refuge•owner, <par_2>
+  - int, enigma•refuge•slot1Active, 1
+  - int, enigma•refuge•slot2Active, 1
+  - int, enigma•refuge•slot3Active, 0
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•kind, account
+  condition: <par7> < <par6>
+  poke:
+  - self: true
+    pars: enigma•refuge•finderSlot, <par1>, <par2>, <string_enigma•refuge•slot2Zdo>, <float_enigma•refuge•slot2X>, <float_enigma•refuge•slot2Z>, <float_enigma•refuge•slot2Y>, <round_<par7>>
+- prefab: Skull1
+  type: poke, enigma•refuge•findNearest2804 * * * * * * * *
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - string, enigma•refuge•owner, <par_2>
+  - int, enigma•refuge•slot1Active, 1
+  - int, enigma•refuge•slot2Active, 0
+  - int, enigma•refuge•slot3Active, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•kind, account
+  condition: <par6> <= <par8>
+  poke:
+  - self: true
+    pars: enigma•refuge•finderSlot, <par1>, <par2>, <string_enigma•refuge•slot1Zdo>, <float_enigma•refuge•slot1X>, <float_enigma•refuge•slot1Z>, <float_enigma•refuge•slot1Y>, <round_<par6>>
+- prefab: Skull1
+  type: poke, enigma•refuge•findNearest2804 * * * * * * * *
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - string, enigma•refuge•owner, <par_2>
+  - int, enigma•refuge•slot1Active, 1
+  - int, enigma•refuge•slot2Active, 0
+  - int, enigma•refuge•slot3Active, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•kind, account
+  condition: <par8> < <par6>
+  poke:
+  - self: true
+    pars: enigma•refuge•finderSlot, <par1>, <par2>, <string_enigma•refuge•slot3Zdo>, <float_enigma•refuge•slot3X>, <float_enigma•refuge•slot3Z>, <float_enigma•refuge•slot3Y>, <round_<par8>>
+- prefab: Skull1
+  type: poke, enigma•refuge•findNearest2804 * * * * * * * *
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - string, enigma•refuge•owner, <par_2>
+  - int, enigma•refuge•slot1Active, 0
+  - int, enigma•refuge•slot2Active, 1
+  - int, enigma•refuge•slot3Active, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•kind, account
+  condition: <par7> <= <par8>
+  poke:
+  - self: true
+    pars: enigma•refuge•finderSlot, <par1>, <par2>, <string_enigma•refuge•slot2Zdo>, <float_enigma•refuge•slot2X>, <float_enigma•refuge•slot2Z>, <float_enigma•refuge•slot2Y>, <round_<par7>>
+- prefab: Skull1
+  type: poke, enigma•refuge•findNearest2804 * * * * * * * *
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - string, enigma•refuge•owner, <par_2>
+  - int, enigma•refuge•slot1Active, 0
+  - int, enigma•refuge•slot2Active, 1
+  - int, enigma•refuge•slot3Active, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•kind, account
+  condition: <par8> < <par7>
+  poke:
+  - self: true
+    pars: enigma•refuge•finderSlot, <par1>, <par2>, <string_enigma•refuge•slot3Zdo>, <float_enigma•refuge•slot3X>, <float_enigma•refuge•slot3Z>, <float_enigma•refuge•slot3Y>, <round_<par8>>
+- prefab: Skull1
+  type: poke, enigma•refuge•findNearest2804 * * * * * * * *
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - string, enigma•refuge•owner, <par_2>
+  - int, enigma•refuge•slot1Active, 1
+  - int, enigma•refuge•slot2Active, 1
+  - int, enigma•refuge•slot3Active, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•kind, account
+  condition: <par6> <= <par7> AND <par6> <= <par8>
+  poke:
+  - self: true
+    pars: enigma•refuge•finderSlot, <par1>, <par2>, <string_enigma•refuge•slot1Zdo>, <float_enigma•refuge•slot1X>, <float_enigma•refuge•slot1Z>, <float_enigma•refuge•slot1Y>, <round_<par6>>
+- prefab: Skull1
+  type: poke, enigma•refuge•findNearest2804 * * * * * * * *
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - string, enigma•refuge•owner, <par_2>
+  - int, enigma•refuge•slot1Active, 1
+  - int, enigma•refuge•slot2Active, 1
+  - int, enigma•refuge•slot3Active, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•kind, account
+  condition: <par7> < <par6> AND <par7> <= <par8>
+  poke:
+  - self: true
+    pars: enigma•refuge•finderSlot, <par1>, <par2>, <string_enigma•refuge•slot2Zdo>, <float_enigma•refuge•slot2X>, <float_enigma•refuge•slot2Z>, <float_enigma•refuge•slot2Y>, <round_<par7>>
+- prefab: Skull1
+  type: poke, enigma•refuge•findNearest2804 * * * * * * * *
+  weight: 1e+30
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - string, enigma•refuge•owner, <par_2>
+  - int, enigma•refuge•slot1Active, 1
+  - int, enigma•refuge•slot2Active, 1
+  - int, enigma•refuge•slot3Active, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•kind, account
+  condition: <par8> < <par6> AND <par8> < <par7>
+  poke:
+  - self: true
+    pars: enigma•refuge•finderSlot, <par1>, <par2>, <string_enigma•refuge•slot3Zdo>, <float_enigma•refuge•slot3X>, <float_enigma•refuge•slot3Z>, <float_enigma•refuge•slot3Y>, <round_<par8>>
+- prefab: Skull1
+  type: poke, enigma•refuge•findNearest2804 * * * * * * * *
+  fallback: true
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - string, enigma•refuge•owner, <par_2>
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•kind, account
+  poke:
+  - target: <par_1>
+    parameter: enigma•refuge•noRecordedRefuge
+- prefab: Player
+  type: poke, enigma•refuge•noRecordedRefuge
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, No Refuge location is recorded.
+    3: int, 0
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''<pchar>'' =
+    ''<cid>''))'
+- prefab: Skull1
+  type: poke, enigma•refuge•debug
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  commands:
+  - s            <enigmaText.BuildersRefuge.ENIGMAREFUGEOwnerRequesterLedgerActorCredits>
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•locateRemovalLedger
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    position: <enigmaRefugeBankX>,<enigmaRefugeBankZ>,<enigmaRefugeBankY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, enigma•refuge•ledger, 1
+    - int, enigma•refuge•schema, 11
+    - string, enigma•refuge•owner, <par_2>
+  poke:
+  - prefab: Skull1
+    position: <enigmaRefugeBankX>,<enigmaRefugeBankZ>,<enigmaRefugeBankY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, enigma•refuge•ledger, 1
+    - int, enigma•refuge•schema, 11
+    - string, enigma•refuge•owner, <par_2>
+    limit: 1
+    pars: enigma•refuge•resolveRemovalLedger, <zdo>, <par_1>, <par_2>, <par_3>
+- prefab: Skull1
+  type: poke, enigma•refuge•resolveRemovalLedger
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_3>
+  poke:
+  - target: <par_1>
+    pars: enigma•refuge•removalLedgerResolved, <zdo>, <par_3>, <par_2>, <par_4>
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•removalLedgerResolved
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•owner, <par_2>
+  condition: ('<string_enigma•refuge•state>' = 'pending' OR '<string_enigma•refuge•state>' = 'removing') AND ('<par_4>' = 'refundRequest' OR '<par_4>' = 'removalRecoveryRequest')
+  data: enigmaRefugeRemovalLedgerRebound
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•dispatchResolvedRemoval, <par_4>
+    delay: 0.1
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•dispatchResolvedRemoval
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  condition: ('<par_1>' = 'refundRequest' OR '<par_1>' = 'removalRecoveryRequest') AND ('<string_enigma•refuge•state>' = 'pending' OR '<string_enigma•refuge•state>' = 'removing')
+  poke:
+  - target: <string_enigma•refuge•ledgerZdo>
+    pars: enigma•refuge•<par_1>, <zdo>, <string_enigma•refuge•actor>, <string_enigma•refuge•owner>
+- name: enigmaRefugeRemovalLedgerRebound
+  strings:
+  - enigma•refuge•ledgerZdo, <par_1>
+  - enigma•refuge•actor, <par_3>
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•locateRemovalLedger
+  fallback: true
+  filter: int, enigma•refuge•generator, 1
+  poke:
+  - target: <par_1>
+    parameter: enigma•refuge•removalLedgerMissing
+- prefab: Player
+  type: poke, enigma•refuge•removalLedgerMissing
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Nothing was removed; rejoin and try again.
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•refuge•removalExpiredNotice
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Removal expired; retry beside your generator.
+    3: int, 0
+- prefab: piece_shieldgenerator
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCommitted, 0
+  filterLimit: 3
+  bannedFilters:
+  - int, tamed, 1
+  condition: <int_enigma•refuge•placementCancelled211> = 0 AND '<par1>' != '' AND 'generation•<par1>' = 'generation•<long_enigma•refuge•placementGeneration>'
+  type: poke, enigma•refuge•guardedRemoval81
+  remove: true
+  triggerRules: false
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    position: <enigmaRefugeBankX>,<enigmaRefugeBankZ>,<enigmaRefugeBankY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, enigma•refuge•ledger, 1
+    - int, enigma•refuge•schema, 11
+    - string, enigma•refuge•owner, <string_enigma•refuge•owner>
+    - long, enigma•refuge•placementGeneration, <long_enigma•refuge•placementGeneration>
+    - string, enigma•refuge•transaction, placementPending
+  - prefab: Skull1
+    position: <enigmaRefugeBankX>,<enigmaRefugeBankZ>,<enigmaRefugeBankY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, enigma•refuge•ledger, 1
+    - int, enigma•refuge•schema, 11
+    - string, enigma•refuge•owner, <string_enigma•refuge•owner>
+    - long, enigma•refuge•placementGeneration, <long_enigma•refuge•placementGeneration>
+    - string, enigma•refuge•transaction, idle
+  - prefab: Skull1
+    position: <enigmaRefugeBankX>,<enigmaRefugeBankZ>,<enigmaRefugeBankY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, enigma•refuge•ledger, 1
+    - int, enigma•refuge•schema, 11
+    - string, enigma•refuge•owner, <string_enigma•refuge•owner>
+    - long, enigma•refuge•placementGeneration, <addlong_<long_enigma•refuge•placementGeneration>_1>;9223372036854775807
+- prefab: FireFlies
+  filter: int, enigma•refuge•destroyRefundHelper, 1
+  bannedFilters:
+  - int, tamed, 1
+  type: poke, enigma•refuge•guardedRemoval104
+  remove: true
+  triggerRules: false
+- prefab: piece_shieldgenerator
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•removalCommitted, 1
+  - string, enigma•refuge•state, removing
+  filterLimit: 4
+  type: poke, enigma•refuge•guardedRemoval146
+  remove: true
+  triggerRules: false
+- prefab: MonsterAI
+  types:
+  - poke, enigma•refuge•removeHostile
+  - poke, enigma•refuge•removeHostileFinalize
+  filter: int, enigma•refuge•removalPending, 1
+  condition: <int_tamed> = 1 OR NOT (<int_enigma•bosstest33•owned> != 1 AND <int_tfAFK•fixture> != 1 AND <int_bf132•owned> != 1 AND (<int_CoinTrader> != 1 OR (<int_playerTradedOnce> != 1 AND <int_enigma•coinDeal•paid> != 1 AND <long_enigma•coinDeal•leaseUntil> <= <realtime>)))
+  data: int, enigma•refuge•removalPending, 0
+  injectData: true
+- prefab: Skull1
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugENIGMA365 S03000184 poke, enigma•refuge•placementBirthDispatch211 entered receiver=<zdo>♡─╯
+  type: poke, enigma•refuge•placementBirthDispatch211
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•transaction, placementPending
+  - int, enigma•refuge•birthIssued211, 1
+  - int, enigma•refuge•placementAnchor339, 1
+  condition: >-
+    'generation•<par1>' = 'generation•<long_enigma•refuge•placementGeneration>' AND <realtime> < <long_enigma•refuge•pendingUntil>
+  data: int, enigma•refuge•birthIssued211, 2
+  injectData: true
+  poke:
+  - target: <string_enigma•refuge•actor>
+    pars: >-
+      enigma•refuge•placementAuthorized, <zdo>, <string_enigma•refuge•owner>, <par1>, <float_enigma•refuge•requestX>, <float_enigma•refuge•requestZ>,
+      <float_enigma•refuge•requestY>, <string_enigma•refuge•requestRotation339>
+    delay: 0.01
+  log: Refuge placement dispatch queued ledger=<zdo> generation=<par1> actor=<string_enigma•refuge•actor>
+- prefab: Skull1
+  type: poke, enigma•refuge•placementRetry211
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  condition: ('<string_enigma•refuge•transaction>' = 'placementCommitted' OR '<string_enigma•refuge•transaction>' = 'placementReconciling') AND <realtime> >= <long_enigma•refuge•nextPlacementProbe211>
+  data: enigmaRefugeLedgerProbeCycle211
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•placementKnown1958, <long_enigma•refuge•placementGeneration>
+    delay: 0.01
+  - self: true
+    pars: enigma•refuge•placementKnown1958, <long_enigma•refuge•placementGeneration>
+    delay: 1
+  - self: true
+    pars: enigma•refuge•placementQuery211, <long_enigma•refuge•placementGeneration>
+    delay: 3
+- prefab: Skull1
+  type: poke, enigma•refuge•placementKnown1958
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  condition: ('<string_enigma•refuge•transaction>' = 'placementCommitted' OR '<string_enigma•refuge•transaction>' = 'placementReconciling') AND '<par1>' != '' AND 'generation•<par1>' = 'generation•<long_enigma•refuge•placementGeneration>'
+    AND <long_enigma•refuge•placementGeneration> >= 0 AND 'id•<string_enigma•refuge•placementGenerator>' != 'id•' AND 'id•<string_enigma•refuge•placementGenerator>' != 'id•0:0'
+  poke:
+  - target: <string_enigma•refuge•placementGenerator>
+    pars: enigma•refuge•placementKnownStatus1958, <zdo>, <string_enigma•refuge•owner>, <long_enigma•refuge•placementGeneration>
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•placementKnownStatus1958
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  condition: '''<par3>'' != '''' AND ''generation•<par3>'' = ''generation•<long_enigma•refuge•placementGeneration>'' AND ''owner•<par2>'' = ''owner•<string_enigma•refuge•owner>'' AND ''id•<par1>'' = ''id•<string_enigma•refuge•ledgerZdo>''
+    AND ''<par1>'' != '''' AND ''<par1>'' != ''0:0'''
+  poke:
+  - self: true
+    pars: enigma•refuge•placementStatus, <par1>, <par2>, <par3>
+- prefab: Skull1
+  type: poke, enigma•refuge•placementQuery211
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  condition: ('<string_enigma•refuge•transaction>' = 'placementCommitted' OR '<string_enigma•refuge•transaction>' = 'placementReconciling') AND '<par1>' != '' AND 'generation•<par1>' = 'generation•<long_enigma•refuge•placementGeneration>' AND <long_enigma•refuge•placementGeneration> > 0
+  poke:
+  - prefab: piece_shieldgenerator
+    position: 0,0,0
+    maxDistance: 50000
+    maxHeight: 30000
+    limit: 2
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - string, enigma•refuge•owner, <string_enigma•refuge•owner>
+    - long, enigma•refuge•placementGeneration, <long_enigma•refuge•placementGeneration>
+    pars: enigma•refuge•placementProbe211, <zdo>, <string_enigma•refuge•owner>, <long_enigma•refuge•placementGeneration>, <pokecount_1=0>
+- prefab: Skull1
+  type: poke, enigma•refuge•placementQuery211
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  condition: ('<string_enigma•refuge•transaction>' = 'placementCommitted' OR '<string_enigma•refuge•transaction>' = 'placementReconciling') AND 'generation•<par1>' = 'generation•0' AND <long_enigma•refuge•placementGeneration> = 0
+  poke:
+  - target: <string_enigma•refuge•placementGenerator>
+    pars: enigma•refuge•placementStatus, <zdo>, <string_enigma•refuge•owner>, 0
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•placementProbe211
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  condition: '''<par3>'' != '''' AND ''generation•<par3>'' = ''generation•<long_enigma•refuge•placementGeneration>'' AND ''owner•<par2>'' = ''owner•<string_enigma•refuge•owner>'' AND <par4> = 1'
+  poke:
+  - target: <par1>
+    pars: enigma•refuge•placementProbeReceipt211, <zdo>, <par2>, <par3>
+- prefab: Skull1
+  type: poke, enigma•refuge•placementProbeReceipt211
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  condition: ('<string_enigma•refuge•transaction>' = 'placementCommitted' OR '<string_enigma•refuge•transaction>' = 'placementReconciling') AND '<par3>' != '' AND 'generation•<par3>' = 'generation•<long_enigma•refuge•placementGeneration>' AND 'owner•<par2>' = 'owner•<string_enigma•refuge•owner>' AND <long_enigma•refuge•placementGeneration> > 0
+  data: string, enigma•refuge•placementGenerator, <par1>
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•placementStatusDispatch211, <par1>, <par2>, <par3>
+    delay: 0.01
+- prefab: Skull1
+  type: poke, enigma•refuge•placementStatusDispatch211
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  condition: ('<string_enigma•refuge•transaction>' = 'placementCommitted' OR '<string_enigma•refuge•transaction>' = 'placementReconciling') AND '<par3>' != '' AND 'generation•<par3>' = 'generation•<long_enigma•refuge•placementGeneration>' AND 'owner•<par2>' = 'owner•<string_enigma•refuge•owner>' AND 'id•<par1>' = 'id•<string_enigma•refuge•placementGenerator>'
+  poke:
+  - target: <par1>
+    pars: enigma•refuge•placementStatus, <zdo>, <par2>, <par3>
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•placementCancel211
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCommitted, 0
+  condition: '''<par3>'' != '''' AND ''generation•<par3>'' = ''generation•<long_enigma•refuge•placementGeneration>'' AND ''owner•<par2>'' = ''owner•<string_enigma•refuge•owner>'''
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    position: <enigmaRefugeBankX>,<enigmaRefugeBankZ>,<enigmaRefugeBankY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, enigma•refuge•ledger, 1
+    - int, enigma•refuge•schema, 11
+    - string, enigma•refuge•owner, <par2>
+    - long, enigma•refuge•placementGeneration, <par3>
+    - string, enigma•refuge•transaction, placementReconciling
+    - string, enigma•refuge•placementGenerator, <zdo>
+  data: enigmaRefugeGeneratorCancelled211
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•placementCancelAck211, <par1>, <par2>, <par3>
+    delay: 0.01
+  - self: true
+    parameter: enigma•refuge•placementCancelRecovery211
+    delay: 1
+  - self: true
+    parameter: enigma•refuge•placementCancelRecovery211
+    delay: 3
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•placementCancel211
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCommitted, 1
+  condition: '''<par3>'' != '''' AND ''generation•<par3>'' = ''generation•<long_enigma•refuge•placementGeneration>'' AND ''owner•<par2>'' = ''owner•<string_enigma•refuge•owner>'''
+  poke:
+  - self: true
+    pars: enigma•refuge•placementStatus, <par1>, <par2>, <par3>
+- prefab: piece_shieldgenerator
+  types:
+  - poke, enigma•refuge•placementCancelAck211
+  - poke, enigma•refuge•placementStatus
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCommitted, 0
+  - int, enigma•refuge•placementCancelled211, 1
+  condition: '''<par3>'' != '''' AND ''generation•<par3>'' = ''generation•<long_enigma•refuge•placementGeneration>'' AND ''owner•<par2>'' = ''owner•<string_enigma•refuge•owner>'''
+  poke:
+  - target: <par1>
+    pars: enigma•refuge•placementCancelled211, <zdo>, <par2>, <par3>
+- prefab: Skull1
+  type: poke, enigma•refuge•placementCancelled211
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•credits, 2
+  condition: ('<string_enigma•refuge•transaction>' = 'placementCommitted' OR '<string_enigma•refuge•transaction>' = 'placementReconciling') AND '<par3>' != '' AND 'generation•<par3>' = 'generation•<long_enigma•refuge•placementGeneration>' AND 'owner•<par2>' = 'owner•<string_enigma•refuge•owner>' AND 'id•<par1>' = 'id•<string_enigma•refuge•placementGenerator>'
+  data: enigmaRefugeLedgerCancelledThree211
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•placementCancelledDispatch211, <par1>, <par2>, <par3>
+    delay: 0.01
+- prefab: Skull1
+  type: poke, enigma•refuge•placementCancelled211
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•credits, 1
+  condition: ('<string_enigma•refuge•transaction>' = 'placementCommitted' OR '<string_enigma•refuge•transaction>' = 'placementReconciling') AND '<par3>' != '' AND 'generation•<par3>' = 'generation•<long_enigma•refuge•placementGeneration>' AND 'owner•<par2>' = 'owner•<string_enigma•refuge•owner>' AND 'id•<par1>' = 'id•<string_enigma•refuge•placementGenerator>'
+  data: enigmaRefugeLedgerCancelledTwo211
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•placementCancelledDispatch211, <par1>, <par2>, <par3>
+    delay: 0.01
+- prefab: Skull1
+  type: poke, enigma•refuge•placementCancelled211
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•credits, 0
+  condition: ('<string_enigma•refuge•transaction>' = 'placementCommitted' OR '<string_enigma•refuge•transaction>' = 'placementReconciling') AND '<par3>' != '' AND 'generation•<par3>' = 'generation•<long_enigma•refuge•placementGeneration>' AND 'owner•<par2>' = 'owner•<string_enigma•refuge•owner>' AND 'id•<par1>' = 'id•<string_enigma•refuge•placementGenerator>'
+  data: enigmaRefugeLedgerCancelledOne211
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•placementCancelledDispatch211, <par1>, <par2>, <par3>
+    delay: 0.01
+- prefab: Skull1
+  type: poke, enigma•refuge•placementCancelledDispatch211
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  condition: '''id•<par1>'' = ''id•<string_enigma•refuge•lastCancelledGenerator211>'' AND ''generation•<par3>'' = ''generation•<long_enigma•refuge•lastCancelledGeneration211>'' AND ''owner•<par2>'' = ''owner•<string_enigma•refuge•owner>'''
+  poke:
+  - target: <par1>
+    pars: enigma•refuge•placementCancelledRetire211, <zdo>, <par2>, <par3>
+  - target: <string_enigma•refuge•actor>
+    parameter: enigma•refuge•placementFailedMessage
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•placementCancelledRetire211
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCommitted, 0
+  - int, enigma•refuge•placementCancelled211, 1
+  bannedFilters:
+  - int, tamed, 1
+  condition: '''<par3>'' != '''' AND ''generation•<par3>'' = ''generation•<long_enigma•refuge•placementGeneration>'' AND ''owner•<par2>'' = ''owner•<string_enigma•refuge•owner>'''
+  remove: true
+  triggerRules: false
+- prefab: Skull1
+  type: poke, enigma•refuge•destroyRefund
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•credits, 2
+  condition: ('<string_enigma•refuge•transaction>' = 'placementCommitted' OR '<string_enigma•refuge•transaction>' = 'placementReconciling') AND 'owner•<par2>' = 'owner•<string_enigma•refuge•owner>' AND '<par4>' != '' AND 'generation•<par4>' = 'generation•<long_enigma•refuge•placementGeneration>' AND (<long_enigma•refuge•placementGeneration> > 0 OR 'id•<par1>' = 'id•<string_enigma•refuge•placementGenerator>')
+  data: enigmaRefugeDestroyedSettlement1211
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•destroyRefund, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8=legacy>
+    delay: 0.01
+- prefab: Skull1
+  type: poke, enigma•refuge•destroyRefund
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•credits, 1
+  condition: ('<string_enigma•refuge•transaction>' = 'placementCommitted' OR '<string_enigma•refuge•transaction>' = 'placementReconciling') AND 'owner•<par2>' = 'owner•<string_enigma•refuge•owner>' AND '<par4>' != '' AND 'generation•<par4>' = 'generation•<long_enigma•refuge•placementGeneration>' AND (<long_enigma•refuge•placementGeneration> > 0 OR 'id•<par1>' = 'id•<string_enigma•refuge•placementGenerator>')
+  data: enigmaRefugeDestroyedSettlement2211
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•destroyRefund, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8=legacy>
+    delay: 0.01
+- prefab: Skull1
+  type: poke, enigma•refuge•destroyRefund
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•credits, 0
+  condition: ('<string_enigma•refuge•transaction>' = 'placementCommitted' OR '<string_enigma•refuge•transaction>' = 'placementReconciling') AND 'owner•<par2>' = 'owner•<string_enigma•refuge•owner>' AND '<par4>' != '' AND 'generation•<par4>' = 'generation•<long_enigma•refuge•placementGeneration>' AND (<long_enigma•refuge•placementGeneration> > 0 OR 'id•<par1>' = 'id•<string_enigma•refuge•placementGenerator>')
+  data: enigmaRefugeDestroyedSettlement3211
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•destroyRefund, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8=legacy>
+    delay: 0.01
+- prefab: Skull1
+  type: create
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  condition: ('<string_enigma•refuge•transaction>' = 'placementCommitted' OR '<string_enigma•refuge•transaction>' = 'placementReconciling')
+  poke:
+  - self: true
+    parameter: enigma•refuge•placementRetry211
+    delay: 0.1
+- prefab: Player
+  type: poke, enigma•refuge•placementPendingCommand211 *
+  condition: '"actor•<zdo>" = "actor•<par1>" AND <owner> != 0 AND <int_dead> = 0'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Your Refuge is still pending; your credit is reserved.
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•refuge•placementUncertainNotice211
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.BuildersRefuge.RefugeConfirmationIsStillPendingYourCredit>
+- prefab: piece_shieldgenerator
+  types:
+  - poke, enigma•refuge•placementGeneratorTimeout
+  - poke, enigma•refuge•placementAbort
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCommitted, 0
+  - int, enigma•refuge•placementCancelled211, 0
+  condition: '''<par1>'' != '''' AND ''generation•<par1>'' = ''generation•<long_enigma•refuge•placementGeneration>'''
+  poke:
+  - prefab: Skull1
+    position: <enigmaRefugeBankX>,<enigmaRefugeBankZ>,<enigmaRefugeBankY>
+    maxDistance: 4
+    maxHeight: 4
+    limit: 1
+    filters:
+    - int, enigma•refuge•ledger, 1
+    - int, enigma•refuge•schema, 11
+    - string, enigma•refuge•owner, <string_enigma•refuge•owner>
+    - long, enigma•refuge•placementGeneration, <long_enigma•refuge•placementGeneration>
+    parameter: enigma•refuge•placementRetry211
+    delay: 0.01
+- prefab: piece_shieldgenerator
+  type: create
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCancelled211, 1
+  poke:
+  - self: true
+    parameter: enigma•refuge•placementCancelRecovery211
+    delay: 0.1
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•placementCancelRecovery211
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCancelled211, 1
+  - int, enigma•refuge•placementCommitted, 0
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    position: <enigmaRefugeBankX>,<enigmaRefugeBankZ>,<enigmaRefugeBankY>
+    maxDistance: 4
+    maxHeight: 4
+    filterLimit: 12
+    filters:
+    - int, enigma•refuge•ledger, 1, 2
+    - int, enigma•refuge•schema, 11, 2
+    - string, enigma•refuge•owner, <string_enigma•refuge•owner>, 2
+    - long, enigma•refuge•placementGeneration, <long_enigma•refuge•placementGeneration>, 2
+    - string, enigma•refuge•transaction, placementReconciling, 2
+    - int, enigma•refuge•credits, 0;2, 2
+    - string, enigma•refuge•placementGenerator, <zdo>
+    bannedFilters:
+    - long, enigma•refuge•placementGeneration, -9223372036854775808;0, 1
+  poke:
+  - prefab: Skull1
+    position: <enigmaRefugeBankX>,<enigmaRefugeBankZ>,<enigmaRefugeBankY>
+    maxDistance: 4
+    maxHeight: 4
+    limit: 1
+    filterLimit: 12
+    filters:
+    - int, enigma•refuge•ledger, 1, 2
+    - int, enigma•refuge•schema, 11, 2
+    - string, enigma•refuge•owner, <string_enigma•refuge•owner>, 2
+    - long, enigma•refuge•placementGeneration, <long_enigma•refuge•placementGeneration>, 2
+    - string, enigma•refuge•transaction, placementReconciling, 2
+    - int, enigma•refuge•credits, 0;2, 2
+    - string, enigma•refuge•placementGenerator, <zdo>
+    bannedFilters:
+    - long, enigma•refuge•placementGeneration, -9223372036854775808;0, 1
+    pars: enigma•refuge•placementCancelRecoveryReceipt211, <zdo>, <string_enigma•refuge•owner>, <long_enigma•refuge•placementGeneration>
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•placementCancelRecovery211
+  fallback: true
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCancelled211, 1
+  - int, enigma•refuge•placementCommitted, 0
+  poke:
+  - prefab: Skull1
+    position: <enigmaRefugeBankX>,<enigmaRefugeBankZ>,<enigmaRefugeBankY>
+    maxDistance: 4
+    maxHeight: 4
+    limit: 1
+    filters:
+    - int, enigma•refuge•ledger, 1
+    - int, enigma•refuge•schema, 11
+    - string, enigma•refuge•owner, <string_enigma•refuge•owner>
+    pars: enigma•refuge•placementRetireReceipt211, <zdo>, <string_enigma•refuge•owner>, <long_enigma•refuge•placementGeneration>
+- prefab: Skull1
+  type: poke, enigma•refuge•placementCancelRecoveryReceipt211
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  condition: ('<string_enigma•refuge•transaction>' = 'placementCommitted' OR '<string_enigma•refuge•transaction>' = 'placementReconciling') AND '<par3>' != '' AND 'generation•<par3>' = 'generation•<long_enigma•refuge•placementGeneration>' AND 'owner•<par2>' = 'owner•<string_enigma•refuge•owner>' AND (<long_enigma•refuge•placementGeneration> > 0 OR 'id•<par1>' = 'id•<string_enigma•refuge•placementGenerator>')
+  data: string, enigma•refuge•placementGenerator, <par1>
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•refuge•placementCancelled211, <par1>, <par2>, <par3>
+    delay: 0.01
+- prefab: Skull1
+  type: poke, enigma•refuge•placementRetireReceipt211
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  condition: '''owner•<par2>'' = ''owner•<string_enigma•refuge•owner>'' AND ''<par3>'' != '''' AND (<long_enigma•refuge•placementGeneration> > <par3> OR (''generation•<par3>'' = ''generation•<long_enigma•refuge•lastCancelledGeneration211>'' AND (<par3> > 0 OR ''id•<par1>'' = ''id•<string_enigma•refuge•lastCancelledGenerator211>'')))'
+  poke:
+  - target: <par1>
+    pars: enigma•refuge•placementCancelledRetire211, <zdo>, <par2>, <par3>
+- prefab: Skull1
+  type: poke, enigma•refuge•placementRetireRecovery211
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  condition: '''id•<string_enigma•refuge•lastCancelledGenerator211>'' != ''id•'''
+  poke:
+  - target: <string_enigma•refuge•lastCancelledGenerator211>
+    pars: enigma•refuge•placementCancelledRetire211, <zdo>, <string_enigma•refuge•owner>, <long_enigma•refuge•lastCancelledGeneration211>
+- prefab: Player
+  type: state, resetcloth
+  globalKeys: enigma•refuge•used
+  condition: <realtime> >= <long_ewp_enigma•refuge•cancelProbeAfter211=<long_enigma•refuge•cancelProbeAfter211>>
+  data: long, ewp_enigma•refuge•cancelProbeAfter211, <addlong_<realtime>_30>
+  injectData: true
+  poke:
+  - prefab: piece_shieldgenerator
+    maxDistance: 64
+    maxHeight: 64
+    limit: 4
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCancelled211, 1
+    parameter: enigma•refuge•placementCancelRecovery211
+    delay: 0.1
+
+- valueGroup: refuge08Text.DuplicateLedger
+  values:
+  - "Ask the host to check your multiple Refuge records before placing another."
+- prefab: Skull1
+  type: poke, enigma•refuge•finderSlot
+  filters:
+  - int, enigma•refuge•ledger, 1
+  - int, enigma•refuge•schema, 11
+  - string, enigma•refuge•kind, account
+  - string, enigma•refuge•owner, <par2>
+  poke:
+  - prefab: piece_shieldgenerator
+    position: <par4>,<par5>,<par6>
+    maxDistance: 0.08
+    maxHeight: 0.08
+    limit: 1
+    filters:
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•placementCommitted, 1
+    - int, enigma•refuge•removalCommitted, 0
+    - string, enigma•refuge•state, active
+    - string, enigma•refuge•owner, <par2>
+    pars: enigma•refuge•finderGenerator, <par1>, <par2>, <zdo>, <par4>, <par5>, <par6>, <par7>
+  - target: <par1>
+    pars: enigma•navigation365•refugeMissing, <par4>, <par5>, <par7>, <par6>, <par2>, <par1>, <pokecount_piece_shieldgenerator=0>
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•finderGenerator
+  condition: <int_enigma•refuge•schema> = 11 AND <int_enigma•refuge•generator> = 1 AND <int_enigma•refuge•placementCommitted> = 1 AND <int_enigma•refuge•removalCommitted> = 0 AND '<string_enigma•refuge•state>' = 'active' AND '<string_enigma•refuge•owner>' = '<par2>' AND <distance_<x>,<z>,0_<par4>,<par5>,0> <= 0.08 AND <abs_<sub_<y>_<par6>>> <= 0.08
+  poke:
+  - target: <par1>
+    pars: enigma•navigation365•refugeCurrent, <x>, <z>, <par7>, <y>, <par2>, <par1>
+- prefab: piece_shieldgenerator
+  type: poke, enigma•refuge•finderGenerator
+  fallback: true
+  poke:
+  - target: <par1>
+    pars: enigma•navigation365•refugeRecorded, <par4>, <par5>, <par7>, <par6>, <par2>, <par1>
+- prefab: Player
+  type: poke, enigma•navigation365•refugeCurrent
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''<pchar>'' = ''<cid>'')) AND ''<par5>'' = ''<pid>'' AND ''<par6>'' = ''<zdo>'''
+  poke:
+  - self: true
+    pars: enigma•refuge•nearestRefuge, <par1>, <par2>, <par3>, <par4>, verified
+- prefab: Player
+  type: poke, enigma•navigation365•refugeRecorded
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''<pchar>'' = ''<cid>'')) AND ''<par5>'' = ''<pid>'' AND ''<par6>'' = ''<zdo>'''
+  poke:
+  - self: true
+    pars: enigma•refuge•nearestRefuge, <par1>, <par2>, <par3>, <par4>, recorded
+- prefab: Player
+  type: poke, enigma•navigation365•refugeMissing
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''<pchar>'' = ''<cid>'')) AND ''<par5>'' = ''<pid>'' AND ''<par6>'' = ''<zdo>'' AND <par7> = 0'
+  poke:
+  - self: true
+    pars: enigma•refuge•nearestRefuge, <par1>, <par2>, <par3>, <par4>, recorded
+
+- prefab: Player
+  type: poke, enigma•placement•refugePrepared
+  condition: '''<zdo>'' = ''<par1>'' AND ''<pid>'' = ''<par2>'' AND <int_dead> = 0 AND ''actor•<load_enigma•refuge•prepare••<globalkey_enigma•world•id=unbound>•<cid>•actor>'' = ''actor•<zdo>'' AND <sublong_<load_enigma•refuge•prepare••<globalkey_enigma•world•id=unbound>•<cid>•until=0>_<realtime>> > 0 AND <sublong_<load_enigma•refuge•prepare••<globalkey_enigma•world•id=unbound>•<cid>•until=0>_<realtime>> <= 4'
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    position: <enigmaRefugeBankX>,<enigmaRefugeBankZ>,<enigmaRefugeBankY>
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, enigma•refuge•ledger, 1
+    - int, enigma•refuge•schema, 11
+    - string, enigma•refuge•kind, account
+    - string, enigma•refuge•owner, <pid>
+  exec: <clear_enigma•refuge•prepare••<globalkey_enigma•world•id=unbound>•<cid>•actor> <clear_enigma•refuge•prepare••<globalkey_enigma•world•id=unbound>•<cid>•until>
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Choose a spot and use <color=yellow>/say refuge</color>.</color><enigma•commandHud•upper>
+    3: int, 0
+
+# Shared exact LocationProxy families for construction placement checks.
+- name: enigma•buildSites4256•1
+  ints:
+  - location, -993959758,134778294,423118146,1407238330
+- name: enigma•buildSites4256•2
+  ints:
+  - location, -1652154393,-1109234271,-1014165934,330899857
+
+- name: enigma•refuge•sweepSkip5012•tame
+  ints:
+  - tamed, 1
+  - enigma•refuge•removalPending, 0
+- name: enigma•refuge•sweepSkip5012•bossFixture
+  ints:
+  - enigma•bosstest33•owned, 1
+  - enigma•refuge•removalPending, 0
+- name: enigma•refuge•sweepSkip5012•privateFixture
+  ints:
+  - tfAFK•fixture, 1
+  - enigma•refuge•removalPending, 0
+- name: enigma•refuge•sweepSkip5012•buildFixture
+  ints:
+  - bf132•owned, 1
+  - enigma•refuge•removalPending, 0

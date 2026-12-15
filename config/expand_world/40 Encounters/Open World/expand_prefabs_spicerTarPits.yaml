@@ -1,0 +1,129 @@
+
+# Tar Pits escalate in bounded waves instead of multiplying every initial Growth.
+# Primary roll has one caller: the immediately dispatched self-poke from the 30 m create gate.
+- prefab: BlobTar
+  globalKeys: allowspicers
+  type: create
+  locations: TarPit1,TarPit2,TarPit3
+  locationDistance: 30
+  poke:
+  - self: true
+    parameter: enigma•tarPit•primaryRoll
+- prefab: BlobTar
+  globalKeys: allowspicers
+  type: poke, enigma•tarPit•primaryRoll
+  bannedFilter: int, arena•entity, 1
+  data: int, level, 2
+  injectData: true
+  weight: 0.5
+- prefab: BlobTar
+  globalKeys: allowspicers
+  type: poke, enigma•tarPit•primaryRoll
+  bannedFilter: int, arena•entity, 1
+  data: int, level, 3
+  injectData: true
+  weight: 0.2
+- prefab: BlobTar
+  globalKeys: allowspicers
+  type: poke, enigma•tarPit•primaryRoll
+  bannedFilter: int, arena•entity, 1
+  weight: 0.05
+  swap:
+  - prefab: BlobLava
+    delay: 0.1
+    data: int, level, 3
+    triggerRules: false
+- prefab: LocationProxy
+  globalKeys: allowspicers
+  type: create
+  filter: hash, location, TarPit1,TarPit2,TarPit3
+  spawn:
+  - prefab: BlobTar
+    data: enigma•tarPit•reinforcementLevel2
+    pos: <randi_-8_8>,<randi_-8_8>,0
+    snap: true
+    delay: 8
+    triggerRules: false
+  - prefab: fx_ShieldCharge_5
+    pos: 0,0,1
+    snap: true
+    delay: 8
+    triggerRules: false
+- prefab: LocationProxy
+  globalKeys: allowspicers
+  type: create
+  filter: hash, location, TarPit1,TarPit2,TarPit3
+  chance: 0.5
+  spawn:
+  - prefab: BlobTar
+    data: enigma•tarPit•reinforcementLevel3
+    pos: <randi_-10_10>,<randi_-10_10>,0
+    snap: true
+    delay: 18
+    triggerRules: false
+  - prefab: fx_ShieldCharge_5
+    pos: 0,0,1
+    snap: true
+    delay: 18
+    triggerRules: false
+- prefab: LocationProxy
+  globalKeys: allowspicers
+  type: create
+  filter: hash, location, TarPit1,TarPit2,TarPit3
+  chance: 0.2
+  poke:
+  - self: true
+    parameter: enigma•tarPit•varietyRoll
+    delay: 28
+- prefab: LocationProxy
+  globalKeys: allowspicers
+  type: poke, enigma•tarPit•varietyRoll
+  filter: hash, location, TarPit1,TarPit2,TarPit3
+  poke:
+  - self: true
+    weight: 0.25
+    pars: enigma•tarPit•emitVariety4569, Blob
+  - self: true
+    weight: 0.2
+    pars: enigma•tarPit•emitVariety4569, BlobElite
+  - self: true
+    weight: 0.35
+    pars: enigma•tarPit•emitVariety4569, BlobTar
+  - self: true
+    weight: 0.1
+    pars: enigma•tarPit•emitVariety4569, BlobFrost
+  - self: true
+    weight: 0.1
+    pars: enigma•tarPit•emitVariety4569, BlobLava
+- prefab: LocationProxy
+  globalKeys: allowspicers
+  type: poke, enigma•tarPit•emitVariety4569 *
+  filter: hash, location, TarPit1,TarPit2,TarPit3
+  condition: '''‖b•<par1>‖'' IN ''‖b•Blob‖,‖b•BlobElite‖,‖b•BlobTar‖,‖b•BlobFrost‖,‖b•BlobLava‖'''
+  spawn:
+  - prefab: <par1>
+    data: enigma•tarPit•reinforcementLevel2
+    pos: <randi_-12_12>,<randi_-12_12>,0
+    snap: true
+    triggerRules: false
+  - prefab: fx_ShieldCharge_5
+    pos: 0,0,1
+    snap: true
+    triggerRules: false
+- prefab: BlobTar
+  globalKeys: allowspicers
+  type: destroy
+  locations: TarPit1,TarPit2,TarPit3
+  locationDistance: 30
+  bannedFilters:
+  - int, ewp_enigma•tarPit•reinforcement, 1
+  - int, arena•entity, 1
+  chance: 0.35
+  spawn:
+  - prefab: BlobTar
+    data: enigma•tarPit•reinforcementLevel2
+    triggerRules: false
+    pos: <randi_-10_10>,<randi_-10_10>,0
+    snap: true
+    delay: <summonDelayRoller>
+  bannedGlobalKeys: enigma•maintenance•creatureCull

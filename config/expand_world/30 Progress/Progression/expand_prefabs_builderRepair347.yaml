@@ -1,0 +1,138 @@
+# Deliberate one-piece repair; native station reach and owner RPC only. No recurring scan.
+# Nearest owned piece is selected, then damage checked. A healthy nearest piece is not skipped.
+- prefab: Player
+  type: say, builder repair
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>'' AND <owner> != 0 AND <int_dead>
+    = 0 AND ''<trim_<par>>'' = ''builder repair'' AND <min_320_<max_0_<load_<builderXP.Account>•experience=<mullong_<builderXP.Bool•<eq_platform•<load_builderXP•legacyClaim•<pid>=<platform>>_platform•<platform>>>_<load_<pid>•builder•experience=0>>>>> >= 160 AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound''
+    AND ''<pid>'' != '''' AND ''<platform>'' != '''''
+  cancel: true
+  exec:
+  - function: <save_<cid>•builder•experience_<builderXP.Current>>
+    condition: <load_<cid>•builder•experience=0> != <min_320_<max_0_<load_<builderXP.Account>•experience=<mullong_<builderXP.Bool•<eq_platform•<load_builderXP•legacyClaim•<pid>=<platform>>_platform•<platform>>>_<load_<pid>•builder•experience=0>>>>>
+  - function: <save_care347•repair•<globalkey_enigma•world•id=unbound>•<cid>•token_<ticks>> <save_care347•repair•<globalkey_enigma•world•id=unbound>•<cid>•state_1> <save_care347•repair•<globalkey_enigma•world•id=unbound>•<cid>•position_<pos>>
+  poke:
+  - prefab: piece_workbench,forge,piece_stonecutter,blackforge,piece_magetable,piece_artisanstation,piece_preptable
+    maxDistance: 10
+    maxHeight: 10
+    filter: long, creator, <cid>
+    limit: 32
+    pars: care347•station, <cid>, <zdo>, <load_care347•repair•<globalkey_enigma•world•id=unbound>•<cid>•token=none>
+  - self: true
+    pars: care347•repairOutcome, <load_care347•repair•<globalkey_enigma•world•id=unbound>•<cid>•token=none>, first
+    delay: 0.05
+  - self: true
+    pars: care347•repairOutcome, <load_care347•repair•<globalkey_enigma•world•id=unbound>•<cid>•token=none>, final
+    delay: 2.5
+- prefab: piece_workbench,forge,piece_stonecutter,blackforge,piece_magetable,piece_artisanstation,piece_preptable
+  type: poke, care347•station
+  condition: '''<par1>'' != '''' AND ''<par1>'' != ''0'' AND ''<load_<par1>enigma•online•actor>'' = ''<par2>'' AND ''<par3>'' = ''<load_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•token=none>''
+    AND <load_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•state=0> = 1 AND <load_<par1>•builder•experience=0> >= 160 AND <sublong_<ticks>_<par3>> >= 0 AND <sublong_<ticks>_<par3>>
+    <= 30000000 AND ''cid•<long_creator>'' = ''cid•<par1>'' AND <float_CraftingStation.m_useDistance=0> > 0 AND <distance_<pos>_<load_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•position=0,0,0>>
+    <= <float_CraftingStation.m_useDistance=0>'
+  exec: <save_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•state_4>
+  poke:
+  - prefab: Piece
+    position: <load_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•position=0,0,0>
+    maxDistance: <float_CraftingStation.m_useDistance=0>
+    maxHeight: <float_CraftingStation.m_useDistance=0>
+    filter: long, creator, <par1>
+    limit: 1
+    self: true
+    pars: care347•repair, <par1>, <par2>, <par3>
+- prefab: Piece
+  type: poke, care347•repair
+  condition: '''<par1>'' != '''' AND ''<par1>'' != ''0'' AND ''<load_<par1>enigma•online•actor>'' = ''<par2>'' AND ''<par3>'' = ''<load_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•token=none>''
+    AND <load_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•state=0> = 4 AND <load_<par1>•builder•experience=0> >= 160 AND <sublong_<ticks>_<par3>> >= 0 AND <sublong_<ticks>_<par3>>
+    <= 30000000 AND ''cid•<long_creator>'' = ''cid•<par1>'' AND <float_WearNTear.m_health=0> > 0 AND <float_health=<float_WearNTear.m_health=0>> > 0 AND <float_health=<float_WearNTear.m_health=0>>
+    < <float_WearNTear.m_health=0>'
+  exec: <save_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•state_2> <save_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•target_<zdo>>
+  objectRpc:
+  - name: RPC_Repair
+    target: owner
+  poke:
+  - self: true
+    pars: care347•repairReceipt, <par1>, <par2>, <par3>
+    delay: 0.2
+  - self: true
+    pars: care347•repairReceipt, <par1>, <par2>, <par3>
+    delay: 0.85
+  - self: true
+    pars: care347•repairReceipt, <par1>, <par2>, <par3>
+    delay: 1.5
+- prefab: Piece
+  type: poke, care347•repair
+  condition: '''<par1>'' != '''' AND ''<par1>'' != ''0'' AND ''<load_<par1>enigma•online•actor>'' = ''<par2>'' AND ''<par3>'' = ''<load_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•token=none>''
+    AND <load_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•state=0> = 4 AND <load_<par1>•builder•experience=0> >= 160 AND <sublong_<ticks>_<par3>>
+    >= 0 AND <sublong_<ticks>_<par3>> <= 30000000 AND ''cid•<long_creator>'' = ''cid•<par1>'' AND <float_WearNTear.m_health=0> > 0 AND <float_health=<float_WearNTear.m_health=0>>
+    > 0 AND <float_health=<float_WearNTear.m_health=0>> >= <float_WearNTear.m_health=0>'
+  exec: <save_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•state_5>
+- prefab: Piece
+  type: poke, care347•repairReceipt
+  condition: '''<par3>'' = ''<load_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•token=none>'' AND ''<load_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•target=none>''
+    = ''<zdo>'' AND <load_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•state=0> = 2 AND <float_WearNTear.m_health=0> > 0 AND <float_health=<float_WearNTear.m_health=0>>
+    >= <float_WearNTear.m_health=0>'
+  exec: <save_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•state_3>
+  poke:
+  - target: <par2>
+    pars: care347•repairDone
+- prefab: Player
+  type: poke, care347•repairDone
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>'' AND <owner> != 0 AND <int_dead> = 0'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Piece repaired.</color><enigma•commandHud•upper>
+    3: int, 0
+- prefab: Player
+  type: say, builder repair
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>'' AND <owner> != 0 AND <int_dead> = 0 AND ''<trim_<par>>''
+    = ''builder repair'' AND <min_320_<max_0_<load_<builderXP.Account>•experience=<mullong_<builderXP.Bool•<eq_platform•<load_builderXP•legacyClaim•<pid>=<platform>>_platform•<platform>>>_<load_<pid>•builder•experience=0>>>>> < 160 AND ''<pid>'' != '''' AND ''<platform>'' != '''''
+  cancel: true
+  exec:
+  - function: <save_<cid>•builder•experience_<builderXP.Current>>
+    condition: <load_<cid>•builder•experience=0> != <min_320_<max_0_<load_<builderXP.Account>•experience=<mullong_<builderXP.Bool•<eq_platform•<load_builderXP•legacyClaim•<pid>=<platform>>_platform•<platform>>>_<load_<pid>•builder•experience=0>>>>>
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Builder repair unlocks at 160 XP.
+    3: int, 0
+- prefab: Player
+  type: poke, care347•repairOutcome
+  condition: '''<par2>'' = ''first'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>'' AND <owner> != 0 AND <int_dead> = 0 AND ''t•<par1>'' != ''t•'' AND ''t•<par1>'' != ''t•none'' AND ''t•<par1>'' = ''t•<load_care347•repair•<globalkey_enigma•world•id=unbound>•<cid>•token=none>'' AND <load_care347•repair•<globalkey_enigma•world•id=unbound>•<cid>•state=0> = 1)'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Move closer to a crafting station you built.
+    3: int, 0
+- prefab: Player
+  type: poke, care347•repairOutcome
+  condition: '''<par2>'' = ''first'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>'' AND <owner> != 0 AND <int_dead> = 0 AND ''t•<par1>'' != ''t•'' AND ''t•<par1>'' != ''t•none'' AND ''t•<par1>'' = ''t•<load_care347•repair•<globalkey_enigma•world•id=unbound>•<cid>•token=none>'' AND <load_care347•repair•<globalkey_enigma•world•id=unbound>•<cid>•state=0> = 4)'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Move closer to the damaged piece.
+    3: int, 0
+- prefab: Player
+  type: poke, care347•repairOutcome
+  condition: '''<par2>'' = ''first'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<load_<cid>enigma•online•actor>''
+    = ''<zdo>'' AND <owner> != 0 AND <int_dead> = 0 AND ''t•<par1>'' != ''t•'' AND ''t•<par1>'' != ''t•none'' AND ''t•<par1>'' = ''t•<load_care347•repair•<globalkey_enigma•world•id=unbound>•<cid>•token=none>''
+    AND <load_care347•repair•<globalkey_enigma•world•id=unbound>•<cid>•state=0> = 5)'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, The nearest piece isn’t damaged.
+    3: int, 0
+- prefab: Player
+  type: poke, care347•repairOutcome
+  condition: '''<par2>'' = ''final'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>'' AND <owner> != 0 AND <int_dead> = 0 AND ''t•<par1>'' != ''t•'' AND ''t•<par1>'' != ''t•none'' AND ''t•<par1>'' = ''t•<load_care347•repair•<globalkey_enigma•world•id=unbound>•<cid>•token=none>'' AND <load_care347•repair•<globalkey_enigma•world•id=unbound>•<cid>•state=0> = 2)'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Repair wasn’t confirmed.
+    3: int, 0

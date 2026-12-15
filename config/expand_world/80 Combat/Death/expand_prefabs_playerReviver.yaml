@@ -1,0 +1,1631 @@
+# lifecycle counters stay server-only so revive polling cannot supersede client inventory saves.
+# Reads retain legacy grave/effect values as fallbacks; recovery remains native.
+- prefab: Player,Player_tombstone
+  type: poke, enigma•death•recordAccepted
+  condition: (('cid•<long_playerID>' = 'cid•<par_1>' AND <long_playerID> != 0) OR ('cid•<long_owner>' = 'cid•<par_1>' AND <long_owner> != 0)) AND '<par_2>' != '' AND '<par_2>' != '0'
+    AND <addlong_0_<load_enigma•death•record•<par_1>•<par_2>•counted>> = 1 AND '<load_<par_1>enigma•death•latestId>' = '<par_2>' AND <addlong_0_<load_enigma•death•record•<par_1>•<par_2>•reviveApplied>>
+    != 1
+  exec:
+  - function: <save_<par_1>enigma•revive•oldAnchor_<load_<par_1>enigma•revive•anchorActor>> <save_<par_1>enigma•revive•oldDeath_<load_<par_1>enigma•revive•deathId>> <save_enigma•death•record•<par_1>•<par_2>•reviveApplied_1> <save_<par_1>enigma•revive•normalizedId_<par_2>> <clear_<par_1>enigma•revive•bodyActor> <clear_<par_1>enigma•revive•bodyReadyAt> <clear_<par_1>enigma•revive•attemptClaim> <save_<par_1>enigma•revive•deathActor_<load_enigma•death•record•<par_1>•<par_2>•actor>> <save++_<par_1>enigma•revive•serial> <save_<par_1>enigma•revive•deathId_rv2•<par_1>•<load_<par_1>enigma•revive•serial>> <save_<par_1>enigma•revive•deathAt_<load_enigma•death•record•<par_1>•<par_2>•at>> <save_<par_1>enigma•revive•deathTicks_<load_enigma•death•record•<par_1>•<par_2>•ticks>>
+      <save_<par_1>enigma•revive•opensAt_<addlong_<load_enigma•death•record•<par_1>•<par_2>•at>_20>> <save_<par_1>enigma•revive•expiresAt_<addlong_<load_enigma•death•record•<par_1>•<par_2>•at>_1800>>  <save_<par_1>enigma•revive•state_0> <save_<par_1>enigma•revive•deathX_<load_enigma•death•record•<par_1>•<par_2>•x>> <save_<par_1>enigma•revive•deathZ_<load_enigma•death•record•<par_1>•<par_2>•z>> <save_<par_1>enigma•revive•deathY_<load_enigma•death•record•<par_1>•<par_2>•y>> <clear_<par_1>enigma•revive•graveActor> <clear_<par_1>enigma•revive•rescuer> <clear_<par_1>enigma•revive•rescuerActor> <clear_<par_1>enigma•revive•pulseCount> <clear_<par_1>enigma•revive•nextPulse> <clear_<par_1>enigma•revive•nextPoll>
+      <clear_<par_1>enigma•revive•recallActor> <clear_<par_1>enigma•revive•recallToken> <clear_<par_1>enigma•revive•recallX> <clear_<par_1>enigma•revive•recallZ> <clear_<par_1>enigma•revive•recallY> <save_<par_1>enigma•revive•offerVersion_3> <save_<par_1>enigma•revive•latestDeathId_<load_<par_1>enigma•revive•deathId>> <clear_<par_1>enigma•revive•pulseLeaseUntil> <save_<par_1>enigma•revive•world_<globalkey_enigma•world•id=unbound>> <clear_<par_1>enigma•revive•anchorActor> <clear_<par_1>enigma•revive•noGraveActor> <clear_<par_1>enigma•revive•noGraveReceipt> <clear_<par_1>enigma•revive•claimUntil> <clear_<par_1>enigma•revive•inputToken>
+  - condition: '''w•<globalkey_enigma•world•id=unbound>'' != ''w•'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND <load_enigma•revive365•scanWindowUntil•<globalkey_enigma•world•id=unbound>=0> = 0'
+    function: <save_enigma•revive365•scanWindowUntil•<globalkey_enigma•world•id=unbound>_<addlong_<realtime>_1800>>
+  - condition: '''w•<globalkey_enigma•world•id=unbound>'' != ''w•'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND <sublong_<load_<par_1>enigma•revive•expiresAt=0>_<load_enigma•revive365•scanWindowUntil•<globalkey_enigma•world•id=unbound>=0>> > 0'
+    function: <save_enigma•revive365•scanWindowUntil•<globalkey_enigma•world•id=unbound>_<load_<par_1>enigma•revive•expiresAt=0>>
+  poke:
+  - target: <load_<par_1>enigma•revive•oldAnchor>
+    pars: enigma•revive365•retireOld, <load_<par_1>enigma•revive•oldDeath>
+  - self: <eq_<prefab>_Player>
+    pars: enigma•revive365•armNoGrave, <par_1>, <par_2>
+  separate: true
+  commands:
+  - setkey enigma•revive•used
+- prefab: Player,Player_tombstone
+  type: poke, enigma•death•recordMetadata
+  condition: (('cid•<long_playerID>' = 'cid•<par_1>' AND <long_playerID> != 0) OR ('cid•<long_owner>' = 'cid•<par_1>' AND <long_owner> != 0)) AND '<par_2>' != '' AND '<par_2>' != '0'
+    AND <addlong_0_<load_enigma•death•record•<par_1>•<par_2>•counted>> = 1 AND '<load_<par_1>enigma•death•latestId>' = '<par_2>' AND '<load_<par_1>enigma•revive•normalizedId>' = '<par_2>'
+  exec:
+  - function: <save_<par_1>enigma•revive•deathTicks_<load_enigma•death•record•<par_1>•<par_2>•ticks>> <save_<par_1>enigma•revive•deathAt_<load_enigma•death•record•<par_1>•<par_2>•at>> <save_<par_1>enigma•revive•opensAt_<addlong_<load_enigma•death•record•<par_1>•<par_2>•at>_20>> <save_<par_1>enigma•revive•expiresAt_<addlong_<load_enigma•death•record•<par_1>•<par_2>•at>_1800>>
+  - condition: '''w•<globalkey_enigma•world•id=unbound>'' != ''w•'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND <load_enigma•revive365•scanWindowUntil•<globalkey_enigma•world•id=unbound>=0> = 0'
+    function: <save_enigma•revive365•scanWindowUntil•<globalkey_enigma•world•id=unbound>_<addlong_<realtime>_1800>>
+  - condition: '''w•<globalkey_enigma•world•id=unbound>'' != ''w•'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND <sublong_<load_<par_1>enigma•revive•expiresAt=0>_<load_enigma•revive365•scanWindowUntil•<globalkey_enigma•world•id=unbound>=0>> > 0'
+    function: <save_enigma•revive365•scanWindowUntil•<globalkey_enigma•world•id=unbound>_<load_<par_1>enigma•revive•expiresAt=0>>
+  poke:
+  - self: <eq_<prefab>_Player>
+    pars: enigma•revive365•armNoGrave, <par_1>, <par_2>
+  separate: true
+- prefab: Player_tombstone
+  type: create
+  poke:
+  - self: true
+    pars: enigma•revive•bind
+    delay: 1
+  - self: true
+    pars: enigma•revive•bind
+    delay: 3
+  - self: true
+    pars: enigma•revive•bind
+    delay: 6
+  - self: true
+    pars: enigma•revive•bind
+    delay: 12
+  separate: true
+- prefab: FireFlies
+  type: create
+  filter: int, enigma•revive•marker, 1
+  remove: true
+  triggerRules: false
+  separate: true
+- prefab: Player
+  poke:
+  - self: true
+    pars: enigma•revive•registerBody
+    delay: 1
+  - self: true
+    pars: enigma•revive•registerBody
+    delay: 3
+  - prefab: FireFlies
+    maxDistance: 60
+    maxHeight: 60
+    limit: 32
+    pars: enigma•revive•legacyClose
+    filter: int, enigma•revive•marker, 1
+  - self: true
+    pars: enigma•revive•registerBody
+    delay: 6
+  - self: true
+    pars: enigma•revive•registerBody
+    delay: 12
+  types:
+  - create
+  - state, join
+  - state, respawn
+  separate: true
+- prefab: FireFlies
+  type: poke, enigma•revive•legacyClose
+  filter: int, enigma•revive•marker, 1
+  remove: true
+  triggerRules: false
+  separate: true
+- prefab: Player
+  types:
+  - create
+  - state, join
+  - state, leave
+  - state, respawn
+  separate: true
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>''
+    = ''cid•<long_playerID>'''
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•sessionCurrent_<addlong_1_<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•sessionCurrent>>>>
+  poke:
+  - self: true
+    pars: enigma•revive116•reconcile
+    delay: 1
+- prefab: Player
+  type: poke, enigma•revive•registerBody
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'
+    AND '<load_<cid>enigma•online•actor>' = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND ('<zdo>' != '<load_<cid>enigma•revive•deathActor>')
+    AND ('<zdo>' != '<load_<cid>enigma•revive•bodyActor>')
+  exec: <save_<cid>enigma•revive•bodyActor_<zdo>> <save_<cid>enigma•revive•bodyReadyAt_<addlong_<realtime>_3>>
+  poke:
+  - target: <load_<cid>enigma•revive•graveActor>
+    parameter: enigma•revive365•hintGrave
+    delay: 0.1
+  separate: true
+- prefab: Player
+  type: state, leave
+  condition: '''<load_<cid>enigma•revive•bodyActor>'' = ''<zdo>'''
+  exec: <clear_<cid>enigma•revive•bodyActor> <clear_<cid>enigma•revive•bodyReadyAt>
+  separate: true
+- prefab: Player_tombstone
+  type: poke, enigma•revive•bind
+  condition: ((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1))
+    AND (<long_owner> != 0) AND (<realtime> < <load_<long_owner>enigma•revive•expiresAt=0>) AND (<sublong_<long_timeOfDeath>_<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•graveTicks>>
+    = 0) AND ('<zdo>' = '<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•grave>') AND (<load_<long_owner>enigma•revive•state=0>
+    < 2) AND ((<int_ewp_enigma•revive•emptyAtBirth110> != 1 OR '<byte_items=unknown>' != 'bgAAAAAA'))) AND ('<zdo>' != '<load_<long_owner>enigma•revive•graveActor>'
+    OR '<zdo>' != '<load_<long_owner>enigma•revive•anchorActor>')
+  exec: <save_<long_owner>enigma•revive•oldAnchor_<load_<long_owner>enigma•revive•anchorActor>> <save_<long_owner>enigma•revive•graveActor_<zdo>> <save_<long_owner>enigma•revive•anchorActor_<zdo>>
+    <save_<long_owner>enigma•revive•visualGeneration_<addlong_1_<load_<long_owner>enigma•revive•visualGeneration=0>>> <save_<long_owner>enigma•revive•state_0>
+    <save_<long_owner>enigma•revive•claimSeq_<addlong_1_<load_<long_owner>enigma•revive•claimSeq=0>>> <clear_<long_owner>enigma•revive•claimUntil>
+  data: enigmaReviveGraveV2
+  injectData: true
+  poke:
+  - target: <load_<long_owner>enigma•revive•oldAnchor>
+    pars: enigma•revive365•retireOld, <load_<long_owner>enigma•revive•deathId>
+  - self: true
+    parameter: enigma•revive•resume
+    delay: 0.1
+  separate: true
+
+- name: enigmaReviveGraveV2
+  ints:
+  - enigma•revive•schema, 2
+  - ewp_enigma•revive365•available, 0
+  strings:
+  - enigma•revive365•graveBinding, <zdo>
+  - ewp_enigma•revive365•wakeDeath,
+  - ewp_enigma•revive365•wakeRun,
+  - enigma•revive•deathId, <load_<long_owner>enigma•revive•deathId>
+  - enigma•revive365•world, <globalkey_enigma•world•id=unbound>
+  - enigma•revive365•normalized, <load_<long_owner>enigma•revive•normalizedId>
+  longs:
+  - ewp_enigma•revive•expiresAt, <load_<long_owner>enigma•revive•expiresAt=0>
+  - ewp_enigma•revive•visualGeneration, <load_<long_owner>enigma•revive•visualGeneration=0>
+- prefab: Player_tombstone
+  types:
+  - create
+  - poke, enigma•revive•resume
+  filter: int, enigma•revive•schema, 2
+  condition: >-
+    '<string_enigma•revive365•graveBinding>' != '' AND '<string_enigma•revive365•graveBinding>' != '0:0' AND '<string_enigma•revive365•graveBinding>' != '<zdo>' AND '<string_enigma•revive365•graveBinding>' = '<load_<long_owner>enigma•revive•anchorActor>' AND '<string_enigma•revive365•graveBinding>' = '<load_<long_owner>enigma•revive•graveActor>' AND <long_owner> != 0 AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' = '<load_<long_owner>enigma•revive•world>' AND '<globalkey_enigma•world•id=unbound>' = '<string_enigma•revive365•world>' AND '<string_enigma•revive365•normalized>' != '' AND '<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>' AND '<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•death•latestId>' AND <load_enigma•death•record•<long_owner>•<string_enigma•revive365•normalized>•counted=0> = 1 AND '<string_enigma•revive•deathId>' != '' AND '<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>' AND '<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>' AND '<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>' AND <long_timeOfDeath> > 0 AND <sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>> = 0 AND <realtime> < <load_<long_owner>enigma•revive•expiresAt=0> AND <load_<long_owner>enigma•revive•state=0> = 0 AND <int_enigma•graveWarden•movePending> = 0
+  poke:
+  - self: true
+    parameter: enigma•revive365•probeGraveBinding
+  separate: true
+- prefab: Player_tombstone
+  type: poke, enigma•revive365•probeGraveBinding
+  poke:
+  - target: <string_enigma•revive365•graveBinding>
+    parameter: enigma•revive365•graveProbe
+  - self: <eq_<pokecount_1=0>_0>
+    pars: enigma•revive365•graveRebind, <string_enigma•revive365•graveBinding>, <pokecount_1=0>
+  separate: true
+- prefab: Player_tombstone
+  type: poke, enigma•revive365•graveRebind
+  filter: int, enigma•revive•schema, 2
+  condition: >-
+    <par2> = 0 AND '<par1>' = '<string_enigma•revive365•graveBinding>' AND '<string_enigma•revive365•graveBinding>' != '' AND '<string_enigma•revive365•graveBinding>' != '0:0' AND '<string_enigma•revive365•graveBinding>' != '<zdo>' AND '<string_enigma•revive365•graveBinding>' = '<load_<long_owner>enigma•revive•anchorActor>' AND '<string_enigma•revive365•graveBinding>' = '<load_<long_owner>enigma•revive•graveActor>' AND <long_owner> != 0 AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' = '<load_<long_owner>enigma•revive•world>' AND '<globalkey_enigma•world•id=unbound>' = '<string_enigma•revive365•world>' AND '<string_enigma•revive365•normalized>' != '' AND '<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>' AND '<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•death•latestId>' AND <load_enigma•death•record•<long_owner>•<string_enigma•revive365•normalized>•counted=0> = 1 AND '<string_enigma•revive•deathId>' != '' AND '<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>' AND '<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>' AND '<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>' AND <long_timeOfDeath> > 0 AND <sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>> = 0 AND <realtime> < <load_<long_owner>enigma•revive•expiresAt=0> AND <load_<long_owner>enigma•revive•state=0> = 0 AND <int_enigma•graveWarden•movePending> = 0
+  exec:
+  - condition: "'<load_enigma•death•record•<long_owner>•<string_enigma•revive365•normalized>•grave>' = '<par1>'"
+    function: <save_enigma•death•record•<long_owner>•<string_enigma•revive365•normalized>•grave_<zdo>>
+  - condition: "'<load_<long_owner>enigma•revive•recallActor>' = '<par1>'"
+    function: <save_<long_owner>enigma•revive•recallActor_<zdo>>
+  - function: <save_<long_owner>enigma•revive•graveActor_<zdo>> <save_<long_owner>enigma•revive•anchorActor_<zdo>> <clear_<long_owner>enigma•revive•pulseLeaseUntil>
+  data: string, enigma•revive365•graveBinding, <zdo>
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•revive•resume
+  separate: true
+
+- prefab: Player_tombstone,Skull1,Flies
+  types:
+  - create
+  - poke, enigma•revive•resume
+  filter: int, enigma•revive•schema, 2
+  condition: >-
+    (((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>' = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1)) AND (<long_owner> != 0) AND ('<string_enigma•revive•deathId>' != '') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>') AND ('<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>') AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive365•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>') AND ((<int_enigma•revive365•noGrave> = 1 OR (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>> = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')))) AND (<realtime> < <load_<long_owner>enigma•revive•expiresAt=0>) AND (<load_<long_owner>enigma•revive•state=0> < 2)) AND ('<string_ewp_enigma•revive365•wakeDeath>' != '<string_enigma•revive•deathId>' OR '<string_ewp_enigma•revive365•wakeRun>' != '<load_enigma•journey•runId>' OR '<string_ewp_enigma•revive365•wakeActor>' != '<zdo>')
+  data: enigmaReviveWake365
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•revive365•open, <string_enigma•revive•deathId>, <zdo>
+    delay: <max_0.1_<sublong_<load_<long_owner>enigma•revive•opensAt=0>_<realtime>>>
+  - self: true
+    pars: enigma•revive365•expire, <string_enigma•revive•deathId>, <zdo>
+    delay: <max_0.1_<sublong_<load_<long_owner>enigma•revive•expiresAt=0>_<realtime>>>
+  separate: true
+
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive365•open
+  filter: int, enigma•revive•schema, 2
+  condition: (((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1))
+    AND (<long_owner> != 0) AND ('<string_enigma•revive•deathId>' != '') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>')
+    AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>') AND ('<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>')
+    AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive365•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>') AND ((<int_enigma•revive365•noGrave> = 1 OR (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>>
+    = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')))) AND (<realtime> < <load_<long_owner>enigma•revive•expiresAt=0>) AND (<load_<long_owner>enigma•revive•state=0>
+    < 2)) AND ('<par1>' = '<string_enigma•revive•deathId>') AND ('<par2>' = '<zdo>') AND (<realtime> < <load_<long_owner>enigma•revive•opensAt=0>)
+  poke:
+  - self: true
+    pars: enigma•revive365•open, <par1>, <par2>
+    delay: <max_1_<sublong_<load_<long_owner>enigma•revive•opensAt=0>_<realtime>>>
+  separate: true
+
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive365•open
+  filter: int, enigma•revive•schema, 2
+  condition: ((((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1))
+    AND (<long_owner> != 0) AND ('<string_enigma•revive•deathId>' != '') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>')
+    AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>') AND ('<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>')
+    AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive365•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>') AND ((<int_enigma•revive365•noGrave> = 1 OR (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>>
+    = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')))) AND (<realtime> < <load_<long_owner>enigma•revive•expiresAt=0>) AND (<load_<long_owner>enigma•revive•state=0>
+    < 2)) AND (<realtime> >= <load_<long_owner>enigma•revive•opensAt=0>)) AND ('<par1>' = '<string_enigma•revive•deathId>') AND ('<par2>' = '<zdo>')
+  data: int, ewp_enigma•revive365•available, 1
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•revive•pulse
+    delay: 0.05
+  separate: true
+
+- prefab: Player_tombstone
+  types:
+  - poke, enigma•revive365•open
+  - poke, enigma•revive365•hintGrave
+  filter: int, enigma•revive•schema, 2
+  condition: (((((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND '<load_<long_owner>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>'
+    AND '<load_<long_owner>enigma•revive•normalizedId>' != '' AND '<load_<long_owner>enigma•revive•normalizedId>' = '<load_<long_owner>enigma•death•latestId>' AND <load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0>
+    = 1) AND <long_owner> != 0 AND '<string_enigma•revive•deathId>' != '' AND '<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>' AND '<string_enigma•revive•deathId>'
+    = '<load_<long_owner>enigma•revive•latestDeathId>' AND '<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>' AND '<string_enigma•revive365•normalized>'
+    = '<load_<long_owner>enigma•revive•normalizedId>' AND '<string_enigma•revive365•world>' = '<globalkey_enigma•world•id=unbound>' AND '<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>'
+    AND (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>> = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')) AND <realtime> < <load_<long_owner>enigma•revive•expiresAt=0>
+    AND <load_<long_owner>enigma•revive•state=0> < 2) AND <realtime> >= <load_<long_owner>enigma•revive•opensAt=0>) AND <int_enigma•revive365•noGrave> = 0 AND <load_<long_owner>enigma•revive•state=0>
+    = 0)
+  poke:
+  - target: <load_<long_owner>enigma•revive•bodyActor>
+    pars: enigma•revive365•victimHint, <long_owner>, <string_enigma•revive•deathId>, <zdo>
+    delay: 2
+  separate: true
+
+- prefab: Player
+  type: poke, enigma•revive365•victimHint * * *
+  condition: >-
+    (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>' AND '<load_<cid>enigma•online•actor>' = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND ('<cid>' = '<par1>') AND ('<zdo>' = '<load_<cid>enigma•revive•bodyActor>') AND ('<zdo>' != '<load_<cid>enigma•revive•deathActor>') AND ('<par2>' != '') AND ('<par2>' = '<load_<cid>enigma•revive•deathId>') AND ('<par3>' != '0:0') AND ('<par3>' = '<load_<cid>enigma•revive•graveActor>') AND ('<par3>' = '<load_<cid>enigma•revive•anchorActor>') AND (<load_<cid>enigma•revive•state=0> = 0) AND (<realtime> < <load_<cid>enigma•revive•expiresAt=0>) AND ('<par2>' != '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•revive365•hintDeath>')
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•revive365•hintDeath_<par2>>
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Ask a friend to use /say revive at your tombstone.
+    3: int, 0
+  separate: true
+
+- prefab: Player_tombstone,Skull1,Flies
+  types:
+  - poke, enigma•revive•pulse
+  - poke, enigma•revive•resume
+  condition: <int_enigma•revive•schema> = 2 AND (((((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>' = '<load_<long_owner>enigma•death•latestId>')
+    AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1)) AND (<long_owner> != 0) AND ('<string_enigma•revive•deathId>' != '') AND
+    ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>') AND ('<string_enigma•revive•deathId>'
+    != '<load_<long_owner>enigma•revive•lastCompleted>') AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive365•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>') AND ((<int_enigma•revive365•noGrave> = 1 OR (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>>
+    = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')))) AND (<realtime> < <load_<long_owner>enigma•revive•expiresAt=0>) AND (<load_<long_owner>enigma•revive•state=0>
+    < 2)) AND (<realtime> >= <load_<long_owner>enigma•revive•opensAt=0>)) AND (('<zdo>' != '<load_<long_owner>enigma•revive•pulseLeaseActor>') OR (<realtime> >= <load_<long_owner>enigma•revive•pulseLeaseUntil=0>)))
+  objects:
+  - prefab: Player
+    maxDistance: 60
+    maxHeight: 60
+    bannedFilter: int, dead, 1
+  exec: <save_<long_owner>enigma•revive•pulseLeaseActor_<zdo>> <save_<long_owner>enigma•revive•pulseLeaseUntil_<addlong_<realtime>_18>>
+  spawn:
+  - prefab: fx_DvergerMage_Support_start
+    pos: 0,0,4
+    attach: <zdo>
+    data: enigma219•attach•enigmaReviveEffectV2
+    removeDelay: <min_12_<sublong_<load_<long_owner>enigma•revive•expiresAt=0>_<realtime>>>
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•revive365•glowWake, <string_enigma•revive•deathId>, <zdo>, <load_<long_owner>enigma•revive•pulseLeaseUntil=0>
+    delay: 18
+  separate: true
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive365•glowWake * * *
+  filter: int, enigma•revive•schema, 2
+  condition: ((((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1))
+    AND (<long_owner> != 0) AND ('<string_enigma•revive•deathId>' != '') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>')
+    AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>') AND ('<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>')
+    AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive365•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>') AND ((<int_enigma•revive365•noGrave> = 1 OR (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>>
+    = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')))) AND (<realtime> < <load_<long_owner>enigma•revive•expiresAt=0>) AND (<load_<long_owner>enigma•revive•state=0>
+    < 2)) AND (<realtime> >= <load_<long_owner>enigma•revive•opensAt=0>)) AND ('<par1>' = '<string_enigma•revive•deathId>') AND ('<par2>' = '<zdo>')
+    AND ('<zdo>' = '<load_<long_owner>enigma•revive•pulseLeaseActor>') AND (<sublong_<par3>_<load_<long_owner>enigma•revive•pulseLeaseUntil=0>> = 0)
+  poke:
+  - self: <gt_<sublong_<par3>_<realtime>>_0>
+    pars: enigma•revive365•glowWake, <par1>, <par2>, <par3>
+    delay: <max_1_<sublong_<par3>_<realtime>>>
+  - self: <le_<sublong_<par3>_<realtime>>_0>
+    parameter: enigma•revive•pulse
+    delay: 0.1
+  separate: true
+
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive365•expire
+  filter: int, enigma•revive•schema, 2
+  condition: ((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1))
+    AND (<long_owner> != 0) AND ('<string_enigma•revive•deathId>' != '') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>')
+    AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>') AND ('<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>')
+    AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive365•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>') AND ((<int_enigma•revive365•noGrave> = 1 OR (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>>
+    = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')))) AND ('<par1>' = '<string_enigma•revive•deathId>') AND ('<par2>' = '<zdo>') AND (<realtime>
+    < <load_<long_owner>enigma•revive•expiresAt=0>)
+  poke:
+  - self: true
+    pars: enigma•revive365•expire, <par1>, <par2>
+    delay: <max_1_<sublong_<load_<long_owner>enigma•revive•expiresAt=0>_<realtime>>>
+  separate: true
+
+- prefab: Player_tombstone,Skull1,Flies
+  types:
+  - poke, enigma•revive365•expire
+  - poke, enigma•revive•resume
+  filter: int, enigma•revive•schema, 2
+  condition: ((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1))
+    AND (<long_owner> != 0) AND ('<string_enigma•revive•deathId>' != '') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>')
+    AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>') AND ('<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>')
+    AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive365•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>') AND ((<int_enigma•revive365•noGrave> = 1 OR (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>>
+    = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')))) AND (<realtime> >= <load_<long_owner>enigma•revive•expiresAt=0>)
+  poke:
+  - self: true
+    parameter: enigma•revive365•retire
+    delay: 0.01
+  separate: true
+
+- name: enigmaReviveWake365
+  strings:
+  - ewp_enigma•revive365•wakeActor, <zdo>
+  - ewp_enigma•revive365•wakeDeath, <string_enigma•revive•deathId>
+  - ewp_enigma•revive365•wakeRun, <load_enigma•journey•runId>
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive365•retireOld
+  filter: int, enigma•revive•schema, 2
+  condition: '''<par1>'' = ''<string_enigma•revive•deathId>'' AND ''<zdo>'' != ''<load_<long_owner>enigma•revive•anchorActor>'''
+  poke:
+  - self: true
+    parameter: enigma•revive365•retire
+  separate: true
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive365•retire
+  filter: int, enigma•revive•schema, 2
+  data: int, ewp_enigma•revive365•available, 0
+  injectData: true
+  poke:
+  - prefab: fx_DvergerMage_Support_start
+    connected: true
+    filter: int, enigma•revive•effect, 2
+    maxDistance: 8
+    maxHeight: 8
+    parameter: enigma•revive365•effectClose
+  - self: <ne_<safeprefab>_Player-tombstone>
+    parameter: enigma•revive365•removeMarker
+    delay: 0.1
+  separate: true
+- prefab: Skull1,Flies
+  type: poke, enigma•revive365•removeMarker
+  filter: int, enigma•revive365•noGrave, 1
+  remove: true
+  triggerRules: false
+  separate: true
+- prefab: fx_DvergerMage_Support_start
+  type: poke, enigma•revive365•effectClose
+  filter: int, enigma•revive•effect, 2
+  remove: true
+  triggerRules: false
+  separate: true
+- name: enigmaReviveEffectV2
+  ints:
+  - enigma•revive•effect, 2
+  strings:
+  - enigma•revive•deathId, <string_enigma•revive•deathId>
+  vecs:
+  - relPos, 0,0,4
+  longs:
+  - enigma•revive•visualGeneration, <long_ewp_enigma•revive•visualGeneration=<long_enigma•revive•visualGeneration>>
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive•resume
+  filter: int, enigma•revive•schema, 2
+  condition: (<int_ewp_enigma•revive365•available> != 1) AND ((((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1))
+    AND (<long_owner> != 0) AND ('<string_enigma•revive•deathId>' != '') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>')
+    AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>') AND ('<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>')
+    AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive365•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>') AND ((<int_enigma•revive365•noGrave> = 1 OR (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>>
+    = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')))) AND (<realtime> < <load_<long_owner>enigma•revive•expiresAt=0>) AND (<load_<long_owner>enigma•revive•state=0>
+    < 2)) AND (<realtime> >= <load_<long_owner>enigma•revive•opensAt=0>))
+  data: int, ewp_enigma•revive365•available, 1
+  injectData: true
+  separate: true
+
+- prefab: Player
+  type: change, emoteID true
+  filter: string, emote, kneel
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'
+    AND '<load_<cid>enigma•online•actor>' = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)
+  poke:
+  - self: true
+    pars: enigma•revive•attempt, kneel
+  separate: true
+- prefab: Player
+  type: say, revive
+  condition: '''<trim_<par>>'' = ''revive'''
+  weight: 1e31
+  cancel: true
+  poke:
+  - self: true
+    pars: enigma•revive•attempt, command
+- prefab: Player
+  type: say, rev
+  condition: '''<trim_<par>>'' = ''rev'''
+  weight: 1e31
+  cancel: true
+  poke:
+  - self: true
+    pars: enigma•revive•attempt, command
+- prefab: Player
+  type: say, r
+  condition: '''<trim_<par>>'' = ''r'''
+  weight: 1e31
+  cancel: true
+  poke:
+  - self: true
+    pars: enigma•revive•attempt, command
+- prefab: Player
+  type: poke, enigma•revive•attempt
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server'
+    AND 'cid•<pchar>' = 'cid•<cid>' AND '<load_<cid>enigma•online•actor>' = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>>
+    > 0) AND (<int_dead> = 0)) AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound')
+  exec: <save_<cid>enigma•revive•inputToken_<cid>•<ticks>> <clear_<cid>enigma•revive•attemptClaim>
+  poke:
+  - prefab: Player_tombstone,Skull1,Flies
+    maxDistance: 10
+    maxHeight: 10
+    limit: 16
+    filter: int, enigma•revive•schema, 2
+    bannedFilter: long, owner, <cid>
+    parameter: enigma•revive•resume
+  - self: <gt_<pokecount_1=0>_0>
+    pars: enigma•revive•attemptNear3249, <par1>
+  - self: <eq_<pokecount_1=0>_0>
+    pars: enigma•revive•attemptEmpty3249, <par1>
+  separate: true
+- prefab: Player
+  type: poke, enigma•revive•attemptNear3249
+  poke:
+  - prefab: Player_tombstone,Skull1,Flies
+    maxDistance: 10
+    maxHeight: 10
+    limit: 16
+    filters:
+    - int, enigma•revive•schema, 2
+    - int, ewp_enigma•revive365•available, 1
+    - long, ewp_enigma•revive•expiresAt, <addlong_<realtime>_1>;9223372036854775807
+    - string, enigma•revive365•world, <globalkey_enigma•world•id=unbound>
+    bannedFilter: long, owner, <cid>
+    pars: enigma•revive•claim, <cid>, <zdo>, <load_<cid>enigma•revive•inputToken>, <par1>
+  - prefab: Player_tombstone,Skull1,Flies
+    maxDistance: 10
+    maxHeight: 10
+    limit: 16
+    chance: <sub_1_<mul_2_<min_1_<len_<load_<cid>enigma•revive•attemptClaim>>>>>
+    filters:
+    - int, enigma•revive•schema, 2
+    - int, ewp_enigma•revive365•available, 0
+    - long, ewp_enigma•revive•expiresAt, <addlong_<realtime>_1>;9223372036854775807
+    - string, enigma•revive365•world, <globalkey_enigma•world•id=unbound>
+    bannedFilter: long, owner, <cid>
+    pars: enigma•revive•claim, <cid>, <zdo>, <load_<cid>enigma•revive•inputToken>, <par1>
+  - self: true
+    pars: enigma•revive•attemptResult, <par1>
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive•claim
+  filter: int, enigma•revive•schema, 2
+  condition: ((((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    != '') AND ('<load_<long_owner>enigma•revive•normalizedId>' = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1)) AND (<long_owner>
+    != 0) AND ('<string_enigma•revive•deathId>' != '') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>')
+    AND ('<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>') AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive365•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>') AND ((<int_enigma•revive365•noGrave> = 1 OR (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>>
+    = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')))) AND (<realtime> < <load_<long_owner>enigma•revive•expiresAt=0>) AND (<load_<long_owner>enigma•revive•state=0> < 2)) AND (<realtime> >= <load_<long_owner>enigma•revive•opensAt=0>))
+    AND (<load_<long_owner>enigma•revive•state=0> = 0) AND ('<load_<par1>enigma•revive•attemptClaim>' = '') AND ('<load_<par1>enigma•revive•inputToken>' = '<par3>') AND ('cid•<par1>' != 'cid•<long_owner>')
+  poke:
+  - target: <par2>
+    pars: enigma•revive365•proveClaim, <long_owner>, <string_enigma•revive•deathId>, <zdo>, <par3>, <x>, <z>, <y>, <par4>
+  separate: true
+- prefab: Player
+  type: poke, enigma•revive365•proveClaim
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>' AND '<load_<cid>enigma•online•actor>'
+    = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<cid>enigma•revive•inputToken>'
+    = '<par4>') AND ('<load_<cid>enigma•revive•attemptClaim>' = '') AND ('cid•<cid>' != 'cid•<par1>') AND (<distance_<x>,<z>,0_<par5>,<par6>,0> <= 10) AND (<abs_<sub_<y>_<par7>>> <= 10)
+  poke:
+  - target: <par3>
+    pars: enigma•revive365•claimAccepted, <par2>, <cid>, <zdo>, <par4>, <par8>
+  separate: true
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive365•claimAccepted
+  filter: int, enigma•revive•schema, 2
+  condition: ((((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    != '') AND ('<load_<long_owner>enigma•revive•normalizedId>' = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1)) AND (<long_owner>
+    != 0) AND ('<string_enigma•revive•deathId>' != '') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>')
+    AND ('<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>') AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive365•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>') AND ((<int_enigma•revive365•noGrave> = 1 OR (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>>
+    = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')))) AND (<realtime> < <load_<long_owner>enigma•revive•expiresAt=0>) AND (<load_<long_owner>enigma•revive•state=0> < 2)) AND (<realtime> >= <load_<long_owner>enigma•revive•opensAt=0>))
+    AND (<load_<long_owner>enigma•revive•state=0> = 0) AND ('<par1>' = '<string_enigma•revive•deathId>') AND ('<load_<par2>enigma•revive•attemptClaim>' = '') AND ('<load_<par2>enigma•revive•inputToken>' = '<par4>')
+  exec: <save_<long_owner>enigma•revive•state_1> <save_<long_owner>enigma•revive•rescuer_<par2>> <save_<long_owner>enigma•revive•rescuerActor_<par3>> <save_<par2>enigma•revive•attemptClaim_<string_enigma•revive•deathId>> <save_<long_owner>enigma•revive•claimSeq_<addlong_1_<load_<long_owner>enigma•revive•claimSeq=0>>>
+    <save_<long_owner>enigma•revive•claimUntil_<sublong_<load_<long_owner>enigma•revive•expiresAt=0>_<max_0_<sublong_<load_<long_owner>enigma•revive•expiresAt=0>_<addlong_<realtime>_15>>>>> <save_<long_owner>enigma•revive•nextPoll_0>
+  poke:
+  - target: <par3>
+    pars: enigma•revive365•claimHud, <par2>, <par5>
+  - self: true
+    pars: enigma•revive•dispatch, <string_enigma•revive•deathId>, <zdo>, <load_<long_owner>enigma•revive•claimSeq=0>
+  - self: true
+    pars: enigma•revive365•claimExpired, <string_enigma•revive•deathId>, <zdo>, <load_<long_owner>enigma•revive•claimSeq=0>
+    delay: <max_0.1_<sublong_<load_<long_owner>enigma•revive•claimUntil=0>_<realtime>>>
+  separate: true
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive•dispatch
+  filter: int, enigma•revive•schema, 2
+  condition: (((((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1))
+    AND (<long_owner> != 0) AND ('<string_enigma•revive•deathId>' != '') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>')
+    AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>') AND ('<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>')
+    AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive365•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>') AND ((<int_enigma•revive365•noGrave> = 1 OR (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>>
+    = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')))) AND (<realtime> < <load_<long_owner>enigma•revive•expiresAt=0>) AND (<load_<long_owner>enigma•revive•state=0>
+    < 2)) AND (<realtime> >= <load_<long_owner>enigma•revive•opensAt=0>)) AND (<load_<long_owner>enigma•revive•state=0> = 1) AND ('<par1>' = '<string_enigma•revive•deathId>')
+    AND ('<par2>' = '<zdo>') AND ('<par3>' = '<load_<long_owner>enigma•revive•claimSeq=0>') AND (<realtime> <= <load_<long_owner>enigma•revive•claimUntil=0>))
+    AND (<realtime> < <load_<long_owner>enigma•revive•nextPoll=0>)
+  poke:
+  - self: true
+    pars: enigma•revive•dispatch, <par1>, <par2>, <par3>
+    delay: <max_1_<sublong_<load_<long_owner>enigma•revive•nextPoll=0>_<realtime>>>
+  fallback: true
+
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive•dispatch
+  filter: int, enigma•revive•schema, 2
+  condition: (((((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1))
+    AND (<long_owner> != 0) AND ('<string_enigma•revive•deathId>' != '') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>')
+    AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>') AND ('<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>')
+    AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive365•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>') AND ((<int_enigma•revive365•noGrave> = 1 OR (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>>
+    = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')))) AND (<realtime> < <load_<long_owner>enigma•revive•expiresAt=0>) AND (<load_<long_owner>enigma•revive•state=0>
+    < 2)) AND (<realtime> >= <load_<long_owner>enigma•revive•opensAt=0>)) AND (<load_<long_owner>enigma•revive•state=0> = 1) AND ('<par1>' = '<string_enigma•revive•deathId>')
+    AND ('<par2>' = '<zdo>') AND ('<par3>' = '<load_<long_owner>enigma•revive•claimSeq=0>') AND (<realtime> <= <load_<long_owner>enigma•revive•claimUntil=0>))
+    AND (<realtime> >= <load_<long_owner>enigma•revive•nextPoll=0>)
+  exec: <save_<long_owner>enigma•revive•nextPoll_<addlong_<realtime>_2>> <save_<long_owner>enigma•revive•probe_<ticks>>
+  poke:
+  - target: <load_<long_owner>enigma•revive•rescuerActor>
+    pars: enigma•revive365•checkRescuer, <long_owner>, <string_enigma•revive•deathId>, <zdo>, <load_<long_owner>enigma•revive•claimSeq=0>, <load_<long_owner>enigma•revive•probe=0>,
+      <x>, <z>, <y>
+  - self: true
+    pars: enigma•revive365•checkProof, <par1>, <par2>, <par3>, <load_<long_owner>enigma•revive•probe=0>
+  - self: true
+    pars: enigma•revive•dispatch, <par1>, <par2>, <par3>
+    delay: 2
+  separate: true
+
+- prefab: Player
+  type: poke, enigma•revive365•checkRescuer
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'
+    AND '<load_<cid>enigma•online•actor>' = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND (('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<par1>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<load_<par1>enigma•revive•normalizedId>'
+    != '') AND ('<load_<par1>enigma•revive•normalizedId>' = '<load_<par1>enigma•death•latestId>') AND (<load_enigma•death•record•<par1>•<load_<par1>enigma•revive•normalizedId>•counted=0>
+    = 1)) AND ('<cid>' = '<load_<par1>enigma•revive•rescuer>') AND ('<zdo>' = '<load_<par1>enigma•revive•rescuerActor>') AND ('<par2>' = '<load_<par1>enigma•revive•deathId>') AND ('<par3>'
+    = '<load_<par1>enigma•revive•anchorActor>') AND ('<par4>' = '<load_<par1>enigma•revive•claimSeq=0>') AND (<load_<par1>enigma•revive•state=0> = 1) AND (<realtime> <= <load_<par1>enigma•revive•claimUntil=0>)
+    AND (<distance_<x>,<z>,0_<par6>,<par7>,0> <= 10) AND (<abs_<sub_<y>_<par8>>> <= 10)
+  poke:
+  - target: <par3>
+    pars: enigma•revive365•rescuerReady, <par2>, <par3>, <par4>, <par5>
+  separate: true
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive365•rescuerReady
+  filter: int, enigma•revive•schema, 2
+  condition: (((((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1))
+    AND (<long_owner> != 0) AND ('<string_enigma•revive•deathId>' != '') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>')
+    AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>') AND ('<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>')
+    AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive365•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>') AND ((<int_enigma•revive365•noGrave> = 1 OR (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>>
+    = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')))) AND (<realtime> < <load_<long_owner>enigma•revive•expiresAt=0>) AND (<load_<long_owner>enigma•revive•state=0>
+    < 2)) AND (<realtime> >= <load_<long_owner>enigma•revive•opensAt=0>)) AND (<load_<long_owner>enigma•revive•state=0> = 1) AND ('<par1>' = '<string_enigma•revive•deathId>')
+    AND ('<par2>' = '<zdo>') AND ('<par3>' = '<load_<long_owner>enigma•revive•claimSeq=0>') AND (<realtime> <= <load_<long_owner>enigma•revive•claimUntil=0>))
+    AND ('<par4>' = '<load_<long_owner>enigma•revive•probe=0>')
+  exec: <save_<long_owner>enigma•revive•proof_<par4>>
+  poke:
+  - prefab: Skull1
+    position: <enigmaSessionBankX>,<enigmaSessionBankZ>,<enigmaSessionBankY>
+    maxDistance: 4
+    maxHeight: 4
+    limit: 1
+    filters:
+    - int, enigma•session•schema, 1
+    - string, enigma•session•kind, character
+    - string, enigma•session•owner, <long_owner>
+    pars: enigma•revive•routeVictim, <long_owner>, <string_enigma•revive•deathId>, <zdo>, <load_<long_owner>enigma•revive•claimSeq=0>
+  - target: <load_<long_owner>enigma•revive•bodyActor>
+    pars: enigma•revive•ready, <long_owner>, <string_enigma•revive•deathId>, <zdo>, <load_<long_owner>enigma•revive•claimSeq=0>
+  separate: true
+
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive365•checkProof
+  filter: int, enigma•revive•schema, 2
+  condition: (((((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1))
+    AND (<long_owner> != 0) AND ('<string_enigma•revive•deathId>' != '') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>')
+    AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>') AND ('<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>')
+    AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive365•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>') AND ((<int_enigma•revive365•noGrave> = 1 OR (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>>
+    = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')))) AND (<realtime> < <load_<long_owner>enigma•revive•expiresAt=0>) AND (<load_<long_owner>enigma•revive•state=0>
+    < 2)) AND (<realtime> >= <load_<long_owner>enigma•revive•opensAt=0>)) AND (<load_<long_owner>enigma•revive•state=0> = 1) AND ('<par1>' = '<string_enigma•revive•deathId>')
+    AND ('<par2>' = '<zdo>') AND ('<par3>' = '<load_<long_owner>enigma•revive•claimSeq=0>') AND (<realtime> <= <load_<long_owner>enigma•revive•claimUntil=0>))
+    AND ('<par4>' != '<load_<long_owner>enigma•revive•proof=0>')
+  poke:
+  - self: true
+    pars: enigma•revive365•release, <par1>, <par2>, <par3>, The rescue was interrupted. Try again when ready.
+  separate: true
+
+- prefab: Skull1
+  type: poke, enigma•revive•routeVictim
+  filters:
+  - int, enigma•session•schema, 1
+  - string, enigma•session•kind, character
+  - string, enigma•session•owner, <par1>
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<par1>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<load_<par1>enigma•revive•normalizedId>' != '') AND ('<load_<par1>enigma•revive•normalizedId>' = '<load_<par1>enigma•death•latestId>') AND (<load_enigma•death•record•<par1>•<load_<par1>enigma•revive•normalizedId>•counted=0>
+    = 1)) AND ('<par2>' = '<load_<par1>enigma•revive•deathId>') AND ('<par3>' = '<load_<par1>enigma•revive•anchorActor>') AND ('<par4>' = '<load_<par1>enigma•revive•claimSeq=0>') AND
+    (<load_<par1>enigma•revive•state=0> = 1) AND (<int_enigma•session•active> = 1 AND <int_enigma•session•pendingLogout> = 0)
+  poke:
+  - target: <string_enigma•session•actor>
+    pars: enigma•revive•ready, <par1>, <par2>, <par3>, <par4>
+  separate: true
+- prefab: Skull1
+  type: poke, enigma•revive•routeVictim
+  filters:
+  - int, enigma•session•schema, 1
+  - string, enigma•session•kind, character
+  - string, enigma•session•owner, <par1>
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<par1>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<load_<par1>enigma•revive•normalizedId>' != '') AND ('<load_<par1>enigma•revive•normalizedId>' = '<load_<par1>enigma•death•latestId>') AND (<load_enigma•death•record•<par1>•<load_<par1>enigma•revive•normalizedId>•counted=0>
+    = 1)) AND ('<par2>' = '<load_<par1>enigma•revive•deathId>') AND ('<par3>' = '<load_<par1>enigma•revive•anchorActor>') AND ('<par4>' = '<load_<par1>enigma•revive•claimSeq=0>') AND
+    (<load_<par1>enigma•revive•state=0> = 1) AND (<int_enigma•session•active> != 1 OR <int_enigma•session•pendingLogout> != 0)
+  poke:
+  - target: <par3>
+    pars: enigma•revive365•release, <par2>, <par3>, <par4>, This Viking is offline. Try again after they return.
+  fallback: true
+- prefab: Player
+  type: poke, enigma•revive•ready
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'
+    AND '<load_<cid>enigma•online•actor>' = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND (('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<cid>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<load_<cid>enigma•revive•normalizedId>'
+    != '') AND ('<load_<cid>enigma•revive•normalizedId>' = '<load_<cid>enigma•death•latestId>') AND (<load_enigma•death•record•<cid>•<load_<cid>enigma•revive•normalizedId>•counted=0>
+    = 1)) AND ('<connected>' = '0:0') AND ('cid•<cid>' = 'cid•<par1>') AND ('<par2>' = '<load_<cid>enigma•revive•deathId>') AND ('<par3>' = '<load_<cid>enigma•revive•anchorActor>') AND
+    ('<par4>' = '<load_<cid>enigma•revive•claimSeq=0>') AND (<load_<cid>enigma•revive•state=0> = 1) AND (<realtime> <= <load_<cid>enigma•revive•claimUntil=0>) AND ('<zdo>' = '<load_<cid>enigma•revive•bodyActor>')
+    AND ('<zdo>' != '<load_<cid>enigma•revive•deathActor>') AND (<realtime> >= <load_<cid>enigma•revive•bodyReadyAt=0>)
+  poke:
+  - target: <par3>
+    pars: enigma•revive•commit, <par2>, <par3>, <par4>, <zdo>
+  separate: true
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive•commit
+  filter: int, enigma•revive•schema, 2
+  condition: ((((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1))
+    AND (<long_owner> != 0) AND ('<string_enigma•revive•deathId>' != '') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>')
+    AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>') AND ('<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>')
+    AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive365•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>') AND ((<int_enigma•revive365•noGrave> = 1 OR (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>>
+    = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')))) AND (<realtime> < <load_<long_owner>enigma•revive•expiresAt=0>) AND (<load_<long_owner>enigma•revive•state=0>
+    < 2)) AND (<realtime> >= <load_<long_owner>enigma•revive•opensAt=0>)) AND (<load_<long_owner>enigma•revive•state=0> = 1) AND ('<par1>' = '<string_enigma•revive•deathId>')
+    AND ('<par2>' = '<zdo>') AND ('<par3>' = '<load_<long_owner>enigma•revive•claimSeq=0>') AND (<realtime> <= <load_<long_owner>enigma•revive•claimUntil=0>)
+  poke:
+  - target: <load_<long_owner>enigma•revive•rescuerActor>
+    pars: enigma•revive365•checkCommit, <long_owner>, <string_enigma•revive•deathId>, <zdo>, <load_<long_owner>enigma•revive•claimSeq=0>, <par4>, <x>, <z>, <y>
+  separate: true
+
+- prefab: Player
+  type: poke, enigma•revive365•checkCommit
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'
+    AND '<load_<cid>enigma•online•actor>' = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND (('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<par1>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<load_<par1>enigma•revive•normalizedId>'
+    != '') AND ('<load_<par1>enigma•revive•normalizedId>' = '<load_<par1>enigma•death•latestId>') AND (<load_enigma•death•record•<par1>•<load_<par1>enigma•revive•normalizedId>•counted=0>
+    = 1)) AND ('<cid>' = '<load_<par1>enigma•revive•rescuer>') AND ('<zdo>' = '<load_<par1>enigma•revive•rescuerActor>') AND ('<par2>' = '<load_<par1>enigma•revive•deathId>') AND ('<par3>'
+    = '<load_<par1>enigma•revive•anchorActor>') AND ('<par4>' = '<load_<par1>enigma•revive•claimSeq=0>') AND (<load_<par1>enigma•revive•state=0> = 1) AND (<realtime> <= <load_<par1>enigma•revive•claimUntil=0>)
+    AND (<distance_<x>,<z>,0_<par6>,<par7>,0> <= 10) AND (<abs_<sub_<y>_<par8>>> <= 10)
+  poke:
+  - target: <par3>
+    pars: enigma•revive365•issue, <par2>, <par3>, <par4>, <par5>
+  separate: true
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive365•issue
+  filter: int, enigma•revive•schema, 2
+  condition: (((((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1))
+    AND (<long_owner> != 0) AND ('<string_enigma•revive•deathId>' != '') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>')
+    AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>') AND ('<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>')
+    AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive365•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>') AND ((<int_enigma•revive365•noGrave> = 1 OR (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>>
+    = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')))) AND (<realtime> < <load_<long_owner>enigma•revive•expiresAt=0>) AND (<load_<long_owner>enigma•revive•state=0>
+    < 2)) AND (<realtime> >= <load_<long_owner>enigma•revive•opensAt=0>)) AND (<load_<long_owner>enigma•revive•state=0> = 1) AND ('<par1>' = '<string_enigma•revive•deathId>')
+    AND ('<par2>' = '<zdo>') AND ('<par3>' = '<load_<long_owner>enigma•revive•claimSeq=0>') AND (<realtime> <= <load_<long_owner>enigma•revive•claimUntil=0>))
+    AND (<load_<long_owner>enigma•revive•arenaDeath=0> != 1)
+  poke:
+  - target: <par4>
+    pars: enigma•revive•accept, <long_owner>, <string_enigma•revive•deathId>, <zdo>, <load_<long_owner>enigma•revive•claimSeq=0>, <x>, <z>, <add_<y>_1.5>, <int_enigma•revive365•noGrave>
+  separate: true
+
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive365•claimExpired
+  filter: int, enigma•revive•schema, 2
+  condition: ((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1))
+    AND (<long_owner> != 0) AND ('<string_enigma•revive•deathId>' != '') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>')
+    AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>') AND ('<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>')
+    AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive365•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>') AND ((<int_enigma•revive365•noGrave> = 1 OR (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>>
+    = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')))) AND (<load_<long_owner>enigma•revive•state=0> = 1) AND ('<par1>' = '<string_enigma•revive•deathId>')
+    AND ('<par2>' = '<zdo>') AND ('<par3>' = '<load_<long_owner>enigma•revive•claimSeq=0>') AND (<realtime> <= <load_<long_owner>enigma•revive•claimUntil=0>)
+  poke:
+  - self: true
+    pars: enigma•revive365•claimExpired, <par1>, <par2>, <par3>
+    delay: <max_1_<sublong_<load_<long_owner>enigma•revive•claimUntil=0>_<realtime>>>
+  separate: true
+
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive365•claimExpired
+  filter: int, enigma•revive•schema, 2
+  condition: ((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1))
+    AND (<long_owner> != 0) AND ('<string_enigma•revive•deathId>' != '') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>')
+    AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>') AND ('<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>')
+    AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive365•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>') AND ((<int_enigma•revive365•noGrave> = 1 OR (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>>
+    = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')))) AND (<load_<long_owner>enigma•revive•state=0> = 1) AND ('<par1>' = '<string_enigma•revive•deathId>')
+    AND ('<par2>' = '<zdo>') AND ('<par3>' = '<load_<long_owner>enigma•revive•claimSeq=0>') AND (<realtime> > <load_<long_owner>enigma•revive•claimUntil=0>)
+  poke:
+  - self: true
+    pars: enigma•revive365•release, <par1>, <par2>, <par3>, The Viking is not ready yet. You can try again.
+  separate: true
+
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive365•release
+  filter: int, enigma•revive•schema, 2
+  condition: ((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1))
+    AND (<long_owner> != 0) AND ('<string_enigma•revive•deathId>' != '') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>')
+    AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>') AND ('<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>')
+    AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive365•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>') AND ((<int_enigma•revive365•noGrave> = 1 OR (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>>
+    = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')))) AND (<load_<long_owner>enigma•revive•state=0> = 1) AND ('<par1>' = '<string_enigma•revive•deathId>')
+    AND ('<par2>' = '<zdo>') AND ('<par3>' = '<load_<long_owner>enigma•revive•claimSeq=0>')
+  exec: <save_<long_owner>enigma•revive•state_0>
+  poke:
+  - target: <load_<long_owner>enigma•revive•rescuerActor>
+    pars: enigma•revive365•releaseCue, <load_<long_owner>enigma•revive•rescuer>, <load_<long_owner>enigma•revive•expiresAt=0>, <realtime>, <par4>
+  separate: true
+
+- prefab: Player
+  type: poke, enigma•revive•accept
+  condition: ((('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'
+    AND '<load_<cid>enigma•online•actor>' = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND (('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<cid>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<load_<cid>enigma•revive•normalizedId>'
+    != '') AND ('<load_<cid>enigma•revive•normalizedId>' = '<load_<cid>enigma•death•latestId>') AND (<load_enigma•death•record•<cid>•<load_<cid>enigma•revive•normalizedId>•counted=0>
+    = 1)) AND ('<connected>' = '0:0') AND ('cid•<cid>' = 'cid•<par1>') AND ('<par2>' = '<load_<cid>enigma•revive•deathId>') AND ('<par3>' = '<load_<cid>enigma•revive•anchorActor>') AND
+    ('<par4>' = '<load_<cid>enigma•revive•claimSeq=0>') AND (<load_<cid>enigma•revive•state=0> = 1) AND (<realtime> <= <load_<cid>enigma•revive•claimUntil=0>) AND ('<zdo>' = '<load_<cid>enigma•revive•bodyActor>')
+    AND ('<zdo>' != '<load_<cid>enigma•revive•deathActor>') AND (<realtime> >= <load_<cid>enigma•revive•bodyReadyAt=0>)) AND (<realtime> < <load_<cid>enigma•revive•expiresAt=0>)
+  exec: <save_<cid>enigma•revive•state_2> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•token_<par2>> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•world_<globalkey_enigma•world•id=unbound>>
+    <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•run_<load_enigma•journey•runId>> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor_<zdo>>
+    <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•peer_<owner>> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•session_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•sessionCurrent=0>>
+    <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•phase_1> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•until_<addlong_<realtime>_30>>
+    <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•x_<par5>> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•z_<par6>> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•y_<par7>>
+    <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•grave_<par3>> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•claim_<par4>> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•normalized_<load_<cid>enigma•revive•normalizedId>>
+    <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•rescuer_<load_<cid>enigma•revive•rescuer>> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•rescuerActor_<load_<cid>enigma•revive•rescuerActor>>
+    <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•noGrave_<par8>> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•schema_365> <clear_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•clothToken>
+    <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•stableSince_0>
+  objectRpc:
+  - name: RPC_TeleportTo
+    target: owner
+    1: vec, <par5>,<par6>,<par7>
+    2: quat, 1
+    3: bool, true
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.PlayerReviver.ReturningToYourGraveArrivalIsPending></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+  poke:
+  - target: <par3>
+    parameter: enigma•revive365•hide
+    delay: 0.01
+  - self: true
+    pars: enigma•revive116•observe, <par2>, <globalkey_enigma•world•id=unbound>, <load_enigma•journey•runId>, <zdo>, <owner>, <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•sessionCurrent=0>
+    delay: 1
+  - self: true
+    pars: enigma•revive116•expire, <par2>, <globalkey_enigma•world•id=unbound>, <load_enigma•journey•runId>, <zdo>, <owner>, <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•sessionCurrent=0>
+    delay: 30
+  separate: true
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive365•hide
+  filter: int, enigma•revive•schema, 2
+  data: int, ewp_enigma•revive365•available, 0
+  injectData: true
+  poke:
+  - prefab: fx_DvergerMage_Support_start
+    connected: true
+    filter: int, enigma•revive•effect, 2
+    maxDistance: 8
+    maxHeight: 8
+    parameter: enigma•revive365•effectClose
+  separate: true
+- prefab: Player
+  type: poke, enigma•revive116•observe
+  condition: (((('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'
+    AND '<load_<cid>enigma•online•actor>' = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND (('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<cid>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<load_<cid>enigma•revive•normalizedId>'
+    != '') AND ('<load_<cid>enigma•revive•normalizedId>' = '<load_<cid>enigma•death•latestId>') AND (<load_enigma•death•record•<cid>•<load_<cid>enigma•revive•normalizedId>•counted=0>
+    = 1)) AND ('<par1>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•token>') AND ('<par1>' = '<load_<cid>enigma•revive•latestDeathId>') AND ('<par2>' =
+    '<globalkey_enigma•world•id=unbound>') AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<par3>'
+    = '<load_enigma•journey•runId>') AND ('<par3>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•run>') AND ('<par4>' = '<zdo>') AND ('<par4>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>')
+    AND ('peer•<par5>' = 'peer•<owner>') AND ('peer•<par5>' = 'peer•<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•peer>') AND ('<par6>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•session=0>')
+    AND ('<par6>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•sessionCurrent=0>') AND (<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•phase=0>
+    = 1) AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•normalized>' = '<load_<cid>enigma•revive•normalizedId>')) AND (<realtime> <= <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•until=0>))
+    AND (<distance_<x>,<z>,0_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•x>,<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•z>,0> <=
+    8 AND <abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•y>>> <= 16) AND (<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•stableSince=0>
+    = 0)
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•stableSince_<realtime>>
+  separate: true
+- prefab: Player
+  type: poke, enigma•revive116•observe
+  condition: (((('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'
+    AND '<load_<cid>enigma•online•actor>' = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND (('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<cid>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<load_<cid>enigma•revive•normalizedId>'
+    != '') AND ('<load_<cid>enigma•revive•normalizedId>' = '<load_<cid>enigma•death•latestId>') AND (<load_enigma•death•record•<cid>•<load_<cid>enigma•revive•normalizedId>•counted=0>
+    = 1)) AND ('<par1>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•token>') AND ('<par1>' = '<load_<cid>enigma•revive•latestDeathId>') AND ('<par2>' =
+    '<globalkey_enigma•world•id=unbound>') AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<par3>'
+    = '<load_enigma•journey•runId>') AND ('<par3>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•run>') AND ('<par4>' = '<zdo>') AND ('<par4>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>')
+    AND ('peer•<par5>' = 'peer•<owner>') AND ('peer•<par5>' = 'peer•<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•peer>') AND ('<par6>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•session=0>')
+    AND ('<par6>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•sessionCurrent=0>') AND (<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•phase=0>
+    = 1) AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•normalized>' = '<load_<cid>enigma•revive•normalizedId>')) AND (<realtime> <= <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•until=0>))
+    AND (NOT (<distance_<x>,<z>,0_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•x>,<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•z>,0>
+    <= 8 AND <abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•y>>> <= 16))
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•stableSince_0>
+  separate: true
+- prefab: Player
+  type: poke, enigma•revive116•observe
+  condition: (((('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'
+    AND '<load_<cid>enigma•online•actor>' = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND (('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<cid>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<load_<cid>enigma•revive•normalizedId>'
+    != '') AND ('<load_<cid>enigma•revive•normalizedId>' = '<load_<cid>enigma•death•latestId>') AND (<load_enigma•death•record•<cid>•<load_<cid>enigma•revive•normalizedId>•counted=0>
+    = 1)) AND ('<par1>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•token>') AND ('<par1>' = '<load_<cid>enigma•revive•latestDeathId>') AND ('<par2>' =
+    '<globalkey_enigma•world•id=unbound>') AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<par3>'
+    = '<load_enigma•journey•runId>') AND ('<par3>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•run>') AND ('<par4>' = '<zdo>') AND ('<par4>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>')
+    AND ('peer•<par5>' = 'peer•<owner>') AND ('peer•<par5>' = 'peer•<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•peer>') AND ('<par6>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•session=0>')
+    AND ('<par6>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•sessionCurrent=0>') AND (<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•phase=0>
+    = 1) AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•normalized>' = '<load_<cid>enigma•revive•normalizedId>')) AND (<realtime> <= <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•until=0>))
+    AND (<distance_<x>,<z>,0_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•x>,<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•z>,0> <=
+    8 AND <abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•y>>> <= 16) AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•clothToken>'
+    = '<par1>') AND (<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•stableSince=0> > 0) AND (<realtime> >= <addlong_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•stableSince=0>_2>)
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•phase_2> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•observedAt_<realtime>>
+    <save_<cid>enigma•revive•lastCompleted_<par1>> <save_<cid>enigma•revive•state_3>
+  poke:
+  - self: true
+    pars: enigma•revive365•arrivalCue, <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•noGrave>
+  - target: <load_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•rescuer>enigma•online•actor>
+    pars: enigma•revive365•private, <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•rescuer>, The Viking arrived at the rescue point.
+  - target: <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•grave>
+    parameter: enigma•revive365•retire
+  separate: true
+- prefab: Player
+  type: poke, enigma•revive116•observe
+  condition: (((('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'
+    AND '<load_<cid>enigma•online•actor>' = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND (('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<cid>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<load_<cid>enigma•revive•normalizedId>'
+    != '') AND ('<load_<cid>enigma•revive•normalizedId>' = '<load_<cid>enigma•death•latestId>') AND (<load_enigma•death•record•<cid>•<load_<cid>enigma•revive•normalizedId>•counted=0>
+    = 1)) AND ('<par1>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•token>') AND ('<par1>' = '<load_<cid>enigma•revive•latestDeathId>') AND ('<par2>' =
+    '<globalkey_enigma•world•id=unbound>') AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<par3>'
+    = '<load_enigma•journey•runId>') AND ('<par3>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•run>') AND ('<par4>' = '<zdo>') AND ('<par4>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>')
+    AND ('peer•<par5>' = 'peer•<owner>') AND ('peer•<par5>' = 'peer•<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•peer>') AND ('<par6>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•session=0>')
+    AND ('<par6>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•sessionCurrent=0>') AND (<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•phase=0>
+    = 1) AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•normalized>' = '<load_<cid>enigma•revive•normalizedId>')) AND (<realtime> <= <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•until=0>))
+    AND (<realtime> < <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•until=0>)
+  poke:
+  - self: true
+    pars: enigma•revive116•observe, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>
+    delay: 1
+  separate: true
+- prefab: Player
+  type: state, resetcloth
+  separate: true
+  keys: <globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•phase
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'
+    AND '<load_<cid>enigma•online•actor>' = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND (('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<cid>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<load_<cid>enigma•revive•normalizedId>'
+    != '') AND ('<load_<cid>enigma•revive•normalizedId>' = '<load_<cid>enigma•death•latestId>') AND (<load_enigma•death•record•<cid>•<load_<cid>enigma•revive•normalizedId>•counted=0>
+    = 1)) AND (<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•phase=0> = 1) AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>'
+    = '<zdo>') AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•run>'
+    = '<load_enigma•journey•runId>') AND ('peer•<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•peer>' = 'peer•<owner>') AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•session=0>'
+    = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•sessionCurrent=0>') AND (<realtime> <= <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•until=0>)
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•clothToken_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•token>>
+- prefab: Player
+  type: poke, enigma•revive116•expire
+  condition: ((('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'
+    AND '<load_<cid>enigma•online•actor>' = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND (('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<cid>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<load_<cid>enigma•revive•normalizedId>'
+    != '') AND ('<load_<cid>enigma•revive•normalizedId>' = '<load_<cid>enigma•death•latestId>') AND (<load_enigma•death•record•<cid>•<load_<cid>enigma•revive•normalizedId>•counted=0>
+    = 1)) AND ('<par1>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•token>') AND ('<par1>' = '<load_<cid>enigma•revive•latestDeathId>') AND ('<par2>' =
+    '<globalkey_enigma•world•id=unbound>') AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<par3>'
+    = '<load_enigma•journey•runId>') AND ('<par3>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•run>') AND ('<par4>' = '<zdo>') AND ('<par4>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>')
+    AND ('peer•<par5>' = 'peer•<owner>') AND ('peer•<par5>' = 'peer•<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•peer>') AND ('<par6>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•session=0>')
+    AND ('<par6>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•sessionCurrent=0>') AND (<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•phase=0>
+    = 1) AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•normalized>' = '<load_<cid>enigma•revive•normalizedId>')) AND (<realtime> <= <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•until=0>)
+  poke:
+  - self: true
+    pars: enigma•revive116•expire, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>
+    delay: <max_1_<sublong_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•until=0>_<realtime>>>
+  separate: true
+- prefab: Player
+  type: poke, enigma•revive116•expire
+  condition: ((('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'
+    AND '<load_<cid>enigma•online•actor>' = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND (('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<cid>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<load_<cid>enigma•revive•normalizedId>'
+    != '') AND ('<load_<cid>enigma•revive•normalizedId>' = '<load_<cid>enigma•death•latestId>') AND (<load_enigma•death•record•<cid>•<load_<cid>enigma•revive•normalizedId>•counted=0>
+    = 1)) AND ('<par1>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•token>') AND ('<par1>' = '<load_<cid>enigma•revive•latestDeathId>') AND ('<par2>' =
+    '<globalkey_enigma•world•id=unbound>') AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<par3>'
+    = '<load_enigma•journey•runId>') AND ('<par3>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•run>') AND ('<par4>' = '<zdo>') AND ('<par4>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>')
+    AND ('peer•<par5>' = 'peer•<owner>') AND ('peer•<par5>' = 'peer•<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•peer>') AND ('<par6>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•session=0>')
+    AND ('<par6>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•sessionCurrent=0>') AND (<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•phase=0>
+    = 1) AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•normalized>' = '<load_<cid>enigma•revive•normalizedId>')) AND (<realtime> > <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•until=0>)
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•phase_3>
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Rescue arrival unconfirmed; wait before returning.
+    3: int, 0
+  separate: true
+- prefab: Player
+  type: poke, enigma•revive116•reconcile
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'
+    AND '<load_<cid>enigma•online•actor>' = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND ('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•phase=0> = 1) AND (('<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>'
+    != '<zdo>' OR '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•session=0>' != '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•sessionCurrent=0>'
+    OR '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•run>' != '<load_enigma•journey•runId>' OR <realtime> > <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•until=0>))
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•phase_3>
+  separate: true
+- prefab: Player
+  type: say, revive retry
+  weight: 1e31
+  cancel: true
+  condition: '''<trim_<par>>'' = ''revive retry'' AND ((((''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>''
+    = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'' AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>''))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0))
+    AND ((''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'') AND (''<load_<cid>enigma•revive•world>'' = ''<globalkey_enigma•world•id=unbound>'')
+    AND (''<load_<cid>enigma•revive•normalizedId>'' != '''') AND (''<load_<cid>enigma•revive•normalizedId>'' = ''<load_<cid>enigma•death•latestId>'') AND (<load_enigma•death•record•<cid>•<load_<cid>enigma•revive•normalizedId>•counted=0>
+    = 1)) AND (<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•phase=0> = 3) AND (<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•schema=0> = 365) AND (<load_<cid>enigma•revive•state=0>
+    = 2) AND (<realtime> < <load_<cid>enigma•revive•expiresAt=0>) AND (''<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•token>'' = ''<load_<cid>enigma•revive•deathId>'') AND (''<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>''
+    != '''') AND (''<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>'' != ''0:0'') AND (''<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>''
+    != ''<zdo>'') AND (''<zdo>'' = ''<load_<cid>enigma•revive•bodyActor>'') AND (''<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•sessionCurrent=0>'' != ''<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•session=0>''))
+    AND (<search_:_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>=-1> > 0) AND (''id•<left_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>_<search_:_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>=-1>>''
+    = ''id•<addlong_0_<left_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>_<search_:_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>=-1>>>'')
+    AND (''id•<right_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>_<sub_<len_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>>_<add_<search_:_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>=-1>_1>>>''
+    = ''id•<addlong_0_<right_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>_<sub_<len_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>>_<add_<search_:_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>=-1>_1>>>>'')
+    AND (<addlong_0_<right_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>_<sub_<len_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>>_<add_<search_:_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>=-1>_1>>>>
+    > 0) AND (<addlong_0_<right_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>_<sub_<len_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>>_<add_<search_:_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>=-1>_1>>>>
+    <= 4294967295))'
+  poke:
+  - target: <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>
+    parameter: enigma•revive365•oldBodyProbe
+  - self: true
+    pars: enigma•revive365•retryChecked, <pokecount_1=0>, <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>, <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•token>
+- prefab: Player
+  type: poke, enigma•revive365•oldBodyProbe
+  separate: true
+- prefab: Player
+  type: poke, enigma•revive365•retryChecked
+  condition: (((('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>' AND '<load_<cid>enigma•online•actor>'
+    = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<cid>enigma•revive•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<load_<cid>enigma•revive•normalizedId>' != '') AND ('<load_<cid>enigma•revive•normalizedId>' = '<load_<cid>enigma•death•latestId>') AND (<load_enigma•death•record•<cid>•<load_<cid>enigma•revive•normalizedId>•counted=0>
+    = 1)) AND (<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•phase=0> = 3) AND (<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•schema=0> = 365) AND (<load_<cid>enigma•revive•state=0>
+    = 2) AND (<realtime> < <load_<cid>enigma•revive•expiresAt=0>) AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•token>' = '<load_<cid>enigma•revive•deathId>') AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>'
+    != '') AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>' != '0:0') AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>' != '<zdo>') AND ('<zdo>' = '<load_<cid>enigma•revive•bodyActor>')
+    AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•sessionCurrent=0>' != '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•session=0>')) AND (<search_:_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>=-1>
+    > 0) AND ('id•<left_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>_<search_:_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>=-1>>' = 'id•<addlong_0_<left_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>_<search_:_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>=-1>>>')
+    AND ('id•<right_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>_<sub_<len_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>>_<add_<search_:_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>=-1>_1>>>'
+    = 'id•<addlong_0_<right_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>_<sub_<len_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>>_<add_<search_:_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>=-1>_1>>>>')
+    AND (<addlong_0_<right_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>_<sub_<len_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>>_<add_<search_:_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>=-1>_1>>>>
+    > 0) AND (<addlong_0_<right_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>_<sub_<len_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>>_<add_<search_:_<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>=-1>_1>>>>
+    <= 4294967295)) AND (<par1> = 0) AND ('<par2>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•actor>') AND ('<par3>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•token>')
+  exec: <save_<cid>enigma•revive•state_0> <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•reviveOutcome116•phase_4> <save_<cid>enigma•revive•claimSeq_<addlong_1_<load_<cid>enigma•revive•claimSeq=0>>>
+  poke:
+  - target: <load_<cid>enigma•revive•anchorActor>
+    parameter: enigma•revive•resume
+  - self: true
+    pars: enigma•revive365•commandHud, <cid>, Ask a friend to use /say revive at your rescue point.
+  separate: true
+- prefab: Player
+  type: poke, enigma•revive365•private
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>' AND '<load_<cid>enigma•online•actor>'
+    = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND ('cid•<cid>' = 'cid•<par1>')
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white><par2></color>
+    3: int, 0
+  separate: true
+- prefab: Player
+  type: poke, enigma•revive365•claimHud
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>' AND '<load_<cid>enigma•online•actor>'
+    = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND ('cid•<cid>' = 'cid•<par1>') AND '<par2>' != 'command'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Stay beside this rescue point while calling for revival.</color>
+    3: int, 0
+  separate: true
+- prefab: Player
+  type: poke, enigma•revive365•claimHud
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>' AND '<load_<cid>enigma•online•actor>'
+    = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND ('cid•<cid>' = 'cid•<par1>') AND '<par2>' = 'command'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Calling them back; stay beside the rescue point.</color><enigma•commandHud•upper>
+    3: int, 0
+  separate: true
+- prefab: Player
+  type: poke, enigma•revive365•commandHud
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>' AND '<load_<cid>enigma•online•actor>'
+    = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND ('cid•<cid>' = 'cid•<par1>')
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white><par2></color><enigma•commandHud•upper>
+    3: int, 0
+  separate: true
+- prefab: Player
+  type: poke, enigma•revive365•failHud
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>' AND '<load_<cid>enigma•online•actor>'
+    = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND ('cid•<cid>' = 'cid•<par1>')
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, <par2>
+    3: int, 0
+  separate: true
+- prefab: Player
+  type: poke, enigma•revive365•releaseCue
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'
+    AND '<load_<cid>enigma•online•actor>' = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND ('cid•<cid>' = 'cid•<par1>') AND (<par3> < <par2>)
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: "string, <color=white><par4></color>"
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•revive365•releaseCue
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'
+    AND '<load_<cid>enigma•online•actor>' = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND ('cid•<cid>' = 'cid•<par1>') AND (<par3> >= <par2>)
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: "string, <color=white>This rescue offer has expired.</color>"
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•revive365•arrivalCue
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'
+    AND '<load_<cid>enigma•online•actor>' = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND (<par1> = 0)
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.PlayerReviver.ReturnedToYourGrave></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+  separate: true
+- prefab: Player
+  type: poke, enigma•revive365•arrivalCue
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'
+    AND '<load_<cid>enigma•online•actor>' = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND (<par1> = 1)
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: "string, <color=white>You are back at the spot where your rescue started.</color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+  separate: true
+- prefab: Player
+  type: poke, enigma•revive365•armNoGrave
+  condition: ((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<par1>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<load_<par1>enigma•revive•normalizedId>' != '') AND ('<load_<par1>enigma•revive•normalizedId>' = '<load_<par1>enigma•death•latestId>') AND (<load_enigma•death•record•<par1>•<load_<par1>enigma•revive•normalizedId>•counted=0>
+    = 1)) AND ('cid•<cid>' = 'cid•<par1>') AND ('cid•<cid>' = 'cid•<long_playerID>') AND ('<par2>' = '<load_<par1>enigma•revive•normalizedId>') AND ('<load_enigma•death•record•<par1>•<par2>•source>'
+    = 'native') AND ('<load_enigma•death•record•<par1>•<par2>•actor>' = '<zdo>')) AND (<load_<cid>bossraidactive=0> != 1)
+  poke:
+  - self: true
+    pars: enigma•revive365•createMarker, <par1>, <par2>, <zdo>, <globalkey_enigma•world•id=unbound>, <load_enigma•death•record•<par1>•<par2>•x>, <load_enigma•death•record•<par1>•<par2>•z>,
+      <load_enigma•death•record•<par1>•<par2>•y>
+  exec: <save_<par1>enigma•revive•arenaDeath_0>
+  separate: true
+- prefab: Player
+  type: poke, enigma•revive365•armNoGrave
+  condition: ((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<par1>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<load_<par1>enigma•revive•normalizedId>' != '') AND ('<load_<par1>enigma•revive•normalizedId>' = '<load_<par1>enigma•death•latestId>') AND (<load_enigma•death•record•<par1>•<load_<par1>enigma•revive•normalizedId>•counted=0>
+    = 1)) AND ('cid•<cid>' = 'cid•<par1>') AND ('cid•<cid>' = 'cid•<long_playerID>') AND ('<par2>' = '<load_<par1>enigma•revive•normalizedId>') AND ('<load_enigma•death•record•<par1>•<par2>•source>'
+    = 'native') AND ('<load_enigma•death•record•<par1>•<par2>•actor>' = '<zdo>')) AND (<load_<cid>bossraidactive=0> = 1)
+  poke:
+  - target: <string_<enigma•deathRoutes3883•field•arenaReceipt•<eq_m•zidMissing3883_m•<string_ewp_bossRaidParticipantZdo=zidMissing3883>>>>
+    pars: enigma•revive365•exteriorMarker, <par1>, <par2>, <zdo>, <globalkey_enigma•world•id=unbound>, <load_<cid>enigma•bossRaid•activeAttempt>, <x>, <z>
+  exec: <save_<par1>enigma•revive•arenaDeath_1>
+  separate: true
+- prefab: Skull1
+  type: poke, enigma•revive365•exteriorMarker
+  filters:
+  - int, bossRaidParticipant, 1
+  - int, br318Arrived, 1
+  - string, bossRaidParticipantCid, <par1>
+  - string, bossRaidAttemptZdo, <par5>
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<par1>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<load_<par1>enigma•revive•normalizedId>' != '') AND ('<load_<par1>enigma•revive•normalizedId>' = '<load_<par1>enigma•death•latestId>') AND (<load_enigma•death•record•<par1>•<load_<par1>enigma•revive•normalizedId>•counted=0>
+    = 1)) AND ('<par2>' = '<load_<par1>enigma•revive•normalizedId>') AND ('<par4>' = '<globalkey_enigma•world•id=unbound>') AND ('<par3>' = '<load_enigma•death•record•<par1>•<par2>•actor>')
+    AND ('<load_enigma•death•record•<par1>•<par2>•source>' = 'native') AND ('<par5>' != '') AND ('<par5>' = '<load_<par1>enigma•bossRaid•activeAttempt>') AND (<distance_<par6>,<par7>,0_<float_bossRaidArenaX>,<float_bossRaidArenaZ>,0>
+    <= 220)
+  poke:
+  - self: true
+    pars: enigma•revive365•createMarker, <par1>, <par2>, <par3>, <par4>, <float_bossRaidReturnX>, <float_bossRaidReturnZ>, <add_<float_bossRaidReturnY>_2>
+  exec: <save_<par1>enigma•revive•exteriorNormalized_<par2>> <save_<par1>enigma•revive•exteriorWorld_<globalkey_enigma•world•id=unbound>> <save_<par1>enigma•revive•exteriorX_<float_bossRaidReturnX>>
+    <save_<par1>enigma•revive•exteriorZ_<float_bossRaidReturnZ>> <save_<par1>enigma•revive•exteriorY_<add_<float_bossRaidReturnY>_2>>
+  separate: true
+- prefab: Player,Skull1
+  type: poke, enigma•revive365•createMarker
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<par1>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<load_<par1>enigma•revive•normalizedId>' != '') AND ('<load_<par1>enigma•revive•normalizedId>' = '<load_<par1>enigma•death•latestId>') AND (<load_enigma•death•record•<par1>•<load_<par1>enigma•revive•normalizedId>•counted=0>
+    = 1)) AND ('<par2>' = '<load_<par1>enigma•revive•normalizedId>') AND ('<par4>' = '<globalkey_enigma•world•id=unbound>') AND ('<par3>' = '<load_enigma•death•record•<par1>•<par2>•actor>')
+    AND ('<load_enigma•death•record•<par1>•<par2>•source>' = 'native') AND (<load_enigma•revive365•marker•<par4>•<par1>•<par2>•issued=0> = 0) AND ((('cid•<long_playerID>' = 'cid•<par1>'
+    AND '<zdo>' = '<par3>') OR (<int_bossRaidParticipant> = 1 AND '<string_bossRaidParticipantCid>' = '<par1>')))
+  exec: <save_enigma•revive365•marker•<par4>•<par1>•<par2>•issued_1> <save_enigma•revive365•marker•<par4>•<par1>•<par2>•x_<par5>> <save_enigma•revive365•marker•<par4>•<par1>•<par2>•z_<par6>>
+    <save_enigma•revive365•marker•<par4>•<par1>•<par2>•y_<par7>>
+  spawn:
+  - prefab: Flies
+    data: enigmaReviveNoGraveMarker
+    owner: server
+    triggerRules: false
+  poke:
+  - prefab: Skull1,Flies
+    position: <par5>,<par6>,<par7>
+    maxDistance: 1
+    maxHeight: 2
+    filters:
+    - int, enigma•revive365•noGrave, 1
+    - long, owner, <par1>
+    - string, enigma•revive365•normalized, <par2>
+    - string, enigma•revive365•world, <par4>
+    limit: 1
+    parameter: enigma•revive365•queueMarker2719
+  separate: true
+- name: enigmaReviveNoGraveMarker
+  position: <par5>,<par6>,<par7>
+  # Scale is typed ZDO data, not a DataYaml field. Native scale support still depends on the prefab.
+  floats:
+  - scaleScalar, 0.01
+  persistent: true
+  ints:
+  - enigma•revive•schema, 2
+  - enigma•revive365•noGrave, 1
+  longs:
+  - owner, <par1>
+  - timeOfDeath, <load_enigma•death•record•<par1>•<par2>•ticks>
+  - ewp_enigma•revive•expiresAt, <load_<par1>enigma•revive•expiresAt=0>
+  strings:
+  - enigma•revive•deathId, <load_<par1>enigma•revive•deathId>
+  - enigma•revive365•normalized, <par2>
+  - enigma•revive365•world, <par4>
+- prefab: Skull1,Flies
+  types:
+  - poke, enigma•revive365•registerMarker
+  - poke, enigma•revive•resume
+  - create
+  condition: <int_enigma•revive365•noGrave=0> = 1 AND (((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>' = '<load_<long_owner>enigma•death•latestId>')
+    AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1)) AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>')
+    AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>') AND ('<string_enigma•revive365•world>' = '<globalkey_enigma•world•id=unbound>') AND
+    (<load_enigma•revive365•marker•<globalkey_enigma•world•id=unbound>•<long_owner>•<string_enigma•revive365•normalized>•issued=0> = 1) AND (<distance_<pos>_<load_enigma•revive365•marker•<globalkey_enigma•world•id=unbound>•<long_owner>•<string_enigma•revive365•normalized>•x>,<load_enigma•revive365•marker•<globalkey_enigma•world•id=unbound>•<long_owner>•<string_enigma•revive365•normalized>•z>,<load_enigma•revive365•marker•<globalkey_enigma•world•id=unbound>•<long_owner>•<string_enigma•revive365•normalized>•y>>
+    <= 0.1)) AND (<realtime> < <load_<long_owner>enigma•revive•expiresAt=0>) AND (<load_<long_owner>enigma•revive•state=0> < 2) AND (('<load_<long_owner>enigma•revive•noGraveActor>'
+    = '' OR '<load_<long_owner>enigma•revive•noGraveActor>' = '<zdo>' OR ('<string_ewp_enigma•revive365•markerIdentity>' != '' AND '<string_ewp_enigma•revive365•markerIdentity>'
+    = '<load_<long_owner>enigma•revive•noGraveReceipt>'))) AND ('<string_ewp_enigma•revive365•registeredDeath>' != '<string_enigma•revive•deathId>' OR '<string_ewp_enigma•revive365•registeredRun>'
+    != '<load_enigma•journey•runId>' OR '<string_ewp_enigma•revive365•markerIdentity>' = '' OR '<load_<long_owner>enigma•revive•noGraveActor>' != '<zdo>'))
+  # Preserve an immutable receipt; native ZDO identifiers change across a saved-world load.
+  exec: <save_<long_owner>enigma•revive•noGraveActor_<zdo>> <save_<long_owner>enigma•revive•noGraveReceipt_<string_ewp_enigma•revive365•markerIdentity=<zdo>>>
+  data: enigmaReviveMarkerRegistered365
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•revive365•markerReady, <string_enigma•revive•deathId>, <zdo>
+    delay: <max_0.1_<sublong_<load_<long_owner>enigma•revive•opensAt=0>_<realtime>>>
+  separate: true
+- name: enigmaReviveMarkerRegistered365
+  strings:
+  - ewp_enigma•revive365•markerIdentity, <string_ewp_enigma•revive365•markerIdentity=<zdo>>
+  - ewp_enigma•revive365•registeredDeath, <string_enigma•revive•deathId>
+  - ewp_enigma•revive365•registeredRun, <load_enigma•journey•runId>
+- prefab: Skull1,Flies
+  type: poke, enigma•revive365•markerReady
+  filter: int, enigma•revive365•noGrave, 1
+  condition: ((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>' = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0>
+    = 1)) AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>')
+    AND ('<string_enigma•revive365•world>' = '<globalkey_enigma•world•id=unbound>') AND (<load_enigma•revive365•marker•<globalkey_enigma•world•id=unbound>•<long_owner>•<string_enigma•revive365•normalized>•issued=0>
+    = 1) AND (<distance_<pos>_<load_enigma•revive365•marker•<globalkey_enigma•world•id=unbound>•<long_owner>•<string_enigma•revive365•normalized>•x>,<load_enigma•revive365•marker•<globalkey_enigma•world•id=unbound>•<long_owner>•<string_enigma•revive365•normalized>•z>,<load_enigma•revive365•marker•<globalkey_enigma•world•id=unbound>•<long_owner>•<string_enigma•revive365•normalized>•y>>
+    <= 0.1)) AND ('<par1>' = '<string_enigma•revive•deathId>') AND ('<par2>' = '<zdo>') AND (<realtime> < <load_<long_owner>enigma•revive•opensAt=0>)
+  poke:
+  - self: true
+    pars: enigma•revive365•markerReady, <par1>, <par2>
+    delay: <max_1_<sublong_<load_<long_owner>enigma•revive•opensAt=0>_<realtime>>>
+  separate: true
+- prefab: Skull1,Flies
+  type: poke, enigma•revive365•markerReady
+  filter: int, enigma•revive365•noGrave, 1
+  condition: (((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>' = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0>
+    = 1)) AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>')
+    AND ('<string_enigma•revive365•world>' = '<globalkey_enigma•world•id=unbound>') AND (<load_enigma•revive365•marker•<globalkey_enigma•world•id=unbound>•<long_owner>•<string_enigma•revive365•normalized>•issued=0>
+    = 1) AND (<distance_<pos>_<load_enigma•revive365•marker•<globalkey_enigma•world•id=unbound>•<long_owner>•<string_enigma•revive365•normalized>•x>,<load_enigma•revive365•marker•<globalkey_enigma•world•id=unbound>•<long_owner>•<string_enigma•revive365•normalized>•z>,<load_enigma•revive365•marker•<globalkey_enigma•world•id=unbound>•<long_owner>•<string_enigma•revive365•normalized>•y>>
+    <= 0.1)) AND (<realtime> >= <load_<long_owner>enigma•revive•opensAt=0>) AND (<realtime> < <load_<long_owner>enigma•revive•expiresAt=0>) AND (<load_<long_owner>enigma•revive•state=0>
+    < 2) AND (('<load_enigma•death•record•<long_owner>•<string_enigma•revive365•normalized>•grave>' = '' OR '<load_enigma•death•record•<long_owner>•<string_enigma•revive365•normalized>•grave>'
+    = '0' OR (<load_enigma•death•record•<long_owner>•<string_enigma•revive365•normalized>•emptyAtBirth110=0> = 1 AND <load_enigma•death•record•<long_owner>•<string_enigma•revive365•normalized>•hadContents365=0>
+    != 1)))) AND ('<load_<long_owner>enigma•revive•anchorActor>' != '<zdo>')
+  exec: <save_<long_owner>enigma•revive•anchorActor_<zdo>> <save_<long_owner>enigma•revive•visualGeneration_<addlong_1_<load_<long_owner>enigma•revive•visualGeneration=0>>>
+  poke:
+  - self: true
+    parameter: enigma•revive•resume
+    delay: 0.05
+  data: long, ewp_enigma•revive•visualGeneration, <load_<long_owner>enigma•revive•visualGeneration=0>
+  injectData: true
+  separate: true
+- prefab: Skull1,Flies
+  type: poke, enigma•revive365•markerReady
+  filter: int, enigma•revive365•noGrave, 1
+  condition: ('<par1>' = '<string_enigma•revive•deathId>') AND ('<par2>' = '<zdo>') AND (NOT (((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>'
+    != 'unbound') AND ('<load_<long_owner>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1)) AND ('<string_enigma•revive365•normalized>'
+    = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>') AND ('<string_enigma•revive365•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND (<load_enigma•revive365•marker•<globalkey_enigma•world•id=unbound>•<long_owner>•<string_enigma•revive365•normalized>•issued=0> = 1) AND (<distance_<pos>_<load_enigma•revive365•marker•<globalkey_enigma•world•id=unbound>•<long_owner>•<string_enigma•revive365•normalized>•x>,<load_enigma•revive365•marker•<globalkey_enigma•world•id=unbound>•<long_owner>•<string_enigma•revive365•normalized>•z>,<load_enigma•revive365•marker•<globalkey_enigma•world•id=unbound>•<long_owner>•<string_enigma•revive365•normalized>•y>>
+    <= 0.1)) AND (<realtime> < <load_<long_owner>enigma•revive•expiresAt=0>) AND (<load_<long_owner>enigma•revive•state=0> < 2) AND (('<load_enigma•death•record•<long_owner>•<string_enigma•revive365•normalized>•grave>'
+    = '' OR '<load_enigma•death•record•<long_owner>•<string_enigma•revive365•normalized>•grave>' = '0' OR (<load_enigma•death•record•<long_owner>•<string_enigma•revive365•normalized>•emptyAtBirth110=0>
+    = 1 AND <load_enigma•death•record•<long_owner>•<string_enigma•revive365•normalized>•hadContents365=0> != 1)))))
+  poke:
+  - self: true
+    parameter: enigma•revive365•retire
+  separate: true
+- prefab: Player_tombstone
+  types:
+  - poke, enigma•revive365•graveContents
+  - change, items
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1))
+    AND ('<zdo>' = '<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•grave>') AND (<sublong_<long_timeOfDeath>_<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•graveTicks>>
+    = 0) AND ('<byte_items=unknown>' != 'unknown' AND '<byte_items=unknown>' != 'bgAAAAAA')
+  exec: <save_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•hadContents365_1>
+  poke:
+  - self: true
+    parameter: enigma•revive•bind
+  separate: true
+
+- prefab: Player_tombstone
+  filters:
+  - int, enigma•revive•schema, 2
+  - int, enigma•graveWarden•movePending, 0
+  - string, enigma•graveWarden•recallToken, <par_1>
+  - string, enigma•graveWarden•anchorZdo, <par_2>
+  condition: (((<long_owner> != 0) AND (<sublong_<load_<long_owner>enigma•revive•expiresAt>_<realtime>> > 0) AND (<sublong_<load_<long_owner>enigma•revive•deathAt>_0>
+    > 0) AND (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks>> >= -30000000) AND (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks>>
+    <= 150000000)) AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>') AND ('<string_enigma•graveWarden•sourceGrave>' = '<load_<long_owner>enigma•revive•graveActor>')
+    AND ('<zdo>' != '<load_<long_owner>enigma•revive•graveActor>') AND (<addlong_0_<load_<long_owner>enigma•revive•state>> < 2)) AND (('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>') AND
+    ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>' = '<load_<long_owner>enigma•death•latestId>')
+    AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1)) AND (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>>
+    = 0) AND ('<zdo>' != '<load_<long_owner>enigma•revive•anchorActor>')
+  exec: <save_<long_owner>enigma•revive•oldAnchor_<load_<long_owner>enigma•revive•anchorActor>> <save_<long_owner>enigma•revive•graveActor_<zdo>> <save_<long_owner>enigma•revive•recallActor_<zdo>>
+    <save_<long_owner>enigma•revive•recallToken_<par_1>> <save_<long_owner>enigma•revive•recallX_<x>> <save_<long_owner>enigma•revive•recallZ_<z>> <save_<long_owner>enigma•revive•recallY_<y>>
+    <clear_<long_owner>enigma•revive•pulseLeaseUntil> <save_<long_owner>enigma•revive•anchorActor_<zdo>> <save_<long_owner>enigma•revive•visualGeneration_<addlong_1_<load_<long_owner>enigma•revive•visualGeneration=0>>>
+    <save_<long_owner>enigma•revive•state_0> <save_<long_owner>enigma•revive•claimSeq_<addlong_1_<load_<long_owner>enigma•revive•claimSeq=0>>>
+  poke:
+  - target: <load_<long_owner>enigma•revive•oldAnchor>
+    pars: enigma•revive365•retireOld, <string_enigma•revive•deathId>
+  - self: true
+    pars: enigma•revive•resume
+    delay: 0.1
+  data: enigmaReviveGraveV2
+  injectData: true
+  types:
+  - poke, enigma•graveWarden•recallCompleted
+  - poke, enigma•revive365•wardenSettled
+  separate: true
+
+- prefab: Player_tombstone
+  types:
+  - create
+  - poke, enigma•revive365•bossSettled
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1))
+    AND (<long_owner> != 0) AND ('<string_enigma•revive365•bossWorld>' = '<globalkey_enigma•world•id=unbound>') AND ('<string_enigma•revive365•bossNormalized>'
+    = '<load_<long_owner>enigma•revive•normalizedId>') AND (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>> = 0) AND (<sublong_<long_enigma•revive365•bossDeath>_<long_timeOfDeath>>
+    = 0) AND ('<string_enigma•revive365•bossSource>' = '<load_enigma•revive365•bossMove•<globalkey_enigma•world•id=unbound>•<long_owner>•<long_timeOfDeath>•source>')
+    AND ('<string_enigma•revive365•bossAttempt>' = '<load_enigma•revive365•bossMove•<globalkey_enigma•world•id=unbound>•<long_owner>•<long_timeOfDeath>•attempt>')
+    AND ('<string_enigma•revive365•bossSource>' = '<load_<long_owner>enigma•revive•graveActor>') AND (<distance_<pos>_<load_enigma•revive365•bossMove•<globalkey_enigma•world•id=unbound>•<long_owner>•<long_timeOfDeath>•x>,<load_enigma•revive365•bossMove•<globalkey_enigma•world•id=unbound>•<long_owner>•<long_timeOfDeath>•z>,<load_enigma•revive365•bossMove•<globalkey_enigma•world•id=unbound>•<long_owner>•<long_timeOfDeath>•y>>
+    <= 0.1) AND (<load_<long_owner>enigma•revive•state=0> < 2) AND (<realtime> < <load_<long_owner>enigma•revive•expiresAt=0>)
+  objectsLimit: 1;1
+  objects:
+  - prefab: Player_tombstone
+    self: true
+    maxDistance: 0.1
+    maxHeight: 0.1
+    filters:
+    - long, owner, <long_owner>
+    - long, timeOfDeath, <long_timeOfDeath>
+    - string, enigma•revive365•bossSource, <string_enigma•revive365•bossSource>
+    - string, enigma•revive365•bossWorld, <globalkey_enigma•world•id=unbound>
+  exec: <save_<long_owner>enigma•revive•oldAnchor_<load_<long_owner>enigma•revive•anchorActor>> <save_<long_owner>enigma•revive•graveActor_<zdo>> <save_<long_owner>enigma•revive•anchorActor_<zdo>>
+    <save_<long_owner>enigma•revive•visualGeneration_<addlong_1_<load_<long_owner>enigma•revive•visualGeneration=0>>> <save_<long_owner>enigma•revive•state_0>
+    <save_<long_owner>enigma•revive•claimSeq_<addlong_1_<load_<long_owner>enigma•revive•claimSeq=0>>>
+  data: enigmaReviveGraveV2
+  injectData: true
+  poke:
+  - target: <load_<long_owner>enigma•revive•oldAnchor>
+    pars: enigma•revive365•retireOld, <load_<long_owner>enigma•revive•deathId>
+  - self: true
+    parameter: enigma•revive•resume
+    delay: 0.1
+  separate: true
+
+- prefab: Player_tombstone
+  type: poke, enigma•revive365•recoverTransfers
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>' = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0>
+    = 1)) AND (<load_<long_owner>enigma•revive•state=0> < 2)
+  poke:
+  - self: <eq_w•<string_enigma•revive365•bossWorld>_w•<globalkey_enigma•world•id=unbound>>
+    parameter: enigma•revive365•bossSettled
+  - self: <eq_<int_pocket•graveSettled=0>_1>
+    parameter: enigma•publicTravel•pocketGraveTransfer
+  - self: <ne_a•<zdo>_a•<load_<long_owner>enigma•revive•anchorActor>>
+    pars: enigma•revive365•wardenSettled, <string_enigma•graveWarden•recallToken>, <string_enigma•graveWarden•anchorZdo>
+  separate: true
+- prefab: Player
+  types:
+  - state, step
+  - state, resetcloth
+  condition: '(''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'') AND (<load_enigma•revive365•scanWindowUntil•<globalkey_enigma•world•id=unbound>=0> = 0 OR <sublong_<load_enigma•revive365•scanWindowUntil•<globalkey_enigma•world•id=unbound>=0>_<realtime>> > 0) AND (<realtime> >= <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•revive365•scanAfter=0>) AND ((''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'' AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>''))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0))'
+  exec:
+  - condition: '''w•<globalkey_enigma•world•id=unbound>'' != ''w•'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND <load_enigma•revive365•scanWindowUntil•<globalkey_enigma•world•id=unbound>=0> = 0'
+    function: <save_enigma•revive365•scanWindowUntil•<globalkey_enigma•world•id=unbound>_<addlong_<realtime>_1800>>
+  - function: <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•revive365•scanAfter_<addlong_<realtime>_5>>
+  poke:
+  - prefab: Player_tombstone
+    maxDistance: 10
+    maxHeight: 10
+    limit: 8
+    filterLimit: 1
+    filters:
+    - string, enigma•revive365•bossWorld, <globalkey_enigma•world•id=unbound>
+    - int, pocket•graveSettled, 1
+    - int, enigma•revive•schema, 2
+    parameter: enigma•revive365•recoverTransfers
+  - self: true
+    pars: enigma•revive4286•localResume
+  separate: true
+  globalKeys: enigma•revive•used
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive365•cue
+  filter: int, enigma•revive•schema, 2
+  condition: ((((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1))
+    AND (<long_owner> != 0) AND ('<string_enigma•revive•deathId>' != '') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>')
+    AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>') AND ('<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>')
+    AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive365•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>') AND ((<int_enigma•revive365•noGrave> = 1 OR (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>>
+    = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')))) AND (<realtime> < <load_<long_owner>enigma•revive•expiresAt=0>) AND (<load_<long_owner>enigma•revive•state=0>
+    < 2)) AND (<realtime> >= <load_<long_owner>enigma•revive•opensAt=0>)) AND (<load_<long_owner>enigma•revive•state=0> = 0)
+  poke:
+  - target: <par2>
+    pars: enigma•revive365•cueText, <par1>, <string_enigma•revive•deathId>, <x>, <z>, <y>
+  separate: true
+
+- prefab: Player
+  type: poke, enigma•revive365•cueText
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'
+    AND '<load_<cid>enigma•online•actor>' = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND ('cid•<cid>' = 'cid•<par1>') AND
+    (<distance_<x>,<z>,0_<par3>,<par4>,0> <= 10) AND (<abs_<sub_<y>_<par5>>> <= 10) AND (<realtime> >= <load_<cid>enigma•revive365•cue•<par2>=0>)
+  exec: <save_<cid>enigma•revive365•cue•<par2>_<addlong_<realtime>_30>>
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Kneel here or type /say revive.
+    3: int, 0
+  separate: true
+- prefab: Player
+  type: poke, enigma•revive•attemptResult
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server'
+    AND 'cid•<pchar>' = 'cid•<cid>' AND '<load_<cid>enigma•online•actor>' = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>>
+    > 0) AND (<int_dead> = 0)) AND ('<par1>' = 'command') AND ('<load_<cid>enigma•revive•attemptClaim>' = '')
+  exec: <save_<cid>enigma•revive•attemptReason_Stand within 10 m of another Viking’s glowing rescue point.>
+  poke:
+  - prefab: Player_tombstone,Skull1,Flies
+    maxDistance: 10
+    maxHeight: 10
+    limit: 1
+    bannedFilter: long, owner, <cid>
+    pars: enigma•revive365•explain, <cid>, <realtime>
+    filters:
+    - int, enigma•revive•schema, 2
+    - long, ewp_enigma•revive•expiresAt, <realtime>;9223372036854775807
+    - string, enigma•revive365•world, <globalkey_enigma•world•id=unbound>
+  - prefab: Player_tombstone,Skull1,Flies
+    maxDistance: 10
+    maxHeight: 10
+    limit: 1
+    bannedFilter: long, owner, <cid>
+    pars: enigma•revive365•explain, <cid>, <realtime>
+    filters:
+    - int, enigma•revive•schema, 2
+    - long, ewp_enigma•revive•expiresAt, 1;<realtime>
+    - string, enigma•revive365•world, <globalkey_enigma•world•id=unbound>
+    condition: <pokecount_1=0> = 0
+  - &id001
+    self: true
+    pars: enigma•revive365•failHud, <cid>, <load_<cid>enigma•revive•attemptReason>
+  separate: true
+- prefab: Player
+  type: poke, enigma•revive•attemptEmpty3249
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server'
+    AND 'cid•<pchar>' = 'cid•<cid>' AND '<load_<cid>enigma•online•actor>' = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>>
+    > 0) AND (<int_dead> = 0)) AND ('<par1>' = 'command') AND ('<load_<cid>enigma•revive•attemptClaim>' = '')
+  exec: <save_<cid>enigma•revive•attemptReason_Stand within 10 m of another Viking’s glowing rescue point.>
+  poke:
+  - *id001
+  separate: true
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive365•explain
+  filter: int, enigma•revive•schema, 2
+  condition: ((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    != '') AND ('<load_<long_owner>enigma•revive•normalizedId>' = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1)) AND (<long_owner>
+    != 0) AND ('<string_enigma•revive•deathId>' != '') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>')
+    AND ('<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>') AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive365•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>') AND ((<int_enigma•revive365•noGrave> = 1 OR (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>>
+    = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')))) AND (<par2> < <load_<long_owner>enigma•revive•opensAt=0>) AND (<par2> < <load_<long_owner>enigma•revive•expiresAt=0>) AND (<load_<long_owner>enigma•revive•state=0>
+    != 2)
+  exec: <save_<par1>enigma•revive•attemptReason_Rescue opens in <max_0_<sublong_<load_<long_owner>enigma•revive•opensAt=0>_<par2>>> seconds.>
+  separate: true
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive365•explain
+  filter: int, enigma•revive•schema, 2
+  condition: ((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1))
+    AND (<long_owner> != 0) AND ('<string_enigma•revive•deathId>' != '') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>')
+    AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>') AND ('<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>')
+    AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive365•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>') AND ((<int_enigma•revive365•noGrave> = 1 OR (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>>
+    = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')))) AND (<par2> >= <load_<long_owner>enigma•revive•expiresAt=0>) AND (<load_<long_owner>enigma•revive•state=0>
+    != 2)
+  exec: <save_<par1>enigma•revive•attemptReason_This rescue offer has expired.>
+  separate: true
+
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive365•explain
+  filter: int, enigma•revive•schema, 2
+  condition: ((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    != '') AND ('<load_<long_owner>enigma•revive•normalizedId>' = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1)) AND (<long_owner>
+    != 0) AND ('<string_enigma•revive•deathId>' != '') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>')
+    AND ('<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>') AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive365•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>') AND ((<int_enigma•revive365•noGrave> = 1 OR (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>>
+    = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')))) AND (<load_<long_owner>enigma•revive•state=0> = 1) AND (<par2> >= <load_<long_owner>enigma•revive•opensAt=0>) AND (<par2> < <load_<long_owner>enigma•revive•expiresAt=0>)
+  exec: <save_<par1>enigma•revive•attemptReason_Another Viking is already calling.>
+  separate: true
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive365•explain
+  filter: int, enigma•revive•schema, 2
+  condition: ((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>' = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    != '') AND ('<load_<long_owner>enigma•revive•normalizedId>' = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1)) AND (<long_owner>
+    != 0) AND ('<string_enigma•revive•deathId>' != '') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>')
+    AND ('<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>') AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive365•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>') AND ((<int_enigma•revive365•noGrave> = 1 OR (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>>
+    = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')))) AND (<load_<long_owner>enigma•revive•state=0> = 2)
+  exec: <save_<par1>enigma•revive•attemptReason_Still waiting for the Viking to arrive.>
+  separate: true
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive365•issue
+  filter: int, enigma•revive•schema, 2
+  condition: (((((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<long_owner>enigma•revive•world>'
+    = '<globalkey_enigma•world•id=unbound>') AND ('<load_<long_owner>enigma•revive•normalizedId>' != '') AND ('<load_<long_owner>enigma•revive•normalizedId>'
+    = '<load_<long_owner>enigma•death•latestId>') AND (<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•revive•normalizedId>•counted=0> = 1))
+    AND (<long_owner> != 0) AND ('<string_enigma•revive•deathId>' != '') AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•deathId>')
+    AND ('<string_enigma•revive•deathId>' = '<load_<long_owner>enigma•revive•latestDeathId>') AND ('<string_enigma•revive•deathId>' != '<load_<long_owner>enigma•revive•lastCompleted>')
+    AND ('<string_enigma•revive365•normalized>' = '<load_<long_owner>enigma•revive•normalizedId>') AND ('<string_enigma•revive365•world>' = '<globalkey_enigma•world•id=unbound>')
+    AND ('<zdo>' = '<load_<long_owner>enigma•revive•anchorActor>') AND ((<int_enigma•revive365•noGrave> = 1 OR (<sublong_<long_timeOfDeath>_<load_<long_owner>enigma•revive•deathTicks=0>>
+    = 0 AND '<zdo>' = '<load_<long_owner>enigma•revive•graveActor>')))) AND (<realtime> < <load_<long_owner>enigma•revive•expiresAt=0>) AND (<load_<long_owner>enigma•revive•state=0>
+    < 2)) AND (<realtime> >= <load_<long_owner>enigma•revive•opensAt=0>)) AND (<load_<long_owner>enigma•revive•state=0> = 1) AND ('<par1>' = '<string_enigma•revive•deathId>')
+    AND ('<par2>' = '<zdo>') AND ('<par3>' = '<load_<long_owner>enigma•revive•claimSeq=0>') AND (<realtime> <= <load_<long_owner>enigma•revive•claimUntil=0>))
+    AND (<load_<long_owner>enigma•revive•arenaDeath=0> = 1) AND ('<load_<long_owner>enigma•revive•exteriorNormalized>' = '<load_<long_owner>enigma•revive•normalizedId>')
+    AND ('<load_<long_owner>enigma•revive•exteriorWorld>' = '<globalkey_enigma•world•id=unbound>')
+  poke:
+  - target: <par4>
+    pars: enigma•revive•accept, <long_owner>, <string_enigma•revive•deathId>, <zdo>, <load_<long_owner>enigma•revive•claimSeq=0>, <load_<long_owner>enigma•revive•exteriorX>,
+      <load_<long_owner>enigma•revive•exteriorZ>, <load_<long_owner>enigma•revive•exteriorY>, 2
+  separate: true
+
+- prefab: Player
+  type: poke, enigma•revive365•arrivalCue
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'
+    AND '<load_<cid>enigma•online•actor>' = '<zdo>'))) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_dead> = 0)) AND (<par1> = 2)
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: "string, <color=white>You’re back outside the arena and can rejoin through normal entry.</color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+  separate: true
+
+- prefab: Skull1,Flies
+  type: poke, enigma•revive365•queueMarker2719
+  triggerRules: false
+  poke:
+  - self: true
+    parameter: enigma•revive365•registerMarker
+    delay: 0.05
+  - self: true
+    parameter: enigma•revive365•registerMarker
+    delay: 0.5
+  - self: true
+    parameter: enigma•revive365•registerMarker
+    delay: 2
+
+# Run the narrower synchronous search only after the wider one sees a candidate.
+- prefab: Player
+  type: poke, enigma•revive365•cueNearby3535
+  poke:
+  - prefab: Player_tombstone,Skull1,Flies
+    maxDistance: 10
+    maxHeight: 10
+    limit: 8
+    filters:
+    - int, enigma•revive•schema, 2
+    - long, ewp_enigma•revive•expiresAt, <addlong_<realtime>_1>;9223372036854775807
+    - string, enigma•revive365•world, <globalkey_enigma•world•id=unbound>
+    bannedFilter: long, owner, <cid>
+    pars: enigma•revive365•cue, <cid>, <zdo>
+
+- prefab: Player
+  type: poke, enigma•revive4286•localResume
+  poke:
+  - prefab: Player_tombstone,Skull1,Flies
+    maxDistance: 60
+    maxHeight: 60
+    limit: 8
+    filters:
+    - int, enigma•revive•schema, 2
+    - long, ewp_enigma•revive•expiresAt, <addlong_<realtime>_1>;9223372036854775807
+    - string, enigma•revive365•world, <globalkey_enigma•world•id=unbound>
+    pars: enigma•revive•resume, step4286, <cid>, <zdo>, <pokecount>
+  - self: <ge_<pokecount>_2>
+    parameter: enigma•revive365•cueNearby3535
+- prefab: Player_tombstone,Skull1,Flies
+  type: poke, enigma•revive•resume step4286 * * 1
+  condition: "'cid•<par2>' != 'cid•' AND 'cid•<par2>' != 'cid•0' AND 'cid•<long_owner>' != 'cid•<par2>'"
+  poke:
+  - target: <par3>
+    parameter: enigma•revive365•cueNearby3535
+  separate: true

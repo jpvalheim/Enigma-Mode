@@ -1,0 +1,54 @@
+# Attack-triggered only; no wet/type conversion and no polling monster->ship scans.
+# Empty search is harmless. A successful board is once per actor, using Dvergr deck offsets.
+- prefab: Skeleton,Draugr,Draugr_Elite,Draugr_Ranged
+  types:
+  - state, action attack*
+  - state, action swing_*
+  - state, action bow_fire
+  - state, action bow1
+  globalKeys: allowspicers
+  maxY: 36
+  condition: <y> < 36 AND ('<par1>' != 'attack_abort' AND <time> >= <float_enigma•boarding•next>)
+  bannedFilters:
+  - int, tamed, 1
+  - int, enigma•boarding•boarded, 1
+  data: enigma•boarding•attackClock4765
+  injectData: true
+  poke:
+  - prefab: VikingShip,Karve,Raft,VikingShip_Ashlands
+    parameter: enigma•boarding•request <zdo>
+    maxDistance: 10
+    maxHeight: 10
+    limit: 1
+    delay: 0.05
+- prefab: VikingShip,Karve,Raft,VikingShip_Ashlands
+  type: poke, enigma•boarding•request
+  chance: 0.1
+  poke:
+  - target: <par1>
+    # Resolve the rotated deck expression before splitting the space-separated arguments.
+    parameter: enigma•boarding•arrive <vecx_<pos_0.6,0.6,0.3>> <vecz_<pos_0.6,0.6,0.3>> <vecy_<pos_0.6,0.6,0.3>> <zdo>
+    delay: 0.05
+- prefab: Skeleton,Draugr,Draugr_Elite,Draugr_Ranged
+  type: poke, enigma•boarding•arrive
+  maxY: 36
+  condition: <y> < 36 AND (<distance_<pos>_<par1>,<par2>,<par3>> <= 11)
+  bannedFilters:
+  - int, tamed, 1
+  - int, enigma•boarding•boarded, 1
+  data: enigma•boarding•position
+  injectData: false
+  triggerRules: false
+- name: enigma•boarding•position
+  position: <par1>,<par2>,<par3>
+  vecs:
+  - spawnpoint, <par1>,<par2>,<par3>
+  ints:
+  - enigma•boarding•boarded, 1
+  strings:
+  - enigma•boarding•ship, <par4>
+
+
+- name: enigma•boarding•attackClock4765
+  floats:
+  - enigma•boarding•next, <add_<time>_0.5>

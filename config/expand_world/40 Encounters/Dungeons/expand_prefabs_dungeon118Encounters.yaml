@@ -1,0 +1,244 @@
+# Winding Tunnels encounters.
+# One introduction claim per authenticated world/site/generation; at most 5 anchors.
+# Admission needs 2 anchors, but receiver safety can produce fewer actual hunters.
+# Each receiver vetoes any nearby player, including another player approaching mid-flight.
+# Birth fields initialize hunt; finite owner-side Alert attempts occur after 1 and 3 seconds.
+# No repeating timer, player bookkeeping, terrain snap, or retroactive population refill.
+# Native rubble Frostwood lottery remains: server-only YAML cannot override its DropTable.
+- prefab: Spawner_ElakingMole_Wakeup
+  type: create
+  globalKeys: allowspicers
+  minY: 4000
+  locations: TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 120
+  remove: true
+  triggerRules: false
+  spawn:
+  - prefab: Elaking
+    data: e118•tunnel•hunter
+    triggerRules: false
+  poke:
+  - prefab: Elaking
+    filters:
+    - int, e118•tunnel•hunter, 1
+    - string, e118•tunnel•seed, <zdo>
+    maxDistance: 0.25
+    maxHeight: 0.25
+    limit: 1
+    pars: e118•tunnel•alert
+- prefab: Pickable_GlowWorm
+  type: create
+  globalKeys: allowspicers
+  minY: 4000
+  locations: TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 120
+  chance: 0.05
+  remove: true
+  triggerRules: false
+  spawn:
+  - prefab: Elaking
+    data: e118•tunnel•hunter
+    triggerRules: false
+  poke:
+  - prefab: Elaking
+    filters:
+    - int, e118•tunnel•hunter, 1
+    - string, e118•tunnel•seed, <zdo>
+    maxDistance: 0.25
+    maxHeight: 0.25
+    limit: 1
+    pars: e118•tunnel•alert
+- prefab: Pickable_GlowWorm
+  type: create
+  globalKeys: allowspicers
+  minY: 4000
+  locations: TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 120
+  separate: true
+  chance: 0.08
+  spawn:
+  - prefab: SeekerBrood
+    data: e118•tunnel•harmlessBrood
+    triggerRules: false
+- prefab: Player
+  type: poke, e158•north•wakeVisit
+  globalKeys: allowspicers
+  minY: 4000
+  locations: TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 120
+  separate: true
+  condition: '''world•<par1>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''actor•<par2>'' = ''actor•<zdo>'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''world•<string_<e6•stringKey3881•world•<eq_m•e6missing3881_m•<string_ewp_e6•encounter•world=e6missing3881>>>>'' = ''world•<par1>'' AND ''<string_<e6•stringKey3881•family•<eq_m•e6missing3881_m•<string_ewp_enigma•encounter•family=e6missing3881>>>>'' = ''hole'' AND ''<string_<e6•stringKey3881•site•<eq_m•e6missing3881_m•<string_ewp_enigma•encounter•site=e6missing3881>>>>'' != '''' AND <int_ewp_enigma•encounter•generation=<int_enigma•encounter•generation>> >= 1 AND <int_ewp_enigma•encounter•generation=<int_enigma•encounter•generation>> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_<e6•stringKey3881•site•<eq_m•e6missing3881_m•<string_ewp_enigma•encounter•site=e6missing3881>>>>>>> AND <addlong_0_<load_e6•encounter•suspended•<string_<e6•stringKey3881•site•<eq_m•e6missing3881_m•<string_ewp_enigma•encounter•site=e6missing3881>>>>>> = 0 AND <addlong_0_<load_e6•encounter•quota•<string_<e6•stringKey3881•site•<eq_m•e6missing3881_m•<string_ewp_enigma•encounter•site=e6missing3881>>>>•<int_ewp_enigma•encounter•generation=<int_enigma•encounter•generation>>>> > 0 AND <load_e118•tunnel•intro•<par1>•<string_<e6•stringKey3881•site•<eq_m•e6missing3881_m•<string_ewp_enigma•encounter•site=e6missing3881>>>>•<int_ewp_enigma•encounter•generation=<int_enigma•encounter•generation>>=0> = 0'
+  objectsLimit: 2
+  objects:
+  - prefab: Pickable_GlowWorm
+    bannedFilter: int, e118•tunnel•introAnchor, 1
+    minDistance: 12
+    maxDistance: 30
+    maxHeight: 5
+  exec: <save_e118•tunnel•intro•<par1>•<string_<e6•stringKey3881•site•<eq_m•e6missing3881_m•<string_ewp_enigma•encounter•site=e6missing3881>>>>•<int_ewp_enigma•encounter•generation=<int_enigma•encounter•generation>>_1>
+  poke:
+  - prefab: Pickable_GlowWorm
+    bannedFilter: int, e118•tunnel•introAnchor, 1
+    minDistance: 12
+    maxDistance: 30
+    maxHeight: 5
+    limit: <randi_2_6>
+    random: true
+    pars: e118•tunnel•intro, <par1>, <string_<e6•stringKey3881•site•<eq_m•e6missing3881_m•<string_ewp_enigma•encounter•site=e6missing3881>>>>, <int_ewp_enigma•encounter•generation=<int_enigma•encounter•generation>>, <time>
+- prefab: Pickable_GlowWorm
+  type: poke, e118•tunnel•intro
+  globalKeys: allowspicers
+  minY: 4000
+  locations: TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 120
+  bannedFilter: int, e118•tunnel•introAnchor, 1
+  condition: '''<par1>'' != '''' AND ''<par1>'' != ''unbound'' AND ''world•<par1>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''<par2>'' != '''' AND <par3> >= 1 AND <par3> = <max_1_<addlong_0_<load_e6•encounter•generation•<par2>>>> AND <addlong_0_<load_e6•encounter•suspended•<par2>>> = 0 AND <load_e118•tunnel•intro•<par1>•<par2>•<par3>=0> = 1 AND <time> >= <par4> AND <sub_<time>_<par4>> <= 2'
+  objects:
+  - prefab: Player
+    maxDistance: 30
+    maxHeight: 5
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 10
+    maxHeight: 5
+  - prefab: Elaking,ElakingLantern,ElakingMole
+    maxDistance: 2
+    maxHeight: 5
+  data: int, e118•tunnel•introAnchor, 1
+  injectData: true
+  triggerRules: false
+  spawn:
+  - prefab: Elaking
+    data: e118•tunnel•hunter
+    triggerRules: false
+  poke:
+  - prefab: Elaking
+    filters:
+    - int, e118•tunnel•hunter, 1
+    - string, e118•tunnel•seed, <zdo>
+    maxDistance: 0.25
+    maxHeight: 0.25
+    limit: 1
+    pars: e118•tunnel•alert
+- prefab: elaking_trashpile
+  type: create
+  globalKeys: allowspicers
+  minY: 4000
+  locations: TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 120
+  separate: true
+  data: int, e118•tunnel•rubble, 1
+  injectData: true
+  triggerRules: false
+- prefab: Player
+  type: poke, e158•north•wakeVisit
+  globalKeys: allowspicers
+  minY: 4000
+  locations: TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 120
+  separate: true
+  condition: '''world•<par1>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''actor•<par2>'' = ''actor•<zdo>'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''world•<string_<e6•stringKey3881•world•<eq_m•e6missing3881_m•<string_ewp_e6•encounter•world=e6missing3881>>>>'' = ''world•<par1>'' AND ''<string_<e6•stringKey3881•family•<eq_m•e6missing3881_m•<string_ewp_enigma•encounter•family=e6missing3881>>>>'' = ''hole'' AND ''<string_<e6•stringKey3881•site•<eq_m•e6missing3881_m•<string_ewp_enigma•encounter•site=e6missing3881>>>>'' != '''' AND <int_ewp_enigma•encounter•generation=<int_enigma•encounter•generation>> >= 1 AND <int_ewp_enigma•encounter•generation=<int_enigma•encounter•generation>> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_<e6•stringKey3881•site•<eq_m•e6missing3881_m•<string_ewp_enigma•encounter•site=e6missing3881>>>>>>> AND <addlong_0_<load_e6•encounter•suspended•<string_<e6•stringKey3881•site•<eq_m•e6missing3881_m•<string_ewp_enigma•encounter•site=e6missing3881>>>>>> = 0 AND <addlong_0_<load_e6•encounter•quota•<string_<e6•stringKey3881•site•<eq_m•e6missing3881_m•<string_ewp_enigma•encounter•site=e6missing3881>>>>•<int_ewp_enigma•encounter•generation=<int_enigma•encounter•generation>>>> > 0'
+  poke:
+  - prefab: elaking_trashpile
+    bannedFilter: int, e118•tunnel•rubble, 1
+    maxDistance: 35
+    maxHeight: 10
+    limit: 16
+    pars: e118•tunnel•markRubble
+- prefab: elaking_trashpile
+  type: poke, e118•tunnel•markRubble
+  globalKeys: allowspicers
+  minY: 4000
+  locations: TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 120
+  data: int, e118•tunnel•rubble, 1
+  injectData: true
+  triggerRules: false
+- prefab: LocationProxy
+  type: create
+  globalKeys: allowspicers
+  minY: 4000
+  locations: TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 120
+  condition: <int_e118•tunnel•doorCarrier> = 1
+  poke:
+  - self: true
+    pars: e118•tunnel•releaseDoor
+    delay: 5
+  - self: true
+    pars: e118•tunnel•retireDoor
+    delay: 6
+- prefab: LocationProxy
+  type: poke, e118•tunnel•releaseDoor
+  globalKeys: allowspicers
+  minY: 4000
+  locations: TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 120
+  condition: <int_e118•tunnel•doorCarrier> = 1
+  bannedFilter: int, e118•tunnel•doorReleased, 1
+  objects:
+  - prefab: Player
+    maxDistance: 40
+    maxHeight: 10
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 10
+    maxHeight: 10
+  data: int, e118•tunnel•doorReleased, 1
+  injectData: true
+  triggerRules: false
+  spawn:
+  - prefab: Elaking
+    data: e118•tunnel•hunter
+    triggerRules: false
+  poke:
+  - prefab: Elaking
+    filters:
+    - int, e118•tunnel•hunter, 1
+    - string, e118•tunnel•seed, <zdo>
+    maxDistance: 0.25
+    maxHeight: 0.25
+    limit: 1
+    pars: e118•tunnel•alert
+- prefab: LocationProxy
+  type: poke, e118•tunnel•retireDoor
+  filter: int, e118•tunnel•doorCarrier, 1
+  remove: true
+  triggerRules: false
+- prefab: Elaking
+  type: poke, e118•tunnel•alert
+  filter: int, e118•tunnel•hunter, 1
+  poke:
+  - self: true
+    pars: e118•tunnel•alertNow
+    delay: 1
+  - self: true
+    pars: e118•tunnel•alertNow
+    delay: 3
+- prefab: Elaking
+  type: poke, e118•tunnel•alertNow
+  filter: int, e118•tunnel•hunter, 1
+  condition: <int_alert=0> = 0
+  objectRpc:
+  - name: Alert
+    target: owner
+- name: e118•tunnel•hunter
+  ints:
+  - e118•tunnel•hunter, 1
+  - huntplayer, 1
+  bools:
+  - MonsterAI.m_enableHuntPlayer, true
+  strings:
+  - e118•tunnel•seed, <zdo>
+- name: e118•tunnel•harmlessBrood
+  ints:
+  - e118•tunnel•harmlessBrood, 1
+  bools:
+  - Humanoid.m_aiCannotTargetOthers, true
+  floats:
+  - MonsterAI.m_minAttackInterval, 1e30
+- name: e118•tunnel•doorCarrier
+  persistent: false
+  ints:
+  - e118•tunnel•doorCarrier, 1

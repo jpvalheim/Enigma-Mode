@@ -1,0 +1,371 @@
+# One cue when the serialized equipment slot changes, with a native reset-cloth fallback.
+# Exact mode commands describe worn or unworn gear. Equipment state is read-only on the network.
+- prefab: Player
+  types:
+  - state, resetcloth
+  - state, join
+  - state, respawn
+  - change, TrinketItem
+  condition: (<int_TrinketItem=0> != <int_ewp_enigma•trinket•lastEquipNotice=0>) AND (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0)
+  poke:
+  - self: true
+    pars: enigma•trinket•equipNotice
+    delay: 0.1
+- prefab: Player
+  type: poke, enigma•trinket•equipNotice
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> =
+    0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_TrinketItem=0> = 0) AND (<int_ewp_enigma•trinket•lastEquipNotice=0> != 0)
+  data: int, ewp_enigma•trinket•lastEquipNotice, 0
+  injectData: true
+- prefab: Player
+  types:
+  - say, trinket
+  - say, trinket?
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0>
+    = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (('<trim_<par>>' = 'trinket' OR '<trim_<par>>' = 'trinket?'))
+  fallback: true
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    1: vec, 0,0,-30000
+    2: int, 1
+    3: userinfo,
+    4: string, <enigmaText.TrinketModesI31.Index>
+- prefab: Player
+  type: poke, enigma•trinket•equipNotice
+  filter: hasNimbleAnklet
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_TrinketItem=0> != <int_ewp_enigma•trinket•lastEquipNotice=0>)
+  data: int, ewp_enigma•trinket•lastEquipNotice, <int_TrinketItem=0>
+  injectData: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, TopLeft
+    2: string, <enigmaText.TrinketModesI31.NimbleEquip>
+    3: int, 0
+- prefab: Player
+  types:
+  - say, trinket
+  - say, trinket?
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0>
+    = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('nimble' = '<par1>' AND '<trim_<par>>' = 'trinket nimble' OR (('<trim_<par>>' = 'trinket' OR '<trim_<par>>' = 'trinket?') AND <int_TrinketItem=0>
+    = <hashof_TrinketIronStamina>))
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    1: vec, 0,0,-30000
+    2: int, 1
+    3: userinfo,
+    4: string, <enigmaText.TrinketModesI31.NimbleHelp>
+- prefab: Player
+  type: poke, enigma•trinket•equipNotice
+  filter: hasHeartoftheForest
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_TrinketItem=0> != <int_ewp_enigma•trinket•lastEquipNotice=0>)
+  data: int, ewp_enigma•trinket•lastEquipNotice, <int_TrinketItem=0>
+  injectData: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, TopLeft
+    2: string, <enigmaText.TrinketModesI31.ForestEquip>
+    3: int, 0
+- prefab: Player
+  types:
+  - say, trinket
+  - say, trinket?
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0>
+    = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('forest' = '<par1>' AND '<trim_<par>>' = 'trinket forest' OR (('<trim_<par>>' = 'trinket' OR '<trim_<par>>' = 'trinket?') AND <int_TrinketItem=0>
+    = <hashof_TrinketBronzeHealth>))
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    1: vec, 0,0,-30000
+    2: int, 1
+    3: userinfo,
+    4: string, <enigmaText.TrinketModesI31.ForestHelp>
+- prefab: Player
+  type: poke, enigma•trinket•equipNotice
+  filter: hasBronzePendant
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_TrinketItem=0> != <int_ewp_enigma•trinket•lastEquipNotice=0>)
+  data: int, ewp_enigma•trinket•lastEquipNotice, <int_TrinketItem=0>
+  injectData: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, TopLeft
+    2: string, <enigmaText.TrinketModesI31.BronzeEquip>
+    3: int, 0
+- prefab: Player
+  types:
+  - say, trinket
+  - say, trinket?
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0>
+    = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('bronze' = '<par1>' AND '<trim_<par>>' = 'trinket bronze' OR (('<trim_<par>>' = 'trinket' OR '<trim_<par>>' = 'trinket?') AND <int_TrinketItem=0>
+    = <hashof_TrinketBronzeStamina>))
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    1: vec, 0,0,-30000
+    2: int, 1
+    3: userinfo,
+    4: string, <enigmaText.TrinketModesI31.BronzeHelp>
+- prefab: Player
+  type: poke, enigma•trinket•equipNotice
+  filter: hasWolfSight
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_TrinketItem=0> != <int_ewp_enigma•trinket•lastEquipNotice=0>)
+  data: int, ewp_enigma•trinket•lastEquipNotice, <int_TrinketItem=0>
+  injectData: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, TopLeft
+    2: string, <enigmaText.TrinketModesI31.WolfEquip>
+    3: int, 0
+- prefab: Player
+  types:
+  - say, trinket
+  - say, trinket?
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0>
+    = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('wolf' = '<par1>' AND '<trim_<par>>' = 'trinket wolf' OR (('<trim_<par>>' = 'trinket' OR '<trim_<par>>' = 'trinket?') AND <int_TrinketItem=0> =
+    <hashof_TrinketSilverDamage>))
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    1: vec, 0,0,-30000
+    2: int, 1
+    3: userinfo,
+    4: string, <enigmaText.TrinketModesI31.WolfHelp>
+- prefab: Player
+  type: poke, enigma•trinket•equipNotice
+  filter: hasEvasionMantle
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_TrinketItem=0> != <int_ewp_enigma•trinket•lastEquipNotice=0>)
+  data: int, ewp_enigma•trinket•lastEquipNotice, <int_TrinketItem=0>
+  injectData: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, TopLeft
+    2: string, <enigmaText.TrinketModesI31.EvasionEquip>
+    3: int, 0
+- prefab: Player
+  types:
+  - say, trinket
+  - say, trinket?
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0>
+    = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('evasion' = '<par1>' AND '<trim_<par>>' = 'trinket evasion' OR (('<trim_<par>>' = 'trinket' OR '<trim_<par>>' = 'trinket?') AND <int_TrinketItem=0>
+    = <hashof_TrinketBlackStamina>))
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    1: vec, 0,0,-30000
+    2: int, 1
+    3: userinfo,
+    4: string, <enigmaText.TrinketModesI31.EvasionHelp>
+- prefab: Player
+  type: poke, enigma•trinket•equipNotice
+  filter: hasCrystalHeart
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_TrinketItem=0> != <int_ewp_enigma•trinket•lastEquipNotice=0>)
+  data: int, ewp_enigma•trinket•lastEquipNotice, <int_TrinketItem=0>
+  injectData: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, TopLeft
+    2: string, <enigmaText.TrinketModesI31.CrystalEquip>
+    3: int, 0
+- prefab: Player
+  types:
+  - say, trinket
+  - say, trinket?
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0>
+    = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('crystal' = '<par1>' AND '<trim_<par>>' = 'trinket crystal' OR (('<trim_<par>>' = 'trinket' OR '<trim_<par>>' = 'trinket?') AND <int_TrinketItem=0>
+    = <hashof_TrinketSilverResist>))
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    1: vec, 0,0,-30000
+    2: int, 1
+    3: userinfo,
+    4: string, <enigmaText.TrinketModesI31.CrystalHelp>
+- prefab: Player
+  type: poke, enigma•trinket•equipNotice
+  filter: hasBraceletsoftheBrave
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_TrinketItem=0> != <int_ewp_enigma•trinket•lastEquipNotice=0>)
+  data: int, ewp_enigma•trinket•lastEquipNotice, <int_TrinketItem=0>
+  injectData: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, TopLeft
+    2: string, <enigmaText.TrinketModesI31.BraveEquip>
+    3: int, 0
+- prefab: Player
+  types:
+  - say, trinket
+  - say, trinket?
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0>
+    = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('brave' = '<par1>' AND '<trim_<par>>' = 'trinket brave' OR (('<trim_<par>>' = 'trinket' OR '<trim_<par>>' = 'trinket?') AND <int_TrinketItem=0>
+    = <hashof_TrinketBlackDamageHealth>))
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    1: vec, 0,0,-30000
+    2: int, 1
+    3: userinfo,
+    4: string, <enigmaText.TrinketModesI31.BraveHelp>
+- prefab: Player
+  type: poke, enigma•trinket•equipNotice
+  filter: hasPulsatingEarrings
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_TrinketItem=0> != <int_ewp_enigma•trinket•lastEquipNotice=0>)
+  data: int, ewp_enigma•trinket•lastEquipNotice, <int_TrinketItem=0>
+  injectData: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, TopLeft
+    2: string, <enigmaText.TrinketModesI31.EchoEquip>
+    3: int, 0
+- prefab: Player
+  types:
+  - say, trinket
+  - say, trinket?
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0>
+    = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('echo' = '<par1>' AND '<trim_<par>>' = 'trinket echo' OR (('<trim_<par>>' = 'trinket' OR '<trim_<par>>' = 'trinket?') AND <int_TrinketItem=0> =
+    <hashof_TrinketCarapaceEitr>))
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    1: vec, 0,0,-30000
+    2: int, 1
+    3: userinfo,
+    4: string, <enigmaText.TrinketModesI31.EchoHelp>
+- prefab: Player
+  type: poke, enigma•trinket•equipNotice
+  filter: hasBrimstone
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_TrinketItem=0> != <int_ewp_enigma•trinket•lastEquipNotice=0>)
+  data: int, ewp_enigma•trinket•lastEquipNotice, <int_TrinketItem=0>
+  injectData: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, TopLeft
+    2: string, <enigmaText.TrinketModesI31.BrimstoneEquip>
+    3: int, 0
+- prefab: Player
+  types:
+  - say, trinket
+  - say, trinket?
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0>
+    = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('brimstone' = '<par1>' AND '<trim_<par>>' = 'trinket brimstone' OR (('<trim_<par>>' = 'trinket' OR '<trim_<par>>' = 'trinket?') AND <int_TrinketItem=0>
+    = <hashof_TrinketFlametalStaminaHealth>))
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    1: vec, 0,0,-30000
+    2: int, 1
+    3: userinfo,
+    4: string, <enigmaText.TrinketModesI31.BrimstoneHelp>
+- prefab: Player
+  type: poke, enigma•trinket•equipNotice
+  filter: hasResoundingShackle
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_TrinketItem=0> != <int_ewp_enigma•trinket•lastEquipNotice=0>)
+  data: int, ewp_enigma•trinket•lastEquipNotice, <int_TrinketItem=0>
+  injectData: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, TopLeft
+    2: string, <enigmaText.TrinketModesI31.ShackleEquip>
+    3: int, 0
+- prefab: Player
+  types:
+  - say, trinket
+  - say, trinket?
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0>
+    = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('shackle' = '<par1>' AND '<trim_<par>>' = 'trinket shackle' OR (('<trim_<par>>' = 'trinket' OR '<trim_<par>>' = 'trinket?') AND <int_TrinketItem=0>
+    = <hashof_TrinketScaleStaminaDamage>))
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    1: vec, 0,0,-30000
+    2: int, 1
+    3: userinfo,
+    4: string, <enigmaText.TrinketModesI31.ShackleHelp>
+- prefab: Player
+  type: poke, enigma•trinket•equipNotice
+  filter: hasIronBrooch
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_TrinketItem=0> != <int_ewp_enigma•trinket•lastEquipNotice=0>)
+  data: int, ewp_enigma•trinket•lastEquipNotice, <int_TrinketItem=0>
+  injectData: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, TopLeft
+    2: string, <enigmaText.TrinketModesI31.IronEquip>
+    3: int, 0
+- prefab: Player
+  types:
+  - say, trinket
+  - say, trinket?
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0>
+    = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('iron' = '<par1>' AND '<trim_<par>>' = 'trinket iron' OR (('<trim_<par>>' = 'trinket' OR '<trim_<par>>' = 'trinket?') AND <int_TrinketItem=0> =
+    <hashof_TrinketIronHealth>))
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    1: vec, 0,0,-30000
+    2: int, 1
+    3: userinfo,
+    4: string, <enigmaText.TrinketModesI31.IronHelp>
+- prefab: Player
+  type: poke, enigma•trinket•equipNotice
+  filter: hasFinsofDestiny
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_TrinketItem=0> != <int_ewp_enigma•trinket•lastEquipNotice=0>)
+  data: int, ewp_enigma•trinket•lastEquipNotice, <int_TrinketItem=0>
+  injectData: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, TopLeft
+    2: string, <enigmaText.TrinketModesI31.FinsEquip>
+    3: int, 0
+- prefab: Player
+  types:
+  - say, trinket
+  - say, trinket?
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0>
+    = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('fins' = '<par1>' AND '<trim_<par>>' = 'trinket fins' OR (('<trim_<par>>' = 'trinket' OR '<trim_<par>>' = 'trinket?') AND <int_TrinketItem=0> =
+    <hashof_TrinketChitinSwim>))
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    1: vec, 0,0,-30000
+    2: int, 1
+    3: userinfo,
+    4: string, <enigmaText.TrinketModesI31.FinsHelp>
+- prefab: Player
+  type: poke, enigma•trinket•equipNotice
+  filter: hasJörmundling
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND (<int_TrinketItem=0> != <int_ewp_enigma•trinket•lastEquipNotice=0>)
+  data: int, ewp_enigma•trinket•lastEquipNotice, <int_TrinketItem=0>
+  injectData: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, TopLeft
+    2: string, <enigmaText.TrinketModesI31.ChaosEquip>
+    3: int, 0
+- prefab: Player
+  types:
+  - say, trinket
+  - say, trinket?
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0>
+    = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('chaos' = '<par1>' AND '<trim_<par>>' = 'trinket chaos' OR (('<trim_<par>>' = 'trinket' OR '<trim_<par>>' = 'trinket?') AND <int_TrinketItem=0>
+    = <hashof_TrinketFlametalEitr>))
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    1: vec, 0,0,-30000
+    2: int, 1
+    3: userinfo,
+    4: string, <enigmaText.TrinketModesI31.ChaosHelp>

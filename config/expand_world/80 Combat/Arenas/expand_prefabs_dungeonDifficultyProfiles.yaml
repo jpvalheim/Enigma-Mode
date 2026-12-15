@@ -1,0 +1,69 @@
+#  Expand World Prefabs is developed by Jere Kuusela
+
+#  Nearby hostile participation owns intensity; supply activity is not progression
+#  Escalates later dungeon activity without requiring any clear
+# Supply receipts belong to the supply mechanics.
+- prefab: Player
+  type: poke, enigma•dungeon•use
+  condition: "'<par1>' = 'legacy•unbound•discard'"
+  exec: <save_e30•intensity•supplyGrowth_retired>
+
+- prefab: Player
+  type: poke, enigma•dungeon•tier
+  condition: '''<par1>'' = ''legacy•unbound•discard'''
+  exec: <save_e6•encounter•legacyTierDisposition_discarded>
+
+- prefab: LocationProxy
+  type: poke, enigma•dungeon•captureTier
+  filter: int, enigma•pressure•controller, 1
+  bannedGlobalKeys: enigma•dungeonIntensity•disabled
+  bannedFilter: int, enigma•dungeon•profileCaptured, 1
+  condition: '''<par1>'' = ''legacy•unbound•discard'''
+  exec: <save_e6•encounter•legacyTierDisposition_discarded>
+
+- prefab: Player
+  type: poke, enigma•dungeon•profileNearby
+  minY: 1000
+  bannedGlobalKeys: enigma•dungeonIntensity•disabled
+  poke:
+  - self: true
+    pars: e6•encounter•restorePlayer
+  - self: true
+    pars: e6•encounter•recoverController
+
+- prefab: LocationProxy
+  type: poke, enigma•dungeon•requestTier
+  filter: int, enigma•pressure•controller, 1
+  bannedFilters:
+  - int, enigma•dungeon•profileCaptured, 1
+  - int, enigma•dungeon•profileRequested, 1
+  condition: '''<par1>'' = ''legacy•unbound•discard'''
+  exec: <save_e6•encounter•legacyTierDisposition_discarded>
+
+- prefab: piece_chest_barrel
+  type: create
+  filter: int, enigma•dungeon•entranceReceipt, 1
+  poke:
+  - prefab: Player
+    filter: long, playerID, <string_enigma•dungeon•requester>
+    maxDistance: 160
+    maxHeight: 80
+    pars: enigma•dungeon•activity, <string_enigma•dungeon•route>, barrel•<string_enigma•encounter•site>•<int_enigma•encounter•generation>, <string_enigma•dungeon•instance>, <string_e6•encounter•world>, <string_enigma•encounter•site>, <int_enigma•encounter•generation>
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''world•<string_e6•encounter•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''<string_enigma•encounter•site>'' != '''' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>> AND <addlong_0_<load_e6•encounter•suspended•<string_enigma•encounter•site>>> = 0'
+
+- name: enigma•dungeon•entranceRequest
+  ints:
+  - enigma•encounter•schema, 1
+  - enigma•encounter•generation, <int_enigma•encounter•generation>
+  - location, 0
+  - e6•encounter•carrier, 1
+  strings:
+  - enigma•encounter•site, <string_enigma•encounter•site>
+  - enigma•encounter•family, <string_enigma•encounter•family>
+  - dungeonInstance, <load_<cid>dungeonInstance>
+  - enigma•dungeon•requester, <cid>
+  - enigma•dungeon•route, <load_<cid>dungeonRoute>
+  - enigma•dungeon•instance, <load_<cid>dungeonInstance>
+  - e6•encounter•world, <string_e6•encounter•world>
+  persistent: true
+

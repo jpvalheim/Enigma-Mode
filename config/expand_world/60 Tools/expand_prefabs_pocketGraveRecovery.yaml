@@ -1,0 +1,103 @@
+- prefab: Player_tombstone
+  type: create
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<long_owner> != 0 AND ((<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<long_owner>pocket•graveUntil>> <= <realtime> OR <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<long_owner>pocket•graveHost>> = 0)))
+  poke:
+  - self: true
+    pars: pocket•recoverOwnedGrave, <long_owner>, <long_owner>
+    delay: 1
+    repeat: 3
+    repeatInterval: 1
+- prefab: Player_tombstone
+  type: create
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<long_owner> != 0 AND (<load_<globalkey_enigma•world•id=unbound>•<long_owner>pocket•graveUntil> > <realtime> AND <load_<globalkey_enigma•world•id=unbound>•<long_owner>pocket•graveHost> != 0))
+  poke:
+  - self: true
+    pars: pocket•recoverOwnedGrave, <long_owner>, <load_<globalkey_enigma•world•id=unbound>•<long_owner>pocket•graveHost>
+    delay: 1
+    repeat: 3
+    repeatInterval: 1
+- prefab: Player_tombstone
+  type: poke, pocket•recoverOwnedGrave
+  condition: <long_owner> != 0 AND 'owner•<long_owner>' = 'owner•<par1>' AND <par2> != 0
+  bannedFilter: int, pocket•graveSettled, 1
+  poke:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 40
+    limit: 1
+    filters:
+    - int, pocket•anchor, 1
+    - long, pocket•owner, <par2>
+    pars: pocket•recoverExactGrave, <zdo>, <par1>, <par2>
+- prefab: LocationProxy,Skull1
+  type: poke, pocket•recoverExactGrave
+  bannedObjectsLimit: 3
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 16
+    maxHeight: 16
+    self: true
+    filter: int, pocket•anchor, 1
+  - prefab: LocationProxy
+    maxDistance: 16
+    maxHeight: 16
+    self: true
+    filter: int, pocket•terrain, 1
+  filters:
+  - int, pocket•anchor, 1
+  - long, pocket•owner, <par3>
+  objects:
+  - prefab: LocationProxy
+    maxDistance: 16
+    maxHeight: 16
+    filters:
+    - int, pocket•terrain, 1
+    - long, pocket•owner, <long_pocket•owner>
+  poke:
+  - target: <par1>
+    pars: pocket•settleExactGrave, <par2>, <par3>, <x>, <z>, <add_<y>_-0.2>
+- prefab: Player_tombstone
+  type: poke, pocket•settleExactGrave
+  condition: '''owner•<long_owner>'' = ''owner•<par1>'' AND <par1> != 0 AND <par2> != 0'
+  bannedFilter: int, pocket•graveSettled, 1
+  objects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 40
+    filters:
+    - int, pocket•anchor, 1
+    - long, pocket•owner, <par2>
+  - prefab: LocationProxy
+    maxDistance: 205
+    maxHeight: 40
+    filters:
+    - int, pocket•terrain, 1
+    - long, pocket•owner, <par2>
+  data: pocket•settleOwnedGrave
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•publicTravel•pocketGraveTransfer
+    delay: 0.05
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: LocationProxy,cliff_ashlands4
+    maxDistance: 64
+    maxHeight: 40
+    filter: int, worldSerpent, 1
+- name: pocket•settleOwnedGrave
+  strings:
+  - pocket•sourceGrave, <zdo>
+  - pocket•survivingGrave, <zdo>
+  - pocket•transferWorld, <enigmaWorldId>
+  - pocket•normalizedDeath, <load_<long_owner>enigma•revive•normalizedId>
+  floats:
+  - pocket•sourceX, <x>
+  - pocket•sourceZ, <z>
+  - pocket•sourceY, <y>
+  position: <par3>,<par4>,<par5>
+  vecs:
+  - pocket•sourcePosition, <x>,<z>,<y>
+  - spawnpoint, <par3>,<par4>,<par5>
+  ints:
+  - pocket•graveSettled, 1

@@ -1,0 +1,125 @@
+- name: enigma•publicShipLoot6•new
+  ints:
+  - enigma•worldSerpent•shipwreckChest, 1
+  - enigma•publicShipLoot6•phase, 1
+- name: enigma•publicShipLoot6•fallbackIntent
+  ints:
+  - enigma•publicShipLoot6•phase, 2
+- name: enigma•publicShipLoot6•done
+  ints:
+  - enigma•publicShipLoot6•phase, 3
+  - enigma•worldDesign67•lootInitialized, 1
+- prefab: shipwreck_karve_chest,TreasureChest_meadows,TreasureChest_blackforest,TreasureChest_swamp,TreasureChest_mountains,TreasureChest_heath,TreasureChest_deepnorth_village,TreasureChest_ashland_stone,TreasureChest_dvergrtower
+  types:
+  - create
+  - change, addedDefaultItems 1
+  filters:
+  - int, enigma•worldSerpent•shipwreckChest, 1
+  - int, enigma•publicShipLoot6•phase, 1
+  - int, addedDefaultItems, 1
+  poke:
+  - self: true
+    parameter: enigma•publicShipLoot6•finish
+- prefab: shipwreck_karve_chest,TreasureChest_meadows,TreasureChest_blackforest,TreasureChest_swamp,TreasureChest_mountains,TreasureChest_heath,TreasureChest_deepnorth_village,TreasureChest_ashland_stone,TreasureChest_dvergrtower
+  bannedFilter: int, enigma•publicShipLoot6•karveSalvage, 1
+  types:
+  - poke, enigma•publicShipLoot6•finish
+  - poke, enigma•publicShipLoot6•recover
+  filters:
+  - int, enigma•worldSerpent•shipwreckChest, 1
+  - int, enigma•publicShipLoot6•phase, 1
+  - int, addedDefaultItems, 1
+  condition: '''<byte_items>'' != '''''
+  data: enigma•publicShipLoot6•done
+  injectData: true
+  owner: 0
+- prefab: shipwreck_karve_chest,TreasureChest_meadows,TreasureChest_blackforest,TreasureChest_swamp,TreasureChest_mountains,TreasureChest_heath,TreasureChest_deepnorth_village,TreasureChest_ashland_stone,TreasureChest_dvergrtower
+  types:
+  - poke, enigma•publicShipLoot6•finish
+  - poke, enigma•publicShipLoot6•recover
+  filters:
+  - int, enigma•worldSerpent•shipwreckChest, 1
+  - int, enigma•publicShipLoot6•phase, 1
+  - int, addedDefaultItems, 1
+  condition: '''<byte_items>'' = '''''
+  data: enigma•publicShipLoot6•fallbackIntent
+  injectData: true
+  addItems: Coins, 20
+  poke:
+  - self: true
+    parameter: enigma•publicShipLoot6•confirm
+    delay: 0.01
+- prefab: shipwreck_karve_chest,TreasureChest_meadows,TreasureChest_blackforest,TreasureChest_swamp,TreasureChest_mountains,TreasureChest_heath,TreasureChest_deepnorth_village,TreasureChest_ashland_stone,TreasureChest_dvergrtower
+  bannedFilter: int, enigma•publicShipLoot6•karveSalvage, 1
+  types:
+  - poke, enigma•publicShipLoot6•confirm
+  - poke, enigma•publicShipLoot6•recover
+  filters:
+  - int, enigma•worldSerpent•shipwreckChest, 1
+  - int, enigma•publicShipLoot6•phase, 2
+  condition: '''<byte_items>'' != '''' AND <amount_Coins> = 20'
+  data: enigma•publicShipLoot6•done
+  injectData: true
+  owner: 0
+# Native inventory changes finish only this chest; phase guards stop after delivery.
+- prefab: shipwreck_karve_chest,TreasureChest_meadows,TreasureChest_blackforest,TreasureChest_swamp,TreasureChest_mountains,TreasureChest_heath,TreasureChest_deepnorth_village,TreasureChest_ashland_stone,TreasureChest_dvergrtower
+  type: change, items
+  filters:
+  - int, enigma•worldSerpent•shipwreckChest, 1
+  - int, enigma•publicShipLoot6•phase, 1;2
+  poke:
+  - self: true
+    parameter: enigma•publicShipLoot6•recover
+    delay: 0.05
+# The existing nearby loot observation can release a packed wreck without rerolling its items.
+- prefab: TreasureChest_meadows,TreasureChest_blackforest,TreasureChest_swamp,TreasureChest_mountains,TreasureChest_heath,TreasureChest_deepnorth_village,TreasureChest_ashland_stone,TreasureChest_dvergrtower,shipwreck_karve_chest
+  bannedFilter: int, enigma•publicShipLoot6•karveSalvage, 1
+  type: poke, enigma•wildTreasure•resume
+  condition: <int_enigma•worldSerpent•shipwreckChest> = 1 AND <int_addedDefaultItems> = 1 AND <int_ewp_server_owned> = 1 AND <int_InUse> = 0 AND ((<int_enigma•publicShipLoot6•phase> = 1
+    AND '<byte_items>' != '') OR (<int_enigma•publicShipLoot6•phase> = 2 AND '<byte_items>' != '' AND <amount_Coins> = 20))
+  data: enigma•publicShipLoot6•done
+  injectData: true
+  owner: 0
+- name: enigma•publicShipLoot6•karveSalvage
+  items:
+  - prefab: FineWood,BronzeNails,IronNails,BlackMetalScrap
+    stack: 6
+  - prefab: MeadHealthMedium,MeadStaminaMedium,MeadFrostResist,MeadSwimmer
+    stack: 1
+- prefab: shipwreck_karve_chest
+  types:
+  - poke, enigma•publicShipLoot6•finish
+  - poke, enigma•publicShipLoot6•recover
+  filters:
+  - int, enigma•worldSerpent•shipwreckChest, 1
+  - int, enigma•publicShipLoot6•phase, 1
+  - int, addedDefaultItems, 1
+  - int, enigma•publicShipLoot6•karveSalvage, 1
+  condition: '''<byte_items>'' != '''''
+  data: enigma•publicShipLoot6•done
+  injectData: true
+  owner: 0
+  addItems: enigma•publicShipLoot6•karveSalvage
+- prefab: shipwreck_karve_chest
+  types:
+  - poke, enigma•publicShipLoot6•confirm
+  - poke, enigma•publicShipLoot6•recover
+  filters:
+  - int, enigma•worldSerpent•shipwreckChest, 1
+  - int, enigma•publicShipLoot6•phase, 2
+  - int, enigma•publicShipLoot6•karveSalvage, 1
+  condition: '''<byte_items>'' != '''' AND <amount_Coins> = 20'
+  data: enigma•publicShipLoot6•done
+  injectData: true
+  owner: 0
+  addItems: enigma•publicShipLoot6•karveSalvage
+- prefab: shipwreck_karve_chest
+  type: poke, enigma•wildTreasure•resume
+  condition: <int_enigma•worldSerpent•shipwreckChest> = 1 AND <int_addedDefaultItems> = 1 AND <int_ewp_server_owned> = 1 AND <int_InUse> = 0 AND ((<int_enigma•publicShipLoot6•phase>
+    = 1 AND '<byte_items>' != '') OR (<int_enigma•publicShipLoot6•phase> = 2 AND '<byte_items>' != '' AND <amount_Coins> = 20))
+  data: enigma•publicShipLoot6•done
+  injectData: true
+  owner: 0
+  filters:
+  - int, enigma•publicShipLoot6•karveSalvage, 1
+  addItems: enigma•publicShipLoot6•karveSalvage

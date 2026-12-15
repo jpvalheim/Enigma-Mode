@@ -1,0 +1,247 @@
+- prefab: NpcTalk
+  filters:
+  - int, enigma•testTradersX•actor, 1
+  - string, enigma•testTradersX•role, blacksmith
+  - string, enigma•testTradersX•role, foreman
+  - string, enigma•testTradersX•role, fishmonger
+  separate: true
+  types:
+  - poke, enigma•testTradersX•ready
+  - poke, enigma•testTradersX•adoptSupports
+  poke:
+  - target: <string_enigma•testTradersX•deck>
+    pars: enigma•testTradersXI•supportCheck
+  filterLimit: 2
+- name: enigma•testTradersX•support
+  ints:
+  - HasFields, 1
+  - HasFieldsWearNTear, 1
+  - enigma•testTradersX•support, 1
+  strings:
+  - enigma•testTradersX•deck, <zdo>
+  - enigma•testTradersX•caller, <string_enigma•testTradersX•caller>
+  - enigma•testTradersX•role, <string_enigma•testTradersX•role>
+  persistent: true
+  bools:
+  - WearNTear.m_noSupportWear, true
+  - WearNTear.m_noRoofWear, true
+  - WearNTear.m_burnable, false
+  floats:
+  - health, -1
+  - WearNTear.m_health, -1
+- name: enigma•testTradersX•supportFish
+  ints:
+  - HasFields, 1
+  - HasFieldsWearNTear, 1
+  - enigma•testTradersX•support, 1
+  - fishTable, 1
+  strings:
+  - enigma•testTradersX•deck, <zdo>
+  - enigma•testTradersX•caller, <string_enigma•testTradersX•caller>
+  - enigma•testTradersX•role, <string_enigma•testTradersX•role>
+  persistent: true
+  bools:
+  - WearNTear.m_noSupportWear, true
+  - WearNTear.m_noRoofWear, true
+  - WearNTear.m_burnable, false
+  floats:
+  - health, -1
+  - WearNTear.m_health, -1
+- prefab: NpcTalk
+  type: poke, enigma•testTradersX•ready
+  filters:
+  - int, enigma•testTradersX•actor, 1
+  - string, enigma•testTradersX•role, honey_hunter
+  data: int, honeyHivesFound, 1
+  injectData: true
+  poke:
+  - self: true
+    pars: updateHoneyDisplay
+    delay: 0.01
+  separate: true
+- prefab: ItemDrop
+  type: poke, enigma•smith•verifyResult
+  filters:
+  - string, enigma•itemOperation•id, <par1>
+  - int, enigma•itemOperation•accepted, 1
+  - enigma•smith•expectedMatches
+  condition: (<int_enigma•smith•phase> = 6 AND ('<string_enigma•itemOperation•kind>' = 'Empower' OR '<string_enigma•itemOperation•kind>' = 'Strengthen') AND <int_quality> = <int_enigma•smith•to>)
+    AND <owner> != 0 AND 'native•<owner>' = 'native•<long_enigma•itemOperation•nativeOwner>' AND ((<addlong_0_<cid>> = 0 AND 'pid•<pid>' = 'pid•') OR (<int_ewp_server_owned=0> = 1 AND
+    'pid•<pid>' = 'pid•Server' AND 'cid•<cid>' != 'cid•' AND 'cid•<cid>' != 'cid•0' AND 'cid•<pchar>' = 'cid•<cid>'))
+  separate: true
+  poke:
+  - target: <string_enigma•testTradersX•serviceActor>
+    pars: enigma•testTradersX•success, <string_enigma•itemOperation•owner>
+    delay: 0.04
+- prefab: ItemDrop
+  type: poke, enigma•smith•verifyResult
+  filters:
+  - string, enigma•itemOperation•id, <par1>
+  - int, enigma•itemOperation•accepted, 1
+  - enigma•smith•expectedMatches
+  condition: (<int_enigma•smith•phase> = 6 AND '<string_enigma•itemOperation•kind>' = 'Temper' AND <int_quality> = <int_enigma•smith•to> AND <abs_<sub_<float_durability>_<float_enigma•smith•durability>>>
+    < 0.02) AND <owner> != 0 AND 'native•<owner>' = 'native•<long_enigma•itemOperation•nativeOwner>' AND ((<addlong_0_<cid>> = 0 AND 'pid•<pid>' = 'pid•') OR (<int_ewp_server_owned=0> =
+    1 AND 'pid•<pid>' = 'pid•Server' AND 'cid•<cid>' != 'cid•' AND 'cid•<cid>' != 'cid•0' AND 'cid•<pchar>' = 'cid•<cid>'))
+  separate: true
+  poke:
+  - target: <string_enigma•testTradersX•serviceActor>
+    pars: enigma•testTradersX•success, <string_enigma•itemOperation•owner>
+    delay: 0.04
+- prefab: ItemDrop
+  type: poke, enigma•smith•chooseCalm157
+  condition: ((<int_enigma•smith•phase> = 1 AND <int_enigma•itemOperation•accepted> != 1 AND '<string_enigma•itemOperation•id>' = '<par1>' AND <int_enigma•smith•best>
+    = 1 AND <int_stack> = 1 AND 'cid:<addlong_0_<cid>>' = 'cid:<string_enigma•itemOperation•owner>' AND 'peer:<owner>' = 'peer:<long_enigma•smith•originPeer>' AND
+    'pid:<pid>' = 'pid:<string_enigma•smith•originPID>') AND 'station•<string_enigma•smith•station>' = 'station•<par2>') AND '<load_enigma•power•paid•<zdo>>' = ''
+  filter: enigma•itemService•snapshotMatches
+  objects:
+  - prefab: Player
+    maxDistance: 3
+    maxHeight: 3
+    filters:
+    - long, playerID, <string_enigma•itemOperation•owner>
+  objectsLimit: 1;1
+  separate: true
+  poke:
+  - target: <string_enigma•smith•station>
+    pars: enigma•testTradersX•smithBind, <zdo>
+- prefab: forge_ext4,forge_ext3,piece_artisanstation
+  type: poke, enigma•testTradersX•smithBind
+  filter: int, enigma•testTradersX•support, 1
+  poke:
+  - target: <par1>
+    pars: enigma•testTradersX•smithBound, <load_enigma•testTradersX•actor•<string_enigma•testTradersX•deck>>
+  separate: true
+- prefab: ItemDrop
+  type: poke, enigma•testTradersX•smithBound
+  data: string, enigma•testTradersX•serviceActor, <par1>
+  injectData: true
+  separate: true
+- prefab: forge_ext4,forge_ext3,piece_artisanstation,piece_table
+  type: poke, enigma•testTradersX•retireSupport
+  filter: int, enigma•testTradersX•support, 1
+  remove: true
+  drops: false
+  triggerRules: false
+  separate: true
+- prefab: charcoal_kiln
+  type: poke, enigma•testTradersX•retireSupport
+  filter: int, enigma•testTradersX•support, 1
+  data: int, enigma•testTradersX•retireRequested, 1
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•testTradersX•drainSupport
+    delay: 0.01
+  separate: true
+- prefab: charcoal_kiln
+  type: poke, enigma•testTradersX•drainSupport
+  filters:
+  - int, enigma•testTradersX•support, 1
+  - int, enigma•testTradersX•retireRequested, 1
+  condition: <int_enigma•foreman344•pending> = 0 AND <int_queued> = 0
+  remove: true
+  drops: false
+  triggerRules: false
+  separate: true
+- prefab: blackmarble_floor_large
+  type: poke, enigma•testTradersXI•supportCheck
+  filters:
+  - int, enigma•testTradersX•deck, 1
+  - string, enigma•testTradersX•role, blacksmith
+  bannedObjects:
+  - prefab: forge_ext4
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•testTradersX•support, 1
+    - string, enigma•testTradersX•deck, <zdo>
+  spawn:
+  - prefab: forge_ext4
+    pos: 3,0,0.8
+    data: enigma•testTradersX•support
+    triggerRules: false
+  separate: true
+- prefab: blackmarble_floor_large
+  type: poke, enigma•testTradersXI•supportCheck
+  filters:
+  - int, enigma•testTradersX•deck, 1
+  - string, enigma•testTradersX•role, blacksmith
+  bannedObjects:
+  - prefab: forge_ext3
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•testTradersX•support, 1
+    - string, enigma•testTradersX•deck, <zdo>
+  spawn:
+  - prefab: forge_ext3
+    pos: -3,0,0.8
+    data: enigma•testTradersX•support
+    triggerRules: false
+  separate: true
+- prefab: blackmarble_floor_large
+  type: poke, enigma•testTradersXI•supportCheck
+  filters:
+  - int, enigma•testTradersX•deck, 1
+  - string, enigma•testTradersX•role, blacksmith
+  bannedObjects:
+  - prefab: piece_artisanstation
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•testTradersX•support, 1
+    - string, enigma•testTradersX•deck, <zdo>
+  spawn:
+  - prefab: piece_artisanstation
+    pos: 0,3,0.8
+    data: enigma•testTradersX•support
+    triggerRules: false
+  separate: true
+- prefab: blackmarble_floor_large
+  type: poke, enigma•testTradersXI•supportCheck
+  filters:
+  - int, enigma•testTradersX•deck, 1
+  - string, enigma•testTradersX•role, foreman
+  bannedObjects:
+  - prefab: charcoal_kiln
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•testTradersX•support, 1
+    - string, enigma•testTradersX•deck, <zdo>
+  spawn:
+  - prefab: charcoal_kiln
+    pos: 0,3,0.8
+    data: enigma•testTradersX•support
+    triggerRules: false
+  separate: true
+- prefab: blackmarble_floor_large
+  type: poke, enigma•testTradersXI•supportCheck
+  filters:
+  - int, enigma•testTradersX•deck, 1
+  - string, enigma•testTradersX•role, fishmonger
+  bannedObjects:
+  - prefab: piece_table
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•testTradersX•support, 1
+    - string, enigma•testTradersX•deck, <zdo>
+  spawn:
+  - prefab: piece_table
+    pos: 0,3,0.8
+    data: enigma•testTradersX•supportFish
+    triggerRules: true
+  separate: true
+- prefab: NpcTalk
+  type: poke, enigma•testTradersX•registerActor
+  filters:
+  - int, enigma•testTradersX•actor, 1
+  condition: '''<string_enigma•testTradersX•role>'' = ''blacksmith'' OR ''<string_enigma•testTradersX•role>'' = ''foreman'' OR ''<string_enigma•testTradersX•role>''
+    = ''fishmonger'''
+  poke:
+  - target: <string_enigma•testTradersX•deck>
+    pars: enigma•testTradersXI•supportCheck
+  separate: true
+

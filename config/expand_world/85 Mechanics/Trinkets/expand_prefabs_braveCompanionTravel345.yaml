@@ -1,0 +1,657 @@
+# Same original companion; native Command stop receipt and bounded owner-release movement.
+- prefab: Wolf
+  type: create
+  condition: (('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND ('v•<string_enigma•trinket•wolfToken>' != 'v•')
+  filters:
+  - int, trinketMinion, 1
+  - int, tamed, 1
+  - float, health, 0.001;1000000
+  poke:
+  - pars: enigma•brave345•enroll
+    self: true
+    delay: 0.1
+- prefab: Wolf
+  type: poke, enigma•brave345•enroll
+  condition: ((('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND ('v•<string_enigma•trinket•wolfToken>' != 'v•') AND
+    ('v•<load_<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•trinket•wolf>' = 'v•born:<string_enigma•trinket•wolfToken>') AND ('v•<string_enigmaBossRole>' = 'v•'))
+  filters:
+  - int, trinketMinion, 1
+  - int, tamed, 1
+  - float, health, 0.001;1000000
+  bannedFilters:
+  - int, dead, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, arena•entity, 1
+  - int, questMonster, 1
+  - int, enigma•fort29•boss, 1
+  objects:
+  - prefab: Wolf
+    self: true
+    maxDistance: 1000000
+    maxHeight: 1000000
+    filters:
+    - int, trinketMinion, 1
+    - int, tamed, 1
+    - float, health, 0.001;1000000
+    - string, enigma•trinket•wolfToken, <string_enigma•trinket•wolfToken>
+    - string, enigma•trinket•wolfCid, <string_enigma•trinket•wolfCid>
+  objectsLimit: 1;1
+  exec: <save_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•target_<zdo>> <save_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•token_<string_enigma•trinket•wolfToken>>
+- prefab: Player
+  types:
+  - state, join
+  - state, respawn
+  - change, TrinketItem
+  condition: (('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND ('v•<long_playerID>' != 'v•0')
+  poke:
+  - pars: enigma•brave345•equipment
+    self: true
+    delay: 0.1
+- prefab: Player
+  type: poke, enigma•brave345•equipment
+  condition: ((('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND (('v•<pchar>' = 'v•<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'))) AND ('v•<cid>' = 'v•<long_playerID>')
+    AND ('v•<cid>' != 'v•') AND ('v•<cid>' != 'v•0') AND (<owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0)) AND (('born:wolf:' IN '<load_<globalkey_enigma•world•id=unbound>•<cid>•trinket•wolf>'))
+  poke:
+  - pars: enigma•brave345•syncBody
+    self: true
+  - pars: enigma•brave345•clearOffline
+    self: true
+  - self: true
+    pars: enigma•brave345•resolveWolf, <cid>
+  - pars: enigma•brave345•unequipped
+    self: true
+- prefab: Player
+  type: poke, enigma•brave345•clearOffline
+  condition: ((('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND (('v•<pchar>' = 'v•<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'))) AND ('v•<cid>' = 'v•<long_playerID>')
+    AND ('v•<cid>' != 'v•') AND ('v•<cid>' != 'v•0') AND (<owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0)) AND ('v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•mode>'
+    = 'v•offline')
+  exec: <save_brave345•<globalkey_enigma•world•id=unbound>•<cid>•mode_park>
+- prefab: Player
+  type: poke, enigma•brave345•unequipped
+  condition: ((('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND (('v•<pchar>' = 'v•<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'))) AND ('v•<cid>' = 'v•<long_playerID>')
+    AND ('v•<cid>' != 'v•') AND ('v•<cid>' != 'v•0') AND (<owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0)) AND (('born:wolf:' IN '<load_<globalkey_enigma•world•id=unbound>•<cid>•trinket•wolf>'))
+  bannedFilter: hasBraceletsoftheBrave
+  poke:
+  - pars: enigma•brave345•stayIntent
+    self: true
+  - pars: enigma•brave345•park, <cid>, <zdo>, <load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•sequence>
+    target: <load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•target>
+- prefab: Player
+  type: poke, enigma•brave345•stayIntent
+  condition: >-
+    ('v•<globalkey_enigma•world•id=unbound>' != 'v•' AND 'v•<globalkey_enigma•world•id=unbound>' != 'v•unbound') AND ('v•<pchar>' = 'v•<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND 'v•<cid>' = 'v•<long_playerID>' AND 'v•<cid>' != 'v•' AND 'v•<cid>' != 'v•0' AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0
+    AND 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•body>' = 'v•<zdo>' AND ('born:wolf:' IN '<load_<globalkey_enigma•world•id=unbound>•<cid>•trinket•wolf>') AND 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•mode>' != 'v•park'
+  exec: <save_brave345•<globalkey_enigma•world•id=unbound>•<cid>•mode_park> <save_brave345•<globalkey_enigma•world•id=unbound>•<cid>•movePhase_cancelled> <save_brave345•<globalkey_enigma•world•id=unbound>•<cid>•sequence_<addlong_<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•sequence=0>_1>>
+- prefab: Player
+  types:
+  - state, leave
+  - state, death
+  condition: (('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND ('v•<long_playerID>' != 'v•0') AND (('born:wolf:' IN '<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•trinket•wolf>')) AND ('v•<load_brave345•<globalkey_enigma•world•id=unbound>•<long_playerID>•body>' = 'v•<zdo>' OR 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<long_playerID>•body>'
+    = 'v•')
+  exec: <save_brave345•<globalkey_enigma•world•id=unbound>•<long_playerID>•mode_offline> <save_brave345•<globalkey_enigma•world•id=unbound>•<long_playerID>•movePhase_cancelled> <save_brave345•<globalkey_enigma•world•id=unbound>•<long_playerID>•sequence_<addlong_<load_brave345•<globalkey_enigma•world•id=unbound>•<long_playerID>•sequence=0>_1>>
+  poke:
+  - self: true
+    pars: enigma•brave345•resolveWolf, <long_playerID>
+  - pars: enigma•brave345•park, <long_playerID>, <zdo>, <load_brave345•<globalkey_enigma•world•id=unbound>•<long_playerID>•sequence>
+    target: <load_brave345•<globalkey_enigma•world•id=unbound>•<long_playerID>•target>
+  - pars: enigma•brave345•offlineWait, <long_playerID>, <load_brave345•<globalkey_enigma•world•id=unbound>•<long_playerID>•sequence>
+    target: <load_brave345•<globalkey_enigma•world•id=unbound>•<long_playerID>•target>
+    delay: 1.5
+- prefab: Player
+  type: say, trinket brave stay
+  condition: ((('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND (('v•<pchar>' = 'v•<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'))) AND ('v•<cid>' = 'v•<long_playerID>')
+    AND ('v•<cid>' != 'v•') AND ('v•<cid>' != 'v•0') AND (<owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0)) AND ('v•<par>' = 'v•trinket brave stay') AND (('born:wolf:' IN '<load_<globalkey_enigma•world•id=unbound>•<cid>•trinket•wolf>'))
+  poke:
+  - pars: enigma•brave345•syncBody
+    self: true
+  - pars: enigma•brave345•stayIntent
+    self: true
+  - self: true
+    pars: enigma•brave345•resolveWolf, <cid>
+  - pars: enigma•brave345•park, <cid>, <zdo>, <load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•sequence>
+    target: <load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•target>
+- prefab: Wolf
+  type: poke, enigma•brave345•park
+  condition: ((('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND ('v•<string_enigma•trinket•wolfToken>' != 'v•') AND
+    ('v•<load_<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•trinket•wolf>' = 'v•born:<string_enigma•trinket•wolfToken>') AND ('v•<string_enigmaBossRole>' = 'v•'))
+    AND ((('‖<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•mode>‖' IN '‖park‖,‖offline‖') AND ('v•<par1>' = 'v•<string_enigma•trinket•wolfCid>') AND ('v•<par3>'
+    = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•sequence>') AND ('v•<zdo>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•target>')
+    AND (('<connected>' = '0:0') AND (<int_enigma•paws345•aboard> = 0) AND ('v•<string_enigma•paws345•vehicle>' = 'v•')) AND (<int_enigma•brave345•lock> = 0) AND (<realtime> >= <load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•commandUntil=0>))
+    AND ('v•<string_follow>' != 'v•'))
+  filters:
+  - int, trinketMinion, 1
+  - int, tamed, 1
+  - float, health, 0.001;1000000
+  bannedFilters:
+  - int, dead, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, arena•entity, 1
+  - int, questMonster, 1
+  - int, enigma•fort29•boss, 1
+  exec: <save_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•commandSequence_<par3>> <save_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•stopReceipt_pending> <save_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•commandUntil_<addlong_<realtime>_3>>
+  objectRpc:
+  - name: Command
+    target: owner
+    '1': zdo, <par2>
+    '2': bool, false
+  poke:
+  - pars: enigma•brave345•parkCheck, <par1>, <par2>, <par3>
+    self: true
+    delay: 0.35
+  - pars: enigma•brave345•parkUncertain, <par1>, <par2>, <par3>
+    self: true
+    delay: 1.25
+- name: enigma•brave345•patrolHere
+  ints:
+  - patrol, 1
+  vecs:
+  - patrolPoint, <pos>
+- prefab: Wolf
+  type: poke, enigma•brave345•park
+  condition: ((('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND ('v•<string_enigma•trinket•wolfToken>' != 'v•') AND
+    ('v•<load_<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•trinket•wolf>' = 'v•born:<string_enigma•trinket•wolfToken>') AND ('v•<string_enigmaBossRole>' = 'v•'))
+    AND ((('‖<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•mode>‖' IN '‖park‖,‖offline‖') AND ('v•<par1>' = 'v•<string_enigma•trinket•wolfCid>') AND ('v•<par3>'
+    = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•sequence>') AND ('v•<zdo>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•target>')
+    AND (('<connected>' = '0:0') AND (<int_enigma•paws345•aboard> = 0) AND ('v•<string_enigma•paws345•vehicle>' = 'v•')) AND (<int_enigma•brave345•lock> = 0) AND (<realtime> >= <load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•commandUntil=0>))
+    AND ('v•<string_follow>' = 'v•'))
+  filters:
+  - int, trinketMinion, 1
+  - int, tamed, 1
+  - float, health, 0.001;1000000
+  bannedFilters:
+  - int, dead, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, arena•entity, 1
+  - int, questMonster, 1
+  - int, enigma•fort29•boss, 1
+  data: enigma•brave345•patrolHere
+  injectData: true
+  triggerRules: false
+  exec: <save_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•stopReceipt_saved-patrol>
+  poke:
+  - pars: "enigma•brave345•message, <string_enigma•trinket•wolfCid>, Stay point set here; interact with your wolf to change follow or stay."
+    target: <par2>
+- prefab: Wolf
+  type: poke, enigma•brave345•park
+  condition: >-
+    ((('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND ('v•<string_enigma•trinket•wolfToken>' != 'v•') AND ('v•<load_<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•trinket•wolf>' = 'v•born:<string_enigma•trinket•wolfToken>') AND ('v•<string_enigmaBossRole>' = 'v•')) AND ((('‖<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•mode>‖' IN '‖park‖,‖offline‖') AND ('v•<par1>' = 'v•<string_enigma•trinket•wolfCid>') AND ('v•<par3>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•sequence>') AND ('v•<zdo>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•target>') AND (('<connected>' = '0:0') AND (<int_enigma•paws345•aboard> = 0) AND ('v•<string_enigma•paws345•vehicle>' = 'v•')) AND (<int_enigma•brave345•lock> = 0) AND (<realtime> < <load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•commandUntil=0>))) AND 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•commandSequence>' != 'v•<par3>' AND 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•deferredSequence>' != 'v•<par3>'
+  filters:
+  - int, trinketMinion, 1
+  - int, tamed, 1
+  - float, health, 0.001;1000000
+  bannedFilters:
+  - int, dead, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, arena•entity, 1
+  - int, questMonster, 1
+  - int, enigma•fort29•boss, 1
+  exec: <save_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•deferredSequence_<par3>>
+  poke:
+  - pars: enigma•brave345•park, <par1>, <par2>, <par3>
+    self: true
+    delay: 3.05
+- prefab: Wolf
+  type: poke, enigma•brave345•parkCheck
+  condition: >-
+    ((('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND ('v•<string_enigma•trinket•wolfToken>' != 'v•') AND ('v•<load_<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•trinket•wolf>' = 'v•born:<string_enigma•trinket•wolfToken>') AND ('v•<string_enigmaBossRole>' = 'v•')) AND (('v•<par1>' = 'v•<string_enigma•trinket•wolfCid>') AND ('v•<par3>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•sequence>') AND ('v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•stopReceipt>' = 'v•pending') AND ('v•<string_follow>' = 'v•'))
+    AND (('<connected>' = '0:0') AND (<int_enigma•paws345•aboard> = 0) AND ('v•<string_enigma•paws345•vehicle>' = 'v•') AND (<int_enigma•brave345•lock> = 0) AND ('‖<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•mode>‖' IN '‖park‖,‖offline‖'))
+  filters:
+  - int, trinketMinion, 1
+  - int, tamed, 1
+  - float, health, 0.001;1000000
+  bannedFilters:
+  - int, dead, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, arena•entity, 1
+  - int, questMonster, 1
+  - int, enigma•fort29•boss, 1
+  exec: <save_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•stopReceipt_native-stop>
+  data: enigma•brave345•patrolHere
+  injectData: true
+  triggerRules: false
+  poke:
+  - pars: enigma•brave345•message, <string_enigma•trinket•wolfCid>, Your wolf has stopped following and will stay near its current position.
+    target: <par2>
+- prefab: Wolf
+  type: poke, enigma•brave345•parkUncertain
+  condition: >-
+    ((('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND ('v•<string_enigma•trinket•wolfToken>' != 'v•') AND ('v•<load_<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•trinket•wolf>' = 'v•born:<string_enigma•trinket•wolfToken>') AND ('v•<string_enigmaBossRole>' = 'v•')) AND (('v•<par1>' = 'v•<string_enigma•trinket•wolfCid>') AND ('v•<par3>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•sequence>') AND ('v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•stopReceipt>' = 'v•pending'))
+    AND (('<connected>' = '0:0') AND (<int_enigma•paws345•aboard> = 0) AND ('v•<string_enigma•paws345•vehicle>' = 'v•') AND (<int_enigma•brave345•lock> = 0) AND ('‖<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•mode>‖' IN '‖park‖,‖offline‖'))
+  filters:
+  - int, trinketMinion, 1
+  - int, tamed, 1
+  - float, health, 0.001;1000000
+  bannedFilters:
+  - int, dead, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, arena•entity, 1
+  - int, questMonster, 1
+  - int, enigma•fort29•boss, 1
+  exec: <save_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•stopReceipt_unconfirmed>
+  poke:
+  - pars: "enigma•brave345•message, <string_enigma•trinket•wolfCid>, The stay request is unconfirmed; use your wolf’s normal interaction nearby."
+    target: <par2>
+- name: enigma•brave345•offlineWait
+  strings:
+  - 'follow, '
+  ints:
+  - patrol, 1
+  vecs:
+  - patrolPoint, <pos>
+- prefab: Wolf
+  type: poke, enigma•brave345•offlineWait
+  condition: ((('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND ('v•<string_enigma•trinket•wolfToken>' != 'v•') AND
+    ('v•<load_<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•trinket•wolf>' = 'v•born:<string_enigma•trinket•wolfToken>') AND ('v•<string_enigmaBossRole>' = 'v•'))
+    AND (('v•<par1>' = 'v•<string_enigma•trinket•wolfCid>') AND ('v•<par2>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•sequence>') AND ('v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•mode>'
+    = 'v•offline') AND (('<connected>' = '0:0') AND (<int_enigma•paws345•aboard> = 0) AND ('v•<string_enigma•paws345•vehicle>' = 'v•')) AND (<int_enigma•brave345•lock> = 0))
+  filters:
+  - int, trinketMinion, 1
+  - int, tamed, 1
+  - float, health, 0.001;1000000
+  bannedFilters:
+  - int, dead, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, arena•entity, 1
+  - int, questMonster, 1
+  - int, enigma•fort29•boss, 1
+  data: enigma•brave345•offlineWait
+  injectData: true
+  triggerRules: false
+  exec: <save_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•stopReceipt_offline-restoration-cleared>
+- prefab: Player
+  type: say, trinket brave recall
+  condition: "(((('v\u2022<globalkey_enigma\u2022world\u2022id=unbound>' != 'v\u2022') AND ('v\u2022<globalkey_enigma\u2022world\u2022id=unbound>' != 'v\u2022unbound')) AND (('v\u2022<pchar>' = 'v\u2022<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'))) AND ('v\u2022<cid>' = 'v\u2022<long_playerID>') AND ('v\u2022<cid>' != 'v\u2022') AND ('v\u2022<cid>' != 'v\u20220') AND (<owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0)) AND ('v\u2022<par>' = 'v\u2022trinket brave recall') AND (('born:wolf:' IN '<load_<globalkey_enigma•world•id=unbound>•<cid>•trinket•wolf>'))) AND (<realtime> >= <load_brave345\u2022<globalkey_enigma\u2022world\u2022id=unbound>\u2022<cid>\u2022requestUntil=0>)"
+  filter: hasBraceletsoftheBrave
+  exec: <save_brave345•<globalkey_enigma•world•id=unbound>•<cid>•body_<zdo>> <save_brave345•<globalkey_enigma•world•id=unbound>•<cid>•mode_recall> <save_brave345•<globalkey_enigma•world•id=unbound>•<cid>•movePhase_requested>
+    <save_brave345•<globalkey_enigma•world•id=unbound>•<cid>•sequence_<addlong_<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•sequence=0>_1>> <save_brave345•<globalkey_enigma•world•id=unbound>•<cid>•destination_<enigma•placement•forwardHalf>> <save_brave345•<globalkey_enigma•world•id=unbound>•<cid>•requestUntil_<addlong_<realtime>_4>> <save_brave345•<globalkey_enigma•world•id=unbound>•<cid>•requestOwnerReceipt_<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•sequence>•<owner>>
+  poke:
+  - self: true
+    pars: enigma•brave345•resolveWolf, <cid>
+  - pars: enigma•brave345•releaseExpired
+    target: <load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•target>
+  - pars: enigma•brave345•acquire, <cid>, <zdo>, <load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•sequence>
+    target: <load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•target>
+  - pars: enigma•brave345•recallStatus, <load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•sequence>
+    self: true
+    delay: 3.2
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 2
+    '2': string, <color=white>Calling your wolf.</color><enigma•commandHud•upper>
+    '3': int, 0
+  spawn:
+  - prefab: vfx_Place_bed
+- prefab: Player
+  type: say, trinket brave recall
+  condition: (((('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND (('v•<pchar>' = 'v•<zdo>'
+    OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'))) AND ('v•<cid>' = 'v•<long_playerID>') AND ('v•<cid>' != 'v•') AND ('v•<cid>' != 'v•0') AND (<owner>
+    != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0)) AND ('v•<par>' = 'v•trinket brave recall')) AND (<realtime>
+    < <load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•requestUntil=0>) AND ('v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•body>' = 'v•<zdo>'
+    AND 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•mode>' = 'v•recall' AND ('‖<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•movePhase>‖'
+    IN '‖requested‖,‖acquired‖,‖observing‖') AND ('born:wolf:' IN '<load_<globalkey_enigma•world•id=unbound>•<cid>•trinket•wolf>'))
+  filter: hasBraceletsoftheBrave
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, Wolf already called; retry in <max_1_<sublong_<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•requestUntil=0>_<realtime>>>s.
+    '3': int, 0
+  fallback: true
+
+- prefab: Player
+  type: say, trinket brave recall
+  filter: hasBraceletsoftheBrave
+  fallback: true
+  condition: ('v•<globalkey_enigma•world•id=unbound>' != 'v•' AND 'v•<globalkey_enigma•world•id=unbound>' != 'v•unbound') AND ('v•<pchar>' = 'v•<zdo>' OR ('<pid>'
+    = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND 'v•<cid>' = 'v•<long_playerID>' AND 'v•<cid>' != 'v•' AND 'v•<cid>' != 'v•0' AND <owner>
+    != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND 'v•<par>' = 'v•trinket brave recall' AND ('born:wolf:' IN '<load_<globalkey_enigma•world•id=unbound>•<cid>•trinket•wolf>') AND <realtime> < <load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•requestUntil=0> AND NOT ('v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•body>'
+    = 'v•<zdo>' AND 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•mode>' = 'v•recall' AND ('‖<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•movePhase>‖'
+    IN '‖requested‖,‖acquired‖,‖observing‖'))
+  poke:
+  - pars: enigma•brave345•message, <cid>, Call your wolf again in <max_1_<sublong_<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•requestUntil=0>_<realtime>>>s.
+    self: true
+
+- prefab: Player
+  type: say, trinket brave recall
+  condition: (((('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND (('v•<pchar>' = 'v•<zdo>'
+    OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'))) AND ('v•<cid>' = 'v•<long_playerID>') AND ('v•<cid>' != 'v•') AND ('v•<cid>' != 'v•0') AND (<owner>
+    != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0)) AND ('v•<par>' = 'v•trinket brave recall'))
+  bannedFilter: hasBraceletsoftheBrave
+  fallback: true
+  poke:
+  - pars: enigma•brave345•message, <cid>, <enigmaText.BraveRecallXVII.Equip>
+    self: true
+
+- prefab: Player
+  type: say, trinket brave recall
+  condition: (((('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND (('v•<pchar>' = 'v•<zdo>'
+    OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'))) AND ('v•<cid>' = 'v•<long_playerID>') AND ('v•<cid>' != 'v•') AND ('v•<cid>' != 'v•0') AND (<owner>
+    != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0)) AND ('v•<par>' = 'v•trinket brave recall')) AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>•trinket•wolf>'
+    = '')
+  filter: hasBraceletsoftheBrave
+  fallback: true
+  poke:
+  - pars: enigma•brave345•message, <cid>, <enigmaText.BraveRecallXVII.NoRoster>
+    self: true
+
+- name: enigma•brave345•acquired
+  ints:
+  - enigma•brave345•lock, 1
+  - enigma•brave345•stage, 1
+  longs:
+  - enigma•brave345•sequence, <par3>
+  - enigma•brave345•until, <addlong_<realtime>_3>
+  strings:
+  - enigma•brave345•original, <zdo>
+- prefab: Wolf
+  type: poke, enigma•brave345•acquire
+  condition: ((('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND ('v•<string_enigma•trinket•wolfToken>' != 'v•') AND
+    ('v•<load_<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•trinket•wolf>' = 'v•born:<string_enigma•trinket•wolfToken>') AND ('v•<string_enigmaBossRole>' = 'v•'))
+    AND (('v•<par1>' = 'v•<string_enigma•trinket•wolfCid>') AND ('v•<par3>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•sequence>') AND ('v•<par2>'
+    = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•body>') AND ('v•<zdo>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•target>')
+    AND ('v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•mode>' = 'v•recall') AND (('<connected>' = '0:0') AND (<int_enigma•paws345•aboard> = 0)
+    AND ('v•<string_enigma•paws345•vehicle>' = 'v•')) AND (<int_enigma•brave345•lock> = 0))
+  filters:
+  - int, trinketMinion, 1
+  - int, tamed, 1
+  - float, health, 0.001;1000000
+  bannedFilters:
+  - int, dead, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, arena•entity, 1
+  - int, questMonster, 1
+  - int, enigma•fort29•boss, 1
+  bannedObjects:
+  - prefab: Wolf
+    self: true
+    maxDistance: 1000000
+    maxHeight: 1000000
+    filters:
+    - int, trinketMinion, 1
+    - int, tamed, 1
+    - float, health, 0.001;1000000
+    - string, enigma•trinket•wolfToken, <string_enigma•trinket•wolfToken>
+    - string, enigma•trinket•wolfCid, <string_enigma•trinket•wolfCid>
+  bannedObjectsLimit: 2;999999
+  exec: <save_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•movePhase_acquired> <save_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•original_<zdo>>
+  owner: server
+  data: enigma•brave345•acquired
+  injectData: true
+  triggerRules: false
+  poke:
+  - pars: enigma•brave345•wearerCheck, <par1>, <par3>, <zdo>, move
+    target: <par2>
+    delay: 0.1
+  - pars: enigma•brave345•wearerCheck, <par1>, <par3>, <zdo>, arrival
+    target: <par2>
+    delay: 0.6
+  - pars: enigma•brave345•wearerCheck, <par1>, <par3>, <zdo>, arrival
+    target: <par2>
+    delay: 1.3
+  - pars: enigma•brave345•releaseExpired, <par3>
+    self: true
+    delay: 3.05
+- prefab: Player
+  type: poke, enigma•brave345•wearerCheck
+  filter: hasBraceletsoftheBrave
+  condition: >-
+    ('v•<globalkey_enigma•world•id=unbound>' != 'v•' AND 'v•<globalkey_enigma•world•id=unbound>' != 'v•unbound') AND ('v•<pchar>' = 'v•<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND 'v•<cid>' = 'v•<long_playerID>' AND 'v•<cid>' != 'v•' AND 'v•<cid>' != 'v•0' AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0
+    AND 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•body>' = 'v•<zdo>' AND 'v•<par1>' = 'v•<cid>' AND 'v•<par2>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•sequence>'
+    AND 'v•<par3>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•original>' AND 'v•<par3>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•target>' AND 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•mode>' = 'v•recall'
+    AND 'receipt•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•requestOwnerReceipt>' = 'receipt•<par2>•<owner>'
+    AND <add_<pow_<sub_<x>_<vecx_<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•destination>>>_2>_<pow_<sub_<z>_<vecz_<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•destination>>>_2>> <= 9 AND <abs_<sub_<y>_<vecy_<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•destination>>>> <= 3
+    AND <realtime> < <load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•requestUntil=0>
+    AND '<par4>' = 'move' AND 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•movePhase>' = 'v•acquired'
+  poke:
+  - pars: enigma•brave345•move, <cid>, <par2>, <zdo>
+    target: <par3>
+- prefab: Player
+  type: poke, enigma•brave345•wearerCheck
+  filter: hasBraceletsoftheBrave
+  condition: >-
+    ('v•<globalkey_enigma•world•id=unbound>' != 'v•' AND 'v•<globalkey_enigma•world•id=unbound>' != 'v•unbound') AND ('v•<pchar>' = 'v•<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND 'v•<cid>' = 'v•<long_playerID>' AND 'v•<cid>' != 'v•' AND 'v•<cid>' != 'v•0' AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0
+    AND 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•body>' = 'v•<zdo>' AND 'v•<par1>' = 'v•<cid>' AND 'v•<par2>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•sequence>'
+    AND 'v•<par3>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•original>' AND 'v•<par3>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•target>' AND 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•mode>' = 'v•recall'
+    AND 'receipt•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•requestOwnerReceipt>' = 'receipt•<par2>•<owner>'
+    AND <add_<pow_<sub_<x>_<vecx_<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•destination>>>_2>_<pow_<sub_<z>_<vecz_<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•destination>>>_2>> <= 9 AND <abs_<sub_<y>_<vecy_<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•destination>>>> <= 3
+    AND <realtime> < <load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•requestUntil=0>
+    AND '<par4>' = 'arrival' AND 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•movePhase>' = 'v•observing'
+  poke:
+  - pars: enigma•brave345•arrival, <cid>, <par2>, <zdo>
+    target: <par3>
+- name: enigma•brave345•moved
+  position: <load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•destination>
+  ints:
+  - enigma•brave345•stage, 2
+  - patrol, 1
+  vecs:
+  - spawnpoint, <load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•destination>
+  - patrolPoint, <load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•destination>
+  - vel, 0,0,0
+  - body_vel, 0,0,0
+  - body_avel, 0,0,0
+- prefab: Wolf
+  type: poke, enigma•brave345•move
+  condition: >-
+    ((('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND ('v•<string_enigma•trinket•wolfToken>' != 'v•') AND ('v•<load_<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•trinket•wolf>' = 'v•born:<string_enigma•trinket•wolfToken>') AND ('v•<string_enigmaBossRole>' = 'v•')) AND (('v•<par1>' = 'v•<string_enigma•trinket•wolfCid>') AND ('v•<par2>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•sequence>') AND ('v•<par2>' = 'v•<long_enigma•brave345•sequence>') AND ('v•<zdo>' = 'v•<string_enigma•brave345•original>') AND ('v•<zdo>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•original>') AND ('v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•mode>' = 'v•recall') AND (('<connected>' = '0:0') AND (<int_enigma•paws345•aboard> = 0) AND ('v•<string_enigma•paws345•vehicle>' = 'v•')) AND (<int_enigma•brave345•lock> = 1 AND <int_enigma•brave345•stage> = 1 AND <int_ewp_server_owned> = 1))
+    AND ('v•<par3>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•body>' AND 'v•<zdo>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•target>')
+  filters:
+  - int, trinketMinion, 1
+  - int, tamed, 1
+  - float, health, 0.001;1000000
+  bannedFilters:
+  - int, dead, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, arena•entity, 1
+  - int, questMonster, 1
+  - int, enigma•fort29•boss, 1
+  owner: '0'
+  data: enigma•brave345•moved
+  injectData: true
+  triggerRules: false
+  exec: <save_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•movePhase_observing>
+- prefab: Wolf
+  type: poke, enigma•brave345•arrival
+  condition: >-
+    ((('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND ('v•<string_enigma•trinket•wolfToken>' != 'v•') AND ('v•<load_<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•trinket•wolf>' = 'v•born:<string_enigma•trinket•wolfToken>') AND ('v•<string_enigmaBossRole>' = 'v•')) AND ((('v•<par1>' = 'v•<string_enigma•trinket•wolfCid>') AND ('v•<par2>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•sequence>') AND ('v•<par2>' = 'v•<long_enigma•brave345•sequence>') AND ('v•<zdo>' = 'v•<string_enigma•brave345•original>') AND ('v•<zdo>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•original>') AND ('v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•mode>' = 'v•recall') AND (<distance_<pos>_<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•destination>> <= 2.5) AND (<int_enigma•brave345•lock> = 1 AND <owner> != 0 AND <int_ewp_server_owned> = 0 AND (('<pid>' != '' AND '<pid>' != 'Server') OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<string_enigma•trinket•wolfCid>' AND 'receipt•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•requestOwnerReceipt>' = 'receipt•<par2>•<owner>')))) AND (<int_enigma•brave345•stage> = 2))
+    AND ('v•<par3>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•body>' AND 'v•<zdo>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•target>')
+  filters:
+  - int, trinketMinion, 1
+  - int, tamed, 1
+  - float, health, 0.001;1000000
+  bannedFilters:
+  - int, dead, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, arena•entity, 1
+  - int, questMonster, 1
+  - int, enigma•fort29•boss, 1
+  data: int, enigma•brave345•stage, 3
+  injectData: true
+  triggerRules: false
+- name: enigma•brave345•arrived
+  ints:
+  - enigma•brave345•lock, 0
+  - enigma•brave345•stage, 4
+- prefab: Wolf
+  type: poke, enigma•brave345•arrival
+  condition: >-
+    ((('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND ('v•<string_enigma•trinket•wolfToken>' != 'v•') AND ('v•<load_<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•trinket•wolf>' = 'v•born:<string_enigma•trinket•wolfToken>') AND ('v•<string_enigmaBossRole>' = 'v•')) AND ((('v•<par1>' = 'v•<string_enigma•trinket•wolfCid>') AND ('v•<par2>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•sequence>') AND ('v•<par2>' = 'v•<long_enigma•brave345•sequence>') AND ('v•<zdo>' = 'v•<string_enigma•brave345•original>') AND ('v•<zdo>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•original>') AND ('v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•mode>' = 'v•recall') AND (<distance_<pos>_<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•destination>> <= 2.5) AND (<int_enigma•brave345•lock> = 1 AND <owner> != 0 AND <int_ewp_server_owned> = 0 AND (('<pid>' != '' AND '<pid>' != 'Server') OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<string_enigma•trinket•wolfCid>' AND 'receipt•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•requestOwnerReceipt>' = 'receipt•<par2>•<owner>')))) AND (<int_enigma•brave345•stage> = 3))
+    AND ('v•<par3>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•body>' AND 'v•<zdo>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•target>')
+  filters:
+  - int, trinketMinion, 1
+  - int, tamed, 1
+  - float, health, 0.001;1000000
+  bannedFilters:
+  - int, dead, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, arena•entity, 1
+  - int, questMonster, 1
+  - int, enigma•fort29•boss, 1
+  data: enigma•brave345•arrived
+  injectData: true
+  triggerRules: false
+  exec: <save_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•movePhase_arrived>
+  poke:
+  - pars: "enigma•brave345•message, <string_enigma•trinket•wolfCid>, Your original wolf is here and will follow or stay when you interact."
+    target: <load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•body>
+- name: enigma•brave345•released
+  ints:
+  - enigma•brave345•lock, 0
+- prefab: Wolf
+  type: poke, enigma•brave345•releaseExpired
+  condition: <int_enigma•brave345•lock> = 1 AND <long_enigma•brave345•sequence> > 0 AND (<par1=0> = 0 OR <par1> = <long_enigma•brave345•sequence>) AND <realtime> >= <long_enigma•brave345•until>
+  owner: '0'
+  data: enigma•brave345•released
+  injectData: true
+  triggerRules: false
+  poke:
+  - pars: enigma•brave345•park, <string_enigma•trinket•wolfCid>, <load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•body>, <load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•sequence>
+    self: true
+    delay: 0.05
+  - pars: enigma•brave345•offlineWait, <string_enigma•trinket•wolfCid>, <load_brave345•<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•sequence>
+    self: true
+    delay: 0.1
+- prefab: Wolf
+  type: poke, enigma•brave345•releaseExpired *
+  condition: >-
+    <int_enigma•brave345•lock> = 1 AND <long_enigma•brave345•sequence> > 0 AND <par1> = <long_enigma•brave345•sequence> AND <realtime> < <long_enigma•brave345•until>
+  poke:
+  - self: true
+    pars: enigma•brave345•releaseExpired, <par1>
+    delay: <add_0.05_<max_0_<sublong_<long_enigma•brave345•until>_<realtime>>>>
+
+- prefab: Player
+  type: poke, enigma•brave345•recallStatus
+  condition: >-
+    ((('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND (('v•<pchar>' = 'v•<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'))) AND ('v•<cid>' = 'v•<long_playerID>') AND ('v•<cid>' != 'v•') AND ('v•<cid>' != 'v•0') AND (<owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0)) AND ('v•<par1>' = 'v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•sequence>') AND ('v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•mode>' = 'v•recall') AND ('v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•movePhase>' != 'v•arrived') AND ('v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•movePhase>' != 'v•aboard')
+    AND ('v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•body>' = 'v•<zdo>')
+  exec: <save_brave345•<globalkey_enigma•world•id=unbound>•<cid>•movePhase_unconfirmed>
+  poke:
+  - pars: enigma•brave345•message, <cid>, Wolf arrival could not be confirmed.
+    self: true
+- prefab: Player
+  type: poke, enigma•brave345•message
+  condition: >-
+    ('v•<globalkey_enigma•world•id=unbound>' != 'v•' AND 'v•<globalkey_enigma•world•id=unbound>' != 'v•unbound') AND ('v•<pchar>' = 'v•<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND 'v•<cid>' = 'v•<long_playerID>' AND 'v•<cid>' != 'v•' AND 'v•<cid>' != 'v•0' AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0
+    AND 'v•<par1>' = 'v•<cid>'
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <par2>
+
+# Resolve the offset after EWP has split exec arguments.
+- valueGroup: enigma•placement•forwardHalf
+  values:
+  - <pos_0,0.5,0>
+
+- prefab: Wolf
+  type: poke, enigma•brave345•acquire
+  fallback: true
+  condition: "'<par1>' = '<string_enigma•trinket•wolfCid>' AND '<par3>' = '<load_brave345•<globalkey_enigma•world•id=unbound>•<par1>•sequence>' AND '<zdo>' = '<load_brave345•<globalkey_enigma•world•id=unbound>•<par1>•target>' AND ('<connected>' != '0:0' OR <int_enigma•paws345•aboard> != 0 OR 'v•<string_enigma•paws345•vehicle>' != 'v•')"
+  exec: <save_brave345•<globalkey_enigma•world•id=unbound>•<par1>•movePhase_aboard>
+  poke:
+  - target: <par2>
+    pars: enigma•brave345•message, <par1>, Unload your wolf before recalling it.
+
+# Ordinary equipment refresh must not invalidate an in-flight recall.
+- prefab: Player
+  type: poke, enigma•brave345•syncBody
+  condition: >-
+    (((('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND (('v•<pchar>' = 'v•<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'))) AND ('v•<cid>' = 'v•<long_playerID>') AND ('v•<cid>' != 'v•') AND ('v•<cid>' != 'v•0') AND (<owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0)) AND (('born:wolf:' IN '<load_<globalkey_enigma•world•id=unbound>•<cid>•trinket•wolf>'))) AND ('v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•body>' != 'v•<zdo>')
+    AND ('v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•mode>' != 'v•recall')
+  exec: <save_brave345•<globalkey_enigma•world•id=unbound>•<cid>•body_<zdo>> <save_brave345•<globalkey_enigma•world•id=unbound>•<cid>•sequence_<addlong_<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•sequence=0>_1>>
+- prefab: Player
+  type: poke, enigma•brave345•syncBody
+  condition: >-
+    (((('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND (('v•<pchar>' = 'v•<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'))) AND ('v•<cid>' = 'v•<long_playerID>') AND ('v•<cid>' != 'v•') AND ('v•<cid>' != 'v•0') AND (<owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0)) AND (('born:wolf:' IN '<load_<globalkey_enigma•world•id=unbound>•<cid>•trinket•wolf>'))) AND ('v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•body>' != 'v•<zdo>')
+    AND ('v•<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•mode>' = 'v•recall')
+  exec: <save_brave345•<globalkey_enigma•world•id=unbound>•<cid>•body_<zdo>> <save_brave345•<globalkey_enigma•world•id=unbound>•<cid>•mode_park> <save_brave345•<globalkey_enigma•world•id=unbound>•<cid>•movePhase_cancelled> <save_brave345•<globalkey_enigma•world•id=unbound>•<cid>•sequence_<addlong_<load_brave345•<globalkey_enigma•world•id=unbound>•<cid>•sequence=0>_1>>
+
+- prefab: Player
+  type: poke, enigma•brave345•resolveWolf *
+  triggerRules: false
+  condition: >-
+    'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound'
+    AND 'cid•<par1>' = 'cid•<long_playerID>' AND 'cid•<par1>' != 'cid•0' AND 'cid•<par1>' != 'cid•'
+  exec: <clear_brave345•<globalkey_enigma•world•id=unbound>•<par1>•known>
+  poke:
+  - target: <load_brave345•<globalkey_enigma•world•id=unbound>•<par1>•target=0:0>
+    pars: enigma•brave345•verifyKnownWolf, <par1>
+  - self: true
+    pars: enigma•brave345•discoverWolf, <par1>
+- prefab: Player
+  type: poke, enigma•brave345•discoverWolf *
+  triggerRules: false
+  condition: >-
+    'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound'
+    AND 'cid•<par1>' = 'cid•<long_playerID>' AND 'cid•<par1>' != 'cid•0' AND 'cid•<par1>' != 'cid•'
+    AND '<load_brave345•<globalkey_enigma•world•id=unbound>•<par1>•known=0>' != '1'
+  poke:
+  - pars: enigma•brave345•enroll
+    prefab: Wolf
+    maxDistance: 1000000
+    maxHeight: 1000000
+    limit: 2
+    random: false
+    filters:
+    - int, trinketMinion, 1
+    - int, tamed, 1
+    - float, health, 0.001;1000000
+    - string, enigma•trinket•wolfCid, <par1>
+    bannedFilters:
+    - int, dead, 1
+    - int, enigma•nonKillDeparture, 1
+    - int, enigma•creatureBirth24•retiring, 1
+    - int, arena•entity, 1
+    - int, questMonster, 1
+    - int, enigma•fort29•boss, 1
+- prefab: Wolf
+  type: poke, enigma•brave345•verifyKnownWolf *
+  triggerRules: false
+  condition: >-
+    ((('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND ('v•<string_enigma•trinket•wolfToken>' != 'v•') AND ('v•<load_<globalkey_enigma•world•id=unbound>•<string_enigma•trinket•wolfCid>•trinket•wolf>' = 'v•born:<string_enigma•trinket•wolfToken>') AND ('v•<string_enigmaBossRole>' = 'v•'))
+    AND 'cid•<par1>' = 'cid•<string_enigma•trinket•wolfCid>'
+    AND 'zdo•<zdo>' = 'zdo•<load_brave345•<globalkey_enigma•world•id=unbound>•<par1>•target=0:0>'
+    AND 'token•<string_enigma•trinket•wolfToken>' = 'token•<load_brave345•<globalkey_enigma•world•id=unbound>•<par1>•token>'
+  filters:
+  - int, trinketMinion, 1
+  - int, tamed, 1
+  - float, health, 0.001;1000000
+  bannedFilters:
+  - int, dead, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, arena•entity, 1
+  - int, questMonster, 1
+  - int, enigma•fort29•boss, 1
+  exec: <save_brave345•<globalkey_enigma•world•id=unbound>•<par1>•known_1>
+
+- prefab: Player
+  type: say, trinket brave recall
+  filter: hasBraceletsoftheBrave
+  fallback: true
+  condition: (((('v•<globalkey_enigma•world•id=unbound>' != 'v•') AND ('v•<globalkey_enigma•world•id=unbound>' != 'v•unbound')) AND (('v•<pchar>' = 'v•<zdo>'
+    OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'))) AND ('v•<cid>' = 'v•<long_playerID>') AND ('v•<cid>' != 'v•') AND ('v•<cid>' != 'v•0') AND
+    (<owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0)) AND ('v•<par>' = 'v•trinket brave recall')) AND
+    ('reserved:wolf:' IN '<load_<globalkey_enigma•world•id=unbound>•<cid>•trinket•wolf>')
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Recruitment pending. Use /say trinket brave recruit.
+    3: int, 0

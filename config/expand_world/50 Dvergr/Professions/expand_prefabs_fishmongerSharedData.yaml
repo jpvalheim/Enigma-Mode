@@ -1,0 +1,418 @@
+
+# Fishmonger Script by Leftaf
+# Modified for Enigma by JPValheim
+
+# JP Data stuff
+
+#  Expand World Prefabs is developed by Jere Kuusela
+
+# Fishing Raft Purchase Chest
+
+- name: fishingRaftOfferChest
+  ints:
+  - fishingRaftOfferChest, 1
+  - Container.m_height, 2
+  - Container.m_width, 2
+  - e21raftPhase, 0
+  strings:
+  - "Container.m_name, <enigmaText.Display281.FishingRaft80RawFishMoor.f624afddfa94>"
+  items: []
+
+- name: depositoryFishingRaftOfferChest
+  ints:
+  - fishingRaftOfferChest, 1
+  items:
+  - prefab: FishRaw
+    stack: 20
+  - prefab: FishRaw
+    stack: 20
+  - prefab: FishRaw
+    stack: 20
+  - prefab: FishRaw
+    stack: 20
+
+# Authoritative Fishing Raft
+
+# The previous *Raft matcher was broad enough to risk matching a vanilla Raft.
+- name: raftQuestChecker
+  strings:
+  - "ShipControlls.m_hoverText, <enigmaText.Display281.FishingRaft.63cc910364e8>"
+
+# Existing values are preserved. The integer is an additive exact marker
+# for future routing and debugging.
+- name: raftQuestRewardShip
+  ints:
+  - fishmongerFishingRaft, 1
+  - e21raftPhase, 2
+  - HasFields, 1
+  - HasFieldsShip, 1
+  - HasFieldsWearNTear, 1
+  - HasFieldsShipControlls, 1
+  floats:
+  - WearNTear.m_health, 10000
+  - health, 10000
+  - Ship.m_forceDistance, 3
+  - Ship.m_force, 0.55
+  - Ship.m_rudderSpeed, 1
+  - Ship.m_backwardForce, 0.7
+  - Ship.m_minWaterImpactForce, 3
+  - Ship.m_minWaterImpactInterval, 10
+  - Ship.m_waterImpactDamage, 1
+  - Ship.m_upsideDownDmgInterval, 5
+  - Ship.m_upsideDownDmg, 1
+  - GlobalWind.m_multiplier, 400
+  - Ship.m_sailForceFactor, 0.6
+  - Chair.m_useDistance, 5
+  - Ladder.m_useDistance, 5
+  strings:
+  - "Chair.m_name, <enigmaText.Display281.ClingontoFishingRaft.dfcc66f30849>"
+  - "Ladder.m_name, <enigmaText.Display281.ClimbonFishingRaft.3d78f4c5875e>"
+  - "ShipControlls.m_hoverText, <enigmaText.Display281.SteerTheFishingRaft.848e62e7dd8a>"
+
+- name: matchIDPlayersRaft
+  strings:
+  - "ShipControlls.m_hoverText, <enigmaText.Display281.SteerSFishingRaft.d315a8c4c65f>"
+
+- name: raftQuestBoatFindIDMatchpname
+  strings:
+  - "ShipControlls.m_hoverText, <enigmaText.Display281.SteerSFishingRaft.d315a8c4c65f>"
+
+# Fishmonger Dialogue
+
+# Player wording for these keys lives in data_enigma_player_text.yaml.
+- name: traderDvergrOcean
+  strings:
+  - "Humanoid.m_name, <enigmaText.Display281.LeftafFishmongerBuildaFinewoodTableand.b770f2af2547>"
+  ints:
+  - MonsterAI.m_avoidWater, 1
+  - hasName, 1
+  - level, 3
+  - thisBlocksEmpowerSystem, 1
+  - angry, 0
+  - fishmonger, 1
+  floats:
+  - MonsterAI.m_maxChaseDistance, 6
+
+# Leftaf OG Data Below
+
+# Dvergr Fishmonger and related data
+
+- name: checkHappyFishmonger
+  ints:
+  - angry, 0
+  - fishmonger, 1
+
+- name: checkAngryFishmonger
+  ints:
+  - angry, 1
+  - fishmonger, 1
+
+- name: fishmongerAngry
+  ints:
+  - angry, 1
+  - aggravated, 1
+  - playerTradedOnce, 0
+
+- name: resetAngry
+  ints:
+  - angry, 0
+  - alert, 0
+  - aggravated, 0
+  - haveTarget, 0
+  - exhausted, 0
+  - tired, 0
+
+# Foods to calm the Fishmonger's temper (revert from 'Angry' status).
+- valueGroup: itemsPleasesTheFishmonger
+  values:
+  - FishCooked
+  - FishWraps
+  - FishAndBread
+  - SerpentStew
+  - SerpentMeatCooked
+  - CookedBoneMawSerpentMeat
+
+# Dvergr Fishmonger movement
+# Relocates the Fishmonger and resets the trade counter.
+- name: sendFishmongerToNewSpawn
+  vecs:
+  - spawnpoint, <par1>
+  ints:
+  - spawnCounter, <add_<int_spawnCounter>_1>
+  - tradeCounter, 0
+  floats:
+  - NpcTalk.m_greetRange, 5
+  - NpcTalk.m_byeRange, 3
+  - NpcTalk.m_maxRange, 5
+
+# Sends the Fishmonger to a new Point of Interest (PoI) location.
+- name: setFishmongerGoToPosition
+  vecs:
+  - spawnpoint, <par_1>,<par_2>,<par_3>
+  ints:
+  - spawnCounter, <add_<int_spawnCounter>_1>
+
+# Dvergr Fishmonger Quest, Rumor
+# Rumors the Dvergr Fishmonger may share.
+- valueGroup: knownRumorsFishmonger
+  values:
+  - rumorBonemawSerpentTooth
+  - rumorSerpentScales
+
+# Special trade offers available from the Fishmonger.
+- valueGroup: knownQuestsFishmonger
+  values:
+  - betterRaft
+
+# Dvergr Fishmonger special offer
+# Special Offers that may get offered by the Dvergr Fishmonger
+- valueGroup: specialOfferOfFishmonger
+  values:
+  - specialOfferFishingRod
+  - specialOfferFishingHat
+
+# Deposit box for the Fishing Rod reward materials.
+- name: fishingRodChest
+  ints:
+  - fishingRodChest, 1
+  strings:
+  - "Container.m_name, <enigmaText.Display281.sFishingRodChestAdd180Coins.e01fa9d8e795>"
+  items: []
+
+# Required contents for the Fishing Rod chest.
+- name: depositoryFishingRodChest
+  ints:
+  - fishingRodChest, 1
+  items:
+  - prefab: Coins
+    stack: 180
+
+# The upgraded Fishing Rod reward item.
+- name: rewardFishingRod
+  ints:
+  - stack, 1
+  strings:
+  - "crafterName, <enigmaText.Label.CrafterName.DvergrFishmonger>"
+  longs:
+  - crafterID, 2087560593
+
+# Deposit box for the Fishing Hat reward materials.
+- name: fishingHatChest
+  ints:
+  - fishingHatChest, 1
+  strings:
+  - "Container.m_name, <enigmaText.Display281.sFishingHatChestAdd999Coinsany.708702971e50>"
+  items: []
+
+# Required contents for the Fishing Hat chest.
+- name: depositoryFishingHatChest
+  ints:
+  - fishingHatChest, 1
+  items:
+  - prefab: Coins
+    stack: 999
+  - prefab: Fish1,Fish2,Fish3,Fish4_cave,Fish5,Fish6,Fish7,Fish8,Fish9,Fish10,Fish11,Fish12
+    quality: 5;12
+- name: rewardFishingHat
+  ints:
+  - stack, 1
+  strings:
+  - "crafterName, <enigmaText.Label.CrafterName.DvergrFishmonger>"
+  longs:
+  - crafterID, 2087560593
+
+# Dvergr Fishmonger trophy
+- valueGroup: trophiesBeingPurchasedByFishmonger
+  values:
+  - TrophyForestTroll
+  - TrophyFrostTroll
+  - TrophyAbomination
+  - TrophyGoblin
+  - TrophySerpent
+  - TrophyLox
+  - TrophyCharredMelee
+  - TrophyHatchling
+  - TrophyFenring
+
+# Trophy-for-Bait: Forest Troll
+- value: tfbTrophyForestTroll, FishingBaitForest
+# Trophy-for-Bait: Frost Troll
+- value: tfbTrophyFrostTroll, FishingBaitForest
+# Trophy-for-Bait: Abomination
+- value: tfbTrophyAbomination, FishingBaitSwamp
+# Trophy-for-Bait: Goblin/Fuling
+- value: tfbTrophyGoblin, FishingBaitPlains
+# Trophy-for-Bait: Serpent
+- value: tfbTrophySerpent, FishingBaitOcean
+# Trophy-for-Bait: Lox
+- value: tfbTrophyLox, FishingBaitMistlands
+# Trophy-for-Bait: Charred
+- value: tfbTrophyCharredMelee, FishingBaitAshlands
+# Trophy-for-Bait: Hatchling
+- value: tfbTrophyHatchling, FishingBaitCave
+# Trophy-for-Bait: Fenring
+- value: tfbTrophyFenring, FishingBaitDeepNorth
+
+- valueGroup: extraBaits
+  values:
+  - FishingBaitForest
+  - FishingBaitSwamp
+  - FishingBaitPlains
+  - FishingBaitOcean
+  - FishingBaitMistlands
+  - FishingBaitAshlands
+  - FishingBaitCave
+  - FishingBaitDeepNorth
+
+# Quantities of the extra baits that can be received.
+- valueGroup: extraBaitsQty
+  values:
+  - 1
+  - 1
+  - 1
+  - 2
+  - 2
+  - 3
+
+# Dvergr Fishmonger trading
+- valueGroup: itemsBeingPurchasedByFishmonger
+  values:
+  - Fish1
+  - Fish2
+  - Fish3
+  - Fish4_cave
+  - Fish5
+  - Fish6
+  - Fish7
+  - Fish8
+  - Fish9
+  - Fish10
+  - Fish11
+  - Fish12
+  - SerpentScale
+  - BonemawSerpentTooth
+
+# Fish prices and stacking values
+# Full-stack fish prices range from 50 Coins for common fish to 300 for Tetra.
+# Quality multipliers flatten rapidly at 2.5x; any single payout caps at 999 Coins.
+
+# Dvergr Fishmonger trading (Sorted by Price/Rarity)
+# Fish1: Perch (Tier 1 Baseline)
+- value: Fish1StackPrice, 50
+- value: Fish1StackSize, 10
+- value: Fish1ItemName, Perch
+
+# Fish2: Pike
+- value: Fish2StackPrice, 50
+- value: Fish2StackSize, 10
+- value: Fish2ItemName, Pike
+
+# Fish3: Tuna
+- value: Fish3StackPrice, 50
+- value: Fish3StackSize, 10
+- value: Fish3ItemName, Tuna
+
+# Fish5: Trollfish (Tier 2 - Black Forest)
+- value: Fish5StackPrice, 70
+- value: Fish5StackSize, 10
+- value: Fish5ItemName, Trollfish
+
+# Fish6: Giant Herring (Tier 2 - Swamp)
+- value: Fish6StackPrice, 90
+- value: Fish6StackSize, 10
+- value: Fish7StackPrice, 130
+- value: Fish7StackSize, 10
+- value: Fish7ItemName, Grouper
+
+# Fish8: Coral Cod (Tier 3 - Ocean)
+- value: Fish8StackPrice, 130
+- value: Fish8StackSize, 10
+- value: Fish9StackPrice, 180
+- value: Fish9StackSize, 10
+- value: Fish9ItemName, Anglerfish
+
+# Fish12: Pufferfish (Tier 4 - Mistlands)
+- value: Fish12StackPrice, 180
+- value: Fish12StackSize, 10
+- value: Fish12ItemName, Pufferfish
+
+# Fish11: Magmafish (Tier 4 - Ashlands)
+- value: Fish11StackPrice, 220
+- value: Fish11StackSize, 10
+- value: Fish11ItemName, Magmafish
+
+# Fish10: Northern Salmon (Tier 4 - Deep North)
+- value: Fish10StackPrice, 220
+- value: Fish10StackSize, 10
+- value: Fish4_caveStackPrice, 300
+- value: Fish4_caveStackSize, 10
+- value: Fish4_caveItemName, Tetra
+
+# SerpentScale (Material Drop)
+- value: SerpentScaleStackPrice, 25
+- value: SerpentScaleStackSize, 50
+- value: BonemawSerpentToothStackPrice, 50
+- value: BonemawSerpentToothStackSize, 50
+- value: fishQualitySalesFactor1, 1
+# 2-star fish multiplier
+- value: fishQualitySalesFactor2, 1.25
+# 3-star fish multiplier
+- value: fishQualitySalesFactor3, 1.5
+# 4-star fish multiplier
+- value: fishQualitySalesFactor4, 2
+# 5-star fish multiplier
+- value: fishQualitySalesFactor5, 2.5
+# retained compatibility branch, capped at 2.5x
+- value: fishQualitySalesFactor6, 2.5
+- value: fishQualitySalesFactor7, 2.5
+- value: fishQualitySalesFactor8, 2.5
+- value: fishQualitySalesFactor9, 2.5
+- value: fishQualitySalesFactor10, 2.5
+- value: fishQualitySalesFactor11, 2.5
+- value: fishQualitySalesFactor12, 2.5
+- value: piece_tableItemName, FishTradeTable
+- value: RaftItemName, VanillaRaft
+
+- name: enigmaFishSaleCommitted
+  ints:
+  - enigma•fishSale•committed, 1
+  - enigma•fishSale•pending, 0
+
+- name: isFishTradeTable
+  # Identifier for the Fishmonger's trading table.
+  ints:
+  - fishTable, 1
+
+- name: isPriceSign
+  # Identifier for the price display sign.
+  ints:
+  - priceSign, 1
+
+- name: salesPriceSign
+  ints:
+  - priceSign, 1
+  floats:
+  - health, -1
+  - WearNTear.m_health, -4
+  strings:
+  - fishTableOwner, <zdo>
+  - "Sign.m_defaultText, <enigmaText.Display281.TossFishHere.44f08091a6e8>"
+  - WearNTear.m_broken, vfx_odin_despawn
+
+- value: Trade_tableDestroyedFishmonger_4,
+
+- value: Trade_tableFishmongerNear_5,
+
+- value: Trade_npcQuality5Trade_5,
+
+- value: Rumor_rumorBonemawSerpentTooth_5,
+
+- value: Rumor_rumorSerpentScales_5,
+
+- value: Quest_betterRaft_5,
+
+- name: enigma•fishSale•paidCoins
+  ints:
+  - stack, <max_1_<min_999_<round_<mul_<mul_<div_<<prefab>StackPrice>_<<prefab>StackSize>>_<int_stack>>_<fishQualitySalesFactor<int_quality>>>>>>
+  - pickedUp, 1
+  - enigma•transaction•payout, 1

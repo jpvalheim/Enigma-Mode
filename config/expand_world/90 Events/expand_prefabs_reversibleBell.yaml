@@ -1,0 +1,481 @@
+# Candidate 344: reversible modes and a finite local Dinner lure; native contact/AI proof still required.
+- prefab: fader_bellholder
+  type: poke, enigmaBell•enroll
+  filter: builderBell•identity
+  condition: <int_enigma•bell•schema> != 1
+  data: enigmaBell•enroll0
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigmaBell•repair
+    delay: 0.05
+- name: enigmaBell•enroll0
+  ints:
+  - enigma•bell•schema, 1
+  - enigma•bell•mode, 0
+  - enigma•bell•actualHit, 1
+  strings:
+  - enigma•bell•identity, <string_enigma•builderBell•identity>
+- prefab: fader_bellholder
+  type: poke, enigmaBell•enroll
+  filter: dinnerBell•identity
+  condition: <int_enigma•bell•schema> != 1
+  data: enigmaBell•enroll1
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigmaBell•repair
+    delay: 0.05
+- name: enigmaBell•enroll1
+  ints:
+  - enigma•bell•schema, 1
+  - enigma•bell•mode, 1
+  - enigma•bell•actualHit, 1
+  strings:
+  - enigma•bell•identity, <zdo>•<ticks>
+- prefab: fader_bellholder
+  type: create
+  filter: dinnerBell•identity
+  poke:
+  - self: true
+    parameter: enigmaBell•enroll
+- prefab: wood_window
+  type: change, state true false
+  filter: int, enigma•bell•part, 1
+  condition: <int_state> = 0
+  poke:
+  - prefab: fader_bellholder
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•bell•schema, 1
+    - string, enigma•bell•identity, <string_enigma•bell•identity>
+    parameter: enigmaBell•mode 0
+- prefab: wood_window
+  type: change, state true false
+  filter: int, enigma•bell•part, 1
+  condition: <int_state> != 0
+  poke:
+  - prefab: fader_bellholder
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•bell•schema, 1
+    - string, enigma•bell•identity, <string_enigma•bell•identity>
+    parameter: enigmaBell•mode 1
+- prefab: wood_window
+  type: change, state false true
+  filter: int, enigma•bell•part, 1
+  condition: <int_state> = 0
+  poke:
+  - prefab: fader_bellholder
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•bell•schema, 1
+    - string, enigma•bell•identity, <string_enigma•bell•identity>
+    parameter: enigmaBell•mode 0
+- prefab: wood_window
+  type: change, state false true
+  filter: int, enigma•bell•part, 1
+  condition: <int_state> != 0
+  poke:
+  - prefab: fader_bellholder
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•bell•schema, 1
+    - string, enigma•bell•identity, <string_enigma•bell•identity>
+    parameter: enigmaBell•mode 1
+- prefab: wood_window
+  type: poke, enigmaBell•readShutter
+  filter: int, enigma•bell•part, 1
+  condition: <int_state> = 0
+  poke:
+  - prefab: fader_bellholder
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•bell•schema, 1
+    - string, enigma•bell•identity, <string_enigma•bell•identity>
+    parameter: enigmaBell•mode 0
+- prefab: wood_window
+  type: poke, enigmaBell•readShutter
+  filter: int, enigma•bell•part, 1
+  condition: <int_state> != 0
+  poke:
+  - prefab: fader_bellholder
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•bell•schema, 1
+    - string, enigma•bell•identity, <string_enigma•bell•identity>
+    parameter: enigmaBell•mode 1
+- prefab: fader_bellholder
+  type: poke, enigmaBell•mode
+  filter: int, enigma•bell•schema, 1
+  condition: (<par1> = 0 OR <par1> = 1) AND <int_enigma•bell•mode> != <par1>
+  data: enigmaBell•mode
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigmaBell•repair
+    delay: 0.05
+- name: enigmaBell•mode
+  ints:
+  - enigma•bell•mode, <par1>
+- prefab: fader_bellholder
+  type: poke, enigmaBell•repair
+  filter: int, enigma•bell•schema, 1
+  bannedObjects:
+  - prefab: wood_window
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•bell•part, 1
+    - string, enigma•bell•identity, <string_enigma•bell•identity>
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: wood_window
+    data: enigmaBell•shutter
+    pos: 1,0,1
+    triggerRules: false
+- prefab: fader_bellholder
+  type: poke, enigmaBell•repair
+  filter: int, enigma•bell•schema, 1
+  bannedObjects:
+  - prefab: sign
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•bell•part, 1
+    - string, enigma•bell•identity, <string_enigma•bell•identity>
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: sign
+    data: enigmaBell•sign
+    pos: 1,0,0.4
+    triggerRules: false
+- prefab: fader_bellholder
+  type: poke, enigmaBell•repair
+  filter: int, enigma•bell•schema, 1
+  bannedObjects:
+  - prefab: bar_iron_stack
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•bell•part, 1
+    - string, enigma•bell•identity, <string_enigma•bell•identity>
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: bar_iron_stack
+    data: enigmaBell•striker
+    pos: 0,0,1
+    triggerRules: false
+    owner: server
+- prefab: fader_bellholder
+  type: poke, enigmaBell•repair
+  filter: int, enigma•bell•schema, 1
+  poke:
+  - prefab: bar_iron_stack
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•bell•part, 1
+    - string, enigma•bell•identity, <string_enigma•bell•identity>
+    bannedFilter: int, enigma•bell•strikerOwnerSchema, 1
+    limit: 1
+    parameter: enigmaBell•ownStriker <string_enigma•bell•identity>
+  - prefab: wood_window
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•bell•part, 1
+    - string, enigma•bell•identity, <string_enigma•bell•identity>
+    parameter: enigmaBell•readShutter
+  - self: true
+    parameter: enigmaBell•appearance
+    delay: 0.05
+- name: enigmaBell•shutter
+  persistent: true
+  ints:
+  - enigma•bell•part, 1
+  - state, <int_enigma•bell•mode>
+  strings:
+  - enigma•bell•identity, <string_enigma•bell•identity>
+- name: enigmaBell•sign
+  persistent: true
+  ints:
+  - enigma•bell•part, 1
+  strings:
+  - enigma•bell•identity, <string_enigma•bell•identity>
+  - text, <enigmaText.Bell.SwitchInstruction>
+- name: enigmaBell•striker
+  persistent: true
+  ints:
+  - enigma•bell•part, 1
+  - enigma•bell•strikerOwnerSchema, 1
+  strings:
+  - enigma•bell•identity, <string_enigma•bell•identity>
+  floats:
+  - health, 1000000
+  - scaleScalar, 0.2
+- name: enigmaBell•flame
+  persistent: true
+  ints:
+  - enigma•bell•part, 1
+  strings:
+  - enigma•bell•identity, <string_enigma•bell•identity>
+  floats:
+  - scaleScalar, 1.25
+- name: enigmaBell•lure
+  persistent: false
+  ints:
+  - enigma•bell•part, 1
+  - tamed, 1
+  - HasFields, 1
+  - HasFieldsMonsterAI, 1
+  - MonsterAI.m_attackPlayerObjects, 0
+  - enigma•nonKillDeparture, 1
+  - shapeShifter, 1
+  - enigma•primaryBehavior•locked, 1
+  - hasMonsterVariantName, 1
+  - thisBlocksEmpowerSystem, 1
+  strings:
+  - enigma•bell•identity, <string_enigma•bell•identity>
+  floats:
+  - MonsterAI.m_viewRange, -1
+  - MonsterAI.m_hearRange, -1
+  longs:
+  - enigma•bell•lureDue, <addlong_<ticks>_120000000>
+- prefab: fader_bellholder
+  type: poke, enigmaBell•appearance
+  filter: int, enigma•bell•schema, 1
+  condition: <int_enigma•bell•mode> = 0
+  poke:
+  - prefab: fx_fenring_burning_hand_long,TentaRoot
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•bell•part, 1
+    - string, enigma•bell•identity, <string_enigma•bell•identity>
+    - int, enigma•bell•fearHint, 0
+    parameter: enigmaBell•removePart
+- prefab: fader_bellholder
+  type: poke, enigmaBell•appearance
+  filter: int, enigma•bell•schema, 1
+  condition: <int_enigma•bell•mode> = 1
+  objects:
+  - prefab: fx_fenring_burning_hand_long
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•bell•part, 1
+    - string, enigma•bell•identity, <string_enigma•bell•identity>
+  objectsLimit: 2
+  poke:
+  - prefab: fx_fenring_burning_hand_long
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•bell•part, 1
+    - string, enigma•bell•identity, <string_enigma•bell•identity>
+    parameter: enigmaBell•removePart
+  - self: true
+    parameter: enigmaBell•appearance
+    delay: 0.05
+- prefab: fader_bellholder
+  type: poke, enigmaBell•appearance
+  filter: int, enigma•bell•schema, 1
+  condition: <int_enigma•bell•mode> = 1
+  bannedObjects:
+  - prefab: fx_fenring_burning_hand_long
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•bell•part, 1
+    - string, enigma•bell•identity, <string_enigma•bell•identity>
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: fx_fenring_burning_hand_long
+    data: enigmaBell•flame
+    pos: 0,0,2
+    triggerRules: false
+- prefab: fader_bellholder
+  type: poke, enigmaBell•accept
+  filter: int, enigma•bell•schema, 1
+  condition: <ticks> >= <long_enigma•bell•nextHit>
+  data: enigmaBell•accept
+  injectData: true
+  poke:
+  - self: true
+    pars: enigmaBell•ring, <addlong_1_<long_enigma•bell•ring>>, <int_enigma•bell•mode>
+    delay: 0.05
+- name: enigmaBell•accept
+  longs:
+  - enigma•bell•nextHit, <addlong_<ticks>_5000000>
+  - enigma•bell•ring, <addlong_1_<long_enigma•bell•ring>>
+- prefab: fader_bellholder
+  type: poke, enigmaBell•ring
+  filter: int, enigma•bell•schema, 1
+  condition: '''<par1>'' = ''<long_enigma•bell•ring>'' AND <par2> = 0'
+  poke:
+  - self: true
+    pars: enigmaBell•builderRing, <par1>
+- prefab: fader_bellholder
+  type: poke, enigmaBell•ring
+  filter: int, enigma•bell•schema, 1
+  condition: '''<par1>'' = ''<long_enigma•bell•ring>'' AND <par2> = 1'
+  poke:
+  - self: true
+    pars: enigmaBell•dinnerRing, <par1>
+- prefab: fader_bellholder
+  type: poke, enigmaBell•dinnerRing
+  filter: int, enigma•bell•schema, 1
+  condition: '''<par1>'' = ''<long_enigma•bell•ring>'''
+  spawn:
+  - prefab: sfx_fader_bell
+    data: enigmaBell•lowRing
+    triggerRules: false
+  - prefab: fx_fenring_flames
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: enigmaBell•ensureLure
+  - self: true
+    parameter: enigmaBell•pulse
+    delay: 0.1
+- name: enigmaBell•lowRing
+  ints:
+  - HasFields, 1
+  - HasFieldsZSFX, 1
+  floats:
+  - ZSFX.m_minPitch, 0.8
+  - ZSFX.m_maxPitch, 0.8
+- prefab: fader_bellholder
+  type: poke, enigmaBell•ensureLure
+  filter: int, enigma•bell•schema, 1
+  condition: <int_enigma•bell•mode> = 1
+  bannedObjects:
+  - prefab: TentaRoot
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•bell•part, 1
+    - string, enigma•bell•identity, <string_enigma•bell•identity>
+    - int, enigma•bell•fearHint, 0
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: TentaRoot
+    data: enigmaBell•lure
+    triggerRules: true
+- prefab: fader_bellholder
+  type: poke, enigmaBell•pulse
+  filter: int, enigma•bell•schema, 1
+  condition: <int_enigma•bell•mode> = 1
+  poke:
+  - prefab: TentaRoot
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•bell•part, 1
+    - string, enigma•bell•identity, <string_enigma•bell•identity>
+    - int, enigma•bell•fearHint, 0
+    parameter: enigmaBell•pulse
+- prefab: TentaRoot
+  type: poke, enigmaBell•pulse
+  filter: int, enigma•bell•part, 1
+  data: enigmaBell•lureRefresh
+  injectData: true
+  objectRpc:
+  - name: RPC_AddNoise
+    1: float, 50
+- name: enigmaBell•lureRefresh
+  longs:
+  - enigma•bell•lureDue, <addlong_<ticks>_120000000>
+- prefab: TentaRoot
+  type: create
+  filter: int, enigma•bell•part, 1
+  poke:
+  - self: true
+    parameter: enigmaBell•expireLure
+    delay: 12
+- prefab: TentaRoot
+  type: poke, enigmaBell•expireLure
+  filter: int, enigma•bell•part, 1
+  condition: <ticks> < <long_enigma•bell•lureDue>
+  poke:
+  - self: true
+    parameter: enigmaBell•expireLure
+    delay: <max_0.1_<div_<sublong_<long_enigma•bell•lureDue>_<ticks>>_10000000>>
+- prefab: TentaRoot
+  type: poke, enigmaBell•expireLure
+  filter: int, enigma•bell•part, 1
+  condition: <ticks> >= <long_enigma•bell•lureDue>
+  remove: true
+  triggerRules: false
+- prefab: fader_bellholder
+  types:
+  - poke, enigmaBell•cleanup
+  - destroy
+  filter: int, enigma•bell•schema, 1
+  poke:
+  - prefab: wood_window,sign,bar_iron_stack,fx_fenring_burning_hand_long,TentaRoot
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•bell•part, 1
+    - string, enigma•bell•identity, <string_enigma•bell•identity>
+    - int, enigma•bell•fearHint, 0
+    parameter: enigmaBell•removePart
+- prefab: wood_window,sign,bar_iron_stack,fx_fenring_burning_hand_long,TentaRoot
+  type: poke, enigmaBell•removePart
+  filter: int, enigma•bell•part, 1
+  remove: true
+  triggerRules: false
+- prefab: bar_iron_stack
+  type: clientstate, damage
+  filter: int, enigma•bell•part, 1
+  poke:
+  - prefab: fader_bellholder
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•bell•schema, 1
+    - string, enigma•bell•identity, <string_enigma•bell•identity>
+    parameter: enigmaBell•actualHit
+  condition: '''<string_enigma•bell•identity>'' != '''''
+  cancel: true
+- prefab: fader_bellholder
+  type: poke, enigmaBell•actualHit
+  filter: int, enigma•bell•schema, 1
+  condition: '''<string_enigma•bell•identity>'' != '''''
+  poke:
+  - self: true
+    parameter: enigmaBell•repair
+  - self: true
+    parameter: enigmaBell•accept
+
+- prefab: fader_bellholder
+  type: poke, enigmaBell•repair
+  filter: int, enigma•bell•schema, 1
+  condition: <int_enigma•bell•actualHit> != 1 AND '<string_enigma•bell•identity>' != ''
+  data: int, enigma•bell•actualHit, 1
+  injectData: true
+
+# Repair a previous candidate's managed striker on local use; never change creature ownership.
+- prefab: bar_iron_stack
+  type: poke, enigmaBell•ownStriker
+  filter: int, enigma•bell•part, 1
+  condition: <int_enigma•bell•strikerOwnerSchema> != 1 AND '<string_enigma•bell•identity>' != '' AND '<string_enigma•bell•identity>' = '<par1>'
+  objects:
+  - prefab: fader_bellholder
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•bell•schema, 1
+    - string, enigma•bell•identity, <string_enigma•bell•identity>
+  objectsLimit: 1
+  data: int, enigma•bell•strikerOwnerSchema, 1
+  injectData: true
+  owner: server

@@ -1,0 +1,80 @@
+# Place one ordinary Pulp here without a replenishing nest.
+# Existing floor-site anchors remain available to the Jotunn renewal encounter.
+- prefab: BlobMorkBig
+  type: create
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  poke:
+  - self: true
+    pars: e26•pulp•replaceCube, <i>, <j>
+    # Let the existing create-time floor-site/profile handlers finish first.
+    delay: <add_0.2_<div_<abs_<modlong_<hashof_pulp4677•<zdo>>_56>>_100>>
+- prefab: BlobMorkBig
+  type: poke, e26•pulp•replaceCube
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  condition: <i> = <par_1> AND <j> = <par_2>
+  poke:
+  - self: true
+    pars: e26•pulp•ensureSite
+  - self: true
+    pars: e26•pulp•emitReplacement
+- prefab: BlobMorkBig
+  type: poke, e26•pulp•ensureSite
+  minY: 4000
+  bannedObjects:
+  - prefab: LocationProxy
+    filter: int, ewp_mork20•site, 1
+    maxDistance: 0.25
+    maxHeight: 0.25
+  spawn:
+  - prefab: LocationProxy
+    data: enigma•mork20Renew•site
+    triggerRules: false
+- prefab: BlobMorkBig
+  type: poke, e26•pulp•emitReplacement
+  minY: 4000
+  spawn:
+  - prefab: BlobMork
+    triggerRules: true
+  # Fresh actor data: do not copy cube health, scale, nest state or old profile flags.
+  # Native removal is not a kill and must not pay destruction/resource bonuses.
+  remove: true
+  triggerRules: false
+- prefab: Player
+  type: poke, enigma•mork•maintenance2521•pulp * * *
+  poke:
+  - prefab: LocationProxy
+    filter: enigma•nativePair4417•3
+    bannedFilter: int, e26•pulp•migrated, 1
+    position: <vecx_<par1>>,<vecz_<par1>>,0
+    maxDistance: 96
+    maxHeight: 1000
+    limit: 1
+    pars: e26•pulp•migrateCubes, <par2>, <par3>
+- prefab: LocationProxy
+  type: poke, e26•pulp•migrateCubes
+  filter: enigma•nativePair4417•3
+  maxY: 1000
+  condition: <i> = <par_1> AND <j> = <par_2> AND <int_e26•pulp•migrated> != 1
+  poke:
+  - prefab: BlobMorkBig
+    maxDistance: 96
+    maxHeight: 10000
+    pars: e26•pulp•replaceCube, <i>, <j>
+  # Synchronous cube consumers finish before this data write. Co-op/replay then skips.
+  # If interrupted before this flag, later entry retries only cubes that still exist.
+  data: int, e26•pulp•migrated, 1
+  injectData: true
+- prefab: LocationProxy
+  type: poke, enigma•mork•inviteLocal * 1
+  filter: enigma•nativePair4417•3
+  bannedFilter: int, e26•pulp•migrated, 1
+  maxY: 1000
+  condition: >-
+    <vecy_<par_1>> > 4000 AND <abs_<sub_<vecx_<par_1>>_<mul_<i>_64>>> <= 32.25 AND <abs_<sub_<vecz_<par_1>>_<mul_<j>_64>>> <= 32.25
+  poke:
+  - self: true
+    pars: e26•pulp•migrateCubes, <i>, <j>

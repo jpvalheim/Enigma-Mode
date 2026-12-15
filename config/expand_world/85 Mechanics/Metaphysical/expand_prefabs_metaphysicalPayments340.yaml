@@ -1,0 +1,149 @@
+# Real Cointrader payments: fixed quote -> exact accepted pile IDs -> missing ZDO readback -> one bank grant.
+# Try the saved payment position first, then resolve its ZDO directly if the local check is empty. No world scan.
+# DelayedPoke records target IDs; Functions.GetPokeCounts resolves live targets through ZDOMan.
+# Missing or conflicting evidence retains the trader and bank unchanged. Legacy physical-core orders stay separate.
+- prefab: NpcTalk
+  types:
+  - poke, checkForCompletionCoinPileCountCoinTradersStarter
+  - poke, enigma•coinFollowup•recover
+  - poke, enigma•coinFollowup•resumeMissing
+  filter: isCoinTrader
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: <int_enigma•magic•schema> = 1 AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>=none>' !=
+    'v•none'
+  poke:
+  - self: true
+    pars: enigma•magic•settle340
+# A fully delivered, exact bank grant may still owe trader cleanup after restart.
+- prefab: NpcTalk
+  type: poke, enigma•magic•settle340
+  filter: isCoinTrader
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: ('v•<load_enigma•coinBalance•<string_enigma•coinDeal•id>=none>' = 'v•0' AND 'v•<globalkey_enigma•world•id=unbound>' != 'v•unbound' AND 'v•<globalkey_enigma•world•id=unbound>'
+    != 'v•' AND 'v•<string_enigma•coinDeal•id>' != 'v•' AND 'v•<string_enigma•coinDeal•payerCid>' != 'v•' AND 'v•<string_enigma•coinDeal•payerCid>' != 'v•0' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>'
+    != 'v•none' AND ('|' NOT IN '<string_enigma•magic•offer>' AND '|<string_enigma•magic•offer>|' IN <enigma•magic•exact•readyStock>) AND ('v•<string_coinTraderRewardDataName>'
+    = 'v•<enigma•magic•sku•<string_enigma•magic•offer>>' OR ('v•<string_coinTraderRewardDataName>' = 'v•enigma•magic•sku•<string_enigma•magic•offer>•v1' AND '|<string_enigma•magic•offer>~<int_enigma•magic•price>~<int_enigma•magic•pack>|'
+    IN <enigma•magic•exact•retainedV1Quotes3555>)) AND <int_enigma•magic•price> >= 4 AND <int_enigma•magic•price> <= 7 AND <int_enigma•magic•pack> > 0 AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>=none>'
+    = 'v•<string_enigma•coinDeal•payerCid>|<string_enigma•magic•offer>|<int_enigma•magic•pack>|<string_coinTraderRewardDataName>|<int_enigma•magic•price>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>'
+    AND 'v•<string_enigma•coinDeal•actor>' = 'v•<zdo>' AND <int_enigma•coinDeal•schema> = 1 AND <int_enigma•magic•schema> = 1) AND ( <int_playerTradedOnce> = 1 AND <int_enigma•coinDeal•paid>
+    = 1 AND <int_wantsCoinPiles> = 0 AND <addlong_0_<load_enigma•coinRewardReceipt•<string_enigma•coinDeal•id>>> = 1 AND <addlong_0_<load_enigma•coinContractDone•<string_enigma•coinDeal•id>>>
+    = 1 AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•purchaseNotified340•<string_enigma•coinDeal•id>=none>' = 'v•1' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•paid•<string_enigma•coinDeal•id>=none>'
+    = 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>=none>' AND 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•grant•<string_enigma•coinDeal•id>=none>'
+    = 'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>=none>' )
+  poke:
+  - self: true
+    pars: enigma•coin44•finish, <string_enigma•coinDeal•id>
+  - self: true
+    parameter: enigma•serpentTrade•recoverOffer
+    delay: 0.005
+- prefab: NpcTalk
+  type: poke, enigma•magic•settle340
+  fallback: true
+  filter: isCoinTrader
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: '''v•<load_enigma•coinBalance•<string_enigma•coinDeal•id>=none>'' = ''v•0'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<string_enigma•coinDeal•id>'' != ''v•'' AND ''v•<string_enigma•coinDeal•payerCid>'' != ''v•'' AND ''v•<string_enigma•coinDeal•payerCid>'' != ''v•0'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>'' != ''v•none'' AND (''|'' NOT IN ''<string_enigma•magic•offer>'' AND ''|<string_enigma•magic•offer>|'' IN <enigma•magic•exact•readyStock>) AND (''v•<string_coinTraderRewardDataName>'' = ''v•<enigma•magic•sku•<string_enigma•magic•offer>>'' OR (''v•<string_coinTraderRewardDataName>'' = ''v•enigma•magic•sku•<string_enigma•magic•offer>•v1'' AND ''|<string_enigma•magic•offer>~<int_enigma•magic•price>~<int_enigma•magic•pack>|'' IN <enigma•magic•exact•retainedV1Quotes3555>)) AND <int_enigma•magic•price> >= 4 AND <int_enigma•magic•price> <= 7 AND <int_enigma•magic•pack> > 0 AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>=none>'' = ''v•<string_enigma•coinDeal•payerCid>|<string_enigma•magic•offer>|<int_enigma•magic•pack>|<string_coinTraderRewardDataName>|<int_enigma•magic•price>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>'' AND ''v•<string_enigma•coinDeal•actor>'' = ''v•<zdo>'' AND <int_enigma•coinDeal•schema> = 1 AND <int_enigma•magic•schema> = 1'
+  poke:
+  - self: true
+    pars: enigma•magic•pileProbe340, 0
+  - self: true
+    pars: enigma•magic•pileProbe340, 1
+  - self: true
+    pars: enigma•magic•pileProbe340, 2
+  - self: true
+    pars: enigma•magic•pileProbe340, 3
+  - self: <gt_<int_enigma•magic•price>_4>
+    pars: enigma•magic•pileProbe340, 4
+  - self: <gt_<int_enigma•magic•price>_5>
+    pars: enigma•magic•pileProbe340, 5
+  - self: <gt_<int_enigma•magic•price>_6>
+    pars: enigma•magic•pileProbe340, 6
+  - self: true
+    pars: enigma•magic•paid340
+- prefab: NpcTalk
+  type: poke, enigma•magic•pileProbe340
+  filter: isCoinTrader
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<string_enigma•coinDeal•id>'' != ''v•'' AND ''v•<string_enigma•coinDeal•payerCid>'' != ''v•'' AND ''v•<string_enigma•coinDeal•payerCid>'' != ''v•0'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>'' != ''v•none'' AND (''|'' NOT IN ''<string_enigma•magic•offer>'' AND ''|<string_enigma•magic•offer>|'' IN <enigma•magic•exact•readyStock>) AND (''v•<string_coinTraderRewardDataName>'' = ''v•<enigma•magic•sku•<string_enigma•magic•offer>>'' OR (''v•<string_coinTraderRewardDataName>'' = ''v•enigma•magic•sku•<string_enigma•magic•offer>•v1'' AND ''|<string_enigma•magic•offer>~<int_enigma•magic•price>~<int_enigma•magic•pack>|'' IN <enigma•magic•exact•retainedV1Quotes3555>)) AND <int_enigma•magic•price> >= 4 AND <int_enigma•magic•price> <= 7 AND <int_enigma•magic•pack> > 0 AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>=none>'' = ''v•<string_enigma•coinDeal•payerCid>|<string_enigma•magic•offer>|<int_enigma•magic•pack>|<string_coinTraderRewardDataName>|<int_enigma•magic•price>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>'' AND ''v•<string_enigma•coinDeal•actor>'' = ''v•<zdo>'' AND <int_enigma•coinDeal•schema> = 1 AND <int_enigma•magic•schema> = 1 AND <par_1> >= 0 AND <par_1> < <int_enigma•magic•price> AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•<par_1>=none>'' != ''v•none'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•claim•<par_1>=none>'' != ''v•none'' AND ''v•<load_enigma•coinPay•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•<par_1>=none>•accepted=0>'' = ''v•1'' AND ''v•<load_enigma•coinPay•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•<par_1>=none>•acceptedClaimI30=none>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•claim•<par_1>=none>'''
+  exec: <clear_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•gone•<par_1>>
+  poke:
+  - prefab: treasure_pile
+    chance: <sub_<mul_2_<enigmaPublic282Bool•<ne_<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pose•<par_1>=none>_none>>>_1>
+    position: <load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pose•<par_1>=none>
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filters:
+    - int, enigma•transaction•state, 3
+    - string, enigma•transaction•route, coinPay
+    - string, enigma•coinPay•physicalActor, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•<par_1>=none>
+    - string, enigma•coinPayI30•claim, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•claim•<par_1>=none>
+    - string, enigma•coinPayI30•contract, <string_enigma•coinDeal•id>
+    - string, enigma•coinPayI30•world, <globalkey_enigma•world•id=unbound>
+    - long, enigma•coinPay•payerCid, <string_enigma•coinDeal•payerCid>
+    pars: enigma•magic•retirePaidPile, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•<par_1>=none>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•claim•<par_1>=none>,
+      <string_enigma•coinDeal•id>, <string_enigma•coinDeal•payerCid>
+  - target: <load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•<par_1>=none>
+    pars: enigma•magic•presenceProbe340
+    chance: <sub_<mul_2_<enigmaPublic282Bool•<eq_<pokecount_1=0>_0>>>_1>
+  - self: true
+    pars: enigma•magic•pileGone340, <par_1>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•<par_1>=none>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•claim•<par_1>=none>,
+      <add_<pokecount_1=0>_<pokecount_2=0>>
+  - self: <eq_<ne_<par_2>_verify>•<gt_<add_<pokecount_1=0>_<pokecount_2=0>>_0>_true•true>
+    delay: 0.35
+    pars: enigma•magic•pileProbe340, <par_1>, verify
+  - target: <load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•<par_1>=none>
+    pars: enigma•magic•retirePaidPile, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•<par_1>=none>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•claim•<par_1>=none>,
+      <string_enigma•coinDeal•id>, <string_enigma•coinDeal•payerCid>
+    chance: <sub_<mul_2_<enigmaPublic282Bool•<eq_<ne_<par_2>_verify>•<gt_<pokecount_2=0>_0>_true•true>>>_1>
+  - self: <eq_<par_2>_verify>
+    pars: enigma•magic•paid340
+- prefab: NpcTalk
+  type: poke, enigma•magic•pileGone340
+  filter: isCoinTrader
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<string_enigma•coinDeal•id>'' != ''v•'' AND ''v•<string_enigma•coinDeal•payerCid>'' != ''v•'' AND ''v•<string_enigma•coinDeal•payerCid>'' != ''v•0'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>'' != ''v•none'' AND (''|'' NOT IN ''<string_enigma•magic•offer>'' AND ''|<string_enigma•magic•offer>|'' IN <enigma•magic•exact•readyStock>) AND (''v•<string_coinTraderRewardDataName>'' = ''v•<enigma•magic•sku•<string_enigma•magic•offer>>'' OR (''v•<string_coinTraderRewardDataName>'' = ''v•enigma•magic•sku•<string_enigma•magic•offer>•v1'' AND ''|<string_enigma•magic•offer>~<int_enigma•magic•price>~<int_enigma•magic•pack>|'' IN <enigma•magic•exact•retainedV1Quotes3555>)) AND <int_enigma•magic•price> >= 4 AND <int_enigma•magic•price> <= 7 AND <int_enigma•magic•pack> > 0 AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>=none>'' = ''v•<string_enigma•coinDeal•payerCid>|<string_enigma•magic•offer>|<int_enigma•magic•pack>|<string_coinTraderRewardDataName>|<int_enigma•magic•price>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>'' AND ''v•<string_enigma•coinDeal•actor>'' = ''v•<zdo>'' AND <int_enigma•coinDeal•schema> = 1 AND <int_enigma•magic•schema> = 1 AND <par_1> >= 0 AND <par_1> < <int_enigma•magic•price> AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•<par_1>=none>'' != ''v•none'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•claim•<par_1>=none>'' != ''v•none'' AND ''v•<load_enigma•coinPay•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•<par_1>=none>•accepted=0>'' = ''v•1'' AND ''v•<load_enigma•coinPay•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•<par_1>=none>•acceptedClaimI30=none>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•claim•<par_1>=none>'' AND ''v•<par_2>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•<par_1>=none>'' AND ''v•<par_3>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•claim•<par_1>=none>'' AND <par_4> = 0'
+  exec: <save_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•gone•<par_1>_<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•<par_1>=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•claim•<par_1>=none>>
+- prefab: NpcTalk
+  type: poke, enigma•magic•paid340
+  filter: isCoinTrader
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: '<int_enigma•coinDeal•schema> = 1 AND <int_enigma•magic•schema> = 1 AND <int_playerTradedOnce> = 1 AND <int_enigma•coinDeal•paid> = 1 AND <int_wantsCoinPiles> = 0 AND <int_enigma•coinFollowup•rewardObserved> = 0 AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<string_enigma•coinDeal•id>'' != ''v•'' AND ''v•<string_enigma•coinDeal•payerCid>'' != ''v•'' AND ''v•<string_enigma•coinDeal•payerCid>'' != ''v•0'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>'' != ''v•none'' AND (''|'' NOT IN ''<string_enigma•magic•offer>'' AND ''|<string_enigma•magic•offer>|'' IN <enigma•magic•exact•readyStock>) AND (''v•<string_coinTraderRewardDataName>'' = ''v•<enigma•magic•sku•<string_enigma•magic•offer>>'' OR (''v•<string_coinTraderRewardDataName>'' = ''v•enigma•magic•sku•<string_enigma•magic•offer>•v1'' AND ''|<string_enigma•magic•offer>~<int_enigma•magic•price>~<int_enigma•magic•pack>|'' IN <enigma•magic•exact•retainedV1Quotes3555>)) AND <int_enigma•magic•price> >= 4 AND <int_enigma•magic•price> <= 7 AND <int_enigma•magic•pack> > 0 AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>=none>'' = ''v•<string_enigma•coinDeal•payerCid>|<string_enigma•magic•offer>|<int_enigma•magic•pack>|<string_coinTraderRewardDataName>|<int_enigma•magic•price>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>'' AND ''v•<string_enigma•coinDeal•actor>'' = ''v•<zdo>'' AND (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•gone•0=none>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•0=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•claim•0=none>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•0=none>'' != ''v•none'') AND (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•gone•1=none>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•1=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•claim•1=none>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•1=none>'' != ''v•none'') AND (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•gone•2=none>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•2=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•claim•2=none>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•2=none>'' != ''v•none'') AND (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•gone•3=none>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•3=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•claim•3=none>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•3=none>'' != ''v•none'') AND (<int_enigma•magic•price> <= 4 OR (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•gone•4=none>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•4=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•claim•4=none>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•4=none>'' != ''v•none'')) AND (<int_enigma•magic•price> <= 5 OR (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•gone•5=none>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•5=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•claim•5=none>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•5=none>'' != ''v•none'')) AND (<int_enigma•magic•price> <= 6 OR (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•gone•6=none>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•6=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•claim•6=none>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•6=none>'' != ''v•none'')) AND ''v•<load_enigma•coinBalance•<string_enigma•coinDeal•id>=none>'' = ''v•0'' AND (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•paid•<string_enigma•coinDeal•id>=none>'' = ''v•none'' OR ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•paid•<string_enigma•coinDeal•id>=none>'' = ''v•<string_enigma•coinDeal•payerCid>|<string_enigma•magic•offer>|<int_enigma•magic•pack>|<string_coinTraderRewardDataName>|<int_enigma•magic•price>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>'') AND (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•grant•<string_enigma•coinDeal•id>=none>'' = ''v•none'' OR ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•grant•<string_enigma•coinDeal•id>=none>'' = ''v•<string_enigma•coinDeal•payerCid>|<string_enigma•magic•offer>|<int_enigma•magic•pack>|<string_coinTraderRewardDataName>|<int_enigma•magic•price>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>'')'
+  exec: <save_enigma•magic•<globalkey_enigma•world•id=unbound>•paid•<string_enigma•coinDeal•id>_<string_enigma•coinDeal•payerCid>|<string_enigma•magic•offer>|<int_enigma•magic•pack>|<string_coinTraderRewardDataName>|<int_enigma•magic•price>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>>
+    <save_enigma•coinIssue•<string_enigma•coinDeal•id>_1>
+  poke:
+  - self: true
+    pars: enigma•magic•grant, <globalkey_enigma•world•id=unbound>, <string_enigma•coinDeal•payerCid>, <string_enigma•magic•offer>, <int_enigma•magic•pack>,
+      <string_enigma•coinDeal•id>, <load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>, <string_coinTraderRewardDataName>,
+      <int_enigma•magic•price>
+  - self: true
+    pars: enigma•magic•grantRead340
+- prefab: NpcTalk
+  type: poke, enigma•magic•grantRead340
+  filter: isCoinTrader
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: '<int_enigma•coinDeal•schema> = 1 AND <int_enigma•magic•schema> = 1 AND <int_playerTradedOnce> = 1 AND <int_enigma•coinDeal•paid> = 1 AND <int_wantsCoinPiles> = 0 AND <int_enigma•coinFollowup•rewardObserved> = 0 AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<string_enigma•coinDeal•id>'' != ''v•'' AND ''v•<string_enigma•coinDeal•payerCid>'' != ''v•'' AND ''v•<string_enigma•coinDeal•payerCid>'' != ''v•0'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>'' != ''v•none'' AND ''|'' NOT IN ''<string_enigma•magic•offer>'' AND ''|<string_enigma•magic•offer>|'' IN <enigma•magic•exact•readyStock> AND (''v•<string_coinTraderRewardDataName>'' = ''v•<enigma•magic•sku•<string_enigma•magic•offer>>'' OR (''v•<string_coinTraderRewardDataName>'' = ''v•enigma•magic•sku•<string_enigma•magic•offer>•v1'' AND ''|<string_enigma•magic•offer>~<int_enigma•magic•price>~<int_enigma•magic•pack>|'' IN <enigma•magic•exact•retainedV1Quotes3555>)) AND <int_enigma•magic•price> >= 4 AND <int_enigma•magic•price> <= 7 AND <int_enigma•magic•pack> > 0 AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>=none>'' = ''v•<string_enigma•coinDeal•payerCid>|<string_enigma•magic•offer>|<int_enigma•magic•pack>|<string_coinTraderRewardDataName>|<int_enigma•magic•price>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>'' AND ''v•<string_enigma•coinDeal•actor>'' = ''v•<zdo>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•gone•0=none>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•0=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•claim•0=none>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•0=none>'' != ''v•none'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•gone•1=none>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•1=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•claim•1=none>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•1=none>'' != ''v•none'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•gone•2=none>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•2=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•claim•2=none>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•2=none>'' != ''v•none'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•gone•3=none>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•3=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•claim•3=none>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•3=none>'' != ''v•none'' AND (<int_enigma•magic•price> <= 4 OR (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•gone•4=none>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•4=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•claim•4=none>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•4=none>'' != ''v•none'')) AND (<int_enigma•magic•price> <= 5 OR (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•gone•5=none>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•5=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•claim•5=none>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•5=none>'' != ''v•none'')) AND (<int_enigma•magic•price> <= 6 OR (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•gone•6=none>'' = ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•6=none>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•claim•6=none>'' AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•pile•6=none>'' != ''v•none'')) AND ''v•<load_enigma•coinBalance•<string_enigma•coinDeal•id>=none>'' = ''v•0'' AND (''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•paid•<string_enigma•coinDeal•id>=none>'' = ''v•none'' OR ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•paid•<string_enigma•coinDeal•id>=none>'' = ''v•<string_enigma•coinDeal•payerCid>|<string_enigma•magic•offer>|<int_enigma•magic•pack>|<string_coinTraderRewardDataName>|<int_enigma•magic•price>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>'') AND ''v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•grant•<string_enigma•coinDeal•id>=none>'' = ''v•<string_enigma•coinDeal•payerCid>|<string_enigma•magic•offer>|<int_enigma•magic•pack>|<string_coinTraderRewardDataName>|<int_enigma•magic•price>|<load_enigma•magic•<globalkey_enigma•world•id=unbound>•quote340•<string_enigma•coinDeal•id>•body=none>'''
+  exec:
+  - function: <save_enigma•magic•<globalkey_enigma•world•id=unbound>•purchaseNotified340•<string_enigma•coinDeal•id>_1> <save_<string_enigma•coinDeal•payerCid><enigma•coinCooldown•writeField622•<ge_<load_<string_enigma•coinDeal•payerCid>cointraderBucket347=-1>_<enigma•coinCooldown•period622>>>_<enigma•coinCooldown•period622>> <save++_<string_enigma•coinDeal•payerCid>•cointrader•chests>
+    condition: "'v•<load_enigma•magic•<globalkey_enigma•world•id=unbound>•purchaseNotified340•<string_enigma•coinDeal•id>=none>' != 'v•1'"
+  - function: <save_enigma•coinRewardReceipt•<string_enigma•coinDeal•id>_1> <save_enigma•coinContractDone•<string_enigma•coinDeal•id>_1>
+  poke:
+  - self: true
+    pars: enigma•coin44•finish, <string_enigma•coinDeal•id>
+  - self: true
+    parameter: enigma•serpentTrade•recoverOffer
+    delay: 0.005
+- prefab: treasure_pile
+  type: poke, enigma•magic•retirePaidPile
+  condition: '''v•<globalkey_enigma•world•id=unbound>'' != ''v•unbound'' AND ''v•<globalkey_enigma•world•id=unbound>'' != ''v•'' AND ''v•<par_1>'' != ''v•'' AND ''v•<par_1>'' != ''v•none'' AND ''v•<par_2>'' != ''v•none'' AND <load_enigma•coinPay•<par_1>•accepted=0>
+    = 1 AND ''v•<load_enigma•coinPay•<par_1>•acceptedClaimI30=none>'' = ''v•<par_2>'''
+  filters:
+  - int, enigma•transaction•state, 3
+  - string, enigma•transaction•route, coinPay
+  - string, enigma•coinPay•physicalActor, <par_1>
+  - string, enigma•coinPayI30•claim, <par_2>
+  - string, enigma•coinPayI30•contract, <par_3>
+  - string, enigma•coinPayI30•world, <globalkey_enigma•world•id=unbound>
+  - long, enigma•coinPay•payerCid, <par_4>
+  remove: true
+  removeDelay: 0
+  drops: false
+  triggerRules: false

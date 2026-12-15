@@ -1,0 +1,205 @@
+
+# Expand World Prefabs is developed by Jere Kuusela
+# Enigma Dvergr territorial clan authority.
+
+# Each listed LocationProxy alias belongs to a defined Enigma location. The
+# proxy owns the zone result; Dvergr only discover the nearest local authority.
+- prefab: LocationProxy
+  type: create
+  data: enigma•dvergrClan•proxyRoot
+  injectData: true
+  filters:
+  - hash, locationreference, <enigmaDvergrClanSites>
+  - hash, location, <enigmaDvergrClanSites>
+  filterLimit: 1
+  bannedFilters:
+  - int, enigma•dvergrClan•proxySchema, 2, 2
+
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+  bannedFilter: int, enigma•summer•ally, 1
+  type: create
+  poke:
+  - self: true
+    pars: enigma•birthReceipt24•register, 3, 0, enigma•dvergr•assignOrdinarySaleCapability
+  condition: >-
+    <int_bossRaidRoster183=0> != 1 AND (<globalkey_enigma•pioneer•enabled> != 1 OR '<biome>' != 'DeepNorth')
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+  condition: <int_bossRaidRoster183=0> != 1
+  type: state, action *
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•dvergr•ordinarySaleBuyer, 1
+  - int, enigma•pioneer, 1
+  poke:
+  - self: true
+    pars: enigma•dvergr•assignOrdinarySaleCapability
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands
+  condition: <int_bossRaidRoster183=0> != 1
+  type: poke, enigma•dvergr•assignOrdinarySaleCapability
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•dvergr•ordinarySaleBuyer, 1
+  - int, enigma•pioneer, 1
+  data: int, enigma•dvergr•ordinarySaleBuyer, 1
+  injectData: true
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  type: create
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•dvergr•clanSchema, 2
+  data: enigma•dvergrClan•entrySnapshot
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•birthReceipt24•register, 2, 0, enigma•dvergrClan•begin
+  condition: >-
+    <int_bossRaidRoster183=0> != 1 AND (<globalkey_enigma•pioneer•enabled> != 1 OR '<biome>' != 'DeepNorth')
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  condition: <int_bossRaidRoster183=0> != 1
+  type: state, action *
+  bannedFilters:
+  - int, enigma•dvergrClan•territoryCommitted, 1
+  - int, enigma•summer•ally, 1
+  - int, enigma•dvergr•clanSchema, 2
+  poke:
+  - self: true
+    delay: 0.1
+    pars: enigma•dvergrClan•begin
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  condition: <int_bossRaidRoster183=0> != 1
+  type: poke, enigma•dvergrClan•begin
+  bannedFilters:
+  - int, enigma•dvergrClan•territoryCommitted, 1
+  - int, enigma•summer•ally, 1
+  - int, enigma•dvergr•clanSchema, 2
+  - int, enigma•dvergrClan•snapshotSchema, 1
+  data: enigma•dvergrClan•entrySnapshot
+  injectData: true
+  poke:
+  - self: true
+    delay: 0.1
+    pars: enigma•dvergrClan•begin
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  condition: <int_bossRaidRoster183=0> != 1
+  type: poke, enigma•dvergrClan•begin
+  filter: int, enigma•dvergrClan•snapshotSchema, 1
+  bannedFilters:
+  - int, enigma•dvergrClan•territoryCommitted, 1
+  - int, enigma•summer•ally, 1
+  - int, enigma•dvergr•clanSchema, 2
+  poke:
+  - prefab: LocationProxy
+    random: false
+    limit: 1
+    maxDistance: 140
+    filters:
+    - hash, locationreference, <enigmaDvergrClanSites>
+    - hash, location, <enigmaDvergrClanSites>
+    parameter: enigma•dvergrClan•request <zdo>
+    filterLimit: 1
+  - self: <ne_<int_enigma•dvergrClan•territoryCommitted>_1>
+    delay: 1
+    pars: enigma•dvergrClan•zoneFallback
+  maxY: 4000
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  condition: <int_bossRaidRoster183=0> != 1
+  type: poke, enigma•dvergrClan•begin
+  filter: int, enigma•dvergrClan•snapshotSchema, 1
+  bannedFilters:
+  - int, enigma•dvergrClan•territoryCommitted, 1
+  - int, enigma•summer•ally, 1
+  - int, enigma•dvergr•clanSchema, 2
+  poke:
+  - prefab: LocationProxy
+    random: false
+    limit: 1
+    maxDistance: 140
+    filters:
+    - hash, locationreference, <enigma•dvergrClan•interiorEntrances4803>
+    - hash, location, <enigma•dvergrClan•interiorEntrances4803>
+    parameter: enigma•dvergrClan•request <zdo>
+    filterLimit: 1
+  - self: <ne_<int_enigma•dvergrClan•territoryCommitted>_1>
+    delay: 1
+    pars: enigma•dvergrClan•zoneFallback
+  minY: 4000
+
+- prefab: LocationProxy
+  type: poke, enigma•dvergrClan•request
+  data: enigma•dvergrClan•proxyRoot
+  injectData: true
+  poke:
+  - self: true
+    delay: 0.1
+    parameter: enigma•dvergrClan•request <par1>
+  filters:
+  - hash, locationreference, <enigmaDvergrClanSites>
+  - hash, location, <enigmaDvergrClanSites>
+  filterLimit: 1
+  bannedFilters:
+  - int, enigma•dvergrClan•proxySchema, 2, 2
+
+- prefab: LocationProxy
+  type: poke, enigma•dvergrClan•request
+  filters:
+  - int, enigma•dvergrClan•proxySchema, 2
+  - int, enigma•dvergrClan•snapshotSchema, 1
+  poke:
+  - target: <par1>
+    parameter: enigma•dvergrClan•result <enigmaDvergrClan<int_enigma•dvergrClan•index>> <int_enigma•dvergrClan•index> <int_enigma•dvergrClan•zoneX> <int_enigma•dvergrClan•zoneZ> location
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  condition: <int_bossRaidRoster183=0> != 1 AND <int_enigma•dvergrClan•index> >= 0 AND <int_enigma•dvergrClan•index> <= 23
+  type: poke, enigma•dvergrClan•zoneFallback
+  filter: int, enigma•dvergrClan•snapshotSchema, 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•dvergrClan•territoryCommitted, 1
+  - int, enigma•dvergr•clanSchema, 2
+  data: enigma•dvergrClan•territoryCommitZone
+  injectData: true
+  poke:
+  - self: true
+    delay: 0.1
+    pars: enigma•dvergr•classifyIdentity
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  condition: <int_bossRaidRoster183=0> != 1 AND NOT (<int_enigma•dvergrClan•index> >= 0 AND <int_enigma•dvergrClan•index> <= 23)
+  type: poke, enigma•dvergrClan•zoneFallback
+  filter: int, enigma•dvergrClan•snapshotSchema, 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•dvergrClan•territoryCommitted, 1
+  poke:
+  - self: true
+    parameter: enigma•dvergrClan•result <enigmaDvergrClan<int_enigma•dvergrClan•index>> <int_enigma•dvergrClan•index> <int_enigma•dvergrClan•zoneX> <int_enigma•dvergrClan•zoneZ> zone
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  condition: <int_bossRaidRoster183=0> != 1
+  type: poke, enigma•dvergrClan•result
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•dvergr•clanSchema, 2
+  - int, enigma•dvergrClan•territoryCommitted, 1
+  data: enigma•dvergrClan•territoryCommit
+  injectData: true
+  poke:
+  - self: true
+    delay: 0.1
+    pars: enigma•dvergr•classifyIdentity
+
+# Resume an interrupted classifier without choosing a new territory or first name.
+# Territory may already be committed even when a prior fallback never executed.
+# NPC activity resumes incomplete identities; completed identities opt out.
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerTest
+  condition: <int_bossRaidRoster183=0> != 1
+  types:
+  - poke, enigma•dvergrClan•begin
+  - state, action *
+  filter: int, enigma•dvergrClan•territoryCommitted, 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•dvergr•clanSchema, 2
+  poke:
+  - self: true
+    pars: enigma•dvergr•classifyIdentity
+- valueGroup: enigma•dvergrClan•interiorEntrances4803
+  values:
+  - Mistlands_DvergrTownEntrance1,Mistlands_DvergrTownEntrance2,Mistlands_DvergrBossEntrance1

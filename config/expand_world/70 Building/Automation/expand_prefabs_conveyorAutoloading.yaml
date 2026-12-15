@@ -1,0 +1,57 @@
+- valueGroup: enigma•conveyor•missiles
+  values:
+  - TurretBolt
+  - TurretBoltWood
+  - TurretBoltFlametal
+  - TurretBoltBloodgold
+
+# Legacy receipt receivers remain available; fresh-world observation does not poll them.
+- prefab: enigma•conveyor•missiles
+  type: poke, enigma•conveyor21•ammoRecover
+  condition: >-
+    <int_enigma•conveyor21•ammoPending> = 1 AND <int_enigma•conveyor21•ammoUncertain> = 0
+    AND <long_enigma•conveyor21•ammoRecoverAfter> <= <realtime> AND <int_stack> > 0
+    AND <long_enigma•conveyor21•ammoReceipt> > 0 AND '<string_enigma•conveyor21•ammoSourceId>' != ''
+    AND '<string_enigma•conveyor21•ammoTarget>' != ''
+  objects:
+  - prefab: piece_turret
+    filter: enigma•conveyor21•ammoRecoveredReceipt
+    maxDistance: 10
+  objectsLimit: 1;1
+  remove: true
+  triggerRules: false
+  swap:
+  - prefab: <prefab>
+    data: enigma•conveyor21•ammoRelease
+    triggerRules: false
+- prefab: enigma•conveyor•missiles
+  type: poke, enigma•conveyor21•ammoRecover
+  condition: >-
+    <int_enigma•conveyor21•ammoPending> = 1 AND <int_enigma•conveyor21•ammoUncertain> = 0
+    AND <long_enigma•conveyor21•ammoRecoverAfter> <= <realtime> AND <int_stack=-1> = 0
+    AND <long_enigma•conveyor21•ammoReceipt> > 0 AND '<string_enigma•conveyor21•ammoSourceId>' != ''
+    AND '<string_enigma•conveyor21•ammoTarget>' != ''
+  objects:
+  - prefab: piece_turret
+    filter: enigma•conveyor21•ammoRecoveredReceipt
+    maxDistance: 10
+  objectsLimit: 1;1
+  remove: true
+  triggerRules: false
+- prefab: enigma•conveyor•missiles
+  types:
+  - poke, enigma•conveyor21•ammoRecover
+  - poke, enigma•conveyor21•ammoContinue
+  condition: >-
+    <int_enigma•conveyor21•ammoWaiting> = 1 AND <int_enigma•conveyor21•ammoPending> = 0
+    AND <int_enigma•conveyor21•ammoUncertain> = 0 AND <int_stack> > 0
+    AND <long_enigma•conveyor21•ammoReceipt> > 0
+    AND ('<par0>' = 'enigma•conveyor21•ammoRecover' OR <par1=-1> = <long_enigma•conveyor21•ammoReceipt>)
+  data: enigma•conveyor21•ammoRelease
+  injectData: true
+- prefab: enigma•conveyor•missiles
+  type: poke, enigma•conveyor21•ammoRecover
+  condition: <int_enigma•conveyor21•ammoPending> = 1 AND <int_enigma•conveyor21•ammoUncertain> = 0 AND <long_enigma•conveyor21•ammoRecoverAfter> <= <realtime>
+  fallback: true
+  data: enigma•conveyor21•ammoHold
+  injectData: true

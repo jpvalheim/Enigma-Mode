@@ -1,0 +1,142 @@
+# One admitted terminal-head fixture, with run-scoped retirement after thirty minutes.
+- prefab: Player
+  type: say, enigma private serpent fixture
+  filter: hasPointyHat
+  condition: '''<config_Enigma_mode>'' = ''Development'' AND ''<lower_<par>>'' = ''enigma private serpent fixture'' AND ''<cid>'' != '''' AND
+    ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND (''char•<pchar>''
+    = ''char•<zdo>'' OR (''pid•<pid>'' = ''pid•Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != ''''
+    AND <load_enigma•privateTest•enabled•<globalkey_enigma•world•id=unbound>=0> != 1 AND <load_xHead•active=0> != 1'
+  exec: <save_enigma•privateTest•run_Xhead•<globalkey_enigma•world•id=unbound>•<cid>•<ticks>> <save_enigma•privateTest•world_<globalkey_enigma•world•id=unbound>>
+    <save_enigma•privateTest•status_running> <save_enigma•privateTest•requester_<zdo>>
+    <save_enigma•privateTest•cid_<cid>> <save_xHead•leaseRun_<load_enigma•privateTest•run>> <save_xHead•leaseWorld_<globalkey_enigma•world•id=unbound>> <save_xHead•leaseUntil_<addlong_<realtime>_1800>> <save_xHead•active_1>
+  poke:
+  - self: true
+    pars: xHead•birth, <load_xHead•leaseRun>, <load_xHead•leaseWorld>
+    delay: 0.01
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, The private Serpent head is forming 600m behind your position.
+- prefab: Player
+  type: say, enigma private serpent fixture
+  filter: hasPointyHat
+  condition: '''<config_Enigma_mode>'' = ''Development'' AND ''<lower_<par>>'' = ''enigma private serpent fixture'' AND ''<cid>'' != '''' AND
+    ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND (''char•<pchar>''
+    = ''char•<zdo>'' OR (''pid•<pid>'' = ''pid•Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != ''''
+    AND (<load_enigma•privateTest•enabled•<globalkey_enigma•world•id=unbound>=0> = 1 OR <load_xHead•active=0> = 1)'
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, A private Serpent fixture is already active.
+- name: xHead•controller
+  persistent: true
+  ints:
+  - location, 0
+  - xHead•controller, 1
+  - enigma•privateTest•active, 1
+  - enigma•privateTest•phase, 1
+  - enigma•seq53•authority, 1
+  - enigma•privateTest•terminalFixture, 1
+  strings:
+  - enigma•privateTest•run, <load_enigma•privateTest•run=disarmed>
+  - enigma•privateTest•boot, <load_enigma•privateTest•run=disarmed>
+  - enigma•privateTest•world, <globalkey_enigma•world•id=unbound>
+  floats:
+  - enigma•pathDesign•heading, <a>
+  longs:
+  - xHead•expires, <load_xHead•leaseUntil=0>
+- prefab: Player
+  type: poke, xHead•birth
+  condition: >-
+    '<config_Enigma_mode>' = 'Development' AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_enigma•privateTest•enabled•<globalkey_enigma•world•id=unbound>=0> != 1 AND <load_xHead•active=0> = 1 AND '<load_xHead•leaseRun>' != '' AND '<load_xHead•leaseRun>' != 'disarmed' AND 'run•<load_xHead•leaseRun>' = 'run•<load_enigma•privateTest•run>' AND 'world•<load_xHead•leaseWorld>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<load_xHead•leaseWorld>' = 'world•<load_enigma•privateTest•world>' AND <load_xHead•leaseUntil=0> > 0 AND <realtime> < <load_xHead•leaseUntil=0> AND 'run•<par1>' = 'run•<load_xHead•leaseRun>' AND 'world•<par2>' = 'world•<load_xHead•leaseWorld>' AND 'actor•<zdo>' = 'actor•<load_enigma•privateTest•requester>' AND <owner> != 0 AND <int_dead> = 0 AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<cid>' = 'cid•<load_enigma•privateTest•cid>' AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND 'run•<load_xHead•birthRun>' != 'run•<load_xHead•leaseRun>'
+  exec: <save_xHead•birthRun_<par1>>
+  spawn:
+  - prefab: LocationProxy
+    data: xHead•controller
+    triggerRules: false
+    owner: server
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 0.1
+    maxHeight: 0.1
+    filters:
+    - int, xHead•controller, 1
+    - string, enigma•privateTest•run, <load_enigma•privateTest•run=disarmed>
+    limit: 1
+    parameter: xHead•launch
+    delay: 0.01
+- prefab: LocationProxy
+  type: poke, xHead•launch
+  filter: int, xHead•controller, 1
+  condition: <int_xHead•launched> != 1 AND '<config_Enigma_mode>' = 'Development' AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_enigma•privateTest•enabled•<globalkey_enigma•world•id=unbound>=0> != 1 AND <load_xHead•active=0> = 1 AND '<string_enigma•privateTest•run>' != '' AND '<string_enigma•privateTest•run>' != 'disarmed' AND 'run•<string_enigma•privateTest•run>' = 'run•<load_enigma•privateTest•run>' AND 'world•<string_enigma•privateTest•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<string_enigma•privateTest•world>' = 'world•<load_enigma•privateTest•world>' AND ('<load_xHead•leaseRun>' = '' OR ('run•<string_enigma•privateTest•run>' = 'run•<load_xHead•leaseRun>' AND 'world•<string_enigma•privateTest•world>' = 'world•<load_xHead•leaseWorld>' AND <load_xHead•leaseUntil=0> > 0 AND <long_xHead•expires> = <load_xHead•leaseUntil=0>)) AND <long_xHead•expires> > 0 AND <realtime> < <long_xHead•expires>
+  exec: <save_enigma•privateTest•activeRun_<string_enigma•privateTest•run>>
+  data: int, xHead•launched, 1
+  injectData: true
+  triggerRules: false
+  spawn:
+  - prefab: Skull1
+    data: pt•terminalFixture
+    triggerRules: true
+    owner: server
+  poke:
+  - self: true
+    parameter: xHead•expire
+    delay: 1800
+- prefab: LocationProxy
+  type: poke, pt21•headComplete
+  filters:
+  - int, enigma•serpent21•headRoot, 1
+  - int, enigma•privateTest•terminalFixture, 1
+  condition: <load_pt21•headPhase•<string_enigma•serpent21•scene>=-1> = 54
+  exec: <save_pt21•headPhase•<string_enigma•serpent21•scene>_55>
+  remove: true
+  triggerRules: false
+- type: realtime, minute
+  condition: <load_xHead•active=0> = 1
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 45000
+    maxHeight: 30000
+    filter: int, xHead•controller, 1
+    parameter: xHead•expire
+- type: realtime, minute
+  condition: >-
+    '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_enigma•privateTest•enabled•<globalkey_enigma•world•id=unbound>=0> != 1 AND <load_xHead•active=0> = 1 AND '<load_xHead•leaseRun>' != '' AND '<load_xHead•leaseRun>' != 'disarmed' AND 'run•<load_xHead•leaseRun>' = 'run•<load_enigma•privateTest•run>' AND 'world•<load_xHead•leaseWorld>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<load_xHead•leaseWorld>' = 'world•<load_enigma•privateTest•world>' AND <load_xHead•leaseUntil=0> > 0 AND <realtime> >= <addlong_<load_xHead•leaseUntil=0>_5>
+  exec:
+  - condition: >-
+      '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_enigma•privateTest•enabled•<globalkey_enigma•world•id=unbound>=0> != 1 AND <load_xHead•active=0> = 1 AND '<load_xHead•leaseRun>' != '' AND '<load_xHead•leaseRun>' != 'disarmed' AND 'run•<load_xHead•leaseRun>' = 'run•<load_enigma•privateTest•run>' AND 'world•<load_xHead•leaseWorld>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<load_xHead•leaseWorld>' = 'world•<load_enigma•privateTest•world>' AND <load_xHead•leaseUntil=0> > 0 AND <realtime> >= <addlong_<load_xHead•leaseUntil=0>_5>
+    function: <save_enigma•privateTest•status_ready> <save_enigma•privateTest•activeRun_stopped•<load_xHead•leaseRun>> <save_xHead•active_0>
+- prefab: LocationProxy
+  type: poke, xHead•expire
+  filter: int, xHead•controller, 1
+  condition: <realtime> >= <long_xHead•expires>
+  exec:
+  - condition: >-
+      '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_enigma•privateTest•enabled•<globalkey_enigma•world•id=unbound>=0> != 1 AND <load_xHead•active=0> = 1 AND '<string_enigma•privateTest•run>' != '' AND '<string_enigma•privateTest•run>' != 'disarmed' AND 'run•<string_enigma•privateTest•run>' = 'run•<load_enigma•privateTest•run>' AND 'world•<string_enigma•privateTest•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<string_enigma•privateTest•world>' = 'world•<load_enigma•privateTest•world>' AND ('<load_xHead•leaseRun>' = '' OR ('run•<string_enigma•privateTest•run>' = 'run•<load_xHead•leaseRun>' AND 'world•<string_enigma•privateTest•world>' = 'world•<load_xHead•leaseWorld>' AND <load_xHead•leaseUntil=0> > 0 AND <long_xHead•expires> = <load_xHead•leaseUntil=0>)) AND <long_xHead•expires> > 0
+    function: <save_enigma•privateTest•status_ready> <save_enigma•privateTest•activeRun_stopped•<string_enigma•privateTest•run>> <save_xHead•active_0>
+  poke:
+  - prefab: '*'
+    maxDistance: 850
+    maxHeight: 850
+    filters:
+    - int, enigma•privateTest•active, 1
+    - string, enigma•privateTest•run, <string_enigma•privateTest•run>
+    parameter: xHead•remove <string_enigma•privateTest•run>
+    delay: 0.05
+  remove: true
+  removeDelay: 0.1
+  triggerRules: false
+- prefab: '*'
+  type: poke, xHead•remove
+  filters:
+  - int, enigma•privateTest•active, 1
+  - int, enigma•privateTest•terminalFixture, 1
+  condition: '''run•<par1>'' = ''run•<string_enigma•privateTest•run>'''
+  remove: true
+  triggerRules: false

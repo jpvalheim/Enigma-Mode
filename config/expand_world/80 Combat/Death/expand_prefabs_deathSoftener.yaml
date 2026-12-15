@@ -1,0 +1,237 @@
+- prefab: Player
+  type: create
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  bannedGlobalKeys: blockplayersjoining
+  poke:
+  - self: true
+    parameter: enigma•bedFood255•choose
+# Native death feeds a one-shot meal hint for the same world, character and peer.
+# The bed still decides eligibility; the last death only chooses the food pair.
+- prefab: Player
+  type: poke, enigma•death•recordNative
+  bannedGlobalKeys: blockplayersjoining
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND (<owner> != 0 AND '<pid>' != '' AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'))) AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+  exec: <save_enigma•bedFood255•<globalkey_enigma•world•id=unbound>•<cid>•actor_<zdo>> <save_enigma•bedFood255•<globalkey_enigma•world•id=unbound>•<cid>•owner_<owner>> <save_enigma•bedFood255•<globalkey_enigma•world•id=unbound>•<cid>•at_<realtime>> <save_enigma•bedFood255•<globalkey_enigma•world•id=unbound>•<cid>•biome_<biome>> <save_enigma•bedFood255•<globalkey_enigma•world•id=unbound>•<cid>•death_<zdo>|<long_ewp_enigma•death•life=<long_enigma•death•life>>>
+- prefab: Player
+  type: poke, enigma•bedFood255•choose
+  bannedGlobalKeys: blockplayersjoining
+  condition: >-
+    '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND NOT
+    ('actor•<load_enigma•bedFood255•<globalkey_enigma•world•id=unbound>•<cid>•servedActor>' = 'actor•<zdo>') AND <owner> != 0 AND '<pid>' != '' AND
+    ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<globalkey_enigma•world•id=unbound>' != '' AND
+    '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<load_enigma•bedFood255•<globalkey_enigma•world•id=unbound>•<cid>•death>' != '' AND
+    '<load_enigma•bedFood255•<globalkey_enigma•world•id=unbound>•<cid>•actor>' != '' AND
+    'actor•<load_enigma•bedFood255•<globalkey_enigma•world•id=unbound>•<cid>•actor>' != 'actor•<zdo>' AND
+    'peer•<load_enigma•bedFood255•<globalkey_enigma•world•id=unbound>•<cid>•owner>' = 'peer•<owner>' AND
+    'death•<load_enigma•bedFood255•<globalkey_enigma•world•id=unbound>•<cid>•death>' = 'death•<load_<cid>enigma•death•nativeBase>' AND
+    'death•<load_enigma•bedFood255•<globalkey_enigma•world•id=unbound>•<cid>•death>' = 'death•<load_<cid>enigma•death•latestId>' AND
+    <load_enigma•death•record•<cid>•<load_enigma•bedFood255•<globalkey_enigma•world•id=unbound>•<cid>•death>•counted> = 1 AND
+    'actor•<load_enigma•death•record•<cid>•<load_enigma•bedFood255•<globalkey_enigma•world•id=unbound>•<cid>•death>•actor>' =
+    'actor•<load_enigma•bedFood255•<globalkey_enigma•world•id=unbound>•<cid>•actor>' AND
+    <addlong_0_<load_enigma•bedFood255•<globalkey_enigma•world•id=unbound>•<cid>•at>> > 0 AND
+    <sublong_<realtime>_<load_enigma•bedFood255•<globalkey_enigma•world•id=unbound>•<cid>•at>> >= 0 AND
+    <sublong_<realtime>_<load_enigma•bedFood255•<globalkey_enigma•world•id=unbound>•<cid>•at>> <= 180
+  weight: 1
+  exec: <save_enigma•bedFood255•<globalkey_enigma•world•id=unbound>•<cid>•servedActor_<zdo>> <clear_enigma•bedFood255•<globalkey_enigma•world•id=unbound>•<cid>•death>
+  poke:
+  - self: true
+    pars: enigma•bedFood255•menu, <load_enigma•bedFood255•<globalkey_enigma•world•id=unbound>•<cid>•biome>
+- prefab: Player
+  type: poke, enigma•bedFood255•choose
+  bannedGlobalKeys: blockplayersjoining
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND NOT ('actor•<load_enigma•bedFood255•<globalkey_enigma•world•id=unbound>•<cid>•servedActor>' = 'actor•<zdo>')"
+  fallback: true
+  exec:
+  - function: <clear_enigma•bedFood255•<globalkey_enigma•world•id=unbound>•<cid>•death>
+    condition: "(<owner> != 0 AND '<pid>' != '' AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'))) AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<load_enigma•bedFood255•<globalkey_enigma•world•id=unbound>•<cid>•death>' != '' AND 'actor•<load_enigma•bedFood255•<globalkey_enigma•world•id=unbound>•<cid>•actor>' != 'actor•<zdo>'"
+  poke:
+  - self: true
+    parameter: enigma•bedFood255
+- prefab: Player
+  type: poke, enigma•bedFood255•menu
+  bannedGlobalKeys: blockplayersjoining
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND ('biome•<par1>' = 'biome•Meadows')"
+  weight: 1
+  poke:
+  - self: true
+    pars: enigma•bedFood255, Honey, BoarJerky
+- prefab: Player
+  type: poke, enigma•bedFood255•menu
+  bannedGlobalKeys: blockplayersjoining
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND ('biome•<par1>' = 'biome•BlackForest')"
+  weight: 1
+  poke:
+  - self: true
+    pars: enigma•bedFood255, WolfJerky, QueensJam
+- prefab: Player
+  type: poke, enigma•bedFood255•menu
+  bannedGlobalKeys: blockplayersjoining
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND ('biome•<par1>' = 'biome•Swamp')"
+  weight: 1
+  poke:
+  - self: true
+    pars: enigma•bedFood255, TurnipStew, Sausages
+- prefab: Player
+  type: poke, enigma•bedFood255•menu
+  bannedGlobalKeys: blockplayersjoining
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND ('biome•<par1>' = 'biome•Mountain')"
+  weight: 1
+  poke:
+  - self: true
+    pars: enigma•bedFood255, OnionSoup, Sausages
+- prefab: Player
+  type: poke, enigma•bedFood255•menu
+  bannedGlobalKeys: blockplayersjoining
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND ('biome•<par1>' = 'biome•Plains')"
+  weight: 1
+  poke:
+  - self: true
+    pars: enigma•bedFood255, Bread, Sausages
+- prefab: Player
+  type: poke, enigma•bedFood255•menu
+  bannedGlobalKeys: blockplayersjoining
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND (''biome•<par1>'' = ''biome•Ocean'')'
+  weight: 1
+  poke:
+  - self: true
+    pars: enigma•bedFood255, FishCooked, Honey
+- prefab: Player
+  type: poke, enigma•bedFood255•menu
+  bannedGlobalKeys: blockplayersjoining
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND (''biome•<par1>'' = ''biome•Mistlands'' OR ''biome•<par1>''
+    = ''biome•AshLands'' OR ''biome•<par1>'' = ''biome•DeepNorth'')'
+  weight: 1
+  poke:
+  - self: true
+    pars: enigma•bedFood255, FishAndBread, LoxPie
+
+- prefab: Player
+  type: poke, enigma•bedFood255•menu
+  bannedGlobalKeys: blockplayersjoining
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'"
+  fallback: true
+  poke:
+  - self: true
+    parameter: enigma•bedFood255
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•bedFood255
+  bannedGlobalKeys: blockplayersjoining
+  objects:
+  - bed, 3
+  spawns:
+  - vfx_cooking_station_transform
+  - <par1=Honey>
+  - <par2=BoarJerky>
+  weight: 1
+  biomes: Meadows
+  exec: <save_mostrecentplayer▬_<pname>> <save_<cid>▬spawnedat_goto <round_<x>> <round_<z>>> <save_<cid>▬Beard▬_<hash_BeardItem>> <save_<cid>▬Cape▬_<hash_ShoulderItem>>
+    <save_<cid>▬Chest▬_<hash_ChestItem>> <save_<cid>▬Helmet▬_<hash_HelmetItem>> <save_<cid>▬Left▬_<hash_LeftItem>> <save_<cid>▬Legs▬_<hash_LegItem>> <save_<cid>▬Right▬_<hash_RightItem>>
+    <save_<cid>▬Utility▬_<hash_UtilityItem>>
+  poke:
+  - self: true
+    parameter: announceBuilderRank
+    delay: 2
+- prefab: Player
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND ('food•<par1>' = 'food•FishCooked' AND 'food•<par2>' = 'food•Honey')
+  type: poke, enigma•bedFood255
+  bannedGlobalKeys: blockplayersjoining
+  objects:
+  - bed, 3
+  spawns:
+  - vfx_cooking_station_transform
+  - FishCooked
+  - Honey
+  weight: 1
+  biomes: Ocean
+  exec: <save_mostrecentplayer▬_<pname>> <save_<cid>▬spawnedat_goto <round_<x>> <round_<z>>> <save_<cid>▬Beard▬_<hash_BeardItem>> <save_<cid>▬Cape▬_<hash_ShoulderItem>>
+    <save_<cid>▬Chest▬_<hash_ChestItem>> <save_<cid>▬Helmet▬_<hash_HelmetItem>> <save_<cid>▬Left▬_<hash_LeftItem>> <save_<cid>▬Legs▬_<hash_LegItem>> <save_<cid>▬Right▬_<hash_RightItem>>
+    <save_<cid>▬Utility▬_<hash_UtilityItem>>
+  poke:
+  - self: true
+    parameter: announceBuilderRank
+    delay: 2
+
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•bedFood255
+  bannedGlobalKeys: blockplayersjoining
+  objects:
+  - bed, 3
+  spawns:
+  - vfx_cooking_station_transform
+  - <par1=WolfJerky>
+  - <par2=QueensJam>
+  weight: 1
+  biomes: BlackForest
+  exec: <save_mostrecentplayer▬_<pname>> <save_<cid>▬spawnedat_goto <round_<x>> <round_<z>>> <save_<cid>▬Beard▬_<hash_BeardItem>> <save_<cid>▬Cape▬_<hash_ShoulderItem>> <save_<cid>▬Chest▬_<hash_ChestItem>> <save_<cid>▬Helmet▬_<hash_HelmetItem>> <save_<cid>▬Left▬_<hash_LeftItem>> <save_<cid>▬Legs▬_<hash_LegItem>> <save_<cid>▬Right▬_<hash_RightItem>> <save_<cid>▬Utility▬_<hash_UtilityItem>>
+  poke:
+  - self: true
+    parameter: announceBuilderRank
+    delay: 2
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•bedFood255
+  bannedGlobalKeys: blockplayersjoining
+  objects:
+  - bed, 3
+  spawns:
+  - vfx_cooking_station_transform
+  - <par1=TurnipStew>
+  - <par2=Sausages>
+  weight: 1
+  biomes: Swamp
+  exec: <save_mostrecentplayer▬_<pname>> <save_<cid>▬spawnedat_goto <round_<x>> <round_<z>>> <save_<cid>▬Beard▬_<hash_BeardItem>> <save_<cid>▬Cape▬_<hash_ShoulderItem>> <save_<cid>▬Chest▬_<hash_ChestItem>> <save_<cid>▬Helmet▬_<hash_HelmetItem>> <save_<cid>▬Left▬_<hash_LeftItem>> <save_<cid>▬Legs▬_<hash_LegItem>> <save_<cid>▬Right▬_<hash_RightItem>> <save_<cid>▬Utility▬_<hash_UtilityItem>>
+  poke:
+  - self: true
+    parameter: announceBuilderRank
+    delay: 2
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•bedFood255
+  bannedGlobalKeys: blockplayersjoining
+  objects:
+  - bed, 3
+  spawns:
+  - vfx_cooking_station_transform
+  - <par1=OnionSoup>
+  - <par2=Sausages>
+  weight: 1
+  biomes: Mountain
+  exec: <save_mostrecentplayer▬_<pname>> <save_<cid>▬spawnedat_goto <round_<x>> <round_<z>>> <save_<cid>▬Beard▬_<hash_BeardItem>> <save_<cid>▬Cape▬_<hash_ShoulderItem>> <save_<cid>▬Chest▬_<hash_ChestItem>> <save_<cid>▬Helmet▬_<hash_HelmetItem>> <save_<cid>▬Left▬_<hash_LeftItem>> <save_<cid>▬Legs▬_<hash_LegItem>> <save_<cid>▬Right▬_<hash_RightItem>> <save_<cid>▬Utility▬_<hash_UtilityItem>>
+  poke:
+  - self: true
+    parameter: announceBuilderRank
+    delay: 2
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•bedFood255
+  bannedGlobalKeys: blockplayersjoining
+  objects:
+  - piece_bed02, 3
+  spawns:
+  - vfx_cooking_station_transform
+  - <par1=Bread>
+  - <par2=Sausages>
+  weight: 1
+  exec: <save_mostrecentplayer▬_<pname>> <save_<cid>▬spawnedat_goto <round_<x>> <round_<z>>> <save_<cid>▬Beard▬_<hash_BeardItem>> <save_<cid>▬Cape▬_<hash_ShoulderItem>> <save_<cid>▬Chest▬_<hash_ChestItem>> <save_<cid>▬Helmet▬_<hash_HelmetItem>> <save_<cid>▬Left▬_<hash_LeftItem>> <save_<cid>▬Legs▬_<hash_LegItem>> <save_<cid>▬Right▬_<hash_RightItem>> <save_<cid>▬Utility▬_<hash_UtilityItem>>
+  poke:
+  - self: true
+    parameter: announceBuilderRank
+    delay: 2
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•bedFood255
+  bannedGlobalKeys: blockplayersjoining
+  objects:
+  - ashwood_bed, 3
+  spawns:
+  - vfx_cooking_station_transform
+  - <par1=FishAndBread>
+  - <par2=LoxPie>
+  weight: 1
+  exec: <save_mostrecentplayer▬_<pname>> <save_<cid>▬spawnedat_goto <round_<x>> <round_<z>>> <save_<cid>▬Beard▬_<hash_BeardItem>> <save_<cid>▬Cape▬_<hash_ShoulderItem>> <save_<cid>▬Chest▬_<hash_ChestItem>> <save_<cid>▬Helmet▬_<hash_HelmetItem>> <save_<cid>▬Left▬_<hash_LeftItem>> <save_<cid>▬Legs▬_<hash_LegItem>> <save_<cid>▬Right▬_<hash_RightItem>> <save_<cid>▬Utility▬_<hash_UtilityItem>>
+  poke:
+  - self: true
+    parameter: announceBuilderRank
+    delay: 2

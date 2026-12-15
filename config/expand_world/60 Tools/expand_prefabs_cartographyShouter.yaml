@@ -1,0 +1,26 @@
+# Keep the announcement independent of ordinary Piece creation rules.
+# Let the native table and the existing placement checks settle before speaking.
+- prefab: piece_cartographytable
+  type: create
+  separate: true
+  condition: <long_creator=0> != 0 AND <int_tfAFK•fixture=0> = 0
+  poke:
+  - self: true
+    pars: enigma•cartography4159•accepted, <long_creator>, <zdo>
+    delay: 0.35
+- prefab: piece_cartographytable
+  type: poke, enigma•cartography4159•accepted
+  condition: <long_creator=0> != 0 AND 'cid•<long_creator>' = 'cid•<par1>' AND 'table•<zdo>' = 'table•<par2>' AND <int_tfAFK•fixture=0> = 0
+  poke:
+  - prefab: Player
+    maxDistance: 10
+    maxHeight: 10
+    limit: 1
+    random: false
+    filter: long, playerID, <par1>
+    pars: enigma•cartography4159•announce, <par1>
+- prefab: Player
+  type: poke, enigma•cartography4159•announce
+  condition: '<owner> != 0 AND <long_playerID> != 0 AND ''cid•<long_playerID>'' = ''cid•<par1>'' AND ''<pname>'' != '''''
+  commands:
+  - s            <enigmaText.CartographyShouter.BuiltACartographyTable>

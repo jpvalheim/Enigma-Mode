@@ -1,0 +1,1076 @@
+- prefab: FrozenKing
+  condition: <int_bf132•owned> != 1 AND <int_bossNemesis> != 1 AND <int_karlIntro> != 1 AND <int_sleeping=1> != 1 AND <int_bossRaidSourceScreened> != 1
+  type: create
+  globalKeys: enigma_karl_released
+  bannedFilter: int, bossRaidEntity, 1
+  data: bossRaidKarlSource
+  injectData: true
+  poke:
+  - prefab: Player
+    limit: 12
+    maxDistance: 12
+    maxHeight: 20
+    parameter: bossRaidTryKarl <zdo> <x> <z> <y>
+  - self: true
+    parameter: bossRaidFailClosed
+    delay: 8
+- prefab: Player
+  type: poke, bossRaidTryKarl
+  globalKeys: enigma_karl_released
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0"
+  bannedKeys: <cid>bossraidactive 1
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Skull1
+    position: 8485,-8485,82
+    maxDistance: 8
+    maxHeight: 20
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 0;2
+    filterLimit: 2
+  spawn:
+  - prefab: Skull1
+    data: bossRaidControllerKarl
+    triggerRules: true
+  poke:
+  - target: <par1>
+    parameter: bossRaidAcceptSource
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, Preparing Karl’s bossfight.
+- prefab: Player
+  type: poke, bossRaidTryKarl
+  globalKeys: enigma_karl_released
+  objectsLimit: 1
+  objects:
+  - prefab: Skull1
+    position: 8485,-8485,82
+    maxDistance: 8
+    maxHeight: 20
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 0;2
+    filterLimit: 2
+  weight: 1e+30
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.BossRaidKarl178.TheOuterArenaIsAlreadyClaimed>
+- prefab: Skull1
+  type: poke, bossRaidEnsureArena
+  filterLimit: 2
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidBossId, 8
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: LocationProxy
+    filter: int, bossRaidArenaProxy, 1
+    maxDistance: 8
+    maxHeight: 20
+  spawn:
+  - prefab: LocationProxy
+    data: bossRaidArenaProxyKarl
+    triggerRules: true
+- prefab: Skull1
+  type: poke, bossRaidReady
+  condition: (<int_br319EntryDispatched> != 1 AND <int_br318ArrivalStage> = 0) AND (<int_br366Managed> != 1 OR (<int_br317FloorReady> = 1 AND <int_br365CityReady> = 1))
+  filterLimit: 3
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 1
+  - int, bossRaidBossId, 8
+  objectsLimit: 1
+  objects:
+  - prefab: LocationProxy
+    filter: int, bossRaidArenaProxy, 1
+    maxDistance: 8
+    maxHeight: 20
+  data: int, br319EntryDispatched, 1
+  injectData: true
+  poke:
+  - prefab: Player
+    filter: long, playerID, <string_bossRaidOwnerCid>
+    position: <float_bossRaidOriginX>,<float_bossRaidOriginZ>,<float_bossRaidOriginY>
+    limit: 1
+    maxDistance: 36
+    maxHeight: 30
+    parameter: bossRaidRegisterKarl <zdo> karl <float_bossRaidOriginX> <float_bossRaidOriginZ> 8485 -8485 83 <string_bossRaidAttemptZdo>
+    delay: 0.01
+  - prefab: Player
+    bannedFilter: long, playerID, <string_bossRaidOwnerCid>
+    position: <float_bossRaidOriginX>,<float_bossRaidOriginZ>,<float_bossRaidOriginY>
+    limit: 3
+    maxDistance: 36
+    maxHeight: 30
+    parameter: bossRaidRegisterKarl <zdo> karl <float_bossRaidOriginX> <float_bossRaidOriginZ> 8485 -8485 83 <string_bossRaidAttemptZdo>
+    delay: 0.01
+  - self: true
+    parameter: br318ArrivalOpen
+    delay: 4
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<par8>'' != '''' AND ''<par8>'' != ''none'' AND ''parent•<connected>'' = ''parent•0:0'''
+  type: poke, bossRaidRegisterKarl
+  bannedKeys: <cid>bossraidactive 1
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 1;2
+    - string, bossRaidAttemptZdo, <par8>
+    position: <par5>,<par6>,<par7>
+    maxDistance: 8
+    maxHeight: 20
+  exec: <save_<cid>enigma•bossRaid•activeAttempt_<par8>> <save_<cid>bossraidactive_1> <save_<cid>br329EntranceX_<x>> <save_<cid>br329EntranceZ_<z>> <save_<cid>br329EntranceY_<y>>
+  spawn:
+  - prefab: Skull1
+    data: enigma219•connect•argument1•bossRaidParticipant
+    connect: <par1>
+    triggerRules: true
+  # Observe late arrivals too; the opening roster sampler only runs in state 1.
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, bossRaidParticipantState, 1
+    - string, bossRaidParticipantCid, <cid>
+    - string, bossRaidAttemptZdo, <par8>
+    position: <par5>,<par6>,<par7>
+    maxDistance: 8
+    maxHeight: 20
+    limit: 1
+    pars: br386QueueArrivalObservations, <par8>, <cid>
+  clientRpc:
+  - name: RPC_TeleportPlayer
+    1: vec, <par5>,<par6>,<par7>
+    2: quat, 1
+    3: bool, true
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.BossRaidKarl178.KarlWaitsBeyondTheWorld></color>"
+    3: int, 0
+    overwrite: true
+    repeat: 10
+    repeatInterval: 0.3
+# Commit the starting group and absolute deadline once; phase changes and re-entry keep both.
+- prefab: Skull1
+  type: poke, bossRaidKarlSnapshotSpawn
+  condition: <int_karlAspectSnapshotState> = 2 AND <int_br318ArrivalStage> = 2
+  filterLimit: 3
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 1
+  - int, bossRaidBossId, 8
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    maxDistance: 8
+    maxHeight: 20
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, bossRaidParticipantState, 1
+    - int, br318Arrived, 1
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    filterLimit: 4
+  data: br329ControllerActive1
+  injectData: true
+  spawn:
+  - prefab: FrozenKing
+    data: enigma219•connect•parent•bossRaidKarlPhaseOne1
+    pos: 0,0,3
+    delay: 0.01
+    connect: <zdo>
+    triggerRules: true
+  poke:
+  - self: true
+    pars: br359Capture, <string_bossRaidAttemptZdo>, 1
+  - target: <string_bossRaidSourceZdo>
+    parameter: bossRaidConsumeSource
+  - self: true
+    parameter: bossRaidRoll
+    delay: 20
+  - self: true
+    parameter: bossRaidTimeout <addlong_<long_br329TimeoutGeneration>_1> <string_bossRaidAttemptZdo>
+    delay: 15
+  - self: true
+    parameter: bossRaidAlliesStart183
+    delay: 0.05
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•arenaState, boss_fight_started, 2, <string_bossRaidAttemptZdo>, <realtime>
+    delay: 0.01
+- prefab: Skull1
+  type: poke, bossRaidKarlSnapshotSpawn
+  condition: <int_karlAspectSnapshotState> = 2 AND <int_br318ArrivalStage> = 2
+  filterLimit: 3
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 1
+  - int, bossRaidBossId, 8
+  objectsLimit: 2;2
+  objects:
+  - prefab: Skull1
+    maxDistance: 8
+    maxHeight: 20
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, bossRaidParticipantState, 1
+    - int, br318Arrived, 1
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    filterLimit: 4
+  data: br329ControllerActive2
+  injectData: true
+  spawn:
+  - prefab: FrozenKing
+    data: enigma219•connect•parent•bossRaidKarlPhaseOne2
+    pos: 0,0,3
+    delay: 0.01
+    connect: <zdo>
+    triggerRules: true
+  poke:
+  - self: true
+    pars: br359Capture, <string_bossRaidAttemptZdo>, 2
+  - target: <string_bossRaidSourceZdo>
+    parameter: bossRaidConsumeSource
+  - self: true
+    parameter: bossRaidRoll
+    delay: 20
+  - self: true
+    parameter: bossRaidTimeout <addlong_<long_br329TimeoutGeneration>_1> <string_bossRaidAttemptZdo>
+    delay: 15
+  - self: true
+    parameter: bossRaidAlliesStart183
+    delay: 0.05
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•arenaState, boss_fight_started, 2, <string_bossRaidAttemptZdo>, <realtime>
+    delay: 0.01
+- prefab: Skull1
+  type: poke, bossRaidKarlSnapshotSpawn
+  condition: <int_karlAspectSnapshotState> = 2 AND <int_br318ArrivalStage> = 2
+  filterLimit: 3
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 1
+  - int, bossRaidBossId, 8
+  objectsLimit: 3;3
+  objects:
+  - prefab: Skull1
+    maxDistance: 8
+    maxHeight: 20
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, bossRaidParticipantState, 1
+    - int, br318Arrived, 1
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    filterLimit: 4
+  data: br329ControllerActive3
+  injectData: true
+  spawn:
+  - prefab: FrozenKing
+    data: enigma219•connect•parent•bossRaidKarlPhaseOne3
+    pos: 0,0,3
+    delay: 0.01
+    connect: <zdo>
+    triggerRules: true
+  poke:
+  - self: true
+    pars: br359Capture, <string_bossRaidAttemptZdo>, 3
+  - target: <string_bossRaidSourceZdo>
+    parameter: bossRaidConsumeSource
+  - self: true
+    parameter: bossRaidRoll
+    delay: 20
+  - self: true
+    parameter: bossRaidTimeout <addlong_<long_br329TimeoutGeneration>_1> <string_bossRaidAttemptZdo>
+    delay: 15
+  - self: true
+    parameter: bossRaidAlliesStart183
+    delay: 0.05
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•arenaState, boss_fight_started, 2, <string_bossRaidAttemptZdo>, <realtime>
+    delay: 0.01
+- prefab: Skull1
+  type: poke, bossRaidKarlSnapshotSpawn
+  condition: <int_karlAspectSnapshotState> = 2 AND <int_br318ArrivalStage> = 2
+  filterLimit: 3
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 1
+  - int, bossRaidBossId, 8
+  objectsLimit: 4
+  objects:
+  - prefab: Skull1
+    maxDistance: 8
+    maxHeight: 20
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, bossRaidParticipantState, 1
+    - int, br318Arrived, 1
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    filterLimit: 4
+  data: br329ControllerActive4
+  injectData: true
+  spawn:
+  - prefab: FrozenKing
+    data: enigma219•connect•parent•bossRaidKarlPhaseOne4
+    pos: 0,0,3
+    delay: 0.01
+    connect: <zdo>
+    triggerRules: true
+  poke:
+  - self: true
+    pars: br359Capture, <string_bossRaidAttemptZdo>, 4
+  - target: <string_bossRaidSourceZdo>
+    parameter: bossRaidConsumeSource
+  - self: true
+    parameter: bossRaidRoll
+    delay: 20
+  - self: true
+    parameter: bossRaidTimeout <addlong_<long_br329TimeoutGeneration>_1> <string_bossRaidAttemptZdo>
+    delay: 15
+  - self: true
+    parameter: bossRaidAlliesStart183
+    delay: 0.05
+  - self: <modconfig_expand_world_prefabs_General_Rule logging>
+    pars: enigma•playingLog•arenaState, boss_fight_started, 2, <string_bossRaidAttemptZdo>, <realtime>
+    delay: 0.01
+- prefab: Player
+  type: poke, bossRaidRegisterKarl
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<par8>'' != '''' AND ''<par8>'' != ''none'' AND ''parent•<connected>'' != ''parent•0:0'''
+  bannedKeys: <cid>bossraidactive 1
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 1;2
+    - string, bossRaidAttemptZdo, <par8>
+    position: <par5>,<par6>,<par7>
+    maxDistance: 8
+    maxHeight: 20
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.BossRaidKarl178.DismountToJoinTheFight></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+- name: bossRaidControllerKarl
+  position: 8485,-8485,82
+  ints:
+  - bossRaidController, 1
+  - bossRaidBossId, 8
+  - bossRaidState, 0
+  - bossRaidScore, 0
+  - bossRaidRewarded, 0
+  - bossRaidVictory, 0
+  - bossRaidGroupSize, 1
+  - enigma•bossRaid•newAttempt, 1
+  strings:
+  - bossRaidBossName, <enigmaText.Display281.Karl.626170d4e713>
+  - bossRaidBossSlug, karl
+  - bossRaidSourceZdo, <par1>
+  - bossRaidOwnerCid, <cid>
+  - bossRaidOwnerPid, <pid>
+  - bossRaidOwnerPlayerZdo, <zdo>
+  floats:
+  - bossRaidOriginX, <par2>
+  - bossRaidOriginZ, <par3>
+  - bossRaidOriginY, <par4>
+  - bossRaidArenaX, 8485
+  - bossRaidArenaZ, -8485
+  - bossRaidArenaY, 82
+- name: bossRaidArenaProxyKarl
+  position: 8485,-8485,75.3
+  ints:
+  - bossRaidArenaProxy, 1
+  - bossRaidArenaManagedFloor, <int_br366Managed=0>
+  - bossRaidArenaId, 8
+  - location, 1819100008
+  - TerrainModifier.m_level, 1
+  - TerrainModifier.m_paintCleared, 1
+  - TerrainModifier.m_smooth, 1
+  - Location.m_noBuild, 1
+  floats:
+  - TerrainModifier.m_levelRadius, 78
+  - TerrainModifier.m_paintRadius, 76
+  - TerrainModifier.m_smoothRadius, 88
+  - TerrainModifier.m_smoothPower, 30.1
+  - Location.m_noBuildRadiusOverride, 78
+- name: bossRaidKarlPhaseOne1
+  ints:
+  - bossRaidEntity, 1
+  - bossRaidBoss, 0
+  - bossRaidBossId, 8
+  - bossRaidFinalBoss, 1
+  - bossRaidKarlPhase, 1
+  - bossRaidGroupSize, 1
+  - shapeShifter, 1
+  - thisBlocksEmpowerSystem, 1
+  - level, <bossFight.level.karl.1>
+  - sleeping, 0
+  strings:
+  - enigmaBossRole, arena
+  - bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+  - Humanoid.m_name, <enigmaText.Display281.Karl.626170d4e713>
+- name: bossRaidKarlPhaseOne2
+  ints:
+  - bossRaidEntity, 1
+  - bossRaidBoss, 0
+  - bossRaidBossId, 8
+  - bossRaidFinalBoss, 1
+  - bossRaidKarlPhase, 1
+  - bossRaidGroupSize, 2
+  - shapeShifter, 1
+  - thisBlocksEmpowerSystem, 1
+  - level, <bossFight.level.karl.2>
+  - sleeping, 0
+  strings:
+  - enigmaBossRole, arena
+  - bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+  - Humanoid.m_name, <enigmaText.Display281.Karl.626170d4e713>
+- name: bossRaidKarlPhaseOne3
+  ints:
+  - bossRaidEntity, 1
+  - bossRaidBoss, 0
+  - bossRaidBossId, 8
+  - bossRaidFinalBoss, 1
+  - bossRaidKarlPhase, 1
+  - bossRaidGroupSize, 3
+  - shapeShifter, 1
+  - thisBlocksEmpowerSystem, 1
+  - level, <bossFight.level.karl.3>
+  - sleeping, 0
+  strings:
+  - enigmaBossRole, arena
+  - bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+  - Humanoid.m_name, <enigmaText.Display281.Karl.626170d4e713>
+- name: bossRaidKarlPhaseOne4
+  ints:
+  - bossRaidEntity, 1
+  - bossRaidBoss, 0
+  - bossRaidBossId, 8
+  - bossRaidFinalBoss, 1
+  - bossRaidKarlPhase, 1
+  - bossRaidGroupSize, 4
+  - shapeShifter, 1
+  - thisBlocksEmpowerSystem, 1
+  - level, <bossFight.level.karl.4>
+  - sleeping, 0
+  strings:
+  - enigmaBossRole, arena
+  - bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+  - Humanoid.m_name, <enigmaText.Display281.Karl.626170d4e713>
+- prefab: FrozenKing
+  type: create
+  filters:
+  - string, enigmaBossRole, arena
+  condition: <int_bossRaidEntity=0> = 1 AND <int_bossRaidKarlPhase=0> = 1 AND ('<string_bossRaidAttemptZdo>' != '' AND '<string_bossRaidKarlBirth183>' = '')
+  data: string, bossRaidKarlBirth183, <zdo>
+  injectData: true
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - enigma•bossRaid•sameAttemptController
+    - int, bossRaidBossId, 8
+    - int, bossRaidState, 2
+    maxDistance: 300
+    maxHeight: 300
+  poke:
+  - prefab: Skull1
+    filters:
+    - enigma•bossRaid•sameAttemptController
+    - int, bossRaidBossId, 8
+    - int, bossRaidState, 2
+    maxDistance: 300
+    maxHeight: 300
+    limit: 1
+    pars: bossRaidKarlBirth, <string_bossRaidAttemptZdo>, 1, <zdo>
+- prefab: Skull1
+  type: poke, bossRaidKarlBirth
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidBossId, 8
+  - int, bossRaidState, 2
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_bossRaidAttemptZdo>'' AND <par2> = 1 AND ''<string_bossRaidKarlActor>'' = '''''
+  data: bossRaidKarlBirthReceipt
+  injectData: true
+- name: bossRaidKarlBirthReceipt
+  ints:
+  - bossRaidKarlPhase, 1
+  strings:
+  - bossRaidKarlActor, <par3>
+- prefab: FrozenKing
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•cleanup
+  filters:
+  - int, bossRaidKarlPhase, 1
+  - int, bossRaidEntity, 1
+  - string, enigmaBossRole, arena
+  condition: <int_enigma•nonKillDeparture> != 1 AND '<string_bossRaidAttemptZdo>' != ''
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - enigma•bossRaid•sameAttemptController
+    - int, bossRaidBossId, 8
+    - int, bossRaidState, 2
+    - int, bossRaidKarlPhase, 1
+    - string, bossRaidKarlActor, <string_bossRaidKarlBirth183=<zdo>>
+    - int, bossRaidKarlPending, 0
+    maxDistance: 300
+    maxHeight: 300
+  poke:
+  - prefab: Skull1
+    filters:
+    - enigma•bossRaid•sameAttemptController
+    - int, bossRaidBossId, 8
+    - int, bossRaidState, 2
+    - int, bossRaidKarlPhase, 1
+    - string, bossRaidKarlActor, <string_bossRaidKarlBirth183=<zdo>>
+    - int, bossRaidKarlPending, 0
+    maxDistance: 300
+    maxHeight: 300
+    limit: 1
+    pars: bossRaidKarlTransition2, <string_bossRaidAttemptZdo>, <string_bossRaidKarlBirth183=<zdo>>, <x>, <z>, <y>, <int_bf132•owned>
+  - prefab: FrozenKing_p2
+    bannedFilters:
+    - int, bossRaidEntity, 1
+    - int, bossNemesis, 1
+    - int, karlIntro, 1
+    maxDistance: 3
+    maxHeight: 6
+    pars: bossRaidKarlBind2, <string_bossRaidAttemptZdo>, <string_bossRaidKarlBirth183=<zdo>>, <int_bf132•owned>, <x>, <z>, <y>, <int_bossRaidGroupSize>
+- prefab: Skull1
+  type: poke, bossRaidKarlTransition2
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidBossId, 8
+  - int, bossRaidState, 2
+  - int, bossRaidKarlPhase, 1
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_bossRaidAttemptZdo>'' AND ''<par2>'' = ''<string_bossRaidKarlActor>'' AND <int_bossRaidKarlPending> = 0'
+  data: bossRaidKarlPending2
+  injectData: true
+  poke:
+  - self: true
+    parameter: bossRaidKarlAdopt2
+    delay: 0.01
+  - self: true
+    parameter: bossRaidKarlAdopt2
+    delay: 0.2
+  - self: true
+    parameter: bossRaidKarlAdopt2
+    delay: 1
+  - self: true
+    parameter: bossRaidKarlAdopt2
+    delay: 3
+  - self: true
+    parameter: bossRaidKarlTransitionFailed2
+    delay: 6
+- name: bossRaidKarlPending2
+  ints:
+  - bossRaidKarlPending, 2
+  - bf132•owned, <par6>
+  floats:
+  - bossRaidKarlDeathX, <par3>
+  - bossRaidKarlDeathZ, <par4>
+  - bossRaidKarlDeathY, <par5>
+- prefab: Skull1
+  type: poke, bossRaidKarlAdopt2
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidBossId, 8
+  - int, bossRaidState, 2
+  - int, bossRaidKarlPending, 2
+  - int, bossRaidKarlPhase, 1
+  objectsLimit: 1;1
+  objects:
+  - prefab: FrozenKing_p2
+    bannedFilters:
+    - int, bossRaidEntity, 1
+    - int, bossNemesis, 1
+    - int, karlIntro, 1
+    position: <float_bossRaidKarlDeathX>,<float_bossRaidKarlDeathZ>,<float_bossRaidKarlDeathY>
+    maxDistance: 3
+    maxHeight: 6
+  poke:
+  - prefab: FrozenKing_p2
+    bannedFilters:
+    - int, bossRaidEntity, 1
+    - int, bossNemesis, 1
+    - int, karlIntro, 1
+    position: <float_bossRaidKarlDeathX>,<float_bossRaidKarlDeathZ>,<float_bossRaidKarlDeathY>
+    maxDistance: 3
+    maxHeight: 6
+    limit: 1
+    pars: bossRaidKarlBind2, <string_bossRaidAttemptZdo>, <string_bossRaidKarlActor>, <int_bf132•owned>, <float_bossRaidKarlDeathX>, <float_bossRaidKarlDeathZ>, <float_bossRaidKarlDeathY>,
+      <int_bossRaidGroupSize>
+- prefab: FrozenKing_p2
+  type: poke, bossRaidKarlBind2
+  condition: <int_bossRaidEntity> != 1 AND <int_bossNemesis> != 1 AND <int_karlIntro> != 1 AND '<string_bossRaidAttemptZdo>' = '' AND '<par1>' != '' AND <par7> >=
+    1 AND <par7> <= 4
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidBossId, 8
+    - int, bossRaidState, 2
+    - int, bossRaidKarlPending, 2
+    - string, bossRaidAttemptZdo, <par1>
+    - string, bossRaidKarlActor, <par2>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 2
+  bannedObjects:
+  - prefab: FrozenKing_p2
+    bannedFilters:
+    - int, bossRaidEntity, 1
+    - int, bossNemesis, 1
+    - int, karlIntro, 1
+    self: true
+    position: <par4>,<par5>,<par6>
+    maxDistance: 3
+    maxHeight: 6
+  data: bossRaidKarlPhase2Bound
+  injectData: true
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidKarlPhase, 1
+    - int, bossRaidController, 1
+    - int, bossRaidBossId, 8
+    - int, bossRaidState, 2
+    - int, bossRaidKarlPending, 2
+    - string, bossRaidAttemptZdo, <par1>
+    - string, bossRaidKarlActor, <par2>
+    maxDistance: 300
+    maxHeight: 300
+    limit: 1
+    pars: bossRaidKarlBound2, <par1>, <par2>, <zdo>
+    delay: 0.01
+- name: bossRaidKarlPhase2Bound
+  ints:
+  - bossRaidEntity, 1
+  - bossRaidBoss, 0
+  - bossRaidBossId, 8
+  - bossRaidFinalBoss, 1
+  - bossRaidKarlPhase, 2
+  - shapeShifter, 1
+  - thisBlocksEmpowerSystem, 1
+  - bf132•owned, <par3>
+  - bossRaidGroupSize, <par7>
+  strings:
+  - enigmaBossRole, arena
+  - bossRaidAttemptZdo, <par1>
+  - bossRaidKarlParent, <par2>
+  - bossRaidKarlBirth183, <zdo>
+- prefab: Skull1
+  type: poke, bossRaidKarlBound2
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidBossId, 8
+  - int, bossRaidState, 2
+  - int, bossRaidKarlPending, 2
+  - int, bossRaidKarlPhase, 1
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_bossRaidAttemptZdo>'' AND ''<par2>'' = ''<string_bossRaidKarlActor>'' AND ''<par3>'' != '''''
+  data: bossRaidKarlBoundReceipt2
+  injectData: true
+- name: bossRaidKarlBoundReceipt2
+  ints:
+  - bossRaidKarlPending, 0
+  - bossRaidKarlPhase, 2
+  strings:
+  - bossRaidKarlActor, <par3>
+- prefab: Skull1
+  type: poke, bossRaidKarlTransitionFailed2
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidBossId, 8
+  - int, bossRaidState, 2
+  - int, bossRaidKarlPending, 2
+  poke:
+  - self: true
+    parameter: bossRaidFail karl_native_transition_unresolved
+- prefab: FrozenKing_p2
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•cleanup
+  filters:
+  - int, bossRaidKarlPhase, 2
+  - int, bossRaidEntity, 1
+  - string, enigmaBossRole, arena
+  condition: <int_enigma•nonKillDeparture> != 1 AND '<string_bossRaidAttemptZdo>' != ''
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - enigma•bossRaid•sameAttemptController
+    - int, bossRaidBossId, 8
+    - int, bossRaidState, 2
+    - int, bossRaidKarlPhase, 2
+    - string, bossRaidKarlActor, <string_bossRaidKarlBirth183=<zdo>>
+    - int, bossRaidKarlPending, 0
+    maxDistance: 300
+    maxHeight: 300
+  poke:
+  - prefab: Skull1
+    filters:
+    - enigma•bossRaid•sameAttemptController
+    - int, bossRaidBossId, 8
+    - int, bossRaidState, 2
+    - int, bossRaidKarlPhase, 2
+    - string, bossRaidKarlActor, <string_bossRaidKarlBirth183=<zdo>>
+    - int, bossRaidKarlPending, 0
+    maxDistance: 300
+    maxHeight: 300
+    limit: 1
+    pars: bossRaidKarlTransition3, <string_bossRaidAttemptZdo>, <string_bossRaidKarlBirth183=<zdo>>, <x>, <z>, <y>, <int_bf132•owned>
+  - prefab: FrozenKing_p3
+    bannedFilters:
+    - int, bossRaidEntity, 1
+    - int, bossNemesis, 1
+    - int, karlIntro, 1
+    maxDistance: 3
+    maxHeight: 6
+    pars: bossRaidKarlBind3, <string_bossRaidAttemptZdo>, <string_bossRaidKarlBirth183=<zdo>>, <int_bf132•owned>, <x>, <z>, <y>, <int_bossRaidGroupSize>
+- prefab: Skull1
+  type: poke, bossRaidKarlTransition3
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidBossId, 8
+  - int, bossRaidState, 2
+  - int, bossRaidKarlPhase, 2
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_bossRaidAttemptZdo>'' AND ''<par2>'' = ''<string_bossRaidKarlActor>'' AND <int_bossRaidKarlPending> = 0'
+  data: bossRaidKarlPending3
+  injectData: true
+  poke:
+  - self: true
+    parameter: bossRaidKarlAdopt3
+    delay: 0.01
+  - self: true
+    parameter: bossRaidKarlAdopt3
+    delay: 0.2
+  - self: true
+    parameter: bossRaidKarlAdopt3
+    delay: 1
+  - self: true
+    parameter: bossRaidKarlAdopt3
+    delay: 3
+  - self: true
+    parameter: bossRaidKarlTransitionFailed3
+    delay: 6
+- name: bossRaidKarlPending3
+  ints:
+  - bossRaidKarlPending, 3
+  - bf132•owned, <par6>
+  floats:
+  - bossRaidKarlDeathX, <par3>
+  - bossRaidKarlDeathZ, <par4>
+  - bossRaidKarlDeathY, <par5>
+- prefab: Skull1
+  type: poke, bossRaidKarlAdopt3
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidBossId, 8
+  - int, bossRaidState, 2
+  - int, bossRaidKarlPending, 3
+  - int, bossRaidKarlPhase, 2
+  objectsLimit: 1;1
+  objects:
+  - prefab: FrozenKing_p3
+    bannedFilters:
+    - int, bossRaidEntity, 1
+    - int, bossNemesis, 1
+    - int, karlIntro, 1
+    position: <float_bossRaidKarlDeathX>,<float_bossRaidKarlDeathZ>,<float_bossRaidKarlDeathY>
+    maxDistance: 3
+    maxHeight: 6
+  poke:
+  - prefab: FrozenKing_p3
+    bannedFilters:
+    - int, bossRaidEntity, 1
+    - int, bossNemesis, 1
+    - int, karlIntro, 1
+    position: <float_bossRaidKarlDeathX>,<float_bossRaidKarlDeathZ>,<float_bossRaidKarlDeathY>
+    maxDistance: 3
+    maxHeight: 6
+    limit: 1
+    pars: bossRaidKarlBind3, <string_bossRaidAttemptZdo>, <string_bossRaidKarlActor>, <int_bf132•owned>, <float_bossRaidKarlDeathX>, <float_bossRaidKarlDeathZ>, <float_bossRaidKarlDeathY>,
+      <int_bossRaidGroupSize>
+- prefab: FrozenKing_p3
+  type: poke, bossRaidKarlBind3
+  condition: <int_bossRaidEntity> != 1 AND <int_bossNemesis> != 1 AND <int_karlIntro> != 1 AND '<string_bossRaidAttemptZdo>' = '' AND '<par1>' != '' AND <par7> >=
+    1 AND <par7> <= 4
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidBossId, 8
+    - int, bossRaidState, 2
+    - int, bossRaidKarlPending, 3
+    - string, bossRaidAttemptZdo, <par1>
+    - string, bossRaidKarlActor, <par2>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 2
+  bannedObjects:
+  - prefab: FrozenKing_p3
+    bannedFilters:
+    - int, bossRaidEntity, 1
+    - int, bossNemesis, 1
+    - int, karlIntro, 1
+    self: true
+    position: <par4>,<par5>,<par6>
+    maxDistance: 3
+    maxHeight: 6
+  data: bossRaidKarlFinalQueued
+  injectData: true
+  poke:
+  - self: true
+    parameter: bossRaidKarlReplaceFinal
+    delay: 0.01
+- name: bossRaidKarlPhase3Bound
+  ints:
+  - bossRaidEntity, 1
+  - bossRaidBoss, 1
+  - bossRaidBossId, 8
+  - bossRaidFinalBoss, 1
+  - bossRaidKarlPhase, 3
+  - shapeShifter, 1
+  - thisBlocksEmpowerSystem, 1
+  - bf132•owned, <int_bf132•owned>
+  - bossRaidGroupSize, <int_bossRaidGroupSize>
+  - level, <bossFight.level.karl.<int_bossRaidGroupSize>>
+  - bossRaidKarlScaledFinal, 1
+  strings:
+  - enigmaBossRole, arena
+  - bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+  - bossRaidKarlParent, <string_bossRaidKarlParent>
+- prefab: Skull1
+  type: poke, bossRaidKarlBound3
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidBossId, 8
+  - int, bossRaidState, 2
+  - int, bossRaidKarlPending, 3
+  - int, bossRaidKarlPhase, 2
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_bossRaidAttemptZdo>'' AND ''<par2>'' = ''<string_bossRaidKarlActor>'' AND ''<par3>'' != '''''
+  data: bossRaidKarlBoundReceipt3
+  injectData: true
+  objectsLimit: 1;1
+  objects:
+  - prefab: FrozenKing_p3
+    maxDistance: 300
+    maxHeight: 300
+    filters:
+    - int, bossRaidEntity, 1
+    - int, bossRaidKarlScaledFinal, 1
+    - int, bossRaidKarlPhase, 3
+    - string, bossRaidAttemptZdo, <par1>
+    - string, bossRaidKarlParent, <par2>
+    - string, bossRaidKarlBirth183, <par3>
+- name: bossRaidKarlBoundReceipt3
+  ints:
+  - bossRaidKarlPending, 0
+  - bossRaidKarlPhase, 3
+  strings:
+  - bossRaidKarlActor, <par3>
+- prefab: Skull1
+  type: poke, bossRaidKarlTransitionFailed3
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidBossId, 8
+  - int, bossRaidState, 2
+  - int, bossRaidKarlPending, 3
+  poke:
+  - self: true
+    parameter: bossRaidFail karl_native_transition_unresolved
+- prefab: FrozenKing_p3
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•cleanup
+  filters:
+  - int, bossRaidBoss, 1
+  - int, bossRaidKarlPhase, 3
+  - string, enigmaBossRole, arena
+  condition: <float_health=1> <= 0 AND <int_bf132•owned> != 1 AND <int_enigma•nonKillDeparture> != 1 AND <int_bossNemesis> != 1 AND <int_karlIntro> != 1 AND '<string_bossRaidAttemptZdo>' != ''
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - enigma•bossRaid•sameAttemptController
+    - int, bossRaidBossId, 8
+    - int, bossRaidState, 2
+    - int, bossRaidKarlPhase, 3
+    - string, bossRaidKarlActor, <string_bossRaidKarlBirth183=<zdo>>
+    maxDistance: 300
+    maxHeight: 300
+  poke:
+  - prefab: Skull1
+    filters:
+    - enigma•bossRaid•sameAttemptController
+    - int, bossRaidBossId, 8
+    - int, bossRaidState, 2
+    - int, bossRaidKarlPhase, 3
+    - string, bossRaidKarlActor, <string_bossRaidKarlBirth183=<zdo>>
+    maxDistance: 300
+    maxHeight: 300
+    limit: 1
+    pars: bossRaidKarlFinalDeath, <string_bossRaidAttemptZdo>, <string_bossRaidKarlBirth183=<zdo>>
+- prefab: Skull1
+  type: poke, bossRaidKarlFinalDeath
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidBossId, 8
+  - int, bossRaidState, 2
+  - int, bossRaidKarlPhase, 3
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_bossRaidAttemptZdo>'' AND ''<par2>'' = ''<string_bossRaidKarlActor>'' AND <int_bossRaidKarlFinalDead> != 1 AND <int_bf132•owned> != 1'
+  data: int, bossRaidKarlFinalDead, 1
+  injectData: true
+  poke:
+  - self: true
+    pars: bossRaidVictory, <par1>
+    delay: 0.01
+- prefab: Player
+  type: poke, creditKillKarl
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'') AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬deepnorth=0>> < 3'
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬deepnorth_3>
+  poke:
+  - self: true
+    parameter: triggerPlayerProgressionVisualDeepNorth
+    delay: 0.15
+- prefab: Skull1
+  type: poke, bossRaidCommitWorldVictory178
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidBossId, 4
+  - int, bossRaidState, 3
+  - int, bossRaidVictory, 1
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_bossRaidAttemptZdo>'' AND <int_bf132•owned> != 1'
+  commands:
+  - setkey enigma_boss_victory_moder
+- prefab: Skull1
+  type: poke, bossRaidCommitWorldVictory178
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidBossId, 7
+  - int, bossRaidState, 3
+  - int, bossRaidVictory, 1
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_bossRaidAttemptZdo>'' AND <int_bf132•owned> != 1'
+  commands:
+  - setkey enigma_boss_victory_fader
+- prefab: Skull1
+  type: poke, bossRaidCommitWorldVictory178
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidBossId, 8
+  - int, bossRaidState, 3
+  - int, bossRaidVictory, 1
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_bossRaidAttemptZdo>'' AND <int_bf132•owned> != 1'
+  commands:
+  - setkey enigma_boss_victory_karl
+- name: bossRaidKarlSource
+  ints:
+  - bossRaidSourceScreened, 1
+  - shapeShifter, 1
+  - bossRaidSourceUntouchable, 1
+  - thisBlocksEmpowerSystem, 1
+  - level, 100
+  strings:
+  - enigmaBossRole, source
+- prefab: FrozenKing
+  condition: <int_bf132•owned> != 1 AND <int_bossNemesis> != 1 AND <int_karlIntro> != 1 AND <int_bossRaidSourceScreened> != 1
+  type: state, wakeup
+  globalKeys: enigma_karl_released
+  bannedFilter: int, bossRaidEntity, 1
+  data: bossRaidKarlSource
+  injectData: true
+  poke:
+  - prefab: Player
+    limit: 12
+    maxDistance: 12
+    maxHeight: 20
+    parameter: bossRaidTryKarl <zdo> <x> <z> <y>
+  - self: true
+    parameter: bossRaidFailClosed
+    delay: 8
+
+# Seed final-phase level before native Awake; never count replacement removal as a kill.
+- name: bossRaidKarlFinalQueued
+  ints:
+  - bossRaidEntity, 1
+  - bossRaidBoss, 0
+  - bossRaidBossId, 8
+  - bossRaidKarlPhase, 0
+  - bossRaidGroupSize, <par7>
+  - bossRaidKarlFinalQueued, 1
+  - bf132•owned, <par3>
+  - enigma•nonKillDeparture, 1
+  strings:
+  - enigmaBossRole, arena
+  - bossRaidAttemptZdo, <par1>
+  - bossRaidKarlParent, <par2>
+- prefab: FrozenKing_p3
+  type: poke, bossRaidKarlReplaceFinal
+  filters:
+  - int, bossRaidEntity, 1
+  - int, bossRaidKarlFinalQueued, 1
+  - int, bossRaidKarlPhase, 0
+  condition: '''<string_bossRaidAttemptZdo>'' != '''' AND <int_bossRaidGroupSize> >= 1 AND <int_bossRaidGroupSize> <= 4'
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    maxDistance: 300
+    maxHeight: 300
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidBossId, 8
+    - int, bossRaidState, 2
+    - int, bossRaidKarlPending, 3
+    - int, bossRaidKarlPhase, 2
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    - string, bossRaidKarlActor, <string_bossRaidKarlParent>
+  spawn:
+  - prefab: FrozenKing_p3
+    data: bossRaidKarlPhase3Bound
+    triggerRules: true
+  remove: true
+  triggerRules: false
+- prefab: FrozenKing_p3
+  type: create
+  filters:
+  - int, bossRaidEntity, 1
+  - int, bossRaidKarlScaledFinal, 1
+  - int, bossRaidKarlPhase, 3
+  condition: '''<string_bossRaidAttemptZdo>'' != '''' AND <int_bossRaidKarlFinalAck> = 0'
+  data: bossRaidKarlFinalAck
+  injectData: true
+  poke:
+  - prefab: Skull1
+    maxDistance: 300
+    maxHeight: 300
+    limit: 1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidBossId, 8
+    - int, bossRaidState, 2
+    - int, bossRaidKarlPending, 3
+    - int, bossRaidKarlPhase, 2
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    - string, bossRaidKarlActor, <string_bossRaidKarlParent>
+    pars: bossRaidKarlBound3, <string_bossRaidAttemptZdo>, <string_bossRaidKarlParent>, <zdo>
+    delay: 0.01
+- name: bossRaidKarlFinalAck
+  ints:
+  - bossRaidKarlFinalAck, 1
+  strings:
+  - bossRaidKarlBirth183, <zdo>

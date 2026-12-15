@@ -1,0 +1,2135 @@
+# Renewable island treasury, one owner and fourteen reserved creature slots.
+# Receipts commit before births; native InUse tickets do not survive restart.
+# See ISLANDS.md for lifecycle budgets, held uncertainty and native acceptance.
+- prefab: piece_chest_blackmetal
+  type: create
+  filter: int, IsGoblin, 1
+  condition: <int_gi344•schema> = 0
+  separate: true
+  poke:
+  - self: true
+    pars: gi344•enroll, new
+  - self: true
+    pars: gi344•initialize, new
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•enroll
+  filter: int, IsGoblin, 1
+  condition: <int_gi344•schema> = 0 AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != ''
+  locations: loki_Gbln
+  locationDistance: 100
+  data: gi344•treasuryShell
+  injectData: true
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•initialize
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•initialized=0> = 0
+  exec: <save_gi344•<string_gi344•site>•initialized_1><save_gi344•<string_gi344•site>•epoch_1><save_gi344•<string_gi344•site>•cycle_1><save_gi344•<string_gi344•site>•waveOrderShift4637_0><save_gi344•<string_gi344•site>•owner_<zdo>><save_gi344•<string_gi344•site>•treasuryDue_<addlong_<realtime>_86400>><save_gi344•<string_gi344•site>•legacy_<par1>><save_gi344•<string_gi344•site>•lastSeen_<realtime>>
+  poke:
+  - self: true
+    pars: gi344•prepare
+  - self: true
+    pars: gi344•firstStock, <par1>
+  - self: true
+    pars: gi344•wake
+  - self: true
+    pars: gi344•due
+    delay: 86400
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•initialize
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•initialized=0> = 1
+  exec: <save_gi344•<string_gi344•site>•owner_<zdo>>
+  poke:
+  - self: true
+    pars: gi344•prepare
+  - self: true
+    pars: gi344•wake
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•firstStock
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<par1>' = 'new' AND <load_gi344•<string_gi344•site>•stockIssued=0> = 0 AND <item_*> = 0 AND <int_InUse> = 0
+  exec: <save_gi344•<string_gi344•site>•stockIssued_1><save_gi344•<string_gi344•site>•stockStage_1>
+  addItems: gi344•treasuryStock
+  injectData: true
+  poke:
+  - self: true
+    pars: gi344•stockReceipt
+    delay: 0.1
+  - self: true
+    pars: gi344•ward
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•prepare
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'
+  poke:
+  - prefab: LocationProxy
+    filter: hash, locationreference, loki_Gbln
+    maxDistance: 100
+    maxHeight: 80
+    limit: 1
+    pars: gi344•installSockets, <string_gi344•site>, <zdo>, <load_gi344•<string_gi344•site>•coreStarted=0>
+  - prefab: LocationProxy
+    filter: int, gi344•socket, 1
+    maxDistance: 80
+    maxHeight: 40
+    limit: 40
+    pars: gi344•bindSocket, <string_gi344•site>, <zdo>, <globalkey_enigma•world•id=unbound>
+  - self: <eq_<load_gi344•<string_gi344•site>•coreStarted=0>_0>
+    pars: gi344•core
+- prefab: Skull1,LocationProxy
+  type: poke, gi344•bindSocket
+  condition: (<int_gi344•bindSchema> != 1 OR '<string_gi344•site>' != '<par1>' OR '<string_gi344•chest>' != '<par2>' OR '<string_gi344•world>' != '<par3>') AND ('<string_gi344•site>' = '' OR '<string_gi344•site>' = '<par1>') AND <long_creator> = 0 AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>'
+  locations: loki_Gbln
+  locationDistance: 100
+  data: gi344•boundSocket
+  injectData: true
+- prefab: LocationProxy
+  filter: hash, locationreference, loki_Gbln
+  condition: >-
+    ('<par1>' != '') AND '<par3=0>' != '1'
+  type: poke, gi344•installSockets
+  poke:
+  - self: true
+    pars: gi344•installSocketsRolesAudit07, <par1>, <par2>
+- prefab: LocationProxy
+  filter: hash, locationreference, loki_Gbln
+  condition: >-
+    ('<par1>' != '') AND '<par3=0>' = '1'
+  type: poke, gi344•installSockets
+  bannedObjects:
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 1
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 2
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 3
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 4
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 5
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 6
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 7
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 8
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 9
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 10
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 11
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 12
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 13
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 14
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 15
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 16
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  poke:
+  - self: true
+    pars: gi344•installSocketsRolesAudit07, <par1>, <par2>
+- prefab: LocationProxy
+  type: poke, gi344•installSocketsRolesAudit07
+  separate: true
+  filter: hash, locationreference, loki_Gbln
+  condition: '''<par1>'' != '''''
+  bannedObjects:
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 1
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: LocationProxy
+    pos: -6,0,4
+    data: gi344•roleSocket1
+    triggerRules: false
+- prefab: LocationProxy
+  type: poke, gi344•installSocketsRolesAudit07
+  separate: true
+  filter: hash, locationreference, loki_Gbln
+  condition: '''<par1>'' != '''''
+  bannedObjects:
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 2
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: LocationProxy
+    pos: 6,0,4
+    data: gi344•roleSocket2
+    triggerRules: false
+- prefab: LocationProxy
+  type: poke, gi344•installSocketsRolesAudit07
+  separate: true
+  filter: hash, locationreference, loki_Gbln
+  condition: '''<par1>'' != '''''
+  bannedObjects:
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 3
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: LocationProxy
+    pos: -8,-3,4
+    data: gi344•roleSocket3
+    triggerRules: false
+- prefab: LocationProxy
+  type: poke, gi344•installSocketsRolesAudit07
+  separate: true
+  filter: hash, locationreference, loki_Gbln
+  condition: '''<par1>'' != '''''
+  bannedObjects:
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 4
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: LocationProxy
+    pos: 8,-3,4
+    data: gi344•roleSocket4
+    triggerRules: false
+- prefab: LocationProxy
+  type: poke, gi344•installSocketsRolesAudit07
+  separate: true
+  filter: hash, locationreference, loki_Gbln
+  condition: '''<par1>'' != '''''
+  bannedObjects:
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 5
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: LocationProxy
+    pos: 0,6,4
+    data: gi344•roleSocket5
+    triggerRules: false
+- prefab: LocationProxy
+  type: poke, gi344•installSocketsRolesAudit07
+  separate: true
+  filter: hash, locationreference, loki_Gbln
+  condition: '''<par1>'' != '''''
+  bannedObjects:
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 6
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: LocationProxy
+    pos: 0,-7,4
+    data: gi344•roleSocket6
+    triggerRules: false
+- prefab: LocationProxy
+  type: poke, gi344•installSocketsRolesAudit07
+  separate: true
+  filter: hash, locationreference, loki_Gbln
+  condition: '''<par1>'' != '''''
+  bannedObjects:
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 7
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: LocationProxy
+    pos: 28,-8,4
+    data: gi344•roleSocket7
+    triggerRules: false
+- prefab: LocationProxy
+  type: poke, gi344•installSocketsRolesAudit07
+  separate: true
+  filter: hash, locationreference, loki_Gbln
+  condition: '''<par1>'' != '''''
+  bannedObjects:
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 8
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: LocationProxy
+    pos: 28,-3,4
+    data: gi344•roleSocket8
+    triggerRules: false
+- prefab: LocationProxy
+  type: poke, gi344•installSocketsRolesAudit07
+  separate: true
+  filter: hash, locationreference, loki_Gbln
+  condition: '''<par1>'' != '''''
+  bannedObjects:
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 9
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: LocationProxy
+    pos: 28,3,4
+    data: gi344•roleSocket9
+    triggerRules: false
+- prefab: LocationProxy
+  type: poke, gi344•installSocketsRolesAudit07
+  separate: true
+  filter: hash, locationreference, loki_Gbln
+  condition: '''<par1>'' != '''''
+  bannedObjects:
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 10
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: LocationProxy
+    pos: 28,8,4
+    data: gi344•roleSocket10
+    triggerRules: false
+- prefab: LocationProxy
+  type: poke, gi344•installSocketsRolesAudit07
+  separate: true
+  filter: hash, locationreference, loki_Gbln
+  condition: '''<par1>'' != '''''
+  bannedObjects:
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 11
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: LocationProxy
+    pos: 24,-8,4
+    data: gi344•roleSocket11
+    triggerRules: false
+- prefab: LocationProxy
+  type: poke, gi344•installSocketsRolesAudit07
+  separate: true
+  filter: hash, locationreference, loki_Gbln
+  condition: '''<par1>'' != '''''
+  bannedObjects:
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 12
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: LocationProxy
+    pos: 24,8,4
+    data: gi344•roleSocket12
+    triggerRules: false
+- prefab: LocationProxy
+  type: poke, gi344•installSocketsRolesAudit07
+  separate: true
+  filter: hash, locationreference, loki_Gbln
+  condition: '''<par1>'' != '''''
+  bannedObjects:
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 13
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: LocationProxy
+    pos: 31,-3,4
+    data: gi344•roleSocket13
+    triggerRules: false
+- prefab: LocationProxy
+  type: poke, gi344•installSocketsRolesAudit07
+  separate: true
+  filter: hash, locationreference, loki_Gbln
+  condition: '''<par1>'' != '''''
+  bannedObjects:
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 14
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: LocationProxy
+    pos: 31,3,4
+    data: gi344•roleSocket14
+    triggerRules: false
+- prefab: LocationProxy
+  type: poke, gi344•installSocketsRolesAudit07
+  separate: true
+  filter: hash, locationreference, loki_Gbln
+  condition: '''<par1>'' != '''''
+  bannedObjects:
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 15
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: LocationProxy
+    pos: 24,-10,4
+    data: gi344•roleSocket15
+    triggerRules: false
+- prefab: LocationProxy
+  type: poke, gi344•installSocketsRolesAudit07
+  separate: true
+  filter: hash, locationreference, loki_Gbln
+  condition: '''<par1>'' != '''''
+  bannedObjects:
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - int, gi344•role, 16
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: LocationProxy
+    pos: 24,10,4
+    data: gi344•roleSocket16
+    triggerRules: false
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•core
+  bannedObjects:
+  - prefab: Goblin,GoblinArcher,GoblinBrute,GoblinShaman
+    bannedFilter: int, gi344•actor, 1
+    maxDistance: 150
+    maxHeight: 80
+  bannedObjectsLimit: 1
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•coreStarted=0> = 0
+  separate: true
+  poke:
+  - self: true
+    pars: gi344•coreReserve2226
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•coreReserve2226
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•c0•state=0> = 0 AND <load_gi344•<string_gi344•site>•coreStarted=0> = 0
+  separate: true
+  exec: <save_gi344•<string_gi344•site>•c0•state_1><save_gi344•<string_gi344•site>•c0•gen_<load_gi344•<string_gi344•site>•epoch=0>>
+  poke:
+  - self: true
+    pars: gi344•dispatch, core, <load_gi344•<string_gi344•site>•epoch=0>, c0, Goblin, 0, <load_gi344•<string_gi344•site>•cycle=0>, 12, 70
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•coreReserve2226
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•c1•state=0> = 0 AND <load_gi344•<string_gi344•site>•coreStarted=0> = 0
+  separate: true
+  exec: <save_gi344•<string_gi344•site>•c1•state_1><save_gi344•<string_gi344•site>•c1•gen_<load_gi344•<string_gi344•site>•epoch=0>>
+  poke:
+  - self: true
+    pars: gi344•dispatch, core, <load_gi344•<string_gi344•site>•epoch=0>, c1, Goblin, 0, <load_gi344•<string_gi344•site>•cycle=0>, 12, 70
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•coreReserve2226
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•c2•state=0> = 0 AND <load_gi344•<string_gi344•site>•coreStarted=0> = 0
+  separate: true
+  exec: <save_gi344•<string_gi344•site>•c2•state_1><save_gi344•<string_gi344•site>•c2•gen_<load_gi344•<string_gi344•site>•epoch=0>>
+  poke:
+  - self: true
+    pars: gi344•dispatch, core, <load_gi344•<string_gi344•site>•epoch=0>, c2, GoblinArcher, 0, <load_gi344•<string_gi344•site>•cycle=0>, 0, 40
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•coreReserve2226
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•c3•state=0> = 0 AND <load_gi344•<string_gi344•site>•coreStarted=0> = 0
+  separate: true
+  exec: <save_gi344•<string_gi344•site>•c3•state_1><save_gi344•<string_gi344•site>•c3•gen_<load_gi344•<string_gi344•site>•epoch=0>>
+  poke:
+  - self: true
+    pars: gi344•dispatch, core, <load_gi344•<string_gi344•site>•epoch=0>, c3, GoblinArcher, 0, <load_gi344•<string_gi344•site>•cycle=0>, 0, 40
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•coreReserve2226
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•c4•state=0> = 0 AND <load_gi344•<string_gi344•site>•coreStarted=0> = 0
+  separate: true
+  exec: <save_gi344•<string_gi344•site>•c4•state_1><save_gi344•<string_gi344•site>•c4•gen_<load_gi344•<string_gi344•site>•epoch=0>>
+  poke:
+  - self: true
+    pars: gi344•dispatch, core, <load_gi344•<string_gi344•site>•epoch=0>, c4, Goblin, 0, <load_gi344•<string_gi344•site>•cycle=0>, 0, 30
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•coreReserve2226
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•c5•state=0> = 0 AND <load_gi344•<string_gi344•site>•coreStarted=0> = 0
+  separate: true
+  exec: <save_gi344•<string_gi344•site>•c5•state_1><save_gi344•<string_gi344•site>•c5•gen_<load_gi344•<string_gi344•site>•epoch=0>>
+  poke:
+  - self: true
+    pars: gi344•dispatch, core, <load_gi344•<string_gi344•site>•epoch=0>, c5, GoblinShaman, 0, <load_gi344•<string_gi344•site>•cycle=0>, 0, 35
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•coreReserve2226
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•coreStarted=0> = 0
+  separate: true
+  exec: <save_gi344•<string_gi344•site>•coreStarted_1>
+- prefab: piece_chest_blackmetal
+  type: change, InUse 1 0
+  filter: int, IsGoblin, 1
+  separate: true
+  poke:
+  - self: true
+    pars: gi344•enroll, legacy
+  - self: true
+    pars: gi344•initialize, legacy
+  - self: true
+    pars: gi344•opened
+  - self: true
+    pars: gi344•payWave2838
+    delay: 0.5
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•opened
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•clears=0> < 4
+  bannedObjects:
+  - prefab: LocationProxy
+    maxDistance: 1
+    maxHeight: 2
+    filters:
+    - int, gi344•ticket, 1
+    - string, gi344•site, <string_gi344•site>
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: LocationProxy
+    data: gi344•openTicket
+    triggerRules: false
+  poke:
+  - self: true
+    pars: gi344•wake
+- prefab: piece_chest_blackmetal
+  type: change, InUse 0 1
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'
+  separate: true
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 1
+    maxHeight: 2
+    filters:
+    - int, gi344•ticket, 1
+    - string, gi344•site, <string_gi344•site>
+    pars: gi344•consumeTicket, <zdo>
+  - self: true
+    pars: gi344•wake
+- prefab: LocationProxy
+  type: poke, gi344•consumeTicket
+  filter: int, gi344•ticket, 1
+  condition: '''<par1>'' = ''<string_gi344•chest>'' AND ''<load_gi344•<string_gi344•site>•usedTicket=none>'' != ''<zdo>'''
+  exec: <save_gi344•<string_gi344•site>•usedTicket_<zdo>>
+  poke:
+  - target: <string_gi344•chest>
+    pars: gi344•request, <string_gi344•site>, <zdo>
+  remove: true
+  triggerRules: false
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•request
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<par1>' = '<string_gi344•site>' AND '<load_gi344•<string_gi344•site>•usedTicket=none>' = '<par2>' AND '<load_gi344•<string_gi344•site>•requestTicket=none>' != '<par2>'
+  exec: <save_gi344•<string_gi344•site>•requestTicket_<par2>>
+  poke:
+  - self: true
+    pars: gi344•admit
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•admit
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <realtime> >= <load_gi344•<string_gi344•site>•nextWave=0> AND <load_gi344•<string_gi344•site>•clears=0> < 4 AND <load_gi344•<string_gi344•site>•a•phase=0> = 0 AND <load_gi344•<string_gi344•site>•b•phase=0> = 0 AND ((<load_gi344•<string_gi344•site>•wavePending2838•1=0> != <load_gi344•<string_gi344•site>•cycle=0> AND <load_gi344•<string_gi344•site>•wavePending2838•5=0> != <load_gi344•<string_gi344•site>•cycle=0>) OR <int_gi344•wavePaid2838•1> = <load_gi344•<string_gi344•site>•cycle=0>) AND (<load_gi344•<string_gi344•site>•wavePending2838•2=0> != <load_gi344•<string_gi344•site>•cycle=0> OR <int_gi344•wavePaid2838•2> = <load_gi344•<string_gi344•site>•cycle=0>) AND (<load_gi344•<string_gi344•site>•wavePending2838•3=0> != <load_gi344•<string_gi344•site>•cycle=0> OR <int_gi344•wavePaid2838•3> = <load_gi344•<string_gi344•site>•cycle=0>) AND (<load_gi344•<string_gi344•site>•wavePending2838•4=0> != <load_gi344•<string_gi344•site>•cycle=0> OR <int_gi344•wavePaid2838•4> = <load_gi344•<string_gi344•site>•cycle=0>)
+  bannedObjects:
+  - prefab: MonsterAI
+    bannedFilters:
+    - int, tamed, 1
+    - int, dead, 1
+    maxDistance: 100
+    maxHeight: 40
+  bannedObjectsLimit: <sub_20_<load_gi344•<string_gi344•site>•clears=0>>
+  poke:
+  - self: true
+    pars: gi344•localCapacity
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•localCapacity
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'
+  bannedObjects:
+  - prefab: Goblin,GoblinArcher,GoblinBrute,GoblinShaman
+    bannedFilters:
+    - int, dead, 1
+    - int, tamed, 1
+    maxDistance: 150
+    maxHeight: 80
+  bannedObjectsLimit: <sub_11_<load_gi344•<string_gi344•site>•clears=0>>
+  poke:
+  - self: true
+    pars: gi344•tryA
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•localCapacity
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'
+  fallback: true
+  poke:
+  - self: true
+    pars: gi344•cue, full
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•admit
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'
+  fallback: true
+  poke:
+  - self: true
+    pars: gi344•cue, busy
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•tryA
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•a•phase=0> = 0 AND <load_gi344•<string_gi344•site>•b•phase=0> = 0 AND <load_gi344•<string_gi344•site>•clears=0> < 4
+  exec: <save++_gi344•<string_gi344•site>•waveSeq><save_gi344•<string_gi344•site>•nextWave_<addlong_<realtime>_20>>
+  poke:
+  - self: true
+    pars: gi344•reserve, a, <load_gi344•<string_gi344•site>•waveSeq=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•tryA
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'
+  fallback: true
+  poke:
+  - self: true
+    pars: gi344•cue, busy
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•reserve
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<par1>' = 'a' AND <load_gi344•<string_gi344•site>•a•phase=0> = 0
+  exec: <save_gi344•<string_gi344•site>•a•phase_1><save_gi344•<string_gi344•site>•a•gen_<par2>><save_gi344•<string_gi344•site>•a•cycle_<load_gi344•<string_gi344•site>•cycle=0>><save_gi344•<string_gi344•site>•a0•state_1><save_gi344•<string_gi344•site>•a0•gen_<par2>><save_gi344•<string_gi344•site>•a0•actor_none><save_gi344•<string_gi344•site>•a1•state_1><save_gi344•<string_gi344•site>•a1•gen_<par2>><save_gi344•<string_gi344•site>•a1•actor_none><save_gi344•<string_gi344•site>•a2•state_1><save_gi344•<string_gi344•site>•a2•gen_<par2>><save_gi344•<string_gi344•site>•a2•actor_none><save_gi344•<string_gi344•site>•a3•state_1><save_gi344•<string_gi344•site>•a3•gen_<par2>><save_gi344•<string_gi344•site>•a3•actor_none><save_gi344•<string_gi344•site>•a•size_<addlong_<addlong_<load_gi344•<string_gi344•site>•clears=0>_1>_3>><save_gi344•<string_gi344•site>•a4•state_<gi344•binary•<ge_<addlong_<addlong_<load_gi344•<string_gi344•site>•clears=0>_1>_3>_5=false>>><save_gi344•<string_gi344•site>•a4•gen_<par2>><save_gi344•<string_gi344•site>•a4•actor_none><save_gi344•<string_gi344•site>•a5•state_<gi344•binary•<ge_<addlong_<addlong_<load_gi344•<string_gi344•site>•clears=0>_1>_3>_6=false>>><save_gi344•<string_gi344•site>•a5•gen_<par2>><save_gi344•<string_gi344•site>•a5•actor_none><save_gi344•<string_gi344•site>•a6•state_<gi344•binary•<ge_<addlong_<addlong_<load_gi344•<string_gi344•site>•clears=0>_1>_3>_7=false>>><save_gi344•<string_gi344•site>•a6•gen_<par2>><save_gi344•<string_gi344•site>•a6•actor_none>
+  poke:
+  - self: true
+    pars: gi344•chooseCaptain, a, <par2>
+  - self: true
+    pars: gi344•launch, a, <par2>
+  - self: true
+    pars: gi344•cue, alarm
+  - self: true
+    pars: gi344•wake
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•reserve
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<par1>' = 'b' AND <load_gi344•<string_gi344•site>•b•phase=0> = 0
+  exec: <save_gi344•<string_gi344•site>•b•phase_1><save_gi344•<string_gi344•site>•b•gen_<par2>><save_gi344•<string_gi344•site>•b•cycle_<load_gi344•<string_gi344•site>•cycle=0>><save_gi344•<string_gi344•site>•b0•state_1><save_gi344•<string_gi344•site>•b0•gen_<par2>><save_gi344•<string_gi344•site>•b0•actor_none><save_gi344•<string_gi344•site>•b1•state_1><save_gi344•<string_gi344•site>•b1•gen_<par2>><save_gi344•<string_gi344•site>•b1•actor_none><save_gi344•<string_gi344•site>•b2•state_1><save_gi344•<string_gi344•site>•b2•gen_<par2>><save_gi344•<string_gi344•site>•b2•actor_none><save_gi344•<string_gi344•site>•b3•state_1><save_gi344•<string_gi344•site>•b3•gen_<par2>><save_gi344•<string_gi344•site>•b3•actor_none>
+  poke:
+  - self: true
+    pars: gi344•chooseCaptain, b, <par2>
+  - self: true
+    pars: gi344•launch, b, <par2>
+  - self: true
+    pars: gi344•cue, alarm
+  - self: true
+    pars: gi344•wake
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•chooseCaptain
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•clears=0> >= 2 AND <load_gi344•<string_gi344•site>•captainAssigned=0> = 0 AND <load_gi344•<string_gi344•site>•rewardStage=0> = 0
+  exec: <save_gi344•<string_gi344•site>•captainAssigned_1><save_gi344•<string_gi344•site>•<par1>•captain_1>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•launch
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'
+    AND '<par1>' = 'a' AND '<par2>' = '<load_gi344•<string_gi344•site>•a•gen=0>'
+  poke:
+  - self: true
+    pars: gi344•dispatch, a, <par2>, a0, Goblin, 0, <load_gi344•<string_gi344•site>•a•cycle=0>, 0, 80
+  - self: true
+    pars: gi344•dispatch, a, <par2>, a1, Goblin, 0, <load_gi344•<string_gi344•site>•a•cycle=0>, 0, 80
+  - self: true
+    pars: gi344•dispatch, a, <par2>, a2, GoblinArcher, 0, <load_gi344•<string_gi344•site>•a•cycle=0>, 0, 80
+
+  - self: true
+    pars: gi344•dispatch, a, <par2>, a4, Goblin, 0, <load_gi344•<string_gi344•site>•a•cycle=0>, 0, 80
+  - self: true
+    pars: gi344•dispatch, a, <par2>, a5, GoblinBrute, 0, <load_gi344•<string_gi344•site>•a•cycle=0>, 0, 80
+  - self: true
+    pars: gi344•dispatch, a, <par2>, a6, GoblinShaman, 0, <load_gi344•<string_gi344•site>•a•cycle=0>, 0, 80
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•launch
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<par1>' = 'a' AND '<par2>' = '<load_gi344•<string_gi344•site>•a•gen=0>' AND <load_gi344•<string_gi344•site>•a•captain=0> = 0
+  poke:
+  - self: true
+    pars: gi344•dispatch, a, <par2>, a3, GoblinShaman, 0, <load_gi344•<string_gi344•site>•a•cycle=0>, 0, 80
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•launch
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<par1>' = 'a' AND '<par2>' = '<load_gi344•<string_gi344•site>•a•gen=0>' AND <load_gi344•<string_gi344•site>•a•captain=0> = 1
+  poke:
+  - self: true
+    pars: gi344•dispatch, a, <par2>, a3, GoblinBrute, 1, <load_gi344•<string_gi344•site>•a•cycle=0>, 0, 80
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•launch
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'
+    AND '<par1>' = 'b' AND '<par2>' = '<load_gi344•<string_gi344•site>•b•gen=0>'
+  poke:
+  - self: true
+    pars: gi344•dispatch, b, <par2>, b0, Goblin, 0, <load_gi344•<string_gi344•site>•b•cycle=0>, 0, 80
+  - self: true
+    pars: gi344•dispatch, b, <par2>, b1, Goblin, 0, <load_gi344•<string_gi344•site>•b•cycle=0>, 0, 80
+  - self: true
+    pars: gi344•dispatch, b, <par2>, b2, GoblinArcher, 0, <load_gi344•<string_gi344•site>•b•cycle=0>, 0, 80
+
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•launch
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<par1>' = 'b' AND '<par2>' = '<load_gi344•<string_gi344•site>•b•gen=0>' AND <load_gi344•<string_gi344•site>•b•captain=0> = 0
+  poke:
+  - self: true
+    pars: gi344•dispatch, b, <par2>, b3, GoblinShaman, 0, <load_gi344•<string_gi344•site>•b•cycle=0>, 0, 80
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•launch
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<par1>' = 'b' AND '<par2>' = '<load_gi344•<string_gi344•site>•b•gen=0>' AND <load_gi344•<string_gi344•site>•b•captain=0> = 1
+  poke:
+  - self: true
+    pars: gi344•dispatch, b, <par2>, b3, GoblinBrute, 1, <load_gi344•<string_gi344•site>•b•cycle=0>, 0, 80
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•dispatch
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND ('<par3>' = 'c0' OR '<par3>' = 'c1' OR '<par3>' = 'c2' OR '<par3>' = 'c3' OR '<par3>' = 'c4' OR '<par3>' = 'c5') AND <load_gi344•<string_gi344•site>•<par3>•state=0> = 1 AND <load_gi344•<string_gi344•site>•<par3>•gen=0> = <par2>
+  poke:
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - string, gi344•site, <string_gi344•site>
+    - int, gi344•role, <gi344•dispatchCoreRole2865•<lower_<trim_<par3>>>>
+    maxDistance: 80
+    maxHeight: 40
+    limit: 40
+    pars: gi344•birth, <string_gi344•site>, <zdo>, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•dispatch
+  condition: >-
+    <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND
+    ('‖slot•<par3>‖' IN '‖slot•a0‖,‖slot•a1‖,‖slot•a2‖,‖slot•a3‖,‖slot•a4‖,‖slot•a5‖,‖slot•a6‖,‖slot•b0‖,‖slot•b1‖,‖slot•b2‖,‖slot•b3‖') AND <load_gi344•<string_gi344•site>•<par3>•state=0> = 1
+    AND <load_gi344•<string_gi344•site>•<par3>•gen=0> = <par2>
+  poke:
+  - prefab: LocationProxy
+    filters:
+    - int, gi344•socket, 1
+    - string, gi344•site, <string_gi344•site>
+    - int, gi344•role, 7;16
+    maxDistance: 80
+    maxHeight: 40
+    limit: 40
+    pars: gi344•birth, <string_gi344•site>, <zdo>, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>
+- prefab: LocationProxy
+  type: poke, gi344•birth
+  condition: <int_gi344•socket> = 1 AND '<par1>' = '<string_gi344•site>' AND '<par2>' = '<string_gi344•chest>' AND <load_gi344•<par1>•<par5>•state=0> = 1 AND <load_gi344•<par1>•<par5>•gen=0> = <par4>
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 12
+    maxHeight: 30
+  - prefab: Player_tombstone
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: Karve,VikingShip,VikingShip_Ashlands
+    maxDistance: 6
+    maxHeight: 12
+  - prefab: MonsterAI
+    maxDistance: 2
+    maxHeight: 3
+    bannedFilter: int, dead, 1
+  bannedObjectsLimit: 1
+  exec: <save_gi344•<par1>•<par5>•state_2>
+  spawn:
+  - prefab: <par6>
+    data: gi344•actor<par7>
+    pos: 0,0,0.5
+    snap: <ne_<eq_<par3>_core>•<ge_<y>_32>_true•true>
+    triggerRules: true
+- prefab: Goblin,GoblinArcher,GoblinBrute,GoblinShaman
+  type: create
+  separate: true
+  condition: <int_gi344•actor> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND <load_gi344•<string_gi344•site>•<string_gi344•slot>•gen=0> = <int_gi344•generation> AND <load_gi344•<string_gi344•site>•<string_gi344•slot>•state=0> = 2 AND '<load_gi344•<string_gi344•site>•<string_gi344•slot>•actor=none>' = 'none'
+  exec: <save_gi344•<string_gi344•site>•<string_gi344•slot>•actor_<zdo>><save_gi344•<string_gi344•site>•<string_gi344•slot>•state_3>
+  poke:
+  - self: true
+    pars: gi344•actorReady
+    delay: 0.1
+- prefab: Goblin,GoblinArcher,GoblinBrute,GoblinShaman
+  type: poke, gi344•actorReady
+  condition: <int_gi344•actor> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND <load_gi344•<string_gi344•site>•<string_gi344•slot>•gen=0> = <int_gi344•generation> AND '<load_gi344•<string_gi344•site>•<string_gi344•slot>•actor=none>' = '<zdo>'
+  objectRpc:
+  - name: Alert
+  poke:
+  - target: <load_gi344•<string_gi344•site>•owner=none>
+    parameter: gi344•wake
+- prefab: Goblin,GoblinArcher,GoblinBrute,GoblinShaman
+  type: destroy
+  separate: true
+  condition: <int_gi344•actor> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND <load_gi344•<string_gi344•site>•<string_gi344•slot>•gen=0> = <int_gi344•generation> AND <load_gi344•<string_gi344•site>•<string_gi344•slot>•state=0> = 3
+  exec: <save_gi344•<string_gi344•site>•<string_gi344•slot>•actor_<zdo>>
+  poke:
+  - self: true
+    pars: gi344•combatDeath
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+- prefab: Goblin,GoblinArcher,GoblinBrute,GoblinShaman
+  type: poke, gi344•combatDeath
+  condition: <int_gi344•actor> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND <load_gi344•<string_gi344•site>•<string_gi344•slot>•gen=0> = <int_gi344•generation> AND '<load_gi344•<string_gi344•site>•<string_gi344•slot>•actor=none>' = '<zdo>' AND <load_gi344•<string_gi344•site>•<string_gi344•slot>•state=0> = 3 AND <float_health> <= 0
+  bannedFilters:
+  - int, enigma•nonKillDeparture, 1
+  - int, nonKillDeparture, 1
+  - int, e21•reset•condemned, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  exec: <save_gi344•<string_gi344•site>•<string_gi344•slot>•state_4>
+  poke:
+  - target: <load_gi344•<string_gi344•site>•owner=none>
+    pars: gi344•settleGroup, <string_gi344•group>, <int_gi344•generation>
+  - self: true
+    parameter: gi344•captainDeath
+- prefab: Goblin,GoblinArcher,GoblinBrute,GoblinShaman
+  type: poke, gi344•captainDeath
+  condition: <int_gi344•actor> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND <load_gi344•<string_gi344•site>•<string_gi344•slot>•gen=0> = <int_gi344•generation> AND <int_gi344•captain> = 1 AND <load_gi344•<string_gi344•site>•cycle=0> = <int_gi344•cycle> AND <load_gi344•<string_gi344•site>•rewardStage=0> = 0 AND <load_gi344•<string_gi344•site>•<string_gi344•slot>•state=0> = 4
+  exec: <save_gi344•<string_gi344•site>•rewardStage_1>
+  poke:
+  - target: <load_gi344•<string_gi344•site>•owner=none>
+    pars: gi344•captainReward, <int_gi344•cycle>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•settleGroup
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<par1>' = 'a' AND <load_gi344•<string_gi344•site>•a•phase=0> = 1 AND <load_gi344•<string_gi344•site>•a•gen=0> = <par2> AND <load_gi344•<string_gi344•site>•a0•state=0> = 4 AND <load_gi344•<string_gi344•site>•a1•state=0> = 4 AND <load_gi344•<string_gi344•site>•a2•state=0> = 4 AND <load_gi344•<string_gi344•site>•a3•state=0> = 4 AND (<load_gi344•<string_gi344•site>•a•size=4> < 5 OR <load_gi344•<string_gi344•site>•a4•state=0> = 4) AND (<load_gi344•<string_gi344•site>•a•size=4> < 6 OR <load_gi344•<string_gi344•site>•a5•state=0> = 4) AND (<load_gi344•<string_gi344•site>•a•size=4> < 7 OR <load_gi344•<string_gi344•site>•a6•state=0> = 4)
+  exec: <save_gi344•<string_gi344•site>•a•phase_0><save++_gi344•<string_gi344•site>•clears><save_gi344•<string_gi344•site>•a•captain_0><save_gi344•<string_gi344•site>•wavePending2838•<addlong_<load_gi344•<string_gi344•site>•clears=0>_<load_gi344•<string_gi344•site>•waveOrderShift4637=1>>_<load_gi344•<string_gi344•site>•cycle=0>>
+  spawn:
+  - prefab: lightningAOE
+    data: visualfx
+    triggerRules: false
+  poke:
+  - self: true
+    pars: gi344•cue, cleared
+  - self: true
+    pars: gi344•payWave2838
+    delay: 0.5
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•settleGroup
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<par1>' = 'a' AND <load_gi344•<string_gi344•site>•a•phase=0> = 1 AND <load_gi344•<string_gi344•site>•a•gen=0> = <par2> AND <load_gi344•<string_gi344•site>•a0•state=0> >= 4 AND <load_gi344•<string_gi344•site>•a1•state=0> >= 4 AND <load_gi344•<string_gi344•site>•a2•state=0> >= 4 AND <load_gi344•<string_gi344•site>•a3•state=0> >= 4 AND (<load_gi344•<string_gi344•site>•a•size=4> < 5 OR <load_gi344•<string_gi344•site>•a4•state=0> >= 4) AND (<load_gi344•<string_gi344•site>•a•size=4> < 6 OR <load_gi344•<string_gi344•site>•a5•state=0> >= 4) AND (<load_gi344•<string_gi344•site>•a•size=4> < 7 OR <load_gi344•<string_gi344•site>•a6•state=0> >= 4)
+  fallback: true
+  exec: <save_gi344•<string_gi344•site>•a•phase_0><save_gi344•<string_gi344•site>•a•captain_0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•settleGroup
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<par1>' = 'b' AND <load_gi344•<string_gi344•site>•b•phase=0> = 1 AND <load_gi344•<string_gi344•site>•b•gen=0> = <par2> AND <load_gi344•<string_gi344•site>•b0•state=0> = 4 AND <load_gi344•<string_gi344•site>•b1•state=0> = 4 AND <load_gi344•<string_gi344•site>•b2•state=0> = 4 AND <load_gi344•<string_gi344•site>•b3•state=0> = 4
+  exec: <save_gi344•<string_gi344•site>•b•phase_0><save++_gi344•<string_gi344•site>•clears><save_gi344•<string_gi344•site>•b•captain_0><save_gi344•<string_gi344•site>•wavePending2838•<addlong_<load_gi344•<string_gi344•site>•clears=0>_<load_gi344•<string_gi344•site>•waveOrderShift4637=1>>_<load_gi344•<string_gi344•site>•cycle=0>>
+  spawn:
+  - prefab: lightningAOE
+    data: visualfx
+    triggerRules: false
+  poke:
+  - self: true
+    pars: gi344•cue, cleared
+  - self: true
+    pars: gi344•payWave2838
+    delay: 0.5
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•settleGroup
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<par1>' = 'b' AND <load_gi344•<string_gi344•site>•b•phase=0> = 1 AND <load_gi344•<string_gi344•site>•b•gen=0> = <par2> AND <load_gi344•<string_gi344•site>•b0•state=0> >= 4 AND <load_gi344•<string_gi344•site>•b1•state=0> >= 4 AND <load_gi344•<string_gi344•site>•b2•state=0> >= 4 AND <load_gi344•<string_gi344•site>•b3•state=0> >= 4
+  fallback: true
+  exec: <save_gi344•<string_gi344•site>•b•phase_0><save_gi344•<string_gi344•site>•b•captain_0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•captainReward
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <par1> = <load_gi344•<string_gi344•site>•cycle=0> AND <load_gi344•<string_gi344•site>•rewardStage=0> = 1
+  exec: <save_gi344•<string_gi344•site>•rewardStage_2>
+  spawn:
+  - prefab: piece_chest_wood
+    pos: 1,0,0
+    data: gi344•captainReward
+    triggerRules: true
+  poke:
+  - self: true
+    pars: gi344•cue, captain
+- prefab: piece_chest_wood
+  type: create
+  separate: true
+  filter: int, gi344•reward, 1
+  condition: <load_gi344•<string_gi344•site>•cycle=0> = <int_gi344•cycle> AND <load_gi344•<string_gi344•site>•rewardStage=0> = 2
+  exec: <save_gi344•<string_gi344•site>•rewardStage_3>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•recoverReward
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•rewardStage=0> = 1
+  poke:
+  - self: true
+    pars: gi344•captainReward, <load_gi344•<string_gi344•site>•cycle=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•recoverReward
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•rewardStage=0> = 2
+  poke:
+  - prefab: piece_chest_wood
+    filters:
+    - int, gi344•reward, 1
+    - string, gi344•site, <string_gi344•site>
+    - int, gi344•cycle, <load_gi344•<string_gi344•site>•cycle=0>
+    maxDistance: 12
+    maxHeight: 12
+    limit: 1
+    parameter: gi344•rewardReceipt
+- prefab: piece_chest_wood
+  type: poke, gi344•rewardReceipt
+  filter: int, gi344•reward, 1
+  condition: <load_gi344•<string_gi344•site>•cycle=0> = <int_gi344•cycle> AND <load_gi344•<string_gi344•site>•rewardStage=0> = 2
+  exec: <save_gi344•<string_gi344•site>•rewardStage_3>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•wake
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•pollDue=0> <= <realtime>
+  exec: <save++_gi344•<string_gi344•site>•pollGen><save_gi344•<string_gi344•site>•pollDue_<addlong_<realtime>_5>>
+  poke:
+  - self: true
+    pars: gi344•observe, <load_gi344•<string_gi344•site>•pollGen=0>, <load_gi344•<string_gi344•site>•pollDue=0>
+    delay: 5
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•observe
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <par1> = <load_gi344•<string_gi344•site>•pollGen=0> AND <par2> = <load_gi344•<string_gi344•site>•pollDue=0> AND <realtime> >= <par2>
+  objects:
+  - prefab: Player
+    maxDistance: 150
+    maxHeight: 80
+  objectsLimit: 1
+  exec: <save_gi344•<string_gi344•site>•lastSeen_<realtime>><save_gi344•<string_gi344•site>•pollDue_0>
+  poke:
+  - self: <eq_<load_gi344•<string_gi344•site>•stockStage=0>_1>
+    pars: gi344•stockReceipt
+  - self: true
+    pars: gi344•recoverReward
+  - self: <le_<sublong_<load_gi344•<string_gi344•site>•auditDue=0>_<realtime>>_1>
+    pars: gi344•auditActors
+  - self: <eq_<load_gi344•<string_gi344•site>•coreStarted=0>_0>
+    pars: gi344•core
+  - self: true
+    pars: gi344•recoverSlots
+  - self: <le_<sublong_<load_gi344•<string_gi344•site>•treasuryDue=0>_<realtime>>_1>
+    pars: gi344•refill
+  - self: true
+    pars: gi344•wake
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•observe
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <par1> = <load_gi344•<string_gi344•site>•pollGen=0> AND <par2> = <load_gi344•<string_gi344•site>•pollDue=0> AND <realtime> >= <par2> AND <realtime> < <addlong_<load_gi344•<string_gi344•site>•lastSeen=0>_600>
+  fallback: true
+  exec: <save_gi344•<string_gi344•site>•pollDue_0>
+  poke:
+  - self: true
+    pars: gi344•wake
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•observe
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <par1> = <load_gi344•<string_gi344•site>•pollGen=0> AND <par2> = <load_gi344•<string_gi344•site>•pollDue=0> AND <realtime> >= <par2> AND <realtime> >= <addlong_<load_gi344•<string_gi344•site>•lastSeen=0>_600>
+  fallback: true
+  exec: <save_gi344•<string_gi344•site>•pollDue_0>
+  poke:
+  - self: <le_<sublong_<load_gi344•<string_gi344•site>•auditDue=0>_<realtime>>_1>
+    pars: gi344•auditActors
+  - self: true
+    pars: gi344•retireResponses
+  - self: true
+    pars: gi344•recoverCore
+  - self: <le_<sublong_<load_gi344•<string_gi344•site>•treasuryDue=0>_<realtime>>_1>
+    pars: gi344•refill
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•recoverSlots
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•c0•state=0> = 1
+  poke:
+  - self: true
+    pars: gi344•dispatch, core, <load_gi344•<string_gi344•site>•c0•gen=0>, c0, Goblin, 0, <load_gi344•<string_gi344•site>•cycle=0>, 12, 70
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•recoverSlots
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•c1•state=0> = 1
+  poke:
+  - self: true
+    pars: gi344•dispatch, core, <load_gi344•<string_gi344•site>•c1•gen=0>, c1, Goblin, 0, <load_gi344•<string_gi344•site>•cycle=0>, 12, 70
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•recoverSlots
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•c2•state=0> = 1
+  poke:
+  - self: true
+    pars: gi344•dispatch, core, <load_gi344•<string_gi344•site>•c2•gen=0>, c2, GoblinArcher, 0, <load_gi344•<string_gi344•site>•cycle=0>, 0, 40
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•recoverSlots
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•c3•state=0> = 1
+  poke:
+  - self: true
+    pars: gi344•dispatch, core, <load_gi344•<string_gi344•site>•c3•gen=0>, c3, GoblinArcher, 0, <load_gi344•<string_gi344•site>•cycle=0>, 0, 40
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•recoverSlots
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•c4•state=0> = 1
+  poke:
+  - self: true
+    pars: gi344•dispatch, core, <load_gi344•<string_gi344•site>•c4•gen=0>, c4, Goblin, 0, <load_gi344•<string_gi344•site>•cycle=0>, 0, 30
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•recoverSlots
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•c5•state=0> = 1
+  poke:
+  - self: true
+    pars: gi344•dispatch, core, <load_gi344•<string_gi344•site>•c5•gen=0>, c5, GoblinShaman, 0, <load_gi344•<string_gi344•site>•cycle=0>, 0, 35
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•recoverSlots
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•a•phase=0> = 1
+  poke:
+  - self: true
+    pars: gi344•settleGroup, a, <load_gi344•<string_gi344•site>•a•gen=0>
+  - self: true
+    pars: gi344•launch, a, <load_gi344•<string_gi344•site>•a•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•recoverSlots
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•b•phase=0> = 1
+  poke:
+  - self: true
+    pars: gi344•settleGroup, b, <load_gi344•<string_gi344•site>•b•gen=0>
+  - self: true
+    pars: gi344•launch, b, <load_gi344•<string_gi344•site>•b•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•retireResponses
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•a0•state=0> = 3
+  poke:
+  - target: <load_gi344•<string_gi344•site>•a0•actor=none>
+    pars: gi344•retire, <string_gi344•site>, a0, <load_gi344•<string_gi344•site>•a0•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•retireResponses
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•a0•state=0> = 1
+  exec: <save_gi344•<string_gi344•site>•a0•state_5>
+  poke:
+  - self: true
+    pars: gi344•settleGroup, a, <load_gi344•<string_gi344•site>•a0•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•retireResponses
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•a1•state=0> = 3
+  poke:
+  - target: <load_gi344•<string_gi344•site>•a1•actor=none>
+    pars: gi344•retire, <string_gi344•site>, a1, <load_gi344•<string_gi344•site>•a1•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•retireResponses
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•a1•state=0> = 1
+  exec: <save_gi344•<string_gi344•site>•a1•state_5>
+  poke:
+  - self: true
+    pars: gi344•settleGroup, a, <load_gi344•<string_gi344•site>•a1•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•retireResponses
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•a2•state=0> = 3
+  poke:
+  - target: <load_gi344•<string_gi344•site>•a2•actor=none>
+    pars: gi344•retire, <string_gi344•site>, a2, <load_gi344•<string_gi344•site>•a2•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•retireResponses
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•a4•state=0> = 3
+  poke:
+  - target: <load_gi344•<string_gi344•site>•a4•actor=none>
+    pars: gi344•retire, <string_gi344•site>, a4, <load_gi344•<string_gi344•site>•a4•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•retireResponses
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•a5•state=0> = 3
+  poke:
+  - target: <load_gi344•<string_gi344•site>•a5•actor=none>
+    pars: gi344•retire, <string_gi344•site>, a5, <load_gi344•<string_gi344•site>•a5•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•retireResponses
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•a6•state=0> = 3
+  poke:
+  - target: <load_gi344•<string_gi344•site>•a6•actor=none>
+    pars: gi344•retire, <string_gi344•site>, a6, <load_gi344•<string_gi344•site>•a6•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•retireResponses
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•a2•state=0> = 1
+  exec: <save_gi344•<string_gi344•site>•a2•state_5>
+  poke:
+  - self: true
+    pars: gi344•settleGroup, a, <load_gi344•<string_gi344•site>•a2•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•retireResponses
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•a4•state=0> = 1
+  exec: <save_gi344•<string_gi344•site>•a4•state_5>
+  poke:
+  - self: true
+    pars: gi344•settleGroup, a, <load_gi344•<string_gi344•site>•a4•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•retireResponses
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•a5•state=0> = 1
+  exec: <save_gi344•<string_gi344•site>•a5•state_5>
+  poke:
+  - self: true
+    pars: gi344•settleGroup, a, <load_gi344•<string_gi344•site>•a5•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•retireResponses
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•a6•state=0> = 1
+  exec: <save_gi344•<string_gi344•site>•a6•state_5>
+  poke:
+  - self: true
+    pars: gi344•settleGroup, a, <load_gi344•<string_gi344•site>•a6•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•retireResponses
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•a3•state=0> = 3
+  poke:
+  - target: <load_gi344•<string_gi344•site>•a3•actor=none>
+    pars: gi344•retire, <string_gi344•site>, a3, <load_gi344•<string_gi344•site>•a3•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•retireResponses
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•a3•state=0> = 1
+  exec: <save_gi344•<string_gi344•site>•a3•state_5>
+  poke:
+  - self: true
+    pars: gi344•retiredSlot, a3
+  - self: true
+    pars: gi344•settleGroup, a, <load_gi344•<string_gi344•site>•a3•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•retireResponses
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•b0•state=0> = 3
+  poke:
+  - target: <load_gi344•<string_gi344•site>•b0•actor=none>
+    pars: gi344•retire, <string_gi344•site>, b0, <load_gi344•<string_gi344•site>•b0•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•retireResponses
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•b0•state=0> = 1
+  exec: <save_gi344•<string_gi344•site>•b0•state_5>
+  poke:
+  - self: true
+    pars: gi344•settleGroup, b, <load_gi344•<string_gi344•site>•b0•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•retireResponses
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•b1•state=0> = 3
+  poke:
+  - target: <load_gi344•<string_gi344•site>•b1•actor=none>
+    pars: gi344•retire, <string_gi344•site>, b1, <load_gi344•<string_gi344•site>•b1•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•retireResponses
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•b1•state=0> = 1
+  exec: <save_gi344•<string_gi344•site>•b1•state_5>
+  poke:
+  - self: true
+    pars: gi344•settleGroup, b, <load_gi344•<string_gi344•site>•b1•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•retireResponses
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•b2•state=0> = 3
+  poke:
+  - target: <load_gi344•<string_gi344•site>•b2•actor=none>
+    pars: gi344•retire, <string_gi344•site>, b2, <load_gi344•<string_gi344•site>•b2•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•retireResponses
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•b2•state=0> = 1
+  exec: <save_gi344•<string_gi344•site>•b2•state_5>
+  poke:
+  - self: true
+    pars: gi344•settleGroup, b, <load_gi344•<string_gi344•site>•b2•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•retireResponses
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•b3•state=0> = 3
+  poke:
+  - target: <load_gi344•<string_gi344•site>•b3•actor=none>
+    pars: gi344•retire, <string_gi344•site>, b3, <load_gi344•<string_gi344•site>•b3•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•retireResponses
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•b3•state=0> = 1
+  exec: <save_gi344•<string_gi344•site>•b3•state_5>
+  poke:
+  - self: true
+    pars: gi344•retiredSlot, b3
+  - self: true
+    pars: gi344•settleGroup, b, <load_gi344•<string_gi344•site>•b3•gen=0>
+- prefab: Goblin,GoblinArcher,GoblinBrute,GoblinShaman
+  type: poke, gi344•retire
+  condition: <int_gi344•actor> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND <load_gi344•<string_gi344•site>•<string_gi344•slot>•gen=0> = <int_gi344•generation> AND '<par1>' = '<string_gi344•site>' AND '<par2>' = '<string_gi344•slot>' AND <par3> = <int_gi344•generation> AND '<load_gi344•<string_gi344•site>•<string_gi344•slot>•actor=none>' = '<zdo>' AND <int_tamed> = 0
+  exec: <save_gi344•<string_gi344•site>•<string_gi344•slot>•state_5>
+  poke:
+  - self: true
+    pars: gi344•retiredCaptain
+  - target: <load_gi344•<string_gi344•site>•owner=none>
+    pars: gi344•settleGroup, <string_gi344•group>, <int_gi344•generation>
+  remove: true
+  triggerRules: false
+- prefab: Goblin,GoblinArcher,GoblinBrute,GoblinShaman
+  type: poke, gi344•retiredCaptain
+  condition: <int_gi344•actor> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND <load_gi344•<string_gi344•site>•<string_gi344•slot>•gen=0> = <int_gi344•generation> AND <int_gi344•captain> = 1 AND <load_gi344•<string_gi344•site>•rewardStage=0> = 0 AND <load_gi344•<string_gi344•site>•cycle=0> = <int_gi344•cycle>
+  exec: <save_gi344•<string_gi344•site>•captainAssigned_0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•recoverCore
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•c0•state=0> >= 4
+  exec: <save_gi344•<string_gi344•site>•c0•state_1><save_gi344•<string_gi344•site>•c0•actor_none><save++_gi344•<string_gi344•site>•c0•gen>
+  poke:
+  - self: true
+    pars: gi344•dispatch, core, <load_gi344•<string_gi344•site>•c0•gen=0>, c0, Goblin, 0, <load_gi344•<string_gi344•site>•cycle=0>, 12, 70
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•recoverCore
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•c1•state=0> >= 4
+  exec: <save_gi344•<string_gi344•site>•c1•state_1><save_gi344•<string_gi344•site>•c1•actor_none><save++_gi344•<string_gi344•site>•c1•gen>
+  poke:
+  - self: true
+    pars: gi344•dispatch, core, <load_gi344•<string_gi344•site>•c1•gen=0>, c1, Goblin, 0, <load_gi344•<string_gi344•site>•cycle=0>, 12, 70
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•recoverCore
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•c2•state=0> >= 4
+  exec: <save_gi344•<string_gi344•site>•c2•state_1><save_gi344•<string_gi344•site>•c2•actor_none><save++_gi344•<string_gi344•site>•c2•gen>
+  poke:
+  - self: true
+    pars: gi344•dispatch, core, <load_gi344•<string_gi344•site>•c2•gen=0>, c2, GoblinArcher, 0, <load_gi344•<string_gi344•site>•cycle=0>, 0, 40
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•recoverCore
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•c3•state=0> >= 4
+  exec: <save_gi344•<string_gi344•site>•c3•state_1><save_gi344•<string_gi344•site>•c3•actor_none><save++_gi344•<string_gi344•site>•c3•gen>
+  poke:
+  - self: true
+    pars: gi344•dispatch, core, <load_gi344•<string_gi344•site>•c3•gen=0>, c3, GoblinArcher, 0, <load_gi344•<string_gi344•site>•cycle=0>, 0, 40
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•recoverCore
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•c4•state=0> >= 4
+  exec: <save_gi344•<string_gi344•site>•c4•state_1><save_gi344•<string_gi344•site>•c4•actor_none><save++_gi344•<string_gi344•site>•c4•gen>
+  poke:
+  - self: true
+    pars: gi344•dispatch, core, <load_gi344•<string_gi344•site>•c4•gen=0>, c4, Goblin, 0, <load_gi344•<string_gi344•site>•cycle=0>, 0, 30
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•recoverCore
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•c5•state=0> >= 4
+  exec: <save_gi344•<string_gi344•site>•c5•state_1><save_gi344•<string_gi344•site>•c5•actor_none><save++_gi344•<string_gi344•site>•c5•gen>
+  poke:
+  - self: true
+    pars: gi344•dispatch, core, <load_gi344•<string_gi344•site>•c5•gen=0>, c5, GoblinShaman, 0, <load_gi344•<string_gi344•site>•cycle=0>, 0, 35
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•auditActors
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <realtime> >= <load_gi344•<string_gi344•site>•auditDue=0>
+  exec: <save_gi344•<string_gi344•site>•auditDue_<addlong_<realtime>_30>><save_gi344•<string_gi344•site>•cacheMissing_0>
+  poke:
+  - self: <eq_<load_gi344•<string_gi344•site>•c0•state=0>_3>
+    pars: gi344•auditSlot, c0
+  - self: <eq_<load_gi344•<string_gi344•site>•c1•state=0>_3>
+    pars: gi344•auditSlot, c1
+  - self: <eq_<load_gi344•<string_gi344•site>•c2•state=0>_3>
+    pars: gi344•auditSlot, c2
+  - self: <eq_<load_gi344•<string_gi344•site>•c3•state=0>_3>
+    pars: gi344•auditSlot, c3
+  - self: <eq_<load_gi344•<string_gi344•site>•c4•state=0>_3>
+    pars: gi344•auditSlot, c4
+  - self: <eq_<load_gi344•<string_gi344•site>•c5•state=0>_3>
+    pars: gi344•auditSlot, c5
+  - self: <eq_<load_gi344•<string_gi344•site>•a0•state=0>_3>
+    pars: gi344•auditSlot, a0
+  - self: <eq_<load_gi344•<string_gi344•site>•a1•state=0>_3>
+    pars: gi344•auditSlot, a1
+  - self: <eq_<load_gi344•<string_gi344•site>•a2•state=0>_3>
+    pars: gi344•auditSlot, a2
+  - self: <eq_<load_gi344•<string_gi344•site>•a3•state=0>_3>
+    pars: gi344•auditSlot, a3
+  - self: <eq_<load_gi344•<string_gi344•site>•a4•state=0>_3>
+    pars: gi344•auditSlot, a4
+  - self: <eq_<load_gi344•<string_gi344•site>•a5•state=0>_3>
+    pars: gi344•auditSlot, a5
+  - self: <eq_<load_gi344•<string_gi344•site>•a6•state=0>_3>
+    pars: gi344•auditSlot, a6
+  - self: <eq_<load_gi344•<string_gi344•site>•b0•state=0>_3>
+    pars: gi344•auditSlot, b0
+  - self: <eq_<load_gi344•<string_gi344•site>•b1•state=0>_3>
+    pars: gi344•auditSlot, b1
+  - self: <eq_<load_gi344•<string_gi344•site>•b2•state=0>_3>
+    pars: gi344•auditSlot, b2
+  - self: <eq_<load_gi344•<string_gi344•site>•b3•state=0>_3>
+    pars: gi344•auditSlot, b3
+  - self: <eq_<load_gi344•<string_gi344•site>•cacheMissing=0>_1>
+    pars: gi344•rebindMissing
+  - self: <eq_<load_gi344•<string_gi344•site>•cacheMissing=0>_1>
+    pars: gi344•auditRebound
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•auditSlot
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•<par1>•state=0> = 3
+  exec: <save_gi344•<string_gi344•site>•<par1>•probe_none>
+  poke:
+  - target: <load_gi344•<string_gi344•site>•<par1>•actor=none>
+    pars: gi344•probe, <string_gi344•site>, <par1>, <load_gi344•<string_gi344•site>•<par1>•gen=0>
+  - self: true
+    pars: gi344•recordMissing, <par1>, <load_gi344•<string_gi344•site>•<par1>•gen=0>
+- prefab: Goblin,GoblinArcher,GoblinBrute,GoblinShaman
+  type: poke, gi344•probe
+  condition: <int_gi344•actor> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND <load_gi344•<string_gi344•site>•<string_gi344•slot>•gen=0> = <int_gi344•generation> AND '<par1>' = '<string_gi344•site>' AND '<par2>' = '<string_gi344•slot>' AND <par3> = <int_gi344•generation> AND '<load_gi344•<string_gi344•site>•<string_gi344•slot>•actor=none>' = '<zdo>'
+  exec: <save_gi344•<string_gi344•site>•<string_gi344•slot>•probe_<zdo>>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•recordMissing
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•<par1>•state=0> = 3 AND <load_gi344•<string_gi344•site>•<par1>•gen=0> = <par2> AND '<load_gi344•<string_gi344•site>•<par1>•probe=none>' = 'none'
+  exec: <save_gi344•<string_gi344•site>•cacheMissing_1>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•rebindMissing
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•cacheMissing=0> = 1
+  poke:
+  - prefab: Goblin,GoblinArcher,GoblinBrute,GoblinShaman
+    filters:
+    - int, gi344•actor, 1
+    - string, gi344•site, <string_gi344•site>
+    maxDistance: 150
+    maxHeight: 80
+    limit: 14
+    pars: gi344•rebindLocalActor2848, <string_gi344•site>, <zdo>
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•c0•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•c0•probe=none>_none>_true•true>
+    pars: gi344•auditLocalRebind2848, c0
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•c1•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•c1•probe=none>_none>_true•true>
+    pars: gi344•auditLocalRebind2848, c1
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•c2•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•c2•probe=none>_none>_true•true>
+    pars: gi344•auditLocalRebind2848, c2
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•c3•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•c3•probe=none>_none>_true•true>
+    pars: gi344•auditLocalRebind2848, c3
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•c4•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•c4•probe=none>_none>_true•true>
+    pars: gi344•auditLocalRebind2848, c4
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•c5•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•c5•probe=none>_none>_true•true>
+    pars: gi344•auditLocalRebind2848, c5
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•a0•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•a0•probe=none>_none>_true•true>
+    pars: gi344•auditLocalRebind2848, a0
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•a1•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•a1•probe=none>_none>_true•true>
+    pars: gi344•auditLocalRebind2848, a1
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•a2•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•a2•probe=none>_none>_true•true>
+    pars: gi344•auditLocalRebind2848, a2
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•a3•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•a3•probe=none>_none>_true•true>
+    pars: gi344•auditLocalRebind2848, a3
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•a4•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•a4•probe=none>_none>_true•true>
+    pars: gi344•auditLocalRebind2848, a4
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•a5•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•a5•probe=none>_none>_true•true>
+    pars: gi344•auditLocalRebind2848, a5
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•a6•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•a6•probe=none>_none>_true•true>
+    pars: gi344•auditLocalRebind2848, a6
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•b0•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•b0•probe=none>_none>_true•true>
+    pars: gi344•auditLocalRebind2848, b0
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•b1•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•b1•probe=none>_none>_true•true>
+    pars: gi344•auditLocalRebind2848, b1
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•b2•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•b2•probe=none>_none>_true•true>
+    pars: gi344•auditLocalRebind2848, b2
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•b3•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•b3•probe=none>_none>_true•true>
+    pars: gi344•auditLocalRebind2848, b3
+  - self: true
+    pars: gi344•rebindWorld2848
+  exec: <save_gi344•<string_gi344•site>•cacheMissing_0>
+- prefab: Goblin,GoblinArcher,GoblinBrute,GoblinShaman
+  type: poke, gi344•rebindLocalActor2848
+  condition: <int_gi344•actor> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND <load_gi344•<string_gi344•site>•<string_gi344•slot>•gen=0> = <int_gi344•generation> AND <load_gi344•<string_gi344•site>•<string_gi344•slot>•state=0> = 3 AND '<par1>' = '<string_gi344•site>' AND '<load_gi344•<string_gi344•site>•<string_gi344•slot>•probe=none>' = 'none'
+  exec: <save_gi344•<string_gi344•site>•<string_gi344•slot>•actor_<zdo>>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•auditLocalRebind2848
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•<par1>•state=0> = 3 AND '<load_gi344•<string_gi344•site>•<par1>•probe=none>' = 'none'
+  poke:
+  - target: <load_gi344•<string_gi344•site>•<par1>•actor=none>
+    pars: gi344•probe, <string_gi344•site>, <par1>, <load_gi344•<string_gi344•site>•<par1>•gen=0>
+  - self: true
+    pars: gi344•recordMissing, <par1>, <load_gi344•<string_gi344•site>•<par1>•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•rebindWorld2848
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•cacheMissing=0> = 1
+  poke:
+  - prefab: Goblin,GoblinArcher,GoblinBrute,GoblinShaman
+    filters:
+    - int, gi344•actor, 1
+    - string, gi344•site, <string_gi344•site>
+    maxDistance: 30000
+    maxHeight: 30000
+    limit: 14
+    pars: gi344•rebindActor, <string_gi344•site>, <zdo>
+- prefab: Goblin,GoblinArcher,GoblinBrute,GoblinShaman
+  type: poke, gi344•rebindActor
+  condition: <int_gi344•actor> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND <load_gi344•<string_gi344•site>•<string_gi344•slot>•gen=0> = <int_gi344•generation> AND <load_gi344•<string_gi344•site>•<string_gi344•slot>•state=0> = 3 AND '<par1>' = '<string_gi344•site>'
+  exec: <save_gi344•<string_gi344•site>•<string_gi344•slot>•actor_<zdo>>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•auditRebound
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•cacheMissing=0> = 1
+  poke:
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•c0•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•c0•probe=none>_none>_true•true>
+    pars: gi344•recheckSlot, c0
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•c1•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•c1•probe=none>_none>_true•true>
+    pars: gi344•recheckSlot, c1
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•c2•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•c2•probe=none>_none>_true•true>
+    pars: gi344•recheckSlot, c2
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•c3•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•c3•probe=none>_none>_true•true>
+    pars: gi344•recheckSlot, c3
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•c4•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•c4•probe=none>_none>_true•true>
+    pars: gi344•recheckSlot, c4
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•c5•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•c5•probe=none>_none>_true•true>
+    pars: gi344•recheckSlot, c5
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•a0•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•a0•probe=none>_none>_true•true>
+    pars: gi344•recheckSlot, a0
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•a1•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•a1•probe=none>_none>_true•true>
+    pars: gi344•recheckSlot, a1
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•a2•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•a2•probe=none>_none>_true•true>
+    pars: gi344•recheckSlot, a2
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•a3•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•a3•probe=none>_none>_true•true>
+    pars: gi344•recheckSlot, a3
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•a4•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•a4•probe=none>_none>_true•true>
+    pars: gi344•recheckSlot, a4
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•a5•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•a5•probe=none>_none>_true•true>
+    pars: gi344•recheckSlot, a5
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•a6•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•a6•probe=none>_none>_true•true>
+    pars: gi344•recheckSlot, a6
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•b0•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•b0•probe=none>_none>_true•true>
+    pars: gi344•recheckSlot, b0
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•b1•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•b1•probe=none>_none>_true•true>
+    pars: gi344•recheckSlot, b1
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•b2•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•b2•probe=none>_none>_true•true>
+    pars: gi344•recheckSlot, b2
+  - self: <eq_<eq_<load_gi344•<string_gi344•site>•b3•state=0>_3>•<eq_<load_gi344•<string_gi344•site>•b3•probe=none>_none>_true•true>
+    pars: gi344•recheckSlot, b3
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•recheckSlot
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•<par1>•state=0> = 3 AND '<load_gi344•<string_gi344•site>•<par1>•probe=none>' = 'none'
+  poke:
+  - target: <load_gi344•<string_gi344•site>•<par1>•actor=none>
+    pars: gi344•probe, <string_gi344•site>, <par1>, <load_gi344•<string_gi344•site>•<par1>•gen=0>
+  - self: true
+    pars: gi344•reconcileMissing, <par1>, <load_gi344•<string_gi344•site>•<par1>•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•reconcileMissing
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•<par1>•state=0> = 3 AND <load_gi344•<string_gi344•site>•<par1>•gen=0> = <par2> AND '<load_gi344•<string_gi344•site>•<par1>•probe=none>' = 'none'
+  exec: <save_gi344•<string_gi344•site>•<par1>•state_5>
+  poke:
+  - self: true
+    pars: gi344•retiredSlot, <par1>
+  - self: true
+    pars: gi344•settleGroup, a, <load_gi344•<string_gi344•site>•a•gen=0>
+  - self: true
+    pars: gi344•settleGroup, b, <load_gi344•<string_gi344•site>•b•gen=0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•retiredSlot
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<par1>' = 'a3' AND <load_gi344•<string_gi344•site>•a3•state=0> = 5 AND <load_gi344•<string_gi344•site>•a•captain=0> = 1 AND <load_gi344•<string_gi344•site>•rewardStage=0> = 0 AND <load_gi344•<string_gi344•site>•a•cycle=0> = <load_gi344•<string_gi344•site>•cycle=0>
+  exec: <save_gi344•<string_gi344•site>•captainAssigned_0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•retiredSlot
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<par1>' = 'b3' AND <load_gi344•<string_gi344•site>•b3•state=0> = 5 AND <load_gi344•<string_gi344•site>•b•captain=0> = 1 AND <load_gi344•<string_gi344•site>•rewardStage=0> = 0 AND <load_gi344•<string_gi344•site>•b•cycle=0> = <load_gi344•<string_gi344•site>•cycle=0>
+  exec: <save_gi344•<string_gi344•site>•captainAssigned_0>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•refill
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <realtime> >= <load_gi344•<string_gi344•site>•treasuryDue=0> AND <item_*> = 0 AND <int_InUse> = 0 AND <long_user> = 0 AND <load_gi344•<string_gi344•site>•a•phase=0> = 0 AND <load_gi344•<string_gi344•site>•b•phase=0> = 0 AND <load_gi344•<string_gi344•site>•stockStage=0> != 1 AND <load_gi344•<string_gi344•site>•rewardStage=0> != 1 AND <load_gi344•<string_gi344•site>•rewardStage=0> != 2 AND ((<load_gi344•<string_gi344•site>•wavePending2838•1=0> != <load_gi344•<string_gi344•site>•cycle=0> AND <load_gi344•<string_gi344•site>•wavePending2838•5=0> != <load_gi344•<string_gi344•site>•cycle=0>) OR <int_gi344•wavePaid2838•1> = <load_gi344•<string_gi344•site>•cycle=0>) AND (<load_gi344•<string_gi344•site>•wavePending2838•2=0> != <load_gi344•<string_gi344•site>•cycle=0> OR <int_gi344•wavePaid2838•2> = <load_gi344•<string_gi344•site>•cycle=0>) AND (<load_gi344•<string_gi344•site>•wavePending2838•3=0> != <load_gi344•<string_gi344•site>•cycle=0> OR <int_gi344•wavePaid2838•3> = <load_gi344•<string_gi344•site>•cycle=0>) AND (<load_gi344•<string_gi344•site>•wavePending2838•4=0> != <load_gi344•<string_gi344•site>•cycle=0> OR <int_gi344•wavePaid2838•4> = <load_gi344•<string_gi344•site>•cycle=0>)
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 4
+    maxHeight: 8
+  bannedObjectsLimit: 1
+  exec: <save_gi344•<string_gi344•site>•treasuryDue_<addlong_<realtime>_86400>><save++_gi344•<string_gi344•site>•cycle><save_gi344•<string_gi344•site>•clears_0><save_gi344•<string_gi344•site>•waveOrderShift4637_0><save_gi344•<string_gi344•site>•captainAssigned_0><save_gi344•<string_gi344•site>•rewardStage_0><save_gi344•<string_gi344•site>•stockStage_1>
+  addItems: gi344•treasuryStock
+  injectData: true
+  poke:
+  - self: true
+    pars: gi344•due
+    delay: 86400
+  - self: true
+    pars: gi344•stockReceipt
+    delay: 0.1
+  - self: true
+    pars: gi344•ward
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•stockReceipt
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•stockStage=0> = 1 AND <item_Coins> >= 400 AND <item_BlackMetalScrap> >= 12 AND <item_GoblinTotem> >= 1
+  exec: <save_gi344•<string_gi344•site>•stockStage_2>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•due
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'
+  poke:
+  - self: true
+    pars: gi344•refill
+  - self: true
+    pars: gi344•wake
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•ward
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•wardCycle=0> != <load_gi344•<string_gi344•site>•cycle=0>
+  exec: <save_gi344•<string_gi344•site>•wardCycle_<load_gi344•<string_gi344•site>•cycle=0>>
+  poke:
+  - prefab: LocationProxy
+    filter: hash, locationreference, loki_Gbln
+    maxDistance: 100
+    maxHeight: 80
+    limit: 1
+    pars: gi344•placeWard, <string_gi344•site>, <zdo>, <load_gi344•<string_gi344•site>•cycle=0>, preRolled3295
+    chance: 0.15
+- prefab: LocationProxy
+  type: poke, gi344•placeWard
+  filter: hash, locationreference, loki_Gbln
+  chance: <max_0.15_<enigmaPublic282Bool•<eq_<par4=legacy>_preRolled3295>>>
+  objects:
+  - prefab: piece_chest_blackmetal
+    filters:
+    - int, gi344•schema, 1
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  bannedObjects:
+  - prefab: piece_shieldgenerator
+    filters:
+    - int, gi344•ward, 1
+    - string, gi344•site, <par1>
+    maxDistance: 100
+    maxHeight: 80
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: piece_shieldgenerator
+    pos: 18,0,4
+    data: gi344•ward
+    triggerRules: false
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•retireResponses
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'
+  poke:
+  - prefab: piece_shieldgenerator
+    filters:
+    - int, gi344•ward, 1
+    - string, gi344•site, <string_gi344•site>
+    maxDistance: 100
+    maxHeight: 80
+    limit: 1
+    pars: gi344•retireWard, <string_gi344•site>
+- prefab: piece_shieldgenerator
+  type: poke, gi344•retireWard
+  filter: int, gi344•ward, 1
+  condition: '''<par1>'' = ''<string_gi344•site>'''
+  remove: true
+  triggerRules: false
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•cue
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<par1>' = 'busy' AND <realtime> >= <load_gi344•<string_gi344•site>•cueAfter=0>
+  exec: <save_gi344•<string_gi344•site>•cueAfter_<addlong_<realtime>_3>>
+  poke:
+  - prefab: Player
+    maxDistance: 45
+    maxHeight: 30
+    limit: 12
+    pars: gi344•localMessage, <enigmaText.Islands344.busy>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•cue
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<par1>' = 'full' AND <realtime> >= <load_gi344•<string_gi344•site>•cueAfter=0>
+  exec: <save_gi344•<string_gi344•site>•cueAfter_<addlong_<realtime>_3>>
+  poke:
+  - prefab: Player
+    maxDistance: 45
+    maxHeight: 30
+    limit: 12
+    pars: gi344•localMessage, <enigmaText.Islands344.full>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•cue
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<par1>' = 'alarm' AND <realtime> >= <load_gi344•<string_gi344•site>•cueAfter=0>
+  exec: <save_gi344•<string_gi344•site>•cueAfter_<addlong_<realtime>_3>>
+  poke:
+  - prefab: Player
+    maxDistance: 45
+    maxHeight: 30
+    limit: 12
+    pars: gi344•localMessage, <enigmaText.Islands344.alarm>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•cue
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<par1>' = 'cleared' AND <realtime> >= <load_gi344•<string_gi344•site>•cueAfter=0>
+  exec: <save_gi344•<string_gi344•site>•cueAfter_<addlong_<realtime>_3>>
+  poke:
+  - prefab: Player
+    maxDistance: 45
+    maxHeight: 30
+    limit: 12
+    pars: gi344•localMessage, <enigmaText.Islands344.cleared>
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•cue
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<par1>' = 'captain' AND <realtime> >= <load_gi344•<string_gi344•site>•cueAfter=0>
+  exec: <save_gi344•<string_gi344•site>•cueAfter_<addlong_<realtime>_3>>
+  poke:
+  - prefab: Player
+    maxDistance: 45
+    maxHeight: 30
+    limit: 12
+    pars: gi344•localMessage, <enigmaText.Islands344.captain>
+- prefab: Player
+  type: poke, gi344•localMessage
+  condition: <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><par1></color>"
+    3: int, 0
+- prefab: piece_shieldgenerator
+  type: destroy
+  filter: int, enigma•goblinIsland•shield, 1
+  condition: '''<string_gi344•chest>'' != '''''
+  poke:
+  - target: <load_gi344•<string_gi344•site>•owner=none>
+    parameter: gi344•admit
+- prefab: Player
+  types:
+  - state, step
+  - state, join
+  - state, respawn
+  separate: true
+  locations: loki_Gbln
+  locationDistance: 150
+  condition: <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <long_playerID> != 0 AND <realtime> >= <load_gi344•wakeAfter•<long_playerID>=0>
+  exec: <save_gi344•wakeAfter•<long_playerID>_<addlong_<realtime>_10>>
+  poke:
+  - prefab: piece_chest_blackmetal
+    filter: int, IsGoblin, 1
+    maxDistance: 150
+    maxHeight: 80
+    limit: 1
+    parameter: gi344•arrive
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•arrive
+  filter: int, IsGoblin, 1
+  poke:
+  - self: <eq_<int_gi344•schema>_0>
+    pars: gi344•enroll, legacy
+  - self: true
+    pars: gi344•initialize, legacy
+  - self: true
+    pars: gi344•payWave2838
+- name: gi344•treasuryShell
+  persistent: true
+  ints:
+  - IsGoblin, 1
+  - gi344•schema, 1
+  - enigma•goblinIsland•chest, 1
+  - Container.m_autoDestroyEmpty, 0
+  - addedDefaultItems, 1
+  - Piece.m_canBeRemoved, 0
+  floats:
+  - WearNTear.m_health, 100000
+  - health, 100000
+  strings:
+  - gi344•site, <globalkey_enigma•world•id=unbound>•<x>•<z>
+  - gi344•world, <globalkey_enigma•world•id=unbound>
+  - Container.m_name, <enigmaText.Display281.GoblinTreasures.d47e4679af6d>
+- name: gi344•treasuryStock
+  items:
+  - prefab: Coins
+    stack: 400;800
+  - prefab: BlackMetalScrap
+    stack: 12;24
+    pickedUp: true
+  - prefab: GoblinTotem
+    stack: 1;2
+  - prefab: <gi344•supplies>
+    stack: 8;16
+  - prefab: <gi344•treasure>
+    stack: 4;8
+- valueGroup: gi344•supplies
+  values:
+  - Barley
+  - Flax
+  - Needle
+  - Tar
+- valueGroup: gi344•treasure
+  values:
+  - Ruby
+  - AmberPearl
+  - SilverNecklace
+- name: gi344•boundSocket
+  persistent: true
+  ints:
+  - gi344•bindSchema, 1
+  - gi344•socket, 1
+  strings:
+  - gi344•site, <par1>
+  - gi344•chest, <par2>
+  - gi344•world, <par3>
+- name: gi344•roleSocket1
+  persistent: true
+  ints:
+  - gi344•bindSchema, 1
+  - gi344•socket, 1
+  - gi344•role, 1
+  - location, 0
+  strings:
+  - gi344•site, <par1>
+  - gi344•chest, <par2>
+  - gi344•world, <globalkey_enigma•world•id=unbound>
+  floats:
+  - scaleScalar, 0.01
+- name: gi344•roleSocket2
+  persistent: true
+  ints:
+  - gi344•bindSchema, 1
+  - gi344•socket, 1
+  - gi344•role, 2
+  - location, 0
+  strings:
+  - gi344•site, <par1>
+  - gi344•chest, <par2>
+  - gi344•world, <globalkey_enigma•world•id=unbound>
+  floats:
+  - scaleScalar, 0.01
+- name: gi344•roleSocket3
+  persistent: true
+  ints:
+  - gi344•bindSchema, 1
+  - gi344•socket, 1
+  - gi344•role, 3
+  - location, 0
+  strings:
+  - gi344•site, <par1>
+  - gi344•chest, <par2>
+  - gi344•world, <globalkey_enigma•world•id=unbound>
+  floats:
+  - scaleScalar, 0.01
+- name: gi344•roleSocket4
+  persistent: true
+  ints:
+  - gi344•bindSchema, 1
+  - gi344•socket, 1
+  - gi344•role, 4
+  - location, 0
+  strings:
+  - gi344•site, <par1>
+  - gi344•chest, <par2>
+  - gi344•world, <globalkey_enigma•world•id=unbound>
+  floats:
+  - scaleScalar, 0.01
+- name: gi344•roleSocket5
+  persistent: true
+  ints:
+  - gi344•bindSchema, 1
+  - gi344•socket, 1
+  - gi344•role, 5
+  - location, 0
+  strings:
+  - gi344•site, <par1>
+  - gi344•chest, <par2>
+  - gi344•world, <globalkey_enigma•world•id=unbound>
+  floats:
+  - scaleScalar, 0.01
+- name: gi344•roleSocket6
+  persistent: true
+  ints:
+  - gi344•bindSchema, 1
+  - gi344•socket, 1
+  - gi344•role, 6
+  - location, 0
+  strings:
+  - gi344•site, <par1>
+  - gi344•chest, <par2>
+  - gi344•world, <globalkey_enigma•world•id=unbound>
+  floats:
+  - scaleScalar, 0.01
+- name: gi344•roleSocket7
+  persistent: true
+  ints:
+  - gi344•bindSchema, 1
+  - gi344•socket, 1
+  - gi344•role, 7
+  - location, 0
+  strings:
+  - gi344•site, <par1>
+  - gi344•chest, <par2>
+  - gi344•world, <globalkey_enigma•world•id=unbound>
+  floats:
+  - scaleScalar, 0.01
+- name: gi344•roleSocket8
+  persistent: true
+  ints:
+  - gi344•bindSchema, 1
+  - gi344•socket, 1
+  - gi344•role, 8
+  - location, 0
+  strings:
+  - gi344•site, <par1>
+  - gi344•chest, <par2>
+  - gi344•world, <globalkey_enigma•world•id=unbound>
+  floats:
+  - scaleScalar, 0.01
+- name: gi344•roleSocket9
+  persistent: true
+  ints:
+  - gi344•bindSchema, 1
+  - gi344•socket, 1
+  - gi344•role, 9
+  - location, 0
+  strings:
+  - gi344•site, <par1>
+  - gi344•chest, <par2>
+  - gi344•world, <globalkey_enigma•world•id=unbound>
+  floats:
+  - scaleScalar, 0.01
+- name: gi344•roleSocket10
+  persistent: true
+  ints:
+  - gi344•bindSchema, 1
+  - gi344•socket, 1
+  - gi344•role, 10
+  - location, 0
+  strings:
+  - gi344•site, <par1>
+  - gi344•chest, <par2>
+  - gi344•world, <globalkey_enigma•world•id=unbound>
+  floats:
+  - scaleScalar, 0.01
+- name: gi344•roleSocket11
+  persistent: true
+  ints:
+  - gi344•bindSchema, 1
+  - gi344•socket, 1
+  - gi344•role, 11
+  - location, 0
+  strings:
+  - gi344•site, <par1>
+  - gi344•chest, <par2>
+  - gi344•world, <globalkey_enigma•world•id=unbound>
+  floats:
+  - scaleScalar, 0.01
+- name: gi344•roleSocket12
+  persistent: true
+  ints:
+  - gi344•bindSchema, 1
+  - gi344•socket, 1
+  - gi344•role, 12
+  - location, 0
+  strings:
+  - gi344•site, <par1>
+  - gi344•chest, <par2>
+  - gi344•world, <globalkey_enigma•world•id=unbound>
+  floats:
+  - scaleScalar, 0.01
+- name: gi344•roleSocket13
+  persistent: true
+  ints:
+  - gi344•bindSchema, 1
+  - gi344•socket, 1
+  - gi344•role, 13
+  - location, 0
+  strings:
+  - gi344•site, <par1>
+  - gi344•chest, <par2>
+  - gi344•world, <globalkey_enigma•world•id=unbound>
+  floats:
+  - scaleScalar, 0.01
+- name: gi344•roleSocket14
+  persistent: true
+  ints:
+  - gi344•bindSchema, 1
+  - gi344•socket, 1
+  - gi344•role, 14
+  - location, 0
+  strings:
+  - gi344•site, <par1>
+  - gi344•chest, <par2>
+  - gi344•world, <globalkey_enigma•world•id=unbound>
+  floats:
+  - scaleScalar, 0.01
+- name: gi344•roleSocket15
+  persistent: true
+  ints:
+  - gi344•bindSchema, 1
+  - gi344•socket, 1
+  - gi344•role, 15
+  - location, 0
+  strings:
+  - gi344•site, <par1>
+  - gi344•chest, <par2>
+  - gi344•world, <globalkey_enigma•world•id=unbound>
+  floats:
+  - scaleScalar, 0.01
+- name: gi344•roleSocket16
+  persistent: true
+  ints:
+  - gi344•bindSchema, 1
+  - gi344•socket, 1
+  - gi344•role, 16
+  - location, 0
+  strings:
+  - gi344•site, <par1>
+  - gi344•chest, <par2>
+  - gi344•world, <globalkey_enigma•world•id=unbound>
+  floats:
+  - scaleScalar, 0.01
+- name: gi344•openTicket
+  persistent: false
+  ints:
+  - gi344•ticket, 1
+  - location, 0
+  strings:
+  - gi344•site, <string_gi344•site>
+  - gi344•chest, <zdo>
+  - gi344•world, <globalkey_enigma•world•id=unbound>
+  floats:
+  - scaleScalar, 0.01
+- name: gi344•actor0
+  persistent: true
+  ints:
+  - gi344•actor, 1
+  - gi344•captain, <par7>
+  - gi344•generation, <par4>
+  - gi344•cycle, <par8>
+  - enigma•goblinIsland•owned, 1
+  - ewp_enigma•goblinCamp•reinforcement, 1
+  - level, <add_1_<par7>>
+  strings:
+  - gi344•site, <par1>
+  - gi344•chest, <par2>
+  - gi344•group, <par3>
+  - gi344•slot, <par5>
+  - gi344•world, <globalkey_enigma•world•id=unbound>
+- name: gi344•actor1
+  persistent: true
+  ints:
+  - gi344•actor, 1
+  - gi344•captain, <par7>
+  - gi344•generation, <par4>
+  - gi344•cycle, <par8>
+  - enigma•goblinIsland•owned, 1
+  - ewp_enigma•goblinCamp•reinforcement, 1
+  - level, <add_1_<par7>>
+  strings:
+  - gi344•site, <par1>
+  - gi344•chest, <par2>
+  - gi344•group, <par3>
+  - gi344•slot, <par5>
+  - gi344•world, <globalkey_enigma•world•id=unbound>
+  - Humanoid.m_name, <enigmaText.Islands344.CaptainName>
+- name: gi344•captainReward
+  persistent: true
+  ints:
+  - gi344•reward, 1
+  - gi344•cycle, <par1>
+  - addedDefaultItems, 1
+  - Container.m_autoDestroyEmpty, 1
+  strings:
+  - gi344•site, <string_gi344•site>
+  - Container.m_name, <enigmaText.Islands344.RewardName>
+  items:
+  - prefab: <gi344•captainIdol>
+    stack: 1
+  - prefab: Coins
+    stack: 200;400
+- valueGroup: gi344•captainIdol
+  values:
+  - Upgrader4Armor
+  - Upgrader4Weapon
+- name: gi344•ward
+  persistent: true
+  ints:
+  - gi344•ward, 1
+  - enigma•goblinIsland•shield, 1
+  - enigma•goblinIsland•temporary, 1
+  - Piece.m_canBeRemoved, 0
+  - Piece.m_targetNonPlayerBuilt, 0
+  - WearNTear.m_triggerPrivateArea, 0
+  strings:
+  - gi344•site, <par1>
+  - gi344•chest, <par2>
+  - gi344•world, <globalkey_enigma•world•id=unbound>
+  floats:
+  - fuel, 10
+  - ShieldGenerator.m_fuelPerDamage, 0.0000000001
+  - WearNTear.m_health, 12000
+  - health, 12000
+  longs:
+  - creator, 0
+- value: gi344•binary•true, 1
+- value: gi344•binary•false, 0
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•payWave2838
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•cycle=0> > 0 AND <int_InUse> = 0 AND <long_user> = 0 AND (<load_gi344•<string_gi344•site>•wavePending2838•1=0> = <load_gi344•<string_gi344•site>•cycle=0> OR <load_gi344•<string_gi344•site>•wavePending2838•5=0> = <load_gi344•<string_gi344•site>•cycle=0>) AND <int_gi344•wavePaid2838•1> != <load_gi344•<string_gi344•site>•cycle=0>
+  poke:
+  - self: true
+    pars: gi344•applyWave2838, 1
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•applyWave2838 1
+  condition: <add_<add_<add_<add_<add_<min_1_<amount_0_0=0>>_<min_1_<amount_1_0=0>>>_<add_<min_1_<amount_2_0=0>>_<min_1_<amount_3_0=0>>>>_<add_<add_<min_1_<amount_4_0=0>>_<min_1_<amount_5_0=0>>>_<add_<min_1_<amount_6_0=0>>_<min_1_<amount_7_0=0>>>>>_<add_<add_<add_<min_1_<amount_0_1=0>>_<min_1_<amount_1_1=0>>>_<add_<min_1_<amount_2_1=0>>_<min_1_<amount_3_1=0>>>>_<add_<add_<min_1_<amount_4_1=0>>_<min_1_<amount_5_1=0>>>_<add_<min_1_<amount_6_1=0>>_<min_1_<amount_7_1=0>>>>>>_<add_<add_<add_<add_<min_1_<amount_0_2=0>>_<min_1_<amount_1_2=0>>>_<add_<min_1_<amount_2_2=0>>_<min_1_<amount_3_2=0>>>>_<add_<add_<min_1_<amount_4_2=0>>_<min_1_<amount_5_2=0>>>_<add_<min_1_<amount_6_2=0>>_<min_1_<amount_7_2=0>>>>>_<add_<add_<add_<min_1_<amount_0_3=0>>_<min_1_<amount_1_3=0>>>_<add_<min_1_<amount_2_3=0>>_<min_1_<amount_3_3=0>>>>_<add_<add_<min_1_<amount_4_3=0>>_<min_1_<amount_5_3=0>>>_<add_<min_1_<amount_6_3=0>>_<min_1_<amount_7_3=0>>>>>>> <= 29
+  data: int, gi344•wavePaid2838•1, <load_gi344•<string_gi344•site>•cycle=0>
+  addItems: gi344•waveStock2838•1
+  injectData: true
+  triggerRules: false
+- name: gi344•waveStock2838•1
+  items:
+  - prefab: AncientCoin
+    stack: 8;12
+  - prefab: <gi344•captainIdol>
+    stack: '1'
+  - prefab: <gi344•treasure>
+    stack: 2;4
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•payWave2838
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•cycle=0> > 0 AND <int_InUse> = 0 AND <long_user> = 0 AND <load_gi344•<string_gi344•site>•wavePending2838•2=0> = <load_gi344•<string_gi344•site>•cycle=0> AND <int_gi344•wavePaid2838•2> != <load_gi344•<string_gi344•site>•cycle=0>
+  poke:
+  - self: true
+    pars: gi344•applyWave2838, 2
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•applyWave2838 2
+  condition: <add_<add_<add_<add_<add_<min_1_<amount_0_0=0>>_<min_1_<amount_1_0=0>>>_<add_<min_1_<amount_2_0=0>>_<min_1_<amount_3_0=0>>>>_<add_<add_<min_1_<amount_4_0=0>>_<min_1_<amount_5_0=0>>>_<add_<min_1_<amount_6_0=0>>_<min_1_<amount_7_0=0>>>>>_<add_<add_<add_<min_1_<amount_0_1=0>>_<min_1_<amount_1_1=0>>>_<add_<min_1_<amount_2_1=0>>_<min_1_<amount_3_1=0>>>>_<add_<add_<min_1_<amount_4_1=0>>_<min_1_<amount_5_1=0>>>_<add_<min_1_<amount_6_1=0>>_<min_1_<amount_7_1=0>>>>>>_<add_<add_<add_<add_<min_1_<amount_0_2=0>>_<min_1_<amount_1_2=0>>>_<add_<min_1_<amount_2_2=0>>_<min_1_<amount_3_2=0>>>>_<add_<add_<min_1_<amount_4_2=0>>_<min_1_<amount_5_2=0>>>_<add_<min_1_<amount_6_2=0>>_<min_1_<amount_7_2=0>>>>>_<add_<add_<add_<min_1_<amount_0_3=0>>_<min_1_<amount_1_3=0>>>_<add_<min_1_<amount_2_3=0>>_<min_1_<amount_3_3=0>>>>_<add_<add_<min_1_<amount_4_3=0>>_<min_1_<amount_5_3=0>>>_<add_<min_1_<amount_6_3=0>>_<min_1_<amount_7_3=0>>>>>>> <= 29
+  data: int, gi344•wavePaid2838•2, <load_gi344•<string_gi344•site>•cycle=0>
+  addItems: gi344•waveStock2838•2
+  injectData: true
+  triggerRules: false
+- name: gi344•waveStock2838•2
+  items:
+  - prefab: AncientCoin
+    stack: 16;20
+  - prefab: <gi344•captainIdol>
+    stack: '2'
+  - prefab: <gi344•treasure>
+    stack: 4;6
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•payWave2838
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•cycle=0> > 0 AND <int_InUse> = 0 AND <long_user> = 0 AND <load_gi344•<string_gi344•site>•wavePending2838•3=0> = <load_gi344•<string_gi344•site>•cycle=0> AND <int_gi344•wavePaid2838•3> != <load_gi344•<string_gi344•site>•cycle=0>
+  poke:
+  - self: true
+    pars: gi344•applyWave2838, 3
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•applyWave2838 3
+  condition: <add_<add_<add_<add_<add_<min_1_<amount_0_0=0>>_<min_1_<amount_1_0=0>>>_<add_<min_1_<amount_2_0=0>>_<min_1_<amount_3_0=0>>>>_<add_<add_<min_1_<amount_4_0=0>>_<min_1_<amount_5_0=0>>>_<add_<min_1_<amount_6_0=0>>_<min_1_<amount_7_0=0>>>>>_<add_<add_<add_<min_1_<amount_0_1=0>>_<min_1_<amount_1_1=0>>>_<add_<min_1_<amount_2_1=0>>_<min_1_<amount_3_1=0>>>>_<add_<add_<min_1_<amount_4_1=0>>_<min_1_<amount_5_1=0>>>_<add_<min_1_<amount_6_1=0>>_<min_1_<amount_7_1=0>>>>>>_<add_<add_<add_<add_<min_1_<amount_0_2=0>>_<min_1_<amount_1_2=0>>>_<add_<min_1_<amount_2_2=0>>_<min_1_<amount_3_2=0>>>>_<add_<add_<min_1_<amount_4_2=0>>_<min_1_<amount_5_2=0>>>_<add_<min_1_<amount_6_2=0>>_<min_1_<amount_7_2=0>>>>>_<add_<add_<add_<min_1_<amount_0_3=0>>_<min_1_<amount_1_3=0>>>_<add_<min_1_<amount_2_3=0>>_<min_1_<amount_3_3=0>>>>_<add_<add_<min_1_<amount_4_3=0>>_<min_1_<amount_5_3=0>>>_<add_<min_1_<amount_6_3=0>>_<min_1_<amount_7_3=0>>>>>>> <= 29
+  data: int, gi344•wavePaid2838•3, <load_gi344•<string_gi344•site>•cycle=0>
+  addItems: gi344•waveStock2838•3
+  injectData: true
+  triggerRules: false
+- name: gi344•waveStock2838•3
+  items:
+  - prefab: AncientCoin
+    stack: 24;28
+  - prefab: <gi344•captainIdol>
+    stack: '3'
+  - prefab: <gi344•treasure>
+    stack: 6;8
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•payWave2838
+  separate: true
+  condition: <int_gi344•schema> = 1 AND 'world•<string_gi344•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_gi344•<string_gi344•site>•cycle=0> > 0 AND <int_InUse> = 0 AND <long_user> = 0 AND <load_gi344•<string_gi344•site>•wavePending2838•4=0> = <load_gi344•<string_gi344•site>•cycle=0> AND <int_gi344•wavePaid2838•4> != <load_gi344•<string_gi344•site>•cycle=0>
+  poke:
+  - self: true
+    pars: gi344•applyWave2838, 4
+- prefab: piece_chest_blackmetal
+  type: poke, gi344•applyWave2838 4
+  condition: <add_<add_<add_<add_<add_<min_1_<amount_0_0=0>>_<min_1_<amount_1_0=0>>>_<add_<min_1_<amount_2_0=0>>_<min_1_<amount_3_0=0>>>>_<add_<add_<min_1_<amount_4_0=0>>_<min_1_<amount_5_0=0>>>_<add_<min_1_<amount_6_0=0>>_<min_1_<amount_7_0=0>>>>>_<add_<add_<add_<min_1_<amount_0_1=0>>_<min_1_<amount_1_1=0>>>_<add_<min_1_<amount_2_1=0>>_<min_1_<amount_3_1=0>>>>_<add_<add_<min_1_<amount_4_1=0>>_<min_1_<amount_5_1=0>>>_<add_<min_1_<amount_6_1=0>>_<min_1_<amount_7_1=0>>>>>>_<add_<add_<add_<add_<min_1_<amount_0_2=0>>_<min_1_<amount_1_2=0>>>_<add_<min_1_<amount_2_2=0>>_<min_1_<amount_3_2=0>>>>_<add_<add_<min_1_<amount_4_2=0>>_<min_1_<amount_5_2=0>>>_<add_<min_1_<amount_6_2=0>>_<min_1_<amount_7_2=0>>>>>_<add_<add_<add_<min_1_<amount_0_3=0>>_<min_1_<amount_1_3=0>>>_<add_<min_1_<amount_2_3=0>>_<min_1_<amount_3_3=0>>>>_<add_<add_<min_1_<amount_4_3=0>>_<min_1_<amount_5_3=0>>>_<add_<min_1_<amount_6_3=0>>_<min_1_<amount_7_3=0>>>>>>> <= 29
+  data: int, gi344•wavePaid2838•4, <load_gi344•<string_gi344•site>•cycle=0>
+  addItems: gi344•waveStock2838•4
+  injectData: true
+  triggerRules: false
+- name: gi344•waveStock2838•4
+  items:
+  - prefab: AncientCoin
+    stack: 32;36
+  - prefab: <gi344•captainIdol>
+    stack: '4'
+  - prefab: <gi344•treasure>
+    stack: 8;10
+
+- value: gi344•dispatchCoreRole2865•c0, 1
+- value: gi344•dispatchCoreRole2865•c1, 2
+- value: gi344•dispatchCoreRole2865•c2, 3
+- value: gi344•dispatchCoreRole2865•c3, 4
+- value: gi344•dispatchCoreRole2865•c4, 5
+- value: gi344•dispatchCoreRole2865•c5, 6

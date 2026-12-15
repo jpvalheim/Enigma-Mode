@@ -1,0 +1,186 @@
+- prefab: ashwood_halfwall_1x2
+  type: poke, enigma•conveyor•legacyProbe
+  filter: conveyor
+  bannedFilters:
+  - int, splitterbelt, 1
+  condition: >-
+    <abs_<int_belttype>> = 1 AND '<string_ewp_enigma•conveyor•powerStation>' = ''
+    AND ('<par1>' = 'manual' OR <long_ewp_enigma•conveyor•nextLegacyProbe> <= <realtime>)
+  data: long, ewp_enigma•conveyor•nextLegacyProbe, <addlong_6_<realtime>>
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•conveyor•bindIfUnique
+- prefab: ashwood_halfwall_1x2
+  type: poke, enigma•conveyor•bindIfUnique
+  filter: conveyor
+  condition: "'<string_ewp_enigma•conveyor•powerStation>' = '' AND <abs_<int_belttype>> = 1"
+  objects:
+  - prefab: itemstandh
+    maxDistance: 35
+    maxHeight: 35
+    filter: beltbuttonright
+  objectsLimit: 1;1
+  poke:
+  - prefab: itemstandh
+    maxDistance: 32
+    maxHeight: 32
+    filters:
+    - beltbuttonrightBlue
+    - enigma•conveyor•liveLease
+    limit: 1
+    pars: enigma•conveyor•offerBinding, <zdo>
+- prefab: itemstandh
+  type: poke, enigma•conveyor•offerBinding
+  filters:
+  - beltbuttonrightBlue
+  - enigma•conveyor•liveLease
+  condition: "'<string_ewp_enigma•conveyor•powerId>' != ''"
+  poke:
+  - target: <par1>
+    pars: enigma•conveyor•bindHalf, <string_ewp_enigma•conveyor•powerId>
+- prefab: ashwood_halfwall_1x2
+  type: poke, enigma•conveyor•bindHalf
+  filter: conveyor
+  bannedFilters:
+  - int, splitterbelt, 1
+  condition: "'<string_ewp_enigma•conveyor•powerStation>' = '' AND '<par1>' != '' AND <abs_<int_belttype>> = 1"
+  bannedObjects:
+  - prefab: ashwood_halfwall_1x2
+    maxDistance: 3
+    maxHeight: 3
+    condition: "'<string_enigma•conveyor•segment>' != ''"
+    filters:
+    - string, enigma•conveyor•segment, <string_enigma•conveyor•segment>
+    - int, ewp_enigma•conveyor•powerBound, 1
+    bannedFilters:
+    - string, ewp_enigma•conveyor•powerStation, <par1>
+  data: enigma•conveyor•bindHalf
+  injectData: true
+
+# A half verifies its own right control and a recent local witness before each dispatch.
+- prefab: ashwood_halfwall_1x2
+  types:
+  - poke, enigma•conveyor•startHalf
+  - poke, enigma•conveyor•halfTick
+  filter: conveyor
+  condition: >-
+    <int_splitterbelt> != 1 AND <par1=-1> > 0 AND <abs_<int_belttype>> = 1 AND '<string_ewp_enigma•conveyor•powerStation>' != '' AND
+    (('<par0>' = 'enigma•conveyor•startHalf' AND '<par2>' = '<string_ewp_enigma•conveyor•powerStation>' AND
+      (<par1> != <long_ewp_enigma•conveyor•halfGeneration> OR <long_ewp_enigma•conveyor•halfAt> <= <addlong_-4_<realtime>>)) OR
+     ('<par0>' = 'enigma•conveyor•halfTick' AND <par1> = <long_ewp_enigma•conveyor•halfGeneration> AND
+      <par2=-1> = <long_ewp_enigma•conveyor•halfSequence>))
+  objects:
+  - prefab: itemstandh
+    maxDistance: 32
+    maxHeight: 32
+    filters:
+    - beltbuttonrightBlue
+    - enigma•conveyor•liveHalfStation
+  - prefab: Player
+    maxDistance: 40
+    maxHeight: 20
+    filters:
+    - enigma•conveyor•livingPlayer
+    - enigma•conveyor•recentWitness
+    bannedFilters:
+    - long, playerID, 0
+  poke:
+  - self: true
+    pars: enigma•conveyor•advanceHalf, <par1>
+  - self: true
+    pars: enigma•conveyor•dispatchHalf, <par1>, <long_ewp_enigma•conveyor•halfSequence>
+- prefab: ashwood_halfwall_1x2
+  type: poke, enigma•conveyor•advanceHalf
+  filter: conveyor
+  data: enigma•conveyor•advanceHalf
+  injectData: true
+
+# Each synchronous dispatch visits closed crates, then closed chests, then loose stacks.
+- prefab: ashwood_halfwall_1x2
+  type: poke, enigma•conveyor•dispatchHalf
+  filter: conveyor
+  condition: <par1=-1> = <long_ewp_enigma•conveyor•halfGeneration> AND <par2=-1> = <long_ewp_enigma•conveyor•halfSequence> AND <abs_<int_belttype>> = 1 AND '<string_ewp_enigma•conveyor•powerStation>' != ''
+  poke:
+  - prefab: CargoCrate
+    maxDistance: 1
+    maxHeight: 0.5
+    filter: enigma•conveyor•closedCargo
+    bannedFilters:
+    - enigma•conveyor•movingNow
+    - enigma•conveyor•depositedDungeonCrate
+    - enigma•conveyor•heldSmallLiftPassenger
+    - enigma•conveyor•heldSmallLiftPending
+    - enigma•conveyor•heldBigLiftPassenger
+    - enigma•conveyor•heldBigLiftPending
+    limit: 5
+    parameter: movechest <pos_0,<mul_0.25_<int_belttype>>,1.2> <zdo> <par1> <string_ewp_enigma•conveyor•powerStation> <par2>
+    evaluate: false
+  - prefab: Chest
+    maxDistance: 1
+    maxHeight: 0.5
+    filter: enigma•conveyor•closedCargo
+    bannedFilters:
+    - enigma•conveyor•movingNow
+    - enigma•conveyor•depositedDungeonCrate
+    limit: 5
+    parameter: movechest <pos_0,<mul_0.25_<int_belttype>>,1.2> <zdo> <par1> <string_ewp_enigma•conveyor•powerStation> <par2>
+    evaluate: false
+  - prefab: ItemDrop
+    maxDistance: 1
+    maxHeight: 0.5
+    filter: enigma•conveyor•looseCargo
+    bannedFilters:
+    - enigma•conveyor•movingNow
+    limit: 5
+    parameter: moveitem <pos_0,<mul_0.25_<int_belttype>>,1.2> <zdo> <par1> <string_ewp_enigma•conveyor•powerStation> <par2>
+    evaluate: false
+  - self: true
+    pars: enigma•conveyor•halfTick, <par1>, <par2>
+    delay: <add_0.6_<mul_1.4_<sub_1_<min_1_<add_<pokecount_1=0>_<pokecount_2=0>_<pokecount_3=0>>>>>>
+  - self: true
+    pars: rollNoise, <par1>, <par2>
+- prefab: ashwood_halfwall_1x2
+  type: poke, rollNoise
+  filter: conveyor
+  condition: <par1=-1> = <long_ewp_enigma•conveyor•halfGeneration> AND <par2=-1> = <long_ewp_enigma•conveyor•halfSequence>
+  poke:
+  - self: true
+    weight: 0.03
+    pars: enigma•conveyor•noiseA4567, <par1>, <par2>
+  - self: true
+    weight: 0.03
+    pars: enigma•conveyor•noiseB4567, <par1>, <par2>
+- prefab: ashwood_halfwall_1x2
+  type: poke, enigma•conveyor•noiseA4567 * *
+  filter: conveyor
+  condition: <par1=-1> = <long_ewp_enigma•conveyor•halfGeneration> AND <par2=-1> = <long_ewp_enigma•conveyor•halfSequence>
+  spawns:
+  - vfx_Place_wood_pole, -1,0,0, 0,-45,0
+  - sfx_obliterator_close
+- prefab: ashwood_halfwall_1x2
+  type: poke, enigma•conveyor•noiseB4567 * *
+  filter: conveyor
+  condition: <par1=-1> = <long_ewp_enigma•conveyor•halfGeneration> AND <par2=-1> = <long_ewp_enigma•conveyor•halfSequence>
+  spawns:
+  - vfx_Place_cauldron, 1,0,0, 0,-45,0
+  - sfx_obliterator_open
+
+- prefab: Player
+  type: poke, enigma•conveyor•legacyAfterObserveXXVIII
+  condition: <par1> > 0
+  poke:
+  - prefab: ashwood_halfwall_1x2
+    maxDistance: 40
+    maxHeight: 20
+    filters:
+    - conveyor
+    - int, ewp_enigma•conveyor•powerBound, 0
+    - long, ewp_enigma•conveyor•nextLegacyProbe, 0;<realtime>
+    bannedFilters:
+    - int, splitterbelt, 1
+    - int, belttype, 0
+    limit: 8
+    parameter: enigma•conveyor•legacyProbe
+
+# Count all right controls, including Off ones. The 3 m margin covers the legacy segment footprint.

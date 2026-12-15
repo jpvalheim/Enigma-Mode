@@ -1,0 +1,2767 @@
+# New pockets use native terrain grading and the Ashlands overlap beyond the baked map.
+# Saved roots keep their terrain and coordinates. Travel and safety use the full 205 m pocket domain.
+# Unattended first builds prewarm after join instead of competing with initial world loading;
+# an explicit Pocket command still starts immediately through the same creation guard.
+- prefab: Player
+  # Put requested feedback in the centre message. Ambient hints keep their usual channel.
+  type: create
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•assigned 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<lt_<addlong_0_<load_<globalkey_enigma•world•id=unbound>•pocket•nextSlot>>_65>)
+  poke:
+  - self: true
+    parameter: pocket•requestAllocation
+    delay: 0.1
+- prefab: Player
+  type: create
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•claimOrdinal 1;65
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•assigned 1
+  poke:
+  - self: true
+    parameter: pocket•finishAllocation
+    delay: 0.3
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'''
+- prefab: Player
+  type: create
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownUntil 1;99999999999
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownActive 1
+  condition: ((('<globalkey_enigma•world•id=unbound>' != '') AND ('<globalkey_enigma•world•id=unbound>' != 'unbound')) AND (('<cid>' != '') AND ('<cid>' != '0') AND ('cid•<cid>' = 'cid•<long_playerID>') AND (<gt_<sublong_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownUntil>_<realtime>>_0>)))
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownActive_1>
+- prefab: Player
+  type: create
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  maxDistance: 13999
+  poke:
+  - self: true
+    parameter: pocket•repairOrdinaryWorldSession
+    delay: 5.5
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'''
+- prefab: Player
+  type: poke, pocket•repairOrdinaryWorldSession
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' =
+    'cid•<long_playerID>' AND ((<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>> = 0 OR NOT ((<add_<pow_<sub_<x>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripX>>_2>_<pow_<sub_<z>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripZ>>_2>>
+    <= 42025) AND (<abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripY>>> <= 200))))) AND (<magnitude_<x>,<z>,0> <= 10000 OR (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending>>
+    = 1 AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX>' != '' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ>' != '' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY>'
+    != '' AND <add_<pow_<sub_<x>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX>>_2>_<pow_<sub_<z>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ>>_2>>
+    <= 64 AND <abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY>>> <= 32))) AND (NOT ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>'
+    = 'meet'))) AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0> = 0)
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•recovery>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnArmed>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripSent> 
+- prefab: Player
+  type: state, step
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  condition: ("flag•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•recovery=absent>" = "flag•1" OR "flag•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending=absent>"
+    = "flag•1") AND ((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (('<cid>'
+    != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND ((<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>>
+    = 0 OR NOT ((<add_<pow_<sub_<x>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripX>>_2>_<pow_<sub_<z>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripZ>>_2>>
+    <= 42025) AND (<abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripY>>> <= 200))))) AND (<magnitude_<x>,<z>,0>
+    <= 10000 OR (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending>> = 1 AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX>'
+    != '' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ>' != '' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY>'
+    != '' AND <add_<pow_<sub_<x>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX>>_2>_<pow_<sub_<z>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ>>_2>>
+    <= 64 AND <abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY>>> <= 32))) AND (NOT ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>'
+    = 'meet'))) AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0> = 0))
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•recovery> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnArmed>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripSent> 
+- prefab: Player
+  condition: ((('<globalkey_enigma•world•id=unbound>' != '') AND ('<globalkey_enigma•world•id=unbound>' != 'unbound')) AND (('<cid>' != '') AND ('<cid>' != '0') AND ('cid•<cid>'
+    = 'cid•<long_playerID>')))
+  type: create
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationPending> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationMode>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•dimensionRepairing> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerified> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed>
+  separate: true
+- prefab: Player
+  type: create
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•assigned 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•slot 1;65
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementMigration 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<lt_<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>>_66>)
+  poke:
+  - self: true
+    parameter: pocket•calculateAssignment
+    delay: 1
+- prefab: Player
+  type: create
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•assigned 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•slot
+    1;65
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion 2, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementMigration 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive
+    1
+  condition: ((('<globalkey_enigma•world•id=unbound>' != '') AND ('<globalkey_enigma•world•id=unbound>' != 'unbound')) AND (('<cid>' != '') AND ('<cid>' != '0') AND ('cid•<cid>'
+    = 'cid•<long_playerID>') AND (<lt_<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>>_66>)))
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•legacyX_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•legacyZ_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>>
+    <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•legacyY_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•placementMigration_1>
+  poke:
+  - self: true
+    parameter: pocket•continuePlacementMigration
+    delay: 1
+- prefab: Player
+  type: create
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•assigned 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementMigration 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•slot
+    1;65
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion 2, <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<lt_<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>>_66>)
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  poke:
+  - self: true
+    parameter: pocket•continuePlacementMigration
+    delay: 1.5
+- prefab: Player
+  type: poke, pocket•command
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•assigned 1
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<lt_<addlong_0_<load_<globalkey_enigma•world•id=unbound>•pocket•nextSlot>>_65>))
+    AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0> = 0)
+  poke:
+  - self: true
+    parameter: pocket•requestAllocation
+    delay: 0.1
+  - self: true
+    pars: enigma•hud•activity, 4
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><color=white><enigmaHudIII.enigmaText.Center299.PocketDimension.YourPocketIsTakingShapeTrySay></color></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+  clientRpc: []
+- prefab: Player
+  type: poke, pocket•command
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•assigned 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•claimOrdinal 1;65
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<ge_<addlong_0_<load_<globalkey_enigma•world•id=unbound>•pocket•nextSlot>>_65>)) AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0>
+    = 0)
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: string, <color=white>No free Pocket sites remain.</color><enigma•commandHud•upper>
+    3: int, 0
+    overwrite: true
+    target: owner
+  clientRpc: []
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  type: poke, pocket•command
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•claimOrdinal 1;65
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•assigned 1
+  poke:
+  - self: true
+    parameter: pocket•finishAllocation
+    delay: 0.1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0>
+    = 0'
+- prefab: Player
+  type: poke, pocket•finishAllocation
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•claimOrdinal 1;65
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•assigned 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•referenceResetActive 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND ((<addlong_0_<load_<globalkey_enigma•world•id=unbound>•pocket•shuffleReady>> = 1) AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•claimOrdinal>> >= <load_<globalkey_enigma•world•id=unbound>•pocket•shuffleFloor>) AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•claimOrdinal>> <= <addlong_0_<load_<globalkey_enigma•world•id=unbound>•pocket•nextSlot>>) AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•pocket•nextSlot>> <= 65) AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•pocket•shuffleStride>> >= 1) AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•pocket•shuffleCount>> = <sub_66_<load_<globalkey_enigma•world•id=unbound>•pocket•shuffleFloor>>) AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•pocket•shuffleOffsetCode>> >= 1) AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•pocket•shuffleOffsetCode>> <= <load_<globalkey_enigma•world•id=unbound>•pocket•shuffleCount>)))
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot_<add_<load_<globalkey_enigma•world•id=unbound>•pocket•shuffleFloor>_<modlong_<addlong_<mullong_<sublong_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•claimOrdinal>_<load_<globalkey_enigma•world•id=unbound>•pocket•shuffleFloor>>_<load_<globalkey_enigma•world•id=unbound>•pocket•shuffleStride>>_<sublong_<load_<globalkey_enigma•world•id=unbound>•pocket•shuffleOffsetCode>_1>>_<load_<globalkey_enigma•world•id=unbound>•pocket•shuffleCount>>>> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•assigned_1>
+  poke:
+  - self: true
+    parameter: pocket•calculateAssignment
+    delay: 0.1
+- prefab: Player
+  type: poke, pocket•finishAllocation
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•claimOrdinal 1;65
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•assigned 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•referenceResetActive 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ((<addlong_0_<load_<globalkey_enigma•world•id=unbound>•pocket•shuffleReady>>
+    != 1) OR (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•claimOrdinal>> < <addlong_0_<load_<globalkey_enigma•world•id=unbound>•pocket•shuffleFloor>>) OR (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•claimOrdinal>>
+    > <addlong_0_<load_<globalkey_enigma•world•id=unbound>•pocket•nextSlot>>) OR (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•pocket•nextSlot>> > 65) OR (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•pocket•shuffleCount>>
+    != <sub_66_<load_<globalkey_enigma•world•id=unbound>•pocket•shuffleFloor>>) OR (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•pocket•shuffleStride>> < 1) OR (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•pocket•shuffleOffsetCode>>
+    < 1) OR (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•pocket•shuffleOffsetCode>> > <load_<globalkey_enigma•world•id=unbound>•pocket•shuffleCount>))
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, Ask the host to help open your Pocket.
+    3: int, 0
+    overwrite: true
+    target: owner
+  clientRpc: []
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  type: poke, pocket•captureAssignment
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•assigned 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•slot 1;300
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<lt_<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>>_301>)
+  poke:
+  - self: true
+    parameter: pocket•calculateAssignment
+    delay: 0.1
+- prefab: Player
+  type: poke, pocket•command
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•assigned 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•slot 1;300
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<lt_<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>>_301>))
+    AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0> = 0)
+  poke:
+  - self: true
+    parameter: pocket•calculateAssignment
+    delay: 0.1
+  - self: true
+    pars: enigma•hud•activity, 4
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><color=white><enigmaHudIII.enigmaText.Center299.PocketDimension.YourPocketIsTakingShapeTrySay></color></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+  clientRpc: []
+- prefab: Player
+  type: poke, pocket•command
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•assigned 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•slot
+    1;65
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion 2, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementMigration 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive
+    1
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'
+    AND (<lt_<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>>_66>))) AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0>
+    = 0)
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•legacyX_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•legacyZ_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>>
+    <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•legacyY_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•placementMigration_1>
+  poke:
+  - self: true
+    parameter: pocket•continuePlacementMigration
+    delay: 0.2
+  - self: true
+    pars: enigma•hud•activity, 4
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><color=white><enigmaHudIII.enigmaText.Center299.PocketDimension.YourPocketIsMovingToTheSafe></color></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+  clientRpc: []
+- prefab: Player
+  type: poke, pocket•command
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•assigned 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementMigration 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•slot
+    1;65
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion 2, <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<lt_<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>>_66>))
+    AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0> = 0)
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  poke:
+  - self: true
+    parameter: pocket•continuePlacementMigration
+    delay: 0.2
+  - self: true
+    pars: enigma•hud•activity, 4
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><color=white><enigmaHudIII.enigmaText.Center299.PocketDimension.YourPocketIsMovingToTheSafe.2></color></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+  clientRpc: []
+- prefab: Player
+  type: poke, pocket•command
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•assigned 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion 2, <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<ge_<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>>_66>)) AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0>
+    = 0)
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: string, <color=white>Your saved Pocket site needs repair.</color><enigma•commandHud•upper>
+    3: int, 0
+    overwrite: true
+    target: owner
+  clientRpc: []
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  type: poke, pocket•continuePlacementMigration
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, Ask the host for help reaching your Pocket.
+    3: int, 0
+    overwrite: true
+    target: owner
+  clientRpc: []
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>')
+  type: poke, pocket•calculateAssignment
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•assigned 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•slot 1;65
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•referenceResetActive 1
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•x_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•outerX=<mul_8_<floor_<div_<add_<mul_10240_<sin_<add_-1.18_<mul_<sub_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>_1>_0.036307692308>>>>_4>_8>>>>>
+    <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•z_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•outerZ=<mul_8_<floor_<div_<add_<mul_-10240_<cos_<add_-1.18_<mul_<sub_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>_1>_0.036307692308>>>>_4>_8>>>>>
+    <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•y_100> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady_1> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion_2>
+    <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•layoutRevision_5> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•placementMigration> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•legacyX>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•legacyZ> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•legacyY>
+  poke:
+  - self: true
+    parameter: pocket•createDimension
+    delay: <randf_90_120>
+- prefab: Player
+  type: poke, pocket•calculateAssignment
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•assigned 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<ge_<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>>_66>)
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, Could not assign a Pocket; ask the host.
+    3: int, 0
+    overwrite: true
+  clientRpc: []
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•referenceResetActive 1
+- prefab: Player
+  condition: ('<globalkey_enigma•world•id=unbound>' != '') AND ('<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '') AND ('<cid>' != '0') AND ('cid•<cid>'
+    = 'cid•<long_playerID>') AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•pocket144•site•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>•issued>>
+    = 0)
+  type: poke, pocket•createDimension
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion 2
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•creationRequested 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•referenceResetActive 1
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•creationRequested_1> <save_<globalkey_enigma•world•id=unbound>•pocket144•site•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>•issued_1>
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    position: <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>
+    maxDistance: 16
+    maxHeight: 16
+    filter: int, pocket•anchor, 1
+  - prefab: LocationProxy
+    position: <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>
+    maxDistance: 360
+    maxHeight: 200
+    filter: int, pocket•terrain, 1
+  - prefab: Piece
+    position: <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>
+    maxDistance: 180
+    maxHeight: 150
+    bannedFilter: long, creator, 0
+  spawn:
+  - prefab: LocationProxy
+    data: pocket•terrain
+    triggerRules: true
+    delay: 0.1
+  - prefab: LocationProxy
+    data: pocket•anchor
+    owner: server
+    triggerRules: true
+    delay: 0.2
+- prefab: Player
+  type: create
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion 2
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•creationRequested 1
+  poke:
+  - self: true
+    parameter: pocket•createDimension
+    delay: <randf_90_120>
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'''
+- prefab: Player
+  type: poke, pocket•command
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion 2
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationPending 1
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  poke:
+  - self: true
+    parameter: pocket•beginEntryVerification 1
+    delay: 0.1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0>
+    = 0'
+- prefab: Player
+  type: poke, pocket•command
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion 2
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationPending 1
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<ge_<sublong_<realtime>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownUntil>>_0>)) AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0> = 0)
+  poke:
+  - self: true
+    parameter: pocket•beginEntryVerification 2
+    delay: 0.1
+- prefab: Player
+  condition: ('<globalkey_enigma•world•id=unbound>' != '') AND ('<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '') AND ('<cid>' != '0') AND ('cid•<cid>'
+    = 'cid•<long_playerID>') AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•assigned=0> = 1) AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot=0>
+    >= 1) AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot=0> <= 65)
+  type: poke, pocket•beginEntryVerification
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion 2
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationPending 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•referenceResetActive 1
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•verifyGeneration_<addlong_1_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•verifyGeneration=0>>> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationPending_1>
+    <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationMode_<par1>> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerified> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•dimensionRepairing>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed>
+  poke:
+  - self: true
+    pars: pocket•probeEntryDimension, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•verifyGeneration=0>, <cid>, <globalkey_enigma•world•id=unbound>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>
+    delay: 0.2
+  - self: true
+    pars: pocket•probeEntryDimension, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•verifyGeneration=0>, <cid>, <globalkey_enigma•world•id=unbound>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>
+    delay: 1.5
+  - self: true
+    pars: pocket•entryDimensionProbeTimedOut, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•verifyGeneration=0>, <cid>, <globalkey_enigma•world•id=unbound>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>
+    delay: 4
+  - self: true
+    pars: enigma•hud•activity, 4
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><color=white><enigmaHudIII.enigmaText.Center299.PocketDimension.YourPocketIsAnsweringWaitForPassage></color></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+  clientRpc: []
+- prefab: Player
+  type: poke, pocket•command
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationPending 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion
+    2
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><color=white><enigmaHudIII.enigmaText.Center299.PocketDimension.CheckingYourPocketWaitBeforeTryingAgain></color></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+  clientRpc: []
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0>
+    = 0'
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('cid•<cid>' != 'cid•' AND 'cid•<cid>' != 'cid•0' AND
+    'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<cid>' = 'cid•<par2>' AND 'world•<par3>' != 'world•unbound' AND 'world•<par3>' != 'world•' AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND <par1> > 0 AND <par1> = <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•verifyGeneration=0> AND 'slot•<par4>' = 'slot•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>'
+    AND 'x•<par5>' = 'x•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>' AND 'z•<par6>' = 'z•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>' AND 'y•<par7>'
+    = 'y•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>')
+  type: poke, pocket•probeEntryDimension
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationPending 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion
+    2
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  poke:
+  - prefab: LocationProxy,Skull1
+    limit: 1
+    position: <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>,<add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>_0.2>
+    maxDistance: 16
+    maxHeight: 16
+    filters:
+    - int, pocket•anchor, 1
+    - long, pocket•owner, <cid>
+    pars: pocket•probeEntryTerrain, <zdo>, <par2>, <par5>, <par6>, <par7>, <par1>, <par3>, <par4>
+- prefab: LocationProxy
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (('world•<par7>' != 'world•' AND 'world•<par7>' != 'world•unbound' AND 'world•<par7>' = 'world•<globalkey_enigma•world•id=unbound>' AND <par6> > 0 AND <par6> = <load_<globalkey_enigma•world•id=unbound>•<par2>pocket•verifyGeneration=0> AND <load_<globalkey_enigma•world•id=unbound>•<par2>pocket•entryVerificationPending=0> = 1 AND 'slot•<par8>' = 'slot•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•slot>' AND 'x•<par3>' = 'x•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•x>' AND 'z•<par4>' = 'z•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•z>' AND 'y•<par5>' = 'y•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•y>') AND (<int_pocket•recoveredAnchor210> = 0))
+  type: poke, pocket•probeEntryTerrain
+  bannedObjectsLimit: 3
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 16
+    maxHeight: 16
+    self: true
+    filter: int, pocket•anchor, 1
+  - prefab: LocationProxy
+    maxDistance: 16
+    maxHeight: 16
+    self: true
+    filter: int, pocket•terrain, 1
+  filters:
+  - int, pocket•anchor, 1
+  - long, pocket•owner, <par2>
+  poke:
+  - self: true
+    parameter: enigma•publicWorld•ensurePocketPlatform
+    delay: 0.01
+  - self: true
+    pars: pocket•probeEntryTerrainVerified, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>
+    delay: 0.15
+- prefab: Skull1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('world•<par7>' != 'world•' AND 'world•<par7>' != 'world•unbound' AND 'world•<par7>' = 'world•<globalkey_enigma•world•id=unbound>' AND <par6> > 0 AND <par6> = <load_<globalkey_enigma•world•id=unbound>•<par2>pocket•verifyGeneration=0> AND <load_<globalkey_enigma•world•id=unbound>•<par2>pocket•entryVerificationPending=0> = 1 AND 'slot•<par8>' = 'slot•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•slot>' AND 'x•<par3>' = 'x•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•x>' AND 'z•<par4>' = 'z•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•z>' AND 'y•<par5>' = 'y•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•y>')
+  type: poke, pocket•probeEntryTerrain
+  bannedObjectsLimit: 3
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 16
+    maxHeight: 16
+    self: true
+    filter: int, pocket•anchor, 1
+  - prefab: LocationProxy
+    maxDistance: 16
+    maxHeight: 16
+    self: true
+    filter: int, pocket•terrain, 1
+  filters:
+  - int, pocket•anchor, 1
+  - long, pocket•owner, <par2>
+  data: int, enigma•worldDesign67•platformReady, 0
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•publicWorld•verifyPocketPlatform
+    delay: 0.01
+  - self: true
+    pars: pocket•probeEntryTerrainVerified, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>
+    delay: 0.15
+- prefab: LocationProxy,Skull1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (('world•<par7>' != 'world•' AND 'world•<par7>' != 'world•unbound' AND 'world•<par7>' = 'world•<globalkey_enigma•world•id=unbound>' AND <par6> > 0 AND <par6> = <load_<globalkey_enigma•world•id=unbound>•<par2>pocket•verifyGeneration=0> AND <load_<globalkey_enigma•world•id=unbound>•<par2>pocket•entryVerificationPending=0> = 1 AND 'slot•<par8>' = 'slot•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•slot>' AND 'x•<par3>' = 'x•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•x>' AND 'z•<par4>' = 'z•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•z>' AND 'y•<par5>' = 'y•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•y>') AND (<int_pocket•recoveredAnchor210> = 0))
+  type: poke, pocket•probeEntryTerrainVerified
+  bannedObjectsLimit: 3
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 16
+    maxHeight: 16
+    self: true
+    filter: int, pocket•anchor, 1
+  - prefab: LocationProxy
+    maxDistance: 16
+    maxHeight: 16
+    self: true
+    filter: int, pocket•terrain, 1
+  filters:
+  - int, pocket•anchor, 1
+  - long, pocket•owner, <par2>
+  - int, enigma•worldDesign67•platformReady, 1
+  poke:
+  - prefab: LocationProxy
+    limit: 1
+    position: <par3>,<par4>,<par5>
+    maxDistance: 16
+    maxHeight: 16
+    filters:
+    - int, pocket•terrain, 1
+    - long, pocket•owner, <par2>
+    pars: pocket•confirmEntryDimension, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>
+  - prefab: LocationProxy
+    limit: 1
+    position: <par3>,<par4>,<par5>
+    maxDistance: 16
+    maxHeight: 16
+    filters:
+    - int, pocket•terrain, 1
+    - long, pocket•owner, <par2>
+    parameter: pocket•terrainReceipt <par2>
+- prefab: LocationProxy
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('world•<par7>' != 'world•' AND 'world•<par7>' != 'world•unbound' AND 'world•<par7>' = 'world•<globalkey_enigma•world•id=unbound>' AND <par6> > 0 AND <par6> = <load_<globalkey_enigma•world•id=unbound>•<par2>pocket•verifyGeneration=0> AND <load_<globalkey_enigma•world•id=unbound>•<par2>pocket•entryVerificationPending=0> = 1 AND 'slot•<par8>' = 'slot•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•slot>' AND 'x•<par3>' = 'x•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•x>' AND 'z•<par4>' = 'z•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•z>' AND 'y•<par5>' = 'y•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•y>')
+  type: poke, pocket•confirmEntryDimension
+  bannedObjectsLimit: 3
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 16
+    maxHeight: 16
+    self: true
+    filter: int, pocket•anchor, 1
+  - prefab: LocationProxy
+    maxDistance: 16
+    maxHeight: 16
+    self: true
+    filter: int, pocket•terrain, 1
+  filterLimit: 2
+  filters:
+  - int, pocket•terrain, 1
+  - long, pocket•owner, <par2>
+  poke:
+  - target: <par1>
+    pars: pocket•entryDimensionVerified, <par6>, <par2>, <par7>, <par8>, <par3>, <par4>, <par5>
+- prefab: LocationProxy
+  condition: <int_pocket•fresh144> = 1
+  type: poke, pocket•terrainReceipt
+  bannedObjectsLimit: 3
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 16
+    maxHeight: 16
+    self: true
+    filter: int, pocket•anchor, 1
+  - prefab: LocationProxy
+    maxDistance: 16
+    maxHeight: 16
+    self: true
+    filter: int, pocket•terrain, 1
+  filterLimit: 2
+  filters:
+  - int, pocket•terrain, 1
+  - long, pocket•owner, <par1>
+  data: pocket•terrainGrassRepair
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•publicWorld•applyPocketTerrain, <par1>, <enigmaWorldId>
+    delay: 0.05
+  - self: true
+    parameter: pocket•terrainReceiptVerified <par1>
+    delay: 0.2
+- prefab: Player
+  condition: ('<globalkey_enigma•world•id=unbound>' != '') AND ('<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '') AND ('<cid>' != '0') AND ('cid•<cid>'
+    = 'cid•<long_playerID>') AND ('cid•<cid>' != 'cid•') AND ('cid•<cid>' != 'cid•0') AND ('cid•<cid>' = 'cid•<par2>') AND ('world•<par3>' != 'world•unbound') AND ('world•<par3>'
+    != 'world•') AND ('world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>') AND (<par1> > 0) AND (<par1> = <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•verifyGeneration=0>)
+    AND ('slot•<par4>' = 'slot•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>') AND ('x•<par5>' = 'x•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>')
+    AND ('z•<par6>' = 'z•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>') AND ('y•<par7>' = 'y•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>')
+  type: poke, pocket•entryDimensionVerified
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationPending 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationMode 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion
+    2
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerified_1> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed_1> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationPending>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationMode> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•dimensionRepairing>
+  poke:
+  - self: true
+    parameter: pocket•offerNearby
+- prefab: Player
+  type: poke, pocket•entryDimensionVerified
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationPending 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationMode 2, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion
+    2
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'
+    AND <ge_<sublong_<realtime>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownUntil>>_0> AND 'cid•<cid>' != 'cid•' AND 'cid•<cid>' != 'cid•0' AND 'cid•<cid>' =
+    'cid•<par2>' AND 'world•<par3>' != 'world•unbound' AND 'world•<par3>' != 'world•' AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>' AND <par1> > 0 AND <par1>
+    = <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•verifyGeneration=0> AND 'slot•<par4>' = 'slot•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>' AND 'x•<par5>'
+    = 'x•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>' AND 'z•<par6>' = 'z•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>' AND 'y•<par7>' = 'y•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>')
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownActive> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerified_1> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed_1>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationPending> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationMode> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•dimensionRepairing>
+  poke:
+  - self: true
+    parameter: pocket•offerNearby
+- prefab: Player
+  condition: ('<globalkey_enigma•world•id=unbound>' != '') AND ('<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '') AND ('<cid>' != '0') AND ('cid•<cid>'
+    = 'cid•<long_playerID>') AND ('cid•<cid>' != 'cid•') AND ('cid•<cid>' != 'cid•0') AND ('cid•<cid>' = 'cid•<par2>') AND ('world•<par3>' != 'world•unbound') AND ('world•<par3>'
+    != 'world•') AND ('world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>') AND (<par1> > 0) AND (<par1> = <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•verifyGeneration=0>)
+    AND ('slot•<par4>' = 'slot•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>') AND ('x•<par5>' = 'x•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>')
+    AND ('z•<par6>' = 'z•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>') AND ('y•<par7>' = 'y•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>')
+  type: poke, pocket•entryDimensionVerified
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationPending 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationMode 3, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion
+    2
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerified_1> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed_1> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationPending>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationMode> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•dimensionRepairing>
+  poke:
+  - self: true
+    parameter: pocket•offerNearby
+- prefab: Player
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('cid•<cid>' != 'cid•' AND 'cid•<cid>' != 'cid•0' AND
+    'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<cid>' = 'cid•<par2>' AND 'world•<par3>' != 'world•unbound' AND 'world•<par3>' != 'world•' AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND <par1> > 0 AND <par1> = <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•verifyGeneration=0> AND 'slot•<par4>' = 'slot•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>'
+    AND 'x•<par5>' = 'x•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>' AND 'z•<par6>' = 'z•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>' AND 'y•<par7>'
+    = 'y•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>')
+  type: poke, pocket•entryDimensionProbeTimedOut
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationPending 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion
+    2
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerified 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•dimensionRepairing
+    1
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  poke:
+  - self: true
+    pars: pocket•rebuildDimensionForEntry, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>
+    delay: 0.1
+- prefab: Player
+  type: poke, pocket•rebuildDimensionForEntry
+  condition: ('<globalkey_enigma•world•id=unbound>' != '') AND ('<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '') AND ('<cid>' != '0') AND ('cid•<cid>'
+    = 'cid•<long_playerID>') AND ('cid•<cid>' != 'cid•') AND ('cid•<cid>' != 'cid•0') AND ('cid•<cid>' = 'cid•<par2>') AND ('world•<par3>' != 'world•unbound') AND ('world•<par3>'
+    != 'world•') AND ('world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>') AND (<par1> > 0) AND (<par1> = <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•verifyGeneration=0>)
+    AND ('slot•<par4>' = 'slot•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>') AND ('x•<par5>' = 'x•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>')
+    AND ('z•<par6>' = 'z•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>') AND ('y•<par7>' = 'y•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>') AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•dimensionRepairing=0>
+    = 0)
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationPending 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerified 1
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•dimensionRepairing_1>
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><color=white><enigmaHudIII.enigmaText.Center299.PocketDimension.CheckingYourOriginalPocketComponentsAgainExisting></color></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+  clientRpc: []
+  poke:
+  - self: true
+    pars: pocket•recoverMissingAnchor210, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>
+    delay: 0.01
+  - self: true
+    pars: pocket•probeEntryDimension, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>
+    delay: 0.2
+  - self: true
+    pars: pocket•probeEntryDimension, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>
+    delay: 1.5
+  - self: true
+    pars: pocket•entryDimensionRepairTimedOut, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>
+    delay: 4
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  condition: ('<globalkey_enigma•world•id=unbound>' != '') AND ('<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '') AND ('<cid>' != '0') AND ('cid•<cid>'
+    = 'cid•<long_playerID>') AND ('cid•<cid>' != 'cid•') AND ('cid•<cid>' != 'cid•0') AND ('cid•<cid>' = 'cid•<par2>') AND ('world•<par3>' != 'world•unbound') AND ('world•<par3>'
+    != 'world•') AND ('world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>') AND (<par1> > 0) AND (<par1> = <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•verifyGeneration=0>)
+    AND ('slot•<par4>' = 'slot•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>') AND ('x•<par5>' = 'x•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>')
+    AND ('z•<par6>' = 'z•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>') AND ('y•<par7>' = 'y•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>')
+  type: poke, pocket•entryDimensionRepairTimedOut
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationPending 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•dimensionRepairing 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion
+    2
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerified 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationPending> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationMode> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•dimensionRepairing>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerified> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed>
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, Could not verify your saved Pocket site.
+    3: int, 0
+    overwrite: true
+    target: owner
+  clientRpc: []
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  type: poke, pocket•command
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion 2
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND (<lt_<sublong_<realtime>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownUntil>>_0>)))
+    AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0> = 0)
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerified> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationPending>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationMode> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•dimensionRepairing>
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: "string, <color=white>Meet and Pocket share a cooldown; try again in <divlong_<enigma•commandHud•pocketLeft>_60>m <modlong_<enigma•commandHud•pocketLeft>_60>s.</color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  type: poke, pocket•command
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerified 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion 2
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownActive 1
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  poke:
+  - self: true
+    parameter: pocket•commitEntry <x> <z> <y> <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0> <zdo>
+    delay: 0.1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0>
+    = 0'
+- prefab: Player
+  type: poke, pocket•command
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerified 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion 2
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<ge_<sublong_<realtime>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownUntil>>_0>)) AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0> = 0)
+  poke:
+  - self: true
+    parameter: pocket•commitEntry <x> <z> <y> <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0> <zdo>
+    delay: 0.1
+- prefab: Player
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'
+    AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND 'parent•<connected>' = 'parent•0:0' AND '<par4>' != '' AND 'generation•<par4>'
+    = 'generation•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0>' AND 'actor•<par5>' = 'actor•<zdo>' AND 'actor•<zdo>' = 'actor•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>'
+    AND NOT ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>' = 'meet'))
+  type: poke, pocket•commitEntry
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerified
+    1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion 2
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•referenceResetActive 1
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•graveMeetSite248> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•meetSite248> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner_<cid>> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX_<par1>> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ_<par2>> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY_<par3>> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration_<addlong_<par4>_1>> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor_<zdo>> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive_1> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit_1> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerified> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationPending> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationMode> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•dimensionRepairing> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•recovery> <save_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•request_<ticks>•<randi_1_2147483647>>
+  spawn:
+  - prefab: fx_ShieldCharge_4
+    pos: 0,0,1
+  poke:
+  - self: true
+    pars: pocket•storeLatestEntranceNearby, <addlong_<par4>_1>, <zdo>
+    delay: 1
+  - self: true
+    pars: pocket•storeLatestEntranceNearby, <addlong_<par4>_1>, <zdo>
+    delay: 2.5
+  - self: true
+    pars: pocket•storeLatestEntranceNearby, <addlong_<par4>_1>, <zdo>
+    delay: 5
+  - self: true
+    pars: pocket•entryTimeout, <addlong_<par4>_1>, <zdo>
+    delay: 10
+  - self: true
+    pars: travel302•ownEntry, <load_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•request>, <globalkey_enigma•world•id=unbound>, <cid>, <zdo>, <owner>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0>, trip•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>, hearth•<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•token>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>, <add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>_6>
+    delay: 0.4
+  objectRpc:
+  - name: RPC_Heal
+    1: float, 1000
+    2: bool, true
+- prefab: Player
+  type: poke, pocket•entryTimeout
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ((<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>> = 0) AND ('generation•<par1>' = 'generation•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0>' AND '<par1>' != '' AND 'actor•<par2>' = 'actor•<zdo>' AND 'actor•<zdo>' = 'actor•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>'))
+  poke:
+  - self: true
+    pars: pocket•recoverEntry, <par1>, <par2>
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_LOG_ROUTE|to=ewp_log|╭─♡debugENIGMA R14594 rule-entered|file=expand_prefabs_pocketDimension|entry=ordinary-entry-timeout|event=poke,~pocket•entryTimeout|source=<prefab>|zdo=<zdo>|owner=<owner>|cid=<cid>|return=<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY>|utc=<realtime>|tick=<ticks>♡─╯
+- prefab: Player
+  types:
+  - create
+  - state, join
+  separate: true
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1
+  condition: >-
+    '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>' != 'meet'
+    AND <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>> = 0
+  poke:
+  - self: true
+    pars: pocket•recoverEntry, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0>, <zdo>
+    delay: 2
+- prefab: Player
+  type: poke, pocket•recoverEntry
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<pid>' != '' AND <owner> != 0 AND <int_dead=0> = 0 AND ('actor•<pchar>' = 'actor•<zdo>'
+    OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND
+    <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>> = 0 AND 'generation•<par1>' = 'generation•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0>'
+    AND '<par1>' != '' AND 'actor•<par2>' = 'actor•<zdo>' AND 'actor•<zdo>' = 'actor•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>' AND NOT ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>'
+    = 'meet') AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0> = 0)
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•recovery>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnArmed>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripSent> 
+  clientRpc:
+  - name: RPC_TeleportPlayer
+    1: vec, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ>,<add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY>_1.2>
+    2: quat, 1
+    3: bool, true
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><color=white><enigmaHudIII.enigmaText.Center299.PocketDimension.PocketPassageInterruptedYourSavedReturnPoint></color></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  type: poke, pocket•storeLatestEntranceNearby
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit
+    1
+  minDistance: 10000
+  maxDistance: 16000
+  maxY: 200
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'
+    AND '<pid>' != '' AND <owner> != 0 AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>> = 0 OR 'cid•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner>'
+    = 'cid•<cid>')) AND ('generation•<par1>' = 'generation•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0>' AND '<par1>' != '' AND 'actor•<par2>'
+    = 'actor•<zdo>' AND 'actor•<zdo>' = 'actor•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>'))
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit>
+  poke:
+  - prefab: LocationProxy,Skull1
+    limit: 1
+    maxDistance: 205
+    maxHeight: 40
+    filters:
+    - int, pocket•anchor, 1
+    - long, pocket•owner, <cid>
+    parameter: pocket•entranceAndSweep2548 <zdo> <cid> <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX> <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ>
+      <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY> <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0>
+  - prefab: LocationProxy
+    limit: 1
+    maxDistance: 205
+    maxHeight: 40
+    filters:
+    - int, pocket•terrain, 1
+    - long, pocket•owner, <cid>
+    parameter: pocket•applyGrassAfterArrival <cid> <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0> <zdo>
+    delay: 0.5
+  - self: true
+    pars: pocket•arrivalNotice, <par1>, <par2>
+    delay: 0.1
+  - self: true
+    pars: pocket•entryWelcome211, <par1>, <par2>
+    delay: 0.2
+  objects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 40
+    filters:
+    - int, pocket•anchor, 1
+    - long, pocket•owner, <cid>
+  - prefab: LocationProxy
+    maxDistance: 205
+    maxHeight: 40
+    filters:
+    - int, pocket•terrain, 1
+    - long, pocket•owner, <cid>
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending 1
+- prefab: LocationProxy
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<par2>' != '' AND 'generation•<par2>' = 'generation•<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•sessionGeneration=0>'
+    AND <load_<globalkey_enigma•world•id=unbound>•<par1>pocket•sessionActive=0> = 1 AND <load_<globalkey_enigma•world•id=unbound>•<par1>pocket•returnPending=0> = 0 AND 'actor•<par3>'
+    = 'actor•<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•actor>')
+  type: poke, pocket•applyGrassAfterArrival
+  filterLimit: 3
+  filters:
+  - int, pocket•terrain, 1
+  - long, pocket•owner, <par1>
+  - int, pocket•grassRepairAttempt, 0
+  data: pocket•grassRepairAttempt
+  injectData: true
+  poke:
+  - self: true
+    pars: pocket289•resume
+    delay: 0.2
+- prefab: LocationProxy,Skull1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<par6>' != '' AND 'generation•<par6>' = 'generation•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•sessionGeneration=0>' AND <load_<globalkey_enigma•world•id=unbound>•<par2>pocket•sessionActive=0> = 1 AND <load_<globalkey_enigma•world•id=unbound>•<par2>pocket•returnPending=0> = 0 AND 'actor•<par1>' = 'actor•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•actor>')
+  type: poke, pocket•recordLatestEntrance
+  filterLimit: 2
+  filters:
+  - int, pocket•anchor, 1
+  - long, pocket•owner, <par2>
+  data: pocket•latestEntrance
+  injectData: true
+- prefab: Player
+  type: poke, pocket•command
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit
+    1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•recovery 1
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><color=white><enigmaHudIII.enigmaText.Center299.PocketDimension.YourPocketIsOpeningPleaseWait></color></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+  clientRpc: []
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0>
+    = 0'
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  type: poke, pocket•command
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit
+    1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•recovery 1
+  minDistance: 10000
+  maxDistance: 16000
+  maxY: 200
+  objectsLimit: 1
+  objects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filters:
+    - int, pocket•anchor, 1
+    - long, pocket•owner, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner>
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><color=white><enigmaHudIII.enigmaText.Center299.PocketDimension.YourPocketIsSettlingWaitBeforeTrying></color></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+  clientRpc: []
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0>
+    = 0'
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>> = 0)) AND (NOT ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>' = 'meet'))
+  type: state, death
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•graveMeetSite248> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•graveHost_<cid>> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•graveUntil_<addlong_<realtime>_120>> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•recovery> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripSent> 
+- prefab: Player
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND (NOT ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>' = 'meet'))
+  type: state, respawn
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•recovery> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripSent> 
+- prefab: Player
+  type: poke, pocket•command
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•returnArmed 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending
+    1
+  minDistance: 10000
+  maxDistance: 16000
+  maxY: 200
+  objectsLimit: 1
+  objects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filters:
+    - int, pocket•anchor, 1
+    - long, pocket•owner, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner>
+  poke:
+  - self: true
+    parameter: pocket•armReturn
+    delay: 0.1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0>
+    = 0'
+- prefab: Player
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'))
+    AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0> = 0)
+  type: poke, pocket•armReturn
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•returnArmed 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending
+    1
+  minDistance: 10000
+  maxDistance: 16000
+  maxY: 200
+  objectsLimit: 1
+  objects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filters:
+    - int, pocket•anchor, 1
+    - long, pocket•owner, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner>
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnArmed_1>
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><color=white><enigmaHudIII.enigmaText.Center299.PocketDimension.ReturnReadyRepeatSayPocketToLeave></color></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+  clientRpc: []
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  type: poke, pocket•command
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•returnArmed 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending 1
+  minDistance: 10000
+  maxDistance: 16000
+  maxY: 200
+  objectsLimit: 1
+  objects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filters:
+    - int, pocket•anchor, 1
+    - long, pocket•owner, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner>
+  poke:
+  - self: true
+    parameter: pocket•commitReturn
+    delay: 0.1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0>
+    = 0'
+- prefab: Player
+  condition: >-
+    ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' =
+    'cid•<long_playerID>' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND 'parent•<connected>' = 'parent•0:0' AND
+    <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0> = 0)
+  type: poke, pocket•commitReturn
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•returnArmed 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending 1
+  minDistance: 10000
+  maxDistance: 16000
+  maxY: 200
+  objectsLimit: 1
+  objects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filters:
+    - int, pocket•anchor, 1
+    - long, pocket•owner, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner>
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending_1> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnArmExpires> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•recovery>  <save_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•request_<ticks>•<randi_1_2147483647>>
+  spawn:
+  - prefab: fx_ShieldCharge_4
+    pos: 0,0,1
+  poke:
+  - self: true
+    delay: 1.5
+    pars: pocket•confirmReturn, <load_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•request>, <globalkey_enigma•world•id=unbound>, <cid>, <zdo>, <owner>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0>, trip•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>
+  - self: true
+    delay: 3
+    pars: pocket•confirmReturn, <load_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•request>, <globalkey_enigma•world•id=unbound>, <cid>, <zdo>, <owner>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0>, trip•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>
+  - self: true
+    delay: 5
+    pars: pocket•confirmReturn, <load_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•request>, <globalkey_enigma•world•id=unbound>, <cid>, <zdo>, <owner>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0>, trip•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>
+  - self: true
+    delay: 8.5
+    pars: pocket•confirmReturn, <load_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•request>, <globalkey_enigma•world•id=unbound>, <cid>, <zdo>, <owner>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0>, trip•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>, deadlinePocketReturn
+  - self: true
+    pars: enigma•hud•activity, 4
+  - self: true
+    pars: travel302•normalReturn, <load_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•request>, <globalkey_enigma•world•id=unbound>, <cid>, <zdo>, <owner>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0>, trip•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>, hearth•<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•token>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ>, <add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY>_1.2>
+    delay: 0.4
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><color=white><enigmaHudIII.enigmaText.Center299.PocketDimension.ReturningToYourEntryPointYourCooldown></color></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+- prefab: Player
+  type: poke, pocket•confirmReturn
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending 1
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  condition: ((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND ((<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>> = 0 OR NOT ((<add_<pow_<sub_<x>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripX>>_2>_<pow_<sub_<z>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripZ>>_2>> <= 42025) AND (<abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripY>>> <= 200))))) AND (<magnitude_<x>,<z>,0> <= 10000 OR (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending>> = 1 AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX>' != '' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ>' != '' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY>' != '' AND <add_<pow_<sub_<x>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX>>_2>_<pow_<sub_<z>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ>>_2>> <= 64 AND <abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY>>> <= 32))) AND (NOT ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>' = 'meet'))) AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0> = 0)) AND ('<par1>' != '' AND '<par1>' = '<load_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•request>' AND '<par2>' = '<globalkey_enigma•world•id=unbound>' AND '<par3>' = '<cid>' AND '<par4>' = '<zdo>' AND <par5> = <owner> AND '<par6>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0>' AND '<par7>' = 'trip•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>')
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•recovery> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripSent> 
+- prefab: Player
+  type: poke, pocket•command
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownActive 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•recovery 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND ((<lt_<sublong_<realtime>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownUntil>>_0>)
+    AND ((<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>> = 0 OR NOT ((<add_<pow_<sub_<x>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripX>>_2>_<pow_<sub_<z>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripZ>>_2>>
+    <= 42025) AND (<abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripY>>> <= 200)))))) AND (<magnitude_<x>,<z>,0> <= 10000 OR (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending>>
+    = 1 AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX>' != '' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ>' != '' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY>'
+    != '' AND <add_<pow_<sub_<x>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX>>_2>_<pow_<sub_<z>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ>>_2>> <= 64 AND <abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY>>>
+    <= 32))) AND (NOT ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>' = 'meet'))) AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0> = 0)
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripSent>
+    
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white>Meet and Pocket share a cooldown; try again in <divlong_<enigma•commandHud•pocketLeft>_60>m <modlong_<enigma•commandHud•pocketLeft>_60>s.</color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+    target: owner
+  clientRpc: []
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  type: poke, pocket•command
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownActive 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•recovery 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND ((<ge_<sublong_<realtime>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownUntil>>_0>) AND ((<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>> = 0 OR NOT ((<add_<pow_<sub_<x>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripX>>_2>_<pow_<sub_<z>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripZ>>_2>> <= 42025) AND (<abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripY>>> <= 200)))))) AND (<magnitude_<x>,<z>,0> <= 10000 OR (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending>> = 1 AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX>' != '' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ>' != '' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY>' != '' AND <add_<pow_<sub_<x>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX>>_2>_<pow_<sub_<z>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ>>_2>> <= 64 AND <abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY>>> <= 32))) AND (NOT ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>' = 'meet'))) AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0> = 0)
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownActive> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripSent> 
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: string, <color=white><color=white><enigmaHudIII.enigmaText.Center299.PocketDimension.YourPocketDimensionIsReadyAgainUse></color></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>
+    3: int, 0
+    overwrite: true
+  clientRpc: []
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  type: poke, pocket•command
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•recovery 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownActive 1
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND ((<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>> = 0 OR NOT ((<add_<pow_<sub_<x>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripX>>_2>_<pow_<sub_<z>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripZ>>_2>> <= 42025) AND (<abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripY>>> <= 200))))) AND (<magnitude_<x>,<z>,0> <= 10000 OR (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending>> = 1 AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX>' != '' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ>' != '' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY>' != '' AND <add_<pow_<sub_<x>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX>>_2>_<pow_<sub_<z>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ>>_2>> <= 64 AND <abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY>>> <= 32))) AND (NOT ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>' = 'meet'))) AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0> = 0)
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripSent> 
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: string, <color=white><color=white><enigmaHudIII.enigmaText.Center299.PocketDimension.YourPocketDimensionIsReadyAgainUse></color></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>
+    3: int, 0
+    overwrite: true
+  clientRpc: []
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  type: poke, pocket•command
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending 1
+  minDistance: 10000
+  maxDistance: 16000
+  maxY: 200
+  objectsLimit: 1
+  objects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filters:
+    - int, pocket•anchor, 1
+    - long, pocket•owner, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner>
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><color=white><enigmaHudIII.enigmaText.Center299.PocketDimension.TheWayBackIsOpeningPleaseWait></color></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+  clientRpc: []
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0>
+    = 0'
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  type: poke, pocket•command
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  minDistance: 10000
+  maxDistance: 16000
+  maxY: 200
+  objectsLimit: 1
+  objects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filters:
+    - int, pocket•anchor, 1
+    - long, pocket•owner, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner>
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: string, <color=white>Use <color=yellow>/say pocket</color> in the overworld to set your return.</color><enigma•commandHud•upper>
+    3: int, 0
+    overwrite: true
+    target: owner
+  clientRpc: []
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0>
+    = 0'
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  condition: ('<par8>' = 'deadlinePocketReturn') AND ((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>')) AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0>
+    = 0)) AND ('<par1>' != '' AND '<par1>' = '<load_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•request>' AND '<par2>' = '<globalkey_enigma•world•id=unbound>' AND '<par3>' = '<cid>' AND '<par4>' =
+    '<zdo>' AND <par5> = <owner> AND '<par6>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0>' AND '<par7>' = 'trip•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>')
+  type: poke, pocket•confirmReturn
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending 1
+  minDistance: 10000
+  maxDistance: 16000
+  maxY: 200
+  objectsLimit: 1
+  objects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filters:
+    - int, pocket•anchor, 1
+    - long, pocket•owner, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner>
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnArmed>
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, The return failed; use /say pocket again.
+    3: int, 0
+    overwrite: true
+    target: owner
+  clientRpc: []
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  type: poke, pocket•command
+  minDistance: 10000
+  maxDistance: 16000
+  maxY: 200
+  objectsLimit: 1
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive=0> = 0)) AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0>
+    = 0)
+  objects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filters:
+    - int, pocket•anchor, 1
+    - long, pocket•owner, <cid>
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: string, <color=white>This Pocket belongs to another player.</color><enigma•commandHud•upper>
+    3: int, 0
+    overwrite: true
+    target: owner
+  clientRpc: []
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>')
+  type: poke, increaseBuilderExperience
+  separate: true
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•taught 1
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•taught_1>
+  objectRpc: []
+  poke:
+  - self: true
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_1.8_<y>>, private, <enigmaText.Test113.NoticePrefix><enigmaText.PocketDimension.SayPocketPreparesYourRetreatANearby><enigmaText.Test113.NoticeSuffix>'
+- prefab: Player
+  condition: <add_<enigmaPublic282Bool•<ne_<par_0=absent282>_absent282>>_<enigmaPublic282Bool•<ne_<par_1=absent282>_absent282>>_<enigmaPublic282Bool•<ne_<par_2=absent282>_absent282>>_<enigmaPublic282Bool•<ne_<par_3=absent282>_absent282>>_<enigmaPublic282Bool•<ne_<par_4=absent282>_absent282>>_<enigmaPublic282Bool•<ne_<par_5=absent282>_absent282>>_<enigmaPublic282Bool•<ne_<par_6=absent282>_absent282>>_<enigmaPublic282Bool•<ne_<par_7=absent282>_absent282>>_<enigmaPublic282Bool•<ne_<par_8=absent282>_absent282>>_<enigmaPublic282Bool•<ne_<par_9=absent282>_absent282>>>
+    = 1
+  type: say, pocket?
+  # Requested help uses the existing readable panel; routine Pocket cues stay floating.
+  poke:
+  - self: true
+    pars: enigma•requestedHelp280•show, pocket, <enigmaText.PocketDimension.SayPocketPreparesRepeatToEnterOr>, 24
+- prefab: Player
+  types:
+  - create
+  - state, join
+  separate: true
+  condition: >-
+    '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'
+  poke:
+  - self: true
+    parameter: pocket•bindCurrentBodyMCCXLVIII
+    delay: 0.1
+- prefab: Player
+  type: poke, pocket•bindCurrentBodyMCCXLVIII
+  condition: >-
+    '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'
+    AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<pid>' != '' AND <owner> != 0 AND <int_dead=0> = 0 AND ('actor•<pchar>' = 'actor•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>'))
+    AND 'actor•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>' != 'actor•<zdo>'
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor_<zdo>> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteRole> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteAccepted> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteUntil> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•invitePartner> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteName> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteToken> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteActor>
+- prefab: Player
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>')
+  types:
+  - state, leave
+  - state, death
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteRole> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteAccepted> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteUntil> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•invitePartner> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteName> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteToken> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteActor>
+- prefab: Player
+  condition: (<add_<enigmaPublic282Bool•<ne_<par_0=absent282>_absent282>>_<enigmaPublic282Bool•<ne_<par_1=absent282>_absent282>>_<enigmaPublic282Bool•<ne_<par_2=absent282>_absent282>>_<enigmaPublic282Bool•<ne_<par_3=absent282>_absent282>>_<enigmaPublic282Bool•<ne_<par_4=absent282>_absent282>>_<enigmaPublic282Bool•<ne_<par_5=absent282>_absent282>>_<enigmaPublic282Bool•<ne_<par_6=absent282>_absent282>>_<enigmaPublic282Bool•<ne_<par_7=absent282>_absent282>>_<enigmaPublic282Bool•<ne_<par_8=absent282>_absent282>>_<enigmaPublic282Bool•<ne_<par_9=absent282>_absent282>>> = 1)
+  type: say, pocket
+  poke:
+  - self: true
+    parameter: pocket•routeCommand
+- prefab: Player
+  type: poke, pocket•routeCommand
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•inviteRole 2
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<sublong_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteUntil>_<realtime>> > 0)
+  poke:
+  - self: true
+    parameter: pocket•acceptInvite
+- prefab: Player
+  type: poke, pocket•routeCommand
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•inviteRole 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•inviteAccepted 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<sublong_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteUntil>_<realtime>> > 0)
+  poke:
+  - self: true
+    parameter: pocket•pairPreflight
+- prefab: Player
+  type: poke, pocket•routeCommand
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ((<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteRole>> > 0) AND (<sublong_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteUntil>_<realtime>> <= 0))
+  poke:
+  - self: true
+    parameter: pocket•abortPair
+- prefab: Player
+  type: poke, pocket•routeCommand
+  fallback: true
+  poke:
+  - self: true
+    parameter: pocket•releaseInvite
+  - self: true
+    parameter: pocket•command
+- prefab: Player
+  type: poke, pocket•releaseInviteIfCurrent
+  condition: >-
+    'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound'
+    AND 'world•<par1>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'cid•<cid>' != 'cid•' AND 'cid•<cid>' != 'cid•0' AND 'cid•<cid>' = 'cid•<long_playerID>'
+    AND 'cid•<par2>' = 'cid•<cid>'
+    AND 'actor•<par3>' != 'actor•' AND 'actor•<par3>' != 'actor•0:0' AND 'actor•<par3>' = 'actor•<zdo>'
+    AND 'peer•<par4>' != 'peer•' AND 'peer•<par4>' != 'peer•0' AND 'peer•<par4>' = 'peer•<owner>'
+    AND 'cid•<par5>' != 'cid•' AND 'cid•<par5>' != 'cid•0' AND 'cid•<par5>' != 'cid•<cid>'
+    AND 'cid•<par5>' = 'cid•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•invitePartner>'
+    AND 'token•<par6>' != 'token•' AND 'token•<par6>' != 'token•0' AND 'token•<par6>' = 'token•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteToken>'
+  poke:
+  - self: true
+    parameter: pocket•releaseInvite
+- prefab: Player
+  type: poke, pocket•releaseInvite
+  poke:
+  - self: true
+    pars: pocket•releaseReciprocal, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•invitePartner>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteToken>
+  - self: true
+    parameter: pocket•clearOwnInvite
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'''
+- prefab: Player
+  type: poke, pocket•releaseReciprocal
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (('<par1>' != '0') AND ('cid•<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•invitePartner>' = 'cid•<cid>') AND ('<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteToken>' = '<par2>'))
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteRole> <clear_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteAccepted> <clear_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteUntil> <clear_<globalkey_enigma•world•id=unbound>•<par1>pocket•invitePartner> <clear_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteName> <clear_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteToken> <clear_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteActor>
+- prefab: Player
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>')
+  type: poke, pocket•clearOwnInvite
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteRole> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteAccepted> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteUntil> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•invitePartner> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteName> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteToken> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteActor>
+- prefab: Player
+  type: poke, pocket•offerNearby
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion 2, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed
+    1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerified 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending
+    1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementMigration 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'
+    AND ((<sublong_<realtime>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownUntil>> >= 0) AND ((<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteRole>>
+    = 0 OR <sublong_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteUntil>_<realtime>> <= 0)) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0)))
+  exec: <save++_<globalkey_enigma•world•id=unbound>•pocket•invitationCounter> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•searchToken_<load_<globalkey_enigma•world•id=unbound>•pocket•invitationCounter>>
+  poke:
+  - prefab: Player
+    maxDistance: 5
+    maxHeight: 5
+    limit: 100
+    pars: pocket•candidate, <cid>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•searchToken>
+  - self: true
+    parameter: pocket•offerResult
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+- prefab: Player
+  type: poke, pocket•offerNearby
+  fallback: true
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><color=white><enigmaHudIII.enigmaText.Center299.PocketDimension.PocketReadyRepeatSayPocketToEnter></color></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+  clientRpc: []
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  type: poke, pocket•candidate
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion 2
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending
+    1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementMigration 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationPending
+    1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ((<sublong_<realtime>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownUntil>>
+    >= 0) AND ((<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteRole>> = 0 OR <sublong_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteUntil>_<realtime>>
+    <= 0)) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('cid•<cid>' != 'cid•<par1>'))
+  poke:
+  - prefab: Player
+    maxDistance: 5
+    maxHeight: 5
+    limit: 1
+    filter: long, playerID, <par1>
+    pars: pocket•claimGuest, <cid>, <par2>, <pname>, <zdo>
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+- prefab: Player
+  type: poke, pocket•claimGuest
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion 2, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed
+    1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerified 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending
+    1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementMigration 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'
+    AND ((<sublong_<realtime>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownUntil>> >= 0) AND ((<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteRole>>
+    = 0 OR <sublong_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteUntil>_<realtime>> <= 0)) AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•searchToken>'
+    = '<par2>') AND (<sublong_<realtime>_<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•cooldownUntil>> >= 0) AND ((<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteRole>>
+    = 0 OR <sublong_<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteUntil>_<realtime>> <= 0)) AND ('<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•actor>'
+    = '<par4>')))
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteRole_1> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteAccepted_0> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•invitePartner_<par1>>
+    <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteName_<par3>> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteToken_<par2>> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteUntil_<addlong_<realtime>_30>>
+    <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteActor_<zdo>> <save_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteRole_2> <save_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteAccepted_0>
+    <save_<globalkey_enigma•world•id=unbound>•<par1>pocket•invitePartner_<cid>> <save_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteName_<pname>> <save_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteToken_<par2>>
+    <save_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteUntil_<addlong_<realtime>_30>> <save_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteActor_<par4>>
+  poke:
+  - prefab: Player
+    maxDistance: 5
+    maxHeight: 5
+    limit: 1
+    filter: long, playerID, <par1>
+    pars: pocket•showInvite, <par2>
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+- prefab: Player
+  type: poke, pocket•showInvite
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•inviteRole 2
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (((<sublong_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteUntil>_<realtime>>
+    > 0) AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteActor>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>') AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteToken>'
+    = '<par1>')) AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<pid>' != '' AND <owner> != 0 AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>'
+    = '<zdo>' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteActor>' = '<zdo>'))
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><color=white><enigmaHudIII.enigmaText.Center299.PocketDimension.VisitSPocket30sSayPocketAccepts></color></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+  clientRpc: []
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  type: poke, pocket•offerResult
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•inviteRole 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<sublong_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteUntil>_<realtime>>
+    > 0)
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><color=white><enigmaHudIII.enigmaText.Center299.PocketDimension.IsInvitedForThisTripRepeatSay></color></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+  clientRpc: []
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  type: poke, pocket•offerResult
+  fallback: true
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><color=white><enigmaHudIII.enigmaText.Center299.PocketDimension.PocketReadyRepeatSayPocketToEnter></color></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+  clientRpc: []
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  type: poke, pocket•acceptInvite
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion 2, <globalkey_enigma•world•id=unbound>•<cid>pocket•inviteRole
+    2
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending
+    1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementMigration 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (((<sublong_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteUntil>_<realtime>>
+    > 0) AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteActor>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>') AND (<sublong_<realtime>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownUntil>>
+    >= 0) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0)) AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<pid>' != '' AND <owner> != 0 AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>'
+    = '<zdo>' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteActor>' = '<zdo>'))
+  poke:
+  - prefab: Player
+    maxDistance: 5
+    maxHeight: 5
+    limit: 1
+    filter: long, playerID, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•invitePartner>
+    pars: pocket•acceptGuest, <cid>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteToken>
+  - self: true
+    pars: pocket•acceptMissed, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteToken>
+    delay: 0.1
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+- prefab: Player
+  type: poke, pocket•acceptInvite
+  fallback: true
+  poke:
+  - self: true
+    parameter: pocket•abortPair
+- prefab: Player
+  type: poke, pocket•acceptGuest
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion 2, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed
+    1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerified 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•inviteRole 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending
+    1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementMigration 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'
+    AND <sublong_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteUntil>_<realtime>> > 0 AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteActor>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>'
+    AND <sublong_<realtime>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownUntil>> >= 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND 'cid•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•invitePartner>'
+    = 'cid•<par1>' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteToken>' = '<par2>' AND <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteRole>>
+    = 2 AND 'cid•<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•invitePartner>' = 'cid•<cid>' AND '<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteToken>'
+    = '<par2>' AND <sublong_<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteUntil>_<realtime>> > 0 AND '<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteActor>'
+    = '<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•actor>' AND <sublong_<realtime>_<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•cooldownUntil>> >= 0 AND <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•sessionActive>>
+    = 0 AND '<pid>' != '' AND <owner> != 0 AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>' = '<zdo>' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteActor>'
+    = '<zdo>')
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteAccepted_1> <save_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteAccepted_1>
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><color=white><enigmaHudIII.enigmaText.Center299.PocketDimension.IsReadyRepeatSayPocketToEnter></color></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+  clientRpc: []
+  poke:
+  - prefab: Player
+    maxDistance: 5
+    maxHeight: 5
+    limit: 1
+    filter: long, playerID, <par1>
+    pars: pocket•acceptedNotice, <par2>
+  - self: true
+    pars: enigma•hud•activity, 4
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+- prefab: Player
+  type: poke, pocket•acceptedNotice
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•inviteRole 2, <globalkey_enigma•world•id=unbound>•<cid>pocket•inviteAccepted 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (((<sublong_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteUntil>_<realtime>>
+    > 0) AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteActor>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>') AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteToken>'
+    = '<par1>')) AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<pid>' != '' AND <owner> != 0 AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>'
+    = '<zdo>' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteActor>' = '<zdo>'))
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><color=white><enigmaHudIII.enigmaText.Center299.PocketDimension.YouReReadyToJoinStayNearby></color></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+  clientRpc: []
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  type: poke, pocket•acceptMissed
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•inviteRole 2
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•inviteAccepted 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteToken>' = '<par1>')
+  poke:
+  - self: true
+    parameter: pocket•abortPair
+- prefab: Player
+  type: poke, pocket•pairPreflight
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion 2, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed
+    1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerified 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•inviteRole 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•inviteAccepted
+    1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending
+    1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementMigration 1
+  condition: >-
+    ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND
+    <sublong_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteUntil>_<realtime>> > 0 AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteActor>' =
+    '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>' AND <sublong_<realtime>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownUntil>> >= 0 AND
+    <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<pid>' != '' AND <owner>
+    != 0 AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>' = '<zdo>' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteActor>' = '<zdo>' AND
+    <int_dead> = 0 AND 'parent•<connected>' = 'parent•0:0')
+  poke:
+  - prefab: Player
+    maxDistance: 5
+    maxHeight: 5
+    limit: 1
+    filter: long, playerID, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•invitePartner>
+    pars: pocket•guestPreflight, <cid>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteToken>
+  - self: true
+    pars: pocket•preflightMissed, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteToken>
+    delay: 0.1
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+- prefab: Player
+  type: poke, pocket•pairPreflight
+  fallback: true
+  poke:
+  - self: true
+    parameter: pocket•abortPair
+- prefab: Player
+  type: poke, pocket•guestPreflight
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion 2, <globalkey_enigma•world•id=unbound>•<cid>pocket•inviteRole
+    2, <globalkey_enigma•world•id=unbound>•<cid>pocket•inviteAccepted 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending
+    1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementMigration 1
+  condition: >-
+    ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND
+    <sublong_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteUntil>_<realtime>> > 0 AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteActor>' =
+    '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>' AND <sublong_<realtime>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownUntil>> >= 0 AND
+    <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND 'cid•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•invitePartner>' = 'cid•<par1>' AND
+    '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteToken>' = '<par2>' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<pid>' !=
+    '' AND <owner> != 0 AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>' = '<zdo>' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteActor>' =
+    '<zdo>' AND <int_dead> = 0 AND 'parent•<connected>' = 'parent•0:0')
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•preflightX_<x>> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•preflightZ_<z>> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•preflightY_<y>>
+  poke:
+  - prefab: Player
+    maxDistance: 5
+    maxHeight: 5
+    limit: 1
+    filter: long, playerID, <par1>
+    pars: pocket•commitPair, <cid>, <par2>, <zdo>
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+- prefab: Player
+  type: poke, pocket•commitPair
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion 2, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed
+    1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerified 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•inviteRole 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•inviteAccepted
+    1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending
+    1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementMigration 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•referenceResetActive 1
+  condition: >-
+    '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND
+    'cid•<cid>' = 'cid•<long_playerID>' AND <sublong_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteUntil>_<realtime>> > 0 AND
+    '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteActor>' = '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>' AND
+    <sublong_<realtime>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownUntil>> >= 0 AND
+    <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND 'cid•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•invitePartner>' =
+    'cid•<par1>' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteToken>' = '<par2>' AND
+    <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteRole>> = 2 AND
+    'cid•<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•invitePartner>' = 'cid•<cid>' AND
+    '<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteToken>' = '<par2>' AND
+    <sublong_<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteUntil>_<realtime>> > 0 AND
+    '<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteActor>' = '<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•actor>' AND
+    <sublong_<realtime>_<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•cooldownUntil>> >= 0 AND
+    <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•sessionActive>> = 0 AND
+    <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteAccepted>> = 1 AND
+    '<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•actor>' = '<par3>' AND '<pid>' != '' AND <owner> != 0 AND
+    '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>' = '<zdo>' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteActor>' =
+    '<zdo>' AND <int_dead> = 0 AND 'parent•<connected>' = 'parent•0:0' AND NOT ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>' =
+    'meet')
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•graveMeetSite248> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•meetSite248> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX_<x>> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ_<z>>
+    <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY_<y>> <save++_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive_1>
+    <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit_1>
+    <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner_<cid>> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken_<par2>>
+    <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripActor_<zdo>> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripX_<sub_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>_1.5>>
+    <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripZ_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripY_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerified> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationPending>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationMode> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•dimensionRepairing> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnArmed>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•recovery> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripSent>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteRole> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteAccepted> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteUntil>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•invitePartner> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteName> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteToken>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteActor> <save_<globalkey_enigma•world•id=unbound>•<par1>pocket•returnX_<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•preflightX>>
+    <save_<globalkey_enigma•world•id=unbound>•<par1>pocket•returnZ_<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•preflightZ>> <save_<globalkey_enigma•world•id=unbound>•<par1>pocket•returnY_<load_<globalkey_enigma•world•id=unbound>•<par1>pocket•preflightY>>
+    <save++_<globalkey_enigma•world•id=unbound>•<par1>pocket•sessionGeneration> <save_<globalkey_enigma•world•id=unbound>•<par1>pocket•sessionActive_1> <save_<globalkey_enigma•world•id=unbound>•<par1>pocket•entryTransit_1>
+    <save_<globalkey_enigma•world•id=unbound>•<par1>pocket•visitOwner_<cid>> <save_<globalkey_enigma•world•id=unbound>•<par1>pocket•tripToken_<par2>> <save_<globalkey_enigma•world•id=unbound>•<par1>pocket•tripActor_<par3>>
+    <save_<globalkey_enigma•world•id=unbound>•<par1>pocket•tripX_<add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>_1.5>> <save_<globalkey_enigma•world•id=unbound>•<par1>pocket•tripZ_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>>
+    <save_<globalkey_enigma•world•id=unbound>•<par1>pocket•tripY_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>> <clear_<globalkey_enigma•world•id=unbound>•<par1>pocket•entryArmed>
+    <clear_<globalkey_enigma•world•id=unbound>•<par1>pocket•entryVerified> <clear_<globalkey_enigma•world•id=unbound>•<par1>pocket•entryVerificationPending> <clear_<globalkey_enigma•world•id=unbound>•<par1>pocket•entryVerificationMode>
+    <clear_<globalkey_enigma•world•id=unbound>•<par1>pocket•dimensionRepairing> <clear_<globalkey_enigma•world•id=unbound>•<par1>pocket•returnArmed> <clear_<globalkey_enigma•world•id=unbound>•<par1>pocket•returnPending>
+    <clear_<globalkey_enigma•world•id=unbound>•<par1>pocket•recovery> <clear_<globalkey_enigma•world•id=unbound>•<par1>pocket•tripSent> <clear_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteRole>
+    <clear_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteAccepted> <clear_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteUntil> <clear_<globalkey_enigma•world•id=unbound>•<par1>pocket•invitePartner>
+    <clear_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteName> <clear_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteToken> <clear_<globalkey_enigma•world•id=unbound>•<par1>pocket•inviteActor>
+  poke:
+  - prefab: Player
+    maxDistance: 5
+    maxHeight: 5
+    limit: 1
+    filter: long, playerID, <par1>
+    pars: pocket•departShared, <par2>
+  - self: true
+    pars: pocket•departShared, <par2>
+  maxDistance: 13999
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+- prefab: Player
+  type: poke, pocket•preflightMissed
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•inviteRole 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•inviteToken>' = '<par1>')
+  poke:
+  - self: true
+    parameter: pocket•abortPair
+- prefab: Player
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>')
+  type: poke, pocket•abortPair
+  poke:
+  - self: true
+    parameter: pocket•releaseInvite
+  - self: true
+    pars: enigma•hud•activity, 4
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerified>
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><color=white><enigmaHudIII.enigmaText.Center299.PocketDimension.SharedTripCancelledUseSayPocketTo></color></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+  clientRpc: []
+- prefab: Player
+  type: poke, pocket•departShared
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1
+  condition: >-
+    ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' =
+    'cid•<long_playerID>' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>' = '<par1>' AND
+    '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripSent>' != '<par1>' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripActor>' = '<zdo>' AND
+    <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND '<pid>' != '' AND <owner> != 0 AND <int_dead> = 0 AND 'parent•<connected>' = 'parent•0:0')
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripSent_<par1>> <save_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•request_<ticks>•<randi_1_2147483647>>
+  objectRpc:
+  - name: RPC_Heal
+    1: float, 1000
+    2: bool, true
+  poke:
+  - self: true
+    pars: pocket•sharedArrival, <par1>
+    delay: 1
+  - self: true
+    pars: pocket•sharedArrival, <par1>
+    delay: 2.5
+  - self: true
+    pars: pocket•sharedArrival, <par1>
+    delay: 5
+  - self: true
+    pars: pocket•sharedArrival, <par1>
+    delay: 8
+  - self: true
+    pars: pocket•sharedTimeout, <par1>, <zdo>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration>, <globalkey_enigma•world•id=unbound>
+    delay: 10
+  - self: true
+    pars: travel302•sharedEntry, <load_enigma•travel302•<globalkey_enigma•world•id=unbound>•<cid>•request>, <globalkey_enigma•world•id=unbound>, <cid>, <zdo>, <owner>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0>, trip•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>, hearth•<load_<globalkey_enigma•world•id=unbound>•<cid>enigma•hearthTravel•token>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripX>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripZ>, <add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripY>_6>
+    delay: 0.4
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•referenceResetActive 1, <globalkey_enigma•world•id=unbound>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner=0>pocket•referenceResetActive 1
+- prefab: Player
+  type: poke, pocket•sharedArrival
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1
+  condition: ((('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND (('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>' = '<par1>') AND ((<add_<pow_<sub_<x>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripX>>_2>_<pow_<sub_<z>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripZ>>_2>> <= 42025) AND (<abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripY>>> <= 200))))) AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0> = 0)) AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>' != 'meet')
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit>
+  poke:
+  - self: true
+    pars: pocket•guestArrivalNotice238, <par1>, <zdo>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration>
+    delay: 0.05
+  - self: true
+    pars: pocket•temporaryArrivalNotice238, <par1>, <zdo>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration>
+    delay: 0.05
+  - self: true
+    pars: pocket•sharedHostMaintenance201, <par1>, <zdo>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration>
+  - self: true
+    parameter: pocket•welcomeBegin
+    delay: 0.2
+  objects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 40
+    filters:
+    - int, pocket•anchor, 1
+    - long, pocket•owner, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner>
+  - prefab: LocationProxy
+    maxDistance: 205
+    maxHeight: 40
+    filters:
+    - int, pocket•terrain, 1
+    - long, pocket•owner, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner>
+- prefab: Player
+  type: poke, pocket•sharedHostMaintenance201
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending 1
+  minDistance: 10000
+  maxDistance: 16000
+  maxY: 200
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'
+    AND '<pid>' != '' AND <owner> != 0 AND 'actor•<par2>' = 'actor•<zdo>' AND 'actor•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>' = 'actor•<zdo>' AND '<par1>'
+    != '' AND '<par1>' != '0' AND 'trip•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>' = 'trip•<par1>' AND '<par3>' != '' AND '<par3>' != '0' AND 'generation•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration>'
+    = 'generation•<par3>' AND 'cid•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner>' = 'cid•<cid>')
+  objects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 40
+    filters:
+    - int, pocket•anchor, 1
+    - long, pocket•owner, <cid>
+  - prefab: LocationProxy
+    maxDistance: 205
+    maxHeight: 40
+    filters:
+    - int, pocket•terrain, 1
+    - long, pocket•owner, <cid>
+  poke:
+  - prefab: LocationProxy,Skull1
+    limit: 1
+    maxDistance: 205
+    maxHeight: 40
+    filters:
+    - int, pocket•anchor, 1
+    - long, pocket•owner, <cid>
+    parameter: pocket•entranceAndSweep2548 <zdo> <cid> <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX> <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ>
+      <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY> <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0>
+  - prefab: LocationProxy
+    limit: 1
+    maxDistance: 205
+    maxHeight: 40
+    filters:
+    - int, pocket•terrain, 1
+    - long, pocket•owner, <cid>
+    parameter: pocket•applyGrassAfterArrival <cid> <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0> <zdo>
+    delay: 0.5
+- prefab: Player
+  type: poke, pocket•sharedTimeout
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>'
+    = '<par1>') AND (NOT ((<add_<pow_<sub_<x>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripX>>_2>_<pow_<sub_<z>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripZ>>_2>>
+    <= 42025) AND (<abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripY>>> <= 200)))) AND NOT ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>'
+    = 'meet' AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•meet08•returnX>' != '' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•meet08•returnY>' != '' AND '<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•meet08•returnZ>'
+    != '' AND <add_<pow_<sub_<x>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•meet08•returnX>>_2>_<pow_<sub_<z>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•meet08•returnZ>>_2>>
+    <= 64 AND <abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•meet08•returnY>>> <= 32))) AND ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>'
+    = 'meet')
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, Pocket arrival unconfirmed; rejoin if stuck.
+    3: int, 0
+    overwrite: true
+  clientRpc: []
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  type: create
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>> > 0)
+  poke:
+  - self: true
+    pars: pocket•sharedArrival, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>
+    delay: 3
+  - self: true
+    pars: pocket•sharedTimeout, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>, <zdo>, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration>, <globalkey_enigma•world•id=unbound>
+    delay: 4
+- prefab: Player
+  type: state, step
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ((<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>>
+    > 0) AND ((<add_<pow_<sub_<x>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripX>>_2>_<pow_<sub_<z>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripZ>>_2>>
+    <= 42025) AND (<abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripY>>> <= 200)))
+  poke:
+  - self: true
+    pars: pocket•sharedArrival, <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>
+- name: pocket•terrain
+  persistent: true
+  ints:
+  - pocket•fresh144, 1
+  - pocket•decorRuinCount, <randi_1_4>
+  - pocketTower•schema, 2
+  - pocketTower•count, 7
+  - pocketTowerBlueprint•revision, 1
+  - pocketCity•revision, 1
+  - pocketCity•sceneryRev, 1
+  - pocketCity•cathedralRev, 1
+  - pocketCity•peripheralRev, 1
+  - pocketCity•treeClearance, 32
+  - pocketNative•compact, 1
+  - pocketRuin593•wideTerrain, 1
+  - pocketTower•mix, <randi_0_6>
+  - pocket•terrain, 1
+  - pocket•schema, 3
+  - pocket•placementVersion, 2
+  - pathProxy, 1
+  - location, 1134164920
+  - pocket•layout288, 1
+  - pocket•layout289, 1
+  - TerrainModifier.m_sortOrder, -1000
+  - pocket•layout290, 1
+  - pocket•layout300, 1
+  bools:
+  - pocketNative•runtime, true
+  - TerrainModifier.m_level, true
+  - TerrainModifier.m_paintCleared, false
+  - TerrainModifier.m_smooth, true
+  - TerrainModifier.m_useTerrainCompiler, false
+  - TerrainModifier.m_playerModifiction, false
+  - TerrainModifier.m_square, false
+  floats:
+  - pocket300•layoutScale, 0.669629630
+  - pocket300•areaScale, 0.448403841
+  - pocket300•refreshRadius, 120.8
+  - TerrainModifier.m_levelRadius, 110
+  - TerrainModifier.m_paintRadius, 0
+  - TerrainModifier.m_smoothRadius, 120.8
+  - TerrainModifier.m_smoothPower, 20
+  longs:
+  - pocket•owner, <cid>
+  position: <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>
+  rotation: 0,0,0
+- name: pocket•spawnblockGrid
+  ints:
+  - pocket•spawnblockGrid, 1
+- name: pocket•spawnblockOuterRing
+  ints:
+  - pocket•spawnblockOuterRing, 1
+- name: pocket•spawnblockWorkbench
+  persistent: true
+  ints:
+  - pocket•spawnblockWorkbench, 1
+  - HasFields, 1
+  - HasFieldsWearNTear, 1
+  - HasFieldsCraftingStation, 1
+  - HasFieldsPiece, 1
+  bools:
+  - Piece.m_canBeRemoved, false
+  - WearNTear.m_burnable, false
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - CraftingStation.m_rangeBuild, 190
+  - CraftingStation.m_extraRangePerLevel, 0
+  - CraftingStation.m_discoverRange, 205
+- name: pocket•terrainGrassRepair
+  rotation: 0,0,0
+  bools:
+  - TerrainModifier.m_level, true
+  - TerrainModifier.m_paintCleared, false
+  - TerrainModifier.m_smooth, true
+- name: pocket•grassRepairAttempt
+  ints:
+  - pocket•grassRepairAttempt, <add_<int_pocket•grassRepairAttempt>_1>
+- name: pocket•anchor
+  persistent: true
+  ints:
+  - location, 0
+  - locationreference, 0
+  - pocket•anchor, 1
+  - pocket•schema, 3
+  - pocket•placementVersion, 2
+  - pocket•migrationState, 0
+  longs:
+  - pocket•owner, <cid>
+  position: <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>,<add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>_0.2>
+- name: pocket•latestEntrance
+  ints:
+  - pocket•latestEntranceReady, 1
+  floats:
+  - pocket•latestEntranceX, <par3>
+  - pocket•latestEntranceZ, <par4>
+  - pocket•latestEntranceY, <par5>
+- name: pocket•migrationPending
+  ints:
+  - pocket•migrationState, 1
+  strings:
+  - pocket•migrationActor, <par1>
+  floats:
+  - pocket•migrationX, <par3>
+  - pocket•migrationZ, <par4>
+  - pocket•migrationY, <par5>
+- name: pocket•migrationReset
+  ints:
+  - pocket•migrationState, 0
+- name: pocket•terrainMigration
+  persistent: true
+  ints:
+  - pocket•terrain, 1
+  - pocket•schema, 3
+  - pathProxy, 1
+  - location, 1134164920
+  bools:
+  - TerrainModifier.m_level, true
+  - TerrainModifier.m_paintCleared, false
+  - TerrainModifier.m_smooth, true
+  longs:
+  - pocket•owner, <par2>
+  floats:
+  - TerrainModifier.m_levelRadius, 128
+  - TerrainModifier.m_paintRadius, 0
+  - TerrainModifier.m_smoothRadius, 192
+  - TerrainModifier.m_smoothPower, 12
+  position: <par3>,<par4>,<par5>
+  rotation: 0,0,0
+- name: pocket•anchorMigration
+  persistent: true
+  ints:
+  - location, 0
+  - locationreference, 0
+  - pocket•anchor, 1
+  - pocket•schema, 3
+  - pocket•migrationState, 0
+  position: <float_pocket•migrationX>,<float_pocket•migrationZ>,<add_<float_pocket•migrationY>_0.2>
+- name: pocket•moveTombstone
+  position: <par1>,<par2>,<par3>
+  vecs:
+  - spawnpoint, <par1>,<par2>,<par3>
+- value: pocket•cooldownSeconds, 600
+- prefab: Player
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>> > 0) AND (NOT ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>' = 'meet'))
+  type: state, death
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•graveMeetSite248> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•graveHost_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner>> <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•graveUntil_<addlong_<realtime>_120>>  <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•recovery> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripSent>
+- prefab: Player
+  types:
+  - state, join
+  - state, respawn
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<pid>' != '' AND <owner> != 0 AND <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>> = 0)
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner_<cid>>
+- prefab: Player
+  type: poke, pocket•command
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<pid>' != '' AND <owner> != 0 AND <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>> = 0 AND <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner>> = 0)) AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0> = 0)
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner_<cid>>
+  poke:
+  - self: true
+    parameter: pocket•command
+    delay: 0.05
+- prefab: Player
+  types:
+  - poke, pocket•commitEntry
+  - poke, pocket•commitReturn
+  - poke, pocket•failedEntry249•commitReturn
+  condition: '''cid•<cid>'' != ''cid•'' AND ''cid•<cid>'' != ''cid•0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''parent•<connected>'' != ''parent•0:0'''
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, Step onto open ground and try /say pocket.
+    3: int, 0
+    overwrite: true
+    target: owner
+  clientRpc: []
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  types:
+  - poke, pocket•commitEntry
+  - poke, pocket•commitReturn
+  - poke, pocket•failedEntry249•commitReturn
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('cid•<cid>' != 'cid•' AND 'cid•<cid>' != 'cid•0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND 'parent•<connected>' != 'parent•0:0' AND <realtime> >= <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•departureDiagnostic147•until>>)
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>pocket•departureDiagnostic147•until_<addlong_<realtime>_5>>
+- prefab: Player
+  type: poke, pocket•command
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'
+    AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND <owner> != 0 AND 'parent•<connected>' = 'parent•0:0' AND <magnitude_<x>,<z>,0> >
+    10000 AND <ge_<sublong_<realtime>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownUntil>>_0> AND <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending>>
+    = 0 AND <add_<pow_<sub_<x>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>>_2>_<pow_<sub_<z>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>>_2>> > 42025
+    AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>> = 0 OR <add_<pow_<sub_<x>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripX>>_2>_<pow_<sub_<z>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripZ>>_2>>
+    > 42025) AND NOT ('<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>' = 'meet') AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0>
+    = 0)
+  objectsLimit: 1
+  objects:
+  - prefab: LocationProxy,cliff_ashlands4
+    maxDistance: 64
+    maxHeight: 200
+    filter: int, worldSerpent, 1
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•anchor, 1
+  - prefab: LocationProxy
+    maxDistance: 205
+    maxHeight: 200
+    filter: int, pocket•terrain, 1
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•cooldownActive>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•recovery> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerified>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripSent>
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><color=white><enigmaHudIII.enigmaText.Center299.PocketDimension.YourOldPocketSessionWasReleasedAt></color></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+  clientRpc: []
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  type: poke, pocket•command
+  fallback: true
+  condition: (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0))
+    AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249=0> = 0)
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: string, <color=white>Could not verify a safe Pocket entrance.</color><enigma•commandHud•upper>
+    3: int, 0
+    overwrite: true
+    target: owner
+  clientRpc: []
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 4
+- prefab: Player
+  type: poke, pocket•beginEntryVerification
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•coordinatesReady 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion 2
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•creationRequested 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•referenceResetActive 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '') AND ('<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<cid>' != '') AND ('<cid>' != '0') AND ('cid•<cid>'
+    = 'cid•<long_playerID>') AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•pocket144•site•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>•issued>>
+    = 0)
+  poke:
+  - self: true
+    parameter: pocket•createDimension
+    delay: 0.01
+- prefab: LocationProxy
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (('world•<par7>' != 'world•' AND 'world•<par7>' != 'world•unbound' AND 'world•<par7>' = 'world•<globalkey_enigma•world•id=unbound>' AND <par6> > 0 AND <par6> = <load_<globalkey_enigma•world•id=unbound>•<par2>pocket•verifyGeneration=0> AND <load_<globalkey_enigma•world•id=unbound>•<par2>pocket•entryVerificationPending=0> = 1 AND 'slot•<par8>' = 'slot•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•slot>' AND 'x•<par3>' = 'x•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•x>' AND 'z•<par4>' = 'z•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•z>' AND 'y•<par5>' = 'y•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•y>') AND <int_pocket•recoveredAnchor210> = 1)
+  type: poke, pocket•probeEntryTerrain
+  bannedObjectsLimit: 3
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 16
+    maxHeight: 16
+    self: true
+    filter: int, pocket•anchor, 1
+  - prefab: LocationProxy
+    maxDistance: 16
+    maxHeight: 16
+    self: true
+    filter: int, pocket•terrain, 1
+  filters:
+  - int, pocket•anchor, 1
+  - long, pocket•owner, <par2>
+  poke:
+  - self: true
+    parameter: enigma•publicWorld•verifyPocketPlatform
+    delay: 0.01
+  - self: true
+    pars: pocket•probeEntryTerrainVerified, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>
+    delay: 0.15
+  data: int, enigma•worldDesign67•platformReady, 0
+  injectData: true
+- prefab: LocationProxy,Skull1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND (('world•<par7>' != 'world•' AND 'world•<par7>' != 'world•unbound' AND 'world•<par7>' = 'world•<globalkey_enigma•world•id=unbound>' AND <par6> > 0 AND <par6> = <load_<globalkey_enigma•world•id=unbound>•<par2>pocket•verifyGeneration=0> AND <load_<globalkey_enigma•world•id=unbound>•<par2>pocket•entryVerificationPending=0> = 1 AND 'slot•<par8>' = 'slot•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•slot>' AND 'x•<par3>' = 'x•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•x>' AND 'z•<par4>' = 'z•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•z>' AND 'y•<par5>' = 'y•<load_<globalkey_enigma•world•id=unbound>•<par2>pocket•y>') AND <int_pocket•recoveredAnchor210> = 1)
+  type: poke, pocket•probeEntryTerrainVerified
+  bannedObjectsLimit: 3
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 16
+    maxHeight: 16
+    self: true
+    filter: int, pocket•anchor, 1
+  - prefab: LocationProxy
+    maxDistance: 16
+    maxHeight: 16
+    self: true
+    filter: int, pocket•terrain, 1
+  filters:
+  - int, pocket•anchor, 1
+  - long, pocket•owner, <par2>
+  - int, enigma•worldDesign67•platformReady, 1
+  poke:
+  - prefab: LocationProxy
+    limit: 1
+    position: <par3>,<par4>,<par5>
+    maxDistance: 16
+    maxHeight: 16
+    filters:
+    - int, pocket•terrain, 1
+    - long, pocket•owner, <par2>
+    pars: pocket•confirmEntryDimension, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>
+- prefab: Player
+  type: poke, pocket•recoverMissingAnchor210
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('cid•<cid>' != 'cid•' AND 'cid•<cid>' != 'cid•0'
+    AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<cid>' = 'cid•<par2>' AND 'world•<par3>' != 'world•unbound' AND 'world•<par3>' != 'world•' AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND <par1> > 0 AND <par1> = <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•verifyGeneration=0> AND 'slot•<par4>' = 'slot•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>'
+    AND 'x•<par5>' = 'x•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>' AND 'z•<par6>' = 'z•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>' AND 'y•<par7>'
+    = 'y•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>' AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•assigned=0> = 1 AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion=0>
+    = 2 AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationPending=0> = 1 AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•dimensionRepairing=0>
+    = 1 AND <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive=0> = 0)
+  objects:
+  - prefab: LocationProxy
+    position: <par5>,<par6>,<par7>
+    maxDistance: 0.2
+    maxHeight: 0.5
+    filters:
+    - int, pocket•terrain, 1
+    - long, pocket•owner, <par2>
+    bannedFilters:
+    - int, pocket•anchor, 1
+  - prefab: blackmarble_floor
+    position: <add_<par5>_-2>,<add_<par6>_-2>,<par7>
+    maxDistance: 0.3
+    maxHeight: 0.5
+    filters:
+    - int, enigma•worldDesign67•pocketPlatform, 1
+    - int, enigma•worldDesign67•tile, 1
+    - long, pocket•owner, <par2>
+    - string, enigma•publicWorld•platformSite, <par3>•<par2>•<par5>•<par6>•<add_<par7>_0.2>
+  - prefab: blackmarble_floor
+    position: <add_<par5>_-2>,<add_<par6>_0>,<par7>
+    maxDistance: 0.3
+    maxHeight: 0.5
+    filters:
+    - int, enigma•worldDesign67•pocketPlatform, 1
+    - int, enigma•worldDesign67•tile, 2
+    - long, pocket•owner, <par2>
+    - string, enigma•publicWorld•platformSite, <par3>•<par2>•<par5>•<par6>•<add_<par7>_0.2>
+  - prefab: blackmarble_floor
+    position: <add_<par5>_-2>,<add_<par6>_2>,<par7>
+    maxDistance: 0.3
+    maxHeight: 0.5
+    filters:
+    - int, enigma•worldDesign67•pocketPlatform, 1
+    - int, enigma•worldDesign67•tile, 3
+    - long, pocket•owner, <par2>
+    - string, enigma•publicWorld•platformSite, <par3>•<par2>•<par5>•<par6>•<add_<par7>_0.2>
+  - prefab: blackmarble_floor
+    position: <add_<par5>_0>,<add_<par6>_-2>,<par7>
+    maxDistance: 0.3
+    maxHeight: 0.5
+    filters:
+    - int, enigma•worldDesign67•pocketPlatform, 1
+    - int, enigma•worldDesign67•tile, 4
+    - long, pocket•owner, <par2>
+    - string, enigma•publicWorld•platformSite, <par3>•<par2>•<par5>•<par6>•<add_<par7>_0.2>
+  - prefab: blackmarble_floor
+    position: <add_<par5>_0>,<add_<par6>_0>,<par7>
+    maxDistance: 0.3
+    maxHeight: 0.5
+    filters:
+    - int, enigma•worldDesign67•pocketPlatform, 1
+    - int, enigma•worldDesign67•tile, 5
+    - long, pocket•owner, <par2>
+    - string, enigma•publicWorld•platformSite, <par3>•<par2>•<par5>•<par6>•<add_<par7>_0.2>
+  - prefab: blackmarble_floor
+    position: <add_<par5>_0>,<add_<par6>_2>,<par7>
+    maxDistance: 0.3
+    maxHeight: 0.5
+    filters:
+    - int, enigma•worldDesign67•pocketPlatform, 1
+    - int, enigma•worldDesign67•tile, 6
+    - long, pocket•owner, <par2>
+    - string, enigma•publicWorld•platformSite, <par3>•<par2>•<par5>•<par6>•<add_<par7>_0.2>
+  - prefab: blackmarble_floor
+    position: <add_<par5>_2>,<add_<par6>_-2>,<par7>
+    maxDistance: 0.3
+    maxHeight: 0.5
+    filters:
+    - int, enigma•worldDesign67•pocketPlatform, 1
+    - int, enigma•worldDesign67•tile, 7
+    - long, pocket•owner, <par2>
+    - string, enigma•publicWorld•platformSite, <par3>•<par2>•<par5>•<par6>•<add_<par7>_0.2>
+  - prefab: blackmarble_floor
+    position: <add_<par5>_2>,<add_<par6>_0>,<par7>
+    maxDistance: 0.3
+    maxHeight: 0.5
+    filters:
+    - int, enigma•worldDesign67•pocketPlatform, 1
+    - int, enigma•worldDesign67•tile, 8
+    - long, pocket•owner, <par2>
+    - string, enigma•publicWorld•platformSite, <par3>•<par2>•<par5>•<par6>•<add_<par7>_0.2>
+  - prefab: blackmarble_floor
+    position: <add_<par5>_2>,<add_<par6>_2>,<par7>
+    maxDistance: 0.3
+    maxHeight: 0.5
+    filters:
+    - int, enigma•worldDesign67•pocketPlatform, 1
+    - int, enigma•worldDesign67•tile, 9
+    - long, pocket•owner, <par2>
+    - string, enigma•publicWorld•platformSite, <par3>•<par2>•<par5>•<par6>•<add_<par7>_0.2>
+  bannedObjectsLimit: 20
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    position: <par5>,<par6>,<par7>
+    maxDistance: 16
+    maxHeight: 16
+    filter: int, pocket•anchor, 1
+    weight: 10
+  - prefab: LocationProxy
+    position: <par5>,<par6>,<par7>
+    maxDistance: 16
+    maxHeight: 16
+    filter: int, pocket•terrain, 1
+    weight: 10
+  - prefab: blackmarble_floor
+    position: <par5>,<par6>,<par7>
+    maxDistance: 3.3
+    maxHeight: 0.5
+    filter: int, enigma•worldDesign67•pocketPlatform, 1
+  spawn:
+  - prefab: LocationProxy
+    data: pocket•recoveredAnchor210
+    owner: server
+    triggerRules: false
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•referenceResetActive 1
+- name: pocket•recoveredAnchor210
+  persistent: true
+  ints:
+  - location, 0
+  - locationreference, 0
+  - pocket•anchor, 1
+  - pocket•schema, 3
+  - pocket•placementVersion, 2
+  - pocket•migrationState, 0
+  - pocket•recoveredAnchor210, 1
+  longs:
+  - pocket•owner, <par2>
+  position: <par5>,<par6>,<add_<par7>_0.2>
+- prefab: Player
+  type: poke, pocket•entryWelcome211
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending 1
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('generation•<par1>' = 'generation•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0>' AND '<par1>' != '' AND 'actor•<par2>' = 'actor•<zdo>' AND 'actor•<zdo>' = 'actor•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•actor>')
+  poke:
+  - self: true
+    parameter: pocket•welcomeBegin
+- prefab: LocationProxy
+  type: poke, pocket•terrainReceiptVerified
+  filters:
+  - int, pocket•terrain, 1
+  - long, pocket•owner, <par1>
+  condition: <int_pocket•fresh144> = 1
+  bannedObjects:
+  - prefab: piece_workbench
+    maxDistance: 1
+    maxHeight: 20
+    filter: int, pocket•spawnblockWorkbench, 1
+  spawn:
+  - prefab: piece_workbench
+    pos: 0,0,-10
+    data: pocket•spawnblockWorkbench
+    triggerRules: false
+- prefab: LocationProxy
+  condition: (<int_pocket•fresh144> = 1) AND (<int_meet248•anchor> = 0 AND <int_pocket•layout289> = 1 AND <int_pocket289•phase> >= 1 AND <int_pocket289•phase> <= 3)
+  type: poke, pocket•terrainReceipt
+  bannedObjectsLimit: 3
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 16
+    maxHeight: 16
+    self: true
+    filter: int, pocket•anchor, 1
+  - prefab: LocationProxy
+    maxDistance: 16
+    maxHeight: 16
+    self: true
+    filter: int, pocket•terrain, 1
+  filterLimit: 2
+  filters:
+  - int, pocket•terrain, 1
+  - long, pocket•owner, <par1>
+  poke:
+  - self: true
+    pars: pocket291•zoneRecover
+    delay: 0.01
+- prefab: Player
+  type: poke, pocket•command
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•') AND ('world•<globalkey_enigma•world•id=unbound>' != 'world•unbound') AND ('cid•<cid>' != 'cid•')
+    AND ('cid•<cid>' != 'cid•0') AND ('cid•<cid>' = 'cid•<long_playerID>') AND (<owner> != 0) AND ('<pid>' != '') AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND '<pchar>'
+    = '<cid>')) AND (<int_dead> = 0) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('owner•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner>'
+    = 'owner•<cid>') AND ('trip•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>' != 'trip•meet') AND ('state•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive>'
+    = 'state•1') AND ('state•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•assigned>' = 'state•1') AND ('version•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion>'
+    = 'version•2') AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit>> = 0) AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending>>
+    = 0) AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationPending>> = 0) AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•dimensionRepairing>>
+    = 0) AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•referenceResetActive>> = 0) AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249>>
+    = 0) AND ('slot•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>' != 'slot•') AND ('x•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>' != 'x•')
+    AND ('y•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>' != 'y•') AND ('z•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>' != 'z•') AND ('returnX•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX>'
+    != 'returnX•') AND ('returnY•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY>' != 'returnY•') AND ('returnZ•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ>'
+    != 'returnZ•') AND (<add_<pow_<sub_<x>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>>_2>_<pow_<sub_<z>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>>_2>>
+    <= 42025) AND (<abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>>> <= 40)
+  triggerRules: false
+  minDistance: 10000
+  maxDistance: 16000
+  maxY: 200
+  objects:
+  - prefab: LocationProxy
+    position: <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>
+    maxDistance: 0.2
+    maxHeight: 0.5
+    filters:
+    - int, pocket•terrain, 1
+    - long, pocket•owner, <cid>
+    bannedFilters:
+    - int, pocket•anchor, 1
+  - prefab: blackmarble_floor
+    position: <add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>_-2>,<add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>_-2>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>
+    maxDistance: 0.3
+    maxHeight: 0.5
+    filters:
+    - int, enigma•worldDesign67•pocketPlatform, 1
+    - int, enigma•worldDesign67•tile, 1
+    - long, pocket•owner, <cid>
+    - string, enigma•publicWorld•platformSite, <globalkey_enigma•world•id=unbound>•<cid>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>•<add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>_0.2>
+  - prefab: blackmarble_floor
+    position: <add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>_-2>,<add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>_0>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>
+    maxDistance: 0.3
+    maxHeight: 0.5
+    filters:
+    - int, enigma•worldDesign67•pocketPlatform, 1
+    - int, enigma•worldDesign67•tile, 2
+    - long, pocket•owner, <cid>
+    - string, enigma•publicWorld•platformSite, <globalkey_enigma•world•id=unbound>•<cid>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>•<add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>_0.2>
+  - prefab: blackmarble_floor
+    position: <add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>_-2>,<add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>_2>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>
+    maxDistance: 0.3
+    maxHeight: 0.5
+    filters:
+    - int, enigma•worldDesign67•pocketPlatform, 1
+    - int, enigma•worldDesign67•tile, 3
+    - long, pocket•owner, <cid>
+    - string, enigma•publicWorld•platformSite, <globalkey_enigma•world•id=unbound>•<cid>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>•<add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>_0.2>
+  - prefab: blackmarble_floor
+    position: <add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>_0>,<add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>_-2>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>
+    maxDistance: 0.3
+    maxHeight: 0.5
+    filters:
+    - int, enigma•worldDesign67•pocketPlatform, 1
+    - int, enigma•worldDesign67•tile, 4
+    - long, pocket•owner, <cid>
+    - string, enigma•publicWorld•platformSite, <globalkey_enigma•world•id=unbound>•<cid>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>•<add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>_0.2>
+  - prefab: blackmarble_floor
+    position: <add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>_0>,<add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>_0>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>
+    maxDistance: 0.3
+    maxHeight: 0.5
+    filters:
+    - int, enigma•worldDesign67•pocketPlatform, 1
+    - int, enigma•worldDesign67•tile, 5
+    - long, pocket•owner, <cid>
+    - string, enigma•publicWorld•platformSite, <globalkey_enigma•world•id=unbound>•<cid>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>•<add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>_0.2>
+  - prefab: blackmarble_floor
+    position: <add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>_0>,<add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>_2>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>
+    maxDistance: 0.3
+    maxHeight: 0.5
+    filters:
+    - int, enigma•worldDesign67•pocketPlatform, 1
+    - int, enigma•worldDesign67•tile, 6
+    - long, pocket•owner, <cid>
+    - string, enigma•publicWorld•platformSite, <globalkey_enigma•world•id=unbound>•<cid>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>•<add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>_0.2>
+  - prefab: blackmarble_floor
+    position: <add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>_2>,<add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>_-2>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>
+    maxDistance: 0.3
+    maxHeight: 0.5
+    filters:
+    - int, enigma•worldDesign67•pocketPlatform, 1
+    - int, enigma•worldDesign67•tile, 7
+    - long, pocket•owner, <cid>
+    - string, enigma•publicWorld•platformSite, <globalkey_enigma•world•id=unbound>•<cid>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>•<add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>_0.2>
+  - prefab: blackmarble_floor
+    position: <add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>_2>,<add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>_0>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>
+    maxDistance: 0.3
+    maxHeight: 0.5
+    filters:
+    - int, enigma•worldDesign67•pocketPlatform, 1
+    - int, enigma•worldDesign67•tile, 8
+    - long, pocket•owner, <cid>
+    - string, enigma•publicWorld•platformSite, <globalkey_enigma•world•id=unbound>•<cid>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>•<add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>_0.2>
+  - prefab: blackmarble_floor
+    position: <add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>_2>,<add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>_2>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>
+    maxDistance: 0.3
+    maxHeight: 0.5
+    filters:
+    - int, enigma•worldDesign67•pocketPlatform, 1
+    - int, enigma•worldDesign67•tile, 9
+    - long, pocket•owner, <cid>
+    - string, enigma•publicWorld•platformSite, <globalkey_enigma•world•id=unbound>•<cid>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>•<add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>_0.2>
+  bannedObjects:
+  - prefab: LocationProxy,Skull1
+    maxDistance: 205
+    maxHeight: 200
+    filters:
+    - int, pocket•anchor, 1
+    - long, pocket•owner, <cid>
+    weight: 20
+  - prefab: LocationProxy,Skull1
+    position: <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>
+    maxDistance: 16
+    maxHeight: 16
+    filter: int, pocket•anchor, 1
+    weight: 10
+  - prefab: LocationProxy
+    position: <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>
+    maxDistance: 16
+    maxHeight: 16
+    filter: int, pocket•terrain, 1
+    weight: 10
+  - prefab: blackmarble_floor
+    position: <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>
+    maxDistance: 3.3
+    maxHeight: 0.5
+    filter: int, enigma•worldDesign67•pocketPlatform, 1
+  bannedObjectsLimit: 20
+  spawn:
+  - prefab: LocationProxy
+    data: pocket•recoveredAnchorReturn118
+    owner: server
+    triggerRules: false
+  poke:
+  - self: true
+    pars: pocket•returnRepairReceipt118, <globalkey_enigma•world•id=unbound>•<cid>•<zdo>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY>
+    delay: 0.25
+- name: pocket•recoveredAnchorReturn118
+  persistent: true
+  ints:
+  - location, 0
+  - locationreference, 0
+  - pocket•anchor, 1
+  - pocket•schema, 3
+  - pocket•placementVersion, 2
+  - pocket•migrationState, 0
+  - pocket•recoveredAnchor210, 1
+  longs:
+  - pocket•owner, <cid>
+  position: <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>,<add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>_0.2>
+  strings:
+  - pocket118•returnRepair, <globalkey_enigma•world•id=unbound>•<cid>•<zdo>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY>
+- prefab: Player
+  type: poke, pocket•returnRepairReceipt118 *
+  condition: (('world•<globalkey_enigma•world•id=unbound>' != 'world•') AND ('world•<globalkey_enigma•world•id=unbound>' != 'world•unbound') AND ('cid•<cid>' != 'cid•')
+    AND ('cid•<cid>' != 'cid•0') AND ('cid•<cid>' = 'cid•<long_playerID>') AND (<owner> != 0) AND ('<pid>' != '') AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND '<pchar>'
+    = '<cid>')) AND (<int_dead> = 0) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('owner•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner>'
+    = 'owner•<cid>') AND ('trip•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>' != 'trip•meet') AND ('state•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive>'
+    = 'state•1') AND ('state•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•assigned>' = 'state•1') AND ('version•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•placementVersion>'
+    = 'version•2') AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit>> = 0) AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending>>
+    = 0) AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryVerificationPending>> = 0) AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•dimensionRepairing>>
+    = 0) AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•referenceResetActive>> = 0) AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249>>
+    = 0) AND ('slot•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>' != 'slot•') AND ('x•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>' != 'x•')
+    AND ('y•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>' != 'y•') AND ('z•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>' != 'z•') AND ('returnX•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX>'
+    != 'returnX•') AND ('returnY•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY>' != 'returnY•') AND ('returnZ•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ>'
+    != 'returnZ•') AND (<add_<pow_<sub_<x>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>>_2>_<pow_<sub_<z>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>>_2>>
+    <= 42025) AND (<abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>>> <= 40)) AND 'proof•<par1>' = 'proof•<globalkey_enigma•world•id=unbound>•<cid>•<zdo>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•slot>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionGeneration=0>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ>•<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY>'
+  triggerRules: false
+  minDistance: 10000
+  maxDistance: 16000
+  maxY: 200
+  objectsLimit: 1;1
+  objects:
+  - prefab: LocationProxy
+    position: <load_<globalkey_enigma•world•id=unbound>•<cid>pocket•x>,<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•z>,<add_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•y>_0.2>
+    maxDistance: 0.2
+    maxHeight: 0.5
+    filters:
+    - int, pocket•anchor, 1
+    - long, pocket•owner, <cid>
+    - string, pocket118•returnRepair, <par1>
+  poke:
+  - self: true
+    parameter: pocket•command
+    delay: 0.05
+
+- prefab: Player
+  types:
+  - poke, pocket•worldResume248
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249
+    1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' != ''cid•'' AND
+    ''cid•<cid>'' != ''cid•0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''actor•<load_<cid>enigma•online•actor>'' = ''actor•<zdo>''
+    AND <int_dead=0> = 0 AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken=0> > 0) AND ''<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>''
+    != ''meet'' AND ''<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripX>'' != '''' AND ''<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripZ>''
+    != '''' AND ''<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripY>'' != '''' AND (<add_<pow_<sub_<x>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripX>>_2>_<pow_<sub_<z>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripZ>>_2>>
+    > 42025 OR <abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripY>>> > 200)'
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•recovery> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnArmExpires>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripSent> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripActor> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripX>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripY> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripZ> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>
+    
+- prefab: Player
+  type: poke, enigma•observation•accepted
+  separate: true
+  keys: <globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending 1, <globalkey_enigma•world•id=unbound>•<cid>pocket•failedEntryReturn249
+    1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''cid•<cid>'' != ''cid•'' AND
+    ''cid•<cid>'' != ''cid•0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''actor•<load_<cid>enigma•online•actor>'' = ''actor•<zdo>''
+    AND <int_dead=0> = 0 AND (<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken=0> > 0) AND ''<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>''
+    != ''meet'' AND ''<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripX>'' != '''' AND ''<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripZ>''
+    != '''' AND ''<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripY>'' != '''' AND (<add_<pow_<sub_<x>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripX>>_2>_<pow_<sub_<z>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripZ>>_2>>
+    > 42025 OR <abs_<sub_<y>_<load_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripY>>> > 200)'
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•sessionActive> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•recovery> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryArmed>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•entryTransit> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnArmed> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnArmExpires>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnPending> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnX> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnY>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•returnZ> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•visitOwner> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripToken>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripSent> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripActor> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripX>
+    <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripY> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripZ> <clear_<globalkey_enigma•world•id=unbound>•<cid>pocket•tripKind>
+    
+
+- prefab: LocationProxy,Skull1
+  type: poke, pocket•entranceAndSweep2548
+  filter: int, pocket•anchor, 1
+  triggerRules: false
+  poke:
+  - self: true
+    parameter: pocket•recordLatestEntrance <par1> <par2> <par3> <par4> <par5> <par6>
+  - self: <le_<sublong_<long_pocket•sweepAfter>_<realtime>>_1>
+    parameter: pocket•sweepMonsters

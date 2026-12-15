@@ -1,0 +1,690 @@
+
+#  Expand World Prefabs is developed by Jere Kuusela
+
+#  Datas
+- value: enigmaRefugeBankX, 7360
+- value: enigmaRefugeBankZ, 7360
+- value: enigmaRefugeBankY, 5100
+- value: enigmaRefugeArmSeconds, 10
+- value: enigmaRefugePlacementSeconds, 12
+- value: enigmaRefugeReconcileSeconds, 5
+- value: enigmaRefugeRefundSeconds, 12
+- value: enigmaRefugeCooldownSeconds, 3600
+
+- name: enigmaRefugeLedgerInit
+  position: <enigmaRefugeBankX>,<enigmaRefugeBankZ>,<enigmaRefugeBankY>
+  persistent: true
+  ints:
+  - enigma•refuge•ledger, 1
+  - enigma•refuge•schema, 11
+  - enigma•refuge•credits, 3
+  - enigma•refuge•creditCap, 3
+  - enigma•refuge•expansion, 0
+  - enigma•refuge•slot1Active, 0
+  - enigma•refuge•slot2Active, 0
+  - enigma•refuge•slot3Active, 0
+  strings:
+  - enigma•refuge•kind, account
+  - enigma•refuge•owner, <par_2>
+  - enigma•refuge•actor, <par_1>
+  - enigma•refuge•transaction, idle
+  - enigma•refuge•placementGenerator, none
+  - enigma•refuge•refundGenerator, none
+  - enigma•refuge•refundOutcome, none
+  - enigma•refuge•lastDestroyedGenerator, none
+  - enigma•refuge•slot1Zdo, none
+  - enigma•refuge•slot2Zdo, none
+  - enigma•refuge•slot3Zdo, none
+  longs:
+  - enigma•refuge•cooldownUntil, 0
+  - enigma•refuge•armUntil, 0
+  - enigma•refuge•pendingUntil, 0
+  floats:
+  - enigma•refuge•requestX, 0
+  - enigma•refuge•requestZ, 0
+  - enigma•refuge•requestY, 0
+  - enigma•refuge•slot1X, 0
+  - enigma•refuge•slot1Z, 0
+  - enigma•refuge•slot1Y, 0
+  - enigma•refuge•slot2X, 0
+  - enigma•refuge•slot2Z, 0
+  - enigma•refuge•slot2Y, 0
+  - enigma•refuge•slot3X, 0
+  - enigma•refuge•slot3Z, 0
+  - enigma•refuge•slot3Y, 0
+
+- name: enigmaRefugeLedgerActorRefresh
+  strings:
+  - enigma•refuge•actor, <par_1>
+
+# Existing schema-11 ledgers receive one additional account credit exactly once.
+# Navigation starts empty because the old last-placement token may be stale;
+# surviving generators register their exact ZDO and position when they load.
+- name: enigmaRefugeLedgerMigrateZeroToOne
+  ints:
+  - enigma•refuge•credits, 1
+  - enigma•refuge•creditCap, 3
+  - enigma•refuge•slot1Active, 0
+  - enigma•refuge•slot2Active, 0
+  - enigma•refuge•slot3Active, 0
+  strings:
+  - enigma•refuge•slot1Zdo, none
+  - enigma•refuge•slot2Zdo, none
+  - enigma•refuge•slot3Zdo, none
+
+- name: enigmaRefugeLedgerMigrateOneToTwo
+  ints:
+  - enigma•refuge•credits, 2
+  - enigma•refuge•creditCap, 3
+  - enigma•refuge•slot1Active, 0
+  - enigma•refuge•slot2Active, 0
+  - enigma•refuge•slot3Active, 0
+  strings:
+  - enigma•refuge•slot1Zdo, none
+  - enigma•refuge•slot2Zdo, none
+  - enigma•refuge•slot3Zdo, none
+
+- name: enigmaRefugeLedgerMigrateTwoToThree
+  ints:
+  - enigma•refuge•credits, 3
+  - enigma•refuge•creditCap, 3
+  - enigma•refuge•slot1Active, 0
+  - enigma•refuge•slot2Active, 0
+  - enigma•refuge•slot3Active, 0
+
+- name: enigmaRefugeLedgerRefundActorRefresh
+  strings:
+  - enigma•refuge•actor, <par_2>
+
+- name: enigmaRefugeLedgerArmStandalone
+  ints:
+  - enigma•refuge•expansion, 0
+  strings:
+  - enigma•refuge•actor, <par_1>
+  longs:
+  - enigma•refuge•armUntil, <addlong_<realtime>_<enigmaRefugeArmSeconds>>
+  floats:
+  - enigma•refuge•requestX, <par_3>
+  - enigma•refuge•requestZ, <par_4>
+  - enigma•refuge•requestY, <par_5>
+
+- name: enigmaRefugeLedgerArmExpansion
+  ints:
+  - enigma•refuge•expansion, 1
+  strings:
+  - enigma•refuge•actor, <par_1>
+  longs:
+  - enigma•refuge•armUntil, <addlong_<realtime>_<enigmaRefugeArmSeconds>>
+  floats:
+  - enigma•refuge•requestX, <par_3>
+  - enigma•refuge•requestZ, <par_4>
+  - enigma•refuge•requestY, <par_5>
+
+- name: enigmaRefugeLedgerBeginPlacement
+  strings:
+  - enigma•refuge•requestRotation339, <par_6>
+  - enigma•refuge•authorizationLedger211, <zdo>
+  - enigma•refuge•actor, <par_1>
+  - enigma•refuge•transaction, placementPending
+  - enigma•refuge•placementGenerator, none
+  ints:
+  - enigma•refuge•placementAnchor339, 1
+  - enigma•refuge•birthIssued211, 0
+  longs:
+  - enigma•refuge•placementGeneration, <addlong_<long_enigma•refuge•placementGeneration>_1>
+  - enigma•refuge•armUntil, 0
+  - enigma•refuge•pendingUntil, <addlong_<realtime>_<enigmaRefugePlacementSeconds>>
+  floats:
+  - enigma•refuge•requestX, <par_3>
+  - enigma•refuge•requestZ, <par_4>
+  - enigma•refuge•requestY, <par_5>
+
+- name: enigmaRefugeLedgerPlacementToTwo
+  ints:
+  - enigma•refuge•credits, 2
+  - enigma•refuge•slot1Active, 1
+  strings:
+  - enigma•refuge•actor, <par_3>
+  - enigma•refuge•transaction, placementCommitted
+  - enigma•refuge•placementGenerator, <par_1>
+  - enigma•refuge•slot1Zdo, <par_1>
+  longs:
+  - enigma•refuge•cooldownUntil, <addlong_<realtime>_<enigmaRefugeCooldownSeconds>>
+  - enigma•refuge•pendingUntil, <addlong_<realtime>_<enigmaRefugePlacementSeconds>>
+  floats:
+  - enigma•refuge•slot1X, <par_4>
+  - enigma•refuge•slot1Z, <par_5>
+  - enigma•refuge•slot1Y, <par_6>
+
+- name: enigmaRefugeLedgerPlacementToOne
+  ints:
+  - enigma•refuge•credits, 1
+  - enigma•refuge•slot2Active, 1
+  strings:
+  - enigma•refuge•actor, <par_3>
+  - enigma•refuge•transaction, placementCommitted
+  - enigma•refuge•placementGenerator, <par_1>
+  - enigma•refuge•slot2Zdo, <par_1>
+  longs:
+  - enigma•refuge•cooldownUntil, <addlong_<realtime>_<enigmaRefugeCooldownSeconds>>
+  - enigma•refuge•pendingUntil, <addlong_<realtime>_<enigmaRefugePlacementSeconds>>
+  floats:
+  - enigma•refuge•slot2X, <par_4>
+  - enigma•refuge•slot2Z, <par_5>
+  - enigma•refuge•slot2Y, <par_6>
+
+- name: enigmaRefugeLedgerPlacementToZero
+  ints:
+  - enigma•refuge•credits, 0
+  - enigma•refuge•slot3Active, 1
+  strings:
+  - enigma•refuge•actor, <par_3>
+  - enigma•refuge•transaction, placementCommitted
+  - enigma•refuge•placementGenerator, <par_1>
+  - enigma•refuge•slot3Zdo, <par_1>
+  longs:
+  - enigma•refuge•cooldownUntil, <addlong_<realtime>_<enigmaRefugeCooldownSeconds>>
+  - enigma•refuge•pendingUntil, <addlong_<realtime>_<enigmaRefugePlacementSeconds>>
+  floats:
+  - enigma•refuge•slot3X, <par_4>
+  - enigma•refuge•slot3Z, <par_5>
+  - enigma•refuge•slot3Y, <par_6>
+
+# Expansion placements spend a credit and register the new Refuge without
+# starting or clearing the independent standalone-placement cooldown.
+- name: enigmaRefugeLedgerExpansionToTwo
+  ints:
+  - enigma•refuge•credits, 2
+  - enigma•refuge•slot1Active, 1
+  strings:
+  - enigma•refuge•actor, <par_3>
+  - enigma•refuge•transaction, placementCommitted
+  - enigma•refuge•placementGenerator, <par_1>
+  - enigma•refuge•slot1Zdo, <par_1>
+  longs:
+  - enigma•refuge•pendingUntil, <addlong_<realtime>_<enigmaRefugePlacementSeconds>>
+  floats:
+  - enigma•refuge•slot1X, <par_4>
+  - enigma•refuge•slot1Z, <par_5>
+  - enigma•refuge•slot1Y, <par_6>
+
+- name: enigmaRefugeLedgerExpansionToOne
+  ints:
+  - enigma•refuge•credits, 1
+  - enigma•refuge•slot2Active, 1
+  strings:
+  - enigma•refuge•actor, <par_3>
+  - enigma•refuge•transaction, placementCommitted
+  - enigma•refuge•placementGenerator, <par_1>
+  - enigma•refuge•slot2Zdo, <par_1>
+  longs:
+  - enigma•refuge•pendingUntil, <addlong_<realtime>_<enigmaRefugePlacementSeconds>>
+  floats:
+  - enigma•refuge•slot2X, <par_4>
+  - enigma•refuge•slot2Z, <par_5>
+  - enigma•refuge•slot2Y, <par_6>
+
+- name: enigmaRefugeLedgerExpansionToZero
+  ints:
+  - enigma•refuge•credits, 0
+  - enigma•refuge•slot3Active, 1
+  strings:
+  - enigma•refuge•actor, <par_3>
+  - enigma•refuge•transaction, placementCommitted
+  - enigma•refuge•placementGenerator, <par_1>
+  - enigma•refuge•slot3Zdo, <par_1>
+  longs:
+  - enigma•refuge•pendingUntil, <addlong_<realtime>_<enigmaRefugePlacementSeconds>>
+  floats:
+  - enigma•refuge•slot3X, <par_4>
+  - enigma•refuge•slot3Z, <par_5>
+  - enigma•refuge•slot3Y, <par_6>
+
+- name: enigmaRefugeLedgerPlacementAccepted
+  strings:
+  - enigma•refuge•transaction, idle
+  longs:
+  - enigma•refuge•pendingUntil, 0
+
+- name: enigmaRefugeLedgerBeginPlacementReconcile
+  strings:
+  - enigma•refuge•actor, <par_1>
+  - enigma•refuge•transaction, placementReconciling
+  longs:
+  - enigma•refuge•pendingUntil, <addlong_<realtime>_<enigmaRefugeReconcileSeconds>>
+
+- name: enigmaRefugeLedgerPlacementRollbackToTwo
+  ints:
+  - enigma•refuge•credits, 2
+  - enigma•refuge•slot2Active, 0
+  strings:
+  - enigma•refuge•actor, <par_1>
+  - enigma•refuge•transaction, idle
+  - enigma•refuge•slot2Zdo, none
+  longs:
+  - enigma•refuge•pendingUntil, 0
+
+- name: enigmaRefugeLedgerPlacementRollbackToOne
+  ints:
+  - enigma•refuge•credits, 1
+  - enigma•refuge•slot3Active, 0
+  strings:
+  - enigma•refuge•actor, <par_1>
+  - enigma•refuge•transaction, idle
+  - enigma•refuge•slot3Zdo, none
+  longs:
+  - enigma•refuge•pendingUntil, 0
+
+- name: enigmaRefugeLedgerPlacementRollbackToThree
+  ints:
+  - enigma•refuge•credits, 3
+  - enigma•refuge•slot1Active, 0
+  strings:
+  - enigma•refuge•actor, <par_1>
+  - enigma•refuge•transaction, idle
+  - enigma•refuge•slot1Zdo, none
+  longs:
+  - enigma•refuge•pendingUntil, 0
+
+- name: enigmaRefugeLedgerPlacementRollbackToTwoKeepActor
+  ints:
+  - enigma•refuge•credits, 2
+  - enigma•refuge•slot2Active, 0
+  strings:
+  - enigma•refuge•transaction, idle
+  - enigma•refuge•slot2Zdo, none
+  longs:
+  - enigma•refuge•pendingUntil, 0
+
+- name: enigmaRefugeLedgerPlacementRollbackToOneKeepActor
+  ints:
+  - enigma•refuge•credits, 1
+  - enigma•refuge•slot3Active, 0
+  strings:
+  - enigma•refuge•transaction, idle
+  - enigma•refuge•slot3Zdo, none
+  longs:
+  - enigma•refuge•pendingUntil, 0
+
+- name: enigmaRefugeLedgerPlacementRollbackToThreeKeepActor
+  ints:
+  - enigma•refuge•credits, 3
+  - enigma•refuge•slot1Active, 0
+  strings:
+  - enigma•refuge•transaction, idle
+  - enigma•refuge•slot1Zdo, none
+  longs:
+  - enigma•refuge•pendingUntil, 0
+
+- name: enigmaRefugeLedgerPlacementExpired
+  strings:
+  - enigma•refuge•actor, <par_1>
+  - enigma•refuge•transaction, idle
+  longs:
+  - enigma•refuge•pendingUntil, 0
+  - enigma•refuge•armUntil, 0
+
+- name: enigmaRefugeLedgerBeginRefund
+  strings:
+  - enigma•refuge•actor, <par_2>
+  - enigma•refuge•transaction, refundPending
+  - enigma•refuge•refundGenerator, <par_1>
+  - enigma•refuge•refundOutcome, pending
+  longs:
+  - enigma•refuge•pendingUntil, <addlong_<realtime>_<enigmaRefugeRefundSeconds>>
+
+- name: enigmaRefugeLedgerRefundToOne
+  ints:
+  - enigma•refuge•credits, 1
+  strings:
+  - enigma•refuge•transaction, refundCommitted
+  - enigma•refuge•refundOutcome, credited
+  longs:
+  - enigma•refuge•pendingUntil, 0
+
+- name: enigmaRefugeLedgerRefundToTwo
+  ints:
+  - enigma•refuge•credits, 2
+  strings:
+  - enigma•refuge•transaction, refundCommitted
+  - enigma•refuge•refundOutcome, credited
+  longs:
+  - enigma•refuge•pendingUntil, 0
+
+- name: enigmaRefugeLedgerRefundToThree
+  ints:
+  - enigma•refuge•credits, 3
+  strings:
+  - enigma•refuge•transaction, refundCommitted
+  - enigma•refuge•refundOutcome, credited
+  longs:
+  - enigma•refuge•pendingUntil, 0
+
+- name: enigmaRefugeLedgerRefundAccepted
+  strings:
+  - enigma•refuge•transaction, idle
+
+- name: enigmaRefugeLedgerRefundCancelled
+  strings:
+  - enigma•refuge•transaction, idle
+  - enigma•refuge•refundOutcome, cancelled
+  longs:
+  - enigma•refuge•pendingUntil, 0
+
+- name: enigma•refuge•destroyRefundToOne
+  ints:
+  - enigma•refuge•credits, 1
+  strings:
+  - enigma•refuge•lastDestroyedGenerator, <par_1>
+
+- name: enigma•refuge•destroyRefundToTwo
+  ints:
+  - enigma•refuge•credits, 2
+  strings:
+  - enigma•refuge•lastDestroyedGenerator, <par_1>
+
+- name: enigma•refuge•destroyRefundToThree
+  ints:
+  - enigma•refuge•credits, 3
+  strings:
+  - enigma•refuge•lastDestroyedGenerator, <par_1>
+
+- name: enigma•refuge•destroyRefundCapped
+  strings:
+  - enigma•refuge•lastDestroyedGenerator, <par_1>
+
+# Navigation slots remain compact when a registered Refuge is removed.
+- name: enigmaRefugeLedgerRemoveSlotOne
+  ints:
+  - enigma•refuge•slot1Active, <int_enigma•refuge•slot2Active>
+  - enigma•refuge•slot2Active, <int_enigma•refuge•slot3Active>
+  - enigma•refuge•slot3Active, 0
+  strings:
+  - enigma•refuge•slot1Zdo, <string_enigma•refuge•slot2Zdo>
+  - enigma•refuge•slot2Zdo, <string_enigma•refuge•slot3Zdo>
+  - enigma•refuge•slot3Zdo, none
+  floats:
+  - enigma•refuge•slot1X, <float_enigma•refuge•slot2X>
+  - enigma•refuge•slot1Z, <float_enigma•refuge•slot2Z>
+  - enigma•refuge•slot1Y, <float_enigma•refuge•slot2Y>
+  - enigma•refuge•slot2X, <float_enigma•refuge•slot3X>
+  - enigma•refuge•slot2Z, <float_enigma•refuge•slot3Z>
+  - enigma•refuge•slot2Y, <float_enigma•refuge•slot3Y>
+
+- name: enigmaRefugeLedgerRemoveSlotTwo
+  ints:
+  - enigma•refuge•slot2Active, <int_enigma•refuge•slot3Active>
+  - enigma•refuge•slot3Active, 0
+  strings:
+  - enigma•refuge•slot2Zdo, <string_enigma•refuge•slot3Zdo>
+  - enigma•refuge•slot3Zdo, none
+  floats:
+  - enigma•refuge•slot2X, <float_enigma•refuge•slot3X>
+  - enigma•refuge•slot2Z, <float_enigma•refuge•slot3Z>
+  - enigma•refuge•slot2Y, <float_enigma•refuge•slot3Y>
+
+- name: enigmaRefugeLedgerRemoveSlotThree
+  ints:
+  - enigma•refuge•slot3Active, 0
+  strings:
+  - enigma•refuge•slot3Zdo, none
+
+- name: enigmaRefugeLedgerRegisterSlotOne
+  ints:
+  - enigma•refuge•slot1Active, 1
+  strings:
+  - enigma•refuge•slot1Zdo, <par_1>
+  floats:
+  - enigma•refuge•slot1X, <par_3>
+  - enigma•refuge•slot1Z, <par_4>
+  - enigma•refuge•slot1Y, <par_5>
+
+- name: enigmaRefugeLedgerRegisterSlotTwo
+  ints:
+  - enigma•refuge•slot2Active, 1
+  strings:
+  - enigma•refuge•slot2Zdo, <par_1>
+  floats:
+  - enigma•refuge•slot2X, <par_3>
+  - enigma•refuge•slot2Z, <par_4>
+  - enigma•refuge•slot2Y, <par_5>
+
+- name: enigmaRefugeLedgerRegisterSlotThree
+  ints:
+  - enigma•refuge•slot3Active, 1
+  strings:
+  - enigma•refuge•slot3Zdo, <par_1>
+  floats:
+  - enigma•refuge•slot3X, <par_3>
+  - enigma•refuge•slot3Z, <par_4>
+  - enigma•refuge•slot3Y, <par_5>
+
+- name: enigma•refuge•destroyRefundHelper
+  persistent: true
+  ints:
+  - enigma•refuge•destroyRefundHelper, 1
+  - enigma•refuge•schema, 11
+  strings:
+  - enigma•refuge•destroyedGenerator, <zdo>
+  - enigma•refuge•owner, <string_enigma•refuge•owner>
+  - enigma•refuge•ledgerZdo, <string_enigma•refuge•ledgerZdo>
+
+  longs:
+  - enigma•refuge•placementGeneration, <long_enigma•refuge•placementGeneration>
+- name: enigma•refuge•generator
+  # DataEntry position/rotation override the source Player transform at birth.
+  position: <par4>,<par5>,<par6>
+  rotation: <par7>
+  persistent: true
+  ints:
+  - enigma•refuge•placementCancelled211, 0
+  - HasFields, 1
+  - enigma•refuge•generator, 1
+  - enigma•refuge•schema, 11
+  - enigma•refuge•placementCommitted, 0
+  - enigma•refuge•decorationsCreated, 0
+  - enigma•refuge•removalCommitted, 0
+  - Piece.m_canBeRemoved, 0
+  - Piece.m_targetNonPlayerBuilt, 0
+  - WearNTear.m_triggerPrivateArea, 0
+  - Piece.m_primaryTarget, 0
+  - Piece.m_randomTarget, 0
+  strings:
+  - enigma•refuge•owner, <par_2>
+  - enigma•refuge•ledgerZdo, <par_1>
+  - enigma•refuge•actor, <zdo>
+  - enigma•refuge•state, active
+  floats:
+  - fuel, 5
+  - ShieldGenerator.m_fuelPerDamage, 0.0000000001
+  longs:
+  - enigma•refuge•placementGeneration, <par3>
+  - creator, 0
+
+- name: enigma•refuge•generatorPlacementCommitted
+  ints:
+  - enigma•refuge•placementCommitted, 1
+
+- name: enigma•refuge•placementVisual5708
+  position: <x>,<z>,<sub_<y>_4>
+
+- name: enigma•refuge•generatorFinalized
+  ints:
+  - enigma•refuge•decorationsCreated, 1
+  strings:
+  - enigma•refuge•decorationSite, <zdo>
+
+# Capture uses the same prospective generation before this payload is written.
+- name: enigmaRefugeToggleStart252
+  ints:
+  - enigma•refuge•toggleBusy, 1
+  longs:
+  - enigma•refuge•toggleGeneration, <addlong_<long_enigma•refuge•toggleGeneration>_1>
+
+- name: enigmaRefugeToggleOff
+  ints:
+  - enigma•refuge•toggleBusy, 0
+  floats:
+  - fuel, 0
+
+- name: enigmaRefugeToggleOn
+  ints:
+  - enigma•refuge•toggleBusy, 0
+  floats:
+  - fuel, 5
+
+- name: enigmaRefugeGeneratorActorRefresh
+  strings:
+  - enigma•refuge•actor, <par_1>
+
+- name: enigma•refuge•decoration
+  persistent: true
+  ints:
+  - enigma•refuge•decoration, 1
+  - enigma•refuge•schema, 11
+  - Piece.m_canBeRemoved, 0
+  - Piece.m_primaryTarget, 0
+  - Piece.m_randomTarget, 0
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  longs:
+  - creator, 0
+  - enigma•refuge•placementGeneration, <long_enigma•refuge•placementGeneration>
+
+  strings:
+  - enigma•refuge•parent, <string_enigma•refuge•decorationSite=<zdo>>
+  - enigma•refuge•owner, <string_enigma•refuge•owner>
+
+- name: enigma•refuge•pendingRemoval
+  longs:
+  - enigma•refuge•removalConfirmUntil, <addlong_<realtime>_10>
+  strings:
+  - enigma•refuge•state, pending
+
+- name: enigma•refuge•removalAuthorized
+  ints:
+  - enigma•refuge•removalCommitted, 1
+  strings:
+  - enigma•refuge•state, removing
+
+- name: enigma•refuge•active
+  # Cancellation/expiry restores usable strikes and retires any older queued strike.
+  longs:
+  - enigma•refuge•toggleGeneration, <addlong_<long_enigma•refuge•toggleGeneration>_1>
+  ints:
+  - enigma•refuge•toggleBusy, 0
+  - enigma•refuge•removalCommitted, 0
+  strings:
+  - enigma•refuge•state, active
+
+- name: enigmaRefugeLedgerPlacementAcceptedSlot1211
+  strings:
+  - enigma•refuge•transaction, idle
+  - enigma•refuge•slot1Zdo, <par1>
+  longs:
+  - enigma•refuge•pendingUntil, 0
+
+- name: enigmaRefugeLedgerPlacementAcceptedSlot2211
+  strings:
+  - enigma•refuge•transaction, idle
+  - enigma•refuge•slot2Zdo, <par1>
+  longs:
+  - enigma•refuge•pendingUntil, 0
+
+- name: enigmaRefugeLedgerPlacementAcceptedSlot3211
+  strings:
+  - enigma•refuge•transaction, idle
+  - enigma•refuge•slot3Zdo, <par1>
+  longs:
+  - enigma•refuge•pendingUntil, 0
+
+# Persistent transaction evidence.
+- name: enigmaRefugeLedgerCancelledThree211
+  ints:
+  - enigma•refuge•credits, 3
+  - enigma•refuge•slot1Active, 0
+  strings:
+  - enigma•refuge•transaction, idle
+  - enigma•refuge•slot1Zdo, none
+  - enigma•refuge•lastCancelledGenerator211, <par1>
+  longs:
+  - enigma•refuge•pendingUntil, 0
+  - enigma•refuge•lastCancelledGeneration211, <par3>
+- name: enigmaRefugeLedgerCancelledTwo211
+  ints:
+  - enigma•refuge•credits, 2
+  - enigma•refuge•slot2Active, 0
+  strings:
+  - enigma•refuge•transaction, idle
+  - enigma•refuge•slot2Zdo, none
+  - enigma•refuge•lastCancelledGenerator211, <par1>
+  longs:
+  - enigma•refuge•pendingUntil, 0
+  - enigma•refuge•lastCancelledGeneration211, <par3>
+- name: enigmaRefugeLedgerCancelledOne211
+  ints:
+  - enigma•refuge•credits, 1
+  - enigma•refuge•slot3Active, 0
+  strings:
+  - enigma•refuge•transaction, idle
+  - enigma•refuge•slot3Zdo, none
+  - enigma•refuge•lastCancelledGenerator211, <par1>
+  longs:
+  - enigma•refuge•pendingUntil, 0
+  - enigma•refuge•lastCancelledGeneration211, <par3>
+- name: enigmaRefugeDestroyedSettlement1211
+  strings:
+  - enigma•refuge•transaction, idle
+  - enigma•refuge•placementGenerator, <par1>
+  - enigma•refuge•slot1Zdo, <par1>
+  longs:
+  - enigma•refuge•pendingUntil, 0
+- name: enigmaRefugeDestroyedSettlement2211
+  strings:
+  - enigma•refuge•transaction, idle
+  - enigma•refuge•placementGenerator, <par1>
+  - enigma•refuge•slot2Zdo, <par1>
+  longs:
+  - enigma•refuge•pendingUntil, 0
+- name: enigmaRefugeDestroyedSettlement3211
+  strings:
+  - enigma•refuge•transaction, idle
+  - enigma•refuge•placementGenerator, <par1>
+  - enigma•refuge•slot3Zdo, <par1>
+  longs:
+  - enigma•refuge•pendingUntil, 0
+- name: enigmaRefugeLedgerRetryPlacement211
+  strings:
+  - enigma•refuge•transaction, placementReconciling
+  longs:
+  - enigma•refuge•pendingUntil, <addlong_<realtime>_5>
+- name: enigmaRefugeLedgerRetryPlacementCommand211
+  strings:
+  - enigma•refuge•actor, <par_1>
+  - enigma•refuge•transaction, placementReconciling
+  longs:
+  - enigma•refuge•pendingUntil, <addlong_<realtime>_5>
+- name: enigmaRefugeLedgerProbeCycle211
+  strings:
+  - enigma•refuge•transaction, placementReconciling
+  longs:
+  - enigma•refuge•pendingUntil, <addlong_<realtime>_5>
+  - enigma•refuge•nextPlacementProbe211, <addlong_<realtime>_5>
+- name: enigmaRefugeGeneratorCancelled211
+  ints:
+  - enigma•refuge•placementCancelled211, 1
+  floats:
+  - fuel, 0
+  strings:
+  - enigma•refuge•state, cancelled
+
+# Keep the marker 0.3 m above the buried generator; no ownership/physics changes.
+- name: enigma•refuge•placementMarker339
+  position: <par4>,<par5>,<add_<par6>_0.3>
+  rotation: <par7>
+
+# Keep the rotation parameter intact until the named string predicate is evaluated.
+- name: enigmaRefugePlacementRotationMatch08
+  strings:
+  - enigma•refuge•requestRotation339, <par7>

@@ -1,0 +1,139 @@
+- prefab: Player
+  condition: ('<trim_<par>>' = 'removecontrol')
+  type: say, removecontrol
+  poke:
+  - prefab: dvergrprops_lantern_standing,itemstandh,Piece_grausten_pillarbase_tapered
+    filters:
+    - isBeltControl
+    - beltbuttonleft
+    - beltbuttonright
+    filterLimit: 1
+    limit: 1
+    maxDistance: 10
+    maxHeight: 5
+    pars: enigma•conveyor•removeStation, <zdo>
+  - self: <eq_<pokecount_1=0>_0>
+    parameter: enigma•conveyor•removeNotFound4189
+
+- prefab: dvergrprops_lantern_standing,itemstandh,Piece_grausten_pillarbase_tapered
+  type: poke, enigma•conveyor•removeStation
+  condition: "('<string_enigma•conveyor•station>' != '')"
+  poke:
+  - prefab: dvergrprops_lantern_standing,itemstandh,Piece_grausten_pillarbase_tapered
+    filter: string, enigma•conveyor•station, <string_enigma•conveyor•station>
+    self: true
+    limit: 8
+    maxDistance: 4
+    maxHeight: 3
+    pars: removeLanternsPoke, <par1>, <zdo>
+
+# For saved stations without an ID, search around the part the player selected.
+- prefab: dvergrprops_lantern_standing,itemstandh,Piece_grausten_pillarbase_tapered
+  type: poke, enigma•conveyor•removeStation
+  condition: "('<string_enigma•conveyor•station>' = '')"
+  objects:
+  - prefab: itemstandh
+    self: true
+    maxDistance: 4
+    maxHeight: 3
+    filters:
+    - beltbuttonleft
+    - int, enigma•conveyor•taggedStation, 0
+  - prefab: itemstandh
+    self: true
+    maxDistance: 4
+    maxHeight: 3
+    filters:
+    - beltbuttonright
+    - int, enigma•conveyor•taggedStation, 0
+  bannedObjects:
+  - prefab: itemstandh
+    self: true
+    weight: 2
+    maxDistance: 4
+    maxHeight: 3
+    filters:
+    - beltbuttonleft
+    - int, enigma•conveyor•taggedStation, 0
+  - prefab: itemstandh
+    self: true
+    weight: 2
+    maxDistance: 4
+    maxHeight: 3
+    filters:
+    - beltbuttonright
+    - int, enigma•conveyor•taggedStation, 0
+  - prefab: dvergrprops_lantern_standing,itemstandh,Piece_grausten_pillarbase_tapered
+    self: true
+    maxDistance: 4
+    maxHeight: 3
+    filters:
+    - isBeltControl
+    - int, enigma•conveyor•taggedStation, 0
+  bannedObjectsLimit: 6
+  poke:
+  - prefab: dvergrprops_lantern_standing,itemstandh,Piece_grausten_pillarbase_tapered
+    filters:
+    - isBeltControl
+    - beltbuttonleft
+    - beltbuttonright
+    bannedFilters:
+    - int, enigma•conveyor•taggedStation, 1
+    filterLimit: 1
+    self: true
+    limit: 8
+    maxDistance: 4
+    maxHeight: 3
+    pars: removeLanternsPoke, <par1>, <zdo>
+- prefab: dvergrprops_lantern_standing,itemstandh,Piece_grausten_pillarbase_tapered
+  type: poke, removeLanternsPoke
+  remove: true
+  removeDelay: 0.15
+  spawn:
+  - prefab: vfx_Place_beehive
+  condition: <enigmaPublic282Bool•<eq_<string_Piece.m_name>_<enigmaText.Display281.Beltcontrol.d1f516fa2577>>> = 1 OR <enigmaPublic282Bool•<eq_<string_Piece.m_name>_<enigmaText.Display281.Beltbuildmode.0bee4da39683>>> = 1 OR <enigmaPublic282Bool•<eq_<string_Piece.m_name>_<enigmaText.Display281.Beltpower.12751739f18b>>> = 1
+  poke:
+  - target: <enigma•conveyor•removeAckTarget4189•<eq_z•<par2>_z•<zdo>>>
+    parameter: enigma•conveyor•removeAccepted4189
+
+# Recovery could not prove a single legacy pair. No pieces were changed.
+- prefab: dvergrprops_lantern_standing,itemstandh,Piece_grausten_pillarbase_tapered
+  type: poke, enigma•conveyor•removeStation
+  fallback: true
+  condition: "'<par1>' != '' AND '<par1>' != '0:0'"
+  poke:
+  - target: <par1>
+    parameter: enigma•conveyor•removeAmbiguous4189
+- prefab: Player
+  type: poke, enigma•conveyor•removeNotFound4189
+  condition: >-
+    <owner> != 0 AND <int_dead=0> = 0 AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, No belt control nearby."
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•conveyor•removeAmbiguous4189
+  condition: >-
+    <owner> != 0 AND <int_dead=0> = 0 AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, Can’t identify one belt control."
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•conveyor•removeAccepted4189
+  condition: >-
+    <owner> != 0 AND <int_dead=0> = 0 AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: "string, <color=white>Removing belt control.</color><enigma•commandHud•upper>"
+    3: int, 0
+
+- value: enigma•conveyor•removeAckTarget4189•true, <par1>
+- value: enigma•conveyor•removeAckTarget4189•false, 0:0

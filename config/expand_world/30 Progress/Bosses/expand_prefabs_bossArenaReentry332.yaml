@@ -1,0 +1,187 @@
+# ╭─ A paid re-entry reserves one send deadline for this player, attempt and source.
+# │ A duplicate request keeps the original ten-second deadline.
+- prefab: Player
+  type: poke, br332ReentryIntent
+  keys: <cid>bossraidactive 1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND (''char•<pchar>'' = ''char•<zdo>''
+    OR (''pid•<pid>'' = ''pid•Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''<par1>'' != '''' AND ''<par1>'' != ''none'' AND ''<par2>'' != '''' AND
+    ''<par2>'' != ''none'' AND ''<par2>'' != ''0:0'' AND ''attempt•<load_<cid>enigma•bossRaid•activeAttempt=none>'' = ''attempt•<par1>'' AND ''source•<load_<cid>br329PaidReentrySource=none>''
+    = ''source•<par2>'' AND ''sent•<load_<cid>br332ReentrySent=none>'' != ''sent•<par1>•<par2>'' AND (''attempt•<load_<cid>br332ReentrySentAttempt=none>''
+    != ''attempt•<par1>'' OR ''sent•<load_<cid>br332ReentrySent=none>'' = ''sent•<load_<cid>br332ReentryObserved=none>'') AND ''intent•<load_<cid>br332ReentryIntent=none>''
+    != ''intent•<par1>•<par2>'''
+  exec: <save_<cid>br332ReentryIntent_<par1>•<par2>> <save_<cid>br332ReentryActor_<zdo>> <save_<cid>br332ReentryUntil_<addlong_<realtime>_10>> <save_<cid>br332ReentryParticipant_none>
+  poke:
+  - self: true
+    parameter: br332FindPaidReentryParticipant <par1> <par2>
+  - self: true
+    parameter: br332RollbackPaidNoSend <cid> <par1> <par2> <zdo>
+    delay: 10
+- prefab: Player
+  type: poke, br332ReentryIntent
+  keys: <cid>bossraidactive 1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND (''char•<pchar>'' = ''char•<zdo>''
+    OR (''pid•<pid>'' = ''pid•Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''<par1>'' != '''' AND ''<par1>'' != ''none'' AND ''<par2>'' != '''' AND
+    ''<par2>'' != ''none'' AND ''<par2>'' != ''0:0'' AND ''attempt•<load_<cid>enigma•bossRaid•activeAttempt=none>'' = ''attempt•<par1>'' AND ''source•<load_<cid>br329PaidReentrySource=none>''
+    = ''source•<par2>'' AND ''sent•<load_<cid>br332ReentrySent=none>'' != ''sent•<par1>•<par2>'' AND (''attempt•<load_<cid>br332ReentrySentAttempt=none>''
+    != ''attempt•<par1>'' OR ''sent•<load_<cid>br332ReentrySent=none>'' = ''sent•<load_<cid>br332ReentryObserved=none>'') AND ''intent•<load_<cid>br332ReentryIntent=none>''
+    = ''intent•<par1>•<par2>'' AND ''actor•<load_<cid>br332ReentryActor=none>'' != ''actor•<zdo>'' AND <load_<cid>br332ReentryUntil=0> > 0'
+  exec: <save_<cid>br332ReentryActor_<zdo>>
+  poke:
+  - self: true
+    parameter: br332FindPaidReentryParticipant <par1> <par2>
+  - self: true
+    parameter: br332RollbackPaidNoSend <cid> <par1> <par2> <zdo>
+    delay: <max_0.1_<sublong_<load_<cid>br332ReentryUntil>_<realtime>>>
+- prefab: Player
+  type: poke, br332FindPaidReentryParticipant
+  keys: <cid>bossraidactive 1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND (''char•<pchar>'' = ''char•<zdo>'' OR (''pid•<pid>'' = ''pid•Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''<par1>'' != '''' AND ''<par1>'' != ''none'' AND ''<par2>'' != '''' AND ''<par2>'' != ''none'' AND ''<par2>'' != ''0:0'' AND ''attempt•<load_<cid>enigma•bossRaid•activeAttempt=none>'' = ''attempt•<par1>'' AND ''source•<load_<cid>br329PaidReentrySource=none>'' = ''source•<par2>'' AND ''sent•<load_<cid>br332ReentrySent=none>'' != ''sent•<par1>•<par2>'' AND (''attempt•<load_<cid>br332ReentrySentAttempt=none>'' != ''attempt•<par1>'' OR ''sent•<load_<cid>br332ReentrySent=none>'' = ''sent•<load_<cid>br332ReentryObserved=none>'') AND ''intent•<load_<cid>br332ReentryIntent=none>'' = ''intent•<par1>•<par2>'' AND ''actor•<load_<cid>br332ReentryActor=none>'' = ''actor•<zdo>'''
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, bossRaidParticipantState, 1;2
+    - string, bossRaidParticipantCid, <cid>
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 30000
+    maxHeight: 30000
+    limit: 2
+    parameter: br332ArmPaidReentry <cid> <par1> <par2> <zdo> <pokecount_1=0>
+- prefab: Skull1
+  type: poke, br332ArmPaidReentry
+  filters:
+  - int, bossRaidParticipant, 1
+  - int, bossRaidParticipantState, 1;2
+  - string, bossRaidParticipantCid, <par1>
+  - string, bossRaidAttemptZdo, <par2>
+  condition: <par5> = 1 AND ('<par1>' != '' AND '<par1>' != '0' AND '<par2>' != '' AND '<par2>' != 'none' AND '<par3>' != '' AND '<par3>' != 'none' AND '<par3>' != '0:0' AND '<par4>' != '' AND '<par4>' != 'none' AND '<par4>' != '0:0' AND <load_<par1>bossraidactive=0> = 1 AND 'attempt•<load_<par1>enigma•bossRaid•activeAttempt=none>' = 'attempt•<par2>' AND 'source•<load_<par1>br329PaidReentrySource=none>' = 'source•<par3>' AND 'intent•<load_<par1>br332ReentryIntent=none>' = 'intent•<par2>•<par3>' AND 'actor•<load_<par1>br332ReentryActor=none>' = 'actor•<par4>' AND 'sent•<load_<par1>br332ReentrySent=none>' != 'sent•<par2>•<par3>' AND <load_<par1>br332ReentryUntil=0> > 0)
+  exec: <save_<par1>br332ReentryParticipant_<zdo>>
+  data: br332PaidReentryCarrier
+  injectData: true
+  poke:
+  - self: true
+    parameter: br332CheckPaidNoSend <par1> <par2> <par3> <par4>
+    delay: <max_0.1_<sublong_<load_<par1>br332ReentryUntil>_<realtime>>>
+
+- name: br332PaidReentryCarrier
+  ints:
+  - br332PaidReentryPending, 1
+  strings:
+  - br332PaidReentrySource, <par3>
+  - br332PaidReentryActor, <par4>
+# ├─ The participant asks the original player body to close an expired, unsent entry.
+- prefab: Skull1
+  type: poke, br332CheckPaidNoSend
+  filters:
+  - int, bossRaidParticipant, 1
+  - int, br332PaidReentryPending, 1
+  - string, bossRaidParticipantCid, <par1>
+  - string, bossRaidAttemptZdo, <par2>
+  - string, br332PaidReentrySource, <par3>
+  - string, br332PaidReentryActor, <par4>
+  condition: '''<par1>'' != '''' AND ''<par1>'' != ''0'' AND ''<par2>'' != '''' AND ''<par2>'' != ''none'' AND ''<par3>'' != '''' AND ''<par3>'' != ''none''
+    AND ''<par3>'' != ''0:0'' AND ''<par4>'' != '''' AND ''<par4>'' != ''none'' AND ''<par4>'' != ''0:0'' AND <load_<par1>bossraidactive=0> = 1 AND ''attempt•<load_<par1>enigma•bossRaid•activeAttempt=none>''
+    = ''attempt•<par2>'' AND ''source•<load_<par1>br329PaidReentrySource=none>'' = ''source•<par3>'' AND ''intent•<load_<par1>br332ReentryIntent=none>''
+    = ''intent•<par2>•<par3>'' AND ''actor•<load_<par1>br332ReentryActor=none>'' = ''actor•<par4>'' AND ''sent•<load_<par1>br332ReentrySent=none>'' != ''sent•<par2>•<par3>''
+    AND <load_<par1>br332ReentryUntil=0> > 0 AND <load_<par1>br332ReentryUntil> <= <realtime>'
+  poke:
+  - target: <par4>
+    parameter: br332RollbackPaidNoSend <par1> <par2> <par3> <par4>
+# ├─ A current body can retry the check on activity or join if a callback was lost.
+- prefab: Player
+  types:
+  - state, step
+  - state, join
+  - state, respawn
+  - poke, bossRaidConfirmWorldReturn326
+  keys: <cid>bossraidactive 1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<load_<cid>br329PaidReentrySource=none>'' != ''none'' AND ''<load_<cid>br329PaidReentrySource=none>'' != '''' AND <owner> != 0 AND (''char•<pchar>'' = ''char•<zdo>'' OR (''pid•<pid>'' = ''pid•Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND <int_dead> = 0 AND <distance_<x>,<z>,0_0,0,0> <= 10000 AND ''intent•<load_<cid>br332ReentryIntent=none>'' = ''intent•<load_<cid>enigma•bossRaid•activeAttempt>•<load_<cid>br329PaidReentrySource>'' AND ''sent•<load_<cid>br332ReentrySent=none>'' != ''sent•<load_<cid>enigma•bossRaid•activeAttempt>•<load_<cid>br329PaidReentrySource>'' AND <load_<cid>br332ReentryUntil=0> > 0 AND <load_<cid>br332ReentryUntil> <= <realtime>'
+  exec: <save_<cid>br332ReentryActor_<zdo>>
+  poke:
+  - self: true
+    parameter: br332RollbackPaidNoSend <cid> <load_<cid>enigma•bossRaid•activeAttempt> <load_<cid>br329PaidReentrySource> <zdo>
+# ├─ Close only a matching unsent entry. The send receipt is saved before the teleport RPC.
+# │ A send awaiting observation still owns the attempt.
+- prefab: Player
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugBOSSENTRY332 R207 Paid reentry boundary target=<zdo> utc=<realtime>♡─╯
+  type: poke, br332RollbackPaidNoSend
+  keys: <cid>bossraidactive 1
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND <int_dead> = 0 AND <distance_<x>,<z>,0_0,0,0> <= 10000 AND 'cid•<par1>' = 'cid•<cid>' AND 'actor•<par4>' = 'actor•<zdo>' AND 'actor•<load_<cid>br332ReentryActor=none>' = 'actor•<zdo>' AND '<par2>' != '' AND '<par2>' != 'none' AND '<par3>' != '' AND '<par3>' != 'none' AND '<par3>' != '0:0' AND 'attempt•<load_<cid>enigma•bossRaid•activeAttempt=none>' = 'attempt•<par2>' AND 'source•<load_<cid>br329PaidReentrySource=none>' = 'source•<par3>' AND 'intent•<load_<cid>br332ReentryIntent=none>' = 'intent•<par2>•<par3>' AND 'sent•<load_<cid>br332ReentrySent=none>' != 'sent•<par2>•<par3>' AND ('attempt•<load_<cid>br332ReentrySentAttempt=none>' != 'attempt•<par2>' OR 'sent•<load_<cid>br332ReentrySent=none>' = 'sent•<load_<cid>br332ReentryObserved=none>') AND <load_<cid>br332ReentryUntil=0> > 0 AND <load_<cid>br332ReentryUntil> <= <realtime>"
+  exec: <save_<cid>bossraidactive_0> <clear_<cid>br329PaidReentrySource> <save_<cid>br332ReentryClosed_<par2>•<par3>>
+  data: int, ewp_bossRaidReentryWaiting183, 0
+  injectData: true
+  triggerRules: false
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, br332PaidReentryPending, 1
+    - string, bossRaidParticipantCid, <cid>
+    - string, bossRaidAttemptZdo, <par2>
+    - string, br332PaidReentrySource, <par3>
+    maxDistance: 30000
+    maxHeight: 30000
+    limit: 1
+    parameter: br332PaidNoSendEnded <cid> <par2> <x> <z> <y> <owner> <zdo> <par3>
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, Re-entry was not sent. You are still in the world; the pending entry has been closed.
+  log: BR332|event=reentry_not_sent|cid=<cid>|attempt=<par2>|source=<par3>|actor=<zdo>|utc=<realtime>
+  logFile: player_log
+# ╰─ Use the player’s observed world position to release this member’s held loot.
+- prefab: Skull1
+  type: poke, br332PaidNoSendEnded
+  filters:
+  - int, bossRaidParticipant, 1
+  - int, br332PaidReentryPending, 1
+  - string, bossRaidParticipantCid, <par1>
+  - string, bossRaidAttemptZdo, <par2>
+  - string, br332PaidReentrySource, <par8>
+  condition: '''closed•<load_<par1>br332ReentryClosed=none>'' = ''closed•<par2>•<par8>'' AND ''intent•<load_<par1>br332ReentryIntent=none>'' = ''intent•<par2>•<par8>''
+    AND ''actor•<load_<par1>br332ReentryActor=none>'' = ''actor•<par7>'' AND ''attempt•<load_<par1>enigma•bossRaid•activeAttempt=none>'' = ''attempt•<par2>''
+    AND <load_<par1>bossraidactive=1> = 0 AND (''<load_<par1>br329PaidReentrySource=none>'' = ''none'' OR ''<load_<par1>br329PaidReentrySource=none>'' =
+    '''') AND ''sent•<load_<par1>br332ReentrySent=none>'' != ''sent•<par2>•<par8>'''
+  data: br332PaidNoSendTerminal
+  injectData: true
+  triggerRules: false
+- name: br332PaidNoSendTerminal
+  ints:
+  - bossRaidParticipantState, 2
+  - br332PaidReentryPending, 0
+  - bossRaidReturned183, 1
+  floats:
+  - bossRaidActualReturnX183, <par3>
+  - bossRaidActualReturnZ183, <par4>
+  - bossRaidActualReturnY183, <par5>
+  longs:
+  - bossRaidActualReturnPeer183, <par6>
+  strings:
+  - bossRaidParticipantPlayerZdo, <par7>
+# Record the actual arrival so the normal re-entry route can finish.
+- prefab: Skull1
+  type: poke, br332MarkReentryArrived
+  filters:
+  - int, bossRaidParticipant, 1
+  - int, bossRaidParticipantState, 1
+  - string, bossRaidParticipantCid, <par1>
+  - string, bossRaidAttemptZdo, <par2>
+  - string, bossRaidParticipantPlayerZdo, <par4>
+  condition: '''<par1>'' != '''' AND ''<par1>'' != ''0'' AND ''<par2>'' != '''' AND ''<par2>'' != ''none'' AND ''<par3>'' != '''' AND ''<par3>'' != ''none''
+    AND ''attempt•<load_<par1>enigma•bossRaid•activeAttempt=none>'' = ''attempt•<par2>'' AND <load_<par1>bossraidactive=0> = 1 AND ''sent•<load_<par1>br332ReentrySent=none>''
+    = ''sent•<par2>•<par3>'' AND ''observed•<load_<par1>br332ReentryObserved=none>'' = ''observed•<par2>•<par3>'' AND ''participant•<load_<par1>br332ReentryParticipant=none>''
+    = ''participant•<zdo>'''
+  data: br332PaidReentryArrived
+  injectData: true
+- name: br332PaidReentryArrived
+  ints:
+  - fr390TestParticipant, <max_<int_fr390TestParticipant>_<load_fr390•source•<par3>•test=0>>
+  - fr390WithdrawIntent, 0
+  - fr390Withdrawn, 0
+  - br318Arrived, 1
+  - br332PaidReentryPending, 0

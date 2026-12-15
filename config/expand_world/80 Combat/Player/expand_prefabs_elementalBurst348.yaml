@@ -1,0 +1,76 @@
+# Poison and frost burst at the hit, with effects and victim lookup dispatched together.
+# Keep damage, radius, caps and collateral; fire arrows retain their separate ground fuse.
+- prefab: LocationProxy
+  type: create
+  separate: true
+  condition: <int_enigma•element348•helper> = 1 AND '<string_enigma•element348•kind>' = 'poison' AND '<string_enigma•element348•world>' = '<globalkey_enigma•world•id=unbound>'
+  poke:
+  - self: true
+    pars: enigma•element348•burst, <zdo>
+  remove: true
+  removeDelay: 3.4
+  triggerRules: true
+- prefab: LocationProxy
+  type: poke, enigma•element348•burst
+  condition: <int_enigma•element348•helper> = 1 AND '<string_enigma•element348•kind>' = 'poison' AND '<string_enigma•element348•world>' = '<globalkey_enigma•world•id=unbound>' AND '<par1>'
+    = '<zdo>' AND <long_enigma•element348•due> <= <ticks> AND <load_enigma•element348•<globalkey_enigma•world•id=unbound>•<zdo>•used=0> = 0
+  exec: <save_enigma•element348•<globalkey_enigma•world•id=unbound>•<zdo>•used_1>
+  spawn:
+  - prefab: fx_writhan_explosion
+    data: enigma•poisonArrow•quietWrithanFx
+    triggerRules: false
+  poke:
+  - prefab: MonsterAI,Player
+    limit: 8
+    maxDistance: 3
+    maxHeight: 2
+    parameter: poisonboom
+- name: enigma•element348•poison
+  persistent: false
+  ints:
+  - enigma•element348•helper, 1
+  longs:
+  - enigma•element348•due, <ticks>
+  strings:
+  - enigma•element348•kind, poison
+  - enigma•element348•world, <globalkey_enigma•world•id=unbound>
+  - enigma•element348•source, <zdo>
+- prefab: LocationProxy
+  type: create
+  separate: true
+  condition: <int_enigma•element348•helper> = 1 AND '<string_enigma•element348•kind>' = 'frost' AND '<string_enigma•element348•world>' = '<globalkey_enigma•world•id=unbound>'
+  poke:
+  - self: true
+    pars: enigma•element348•burst, <zdo>
+  remove: true
+  removeDelay: 3.2
+  triggerRules: true
+- prefab: LocationProxy
+  type: poke, enigma•element348•burst
+  condition: <int_enigma•element348•helper> = 1 AND '<string_enigma•element348•kind>' = 'frost' AND '<string_enigma•element348•world>' = '<globalkey_enigma•world•id=unbound>' AND '<par1>'
+    = '<zdo>' AND <long_enigma•element348•due> <= <ticks> AND <load_enigma•element348•<globalkey_enigma•world•id=unbound>•<zdo>•used=0> = 0
+  exec: <save_enigma•element348•<globalkey_enigma•world•id=unbound>•<zdo>•used_1>
+  spawn:
+  - prefab: FenringIceNova_aoe
+    data: aoe_hurtCharacters
+  poke:
+  - prefab: MonsterAI,Player
+    limit: 16
+    maxDistance: 1.4
+    maxHeight: 2
+    parameter: frostBoom
+- name: enigma•element348•frost
+  persistent: false
+  ints:
+  - enigma•element348•helper, 1
+  longs:
+  - enigma•element348•due, <ticks>
+  strings:
+  - enigma•element348•kind, frost
+  - enigma•element348•world, <globalkey_enigma•world•id=unbound>
+  - enigma•element348•source, <zdo>
+- prefab: LocationProxy
+  type: destroy
+  separate: true
+  filter: int, enigma•element348•helper, 1
+  exec: <clear_enigma•element348•<string_enigma•element348•world>•<zdo>•used>

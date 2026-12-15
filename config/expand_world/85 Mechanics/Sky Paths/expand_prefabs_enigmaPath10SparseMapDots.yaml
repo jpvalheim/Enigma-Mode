@@ -1,0 +1,156 @@
+# Optional sparse dots, using only existing completed-row receipts. No world scan or map setting change.
+# native producer
+- prefab: Flies
+  separate: true
+  types:
+  - poke, pe•acceptedRow
+  - poke, p10ds•dryRow * * * *
+  bannedGlobalKeys: nomap
+  condition: '<int_p10r•rowActor> = 1 AND (<int_p10r•row> = 5 OR (<float_enigma•pathDesign•plannedS=0> >= <p10map•pathEveryM> AND <modlong_<floor_<float_enigma•pathDesign•plannedS=0>>_<p10map•pathEveryM>>
+    < 40) OR (<float_enigma•pathDesign•plannedS=0> <= 0 AND (<int_p10r•row> >= <p10map•deckEvery> AND <modlong_<int_p10r•row>_<p10map•deckEvery>>
+    = 0))) AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND <int_enigma•privateTest•active> = 0 AND <int_p10r•g>
+    > 0 AND <int_p10r•a> > 0 AND "r•<string_p10r•route>" != "r•" AND <int_p10r•phase> = 9 AND <int_p10rg•stage> = 8 AND "w•<string_p10r•world>"
+    = "w•<globalkey_enigma•world•id=unbound>" AND "i•<string_p10hx•issuer>" != "i•" AND "t•<string_p10hx•ticket>" != "t•" AND "t•<string_p10r•token>"
+    = "t•<string_p10hx•ticket>•r<int_p10r•row>" AND "<config_Enigma_enablePaths>" = "true" AND <int_p10r•row> = <addlong_0_<load_enigma•pathDesign•accepted•<globalkey_enigma•world•id=unbound>•<string_p10r•route>>>
+    AND <int_p10r•row> > <addlong_0_<load_p10map•last•<globalkey_enigma•world•id=unbound>•<string_p10r•route>•g<int_p10r•g>•a<int_p10r•a>>>
+    AND ((<float_enigma•pathDesign•plannedS=0> > 0 AND <divlong_<floor_<float_enigma•pathDesign•plannedS=0>>_<p10map•pathEveryM>> > <load_p10map•lastBucket•<globalkey_enigma•world•id=unbound>•<string_p10r•route>•g<int_p10r•g>•a<int_p10r•a>=-1>)
+    OR (<float_enigma•pathDesign•plannedS=0> <= 0 AND <load_p10map•lastBucket•<globalkey_enigma•world•id=unbound>•<string_p10r•route>•g<int_p10r•g>•a<int_p10r•a>=-1>
+    < 0))'
+  exec:
+  - function: <save_p10map•last•<globalkey_enigma•world•id=unbound>•<string_p10r•route>•g<int_p10r•g>•a<int_p10r•a>_<int_p10r•row>>
+  - function: <save_p10map•lastBucket•<globalkey_enigma•world•id=unbound>•<string_p10r•route>•g<int_p10r•g>•a<int_p10r•a>_<divlong_<floor_<float_enigma•pathDesign•plannedS=0>>_<p10map•pathEveryM>>>
+    condition: <float_enigma•pathDesign•plannedS=0> > 0
+  clientRpc:
+  - name: RPC_DiscoverLocationResponse
+    target: all
+    1: string,
+    2: int, 3
+    3: vec, <float_p10r•x>,<float_p10r•z>,<float_p10r•walkY>
+    4: bool, false
+  triggerRules: false
+
+- prefab: Flies
+  type: poke, pe•acceptedRow
+  separate: true
+  bannedGlobalKeys: nomap
+  condition: '<int_p10r•rowActor> = 0 AND (<int_enigma•pathDesign•rowIndex> = 5 OR (<float_enigma•pathDesign•plannedS=0> >= <p10map•pathEveryM> AND
+    <modlong_<floor_<float_enigma•pathDesign•plannedS=0>>_<p10map•pathEveryM>> < 40) OR (<float_enigma•pathDesign•plannedS=0> <= 0 AND
+    (<int_enigma•pathDesign•rowIndex> >= <p10map•deckEvery> AND <modlong_<int_enigma•pathDesign•rowIndex>_<p10map•deckEvery>> = 0))) AND
+    NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND <int_enigma•privateTest•active> = 0 AND <int_enigma•seq53•generation>
+    > 0 AND <int_enigma•seq53•attempt> > 0 AND "r•<string_enigma•pathDesign•routeId>" != "r•" AND <int_enigma•seq53•schema> = 53 AND <int_enigma•pathDesign•schema>
+    = 1 AND <int_enigma•pathDesign•ready> = 1 AND <int_enigma•pathDesign•receiptCount> >= 2 AND "<config_Enigma_enablePaths>"
+    = "true" AND <int_enigma•pathDesign•rowIndex> = <addlong_0_<load_enigma•pathDesign•accepted•<globalkey_enigma•world•id=unbound>•<string_enigma•pathDesign•routeId>>>
+    AND <int_enigma•pathDesign•rowIndex> > <addlong_0_<load_p10map•last•<globalkey_enigma•world•id=unbound>•<string_enigma•pathDesign•routeId>•g<int_enigma•seq53•generation>•a<int_enigma•seq53•attempt>>>
+    AND ((<float_enigma•pathDesign•plannedS=0> > 0 AND <divlong_<floor_<float_enigma•pathDesign•plannedS=0>>_<p10map•pathEveryM>> > <load_p10map•lastBucket•<globalkey_enigma•world•id=unbound>•<string_enigma•pathDesign•routeId>•g<int_enigma•seq53•generation>•a<int_enigma•seq53•attempt>=-1>)
+    OR (<float_enigma•pathDesign•plannedS=0> <= 0 AND <load_p10map•lastBucket•<globalkey_enigma•world•id=unbound>•<string_enigma•pathDesign•routeId>•g<int_enigma•seq53•generation>•a<int_enigma•seq53•attempt>=-1>
+    < 0))'
+  exec:
+  - function: <save_p10map•last•<globalkey_enigma•world•id=unbound>•<string_enigma•pathDesign•routeId>•g<int_enigma•seq53•generation>•a<int_enigma•seq53•attempt>_<int_enigma•pathDesign•rowIndex>>
+  - function: <save_p10map•lastBucket•<globalkey_enigma•world•id=unbound>•<string_enigma•pathDesign•routeId>•g<int_enigma•seq53•generation>•a<int_enigma•seq53•attempt>_<divlong_<floor_<float_enigma•pathDesign•plannedS=0>>_<p10map•pathEveryM>>>
+    condition: <float_enigma•pathDesign•plannedS=0> > 0
+  clientRpc:
+  - name: RPC_DiscoverLocationResponse
+    target: all
+    1: string,
+    2: int, 3
+    3: vec, <float_enigma•pathDesign•rowX>,<float_enigma•pathDesign•rowZ>,<float_enigma•pathDesign•receiptY>
+    4: bool, false
+  triggerRules: false
+
+- prefab: Flies
+  type: poke, pe•nativeForkRow * * *
+  separate: true
+  bannedGlobalKeys: nomap,blockenigmapathing
+  condition: (<int_p10r•row> = 5 OR (<float_enigma•pathDesign•plannedS=0> >= <p10map•pathEveryM> AND <modlong_<floor_<float_enigma•pathDesign•plannedS=0>>_<p10map•pathEveryM>>
+    < 40) OR (<float_enigma•pathDesign•plannedS=0> <= 0 AND (<int_p10r•row> >= <p10map•deckEvery> AND <modlong_<int_p10r•row>_<p10map•deckEvery>> = 0))) AND ((<int_p10fcr•actor>
+    = 1 AND <int_p10r•rowActor> = 1 AND <int_p10r•width> = 2     AND <int_enigma•seq53•main> = 0 AND <int_p10r•phase> = 9 AND <int_p10rg•stage> = 8     AND <par_2> = <int_p10r•row>
+    AND <int_p10r•row> = <int_enigma•pathDesign•rowIndex>     AND <int_p10r•g> = <int_enigma•seq53•generation> AND <int_p10r•a> = <int_enigma•seq53•attempt>     AND "world•<string_p10r•world>"
+    = "world•<globalkey_enigma•world•id=unbound>"     AND "route•<string_p10r•route>" = "route•<string_enigma•pathDesign•routeId>" AND "route•<string_p10r•route>" != "route•"     AND
+    "token•<par_1>" = "token•<string_p10r•token>"     AND "token•<string_p10r•token>" != "token•"     AND "issuer•<par_3>" = "issuer•<string_p10fcr•issuer>" AND "issuer•<par_3>"
+    != "issuer•"     AND <abs_<sub_<x>_<float_p10r•x>>> <= 0.02 AND <abs_<sub_<y>_<float_p10r•walkY>>> <= 0.02     AND <abs_<sub_<z>_<float_p10r•z>>> <= 0.02 AND <int_enigma•pathDesign•schema>
+    = 1 AND <int_enigma•seq53•generation> > 0 AND <int_enigma•seq53•attempt> > 0 AND "<globalkey_enigma•world•id=unbound>" != "unbound") AND (<int_enigma•privateTest•active>
+    = 0 AND "<config_Enigma_enablePaths>" = "true" AND "claim•<load_p10fcr•permit•<string_p10r•world>•<string_p10r•route>•g<int_p10r•g>•a<int_p10r•a>•r<int_p10r•row>=0>"
+    = "claim•<string_p10r•token>@<zdo>" AND <int_p10r•row> > <addlong_0_<load_p10map•last•<globalkey_enigma•world•id=unbound>•<string_p10r•route>•g<int_p10r•g>•a<int_p10r•a>>>))
+    AND ((<float_enigma•pathDesign•plannedS=0> > 0 AND <divlong_<floor_<float_enigma•pathDesign•plannedS=0>>_<p10map•pathEveryM>> > <load_p10map•lastBucket•<globalkey_enigma•world•id=unbound>•<string_p10r•route>•g<int_p10r•g>•a<int_p10r•a>=-1>)
+    OR (<float_enigma•pathDesign•plannedS=0> <= 0 AND <load_p10map•lastBucket•<globalkey_enigma•world•id=unbound>•<string_p10r•route>•g<int_p10r•g>•a<int_p10r•a>=-1> < 0))
+  exec:
+  - function: <save_p10map•last•<globalkey_enigma•world•id=unbound>•<string_p10r•route>•g<int_p10r•g>•a<int_p10r•a>_<int_p10r•row>>
+  - function: <save_p10map•lastBucket•<globalkey_enigma•world•id=unbound>•<string_p10r•route>•g<int_p10r•g>•a<int_p10r•a>_<divlong_<floor_<float_enigma•pathDesign•plannedS=0>>_<p10map•pathEveryM>>>
+    condition: <float_enigma•pathDesign•plannedS=0> > 0
+  clientRpc:
+  - name: RPC_DiscoverLocationResponse
+    target: all
+    1: string,
+    2: int, 3
+    3: vec, <float_p10r•x>,<float_p10r•z>,<float_p10r•walkY>
+    4: bool, false
+  triggerRules: false
+
+- prefab: LocationProxy
+  type: poke, p10map•ravineAccepted * * * *
+  bannedGlobalKeys: nomap
+  condition: ((<par1> = 5 OR (<par1> >= <p10map•deckEvery> AND <modlong_<par1>_<p10map•deckEvery>> = 0)) AND <int_p10hc•home> = 1 AND <int_p10hc•owner> = 1 AND "w•<string_p10hc•world>"
+    = "w•<globalkey_enigma•world•id=unbound>" AND "w•<string_p10hc•world>" != "w•unbound" AND "w•<string_p10hc•world>" != "w•" AND "r•<string_p10hc•route>" != "r•" AND <int_enigma•privateTest•active>
+    = 0 AND "<config_Enigma_enablePaths>" = "true" AND <par1> > <addlong_0_<load_p10map•last•<string_p10hc•world>•<string_p10hc•route>•g<int_p10hc•generation>•a<int_p10hc•attempt>>>
+    AND <addlong_0_<load_enigma•pathDesign•accepted•<string_p10hc•world>•<string_p10hc•route>>> >= <par1> AND <load_p10map•lastBucket•<string_p10hc•world>•<string_p10hc•route>•g<int_p10hc•generation>•a<int_p10hc•attempt>=-1>
+    < 0)
+  exec: <save_p10map•last•<string_p10hc•world>•<string_p10hc•route>•g<int_p10hc•generation>•a<int_p10hc•attempt>_<par1>>
+  clientRpc:
+  - name: RPC_DiscoverLocationResponse
+    target: all
+    1: string,
+    2: int, 3
+    3: vec, <par2>,<par3>,<par4>
+    4: bool, false
+  triggerRules: false
+
+- value: p10map•ravineCadencefalsefalse, false
+- value: p10map•ravineCadencefalsetrue, true
+- value: p10map•ravineCadencetruefalse, true
+- value: p10map•ravineCadencetruetrue, true
+
+# Emit from the signed permanent landmark, even when the payment receiver has already been removed.
+- prefab: sign
+  type: create
+  separate: true
+  bannedGlobalKeys: nomap,blockenigmapathing
+  filter: int, pil188•landmark, 1
+  condition: '"w•<string_pil188•world>" = "w•<globalkey_enigma•world•id=unbound>" AND "w•<string_pil188•world>" != "w•" AND "w•<string_pil188•world>"
+    != "w•unbound" AND "r•<string_enigma•pathDesign•routeId>" != "r•" AND <int_enigma•seq53•main> = 1 AND <int_enigma•privateTest•active>
+    = 0 AND <int_enigma•pathDesign•forkDepth> = 0 AND <int_enigmaTributeDisplaySign> = 0 AND <int_enigma•seq53•generation> > 0 AND <int_enigma•seq53•attempt>
+    > 0 AND <int_enigma•pathDesign•rowIndex> > 0 AND "<config_Enigma_enablePaths>" = "true" AND <load_p10map•tribute•<string_pil188•world>•<string_enigma•pathDesign•routeId>•g<int_enigma•seq53•generation>•a<int_enigma•seq53•attempt>•r<int_enigma•pathDesign•rowIndex>=0>
+    = 0'
+  exec: <save_p10map•tribute•<string_pil188•world>•<string_enigma•pathDesign•routeId>•g<int_enigma•seq53•generation>•a<int_enigma•seq53•attempt>•r<int_enigma•pathDesign•rowIndex>_1>
+  clientRpc:
+  - name: RPC_DiscoverLocationResponse
+    target: all
+    1: string,
+    2: int, 2
+    3: vec, <pos>
+    4: bool, false
+  triggerRules: false
+
+- value: p10map•deckEvery, 175
+
+- prefab: LocationProxy
+  type: poke, p10rcl•laneBrush * * * * *
+  bannedGlobalKeys: nomap,blockenigmapathing
+  condition: '<float_enigma•pathDesign•plannedS=0> >= <p10map•pathEveryM> AND <modlong_<floor_<float_enigma•pathDesign•plannedS=0>>_<p10map•pathEveryM>>
+    < 40 AND <int_pathProxy=0> = 1 AND <int_location=0> = 1134164920 AND (<int_rv123•terrainRow=0> = 1 OR (<int_p10rp•approach=0> = 1
+    AND <int_p10rp•slot=0> = 4)) AND <bool_TerrainModifier.m_level=false> = true AND <float_TerrainModifier.m_levelRadius=0> >= 1.25 AND
+    "w•<par1>" = "w•<globalkey_enigma•world•id=unbound>" AND "w•<par1>" != "w•unbound" AND "w•<par1>" != "w•" AND "r•<par2>" != "r•" AND
+    "r•<par2>" = "r•<string_enigma•pathDesign•routeId>" AND <par3> > 0 AND <par3> = <int_enigma•seq53•generation> AND <par4> > 0 AND <par4>
+    = <int_enigma•seq53•attempt> AND <par5> > 0 AND <par5> = <int_enigma•pathDesign•rowIndex> AND "<config_Enigma_enablePaths>"
+    = "true" AND <addlong_0_<load_enigma•pathDesign•accepted•<par1>•<par2>>> >= <par5> AND <int_enigma•privateTest•active> = 0 AND <divlong_<floor_<float_enigma•pathDesign•plannedS=0>>_<p10map•pathEveryM>>
+    > <load_p10map•lastBucket•<par1>•<par2>•g<par3>•a<par4>=-1> AND <par5> > <load_p10map•last•<par1>•<par2>•g<par3>•a<par4>=0>'
+  triggerRules: false
+  clientRpc:
+  - name: RPC_DiscoverLocationResponse
+    target: all
+    1: string,
+    2: int, 3
+    3: vec, <x>,<z>,<add_<y>_<float_TerrainModifier.m_levelOffset=0>>
+    4: bool, false
+  separate: true
+  exec: <save_p10map•last•<par1>•<par2>•g<par3>•a<par4>_<par5>> <save_p10map•lastBucket•<par1>•<par2>•g<par3>•a<par4>_<divlong_<floor_<float_enigma•pathDesign•plannedS=0>>_<p10map•pathEveryM>>>
+- value: p10map•pathEveryM, 350

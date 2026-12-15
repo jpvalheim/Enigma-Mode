@@ -1,0 +1,734 @@
+- prefab: LocationProxy
+  type: poke, ep6•helperInit
+  filter: int, enigma•public6•forkScratch, 1
+  removeItems: ep6•forkScratchZero
+  injectData: true
+  poke:
+  - self: true
+    parameter: ep6•forkScratchReadback
+    delay: 1.0e-06
+  - self: true
+    parameter: ep6•forkScratchExpire
+    delay: 30
+  triggerRules: false
+- prefab: LocationProxy
+  type: poke, ep6•forkScratchReadback
+  filters:
+  - int, enigma•public6•forkScratch, 1
+  - bytes, items, <byte_enigma•public6•forkSnapshot>
+  condition: '"world•<string_enigma•public6•forkWorld>" = "world•<globalkey_enigma•world•id=unbound>"'
+  poke:
+  - prefab: piece_chest_blackmetal
+    position: <float_enigma•public6•chestX>,<float_enigma•public6•chestZ>,<float_enigma•public6•chestY>
+    maxDistance: 0.04
+    maxHeight: 0.04
+    filters:
+    - ep6•forkChest
+    - long, enigma•fork•attempt, <long_enigma•fork•attempt>
+    - string, enigma•public6•forkSemantic, <string_enigma•public6•forkSemantic>
+    pars: ep6•forkCanonical, <long_enigma•fork•attempt>, <string_enigma•public6•forkSemantic>, <byte_items>
+  remove: true
+  triggerRules: false
+- prefab: piece_chest_blackmetal
+  type: poke, ep6•forkCanonical
+  filters:
+  - ep6•forkChest
+  - int, enigma•fork•phase, 1
+  - bytes, items, <par3>
+  - bytes, enigma•public6•forkSnapshot, <par3>
+  condition: >-
+    ((("attempt•<par1>" = "attempt•<long_enigma•fork•attempt>" AND "token•<par2>" = "token•<string_enigma•public6•forkSemantic>" AND <bool_InUse> =
+    false) AND (<addlong_0_<load_pf113•chest•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•<zdo>>> != 1 OR
+    (<int_enigma•privateTest•active> = 1 AND <load_enigma•privateTest•enabled•<globalkey_enigma•world•id>> = 1 AND "run•<string_enigma•privateTest•run>"
+    = "run•<load_enigma•privateTest•run>" AND "run•<string_enigma•privateTest•run>" = "run•<load_enigma•privateTest•activeRun>" AND
+    "world•<string_enigma•privateTest•world>" = "world•<globalkey_enigma•world•id>" AND "world•<globalkey_enigma•world•id>" != "world•" AND
+    "world•<globalkey_enigma•world•id>" != "world•unbound" AND
+    <addlong_0_<load_pf113•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•ready>> = 1 AND
+    <addlong_0_<load_pf113•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•slot<int_enigma•seq53•order>•status>> = 2 AND "chest•<zdo>" =
+    "chest•<load_pf113•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•slot<int_enigma•seq53•order>•chest>"))) AND
+    (<int_enigma•fork•requestGeneration118> = <int_enigma•seq53•generation> AND "world•<string_enigma•public6•forkWorld>" =
+    "world•<globalkey_enigma•world•id>" AND (<load_enigma•privateTest•enabled•<globalkey_enigma•world•id>> = 1 AND "run•<string_enigma•privateTest•run>"
+    = "run•<load_enigma•privateTest•activeRun>" AND "run•<string_enigma•privateTest•run>" = "run•<load_enigma•privateTest•run>" AND
+    "world•<string_enigma•privateTest•world>" = "world•<globalkey_enigma•world•id>"))) AND <int_enigma•privateTest•active> = 1
+  data: ep6•forkCanonical
+  owner: server
+  poke:
+  - self: true
+    pars: enigma•fork•arm, <par1>
+    delay: 1.0e-06
+  injectData: true
+  triggerRules: false
+- prefab: piece_chest_blackmetal
+  type: poke, ep6•forkDebitReadback
+  filters:
+  - ep6•forkChest
+  - int, enigma•fork•phase, 5
+  - ep6•forkEmpty
+  condition: (("attempt•<par1>" = "attempt•<long_enigma•fork•attempt>" AND <int_enigma•public6•forkCanonical> = 1 AND "owner•<owner>" = "owner•<long_enigma•public6•forkOwner>"
+    AND "world•<string_enigma•public6•forkWorld>" = "world•<globalkey_enigma•world•id=unbound>") AND (<addlong_0_<load_pf113•chest•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•<zdo>>>
+    != 1 OR (<int_enigma•privateTest•active> = 1 AND <load_enigma•privateTest•enabled•<globalkey_enigma•world•id>> = 1 AND "run•<string_enigma•privateTest•run>" = "run•<load_enigma•privateTest•run>"
+    AND "run•<string_enigma•privateTest•run>" = "run•<load_enigma•privateTest•activeRun>" AND "world•<string_enigma•privateTest•world>" = "world•<globalkey_enigma•world•id>" AND
+    "world•<globalkey_enigma•world•id>" != "world•" AND "world•<globalkey_enigma•world•id>" != "world•unbound" AND <addlong_0_<load_pf113•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•ready>>
+    = 1 AND <addlong_0_<load_pf113•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•slot<int_enigma•seq53•order>•status>> = 2 AND "chest•<zdo>" = "chest•<load_pf113•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•slot<int_enigma•seq53•order>•chest>")))
+    AND (<int_enigma•fork•requestGeneration118> = <int_enigma•seq53•generation> AND "world•<string_enigma•public6•forkWorld>" = "world•<globalkey_enigma•world•id>" AND (<int_enigma•privateTest•active>
+    = 0 OR (<load_enigma•privateTest•enabled•<globalkey_enigma•world•id>> = 1 AND "run•<string_enigma•privateTest•run>" = "run•<load_enigma•privateTest•activeRun>" AND "run•<string_enigma•privateTest•run>"
+    = "run•<load_enigma•privateTest•run>" AND "world•<string_enigma•privateTest•world>" = "world•<globalkey_enigma•world•id>")))
+  poke:
+  - self: true
+    pars: ep6•forkFinalize, <par1>
+    delay: 1.0e-06
+  triggerRules: false
+- prefab: piece_chest_blackmetal
+  type: poke, ep6•forkDebitReadback
+  fallback: true
+  filters:
+  - ep6•forkChest
+  - int, enigma•fork•phase, 5
+  condition: ("attempt•<par1>" = "attempt•<long_enigma•fork•attempt>") AND (<int_enigma•fork•requestGeneration118> = <int_enigma•seq53•generation> AND "world•<string_enigma•public6•forkWorld>"
+    = "world•<globalkey_enigma•world•id>" AND (<int_enigma•privateTest•active> = 0 OR (<load_enigma•privateTest•enabled•<globalkey_enigma•world•id>> = 1 AND "run•<string_enigma•privateTest•run>"
+    = "run•<load_enigma•privateTest•activeRun>" AND "run•<string_enigma•privateTest•run>" = "run•<load_enigma•privateTest•run>" AND "world•<string_enigma•privateTest•world>" = "world•<globalkey_enigma•world•id>")))
+  log:
+  - logFile: ewp_log
+    log: ENIGMA_FORK|stage=await-readback|reason=debit-or-owner-readback-mismatch|token=<string_enigma•public6•forkSemantic>|automatic_replay=readback-only
+  triggerRules: false
+- prefab: Player
+  type: poke, ep6•forkAuthorize
+  condition: '"cid•<cid>" = "cid•<par4>" AND "pid•<pid>" = "pid•<par3>"'
+  poke:
+  - prefab: piece_chest_blackmetal
+    maxDistance: 8
+    maxHeight: 8
+    filters:
+    - ep6•forkChest
+    - int, enigma•fork•phase, 4
+    - long, enigma•fork•attempt, <par1>
+    - string, enigma•public6•forkSemantic, <par2>
+    pars: ep6•forkDebitAuthorized, <par1>, <cid>, <pid>
+  triggerRules: false
+- prefab: piece_chest_blackmetal
+  type: poke, ep6•forkFinalize
+  weight: 1
+  condition: >-
+    'attempt•<par1>' = 'attempt•<long_enigma•fork•attempt>' AND <int_enigma•privateTest•active> = 0 AND <int_enigma•pathDesign•schema> = 1 AND
+    <int_enigma•public6•forkCanonical> = 1 AND "owner•<owner>" = "owner•<long_enigma•public6•forkOwner>" AND "world•<string_enigma•public6•forkWorld>" =
+    "world•<globalkey_enigma•world•id=unbound>" AND <addlong_0_<load_pf113•chest•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•<zdo>>> !=
+    1 AND <int_enigma•fork•requestGeneration118> = <int_enigma•seq53•generation> AND "world•<string_enigma•public6•forkWorld>" =
+    "world•<globalkey_enigma•world•id>"
+  filters:
+  - ep6•forkChest
+  - int, enigma•fork•phase, 5
+  - ep6•forkEmpty
+  bannedGlobalKeys: blockenigmapathing
+  objects:
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    position: <add_<x>_<mul_1_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<z>_<mul_-1_<mul_1_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<y>_0>
+    filters:
+    - ep6•forkLeftProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    position: <add_<x>_<mul_-1_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<z>_<mul_-1_<mul_-1_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<y>_0>
+    filters:
+    - ep6•forkRightProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+  spawn:
+  - prefab: Flies
+    pos: 0,-2,0
+    rot: 180,0,0
+    data: seq53Carry•enigma•fork•continuationSeed
+    triggerRules: true
+  - prefab: FireFlies
+    data: pd•gapMarker
+    triggerRules: false
+  commands:
+  - s            <enigmaText.EnigmaPublicForks6.OpenedTheForkInThe>
+  poke:
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    position: <add_<x>_<mul_1_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<z>_<mul_-1_<mul_1_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<y>_0>
+    filters:
+    - ep6•forkLeftProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+    limit: 1
+    bannedFilter: int, pg125•mouthRailDispatched, 1
+    pars: pg125•mouthRail, <long_enigma•fork•attempt>, <string_enigma•public6•forkSemantic>, <zdo>, <globalkey_enigma•world•id=unbound>, <int_enigma•seq53•generation>, <add_<x>_<mul_2_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_-2_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,
+      <add_<z>_<mul_-1_<mul_2_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_-2_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>, <add_<y>_<pg125RailY<int_enigma•pathDesign•visualFamily>>>,
+      <add_<float_enigma•pathDesign•heading>_270>
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    position: <add_<x>_<mul_-1_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<z>_<mul_-1_<mul_-1_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<y>_0>
+    filters:
+    - ep6•forkRightProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+    limit: 1
+    bannedFilter: int, pg125•mouthRailDispatched, 1
+    pars: pg125•mouthRail, <long_enigma•fork•attempt>, <string_enigma•public6•forkSemantic>, <zdo>, <globalkey_enigma•world•id=unbound>, <int_enigma•seq53•generation>, <add_<x>_<mul_-2_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_-2_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,
+      <add_<z>_<mul_-1_<mul_-2_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_-2_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>, <add_<y>_<pg125RailY<int_enigma•pathDesign•visualFamily>>>,
+      <add_<float_enigma•pathDesign•heading>_270>
+  - prefab: ashwood_arch_big
+    filter: int, enigma•fork•ritualGuardrail, 1
+    limit: 2
+    maxDistance: 2.2
+    maxHeight: 1.2
+    parameter: removeForkTriggers
+  - prefab: MountainKit_brazier_blue
+    filter: isEnigmaPathSpine
+    limit: 1
+    maxDistance: 0.3
+    maxHeight: 1.2
+    parameter: removeForkTriggers
+  - prefab: ashwood_arch_big,stave_deco_wall_2x2,ashwood_decowall_tree
+    maxDistance: 3.2
+    maxHeight: 2
+    limit: 4
+    filters:
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•parentRouteId>
+    - int, enigma•pathDesign•role, 2
+    parameter: pd•openOwnedRail
+    delay: 1.0e-06
+  - self: true
+    pars: pv129•emit84
+  remove: true
+  triggerRules: false
+  exec: <save_enigma•privateTest•routes•<string_enigma•privateTest•run>_<addlong_<addlong_0_<load_enigma•privateTest•routes•<string_enigma•privateTest•run>>>_<int_enigma•privateTest•active>>>
+  bannedObjects:
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    position: <add_<x>_<mul_1_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<z>_<mul_-1_<mul_1_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<y>_0>
+    filters:
+    - ep6•forkLeftProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    position: <add_<x>_<mul_-1_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<z>_<mul_-1_<mul_-1_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<y>_0>
+    filters:
+    - ep6•forkRightProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+  bannedObjectsLimit: 3
+- prefab: piece_chest_blackmetal
+  type: poke, ep6•forkFinalize
+  weight: 1
+  condition: >-
+    'attempt•<par1>' = 'attempt•<long_enigma•fork•attempt>' AND <int_enigma•privateTest•active> = 0 AND <int_enigma•pathDesign•schema> = 0 AND
+    <int_enigma•public6•forkCanonical> = 1 AND "owner•<owner>" = "owner•<long_enigma•public6•forkOwner>" AND "world•<string_enigma•public6•forkWorld>" =
+    "world•<globalkey_enigma•world•id=unbound>" AND <addlong_0_<load_pf113•chest•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•<zdo>>> !=
+    1 AND <int_enigma•fork•requestGeneration118> = <int_enigma•seq53•generation> AND "world•<string_enigma•public6•forkWorld>" =
+    "world•<globalkey_enigma•world•id>"
+  filters:
+  - ep6•forkChest
+  - int, enigma•fork•phase, 5
+  - ep6•forkEmpty
+  bannedGlobalKeys: blockenigmapathing
+  objects:
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    offset: 1,-2,0
+    filters:
+    - ep6•forkLeftProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    offset: -1,-2,0
+    filters:
+    - ep6•forkRightProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+  spawn:
+  - prefab: Flies
+    pos: 0,-2,0
+    rot: 180,0,0
+    data: seq53Carry•enigma•fork•continuationSeed
+    triggerRules: true
+  - prefab: FireFlies
+    data: pd•gapMarker
+    triggerRules: false
+  commands:
+  - s            <enigmaText.EnigmaPublicForks6.OpenedTheForkInThe>
+  poke:
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    offset: 1,-2,0
+    filters:
+    - ep6•forkLeftProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+    limit: 1
+    bannedFilter: int, pg125•mouthRailDispatched, 1
+    pars: pg125•mouthRail, <long_enigma•fork•attempt>, <string_enigma•public6•forkSemantic>, <zdo>, <globalkey_enigma•world•id=unbound>, <int_enigma•seq53•generation>, <add_<x>_<mul_2_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_-2_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,
+      <add_<z>_<mul_-1_<mul_2_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_-2_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>, <add_<y>_<pg125RailY<int_enigma•pathDesign•visualFamily>>>,
+      <add_<float_enigma•pathDesign•heading>_270>
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    offset: -1,-2,0
+    filters:
+    - ep6•forkRightProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+    limit: 1
+    bannedFilter: int, pg125•mouthRailDispatched, 1
+    pars: pg125•mouthRail, <long_enigma•fork•attempt>, <string_enigma•public6•forkSemantic>, <zdo>, <globalkey_enigma•world•id=unbound>, <int_enigma•seq53•generation>, <add_<x>_<mul_-2_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_-2_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,
+      <add_<z>_<mul_-1_<mul_-2_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_-2_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>, <add_<y>_<pg125RailY<int_enigma•pathDesign•visualFamily>>>,
+      <add_<float_enigma•pathDesign•heading>_270>
+  - prefab: ashwood_arch_big
+    filter: int, enigma•fork•ritualGuardrail, 1
+    limit: 2
+    maxDistance: 2.2
+    maxHeight: 1.2
+    parameter: removeForkTriggers
+  - prefab: MountainKit_brazier_blue
+    filter: isEnigmaPathSpine
+    limit: 1
+    maxDistance: 0.3
+    maxHeight: 1.2
+    parameter: removeForkTriggers
+  - prefab: ashwood_arch_big,stave_deco_wall_2x2,ashwood_decowall_tree
+    maxDistance: 3.2
+    maxHeight: 2
+    limit: 4
+    filters:
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•parentRouteId>
+    - int, enigma•pathDesign•role, 2
+    parameter: pd•openOwnedRail
+    delay: 1.0e-06
+  - self: true
+    pars: pv129•emit84
+  remove: true
+  triggerRules: false
+  exec: <save_enigma•privateTest•routes•<string_enigma•privateTest•run>_<addlong_<addlong_0_<load_enigma•privateTest•routes•<string_enigma•privateTest•run>>>_<int_enigma•privateTest•active>>>
+  bannedObjects:
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    offset: 1,-2,0
+    filters:
+    - ep6•forkLeftProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    offset: -1,-2,0
+    filters:
+    - ep6•forkRightProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+  bannedObjectsLimit: 3
+- prefab: piece_chest_blackmetal
+  type: poke, ep6•forkFinalize
+  weight: 1
+  condition: >-
+    'attempt•<par1>' = 'attempt•<long_enigma•fork•attempt>' AND <int_enigma•privateTest•active> = 1 AND
+    <load_enigma•privateTest•enabled•<globalkey_enigma•world•id=unbound>=0> = 1 AND "run•<string_enigma•privateTest•run>" =
+    "run•<load_enigma•privateTest•run=disarmed>" AND "run•<string_enigma•privateTest•run>" = "run•<load_enigma•privateTest•activeRun>" AND
+    <int_enigma•pathDesign•rowIndex> <=
+    <sub_24000_<mul_23488_<min_1_<addlong_0_<load_pf113•auto•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•<string_enigma•pathDesign•routeId>>>>>>
+    AND <addlong_0_<load_enigma•privateTest•rows•<string_enigma•privateTest•run>>> < 73536 AND
+    <add_<addlong_0_<load_enigma•privateTest•pieces•<string_enigma•privateTest•run>>>_4> <= 600000 AND <int_enigma•pathDesign•schema> = 1 AND
+    <int_enigma•public6•forkCanonical> = 1 AND "owner•<owner>" = "owner•<long_enigma•public6•forkOwner>" AND "world•<string_enigma•public6•forkWorld>" =
+    "world•<globalkey_enigma•world•id=unbound>" AND <addlong_0_<load_pf113•chest•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•<zdo>>> !=
+    1 AND <int_enigma•fork•requestGeneration118> = <int_enigma•seq53•generation> AND "world•<string_enigma•public6•forkWorld>" =
+    "world•<globalkey_enigma•world•id>" AND <load_enigma•privateTest•enabled•<globalkey_enigma•world•id>> = 1 AND "run•<string_enigma•privateTest•run>"
+    = "run•<load_enigma•privateTest•run>" AND "world•<string_enigma•privateTest•world>" = "world•<globalkey_enigma•world•id>"
+  filters:
+  - ep6•forkChest
+  - int, enigma•fork•phase, 5
+  - ep6•forkEmpty
+  bannedGlobalKeys: blockenigmapathing
+  objects:
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    position: <add_<x>_<mul_1_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<z>_<mul_-1_<mul_1_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<y>_0>
+    filters:
+    - ep6•forkLeftProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    position: <add_<x>_<mul_-1_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<z>_<mul_-1_<mul_-1_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<y>_0>
+    filters:
+    - ep6•forkRightProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+  spawn:
+  - prefab: Flies
+    pos: 0,-2,0
+    rot: 180,0,0
+    data: seq53Carry•enigma•fork•continuationSeed
+    triggerRules: true
+  - prefab: FireFlies
+    data: pd•gapMarker
+    triggerRules: false
+  commands:
+  - s            <enigmaText.EnigmaPublicForks6.OpenedTheForkInThe>
+  poke:
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    position: <add_<x>_<mul_1_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<z>_<mul_-1_<mul_1_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<y>_0>
+    filters:
+    - ep6•forkLeftProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+    limit: 1
+    bannedFilter: int, pg125•mouthRailDispatched, 1
+    pars: pg125•mouthRail, <long_enigma•fork•attempt>, <string_enigma•public6•forkSemantic>, <zdo>, <globalkey_enigma•world•id=unbound>, <int_enigma•seq53•generation>, <add_<x>_<mul_2_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_-2_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,
+      <add_<z>_<mul_-1_<mul_2_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_-2_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>, <add_<y>_<pg125RailY<int_enigma•pathDesign•visualFamily>>>,
+      <add_<float_enigma•pathDesign•heading>_270>
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    position: <add_<x>_<mul_-1_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<z>_<mul_-1_<mul_-1_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<y>_0>
+    filters:
+    - ep6•forkRightProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+    limit: 1
+    bannedFilter: int, pg125•mouthRailDispatched, 1
+    pars: pg125•mouthRail, <long_enigma•fork•attempt>, <string_enigma•public6•forkSemantic>, <zdo>, <globalkey_enigma•world•id=unbound>, <int_enigma•seq53•generation>, <add_<x>_<mul_-2_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_-2_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,
+      <add_<z>_<mul_-1_<mul_-2_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_-2_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>, <add_<y>_<pg125RailY<int_enigma•pathDesign•visualFamily>>>,
+      <add_<float_enigma•pathDesign•heading>_270>
+  - prefab: ashwood_arch_big
+    filter: int, enigma•fork•ritualGuardrail, 1
+    limit: 2
+    maxDistance: 2.2
+    maxHeight: 1.2
+    parameter: removeForkTriggers
+  - prefab: MountainKit_brazier_blue
+    filter: isEnigmaPathSpine
+    limit: 1
+    maxDistance: 0.3
+    maxHeight: 1.2
+    parameter: removeForkTriggers
+  - prefab: ashwood_arch_big,stave_deco_wall_2x2,ashwood_decowall_tree
+    maxDistance: 3.2
+    maxHeight: 2
+    limit: 4
+    filters:
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•parentRouteId>
+    - int, enigma•pathDesign•role, 2
+    parameter: pd•openOwnedRail
+    delay: 1.0e-06
+  - self: true
+    pars: pv129•emit84
+  remove: true
+  triggerRules: false
+  exec: <save_enigma•privateTest•routes•<string_enigma•privateTest•run>_<addlong_<addlong_0_<load_enigma•privateTest•routes•<string_enigma•privateTest•run>>>_<int_enigma•privateTest•active>>>
+    <save_enigma•privateTest•pieces•<string_enigma•privateTest•run>_<addlong_<addlong_0_<load_enigma•privateTest•pieces•<string_enigma•privateTest•run>>>_2>>
+  bannedObjects:
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    position: <add_<x>_<mul_1_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<z>_<mul_-1_<mul_1_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<y>_0>
+    filters:
+    - ep6•forkLeftProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    position: <add_<x>_<mul_-1_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<z>_<mul_-1_<mul_-1_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<y>_0>
+    filters:
+    - ep6•forkRightProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+  bannedObjectsLimit: 3
+- prefab: piece_chest_blackmetal
+  type: poke, ep6•forkFinalize
+  weight: 1
+  condition: >-
+    'attempt•<par1>' = 'attempt•<long_enigma•fork•attempt>' AND <int_enigma•privateTest•active> = 1 AND
+    <load_enigma•privateTest•enabled•<globalkey_enigma•world•id=unbound>=0> = 1 AND "run•<string_enigma•privateTest•run>" =
+    "run•<load_enigma•privateTest•run=disarmed>" AND "run•<string_enigma•privateTest•run>" = "run•<load_enigma•privateTest•activeRun>" AND
+    <int_enigma•pathDesign•rowIndex> <=
+    <sub_24000_<mul_23488_<min_1_<addlong_0_<load_pf113•auto•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•<string_enigma•pathDesign•routeId>>>>>>
+    AND <addlong_0_<load_enigma•privateTest•rows•<string_enigma•privateTest•run>>> < 73536 AND
+    <add_<addlong_0_<load_enigma•privateTest•pieces•<string_enigma•privateTest•run>>>_4> <= 600000 AND <int_enigma•pathDesign•schema> = 1 AND
+    <int_enigma•public6•forkCanonical> = 1 AND "owner•<owner>" = "owner•<long_enigma•public6•forkOwner>" AND "world•<string_enigma•public6•forkWorld>" =
+    "world•<globalkey_enigma•world•id=unbound>" AND (<addlong_0_<load_pf113•chest•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•<zdo>>> != 1
+    OR (<int_enigma•privateTest•active> = 1 AND <load_enigma•privateTest•enabled•<globalkey_enigma•world•id>> = 1 AND "run•<string_enigma•privateTest•run>"
+    = "run•<load_enigma•privateTest•run>" AND "run•<string_enigma•privateTest•run>" = "run•<load_enigma•privateTest•activeRun>" AND
+    "world•<string_enigma•privateTest•world>" = "world•<globalkey_enigma•world•id>" AND "world•<globalkey_enigma•world•id>" != "world•" AND
+    "world•<globalkey_enigma•world•id>" != "world•unbound" AND <addlong_0_<load_pf113•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•ready>> =
+    1 AND <addlong_0_<load_pf113•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•slot<int_enigma•seq53•order>•status>> = 2 AND "chest•<zdo>" =
+    "chest•<load_pf113•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•slot<int_enigma•seq53•order>•chest>")) AND
+    <addlong_0_<load_pf113•chest•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•<zdo>>> = 1 AND <int_enigma•fork•requestGeneration118> =
+    <int_enigma•seq53•generation> AND "world•<string_enigma•public6•forkWorld>" = "world•<globalkey_enigma•world•id>" AND
+    <load_enigma•privateTest•enabled•<globalkey_enigma•world•id>> = 1 AND "run•<string_enigma•privateTest•run>" = "run•<load_enigma•privateTest•run>" AND
+    "world•<string_enigma•privateTest•world>" = "world•<globalkey_enigma•world•id>"
+  filters:
+  - ep6•forkChest
+  - int, enigma•fork•phase, 5
+  - ep6•forkEmpty
+  bannedGlobalKeys: blockenigmapathing
+  objects:
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    position: <add_<x>_<mul_1_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<z>_<mul_-1_<mul_1_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<y>_0>
+    filters:
+    - ep6•forkLeftProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    position: <add_<x>_<mul_-1_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<z>_<mul_-1_<mul_-1_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<y>_0>
+    filters:
+    - ep6•forkRightProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+  spawn:
+  - prefab: Flies
+    pos: 0,-2,0
+    rot: 180,0,0
+    data: seq53Carry•enigma•fork•continuationSeed
+    triggerRules: true
+  - prefab: FireFlies
+    data: pd•gapMarker
+    triggerRules: false
+  commands:
+  - s            <enigmaText.EnigmaPublicForks6.OpenedTheForkInThe>
+  poke:
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    position: <add_<x>_<mul_1_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<z>_<mul_-1_<mul_1_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<y>_0>
+    filters:
+    - ep6•forkLeftProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+    limit: 1
+    bannedFilter: int, pg125•mouthRailDispatched, 1
+    pars: pg125•mouthRail, <long_enigma•fork•attempt>, <string_enigma•public6•forkSemantic>, <zdo>, <globalkey_enigma•world•id=unbound>, <int_enigma•seq53•generation>, <add_<x>_<mul_2_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_-2_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,
+      <add_<z>_<mul_-1_<mul_2_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_-2_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>, <add_<y>_<pg125RailY<int_enigma•pathDesign•visualFamily>>>,
+      <add_<float_enigma•pathDesign•heading>_270>
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    position: <add_<x>_<mul_-1_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<z>_<mul_-1_<mul_-1_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<y>_0>
+    filters:
+    - ep6•forkRightProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+    limit: 1
+    bannedFilter: int, pg125•mouthRailDispatched, 1
+    pars: pg125•mouthRail, <long_enigma•fork•attempt>, <string_enigma•public6•forkSemantic>, <zdo>, <globalkey_enigma•world•id=unbound>, <int_enigma•seq53•generation>, <add_<x>_<mul_-2_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_-2_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,
+      <add_<z>_<mul_-1_<mul_-2_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_-2_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>, <add_<y>_<pg125RailY<int_enigma•pathDesign•visualFamily>>>,
+      <add_<float_enigma•pathDesign•heading>_270>
+  - prefab: ashwood_arch_big
+    filter: int, enigma•fork•ritualGuardrail, 1
+    limit: 2
+    maxDistance: 2.2
+    maxHeight: 1.2
+    parameter: removeForkTriggers
+  - prefab: MountainKit_brazier_blue
+    filter: isEnigmaPathSpine
+    limit: 1
+    maxDistance: 0.3
+    maxHeight: 1.2
+    parameter: removeForkTriggers
+  - prefab: ashwood_arch_big,stave_deco_wall_2x2,ashwood_decowall_tree
+    maxDistance: 3.2
+    maxHeight: 2
+    limit: 4
+    filters:
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•parentRouteId>
+    - int, enigma•pathDesign•role, 2
+    parameter: pd•openOwnedRail
+    delay: 1.0e-06
+  - self: true
+    pars: pv129•emit84
+  remove: true
+  triggerRules: false
+  exec: <save_enigma•privateTest•routes•<string_enigma•privateTest•run>_<addlong_<addlong_0_<load_enigma•privateTest•routes•<string_enigma•privateTest•run>>>_<int_enigma•privateTest•active>>>
+    <save_enigma•privateTest•pieces•<string_enigma•privateTest•run>_<addlong_<addlong_0_<load_enigma•privateTest•pieces•<string_enigma•privateTest•run>>>_2>> <save_pf113•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•slot<int_enigma•seq53•order>•status_3>
+    <save_pf113•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•slot<int_enigma•seq53•order>•route_<string_enigma•pathDesign•routeId>> <save_pf113•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•slot<int_enigma•seq53•order>•generation_<int_enigma•seq53•generation>>
+    <save_pf113•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•slot<int_enigma•seq53•order>•lastProgress_<realtime>> <save_pf113•finalized•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•<string_enigma•pathDesign•routeId>_1>
+    <save_pf113•auto•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•<string_enigma•pathDesign•routeId>_1> <save_pf113•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•slot<int_enigma•seq53•order>•observationVerdict118_<pd118•settledVerdict<addlong_0_<load_pf113•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•slot<int_enigma•seq53•order>•observationClosed118>>>>
+    <save_pf113•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•slot<int_enigma•seq53•order>•settledAt118_<realtime>>
+  bannedObjects:
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    position: <add_<x>_<mul_1_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<z>_<mul_-1_<mul_1_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<y>_0>
+    filters:
+    - ep6•forkLeftProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    position: <add_<x>_<mul_-1_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<z>_<mul_-1_<mul_-1_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_<add_<sub_-2_<enigmaPathRootForward<int_enigma•pathDesign•visualFamily>>>_<enigmaForkFirstPitchOffset4<int_enigma•pathDesign•visualFamily>>>_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,<add_<y>_0>
+    filters:
+    - ep6•forkRightProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+  bannedObjectsLimit: 3
+- prefab: piece_chest_blackmetal
+  type: poke, ep6•forkFinalize
+  weight: 1
+  condition: >-
+    'attempt•<par1>' = 'attempt•<long_enigma•fork•attempt>' AND <int_enigma•privateTest•active> = 1 AND
+    <load_enigma•privateTest•enabled•<globalkey_enigma•world•id=unbound>=0> = 1 AND "run•<string_enigma•privateTest•run>" =
+    "run•<load_enigma•privateTest•run=disarmed>" AND "run•<string_enigma•privateTest•run>" = "run•<load_enigma•privateTest•activeRun>" AND
+    <int_enigma•pathDesign•rowIndex> <=
+    <sub_24000_<mul_23488_<min_1_<addlong_0_<load_pf113•auto•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•<string_enigma•pathDesign•routeId>>>>>>
+    AND <addlong_0_<load_enigma•privateTest•rows•<string_enigma•privateTest•run>>> < 73536 AND
+    <add_<addlong_0_<load_enigma•privateTest•pieces•<string_enigma•privateTest•run>>>_4> <= 600000 AND <int_enigma•pathDesign•schema> = 0 AND
+    <int_enigma•public6•forkCanonical> = 1 AND "owner•<owner>" = "owner•<long_enigma•public6•forkOwner>" AND "world•<string_enigma•public6•forkWorld>" =
+    "world•<globalkey_enigma•world•id=unbound>" AND (<addlong_0_<load_pf113•chest•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•<zdo>>> != 1
+    OR (<int_enigma•privateTest•active> = 1 AND <load_enigma•privateTest•enabled•<globalkey_enigma•world•id>> = 1 AND "run•<string_enigma•privateTest•run>"
+    = "run•<load_enigma•privateTest•run>" AND "run•<string_enigma•privateTest•run>" = "run•<load_enigma•privateTest•activeRun>" AND
+    "world•<string_enigma•privateTest•world>" = "world•<globalkey_enigma•world•id>" AND "world•<globalkey_enigma•world•id>" != "world•" AND
+    "world•<globalkey_enigma•world•id>" != "world•unbound" AND <addlong_0_<load_pf113•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•ready>> =
+    1 AND <addlong_0_<load_pf113•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•slot<int_enigma•seq53•order>•status>> = 2 AND "chest•<zdo>" =
+    "chest•<load_pf113•<globalkey_enigma•world•id>•<string_enigma•privateTest•run>•slot<int_enigma•seq53•order>•chest>")) AND
+    <int_enigma•fork•requestGeneration118> = <int_enigma•seq53•generation> AND "world•<string_enigma•public6•forkWorld>" =
+    "world•<globalkey_enigma•world•id>" AND <load_enigma•privateTest•enabled•<globalkey_enigma•world•id>> = 1 AND "run•<string_enigma•privateTest•run>" =
+    "run•<load_enigma•privateTest•run>" AND "world•<string_enigma•privateTest•world>" = "world•<globalkey_enigma•world•id>"
+  filters:
+  - ep6•forkChest
+  - int, enigma•fork•phase, 5
+  - ep6•forkEmpty
+  bannedGlobalKeys: blockenigmapathing
+  objects:
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    offset: 1,-2,0
+    filters:
+    - ep6•forkLeftProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    offset: -1,-2,0
+    filters:
+    - ep6•forkRightProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+  spawn:
+  - prefab: Flies
+    pos: 0,-2,0
+    rot: 180,0,0
+    data: seq53Carry•enigma•fork•continuationSeed
+    triggerRules: true
+  - prefab: FireFlies
+    data: pd•gapMarker
+    triggerRules: false
+  commands:
+  - s            <enigmaText.EnigmaPublicForks6.OpenedTheForkInThe>
+  poke:
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    offset: 1,-2,0
+    filters:
+    - ep6•forkLeftProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+    limit: 1
+    bannedFilter: int, pg125•mouthRailDispatched, 1
+    pars: pg125•mouthRail, <long_enigma•fork•attempt>, <string_enigma•public6•forkSemantic>, <zdo>, <globalkey_enigma•world•id=unbound>, <int_enigma•seq53•generation>, <add_<x>_<mul_2_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_-2_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,
+      <add_<z>_<mul_-1_<mul_2_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_-2_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>, <add_<y>_<pg125RailY<int_enigma•pathDesign•visualFamily>>>,
+      <add_<float_enigma•pathDesign•heading>_270>
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    offset: -1,-2,0
+    filters:
+    - ep6•forkRightProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+    limit: 1
+    bannedFilter: int, pg125•mouthRailDispatched, 1
+    pars: pg125•mouthRail, <long_enigma•fork•attempt>, <string_enigma•public6•forkSemantic>, <zdo>, <globalkey_enigma•world•id=unbound>, <int_enigma•seq53•generation>, <add_<x>_<mul_-2_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>_<mul_-2_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>,
+      <add_<z>_<mul_-1_<mul_-2_<sin_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>_<mul_-2_<cos_<deg2rad_<add_<float_enigma•pathDesign•heading>_180>>>>>, <add_<y>_<pg125RailY<int_enigma•pathDesign•visualFamily>>>,
+      <add_<float_enigma•pathDesign•heading>_270>
+  - prefab: ashwood_arch_big
+    filter: int, enigma•fork•ritualGuardrail, 1
+    limit: 2
+    maxDistance: 2.2
+    maxHeight: 1.2
+    parameter: removeForkTriggers
+  - prefab: MountainKit_brazier_blue
+    filter: isEnigmaPathSpine
+    limit: 1
+    maxDistance: 0.3
+    maxHeight: 1.2
+    parameter: removeForkTriggers
+  - prefab: ashwood_arch_big,stave_deco_wall_2x2,ashwood_decowall_tree
+    maxDistance: 3.2
+    maxHeight: 2
+    limit: 4
+    filters:
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•parentRouteId>
+    - int, enigma•pathDesign•role, 2
+    parameter: pd•openOwnedRail
+    delay: 1.0e-06
+  - self: true
+    pars: pv129•emit84
+  remove: true
+  triggerRules: false
+  exec: <save_enigma•privateTest•routes•<string_enigma•privateTest•run>_<addlong_<addlong_0_<load_enigma•privateTest•routes•<string_enigma•privateTest•run>>>_<int_enigma•privateTest•active>>>
+    <save_enigma•privateTest•pieces•<string_enigma•privateTest•run>_<addlong_<addlong_0_<load_enigma•privateTest•pieces•<string_enigma•privateTest•run>>>_2>>
+  bannedObjects:
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    offset: 1,-2,0
+    filters:
+    - ep6•forkLeftProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 0.02
+    maxHeight: 0.02
+    offset: -1,-2,0
+    filters:
+    - ep6•forkRightProof
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•pathDesign•role, 1
+  bannedObjectsLimit: 3
+- prefab: piece_chest_blackmetal
+  type: poke, seq53•run•triggerForkCompletion
+  filters:
+  - ep6•forkChest
+  - int, enigma•fork•phase, 5
+  poke:
+  - self: true
+    pars: ep6•forkDebitReadback, <long_enigma•fork•attempt>
+    delay: 1.0e-06
+  - self: true
+    pars: ep6•forkDebitReadback, <long_enigma•fork•attempt>
+    delay: 0.12
+  - self: true
+    pars: ep6•forkDebitReadback, <long_enigma•fork•attempt>
+    delay: 0.45
+  triggerRules: false
+- prefab: LocationProxy
+  type: poke, ep6•forkScratchExpire
+  filter: int, enigma•public6•forkScratch, 1
+  remove: true
+  triggerRules: false

@@ -1,0 +1,198 @@
+# Stair-foot workshop: native level 3, protected bench + chopping block + tanning rack.
+# Welcome-skull offsets are X,Z,Y. Terrain is temple Y-0.5, skull is temple Y-0.2.
+# The kit sits outside Eikthyr's side of the temple, beneath the perimeter eaves.
+# LIV: use Maxime's saved Green workshop layout at every temple.
+# The rack sits beside the bench, clear of its approach; all pieces stay at stair-foot height.
+# Retire only marked old kits, restore their former seat, then fill missing roles.
+# Existing visitor wakes finish partial kits. Completion stops the placement checks.
+# Native station and extension behavior is unchanged; the bench no longer requires a roof.
+# Keep EWP Server side data enabled to preserve ownership and role marks.
+- prefab: Skull1
+  types:
+  - create
+  - poke, enigma•welcomeCenter•visitorStep
+  - poke, enigma•templeLIV•ensure
+  condition: <int_isAnyWelcomeSkull> = 1 AND <int_tfAFK•fixture> != 1 AND <int_enigma•templeLIV•complete> != 1
+  locations: StartTemple:Red,StartTemple:Main,StartTemple
+  locationDistance: 1
+  bannedObjects:
+  - prefab: piece_workbench
+    filter: int, enigma•templeWorkbench348•bench, 1
+    maxDistance: 16
+    maxHeight: 3
+  spawn:
+  - prefab: piece_workbench
+    pos: -8.30371094,5.57519531,-0.3
+    rot: 306,0,0
+    data: enigma•templeWorkbench348•bench
+    owner: server
+    delay: 0
+    triggerRules: false
+  separate: true
+- prefab: Skull1
+  types:
+  - create
+  - poke, enigma•welcomeCenter•visitorStep
+  - poke, enigma•templeLIV•ensure
+  condition: <int_isAnyWelcomeSkull> = 1 AND <int_tfAFK•fixture> != 1 AND <int_enigma•templeLIV•complete> != 1
+  locations: StartTemple:Red,StartTemple:Main,StartTemple
+  locationDistance: 1
+  bannedObjects:
+  - prefab: piece_workbench_ext1
+    filter: int, enigma•templeWorkbench348•block, 1
+    maxDistance: 16
+    maxHeight: 3
+  spawn:
+  - prefab: piece_workbench_ext1
+    pos: -9.8046875,4.37280273,-0.3
+    rot: 72,0,0
+    data: enigma•templeWorkbench348•block
+    owner: server
+    delay: 0
+    triggerRules: false
+  separate: true
+- prefab: Skull1
+  types:
+  - create
+  - poke, enigma•welcomeCenter•visitorStep
+  - poke, enigma•templeLIV•ensure
+  condition: <int_isAnyWelcomeSkull> = 1 AND <int_tfAFK•fixture> != 1 AND <int_enigma•templeLIV•complete> != 1
+  locations: StartTemple:Red,StartTemple:Main,StartTemple
+  locationDistance: 1
+  bannedObjects:
+  - prefab: piece_workbench_ext2
+    filter: int, enigma•templeWorkbench348•rack, 1
+    maxDistance: 16
+    maxHeight: 3
+  spawn:
+  - prefab: piece_workbench_ext2
+    pos: -6.8984375,7.10253906,-0.3
+    rot: 270,0,0
+    data: enigma•templeWorkbench348•rack
+    owner: server
+    delay: 0
+    triggerRules: false
+  separate: true
+- prefab: Skull1
+  types:
+  - create
+  - poke, enigma•welcomeCenter•visitorStep
+  - poke, enigma•templeLIV•ensure
+  condition: <int_isAnyWelcomeSkull> = 1 AND <int_tfAFK•fixture> != 1 AND <int_enigma•templeLIV•complete> != 1
+  locations: StartTemple:Red,StartTemple:Main,StartTemple
+  locationDistance: 1
+  objects:
+  - prefab: piece_workbench
+    maxDistance: 16
+    maxHeight: 3
+    filters:
+    - int, enigma•templeWorkbench348•bench, 1
+    - int, enigma•templeLIV•member, 1
+    filterLimit: 2
+  - prefab: piece_workbench_ext1
+    maxDistance: 16
+    maxHeight: 3
+    filters:
+    - int, enigma•templeWorkbench348•block, 1
+    - int, enigma•templeLIV•member, 1
+    filterLimit: 2
+  - prefab: piece_workbench_ext2
+    maxDistance: 16
+    maxHeight: 3
+    filters:
+    - int, enigma•templeWorkbench348•rack, 1
+    - int, enigma•templeLIV•member, 1
+    filterLimit: 2
+  - prefab: piece_blackmarble_bench
+    offset: 6.659,-4.446,0.258
+    maxDistance: 0.2
+    maxHeight: 0.2
+  data: enigma•templeLIV•complete
+  injectData: true
+  triggerRules: false
+  separate: true
+- prefab: piece_workbench,piece_workbench_ext1,piece_workbench_ext2
+  types:
+  - clientState, damage
+  - clientState, repair
+  - clientState, remove
+  condition: <int_enigma•templeWorkbench348•member> = 1
+  cancel: true
+
+# One finite saved-kit migration; missing pieces resume on the existing visitor event.
+- prefab: Skull1
+  types:
+  - create
+  - poke, enigma•welcomeCenter•visitorStep
+  condition: <int_isAnyWelcomeSkull> = 1 AND <int_tfAFK•fixture> != 1 AND <int_enigma•templeLIV•complete> != 1
+  locations: StartTemple:Red,StartTemple:Main,StartTemple
+  locationDistance: 1
+  separate: true
+  poke:
+  - prefab: piece_workbench,piece_workbench_ext1,piece_workbench_ext2
+    filter: int, enigma•templeWorkbench348•member, 1
+    bannedFilter: int, enigma•templeLIV•member, 1
+    maxDistance: 16
+    maxHeight: 3
+    limit: 3
+    pars: enigma•templeLIV•retireOldKit
+  - self: true
+    pars: enigma•templeVI•restoreSeat
+  - self: true
+    pars: enigma•templeLIV•ensure
+    delay: 0.2
+  - self: true
+    pars: enigma•templeLIV•ensure
+    delay: 0.4
+- prefab: piece_workbench,piece_workbench_ext1,piece_workbench_ext2
+  type: poke, enigma•templeLIV•retireOldKit
+  filter: int, enigma•templeWorkbench348•member, 1
+  bannedFilter: int, enigma•templeLIV•member, 1
+  locations: StartTemple:Red,StartTemple:Main,StartTemple
+  locationDistance: 18
+  remove: true
+  drops: false
+  triggerRules: false
+# Restore only the generated seat removed by the previous station layout.
+- prefab: Skull1
+  type: poke, enigma•templeVI•restoreSeat
+  filter: int, isAnyWelcomeSkull, 1
+  locations: StartTemple:Red,StartTemple:Main,StartTemple
+  locationDistance: 1
+  bannedObjects:
+  - prefab: piece_blackmarble_bench
+    offset: 6.659,-4.446,0.258
+    maxDistance: 0.2
+    maxHeight: 0.2
+  spawn:
+  - prefab: piece_blackmarble_bench
+    pos: 6.659,-4.446,0.258
+    rot: -56.205646357249,0,0
+    data: serverProtectedBuildPiece
+    owner: server
+    triggerRules: false
+
+# Clear only the old authored workshop bush. New layouts omit it.
+- prefab: Skull1
+  types:
+  - create
+  - poke, enigma•welcomeCenter•visitorStep
+  - poke, enigma•templeLIV•ensure
+  condition: <int_isAnyWelcomeSkull> = 1 AND <int_tfAFK•fixture> != 1 AND <int_enigma•templeVI•bushCleared> != 1
+  locations: StartTemple:Red,StartTemple:Main,StartTemple
+  locationDistance: 1
+  data: int, enigma•templeVI•bushCleared, 1
+  injectData: true
+  poke:
+  - prefab: Bush01_heath
+    offset: -8.382,5.875,-0.811
+    maxDistance: 0.02
+    maxHeight: 0.1
+    limit: 1
+    pars: enigma•templeVI•clearBush
+  separate: true
+- prefab: Bush01_heath
+  type: poke, enigma•templeVI•clearBush
+  remove: true
+  drops: false
+  triggerRules: false

@@ -1,0 +1,552 @@
+- prefab: LocationProxy
+  globalKeys: allowspicers
+  type: create
+  filter: hash, location, WoodVillage1,WoodVillage1:BlackForest,WoodVillage1:Swamp,WoodVillage1:HutSwamp
+  spawn:
+  - prefab: FireFlies
+    data: enigma•draugrVillage•respawnPending
+    pos: <randi_-3_3>,<randi_-3_3>,0
+    triggerRules: true
+    delay: 12
+- prefab: Draugr,Draugr_Ranged,Draugr_Elite,Ghost,Skeleton
+  globalKeys: allowspicers
+  type: destroy
+  locations: WoodVillage1,WoodVillage1:StartTemple,WoodVillage1:BlackForest,WoodVillage1:Swamp,WoodVillage1:HutSwamp
+  locationDistance: 70
+  maxY: 4000
+  bannedFilters:
+  - int, ewp_enigma•draugrVillage•reinforcement, 1
+  - int, enigma•pressure•hostile, 1
+  - int, arena•entity, 1
+  triggerRules: true
+  bannedObjectsLimit: 15
+  bannedObjects:
+  - prefab: MonsterAI
+    maxDistance: 10
+  chance: 0.2
+  spawn:
+  - prefab: FireFlies
+    data: enigma•draugrVillage•respawnPending
+    pos: <randi_-3_3>,<randi_-3_3>,0
+    triggerRules: true
+    delay: <summonDelayRoller>
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+- prefab: Entrails,BoneFragments,Chain
+  globalKeys: allowspicers
+  type: create
+  bannedFilter: playerPickedUp
+  weight: 0.5
+  locations: WoodVillage1,WoodVillage1:StartTemple,WoodVillage1:BlackForest,WoodVillage1:Swamp,WoodVillage1:HutSwamp
+  locationDistance: 30
+  poke:
+  - self: true
+    parameter: convertToCoinRoller
+    delay: 0.3
+- prefab: Entrails,BoneFragments,Chain
+  globalKeys: allowspicers
+  type: poke, convertToCoinRoller
+  bannedFilter: playerPickedUp
+  weight: 0.6
+  remove: true
+  objects:
+  - prefab: Player
+    maxDistance: 10
+    maxHeight: 10
+  spawn:
+  - prefab: Coins
+    data: int, stack, 5
+- prefab: Entrails,BoneFragments,Chain
+  globalKeys: allowspicers
+  type: poke, convertToCoinRoller
+  bannedFilter: playerPickedUp
+  weight: 0.3
+  remove: true
+  objects:
+  - prefab: Player
+    maxDistance: 10
+    maxHeight: 10
+  spawn:
+  - prefab: Coins
+    data: int, stack, 10
+- prefab: Entrails,BoneFragments,Chain
+  globalKeys: allowspicers
+  type: poke, convertToCoinRoller
+  bannedFilter: playerPickedUp
+  weight: 0.1
+  remove: true
+  objects:
+  - prefab: Player
+    maxDistance: 10
+    maxHeight: 10
+  spawn:
+  - prefab: Coins
+    data: int, stack, 20
+- prefab: FireFlies
+  globalKeys: allowspicers
+  type: create
+  filters:
+  - int, draugrVillageSpawner, 1
+  - int, ewp_enigma•draugrVillage•requestState, 1
+  poke:
+  - self: true
+    parameter: resolveDraugrVillageRespawn
+  condition: <int_tfAFK•fixture> != 1
+- prefab: Player
+  globalKeys: allowspicers
+  type: state, step
+  locations: WoodVillage1,WoodVillage1:StartTemple,WoodVillage1:BlackForest,WoodVillage1:Swamp,WoodVillage1:HutSwamp
+  locationDistance: 70
+  maxY: 4000
+  poke:
+  - prefab: FireFlies
+    filters:
+    - int, draugrVillageSpawner, 1
+    - int, ewp_enigma•draugrVillage•requestState, 1
+    limit: 1
+    minDistance: 6.0000005
+    maxDistance: 70
+    parameter: resolveDraugrVillageRespawn
+- prefab: FireFlies
+  globalKeys: allowspicers
+  type: poke, resolveDraugrVillageRespawn
+  filters:
+  - int, draugrVillageSpawner, 1
+  - int, ewp_enigma•draugrVillage•requestState, 1
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 6
+    weight: 14
+  - prefab: MonsterAI
+    maxDistance: 10
+  poke:
+  - self: true
+    parameter: releaseDraugrVillageRespawn
+    delay: 0.1
+  bannedObjectsLimit: 14
+  data: enigma•draugrVillage•respawnClaimed
+  injectData: true
+- prefab: FireFlies
+  globalKeys: allowspicers
+  type: poke, claimDraugrVillageRespawn
+  filters:
+  - int, draugrVillageSpawner, 1
+  - int, ewp_enigma•draugrVillage•requestState, 1
+  bannedObjectsLimit: 14
+  bannedObjects:
+  - prefab: MonsterAI
+    maxDistance: 10
+  data: enigma•draugrVillage•respawnClaimed
+  injectData: true
+  poke:
+  - self: true
+    parameter: releaseDraugrVillageRespawn
+    delay: 0.1
+- prefab: FireFlies
+  globalKeys: allowspicers
+  type: poke, releaseDraugrVillageRespawn
+  bannedBiomes: Dark Forest
+  filters:
+  - int, draugrVillageSpawner, 1
+  - int, ewp_enigma•draugrVillage•requestState, 2
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 6
+  remove: true
+  spawn:
+  - prefab: <undeadRollerInside>
+    pos: 0,1,0
+    data: enigma•draugrVillage•reinforcementBalanced
+    triggerRules: false
+  - prefab: <undeadRollerInside>
+    pos: 1,0,0
+    data: enigma•draugrVillage•reinforcementBalanced
+    triggerRules: false
+  - prefab: fx_chainlightning_hit
+    triggerRules: false
+- prefab: Draugr,Draugr_Ranged,Draugr_Elite
+  globalKeys: allowspicers
+  type: destroy
+  objects:
+  - prefab: Player
+    maxDistance: 20
+  locationDistance: 25
+  locations: WoodVillage1,WoodVillage1:StartTemple,WoodVillage1:BlackForest,WoodVillage1:Swamp,WoodVillage1:HutSwamp
+  bannedFilters:
+  - int, ewp_enigma•draugrVillage•reinforcement, 1
+  - int, enigma•pressure•hostile, 1
+  - int, arena•entity, 1
+  weight: 1e+30
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Draugr,Draugr_Ranged,Draugr_Elite
+    maxDistance: 20
+  spawn:
+  - prefab: fx_himminafl_hit
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 30
+    parameter: rollDraugrVillageClearReaction, <x>, <z>, <y>, <globalkey_enigma•world•id=unbound>
+    delay: 3
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+- prefab: Player
+  bannedBiomes: Dark Forest
+  globalKeys: allowspicers
+  type: poke, rollDraugrVillageClearReaction
+  weight: 0.2
+  commands:
+  - s            <enigmaText.DraugrVillageSpicer.AngeredTheSpirits>
+  poke:
+  - self: true
+    parameter: castskeletonsRaid, <par1>, <par2>, <par3>, <par4>
+    delay: 7
+  - self: true
+    parameter: castskeletonsRaidCampCue5341, <par1>, <par2>, <par3>, <par4>
+    delay: 5
+- prefab: Player
+  globalKeys: allowspicers
+  type: poke, castskeletonsRaid
+  commands:
+  - event skeletons <x> <z>
+  condition: '''<par4>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<par4>'' != '''' AND ''<par4>'' != ''unbound'' AND ''<par1>'' != '''' AND ''<par2>'' != '''' AND ''<par3>'' != '''' AND <distance_<x>,<z>,<y>_<par1>,<par2>,<par3>> <= 90 AND <int_dead> = 0'
+- prefab: Player
+  bannedBiomes: Dark Forest
+  globalKeys: allowspicers
+  type: poke, rollDraugrVillageClearReaction
+  weight: 0.1
+  commands:
+  - s            <enigmaText.DraugrVillageSpicer.AngeredTheSpirits>
+  poke:
+  - self: true
+    parameter: castDraugrRaidHard, <par1>, <par2>, <par3>, <par4>
+    delay: 7
+  - self: true
+    parameter: castDraugrRaidHardCampCue5341, <par1>, <par2>, <par3>, <par4>
+    delay: 5
+- prefab: Player
+  bannedBiomes: Dark Forest
+  globalKeys: allowspicers
+  type: poke, castDraugrRaidHard
+  commands:
+  - event army_bonemass <x> <z>
+  condition: '''<par4>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<par4>'' != '''' AND ''<par4>'' != ''unbound'' AND ''<par1>'' != '''' AND ''<par2>'' != '''' AND ''<par3>'' != '''' AND <distance_<x>,<z>,<y>_<par1>,<par2>,<par3>> <= 90 AND <int_dead> = 0'
+- prefab: Player
+  bannedBiomes: Dark Forest
+  globalKeys: allowspicers
+  type: poke, rollDraugrVillageClearReaction
+  weight: 0.1
+  commands:
+  - s            <enigmaText.DraugrVillageSpicer.SeesAnOddRedGlowOutsideThe>
+  poke:
+  - self: true
+    parameter: castSurtlingRaid, <par1>, <par2>, <par3>, <par4>
+    delay: 7
+- prefab: Player
+  bannedBiomes: Dark Forest
+  globalKeys: allowspicers
+  type: poke, castSurtlingRaid
+  commands:
+  - event surtlings <x> <z>
+  condition: '''<par4>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<par4>'' != '''' AND ''<par4>'' != ''unbound'' AND ''<par1>'' != '''' AND ''<par2>'' != '''' AND ''<par3>'' != '''' AND <distance_<x>,<z>,<y>_<par1>,<par2>,<par3>> <= 90 AND <int_dead> = 0'
+- prefab: Player
+  bannedBiomes: Dark Forest
+  globalKeys: allowspicers
+  type: poke, rollDraugrVillageClearReaction
+  triggerRules: true
+  weight: 0.15
+  spawnDelay: 7
+  spawn:
+  - prefab: Draugr_Elite
+    pos: -20,0,0
+    data: enigma•draugrVillage•vengefulReinforcement
+    triggerRules: false
+    delay: 0.3
+  - prefab: fx_himminafl_hit
+    pos: -20,0,0
+  - prefab: FireFlies
+    pos: -17,0,0
+    data: enigma•draugrVillage•respawnPending
+    triggerRules: true
+    delay: <summonDelayRoller>
+  - prefab: FireFlies
+    pos: -23,0,0
+    data: enigma•draugrVillage•respawnPending
+    triggerRules: true
+    delay: <summonDelayRoller>
+  commands:
+  - s            <enigmaText.DraugrVillageSpicer.HearsAVengefulDraugrEliteNearby>
+- prefab: Player
+  bannedBiomes: Dark Forest
+  globalKeys: allowspicers
+  type: poke, rollDraugrVillageClearReaction
+  triggerRules: true
+  weight: 0.1
+  spawnDelay: 7
+  spawn:
+  - prefab: Draugr_Ranged
+    pos: 0,20,0
+    data: enigma•draugrVillage•vengefulReinforcement
+    triggerRules: false
+    delay: 0.3
+  - prefab: fx_himminafl_hit
+    pos: 0,20,0
+  - prefab: FireFlies
+    data: enigma•draugrVillage•respawnPending
+    triggerRules: true
+    delay: <summonDelayRoller>
+    pos: 0,22,0
+  - prefab: Draugr_Ranged
+    pos: 0,-20,0
+    data: enigma•draugrVillage•vengefulReinforcement
+    triggerRules: false
+    delay: 0.3
+  - prefab: fx_himminafl_hit
+    pos: 0,-20,0
+  - prefab: FireFlies
+    data: enigma•draugrVillage•respawnPending
+    triggerRules: true
+    delay: <summonDelayRoller>
+    pos: 0,-22,0
+  - prefab: Draugr_Ranged
+    pos: 20,0,0
+    data: enigma•draugrVillage•vengefulReinforcement
+    triggerRules: false
+    delay: 0.3
+  - prefab: fx_himminafl_hit
+    pos: 20,0,0
+  - prefab: FireFlies
+    data: enigma•draugrVillage•respawnPending
+    triggerRules: true
+    delay: <summonDelayRoller>
+    pos: 22,0,0
+  - prefab: Draugr_Ranged
+    pos: -20,0,0
+    data: enigma•draugrVillage•vengefulReinforcement
+    triggerRules: false
+    delay: 0.3
+  - prefab: fx_himminafl_hit
+    pos: -20,0,0
+  - prefab: FireFlies
+    data: enigma•draugrVillage•respawnPending
+    triggerRules: true
+    delay: <summonDelayRoller>
+    pos: -22,0,0
+  commands:
+  - s            <enigmaText.DraugrVillageSpicer.SeesSomeVengefulDraugrArchersSurroundingThe>
+- prefab: Draugr,Draugr_Ranged,Draugr_Elite
+  globalKeys: allowspicers
+  type: destroy
+  objects:
+  - prefab: Player
+    maxDistance: 20
+  locationDistance: 50
+  locations: WoodVillage1,WoodVillage1:StartTemple,WoodVillage1:BlackForest,WoodVillage1:Swamp,WoodVillage1:HutSwamp
+  bannedFilters:
+  - int, ewp_enigma•draugrVillage•reinforcement, 1
+  - int, enigma•pressure•hostile, 1
+  - int, arena•entity, 1
+  weight: 0.045
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 30
+    parameter: rollDraugrVillageDeathReaction
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+- prefab: Player
+  bannedBiomes: Dark Forest
+  globalKeys: allowspicers
+  type: poke, rollDraugrVillageDeathReaction
+  weight: 1
+  commands:
+  - event bats <x> <z>
+  - s            <enigmaText.DraugrVillageSpicer.TheWoodVillageNearIsSurroundedBy>
+- prefab: Player
+  bannedBiomes: Dark Forest
+  globalKeys: allowspicers
+  type: poke, rollDraugrVillageDeathReaction
+  weight: 1
+  commands:
+  - event hildirboss1 <x> <z>
+  - s            <enigmaText.DraugrVillageSpicer.BrennaBringsHerArmiesToDefendThe>
+- prefab: Player
+  bannedBiomes: Dark Forest
+  globalKeys: allowspicers
+  type: poke, rollDraugrVillageDeathReaction
+  weight: 1
+  commands:
+  - event ghosts <x> <z>
+  - s            <enigmaText.DraugrVillageSpicer.StartsSeeingGhostsSurroundTheDraugrVillage>
+- prefab: Player
+  bannedBiomes: Dark Forest
+  globalKeys: allowspicers
+  type: poke, rollDraugrVillageDeathReaction
+  weight: 1
+  commands:
+  - event foresttrolls <x> <z>
+  - s            <enigmaText.DraugrVillageSpicer.TheDraugrCampNearIsUnderAttack>
+- prefab: Player
+  bannedBiomes: Dark Forest
+  globalKeys: allowspicers
+  type: poke, rollDraugrVillageDeathReaction
+  weight: 1
+  commands:
+  - event ghosts <x> <z>
+  - s            <enigmaText.DraugrVillageSpicer.TheDraugrCampNearIsUnderAttack.2>
+- prefab: Player
+  bannedBiomes: Dark Forest
+  globalKeys: allowspicers
+  type: poke, rollDraugrVillageDeathReaction
+  weight: 3
+  commands:
+  - event blobs <x> <z>
+  - s            <enigmaText.DraugrVillageSpicer.SomeBlobsAreComingToDefendThe>
+- prefab: Player
+  bannedBiomes: Dark Forest
+  globalKeys: allowspicers
+  type: poke, rollDraugrVillageDeathReaction
+  weight: 1
+  commands:
+  - event foresttrolls <x> <z>
+  - s            <enigmaText.DraugrVillageSpicer.TheSoundsOfTheDraugrVillageIs>
+
+# Dark Forest uses the same camp mechanics with a skeleton-only roster.
+- prefab: FireFlies
+  globalKeys: allowspicers
+  type: poke, releaseDraugrVillageRespawn
+  filters:
+  - int, draugrVillageSpawner, 1
+  - int, ewp_enigma•draugrVillage•requestState, 2
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 6
+  remove: true
+  spawn:
+  - prefab: <enigmaDarkForestBones3939>
+    pos: 0,1,0
+    data: enigma•draugrVillage•reinforcementBalanced
+    triggerRules: false
+  - prefab: <enigmaDarkForestBones3939>
+    pos: 1,0,0
+    data: enigma•draugrVillage•reinforcementBalanced
+    triggerRules: false
+  - prefab: fx_chainlightning_hit
+    triggerRules: false
+  biomes: Dark Forest
+- prefab: FireFlies
+  globalKeys: allowspicers
+  type: poke, releaseDraugrVillageRespawn
+  fallback: true
+  filters:
+  - int, draugrVillageSpawner, 1
+  - int, ewp_enigma•draugrVillage•requestState, 2
+  objects:
+  - prefab: Player
+    maxDistance: 6
+  data: int, ewp_enigma•draugrVillage•requestState, 1
+  injectData: true
+  triggerRules: false
+- prefab: Skeleton,Skeleton_DeepNorth,Skeleton_Mountains,Skeleton_Poison,Skeleton_Swamps,Skeleton_Swamps_noarcher
+  globalKeys: allowspicers
+  type: destroy
+  objects:
+  - prefab: Player
+    maxDistance: 20
+  locationDistance: 25
+  locations: WoodVillage1,WoodVillage1:BlackForest
+  bannedFilters:
+  - int, ewp_enigma•draugrVillage•reinforcement, 1
+  - int, enigma•pressure•hostile, 1
+  - int, arena•entity, 1
+  weight: 1e+30
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Skeleton,Skeleton_DeepNorth,Skeleton_Mountains,Skeleton_Poison,Skeleton_Swamps,Skeleton_Swamps_noarcher
+    maxDistance: 20
+  spawn:
+  - prefab: fx_himminafl_hit
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 30
+    parameter: enigma•darkForest•villageCleared3939, <x>, <z>, <y>, <globalkey_enigma•world•id=unbound>
+    delay: 3
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  biomes: Dark Forest
+- prefab: Player
+  globalKeys: allowspicers
+  type: poke, enigma•darkForest•villageCleared3939
+  weight: 0.65
+  commands:
+  - s            <enigmaText.DraugrVillageSpicer.AngeredTheSpirits>
+  poke:
+  - self: true
+    parameter: castskeletonsRaid, <par1>, <par2>, <par3>, <par4>
+    delay: 7
+  - self: true
+    parameter: castskeletonsRaidCampCue5341, <par1>, <par2>, <par3>, <par4>
+    delay: 5
+- valueGroup: enigmaDarkForestBones3939
+  values:
+  - Skeleton
+  - Skeleton
+  - Skeleton
+  - Skeleton
+  - Skeleton
+  - Skeleton
+  - Skeleton_Mountains
+  - Skeleton_Mountains
+  - Skeleton_Mountains
+  - Skeleton_Swamps
+  - Skeleton_Swamps
+  - Skeleton_Poison
+  - Skeleton_DeepNorth
+
+# Legacy village reactions respect the biome at actual dispatch, including delayed raid casts.
+- prefab: Player
+  globalKeys: allowspicers
+  type: poke, rollDraugrVillageClearReaction
+  weight: 0.65
+  commands:
+  - s            <enigmaText.DraugrVillageSpicer.AngeredTheSpirits>
+  poke:
+  - self: true
+    parameter: castskeletonsRaid, <par1>, <par2>, <par3>, <par4>
+    delay: 7
+  - self: true
+    parameter: castskeletonsRaidCampCue5341, <par1>, <par2>, <par3>, <par4>
+    delay: 5
+  biomes: Dark Forest
+- prefab: Player
+  type: poke, rollDraugrVillageDeathReaction
+  globalKeys: allowspicers
+  biomes: Dark Forest
+  commands:
+  - event skeletons <x> <z>
+- prefab: Player
+  type: poke, castDraugrRaidHard
+  globalKeys: allowspicers
+  biomes: Dark Forest
+  commands:
+  - event skeletons <x> <z>
+  condition: '''<par4>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<par4>'' != '''' AND ''<par4>'' != ''unbound'' AND ''<par1>'' != '''' AND ''<par2>'' != '''' AND ''<par3>'' != '''' AND <distance_<x>,<z>,<y>_<par1>,<par2>,<par3>> <= 90 AND <int_dead> = 0'
+- prefab: Player
+  type: poke, castSurtlingRaid
+  globalKeys: allowspicers
+  biomes: Dark Forest
+  commands:
+  - event skeletons <x> <z>
+  condition: '''<par4>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<par4>'' != '''' AND ''<par4>'' != ''unbound'' AND ''<par1>'' != '''' AND ''<par2>'' != '''' AND ''<par3>'' != '''' AND <distance_<x>,<z>,<y>_<par1>,<par2>,<par3>> <= 90 AND <int_dead> = 0'
+
+- prefab: Player
+  type: poke, castDraugrRaidHardCampCue5341
+  globalKeys: allowspicers
+  condition: '''<par4>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<par4>'' != '''' AND ''<par4>'' != ''unbound'' AND ''<par1>'' != '''' AND ''<par2>'' != '''' AND ''<par3>'' != '''' AND <distance_<x>,<z>,<y>_<par1>,<par2>,<par3>> <= 90 AND <int_dead> = 0'
+  commands:
+  - s            <enigmaText.Delayed285.DraugrVillageSpicer.SeesAPowerfulDraugrRaidComingTowardsTheCamp.102b805f84>
+
+- prefab: Player
+  type: poke, castskeletonsRaidCampCue5341
+  globalKeys: allowspicers
+  condition: '''<par4>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<par4>'' != '''' AND ''<par4>'' != ''unbound'' AND ''<par1>'' != '''' AND ''<par2>'' != '''' AND ''<par3>'' != '''' AND <distance_<x>,<z>,<y>_<par1>,<par2>,<par3>> <= 90 AND <int_dead> = 0'
+  commands:
+  - s            <enigmaText.Delayed285.DraugrVillageSpicer.SeesASkeletonRaidComingTowardsTheCamp.fa08595cf6>

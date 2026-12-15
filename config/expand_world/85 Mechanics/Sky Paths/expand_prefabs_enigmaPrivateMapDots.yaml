@@ -1,0 +1,62 @@
+# Retired private map leases are cleaned up without changing the map.
+- prefab: Flies
+  type: poke, pt•mapRestore
+  filters:
+  - int, enigma•privateTest•mapLease, 1
+  - int, enigma•privateTest•mapPhase, 1
+  condition: '''str•<string_enigma•privateTest•world>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND ''str•<string_enigma•privateTest•mapToken>'' = ''str•<load_enigma•privateTest•mapLease•<globalkey_enigma•world•id=unbound>>'''
+  exec: <clear_enigma•privateTest•mapLease•<enigmaWorldId>> <save_enigma•privateTest•mapResult_off>
+  remove: true
+  triggerRules: false
+- type: realtime, second
+  condition: ('str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound') AND 'str•<load_enigma•privateTest•mapLease•<globalkey_enigma•world•id=unbound>>' != 'str•' AND <realtime> >= <addlong_0_<load_enigma•privateTest•mapUntil•<globalkey_enigma•world•id=unbound>>>
+  exec: <clear_enigma•privateTest•mapLease•<enigmaWorldId>> <save_enigma•privateTest•mapResult_off>
+- type: realtime, second
+  condition: (<modlong_<realtime>_5> = 0) AND ('<globalkey_enigma•world•id=unbound>' != 'unbound') AND ('<globalkey_enigma•world•id=unbound>' != '') AND (('str•<load_enigma•privateTest•mapLease•<globalkey_enigma•world•id=unbound>>' != 'str•') OR ((<addlong_0_<load_enigma•privateTest•mapUntil•<globalkey_enigma•world•id=unbound>>> > 0) AND (<realtime> <= <addlong_<addlong_0_<load_enigma•privateTest•mapUntil•<globalkey_enigma•world•id=unbound>>>_10>)))
+  exec: <save_scan157•mapBoot•<globalkey_enigma•world•id=unbound>_<globalkey_enigma•world•id=unbound>>
+  poke:
+  - prefab: Flies
+    filters:
+    - int, enigma•privateTest•mapLease, 1
+    - string, enigma•privateTest•world, <enigmaWorldId>
+    maxDistance: 45000
+    maxHeight: 10000
+    parameter: pt•mapExpiryCheck
+- prefab: Flies
+  type: poke, pt•mapExpiryCheck
+  filter: int, enigma•privateTest•mapLease, 1
+  condition: '''str•<string_enigma•privateTest•world>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND (<realtime> >= <long_enigma•privateTest•mapUntil> OR ''str•<string_enigma•privateTest•mapToken>'' != ''str•<load_enigma•privateTest•mapLease•<globalkey_enigma•world•id=unbound>>'')'
+  poke:
+  - self: true
+    parameter: pt•mapRestore
+- prefab: Flies
+  type: poke, pt•mapRestore
+  filter: int, enigma•privateTest•mapLease, 1
+  condition: '''str•<string_enigma•privateTest•world>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND ''str•<string_enigma•privateTest•mapToken>'' != ''str•<load_enigma•privateTest•mapLease•<globalkey_enigma•world•id=unbound>>'''
+  remove: true
+  triggerRules: false
+- prefab: Player
+  type: state, join
+  poke:
+  - self: true
+    parameter: pt150•mapRecoverJoin
+    delay: 3
+- prefab: Player
+  type: poke, pt150•mapRecoverJoin
+  condition: NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND (('str•<load_enigma•privateTest•mapLease•<globalkey_enigma•world•id=unbound>>' != 'str•')
+    OR ((<addlong_0_<load_enigma•privateTest•mapUntil•<globalkey_enigma•world•id=unbound>>> > 0) AND (<realtime> <= <addlong_<addlong_0_<load_enigma•privateTest•mapUntil•<globalkey_enigma•world•id=unbound>>>_10>)))
+  poke:
+  - prefab: Flies
+    maxDistance: 45000
+    maxHeight: 10000
+    filters:
+    - int, enigma•privateTest•mapLease, 1
+    - string, enigma•privateTest•world, <enigmaWorldId>
+    parameter: pt150•mapRecoverHelper
+- prefab: Flies
+  type: poke, pt150•mapRecoverHelper
+  condition: <int_enigma•privateTest•mapLease> = 1 AND 'world•<string_enigma•privateTest•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+  poke:
+  - self: true
+    parameter: pt•mapExpiryCheck
+    delay: <max_1_<sublong_<long_enigma•privateTest•mapUntil>_<realtime>>>

@@ -1,0 +1,388 @@
+# Three independent gate-relative guard chances at each MorkBorg entrance.
+- prefab: Morkhalla_jotun_gate
+  types:
+  - create
+  - poke, enigma•morkGuards•initialize
+  maxY: 1000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 50
+  bannedFilter: int, enigma•morkGuards•claimed, 1
+  data: enigma•morkGuards•claim
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•morkGuards•roll
+    delay: 0.1
+
+- prefab: Morkhalla_jotun_gate
+  type: poke, enigma•morkGuards•roll
+  maxY: 1000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 50
+  filter: int, enigma•morkGuards•claimed, 1
+  bannedFilter: int, enigma•morkGuards•issued, 1
+  data: enigma•morkGuards•issued
+  injectData: true
+  poke:
+  - prefab: JotunWarrior,JotunWarriorDualWield
+    offset: 0,4,0.5
+    maxDistance: 1
+    maxHeight: 2
+    filters:
+    - int, enigma•morkGuards•unit, 1
+    - string, enigma•morkGuards•entrance, <zdo>
+    limit: 2
+    pars: e6•jotunReg•register
+  - prefab: JotunWarrior,JotunWarriorDualWield
+    offset: 4,6,0.5
+    maxDistance: 1
+    maxHeight: 2
+    filters:
+    - int, enigma•morkGuards•unit, 1
+    - string, enigma•morkGuards•entrance, <zdo>
+    limit: 2
+    pars: e6•jotunReg•register
+  - self: true
+    pars: enigma•mork49•releaseRear
+    delay: 0.1
+  spawn:
+  - prefab: <enigma•morkGuards•warriors>
+    pos: 0,4,0.5
+    chance: 0.3
+    data: enigma•morkGuards•slot2
+    triggerRules: false
+  - prefab: <enigma•morkGuards•warriors>
+    pos: 4,6,0.5
+    chance: 0.3
+    data: enigma•morkGuards•slot3
+    triggerRules: false
+
+- prefab: JotunWarrior,JotunWarriorDualWield,JotunWitch
+  types:
+  - state, step
+  - poke, enigma•morkGuards•checkLeash
+  filter: int, enigma•morkGuards•unit, 1
+  condition: <distance_<pos>_<vec_enigma•morkGuards•home>> > 40
+  data: enigma•morkGuards•returnHome
+  injectData: false
+  triggerRules: false
+  spawn:
+  - prefab: vfx_spawn
+    data: enigma•morkXXXII•departureFx
+    triggerRules: false
+  - prefab: vfx_spawn
+    triggerRules: false
+
+# Reuse the existing per-player minute recovery pass; no extra world-wide clock.
+# This catches idle or airborne outliers that have stopped producing footsteps.
+  poke:
+  - prefab: Skull1
+    position: 7360,7420,5100
+    maxDistance: 2
+    maxHeight: 2
+    limit: 1
+    filter: int, enigma•maintenance•controller, 1
+    pars: e6•jotunReg•replacement, <zdo>, <vecx_<vec_enigma•morkGuards•home>>, <vecz_<vec_enigma•morkGuards•home>>, <vecy_<vec_enigma•morkGuards•home>>, <globalkey_enigma•world•id=unbound>
+    delay: 0.05
+- prefab: Player
+  type: poke, enigma•session3•adoptNearby
+  maxY: 3999.99
+  poke:
+  - prefab: JotunWarrior,JotunWarriorDualWield,JotunWitch
+    filter: int, enigma•morkGuards•unit, 1
+    maxDistance: 96
+    maxHeight: 150
+    limit: 6
+    pars: enigma•morkGuards•checkLeash
+
+- valueGroup: enigma•morkGuards•warriors
+  values:
+  - JotunWarrior
+  - JotunWarriorDualWield
+
+- name: enigma•morkGuards•claim
+  persistent: true
+  ints:
+  - enigma•morkGuards•claimed, 1
+
+- name: enigma•morkGuards•issued
+  persistent: true
+  ints:
+  - enigma•morkGuards•issued, 1
+  - enigma•mork49•rearDeferred, 1
+  - enigma•mork49•rearRoll, <randi_0_10>
+
+- name: enigma•morkGuards•slot1
+  persistent: true
+  ints:
+  - enigma•morkGuards•unit, 1
+  - enigma•morkGuards•slot, 1
+  - e27•mork•stars, 1
+  - level, 1
+  - huntplayer, 0
+  - patrol, 1
+  - EventCreature, 0
+  - DespawnInDay, 0
+  strings:
+  - enigma•morkGuards•entrance, <zdo>
+  vecs:
+  - spawnpoint, <pos_0,-2,0.5>
+  - patrolPoint, <pos_0,-2,0.5>
+  - enigma•morkGuards•home, <pos_0,-2,0.5>
+  bools:
+  - MonsterAI.m_enableHuntPlayer, false
+  - MonsterAI.m_attackPlayerObjects, false
+  floats:
+  - MonsterAI.m_randomMoveRange, 6
+  - MonsterAI.m_maxChaseDistance, 24
+
+- name: enigma•morkGuards•slot2
+  persistent: true
+  ints:
+  - enigma•morkGuards•unit, 1
+  - enigma•morkGuards•slot, 2
+  - e27•mork•stars, 1
+  - level, 1
+  - huntplayer, 0
+  - patrol, 1
+  - EventCreature, 0
+  - DespawnInDay, 0
+  strings:
+  - enigma•morkGuards•entrance, <zdo>
+  vecs:
+  - spawnpoint, <pos_0,4,0.5>
+  - patrolPoint, <pos_0,4,0.5>
+  - enigma•morkGuards•home, <pos_0,4,0.5>
+  bools:
+  - MonsterAI.m_enableHuntPlayer, false
+  - MonsterAI.m_attackPlayerObjects, false
+  floats:
+  - MonsterAI.m_randomMoveRange, 6
+  - MonsterAI.m_maxChaseDistance, 24
+
+- name: enigma•morkGuards•slot3
+  persistent: true
+  ints:
+  - enigma•morkGuards•unit, 1
+  - enigma•morkGuards•slot, 3
+  - e27•mork•stars, 1
+  - level, 1
+  - huntplayer, 0
+  - patrol, 1
+  - EventCreature, 0
+  - DespawnInDay, 0
+  strings:
+  - enigma•morkGuards•entrance, <zdo>
+  vecs:
+  - spawnpoint, <pos_4,6,0.5>
+  - patrolPoint, <pos_4,6,0.5>
+  - enigma•morkGuards•home, <pos_4,6,0.5>
+  bools:
+  - MonsterAI.m_enableHuntPlayer, false
+  - MonsterAI.m_attackPlayerObjects, false
+  floats:
+  - MonsterAI.m_randomMoveRange, 6
+  - MonsterAI.m_maxChaseDistance, 24
+
+- name: enigma•morkGuards•returnHome
+  position: <vec_enigma•morkGuards•home>
+  ints:
+  - alert, 0
+  - huntplayer, 0
+  strings:
+  - ewp_e6•jotunReg•replaces, <zdo>
+- name: e27•morkGuards•hexenSlot2
+  persistent: true
+  ints:
+  - enigma•morkGuards•unit, 1
+  - enigma•morkGuards•slot, 2
+  - e27•mork•stars, 1
+  - level, <e27•mork•hexenLevels>
+  - huntplayer, 0
+  - patrol, 1
+  - EventCreature, 0
+  - DespawnInDay, 0
+  strings:
+  - enigma•morkGuards•entrance, <zdo>
+  vecs:
+  - spawnpoint, <pos_0,4,0.5>
+  - patrolPoint, <pos_0,4,0.5>
+  - enigma•morkGuards•home, <pos_0,4,0.5>
+  bools:
+  - MonsterAI.m_enableHuntPlayer, false
+  - MonsterAI.m_attackPlayerObjects, false
+  floats:
+  - MonsterAI.m_randomMoveRange, 6
+  - MonsterAI.m_maxChaseDistance, 24
+
+
+- name: e27•morkGuards•hexenSlot3
+  persistent: true
+  ints:
+  - enigma•morkGuards•unit, 1
+  - enigma•morkGuards•slot, 3
+  - e27•mork•stars, 1
+  - level, <e27•mork•hexenLevels>
+  - huntplayer, 0
+  - patrol, 1
+  - EventCreature, 0
+  - DespawnInDay, 0
+  strings:
+  - enigma•morkGuards•entrance, <zdo>
+  vecs:
+  - spawnpoint, <pos_0,-10,0.5>
+  - patrolPoint, <pos_0,-10,0.5>
+  - enigma•morkGuards•home, <pos_0,-10,0.5>
+  bools:
+  - MonsterAI.m_enableHuntPlayer, false
+  - MonsterAI.m_attackPlayerObjects, false
+  floats:
+  - MonsterAI.m_randomMoveRange, 6
+  - MonsterAI.m_maxChaseDistance, 24
+
+
+# Override inherited returnHome position for the departure flash only.
+- name: enigma•morkXXXII•departureFx
+  position: <pos>
+
+# Keep the gate's rear surprise inactive in SP too: materialize the selected slot on opening.
+# Roll once with the other slots; old issued entrances are not retrofilled.
+- prefab: Morkhalla_jotun_gate
+  types:
+  - create
+  - change, state true false
+  filter: int, enigma•mork49•rearDeferred, 1
+  poke:
+  - self: true
+    pars: enigma•mork49•releaseRear
+    delay: 0.1
+- prefab: Morkhalla_jotun_gate
+  filter: int, enigma•mork49•rearDeferred, 1
+  bannedFilters:
+  - int, enigma•mork49•rearIssued, 1
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  type: poke, enigma•mork49•releaseRear
+  condition: <int_state> != 0 AND <int_enigma•mork49•revealPhase> = 0 AND <int_enigma•mork49•rearRoll=10> >= 0 AND <int_enigma•mork49•rearRoll=10> < 3
+  poke:
+  - self: true
+    pars: enigma•mork49•startReveal
+- prefab: Morkhalla_jotun_gate
+  type: poke, enigma•mork49•commitRear
+  data: int, enigma•mork49•rearIssued, 1
+  injectData: true
+  triggerRules: false
+- prefab: Morkhalla_jotun_gate
+  type: poke, enigma•mork49•spawnRear
+  filter: int, enigma•mork49•rearDeferred, 1
+  condition: <int_enigma•mork49•rearIssued> = 1 AND <int_state> != 0 AND <int_enigma•mork49•rearRoll=10> >= 0 AND <int_enigma•mork49•rearRoll=10> < 3
+  spawn:
+  - prefab: fx_JotunWitch_LightningBolt_Explosion
+    pos: 0,-2,0.5
+    triggerRules: false
+  - prefab: <enigma•morkGuards•warriors>
+    pos: 0,-2,0.5
+    data: enigma•morkGuards•slot1
+    triggerRules: false
+
+# Persistent gate phases: lightning visual, cover, then the once-selected rear guard.
+  poke:
+  - prefab: JotunWarrior,JotunWarriorDualWield
+    offset: 0,-2,0.5
+    maxDistance: 1
+    maxHeight: 2
+    filters:
+    - int, enigma•morkGuards•unit, 1
+    - string, enigma•morkGuards•entrance, <zdo>
+    limit: 2
+    pars: e6•jotunReg•register
+- prefab: Morkhalla_jotun_gate
+  filter: int, enigma•mork49•rearDeferred, 1
+  bannedFilters:
+  - int, enigma•mork49•rearIssued, 1
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  type: poke, enigma•mork49•releaseRear
+  condition: <int_state> != 0 AND <int_enigma•mork49•revealPhase> = 0 AND (<int_enigma•mork49•rearRoll=10> < 0 OR <int_enigma•mork49•rearRoll=10> >= 3)
+  poke:
+  - self: true
+    pars: enigma•mork49•commitRear
+- prefab: Morkhalla_jotun_gate
+  type: poke, enigma•mork49•startReveal
+  poke:
+  - self: true
+    pars: enigma•mork49•commitPhase1
+  - self: true
+    pars: enigma•mork49•emitPhase1
+- prefab: Morkhalla_jotun_gate
+  type: poke, enigma•mork49•commitPhase1
+  data: enigma•mork49•phase1
+  injectData: true
+  triggerRules: false
+- prefab: Morkhalla_jotun_gate
+  type: poke, enigma•mork49•emitPhase1
+  spawn:
+  - prefab: fx_himminafl_hit
+    pos: 0,-2,0.5
+    triggerRules: false
+    data: visualfx
+  poke:
+  - self: true
+    pars: enigma•mork49•coverRear
+    delay: 0.25
+- name: enigma•mork49•phase1
+  ints:
+  - enigma•mork49•revealPhase, 1
+  longs:
+  - enigma•mork49•revealDue, <addlong_<ticks>_2000000>
+- prefab: Morkhalla_jotun_gate
+  filter: int, enigma•mork49•rearDeferred, 1
+  bannedFilters:
+  - int, enigma•mork49•rearIssued, 1
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  types:
+  - poke, enigma•mork49•releaseRear
+  - poke, enigma•mork49•coverRear
+  condition: <int_state> != 0 AND <int_enigma•mork49•revealPhase> = 1 AND <ticks> >= <long_enigma•mork49•revealDue>
+  poke:
+  - self: true
+    pars: enigma•mork49•docoverRear
+- prefab: Morkhalla_jotun_gate
+  type: poke, enigma•mork49•docoverRear
+  poke:
+  - self: true
+    pars: enigma•mork49•commitPhase2
+  - self: true
+    pars: enigma•mork49•emitPhase2
+- prefab: Morkhalla_jotun_gate
+  type: poke, enigma•mork49•commitPhase2
+  data: enigma•mork49•phase2
+  injectData: true
+  triggerRules: false
+- prefab: Morkhalla_jotun_gate
+  type: poke, enigma•mork49•emitPhase2
+  poke:
+  - self: true
+    pars: enigma•mork49•finishRear
+    delay: 0.25
+- name: enigma•mork49•phase2
+  ints:
+  - enigma•mork49•revealPhase, 2
+  longs:
+  - enigma•mork49•revealDue, <addlong_<ticks>_2000000>
+- prefab: Morkhalla_jotun_gate
+  filter: int, enigma•mork49•rearDeferred, 1
+  bannedFilters:
+  - int, enigma•mork49•rearIssued, 1
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  types:
+  - poke, enigma•mork49•releaseRear
+  - poke, enigma•mork49•finishRear
+  condition: <int_state> != 0 AND <int_enigma•mork49•revealPhase> = 2 AND <ticks> >= <long_enigma•mork49•revealDue>
+  poke:
+  - self: true
+    pars: enigma•mork49•commitRear
+  - self: true
+    pars: enigma•mork49•spawnRear

@@ -1,0 +1,212 @@
+
+# Allows the player to move Dvergr spawns by building coin piles
+
+# When player makes stack
+- prefab: treasure_stack
+  type: create
+  condition: <long_creator> != 0
+  objects:
+  - prefab: enigmaDvergrWanderPrefabs
+    minDistance: 5
+    maxDistance: 200
+    maxHeight: 30
+    filter: long, enigma•dvergrWander•until, 0;<realtime>
+    bannedFilters:
+    - int, isHoneyHunter, 1
+    - int, isWelcomeTrader, 1
+    - isKonar
+    - int, slayerMasterKonar, 1
+    - int, dead, 1
+  objectsLimit: 1
+  bannedObjects:
+  - DvergerMageFire, 10, checkDvergrSmith
+  data: enigma•dvergrWander•stack
+  injectData: true
+  poke:
+  - self: true
+    delay: 0.05
+    parameter: enigma•dvergrWander•offer
+- prefab: treasure_stack
+  type: poke, enigma•dvergrWander•offer
+  condition: <long_creator> != 0 AND '<string_enigma•dvergrWander•token>' != ''
+  bannedObjects:
+  - DvergerMageFire, 10, checkDvergrSmith
+  poke:
+  - prefab: enigmaDvergrWanderPrefabs
+    minDistance: 5
+    maxDistance: 200
+    maxHeight: 30
+    filter: long, enigma•dvergrWander•until, 0;<realtime>
+    bannedFilters:
+    - int, isHoneyHunter, 1
+    - int, isWelcomeTrader, 1
+    - isKonar
+    - int, slayerMasterKonar, 1
+    - int, dead, 1
+    limit: 1
+    random: false
+    pars: enigma•dvergrWander•accept, <string_enigma•dvergrWander•token>, <long_creator>, <pos>, <zdo>
+- prefab: enigmaDvergrWanderPrefabs
+  type: poke, enigma•dvergrWander•accept
+  fallback: true
+  bannedFilters:
+  - int, isHoneyHunter, 1
+  - int, isWelcomeTrader, 1
+  - isKonar
+  - int, slayerMasterKonar, 1
+  - int, dead, 1
+  condition: >-
+    <long_enigma•dvergrWander•until> <= <realtime> AND <float_health=1> > 0 AND <int_dead> = 0 AND '<par1>' != '' AND '<par2>' != '0' AND '<par2>' != ''
+  data: enigma•dvergrWander•capture
+  injectData: true
+  poke:
+  - self: true
+    delay: 0.1
+    pars: enigma•dvergrWander•readback, <par1>, <par2>, <par3>, <par4>
+  - self: true
+    delay: 1200
+    pars: enigma•dvergrWander•due, <par1>
+- prefab: enigmaDvergrWanderPrefabs
+  type: poke, enigma•dvergrWander•accept
+  bannedFilters:
+  - int, isHoneyHunter, 1
+  - int, isWelcomeTrader, 1
+  - isKonar
+  - int, slayerMasterKonar, 1
+  - int, dead, 1
+  condition: <long_enigma•dvergrWander•until> <= <realtime> AND <float_health=1> > 0 AND <int_dead> = 0 AND '<par1>' != '' AND '<par2>' != '0' AND '<par2>' != '' AND ('<string_enigma•dvergrWander•token>' != '' AND <int_patrol>
+    = 1 AND <distance_<vec_patrolPoint>_<vec_ewp_enigma•dvergrWander•applied>> <= 0.25)
+  data: enigma•dvergrWander•renewExpired
+  injectData: true
+  poke:
+  - self: true
+    delay: 0.1
+    pars: enigma•dvergrWander•readback, <par1>, <par2>, <par3>, <par4>
+  - self: true
+    delay: 1200
+    pars: enigma•dvergrWander•due, <par1>
+- prefab: enigmaDvergrWanderPrefabs
+  type: poke, enigma•dvergrWander•readback
+  condition: '''<par1>'' = ''<string_enigma•dvergrWander•token>'' AND <long_enigma•dvergrWander•until> > <realtime> AND <int_patrol> = 1 AND <distance_<vec_patrolPoint>_<vec_ewp_enigma•dvergrWander•applied>> <= 0.25 AND <float_health=1>
+    > 0 AND <int_dead> = 0'
+  poke:
+  - prefab: Player
+    maxDistance: 32
+    position: <par3>
+    filter: long, playerID, <par2>
+    limit: 1
+    pars: enigma•dvergrWander•notice, <par2>
+  - target: <par4>
+    pars: enigma•dvergrWander•bindStack, <par1>, <zdo>
+- prefab: treasure_stack
+  type: poke, enigma•dvergrWander•bindStack
+  condition: '''token•<string_enigma•dvergrWander•token>'' = ''token•<par1>'' AND ''<par1>'' != '''' AND ''<par2>'' != '''' AND ''<par2>'' != ''0:0'''
+  data: string, ewp_enigma•dvergrWander•boundNpc, <par2>
+  injectData: true
+  triggerRules: false
+- prefab: Player
+  type: poke, enigma•dvergrWander•notice
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''<pchar>'' = ''<cid>'')) AND ''cid•<par1>'' = ''cid•<cid>'''
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.DvergrWander.Accepted>
+# Delayed pokes use world/network time; this lease expires on UTC time.
+# An early callback keeps one exact-token continuation instead of losing expiry.
+- prefab: enigmaDvergrWanderPrefabs
+  type: poke, enigma•dvergrWander•due
+  condition: "'<par1>' != '' AND '<par1>' = '<string_enigma•dvergrWander•token>' AND <long_enigma•dvergrWander•until> > <realtime>"
+  poke:
+  - self: true
+    pars: enigma•dvergrWander•due, <par1>
+    delay: <max_1_<sublong_<long_enigma•dvergrWander•until>_<realtime>>>
+- prefab: enigmaDvergrWanderPrefabs
+  type: poke, enigma•dvergrWander•due
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_enigma•dvergrWander•token>'' AND <long_enigma•dvergrWander•until> <= <realtime>'
+  poke:
+  - self: true
+    pars: enigma•dvergrWander•release, <par1>
+- prefab: enigmaDvergrWanderPrefabs
+  type: state, step
+  condition: '''<string_enigma•dvergrWander•token>'' != '''' AND <long_enigma•dvergrWander•until> <= <realtime>'
+  poke:
+  - self: true
+    pars: enigma•dvergrWander•release, <string_enigma•dvergrWander•token>
+- prefab: treasure_stack
+  type: destroy
+  condition: '''<string_enigma•dvergrWander•token>'' != '''' AND <realtime> < <long_enigma•dvergrWander•breakLookupUntil>'
+  poke:
+  - target: <string_ewp_enigma•dvergrWander•boundNpc=0:0>
+    pars: enigma•dvergrWander•release, <string_enigma•dvergrWander•token>
+  - prefab: enigmaDvergrWanderPrefabs
+    maxDistance: 30000
+    limit: 1
+    filter: string, enigma•dvergrWander•token, <string_enigma•dvergrWander•token>
+    pars: enigma•dvergrWander•release, <string_enigma•dvergrWander•token>
+    chance: <sub_1_<mul_2_<enigma•number.<eq_receipt•<load_enigma•dvergrWander•released•<globalkey_enigma•world•id=unbound>=none>_receipt•<string_enigma•dvergrWander•token>>>>>
+- prefab: enigmaDvergrWanderPrefabs
+  type: poke, enigma•dvergrWander•release
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_enigma•dvergrWander•token>'' AND (<int_patrol> = 1 AND <distance_<vec_patrolPoint>_<vec_ewp_enigma•dvergrWander•applied>> <= 0.25)'
+  data: enigma•dvergrWander•restore
+  injectData: true
+  exec: <save_enigma•dvergrWander•released•<globalkey_enigma•world•id=unbound>_<par1>>
+- prefab: enigmaDvergrWanderPrefabs
+  type: poke, enigma•dvergrWander•release
+  fallback: true
+  condition: >-
+    '<par1>' != '' AND '<par1>' = '<string_enigma•dvergrWander•token>'
+  data: enigma•dvergrWander•clear
+  injectData: true
+  exec: <save_enigma•dvergrWander•released•<globalkey_enigma•world•id=unbound>_<par1>>
+- name: enigma•dvergrWander•stack
+  strings:
+  - enigma•dvergrWander•token, <zdo>•<ticks>
+  longs:
+  - enigma•dvergrWander•breakLookupUntil, <addlong_<realtime>_1210>
+- name: enigma•dvergrWander•capture
+  strings:
+  - enigma•dvergrWander•token, <par1>
+  longs:
+  - enigma•dvergrWander•until, <addlong_<realtime>_1200>
+  ints:
+  - patrol, 1
+  - ewp_enigma•dvergrWander•originalPatrol, <int_patrol>
+  vecs:
+  - patrolPoint, <par3>
+  - ewp_enigma•dvergrWander•applied, <par3>
+  - ewp_enigma•dvergrWander•originalPoint, <vec_patrolPoint>
+- name: enigma•dvergrWander•renewExpired
+  strings:
+  - enigma•dvergrWander•token, <par1>
+  longs:
+  - enigma•dvergrWander•until, <addlong_<realtime>_1200>
+  ints:
+  - patrol, 1
+  vecs:
+  - patrolPoint, <par3>
+  - ewp_enigma•dvergrWander•applied, <par3>
+- name: enigma•dvergrWander•clear
+  strings:
+  - enigma•dvergrWander•token,
+  longs:
+  - enigma•dvergrWander•until, 0
+  ints:
+  - ewp_enigma•dvergrWander•originalPatrol, 0
+  vecs:
+  - ewp_enigma•dvergrWander•originalPoint, 0,0,0
+  - ewp_enigma•dvergrWander•applied, 0,0,0
+- name: enigma•dvergrWander•restore
+  strings:
+  - enigma•dvergrWander•token,
+  longs:
+  - enigma•dvergrWander•until, 0
+  ints:
+  - patrol, <int_ewp_enigma•dvergrWander•originalPatrol>
+  - ewp_enigma•dvergrWander•originalPatrol, 0
+  vecs:
+  - patrolPoint, <vec_ewp_enigma•dvergrWander•originalPoint>
+  - ewp_enigma•dvergrWander•originalPoint, 0,0,0
+  - ewp_enigma•dvergrWander•applied, 0,0,0

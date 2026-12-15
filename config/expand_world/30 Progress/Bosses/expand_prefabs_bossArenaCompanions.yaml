@@ -1,0 +1,977 @@
+- prefab: Skull1
+  type: poke, bossRaidSpawnBoss
+  condition: <int_br318ArrivalStage> = 2
+  filterLimit: 3
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 1
+  - int, bossRaidAllySnapshot183, 0
+  data: bossRaidAllyOpen183
+  injectData: true
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, bossRaidParticipantState, 1
+    - int, br318Arrived, 1
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 8
+    maxHeight: 20
+    parameter: bossRaidAllyEnroll183 <zdo> <string_bossRaidAttemptZdo>
+  - self: true
+    parameter: bossRaidAllyFreeze183
+    delay: 1
+- prefab: Skull1
+  type: poke, bossRaidAllyEnroll183
+  filterLimit: 1
+  filters:
+  - int, bossRaidParticipant, 1
+  condition: '''<string_bossRaidAttemptZdo>'' = ''<par2>'' AND ''<string_bossRaidParticipantCid>'' != '''' AND ''<string_bossRaidParticipantCid>''
+    != ''0'''
+  data: bossRaidAllyMember183
+  injectData: true
+  poke:
+  - self: true
+    parameter: bossRaidAllyOffer183 <par1> <par2>
+    delay: 0.01
+  - self: true
+    parameter: bossRaidAllyOffer183 <par1> <par2>
+    delay: 0.3
+  - self: true
+    parameter: bossRaidAllyOffer183 <par1> <par2>
+    delay: 0.6
+- prefab: Skull1
+  type: poke, bossRaidAllyOffer183
+  filterLimit: 2
+  filters:
+  - int, bossRaidParticipant, 1
+  - int, bossRaidAllyMember183, 1
+  condition: '''<string_bossRaidAttemptZdo>'' = ''<par2>'''
+  poke:
+  - target: <par1>
+    parameter: bossRaidAllyUnion183 <par2> <string_bossRaidParticipantCid> <zdo>
+- prefab: Skull1
+  type: poke, bossRaidAllyUnion183
+  filterLimit: 3
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 1
+  - int, bossRaidAllySnapshot183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'' AND ''<par2>'' != '''' AND ''<par2>'' != ''0'''
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, bossRaidAllyMember183, 1
+    - string, bossRaidAttemptZdo, <par1>
+    - string, bossRaidParticipantCid, <par2>
+    - string, bossRaidAllyMemberZdo183, <par3>
+    maxDistance: 8
+    maxHeight: 20
+  data: bossRaidAllyUnion183
+  injectData: true
+  poke:
+  - target: <par3>
+    parameter: bossRaidAllySeen183 <par1>
+    delay: 0.01
+- prefab: Skull1
+  type: poke, bossRaidAllySeen183
+  filterLimit: 2
+  filters:
+  - int, bossRaidParticipant, 1
+  - int, bossRaidAllyMember183, 1
+  condition: "('<string_bossRaidAttemptZdo>' = '<par1>') AND <int_bossRaidAllySeen183=0> != 1"
+  data: int, bossRaidAllySeen183, 1
+  injectData: true
+- prefab: Skull1
+  type: poke, bossRaidAllyFreeze183
+  filterLimit: 3
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 1
+  - int, bossRaidAllySnapshot183, 1
+  data: int, bossRaidAllySnapshot183, 2
+  injectData: true
+  poke:
+  - self: true
+    parameter: bossRaidSpawnBossAfterAllies183
+    delay: 0.01
+- prefab: Skull1
+  type: poke, bossRaidAlliesStart183
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 0
+  data: int, bossRaidAllyRunning183, 1
+  injectData: true
+  poke:
+  - self: true
+    parameter: bossRaidAllyWave183 <string_bossRaidAttemptZdo>
+    delay: 0.01
+- prefab: Skull1
+  type: poke, bossRaidAllyWave183
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'''
+  poke:
+  - self: <ge_<int_bossRaidAllyTier1>_1>
+    parameter: bossRaidAllySlot183_5 <par1>
+    delay: 0.05
+  - self: <ge_<int_bossRaidAllyTier2>_1>
+    parameter: bossRaidAllySlot183_6 <par1>
+    delay: 0.06
+  - self: <ge_<int_bossRaidAllyTier3>_1>
+    parameter: bossRaidAllySlot183_7 <par1>
+    delay: 0.07
+  - self: <ge_<int_bossRaidAllyTier4>_1>
+    parameter: bossRaidAllySlot183_8 <par1>
+    delay: 0.08
+  - self: <ge_<int_bossRaidAllyTier5>_1>
+    parameter: bossRaidAllySlot183_10 <par1>
+    delay: 0.1
+  - self: <ge_<int_bossRaidAllyTier6>_1>
+    parameter: bossRaidAllySlot183_12 <par1>
+    delay: 0.12
+  - self: <ge_<int_bossRaidAllyTier7>_1>
+    parameter: bossRaidAllySlot183_13 <par1>
+    delay: 0.13
+  - self: <ge_<int_bossRaidAllyTier8>_1>
+    parameter: bossRaidAllySlot183_14 <par1>
+    delay: 0.14
+  - self: true
+    parameter: bossRaidAllyWave183 <par1>
+    delay: 60
+- prefab: Skull1
+  type: poke, bossRaidAllySlot183_5
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'' AND <int_bossRaidAllyTier1> >= 1'
+  exec: <save_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•5•proof_0>
+  poke:
+  - target: <load_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•5•actor=none>
+    pars: br3075AllyConfirm, <par1>, 5, <zdo>
+  - self: <eq_<load_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•5•proof=0>_0>
+    pars: br3075AllyFallback5, <par1>
+- prefab: Skull1
+  type: poke, br3075AllyFallback5
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'' AND <int_bossRaidAllyTier1> >= 1'
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 5
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+  spawn:
+  - prefab: fx_Lightning
+    data: br365Lightning
+    removeDelay: 2
+    triggerRules: false
+    pos: -8,-24,1
+  poke:
+  - self: true
+    pars: br365AllyBirth17, <string_bossRaidAttemptZdo>
+    delay: 0.65
+- prefab: Skull1
+  type: poke, bossRaidAllyWakeSlot183_5
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'''
+  poke:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 5
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 60
+    maxHeight: 40
+    parameter: bossRaidAllyWake183 <par1>
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 5
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+    chance: <sub_1_<mul_2_<min_1_<pokecount_1=0>>>>
+    parameter: bossRaidAllyWake183 <par1>
+- prefab: Skull1
+  type: poke, bossRaidAllySlot183_6
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'' AND <int_bossRaidAllyTier2> >= 1'
+  exec: <save_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•6•proof_0>
+  poke:
+  - target: <load_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•6•actor=none>
+    pars: br3075AllyConfirm, <par1>, 6, <zdo>
+  - self: <eq_<load_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•6•proof=0>_0>
+    pars: br3075AllyFallback6, <par1>
+- prefab: Skull1
+  type: poke, br3075AllyFallback6
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'' AND <int_bossRaidAllyTier2> >= 1'
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 6
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+  spawn:
+  - prefab: fx_Lightning
+    data: br365Lightning
+    removeDelay: 2
+    triggerRules: false
+    pos: 8,-24,1
+  poke:
+  - self: true
+    pars: br365AllyBirth19, <string_bossRaidAttemptZdo>
+    delay: 0.65
+- prefab: Skull1
+  type: poke, bossRaidAllyWakeSlot183_6
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'''
+  poke:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 6
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 60
+    maxHeight: 40
+    parameter: bossRaidAllyWake183 <par1>
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 6
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+    chance: <sub_1_<mul_2_<min_1_<pokecount_1=0>>>>
+    parameter: bossRaidAllyWake183 <par1>
+- prefab: Skull1
+  type: poke, bossRaidAllySlot183_7
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'' AND <int_bossRaidAllyTier3> >= 1'
+  exec: <save_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•7•proof_0>
+  poke:
+  - target: <load_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•7•actor=none>
+    pars: br3075AllyConfirm, <par1>, 7, <zdo>
+  - self: <eq_<load_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•7•proof=0>_0>
+    pars: br3075AllyFallback7, <par1>
+- prefab: Skull1
+  type: poke, br3075AllyFallback7
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'' AND <int_bossRaidAllyTier3> >= 1'
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 7
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+  spawn:
+  - prefab: fx_Lightning
+    data: br365Lightning
+    removeDelay: 2
+    triggerRules: false
+    pos: -24,-8,1
+  poke:
+  - self: true
+    pars: br365AllyBirth21, <string_bossRaidAttemptZdo>
+    delay: 0.65
+- prefab: Skull1
+  type: poke, bossRaidAllyWakeSlot183_7
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'''
+  poke:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 7
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 60
+    maxHeight: 40
+    parameter: bossRaidAllyWake183 <par1>
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 7
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+    chance: <sub_1_<mul_2_<min_1_<pokecount_1=0>>>>
+    parameter: bossRaidAllyWake183 <par1>
+- prefab: Skull1
+  type: poke, bossRaidAllySlot183_8
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'' AND <int_bossRaidAllyTier4> >= 1'
+  exec: <save_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•8•proof_0>
+  poke:
+  - target: <load_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•8•actor=none>
+    pars: br3075AllyConfirm, <par1>, 8, <zdo>
+  - self: <eq_<load_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•8•proof=0>_0>
+    pars: br3075AllyFallback8, <par1>
+- prefab: Skull1
+  type: poke, br3075AllyFallback8
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'' AND <int_bossRaidAllyTier4> >= 1'
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 8
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+  spawn:
+  - prefab: fx_Lightning
+    data: br365Lightning
+    removeDelay: 2
+    triggerRules: false
+    pos: -8,-8,1
+  poke:
+  - self: true
+    pars: br365AllyBirth23, <string_bossRaidAttemptZdo>
+    delay: 0.65
+- prefab: Skull1
+  type: poke, bossRaidAllyWakeSlot183_8
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'''
+  poke:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 8
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 60
+    maxHeight: 40
+    parameter: bossRaidAllyWake183 <par1>
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 8
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+    chance: <sub_1_<mul_2_<min_1_<pokecount_1=0>>>>
+    parameter: bossRaidAllyWake183 <par1>
+- prefab: Skull1
+  type: poke, bossRaidAllySlot183_9
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'' AND <int_bossRaidAllyTier4> >= 1'
+  exec: <save_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•9•proof_0>
+  poke:
+  - target: <load_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•9•actor=none>
+    pars: br3075AllyConfirm, <par1>, 9, <zdo>
+  - self: <eq_<load_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•9•proof=0>_0>
+    pars: br3075AllyFallback9, <par1>
+- prefab: Skull1
+  type: poke, br3075AllyFallback9
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'' AND <int_bossRaidAllyTier4> >= 1'
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 9
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+  spawn:
+  - prefab: fx_Lightning
+    data: br365Lightning
+    removeDelay: 2
+    triggerRules: false
+    pos: 8,-8,1
+  poke:
+  - self: true
+    pars: br365AllyBirth25, <string_bossRaidAttemptZdo>
+    delay: 0.65
+- prefab: Skull1
+  type: poke, bossRaidAllyWakeSlot183_9
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'''
+  poke:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 9
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 60
+    maxHeight: 40
+    parameter: bossRaidAllyWake183 <par1>
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 9
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+    chance: <sub_1_<mul_2_<min_1_<pokecount_1=0>>>>
+    parameter: bossRaidAllyWake183 <par1>
+- prefab: Skull1
+  type: poke, bossRaidAllySlot183_10
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'' AND <int_bossRaidAllyTier5> >= 1'
+  exec: <save_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•10•proof_0>
+  poke:
+  - target: <load_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•10•actor=none>
+    pars: br3075AllyConfirm, <par1>, 10, <zdo>
+  - self: <eq_<load_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•10•proof=0>_0>
+    pars: br3075AllyFallback10, <par1>
+- prefab: Skull1
+  type: poke, br3075AllyFallback10
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'' AND <int_bossRaidAllyTier5> >= 1'
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 10
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+  spawn:
+  - prefab: fx_Lightning
+    data: br365Lightning
+    removeDelay: 2
+    triggerRules: false
+    pos: 24,-8,1
+  poke:
+  - self: true
+    pars: br365AllyBirth27, <string_bossRaidAttemptZdo>
+    delay: 0.65
+- prefab: Skull1
+  type: poke, bossRaidAllyWakeSlot183_10
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'''
+  poke:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 10
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 60
+    maxHeight: 40
+    parameter: bossRaidAllyWake183 <par1>
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 10
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+    chance: <sub_1_<mul_2_<min_1_<pokecount_1=0>>>>
+    parameter: bossRaidAllyWake183 <par1>
+- prefab: Skull1
+  type: poke, bossRaidAllySlot183_11
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'' AND <int_bossRaidAllyTier5> >= 1'
+  exec: <save_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•11•proof_0>
+  poke:
+  - target: <load_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•11•actor=none>
+    pars: br3075AllyConfirm, <par1>, 11, <zdo>
+  - self: <eq_<load_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•11•proof=0>_0>
+    pars: br3075AllyFallback11, <par1>
+- prefab: Skull1
+  type: poke, br3075AllyFallback11
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'' AND <int_bossRaidAllyTier5> >= 1'
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 11
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+  spawn:
+  - prefab: fx_Lightning
+    data: br365Lightning
+    removeDelay: 2
+    triggerRules: false
+    pos: -24,8,1
+  poke:
+  - self: true
+    pars: br365AllyBirth29, <string_bossRaidAttemptZdo>
+    delay: 0.65
+- prefab: Skull1
+  type: poke, bossRaidAllyWakeSlot183_11
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'''
+  poke:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 11
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 60
+    maxHeight: 40
+    parameter: bossRaidAllyWake183 <par1>
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 11
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+    chance: <sub_1_<mul_2_<min_1_<pokecount_1=0>>>>
+    parameter: bossRaidAllyWake183 <par1>
+- prefab: Skull1
+  type: poke, bossRaidAllySlot183_12
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'' AND <int_bossRaidAllyTier6> >= 1'
+  exec: <save_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•12•proof_0>
+  poke:
+  - target: <load_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•12•actor=none>
+    pars: br3075AllyConfirm, <par1>, 12, <zdo>
+  - self: <eq_<load_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•12•proof=0>_0>
+    pars: br3075AllyFallback12, <par1>
+- prefab: Skull1
+  type: poke, br3075AllyFallback12
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'' AND <int_bossRaidAllyTier6> >= 1'
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 12
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+  spawn:
+  - prefab: fx_Lightning
+    data: br365Lightning
+    removeDelay: 2
+    triggerRules: false
+    pos: -8,8,1
+  poke:
+  - self: true
+    pars: br365AllyBirth31, <string_bossRaidAttemptZdo>
+    delay: 0.65
+- prefab: Skull1
+  type: poke, bossRaidAllyWakeSlot183_12
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'''
+  poke:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 12
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 60
+    maxHeight: 40
+    parameter: bossRaidAllyWake183 <par1>
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 12
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+    chance: <sub_1_<mul_2_<min_1_<pokecount_1=0>>>>
+    parameter: bossRaidAllyWake183 <par1>
+- prefab: Skull1
+  type: poke, bossRaidAllySlot183_13
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'' AND <int_bossRaidAllyTier7> >= 1'
+  exec: <save_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•13•proof_0>
+  poke:
+  - target: <load_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•13•actor=none>
+    pars: br3075AllyConfirm, <par1>, 13, <zdo>
+  - self: <eq_<load_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•13•proof=0>_0>
+    pars: br3075AllyFallback13, <par1>
+- prefab: Skull1
+  type: poke, br3075AllyFallback13
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'' AND <int_bossRaidAllyTier7> >= 1'
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 13
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+  spawn:
+  - prefab: fx_Lightning
+    data: br365Lightning
+    removeDelay: 2
+    triggerRules: false
+    pos: 8,8,1
+  poke:
+  - self: true
+    pars: br365AllyBirth33, <string_bossRaidAttemptZdo>
+    delay: 0.65
+- prefab: Skull1
+  type: poke, bossRaidAllyWakeSlot183_13
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'''
+  poke:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 13
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 60
+    maxHeight: 40
+    parameter: bossRaidAllyWake183 <par1>
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 13
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+    chance: <sub_1_<mul_2_<min_1_<pokecount_1=0>>>>
+    parameter: bossRaidAllyWake183 <par1>
+- prefab: Skull1
+  type: poke, bossRaidAllySlot183_14
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'' AND <int_bossRaidAllyTier8> >= 1'
+  exec: <save_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•14•proof_0>
+  poke:
+  - target: <load_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•14•actor=none>
+    pars: br3075AllyConfirm, <par1>, 14, <zdo>
+  - self: <eq_<load_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•14•proof=0>_0>
+    pars: br3075AllyFallback14, <par1>
+- prefab: Skull1
+  type: poke, br3075AllyFallback14
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'' AND <int_bossRaidAllyTier8> >= 1'
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 14
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+  spawn:
+  - prefab: fx_Lightning
+    data: br365Lightning
+    removeDelay: 2
+    triggerRules: false
+    pos: -8,24,1
+  poke:
+  - self: true
+    pars: br365AllyBirth35, <string_bossRaidAttemptZdo>
+    delay: 0.65
+- prefab: Skull1
+  type: poke, bossRaidAllyWakeSlot183_14
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'''
+  poke:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 14
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 60
+    maxHeight: 40
+    parameter: bossRaidAllyWake183 <par1>
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 14
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+    chance: <sub_1_<mul_2_<min_1_<pokecount_1=0>>>>
+    parameter: bossRaidAllyWake183 <par1>
+- prefab: Skull1
+  type: poke, bossRaidAllySlot183_15
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'' AND <int_bossRaidAllyTier8> >= 1'
+  exec: <save_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•15•proof_0>
+  poke:
+  - target: <load_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•15•actor=none>
+    pars: br3075AllyConfirm, <par1>, 15, <zdo>
+  - self: <eq_<load_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•15•proof=0>_0>
+    pars: br3075AllyFallback15, <par1>
+- prefab: Skull1
+  type: poke, br3075AllyFallback15
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'' AND <int_bossRaidAllyTier8> >= 1'
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 15
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+  spawn:
+  - prefab: fx_Lightning
+    data: br365Lightning
+    removeDelay: 2
+    triggerRules: false
+    pos: 8,24,1
+  poke:
+  - self: true
+    pars: br365AllyBirth37, <string_bossRaidAttemptZdo>
+    delay: 0.65
+- prefab: Skull1
+  type: poke, bossRaidAllyWakeSlot183_15
+  filterLimit: 4
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllySnapshot183, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'''
+  poke:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 15
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 60
+    maxHeight: 40
+    parameter: bossRaidAllyWake183 <par1>
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 15
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+    chance: <sub_1_<mul_2_<min_1_<pokecount_1=0>>>>
+    parameter: bossRaidAllyWake183 <par1>
+- prefab: Skull1
+  type: poke, bossRaidAlliesCleanup183
+  filterLimit: 1
+  filters:
+  - int, bossRaidController, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'''
+  data: int, bossRaidAllyRunning183, 0
+  injectData: true
+  poke:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+    parameter: bossRaidAllyRemove183 <par1>
+- prefab: MonsterAI
+  type: poke, bossRaidAllyRemove183
+  filter: int, bossRaidRoster183, 1
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'''
+  poke:
+  - self: true
+    parameter: br365MarkCombatFade
+  remove: true
+  triggerRules: false
+  spawn:
+  - prefab: fx_Lightning
+    data: br365Lightning
+    removeDelay: 2
+    triggerRules: false
+  removeDelay: 0.35
+- prefab: MonsterAI
+  type: poke, bossRaidAllyWake183
+  filter: int, bossRaidRoster183, 1
+  exec:
+  - condition: <int_bossRaidAllySlot183> >= 5 AND <int_bossRaidAllySlot183> <= 15 AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound'
+    function: <save_br3075•ally•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•<int_bossRaidAllySlot183>•actor_<zdo>>
+  log:
+  - logFile: heatmap
+    condition: <modconfig_expand_world_prefabs_General_Rule logging>
+    log: "BOSS_ARENA_ALLY_HEALTH|stage=wake|world=<globalkey_enigma•world•id=unbound>|attempt=<string_bossRaidAttemptZdo>|ally=<zdo>|slot=<int_bossRaidAllySlot183>|prefab=<prefab>|level=<int_level=-1>|health=<float_health=-1>|max=<float_max_health=-1>|base=<float_Humanoid.m_health=-1>"
+  objectRpc:
+  - name: RPC_Wakeup
+  condition: '''<par1>'' != '''' AND ''<string_bossRaidAttemptZdo>'' = ''<par1>'''
+- prefab: MonsterAI
+  type: poke, br3075AllyConfirm * * *
+  filters:
+  - int, bossRaidRoster183, 1
+  - int, bossRaidAllySlot183, <par2>
+  - string, bossRaidAttemptZdo, <par1>
+  - string, bossRaidAllyController183, <par3>
+  condition: >-
+    '<par1>' != '' AND '<par3>' != '' AND '<par3>' != '0:0'
+    AND <par2> >= 5 AND <par2> <= 15 AND <int_dead=0> = 0 AND <float_health=<float_max_health=0>> > 0
+    AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound'
+    AND 'saved•<load_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•<par2>•actor=none>' = 'saved•<zdo>'
+  exec: <save_br3075•ally•<globalkey_enigma•world•id=unbound>•<par1>•<par2>•proof_1>

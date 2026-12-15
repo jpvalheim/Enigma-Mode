@@ -1,0 +1,227 @@
+# Give Morkhalla Krigen extra durability and its two marked entrance bats protection from fire.
+- prefab: GoblinDeepNorth
+  type: create
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  bannedFilter: int, e26•mork•stars, 1
+  poke:
+  - self: true
+    pars: e26•mork•stars
+    delay: 0.25
+- prefab: GoblinDeepNorth
+  type: poke, e26•mork•stars
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  bannedFilters:
+  - int, e26•mork•stars, 1
+  - int, arena•entity, 1
+  - int, tamed, 1
+  - int, e21•reset•condemned, 1
+  # These actors have independent callbacks addressed to their current ZDO.
+  - int, hider, 1
+  - int, townfall•hostile, 1
+  # Level is cached by native Character.Awake: regenerate instead of injecting.
+  # Only known full-health actors qualify. A missing health key means max health
+  # natively; missing max health or wounded actors stay unstamped for later adoption.
+  condition: <float_max_health=0> > 0 AND <float_health=<float_max_health=0>> = <float_max_health=0>
+  data: e26•mork•krigenStars
+  injectData: false
+  triggerRules: false
+- name: e26•mork•krigenStars
+  persistent: true
+  ints:
+  - e26•mork•stars, 1
+  - level, <max_<int_level=1>_<e26•mork•levels>>
+  # During regeneration <none> omits copied health from the NEW ZDO. Native
+  # GetHealth then follows the recalculated max; never fill a wounded actor.
+  floats:
+  - health, <none>
+- valueGroup: e26•mork•levels
+  values:
+  - 1
+  - 2
+  - 2
+  - 3
+  - 3
+# Cosmetic aura is one real vanilla network prefab, attached above the bat.
+# The fire effect is cosmetic.
+- prefab: Bat
+  type: create
+  minY: 4000
+  filter: int, enigma•mork118•bat, 1
+  bannedFilter: int, e26•mork•batAura, 1
+  # Native flying AI needs an owning player, not a permanent server lock.
+  owner: 0
+  data: e26•mork•batAuraOwner
+  injectData: true
+  triggerRules: false
+  spawn:
+  - prefab: vfx_Burning_blue
+    attach: <zdo>
+    data: e26•mork•batAura
+    triggerRules: false
+# Store the same opaque birth token on parent and child. Native load can remap
+# their live ZDO addresses; neither cleanup path treats this token as an address.
+- name: e26•mork•batAuraOwner
+  ints:
+  - e26•mork•batAura, 1
+  strings:
+  - e26•mork•bat, <zdo>
+- name: e26•mork•batAura
+  persistent: true
+  strings:
+  - e26•mork•bat, <zdo>
+  vecs:
+  - scale, 0.84,0.84,0.84
+  - relPos, 0,0,0.3
+  connection: SyncTransform, <zdo>
+- prefab: Bat
+  type: destroy
+  filter: int, enigma•mork118•bat, 1
+  poke:
+  - prefab: vfx_Burning_blue
+    filter: string, e26•mork•bat, <string_e26•mork•bat=none>
+    maxDistance: 4
+    maxHeight: 4
+    limit: 1
+    pars: e26•mork•retireAura
+- prefab: vfx_Burning_blue
+  type: poke, e26•mork•retireAura
+  remove: true
+  triggerRules: false
+# Match the entrance barrel’s current marker so it gets the home binding.
+# The barrel tooltip carries the commands. Keep its native home binding.
+# Do not grant entranceReceipt: that would admit the unsafe legacy Dvergr protocol.
+- prefab: piece_chest_barrel
+  type: create
+  filter: int, enigma•morkHome•entrance, 1
+  poke:
+  - self: true
+    pars: e26•mork•labelRefuge
+    delay: 0.25
+- prefab: piece_chest_barrel
+  type: poke, e26•mork•labelRefuge
+  minY: 4000
+  filter: int, enigma•morkHome•entrance, 1
+  bannedFilter: int, e26•mork•refugeLabel, 1
+  data: e26•mork•refugeLabelOwner
+  injectData: true
+  triggerRules: false
+
+- name: e26•mork•refugeLabelOwner
+  ints:
+  - e26•mork•refugeLabel, 1
+  strings:
+  - e26•mork•barrel, <zdo>
+- name: e26•mork•refugeSign
+  persistent: true
+  strings:
+  - text, <enigmaText.MorkBarrel369.Sign>
+  - e26•mork•barrel, <zdo>
+- prefab: piece_chest_barrel
+  type: destroy
+  filter: int, enigma•morkHome•entrance, 1
+  poke:
+  - prefab: sign
+    filter: string, e26•mork•barrel, <string_e26•mork•barrel=none>
+    maxDistance: 3
+    maxHeight: 3
+    limit: 1
+    pars: e26•mork•retireSign
+- prefab: sign
+  type: poke, e26•mork•retireSign
+  remove: true
+  triggerRules: false
+  condition: "NOT (('<prefab>' = 'bar_iron_stack' OR '<prefab>' = 'wood_window' OR '<prefab>' = 'sign') AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '')"
+- prefab: Player
+  type: poke, enigma•mork•maintenance2521•extras * * *
+  poke:
+  - prefab: GoblinDeepNorth
+    bannedFilter: int, e26•mork•stars, 1
+    maxDistance: 60
+    maxHeight: 12
+    limit: 16
+    pars: e26•mork•stars
+    position: <par1>
+  - prefab: piece_chest_barrel
+    filter: int, enigma•morkHome•entrance, 1
+    bannedFilter: int, e26•mork•refugeLabel, 1
+    maxDistance: 60
+    maxHeight: 12
+    limit: 4
+    pars: e26•mork•labelRefuge
+    position: <par1>
+- prefab: Player
+  type: state, resetcloth
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 150
+  condition: <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0
+  poke:
+  - prefab: Bat
+    maxDistance: 40
+    maxHeight: 30
+    filters:
+    - int, enigma•mork118•bat, 1
+    - int, ewp_server_owned, 1
+    pars: enigma•morkXV•releaseBat, <owner>
+- prefab: Bat
+  type: poke, enigma•morkXV•releaseBat
+  minY: 4000
+  filters:
+  - int, enigma•mork118•bat, 1
+  - int, ewp_server_owned, 1
+  condition: <par1> != 0 AND <int_dead> != 1
+  owner: <par1>
+- prefab: Bat
+  type: state, action attack*
+  minY: 4000
+  locations: MorkBorg
+  locationDistance: 96
+  filter: int, enigma•mork118•bat, 1
+  bannedFilter: int, tamed, 1
+  poke:
+  - prefab: Player
+    maxDistance: 2.5
+    maxHeight: 2.5
+    limit: 1
+    bannedFilters:
+    - int, dead, 1
+    - int, IsBlocking, 1
+    pars: e26•mork•keeseFire, <pos>, <zdo>
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 20
+    maxHeight: 20
+    bannedFilters:
+    - int, dead, 1
+    filters:
+    - hasLanternRight
+    - hasLanternLeft
+    filterLimit: 1
+  - prefab: piece_dvergr_lantern,piece_dvergr_lantern_pole,Lantern_DN,Lantern_hooded,piece_hoodedlantern,piece_snowlantern,piece_Lavalantern
+    maxDistance: 22
+    maxHeight: 22
+  - prefab: piece_shieldgenerator
+    filterLimit: 5
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 1
+    - string, enigma•refuge•state, active
+    - float, fuel, 0;10
+    bannedFilter: float, fuel, 0
+    maxDistance: 36
+    maxHeight: 36
+  bannedObjectsLimit: 1;0
+- prefab: Player
+  type: poke, e26•mork•keeseFire
+  bannedFilters:
+  - int, dead, 1
+  - int, IsBlocking, 1
+  condition: <owner> != 0 AND <long_playerID> != 0 AND <float_health=<float_max_health=0>> > 0 AND <distance_<pos>_<par1>=999999> <= 2.5
+  objectRpc:
+  - name: RPC_Damage
+    1: hit, fire=30 block=true dodge=true type=EnemyHit attacker=<par2> dir=<normalize_<sub_<pos>_<par1>>> pos=<pos>

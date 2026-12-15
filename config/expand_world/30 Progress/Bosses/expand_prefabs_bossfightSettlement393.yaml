@@ -1,0 +1,62 @@
+- prefab: Skull1
+  type: poke, bf393SettleOutcome
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 3
+  - int, br365NormalCompletion, 1
+  - int, br365LootOpen, 1
+  condition: "'attempt•<string_bossRaidAttemptZdo>' = 'attempt•<par1>' AND '<par1>' != '' AND <int_br329TechnicalEnd> != 1"
+  data: bossRaidControllerRewarded
+  injectData: true
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 30000
+    maxHeight: 30000
+    parameter: bf393ParticipantSettle <string_bossRaidAttemptZdo> <int_bossRaidVictory>
+  - self: true
+    parameter: bossRaidModerBlueprintRefresh
+    delay: 3
+- prefab: Skull1
+  type: poke, bf393ParticipantSettle
+  filters:
+  - int, bossRaidParticipant, 1
+  - string, bossRaidAttemptZdo, <par1>
+  condition: '''<par1>'' != '''''
+  data: bf393ParticipantSettled
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•raidGraveXVIII•discover<par2>
+  - self: true
+    parameter: bossRaidParticipantReturn
+    delay: 0.5
+- name: bf393ParticipantSettled
+  ints:
+  - bossRaidParticipantState, 2
+  - bossRaidVictoryPending, 0
+  - bossRaidUniqueGranted, 1
+- prefab: Skull1
+  filters:
+  - int, bossRaidParticipant, 1
+  - int, br365LootHold, 1
+  - int, bossRaidReturned183, 0
+  condition: ('<string_bossRaidAttemptZdo>' != '' AND '<string_bossRaidParticipantCid>' != '' AND '<string_bossRaidParticipantCid>' != '0') AND 'attempt•<string_bossRaidAttemptZdo>'
+    = 'attempt•<par1>'
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 3;4
+    - int, br365LootOpen, 1
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 8
+    maxHeight: 20
+  poke:
+  - target: <string_bossRaidParticipantPlayerZdo>
+    pars: br371ResumeOutsideLoot, <zdo>, <string_bossRaidParticipantCid>, <string_bossRaidAttemptZdo>, <float_bossRaidArenaX>, <float_bossRaidArenaZ>, <float_bossRaidArenaY>
+    delay: 0.05
+  type: poke, bf393ParticipantSettle

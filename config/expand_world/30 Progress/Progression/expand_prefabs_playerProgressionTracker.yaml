@@ -1,0 +1,210 @@
+# Create names the current body in both multiplayer and local/SP. Death-FX
+# proximity cannot authenticate the deceased or retarget their replacement body.
+# One private receipt carries only the owed summary across death/body replacement.
+# No timer retries, nearest-player handoff, gameplay reward or counter write.
+- prefab: Player
+  type: create
+  separate: true
+  poke:
+  - self: true
+    parameter: enigma•progress•classifyStart3118
+- prefab: Player
+  type: poke, enigma•progress•classifyStart3118
+  locations: StartTemple:Red,StartTemple:Main,StartTemple
+  locationDistance: 10
+  poke:
+  - self: true
+    parameter: enigma•progress361•arrival 0
+    delay: 10
+- prefab: Player
+  type: poke, enigma•progress•classifyStart3118
+  poke:
+  - self: true
+    parameter: enigma•progress361•arrival 1
+    delay: 10
+  fallback: true
+- prefab: Player
+  type: state, death
+  separate: true
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+  exec: <save_enigma•progress361•afterDeath•<globalkey_enigma•world•id=unbound>•<cid>_1>
+- prefab: Player
+  type: poke, enigma•progress361•arrival
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <int_dead> = 0 AND <owner> != 0 AND ('actor•<pchar>' = 'actor•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'"
+  keys: enigma•progress361•afterDeath•<globalkey_enigma•world•id=unbound>•<cid> 1
+  exec: <clear_enigma•progress361•afterDeath•<globalkey_enigma•world•id=unbound>•<cid>>
+  poke:
+  - self: true
+    parameter: triggerPlayerProgressionVisual
+- prefab: Player
+  type: poke, enigma•progress361•arrival
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <int_dead> = 0 AND <owner> != 0 AND ('actor•<pchar>' = 'actor•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND <par1> = 1"
+  bannedKeys: enigma•progress361•afterDeath•<globalkey_enigma•world•id=unbound>•<cid> 1
+  poke:
+  - self: true
+    parameter: triggerPlayerProgressionVisual quiet
+- prefab: Player
+  condition: "('<trim_<par>>' = 'progress' OR '<trim_<par>>' = 'progress?' OR '<trim_<par>>' = 'log' OR '<trim_<par>>' = 'enigma' OR '<trim_<par>>' = 'progress plain' OR '<trim_<par>>' = 'progress center')"
+  cancel: true
+  types:
+  - say, progress
+  - say, progress?
+  - say, progress plain
+  - say, progress center
+  - say, log
+  - say, enigma
+  poke:
+  - self: true
+    pars: enigma•progress•requestedVisual, <ne_<eq_<trim_<par>>_progress plain>•<eq_<trim_<par>>_progress center>_false•false>
+  # Catalogue reporting belongs to an explicit progress request, not login/death summaries.
+  - self: true
+    parameter: pil188•progress
+    delay: 0.01
+  weight: 1e+30
+- prefab: Player
+  type: poke, triggerPlayerProgressionVisual
+  poke:
+  # Preserve silent pilgrimage recovery without producing an unsolicited catalogue report.
+  - self: true
+    parameter: pil188•wake
+    delay: 0.01
+  - self: true
+    parameter: sky188•recoverRewards
+    delay: 0.02
+  - self: <ne_<par1=show>_quiet>
+    pars: enigma•hud•enqueue, <enigma•hud•text0025>, 8, 19, 0.4
+    delay: 0.02
+- prefab: Player
+  types:
+  - poke, triggerPlayerProgressionVisualEikthyr
+  - poke, triggerPlayerProgressionVisualElder
+  - poke, triggerPlayerProgressionVisualBonemass
+  - poke, triggerPlayerProgressionVisualModer
+  - poke, triggerPlayerProgressionVisualYagluth
+  - poke, triggerPlayerProgressionVisualQueen
+  - poke, triggerPlayerProgressionVisualFader
+  poke:
+  - self: <ne_<par1=show>_reward>
+    pars: enigma•hud•enqueue, <enigma•hud•text0025>, 8, 19, 0.4
+    delay: 0.02
+- value: endcapl, <color=white>╭</color>
+- value: "endcapr, <size=4.275><color=yellow>╮</color></size>"
+- value: "middcapl, <size=29.925><color=white>╼</color></size>"
+- value: "middcapr, <size=29.925><color=white>╾</color></size>"
+- value: eikthyrprogression0, <color=white><middcapl>○<middcapr></color>
+- value: eikthyrprogression1, <color=#00FF99><middcapl>○<middcapr></color>
+- value: eikthyrprogression2, <color=#00FF99><middcapl>◎<middcapr></color>
+- value: "eikthyrprogression3, <color=#00FF99><middcapl>\U0001F31F<middcapr></color>"
+- value: elderprogression0, <color=white><middcapl>○<middcapr></color>
+- value: elderprogression1, <color=#C2A300><middcapl>○<middcapr></color>
+- value: elderprogression2, <color=#C2A300><middcapl>◎<middcapr></color>
+- value: "elderprogression3, <color=#C2A300><middcapl>\U0001F31F<middcapr></color>"
+- value: bonemassprogression0, <color=white><middcapl>○<middcapr></color>
+- value: bonemassprogression1, <color=#7CFC00><middcapl>○<middcapr></color>
+- value: bonemassprogression2, <color=#7CFC00><middcapl>◎<middcapr></color>
+- value: "bonemassprogression3, <color=#7CFC00><middcapl>\U0001F31F<middcapr></color>"
+- value: moderprogression0, <color=white><middcapl>○<middcapr></color>
+- value: moderprogression1, <color=#66CCFF><middcapl>○<middcapr></color>
+- value: moderprogression2, <color=#66CCFF><middcapl>◎<middcapr></color>
+- value: "moderprogression3, <color=#66CCFF><middcapl>\U0001F31F<middcapr></color>"
+- value: yagluthprogression0, <color=white><middcapl>○<middcapr></color>
+- value: yagluthprogression1, <color=#FF9933><middcapl>○<middcapr></color>
+- value: yagluthprogression2, <color=#FF9933><middcapl>◎<middcapr></color>
+- value: "yagluthprogression3, <color=#FF9933><middcapl>\U0001F31F<middcapr></color>"
+- value: queenprogression0, <color=white><middcapl>○<middcapr></color>
+- value: queenprogression1, <color=#CC66FF><middcapl>○<middcapr></color>
+- value: queenprogression2, <color=#CC66FF><middcapl>◎<middcapr></color>
+- value: "queenprogression3, <color=#CC66FF><middcapl>\U0001F31F<middcapr></color>"
+- value: faderprogression0, <color=white><middcapl>○<middcapr></color>
+- value: faderprogression1, <color=#FF3366><middcapl>○<middcapr></color>
+- value: faderprogression2, <color=#FF3366><middcapl>◎<middcapr></color>
+- value: "faderprogression3, <color=#FF3366><middcapl>\U0001F31F<middcapr></color>"
+- value: enigma•progressBar•size, 42.75
+- valueGroup: enigma•progressBar•topPad
+  values:
+  - <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+# Explicit progress requests use the existing manual display, not the automatic FIFO.
+- prefab: Player
+  type: poke, enigma•progress•requestedVisual
+  poke:
+  - self: <ne_<load_enigma•worldRewards•<globalkey_enigma•world•id=unbound>•third=0>_1>
+    parameter: pil188•wake
+    delay: 0.01
+  - self: true
+    parameter: sky188•recoverRewards
+    delay: 0.02
+  - self: true
+    pars: enigma•hud•requested, <enigma•hud•progressManualMode•<par1=false>>, 8, 26
+    delay: 0.02
+- prefab: Player
+  type: poke, enigma•progress•refreshDisplay
+  triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•hud•enqueue, <enigma•hud•text0025>, 8, 19, 0.4
+    delay: 0.02
+
+# Keep manual calibration aliases private outside Development.
+- prefab: Player
+  types:
+  - say, progress up
+  - say, progress down
+  - say, progress reset
+  cancel: true
+  condition: >-
+    '<config_Enigma_mode>' != 'Development' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <int_dead> = 0 AND <owner> != 0 AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND ('<trim_<par>>' = 'progress up' OR '<trim_<par>>' = 'progress down' OR '<trim_<par>>' = 'progress reset')
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Progress alignment is Development-only.
+    3: int, 0
+
+# Development-only manual HUD height calibration.
+- prefab: Player
+  condition: '''<config_Enigma_mode>'' = ''Development'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <int_dead> = 0 AND <owner> != 0 AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<trim_<par>>'' = ''progress up'' OR ''<trim_<par>>'' = ''progress down'' OR ''<trim_<par>>'' = ''progress reset'')'
+  cancel: true
+  types:
+  - say, progress up
+  - say, progress down
+  - say, progress reset
+  weight: 1.0e+30
+  poke:
+  - self: true
+    pars: enigma•progressPad3153•set, <enigma•progressPad3153•arg•<trim_<par>>>, <eq_<trim_<par>>_progress reset>, <load_enigma•progressPad3153•<globalkey_enigma•world•id=unbound>•<cid>=27>
+- prefab: Player
+  type: poke, enigma•progressPad3153•set
+  condition: '''<config_Enigma_mode>'' = ''Development'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <int_dead> = 0 AND <owner> != 0 AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND <par1=-1> >= 0 AND <par1=-1> <= 28'
+  exec:
+  - function: <save_enigma•progressPad3153•<globalkey_enigma•world•id=unbound>•<cid>_<par1>>
+    condition: <par1> != <load_enigma•progressPad3153•<globalkey_enigma•world•id=unbound>•<cid>=27>
+  log: ENIGMA_PROGRESS_PAD|lines=<par1>|world=<globalkey_enigma•world•id=unbound>
+  poke:
+  - self: true
+    pars: enigma•hud•requested, <enigma•progressPad3153•render•<par1>>, 4.5, 14
+  - self: <eq_<eq_<par1>_<par3>>•<eq_<par2>_false>_true•true>
+    pars: enigma•progressPad3530•atLimit, <par1>
+- value: enigma•progressPad3153•arg•progress up, <max_0_<sub_<min_28_<max_0_<load_enigma•progressPad3153•<globalkey_enigma•world•id=unbound>•<cid>=27>>>_1>>
+- value: enigma•progressPad3153•arg•progress down, <min_28_<add_<min_28_<max_0_<load_enigma•progressPad3153•<globalkey_enigma•world•id=unbound>•<cid>=27>>>_1>>
+- value: enigma•progressPad3153•arg•progress reset, 27
+
+# A capped calibration command keeps its preview and explains why it did not move.
+- prefab: Player
+  type: poke, enigma•progressPad3530•atLimit 0
+  condition: '''<config_Enigma_mode>'' = ''Development'' AND <owner> != 0'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Progress bar is already as high as it can go.
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•progressPad3530•atLimit 28
+  condition: '''<config_Enigma_mode>'' = ''Development'' AND <owner> != 0'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Progress bar is already as low as it can go.
+    3: int, 0

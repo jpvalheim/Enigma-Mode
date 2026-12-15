@@ -1,0 +1,323 @@
+# Blue uses its Forge of Potential. Only tagged merchant stations nearby are eligible to retire.
+- prefab: Haldor
+  type: create
+  separate: true
+  bannedFilter: int, enigma•merchant133•searched, 1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != '''''
+  data: enigma•merchant133•begin
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•merchant133•candidates
+    delay: 0.1
+- name: enigma•merchant133•begin
+  ints:
+  - enigma•merchant133•searched, 1
+  strings:
+  - enigma•merchant133•site, <globalkey_enigma•world•id=unbound>•<prefab>•<x>•<z>•<y>
+  vecs:
+  - enigma•merchant133•origin, <pos>
+- name: enigma•merchant133•station
+  ints:
+  - enigma•merchant133•station, 1
+  strings:
+  - enigma•merchant133•site, <string_enigma•merchant133•site>
+- prefab: Haldor
+  type: poke, enigma•merchant133•candidates
+  filter: int, enigma•merchant133•searched, 1
+  poke:
+  - self: true
+    pars: enigma•merchant146•floorRequest
+    delay: 0.1
+    repeat: 10
+    repeatInterval: 0.2
+  bannedObjects:
+  - prefab: Skull1
+    filter: int, isWelcomeSkull, 1
+    maxDistance: 180
+    maxHeight: 100
+  bannedObjectsLimit: 1
+  bannedLocations: StartTemple
+  locationDistance: 180
+  bannedLocationDistance: 180
+- prefab: Haldor
+  type: poke, enigma•merchant146•floorRequest
+  condition: '''<load_enigma•merchant133•issued•<string_enigma•merchant133•site>>'' = '''''
+  poke:
+  - prefab: LocationProxy
+    filters:
+    - int, locationreference, -119798395
+    - int, location, -119798395
+    maxDistance: 20
+    maxHeight: 10
+    limit: 1
+    random: false
+    pars: enigma•merchant146•floorProbe, <zdo>, <string_enigma•merchant133•site>
+  bannedObjects:
+  - prefab: Skull1
+    filter: int, isWelcomeSkull, 1
+    maxDistance: 180
+    maxHeight: 100
+  bannedObjectsLimit: 1
+  bannedLocations: StartTemple
+  locationDistance: 180
+  bannedLocationDistance: 180
+- prefab: LocationProxy
+  type: poke, enigma•merchant146•floorProbe
+  filters:
+  - int, locationreference, -119798395
+  - int, location, -119798395
+  poke:
+  - target: <par1>
+    pars: enigma•merchant146•floorReady, <par2>, <y>, <x>, <z>
+- prefab: Haldor
+  type: poke, enigma•merchant146•floorReady
+  filter: int, enigma•merchant133•searched, 1
+  condition: '''<par1>'' = ''<string_enigma•merchant133•site>'' AND ''<load_enigma•merchant133•issued•<par1>>'' = '''''
+  bannedObjects:
+  - prefab: UpgradeStation
+    maxDistance: 30
+    maxHeight: 20
+  - prefab: Skull1
+    filter: int, isWelcomeSkull, 1
+    maxDistance: 180
+    maxHeight: 100
+  spawn:
+  - prefab: FireFlies
+    pos: -3.251149,-3.342573,<sub_<par2>_<y>>
+    rot: 0,0,0
+    snap: false
+    data: enigma•merchant146•haldorCandidate
+    removeDelay: 8
+    triggerRules: true
+  bannedObjectsLimit: 1
+  bannedLocations: StartTemple
+  locationDistance: 180
+  bannedLocationDistance: 180
+- prefab: FireFlies
+  type: create
+  filter: int, enigma•merchant146•haldorCandidate, 1
+  poke:
+  - self: true
+    pars: enigma•merchant146•haldorAdmit
+    delay: 0.1
+- prefab: FireFlies
+  type: poke, enigma•merchant146•haldorAdmit
+  filter: int, enigma•merchant146•haldorCandidate, 1
+  minTerrainHeight: 30.5
+  condition: '''<string_enigma•merchant133•site>'' != '''' AND ''<load_enigma•merchant133•issued•<string_enigma•merchant133•site>>'' = '''' AND <distance_<pos>_<vec_enigma•merchant133•origin>>
+    <= 6 AND <abs_<sub_<y>_<vecy_<vec_enigma•merchant133•origin>>>> <= 3 AND <add_<pow_<sub_<x>_<float_enigma•merchant146•floorX>>_2>_<pow_<sub_<z>_<float_enigma•merchant146•floorZ>>_2>>
+    <= 144'
+  objects:
+  - prefab: Haldor
+    position: <vec_enigma•merchant133•origin>
+    maxDistance: 1
+    maxHeight: 3
+    filter: string, enigma•merchant133•site, <string_enigma•merchant133•site>
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: UpgradeStation
+    position: <vec_enigma•merchant133•origin>
+    maxDistance: 30
+    maxHeight: 20
+  - prefab: Piece
+    bannedFilter: long, creator, 0
+    maxDistance: 5
+    maxHeight: 5
+  - prefab: Piece,Destructible
+    maxDistance: 1.5
+    maxHeight: 5
+  - prefab: TreeBase
+    maxDistance: 5
+    maxHeight: 10
+  - prefab: Haldor,Hildir,BogWitch
+    maxDistance: 2
+    maxHeight: 10
+  - prefab: Skull1
+    filter: int, isWelcomeSkull, 1
+    maxDistance: 180
+    maxHeight: 100
+  exec: <save_enigma•merchant133•issued•<string_enigma•merchant133•site>_1>
+  spawn:
+  - prefab: UpgradeStation
+    pos: 0,0,0
+    rot: 180,0,0
+    snap: false
+    data: enigma•merchant133•station
+    triggerRules: true
+  bannedLocations: StartTemple
+  locationDistance: 180
+  bannedLocationDistance: 180
+- name: enigma•merchant146•haldorCandidate
+  ints:
+  - enigma•merchant146•haldorCandidate, 1
+  strings:
+  - enigma•merchant133•site, <string_enigma•merchant133•site>
+  floats:
+  - enigma•merchant146•floorX, <par3>
+  - enigma•merchant146•floorZ, <par4>
+  vecs:
+  - enigma•merchant133•origin, <vec_enigma•merchant133•origin>
+- prefab: UpgradeStation
+  type: create
+  filter: int, enigma•merchant133•station, 1
+  locations: StartTemple
+  locationDistance: 180
+  remove: true
+  triggerRules: false
+- prefab: Skull1
+  type: poke, enigma•welcomeCenter•visitorStep
+  filters:
+  - int, isWelcomeSkull, 1
+  - int, enigma•temple288•merchantRetired, 0
+  data: int, enigma•temple288•merchantRetired, 1
+  injectData: true
+  triggerRules: false
+  poke:
+  - prefab: UpgradeStation
+    maxDistance: 180
+    maxHeight: 100
+    filter: int, enigma•merchant133•station, 1
+    pars: enigma•temple288•retireMerchantStation
+- prefab: UpgradeStation
+  type: poke, enigma•temple288•retireMerchantStation
+  filter: int, enigma•merchant133•station, 1
+  locations: StartTemple
+  locationDistance: 180
+  remove: true
+  triggerRules: false
+- prefab: Player
+  type: state, join
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>''
+    = ''cid•<long_playerID>'' AND <owner> != 0'
+  poke:
+  - prefab: BogWitch
+    pars: enigma•merchant291•ensure
+    delay: 1
+  - prefab: UpgradeStation
+    filter: int, enigma•merchant133•station, 1
+    pars: enigma•merchant291•retireHildir
+    delay: 1
+- prefab: BogWitch
+  type: create
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'''
+  poke:
+  - self: true
+    pars: enigma•merchant291•ensure
+    delay: 0.1
+- prefab: BogWitch
+  type: poke, enigma•merchant291•ensure
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<string_enigma•merchant133•site>'' = '''''
+  data: enigma•merchant133•begin
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•merchant291•ensure
+    delay: 0.1
+- prefab: BogWitch
+  type: poke, enigma•merchant291•ensure
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<string_enigma•merchant133•site>'' != '''''
+  bannedObjects:
+  - prefab: UpgradeStation
+    filters:
+    - int, enigma•merchant133•station, 1
+    - string, enigma•merchant133•site, <string_enigma•merchant133•site>
+    - int, enigma•merchant291•hut, 1
+    maxDistance: 25
+    maxHeight: 12
+  spawn:
+  - prefab: FireFlies
+    pos: -5.515513,5.365900,0.850030
+    rot: 180,0,0
+    snap: false
+    data: enigma•merchant291•hutCandidate
+    triggerRules: true
+    removeDelay: 3
+- name: enigma•merchant291•hutCandidate
+  ints:
+  - enigma•merchant291•candidate, 1
+  strings:
+  - enigma•merchant133•site, <string_enigma•merchant133•site>
+- prefab: FireFlies
+  type: create
+  filter: int, enigma•merchant291•candidate, 1
+  poke:
+  - self: true
+    pars: enigma•merchant291•resolve
+    delay: 0.1
+- prefab: FireFlies
+  type: poke, enigma•merchant291•resolve
+  condition: <int_enigma•merchant291•candidate> = 1 AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<string_enigma•merchant133•site>'
+    != '')
+  bannedObjects:
+  - prefab: UpgradeStation
+    filters:
+    - int, enigma•merchant133•station, 1
+    - string, enigma•merchant133•site, <string_enigma•merchant133•site>
+    - int, enigma•merchant291•hut, 1
+    maxDistance: 25
+    maxHeight: 12
+  - prefab: Piece
+    bannedFilter: long, creator, 0
+    maxDistance: 1.5
+    maxHeight: 3
+  bannedObjectsLimit: 1
+  poke:
+  - prefab: UpgradeStation
+    filters:
+    - int, enigma•merchant133•station, 1
+    - string, enigma•merchant133•site, <string_enigma•merchant133•site>
+    maxDistance: 35
+    maxHeight: 20
+    limit: 1
+    random: false
+    pars: enigma•merchant291•move, <x>, <z>, <y>, <a>
+- prefab: UpgradeStation
+  type: poke, enigma•merchant291•move
+  filter: int, enigma•merchant133•station, 1
+  bannedFilter: int, enigma•merchant291•hut, 1
+  data: enigma•merchant291•move
+  injectData: false
+  triggerRules: false
+- name: enigma•merchant291•move
+  position: <par1>,<par2>,<par3>
+  rotation: <par4>,0,0
+  ints:
+  - enigma•merchant291•hut, 1
+- prefab: FireFlies
+  type: poke, enigma•merchant291•resolve
+  condition: <int_enigma•merchant291•candidate> = 1 AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<string_enigma•merchant133•site>'
+    != '')
+  bannedObjects:
+  - prefab: UpgradeStation
+    filters:
+    - int, enigma•merchant133•station, 1
+    - string, enigma•merchant133•site, <string_enigma•merchant133•site>
+    maxDistance: 35
+    maxHeight: 20
+  - prefab: Piece
+    bannedFilter: long, creator, 0
+    maxDistance: 1.5
+    maxHeight: 3
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: UpgradeStation
+    pos: 0,0,0
+    rot: 0,0,0
+    snap: false
+    data: enigma•merchant291•hutStation
+    triggerRules: true
+- name: enigma•merchant291•hutStation
+  ints:
+  - enigma•merchant133•station, 1
+  - enigma•merchant291•hut, 1
+  strings:
+  - enigma•merchant133•site, <string_enigma•merchant133•site>
+- prefab: UpgradeStation
+  types:
+  - create
+  - poke, enigma•merchant291•retireHildir
+  filter: int, enigma•merchant133•station, 1
+  condition: '''•Hildir•'' IN ''<string_enigma•merchant133•site>'''
+  remove: true
+  triggerRules: false

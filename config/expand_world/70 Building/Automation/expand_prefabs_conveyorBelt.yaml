@@ -1,0 +1,244 @@
+- prefab: piece_chest_wood
+  type: change, InUse 0 1
+  separate: true
+  filters:
+  - surtlingCoreChest
+  - beltstationcost
+  poke:
+  - self: true
+    parameter: spawnbeltcontrol
+    delay: 0.1
+- prefab: piece_chest_wood
+  type: poke, spawnbeltcontrol
+  filters:
+  - surtlingCoreChest
+  - beltstationcost
+  - enigma•itemService•paymentFree
+  objects:
+  - prefab: Dverger
+    maxDistance: 6.0
+    filter: dvergrForemanCheck
+    maxHeight: 6
+  bannedObjects:
+  - prefab: itemstandh
+    maxDistance: 30
+    maxHeight: 30
+    filter: beltbuttonright
+  poke:
+  - self: true
+    parameter: enigma•conveyor21•stationClaim
+  - self: true
+    parameter: enigma•conveyor21•stationBuild
+  condition: <int_InUse> = 0 AND <int_enigma•conveyor21•stationClaim> = 0 AND <int_enigma•box•schema> = 0 AND <int_enigma•box•chestMarker> = 0 AND <item_SurtlingCore> = 20 AND <item_*> = 20
+  bannedFilters:
+  - int, enigma•bearCave•larder, 1
+  - int, plagueCureChest, 1
+  - int, townfall•paymentChest, 1
+  - int, arena•confirmation, 1
+  - int, arena•chest, 1
+  - int, bar188•barrel, 1
+  - int, bar348•barrel, 1
+  - int, pe•supplyBarrel118, 1
+  - int, enigma•dungeon•entranceReceipt, 1
+  - int, enigma•box•v20•chestBootstrap, 1
+  - int, enigma•box•chestMarker, 1
+  - int, isTradeShelf, 1
+  - int, Bosschest, 1
+  - int, IsGoblin, 1
+  - int, tfAFK•fixture, 1
+  - int, isCompleteHearthChest, 1
+  - int, isIncompleteHearthChest, 1
+  - int, enigma•winding•pantry, 1
+  - int, bp4•anchor, 1
+  - int, bossRaidHaul183, 1
+  - int, bossRaidRewardChest, 1
+  - int, enigma•wreath•serviceChest, 1
+  - int, bp4•schema, 1;2147483647
+  - nonsenseChestChecker
+  - int, enigma•box•schema, 20
+- prefab: Player
+  type: poke, congratulateForeman
+  commands:
+  - "s            <enigmaText.ConveyorBelt.StartedAConveyorSystemTypeSayConveyor>"
+# A placement must reach one left control and its own Off right control.
+- prefab: wood_floor,wood_roof_45,wood_stair
+  type: create
+  poke:
+  - prefab: itemstandh
+    maxDistance: 30
+    maxHeight: 30
+    filter: beltbuttonleftBlue
+    limit: 2
+    pars: enigma•conveyor•routeBuild, <zdo>, <pokecount_itemstandh=0>
+  condition: (<long_creator> != 0 AND <long_creator> != -123412)
+- prefab: itemstandh
+  type: poke, enigma•conveyor•routeBuild
+  filter: beltbuttonleftBlue
+  condition: (<par2> = 1) AND (<int_enigma•conveyor•taggedStation> = 0 OR '<string_enigma•conveyor•station>' != '')
+  poke:
+  - prefab: itemstandh
+    maxDistance: 2.25
+    maxHeight: 1
+    filters:
+    - beltbuttonright
+    - enigma•conveyor•pairedControl
+    limit: 2
+    pars: enigma•conveyor•prepareBuild, <par1>, <pokecount_1=0>
+- prefab: itemstandh
+  type: poke, enigma•conveyor•prepareBuild
+  filter: beltbuttonrightRed
+  condition: (<par2> = 1) AND (<int_enigma•conveyor•taggedStation> = 0 OR '<string_enigma•conveyor•station>' != '')
+  objects:
+  - prefab: itemstandh
+    maxDistance: 2.25
+    maxHeight: 1
+    filters:
+    - beltbuttonleft
+    - enigma•conveyor•pairedControl
+  objectsLimit: 1;1
+  poke:
+  - self: true
+    parameter: enigma•conveyor•initializePowerId
+  - target: <par1>
+    pars: enigma•conveyor•buildSegment, <string_ewp_enigma•conveyor•powerId>
+- prefab: itemstandh
+  type: poke, enigma•conveyor•initializePowerId
+  filter: beltbuttonrightRed
+  condition: "'<string_ewp_enigma•conveyor•powerId>' = ''"
+  data: enigma•conveyor•powerIdentity
+  injectData: true
+- prefab: wood_floor
+  type: poke, enigma•conveyor•buildSegment
+  condition: '''<par1>'' != '''' AND <long_creator> != 0 AND <long_creator> != -123412'
+  objects:
+  - prefab: itemstandh
+    maxDistance: 30
+    maxHeight: 30
+    filters:
+    - beltbuttonrightRed
+    - string, ewp_enigma•conveyor•powerId, <par1>
+  objectsLimit: 1;1
+  spawns:
+  - ashwood_halfwall_1x2, 0,0,0, 180,90,90, conveyorbuild2, true
+  - ashwood_halfwall_1x2, -1,0,0, 0,-90,-90, conveyorbuild, true
+  - ashwood_halfwall_1x2, 0,0,0, 180,90,90, conveyorbuildBLANK
+  - ashwood_halfwall_1x2, -1,0,0, 180,90,90, conveyorbuildBLANK
+  remove: true
+- prefab: wood_roof_45
+  type: poke, enigma•conveyor•buildSegment
+  condition: '''<par1>'' != '''' AND <long_creator> != 0 AND <long_creator> != -123412'
+  objects:
+  - prefab: itemstandh
+    maxDistance: 30
+    maxHeight: 30
+    filters:
+    - beltbuttonrightRed
+    - string, ewp_enigma•conveyor•powerId, <par1>
+  objectsLimit: 1;1
+  spawns:
+  - ashwood_halfwall_1x2, 0,0.293,-0.293, 0,-45,0, conveyorbuild, true
+  - ashwood_halfwall_1x2, 0,1,-1, 0,135,-180, conveyorbuild2, true
+  - ashwood_halfwall_1x2, 0,0.293,-0.293, 180,45,0, conveyorbuildBLANK
+  - ashwood_halfwall_1x2, 0,1,-1, 0,135,-180, conveyorbuildBLANK
+  remove: true
+- prefab: wood_stair
+  type: poke, enigma•conveyor•buildSegment
+  condition: '''<par1>'' != '''' AND <long_creator> != 0 AND <long_creator> != -123412'
+  objects:
+  - prefab: itemstandh
+    maxDistance: 30
+    maxHeight: 30
+    filters:
+    - beltbuttonrightRed
+    - string, ewp_enigma•conveyor•powerId, <par1>
+  objectsLimit: 1;1
+  spawns:
+  - ashwood_halfwall_1x2, 0,-0.293,0.293, 0,-45,-180, conveyorbuild, true
+  - ashwood_halfwall_1x2, 0,-1,1, 0,135,0, conveyorbuild2, true
+  - ashwood_halfwall_1x2, 0,-0.293,0.293, 180,45,-180, conveyorbuildBLANK
+  - ashwood_halfwall_1x2, 0,-1,1, 0,135,0, conveyorbuildBLANK
+  remove: true
+- prefab: piece_chest_wood
+  type: poke, enigma•conveyor21•stationClaim
+  filters:
+  - surtlingCoreChest
+  - beltstationcost
+  - enigma•itemService•paymentFree
+  condition: <int_InUse> = 0 AND <int_enigma•conveyor21•stationClaim> = 0 AND <int_enigma•box•schema> = 0 AND <int_enigma•box•chestMarker> = 0 AND <item_SurtlingCore> = 20 AND <item_*> = 20
+  data: enigma•conveyor21•stationClaim
+  injectData: true
+  bannedFilters:
+  - int, enigma•bearCave•larder, 1
+  - int, plagueCureChest, 1
+  - int, townfall•paymentChest, 1
+  - int, arena•confirmation, 1
+  - int, arena•chest, 1
+  - int, bar188•barrel, 1
+  - int, bar348•barrel, 1
+  - int, pe•supplyBarrel118, 1
+  - int, enigma•dungeon•entranceReceipt, 1
+  - int, enigma•box•v20•chestBootstrap, 1
+  - int, enigma•box•chestMarker, 1
+  - int, isTradeShelf, 1
+  - int, Bosschest, 1
+  - int, IsGoblin, 1
+  - int, tfAFK•fixture, 1
+  - int, isCompleteHearthChest, 1
+  - int, isIncompleteHearthChest, 1
+  - int, enigma•winding•pantry, 1
+  - int, bp4•anchor, 1
+  - int, bossRaidHaul183, 1
+  - int, bossRaidRewardChest, 1
+  - int, enigma•wreath•serviceChest, 1
+  - int, bp4•schema, 1;2147483647
+  - nonsenseChestChecker
+  - int, enigma•box•schema, 20
+- prefab: piece_chest_wood
+  type: poke, enigma•conveyor21•stationBuild
+  filters:
+  - surtlingCoreChest
+  - beltstationcost
+  - enigma•itemService•paymentFree
+  spawns:
+  - dvergrprops_lantern_standing, 0.875,-0.11,1.652, 135,0,-180, beltcontrol
+  - dvergrprops_lantern_standing, -0.875,-0.11,1.652, 135,0,-180, beltcontrol
+  - itemstandh, 0.875,0.12,1.067, -180,-28,0, beltbuttonleftcreate1, true
+  - itemstandh, -0.875,0.12,1.067, -180,-28,0, beltbuttonrightcreate1, true
+  - Piece_grausten_pillarbase_tapered, 0.875,-0.11,-0.523, 180,0,0, beltcontrol
+  - Piece_grausten_pillarbase_tapered, -0.875,-0.11,-0.523, 180,0,0, beltcontrol
+  - Piece_grausten_pillarbase_tapered, 0.875,0.21,-0.923, 180,0,0, beltcontrol
+  - Piece_grausten_pillarbase_tapered, -0.875,0.21,-0.923, 180,0,0, beltcontrol
+  remove: true
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 20
+    parameter: congratulateForeman
+    maxHeight: 20
+  condition: <int_InUse> = 0 AND <int_enigma•conveyor21•stationClaim> = 1 AND <item_SurtlingCore> = 20 AND <item_*> = 20
+  bannedFilters:
+  - int, enigma•bearCave•larder, 1
+  - int, plagueCureChest, 1
+  - int, townfall•paymentChest, 1
+  - int, arena•confirmation, 1
+  - int, arena•chest, 1
+  - int, bar188•barrel, 1
+  - int, bar348•barrel, 1
+  - int, pe•supplyBarrel118, 1
+  - int, enigma•dungeon•entranceReceipt, 1
+  - int, enigma•box•v20•chestBootstrap, 1
+  - int, enigma•box•chestMarker, 1
+  - int, isTradeShelf, 1
+  - int, Bosschest, 1
+  - int, IsGoblin, 1
+  - int, tfAFK•fixture, 1
+  - int, isCompleteHearthChest, 1
+  - int, isIncompleteHearthChest, 1
+  - int, enigma•winding•pantry, 1
+  - int, bp4•anchor, 1
+  - int, bossRaidHaul183, 1
+  - int, bossRaidRewardChest, 1
+  - int, enigma•wreath•serviceChest, 1
+  - int, bp4•schema, 1;2147483647
+  - nonsenseChestChecker
+  - int, enigma•box•schema, 20

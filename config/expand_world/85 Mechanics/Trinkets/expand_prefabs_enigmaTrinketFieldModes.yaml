@@ -1,0 +1,565 @@
+# Shackle listens to observed nonfatal hostile health loss. The wearer position anchors a fixed strike.
+# Both damage modes use transient markers and character-owner RPCs. Structures are outside the damage selector.
+- prefab: enigma•trinket•wildHostiles
+  type: change, health
+  bannedFilters:
+  - bool, boss, true
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, immortal, 1
+  - int, questMonster, 1
+  - int, enigma•summer•ally, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - int, isUberMonster, 1
+  - int, enigma•nemesis•identity, 1
+  - int, thisBlocksEmpowerSystem, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, enigma•bosstest33•owned, 1
+  - int, bf132•owned, 1
+  - int, trinketMinion, 1
+  - int, trinketEcho, 1
+  - int, enigma•trinket•game, 1
+  - int, enigma•crownRoots•trollRouting, 1
+  condition: <par2> > <par1> AND <par1> > 0 AND <realtime> >= <long_ewp_enigma•trinket•blastUntil=0>
+  poke:
+  - prefab: Player
+    filters:
+    - hasResoundingShackle
+    bannedFilters:
+    - int, dead, 1
+    - long, playerID, 0
+    maxDistance: 40
+    maxHeight: 25
+    limit: 1
+    pars: enigma•trinket•stormOnHit
+- prefab: Player
+  type: poke, enigma•trinket•stormOnHit
+  filter: hasResoundingShackle
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> =
+    0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '') AND (<realtime> >= <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>•trinket•storm=0>>)
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: FireFlies
+    filter: int, enigma•trinket•fuse, 2
+    maxDistance: 12
+    maxHeight: 12
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>•trinket•storm_<addlong_<realtime>_6>>
+  spawn:
+  - prefab: FireFlies
+    data: enigma•trinket•stormFuse
+    triggerRules: true
+    removeDelay: 3
+- prefab: FireFlies
+  type: create
+  filter: int, enigma•trinket•fuse, 1
+  bannedFilter: int, ewp_enigma•trinket•fuseSpent, 1
+  spawn:
+  - prefab: vfx_Burning
+    triggerRules: false
+    removeDelay: 3
+  - prefab: sfx_bloblava_death
+    triggerRules: false
+    removeDelay: 3
+  poke:
+  - self: true
+    pars: enigma•trinket•fuseFire, <long_ewp_enigma•trinket•fuseBorn>
+    delay: 1.5
+- prefab: FireFlies
+  type: poke, enigma•trinket•fuseFire
+  filter: int, enigma•trinket•fuse, 1
+  bannedFilter: int, ewp_enigma•trinket•fuseSpent, 1
+  condition: (<long_ewp_enigma•trinket•fuseBorn=0> = <par1>) AND (<par1> > 0)
+  data: int, ewp_enigma•trinket•fuseSpent, 1
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•trinket•dischargeFire, <par1>
+    delay: 0.01
+- prefab: FireFlies
+  type: poke, enigma•trinket•dischargeFire
+  filters:
+  - int, enigma•trinket•fuse, 1
+  - int, ewp_enigma•trinket•fuseSpent, 1
+  bannedFilter: int, ewp_enigma•trinket•fuseFired, 1
+  condition: (<long_ewp_enigma•trinket•fuseBorn=0> = <par1>) AND (<par1> > 0)
+  data: int, ewp_enigma•trinket•fuseFired, 1
+  injectData: true
+  spawn:
+  - prefab: fx_blobLava_explosion
+    triggerRules: false
+  - prefab: sfx_blobLava_explosion
+    triggerRules: false
+  poke:
+  - prefab: Player
+    filter: int, dead, 0
+    bannedFilters:
+    - int, dead, 1
+    - long, playerID, 0
+    limit: 48
+    maxDistance: 5.5
+    maxHeight: 5
+    pars: enigma•trinket•hitFire, <pos>
+  - prefab: enigma•trinket•wildHostiles
+    filter: float, health, 0.001;1000000
+    bannedFilters:
+    - bool, boss, true
+    - int, tamed, 1
+    - bool, MonsterAI.m_aggravatable, true
+    - int, arena•entity, 1
+    - int, bossRaidEntity, 1
+    - int, immortal, 1
+    - int, questMonster, 1
+    - int, enigma•summer•ally, 1
+    - int, isSlayerLord, 1
+    - int, isSuperSlayerLord, 1
+    - int, isUberMonster, 1
+    - int, enigma•nemesis•identity, 1
+    - int, thisBlocksEmpowerSystem, 1
+    - int, enigma•nonKillDeparture, 1
+    - int, enigma•creatureBirth24•retiring, 1
+    - int, enigma•bosstest33•owned, 1
+    - int, bf132•owned, 1
+    - int, trinketMinion, 1
+    - int, trinketEcho, 1
+    - int, enigma•trinket•game, 1
+    - int, enigma•crownRoots•trollRouting, 1
+    limit: 32
+    maxDistance: 5.5
+    maxHeight: 5
+    pars: enigma•trinket•hitFire, <pos>
+- prefab: Player,enigma•trinket•wildHostiles
+  type: poke, enigma•trinket•hitFire
+  condition: (('<prefab>' = 'Player' AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) OR ('<prefab>' != 'Player' AND <float_health=0> > 0)) AND (<int_dead=0> = 0) AND (<distance_<pos>_<par1>> <= 5.5) AND
+    (('<prefab>' != 'Player' OR (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0)))
+  bannedFilters:
+  - bool, boss, true
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, immortal, 1
+  - int, questMonster, 1
+  - int, enigma•summer•ally, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - int, isUberMonster, 1
+  - int, enigma•nemesis•identity, 1
+  - int, thisBlocksEmpowerSystem, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, enigma•bosstest33•owned, 1
+  - int, bf132•owned, 1
+  - int, trinketMinion, 1
+  - int, trinketEcho, 1
+  - int, enigma•trinket•game, 1
+  - int, enigma•crownRoots•trollRouting, 1
+  data: long, ewp_enigma•trinket•blastUntil, <addlong_<realtime>_3>
+  injectData: true
+  objectRpc:
+  - name: RPC_Damage
+    1: hit, fire=75 blunt=25 force=18 block=true dodge=true dir=<normalize_<sub_<pos>_<par1>>>
+- prefab: FireFlies
+  type: create
+  filter: int, enigma•trinket•fuse, 2
+  bannedFilter: int, ewp_enigma•trinket•fuseSpent, 1
+  spawn:
+  - prefab: sfx_StaffLightning_charge
+    triggerRules: false
+    removeDelay: 3
+  - prefab: fx_chainlightning_spread
+    triggerRules: false
+    removeDelay: 3
+  poke:
+  - self: true
+    pars: enigma•trinket•fuseStorm, <long_ewp_enigma•trinket•fuseBorn>
+    delay: 1.5
+- prefab: FireFlies
+  type: poke, enigma•trinket•fuseStorm
+  filter: int, enigma•trinket•fuse, 2
+  bannedFilter: int, ewp_enigma•trinket•fuseSpent, 1
+  condition: (<long_ewp_enigma•trinket•fuseBorn=0> = <par1>) AND (<par1> > 0)
+  data: int, ewp_enigma•trinket•fuseSpent, 1
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•trinket•dischargeStorm, <par1>
+    delay: 0.01
+- prefab: FireFlies
+  type: poke, enigma•trinket•dischargeStorm
+  filters:
+  - int, enigma•trinket•fuse, 2
+  - int, ewp_enigma•trinket•fuseSpent, 1
+  bannedFilter: int, ewp_enigma•trinket•fuseFired, 1
+  condition: (<long_ewp_enigma•trinket•fuseBorn=0> = <par1>) AND (<par1> > 0)
+  data: int, ewp_enigma•trinket•fuseFired, 1
+  injectData: true
+  spawn:
+  - prefab: fx_chainlightning_hit
+    triggerRules: false
+  poke:
+  - prefab: Player
+    filter: int, dead, 0
+    bannedFilters:
+    - int, dead, 1
+    - long, playerID, 0
+    limit: 48
+    maxDistance: 5.5
+    maxHeight: 5
+    pars: enigma•trinket•hitStorm, <pos>
+  - prefab: enigma•trinket•wildHostiles
+    filter: float, health, 0.001;1000000
+    bannedFilters:
+    - bool, boss, true
+    - int, tamed, 1
+    - bool, MonsterAI.m_aggravatable, true
+    - int, arena•entity, 1
+    - int, bossRaidEntity, 1
+    - int, immortal, 1
+    - int, questMonster, 1
+    - int, enigma•summer•ally, 1
+    - int, isSlayerLord, 1
+    - int, isSuperSlayerLord, 1
+    - int, isUberMonster, 1
+    - int, enigma•nemesis•identity, 1
+    - int, thisBlocksEmpowerSystem, 1
+    - int, enigma•nonKillDeparture, 1
+    - int, enigma•creatureBirth24•retiring, 1
+    - int, enigma•bosstest33•owned, 1
+    - int, bf132•owned, 1
+    - int, trinketMinion, 1
+    - int, trinketEcho, 1
+    - int, enigma•trinket•game, 1
+    - int, enigma•crownRoots•trollRouting, 1
+    limit: 32
+    maxDistance: 5.5
+    maxHeight: 5
+    pars: enigma•trinket•hitStorm, <pos>
+- prefab: Player,enigma•trinket•wildHostiles
+  type: poke, enigma•trinket•hitStorm
+  condition: (('<prefab>' = 'Player' AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) OR ('<prefab>' != 'Player' AND <float_health=0> > 0)) AND (<int_dead=0> = 0) AND (<distance_<pos>_<par1>> <= 5.5) AND
+    (('<prefab>' != 'Player' OR (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0)))
+  bannedFilters:
+  - bool, boss, true
+  - int, tamed, 1
+  - bool, MonsterAI.m_aggravatable, true
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, immortal, 1
+  - int, questMonster, 1
+  - int, enigma•summer•ally, 1
+  - int, isSlayerLord, 1
+  - int, isSuperSlayerLord, 1
+  - int, isUberMonster, 1
+  - int, enigma•nemesis•identity, 1
+  - int, thisBlocksEmpowerSystem, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, enigma•bosstest33•owned, 1
+  - int, bf132•owned, 1
+  - int, trinketMinion, 1
+  - int, trinketEcho, 1
+  - int, enigma•trinket•game, 1
+  - int, enigma•crownRoots•trollRouting, 1
+  data: long, ewp_enigma•trinket•blastUntil, <addlong_<realtime>_3>
+  injectData: true
+  objectRpc:
+  - name: RPC_Damage
+    1: hit, lightning=70 force=25 block=true dodge=true dir=<normalize_<sub_<pos>_<par1>>>
+- prefab: Player
+  type: say, trinket hunt
+  maxY: 1000
+  bannedObjectsLimit: 1
+  biomes: BlackForest,Mistlands
+  filter: hasIronBrooch
+  condition: ((('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner>
+    != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '') AND
+    ('<trim_<par>>' = 'trinket hunt') AND ('<load_<globalkey_enigma•world•id=unbound>•trinket•game•<i>•<j>>' = '')) AND (<realtime> >= <load_<globalkey_enigma•world•id=unbound>•trinket•game•<i>•<j>•pendingUntil=0>)
+  bannedObjects:
+  - prefab: Deer,Hare,Bjorn,Seeker
+    filter: int, enigma•trinket•game, 1
+    maxDistance: 80
+    maxHeight: 25
+  spawn:
+  - prefab: FireFlies
+    data: enigma•trinket•gameAnchor
+    triggerRules: true
+    removeDelay: 3
+  - prefab: vfx_Place_bed
+  - prefab: sfx_haldor_yea
+  exec: <save_<globalkey_enigma•world•id=unbound>•trinket•game•<i>•<j>•pendingUntil_<addlong_<realtime>_5>>
+- prefab: Player
+  type: say, trinket hunt
+  filter: hasIronBrooch
+  condition: ((('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner>
+    != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('<trim_<par>>' = 'trinket hunt')) AND (<realtime> >= <load_<globalkey_enigma•world•id=unbound>•trinket•game•<i>•<j>•pendingUntil=0>)
+    AND ('<load_<globalkey_enigma•world•id=unbound>•trinket•game•<i>•<j>>' = '')
+  fallback: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, Try open ground in the Black Forest or Mistlands."
+    3: int, 0
+- prefab: FireFlies
+  type: create
+  maxY: 1000
+  bannedObjectsLimit: 1
+  biomes: BlackForest,Mistlands
+  objects:
+  - prefab: Player
+    filters:
+    - hasIronBrooch
+    - long, playerID, <string_ewp_enigma•trinket•gameCid>
+    bannedFilters:
+    - int, dead, 1
+    - long, playerID, 0
+    maxDistance: 40
+    maxHeight: 15
+  condition: (<int_enigma•trinket•gameSite> = 1) AND (('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>'
+    != '') AND ('<load_<globalkey_enigma•world•id=unbound>•trinket•game•<i>•<j>>' = ''))
+  bannedObjects:
+  - prefab: Deer,Hare,Bjorn,Seeker
+    filter: int, enigma•trinket•game, 1
+    maxDistance: 80
+    maxHeight: 25
+  exec: <save_<string_ewp_enigma•trinket•gameZone>•pendingToken_<zdo>>
+  spawn:
+  - prefab: FireFlies
+    data: enigma•trinket•gameProbe
+    triggerRules: true
+    removeDelay: 2
+    pos: 0,0,0
+  - prefab: FireFlies
+    data: enigma•trinket•gameProbe
+    triggerRules: true
+    removeDelay: 2
+    pos: 3,4,0
+  - prefab: FireFlies
+    data: enigma•trinket•gameProbe
+    triggerRules: true
+    removeDelay: 2
+    pos: -3,4,0
+  poke:
+  - self: true
+    pars: enigma•trinket•gameAttemptEnd
+    delay: 2.5
+- prefab: FireFlies
+  condition: "<int_enigma•trinket•gameProbe> = 1"
+  type: create
+  maxY: 1000
+  biomes: BlackForest
+  objects:
+  - prefab: Player
+    filters:
+    - hasIronBrooch
+    - long, playerID, <string_ewp_enigma•trinket•gameCid>
+    bannedFilters:
+    - int, dead, 1
+    - long, playerID, 0
+    maxDistance: 40
+    maxHeight: 15
+  spawn:
+  - prefab: Deer
+    data: enigma•trinket•gamePrey
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•trinket•gameConfirmPrey
+    delay: 0.01
+- prefab: FireFlies
+  type: poke, enigma•trinket•gameConfirmPrey
+  filter: int, enigma•trinket•gameProbe, 1
+  biomes: BlackForest
+  objects:
+  - prefab: Deer
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, enigma•trinket•game, 1
+    - string, ewp_enigma•trinket•gameProbe, <zdo>
+  poke:
+  - target: <string_ewp_enigma•trinket•gameAnchor>
+    pars: enigma•trinket•gamePreyFound
+- prefab: FireFlies
+  type: poke, enigma•trinket•gamePredator
+  maxY: 1000
+  biomes: BlackForest,Mistlands
+  filter: int, enigma•trinket•gameSite, 1
+  bannedFilter: int, ewp_enigma•trinket•gamePredatorSent, 1
+  objects:
+  - prefab: Player
+    filters:
+    - hasIronBrooch
+    - long, playerID, <string_ewp_enigma•trinket•gameCid>
+    bannedFilters:
+    - int, dead, 1
+    - long, playerID, 0
+    maxDistance: 40
+    maxHeight: 15
+  data: int, ewp_enigma•trinket•gamePredatorSent, 1
+  injectData: true
+  spawn:
+  - prefab: FireFlies
+    data: enigma•trinket•gamePredatorProbe
+    triggerRules: true
+    removeDelay: 2
+    pos: 0,20,0
+- prefab: FireFlies
+  condition: "<int_enigma•trinket•gamePredatorProbe> = 1"
+  type: create
+  maxY: 1000
+  biomes: BlackForest
+  objects:
+  - prefab: Player
+    filters:
+    - hasIronBrooch
+    - long, playerID, <string_ewp_enigma•trinket•gameCid>
+    bannedFilters:
+    - int, dead, 1
+    - long, playerID, 0
+    maxDistance: 40
+    maxHeight: 15
+  spawn:
+  - prefab: Bjorn
+    data: enigma•trinket•gameOrigin
+    triggerRules: false
+- prefab: FireFlies
+  condition: "<int_enigma•trinket•gameProbe> = 1"
+  type: create
+  maxY: 1000
+  biomes: Mistlands
+  objects:
+  - prefab: Player
+    filters:
+    - hasIronBrooch
+    - long, playerID, <string_ewp_enigma•trinket•gameCid>
+    bannedFilters:
+    - int, dead, 1
+    - long, playerID, 0
+    maxDistance: 40
+    maxHeight: 15
+  spawn:
+  - prefab: Hare
+    data: enigma•trinket•gamePrey
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•trinket•gameConfirmPrey
+    delay: 0.01
+- prefab: FireFlies
+  type: poke, enigma•trinket•gameConfirmPrey
+  filter: int, enigma•trinket•gameProbe, 1
+  biomes: Mistlands
+  objects:
+  - prefab: Hare
+    maxDistance: 4
+    maxHeight: 4
+    filters:
+    - int, enigma•trinket•game, 1
+    - string, ewp_enigma•trinket•gameProbe, <zdo>
+  poke:
+  - target: <string_ewp_enigma•trinket•gameAnchor>
+    pars: enigma•trinket•gamePreyFound
+- prefab: FireFlies
+  condition: "<int_enigma•trinket•gamePredatorProbe> = 1"
+  type: create
+  maxY: 1000
+  biomes: Mistlands
+  objects:
+  - prefab: Player
+    filters:
+    - hasIronBrooch
+    - long, playerID, <string_ewp_enigma•trinket•gameCid>
+    bannedFilters:
+    - int, dead, 1
+    - long, playerID, 0
+    maxDistance: 40
+    maxHeight: 15
+  spawn:
+  - prefab: Seeker
+    data: enigma•trinket•gameOrigin
+    triggerRules: false
+- prefab: Player
+  type: poke, enigma•trinket•gameOpened
+  condition: (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0>
+    = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('cid•<cid>' = 'cid•<par1>')
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    1: vec, 0,0,-30000
+    2: int, 1
+    3: userinfo,
+    4: string, <enigmaText.TrinketModesI31.GameOpened>
+
+# Prey birth settles the site even if the later predator probe finds no ground.
+- prefab: FireFlies
+  type: poke, enigma•trinket•gamePreyFound
+  filter: int, enigma•trinket•gameSite, 1
+  bannedFilter: int, ewp_enigma•trinket•gameConfirmed, 1
+  data: int, ewp_enigma•trinket•gameConfirmed, 1
+  injectData: true
+  exec: <save_<string_ewp_enigma•trinket•gameZone>_opened:<realtime>> <save_<string_ewp_enigma•trinket•gameZone>•pendingUntil_0>
+  poke:
+  - target: <string_ewp_enigma•trinket•gameActor>
+    pars: enigma•trinket•gameOpened, <string_ewp_enigma•trinket•gameCid>
+  - self: true
+    pars: enigma•trinket•gamePredator
+- prefab: FireFlies
+  type: poke, enigma•trinket•gameAttemptEnd
+  filter: int, enigma•trinket•gameSite, 1
+  bannedFilter: int, ewp_enigma•trinket•gameConfirmed, 1
+  condition: "'<load_<string_ewp_enigma•trinket•gameZone>•pendingToken>' = '<zdo>'"
+  exec: <save_<string_ewp_enigma•trinket•gameZone>•pendingUntil_0>
+  poke:
+  - target: <string_ewp_enigma•trinket•gameActor>
+    pars: enigma•placement•huntFailed, <string_ewp_enigma•trinket•gameCid>
+- prefab: FireFlies
+  type: destroy
+  filter: int, enigma•trinket•gameSite, 1
+  bannedFilter: int, ewp_enigma•trinket•gameConfirmed, 1
+  condition: '''<load_<string_ewp_enigma•trinket•gameZone>•pendingToken>'' = ''<zdo>'' AND <addlong_0_<load_<string_ewp_enigma•trinket•gameZone>•pendingUntil=0>> > 0'
+  exec: <save_<string_ewp_enigma•trinket•gameZone>•pendingUntil_0>
+  poke:
+  - target: <string_ewp_enigma•trinket•gameActor>
+    pars: enigma•placement•huntFailed, <string_ewp_enigma•trinket•gameCid>
+  separate: true
+  triggerRules: false
+- prefab: Player
+  type: poke, enigma•placement•huntFailed
+  condition: "'<par1>' = '<long_playerID>'"
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    1: vec, 0,0,-30000
+    2: int, 1
+    3: userinfo,
+    4: "string, Try another spot for game."
+
+- prefab: Player
+  type: say, trinket hunt
+  filter: hasIronBrooch
+  condition: >-
+    (<realtime> < <load_<globalkey_enigma•world•id=unbound>•trinket•game•<i>•<j>•pendingUntil=0>) AND (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '') AND ('<trim_<par>>' = 'trinket hunt') AND '<load_<globalkey_enigma•world•id=unbound>•trinket•game•<i>•<j>>' = ''
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, A hunt is already starting here."
+    3: int, 0
+  fallback: true
+- prefab: Player
+  type: say, trinket hunt
+  filter: hasIronBrooch
+  condition: >-
+    ('<load_<globalkey_enigma•world•id=unbound>•trinket•game•<i>•<j>>' != '') AND (('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<pid>' != '' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0) AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '') AND ('<trim_<par>>' = 'trinket hunt')
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, This area was already hunted."
+    3: int, 0
+  fallback: true

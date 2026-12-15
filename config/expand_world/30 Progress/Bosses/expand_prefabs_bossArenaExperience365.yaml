@@ -1,0 +1,2126 @@
+- name: br365Lightning
+  persistent: false
+- name: br365LootHold
+  ints:
+  - br365LootHold, 1
+- name: br365CombatFade
+  ints:
+  - br365FadeIssued, 1
+  - enigma•nonKillDeparture, 1
+- prefab: MonsterAI,FrozenKing,FrozenKing_p2,FrozenKing_p3,TentaRoot
+  type: poke, br365MarkCombatFade
+  filter: int, bossRaidEntity, 1
+  data: br365CombatFade
+  injectData: true
+  separate: true
+- prefab: Skull1
+  type: poke, br365MarkCompletion
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  data: int, br365NormalCompletion, 1
+  injectData: true
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, bossRaidParticipantState, 1
+    - int, br318Arrived, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 8
+    maxHeight: 20
+    parameter: br318ObserveDestination <string_bossRaidAttemptZdo>
+  separate: true
+- name: brVIIIExitPeer
+  ints:
+  - brVIIIExitPeer, 1
+  strings:
+  - bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+  - tag, Arena-return-<string_bossRaidAttemptZdo>
+  floats:
+  - health, -1
+  - WearNTear.m_health, -1
+  bools:
+  - WearNTear.m_noSupportWear, true
+  - WearNTear.m_noRoofWear, true
+  - TeleportWorld.m_allowAllItems, true
+- name: br365Exit
+  ints:
+  - br365Exit, 1
+  strings:
+  - bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+  - tag, Arena-return-<string_bossRaidAttemptZdo>
+  - overrideHoverName, Return to your entrance
+  floats:
+  - health, -1
+  - WearNTear.m_health, -1
+  bools:
+  - WearNTear.m_noSupportWear, true
+  - WearNTear.m_noRoofWear, true
+  - TeleportWorld.m_allowAllItems, true
+- prefab: Skull1
+  type: poke, br365OpenLoot
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 3;4
+  - int, br365NormalCompletion, 1
+  - int, br365LootOpen, 0
+  condition: '''<string_bossRaidAttemptZdo>'' != '''' AND <int_br329TechnicalEnd> != 1'
+  data: int, br365LootOpen, 1
+  injectData: true
+  spawn:
+  - prefab: portal_wood
+    data: br365Exit
+    pos: 0,8,<br3052•eikExitOffset•<eq_<int_bossRaidBossId>_1>>
+    triggerRules: false
+  - prefab: fx_Lightning
+    removeDelay: 2
+    data: br365Lightning
+    pos: 0,8,0
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: brVIIIEnsureExitPeer
+    delay: 0.1
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 8
+    maxHeight: 20
+    parameter: br365HoldParticipant
+  # Chain after loot opens. Positive delay lets EWP commit this handler's injected data before settlement.
+  - self: true
+    pars: bf393SettleOutcome, <string_bossRaidAttemptZdo>
+    delay: 1
+  - self: true
+    pars: br365ClearCombat, <string_bossRaidAttemptZdo>
+    delay: 0.3
+  - prefab: Player
+    maxDistance: 220
+    maxHeight: 160
+    pars: br365LootNotice, <string_bossRaidAttemptZdo>, <int_bossRaidVictory>
+    delay: 1
+  separate: true
+- prefab: Skull1
+  type: poke, br365HoldParticipant
+  filter: int, bossRaidParticipant, 1
+  condition: <int_br318Arrived> = 1 AND <int_bossRaidReturned183> != 1
+  data: br365LootHold
+  injectData: true
+  separate: true
+- prefab: Skull1
+  type: poke, bossRaidParticipantEnd 0
+  filters:
+  - int, bossRaidParticipant, 1
+  - int, br365LootHold, 1
+  data: bossRaidParticipantPendingReturn
+  injectData: true
+  separate: true
+- prefab: Skull1
+  type: poke, br365ClearCombat
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 3;4
+  - int, br365LootOpen, 1
+  condition: '''<par1>'' != '''' AND ''attempt•<par1>'' = ''attempt•<string_bossRaidAttemptZdo>'''
+  poke:
+  - self: true
+    parameter: bossRaidAlliesCleanup183 <par1>
+  - prefab: MonsterAI,FrozenKing,FrozenKing_p2,FrozenKing_p3,TentaRoot
+    filters:
+    - int, bossRaidEntity, 1
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 300
+    maxHeight: 300
+    parameter: br365FadeCombat
+  separate: true
+- prefab: MonsterAI,FrozenKing,FrozenKing_p2,FrozenKing_p3,TentaRoot
+  type: poke, br365FadeCombat
+  filter: int, bossRaidEntity, 1
+  condition: <int_br365FadeIssued> != 1
+  poke:
+  - self: true
+    parameter: br365MarkCombatFade
+  spawn:
+  - prefab: fx_Lightning
+    removeDelay: 2
+    data: br365Lightning
+    triggerRules: false
+  remove: true
+  removeDelay: 0.35
+  triggerRules: false
+  separate: true
+- prefab: Player
+  type: poke, br365LootNotice
+  keys: <cid>bossraidactive 1
+  condition: '''attempt•<load_<cid>enigma•bossRaid•activeAttempt>'' = ''attempt•<par1>'' AND <par2> = 1'
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': 'string, Victory! Take the center arch or /say return.'
+  separate: true
+- prefab: Player
+  type: poke, br365LootNotice
+  keys: <cid>bossraidactive 1
+  condition: '''attempt•<load_<cid>enigma•bossRaid•activeAttempt>'' = ''attempt•<par1>'' AND <par2> = 0'
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': 'string, Time’s up. Take the center arch or /say return.'
+  separate: true
+- prefab: Player
+  type: poke, brPerfLootStep
+  keys: <cid>bossraidactive 1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND ''attempt•<par1>'' = ''attempt•<load_<cid>enigma•bossRaid•activeAttempt>''
+    AND ''cid•<par2>'' = ''cid•<cid>'''
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 3;4
+    - int, br365LootOpen, 1
+    - string, bossRaidAttemptZdo, <load_<cid>enigma•bossRaid•activeAttempt>
+    maxDistance: 220
+    maxHeight: 160
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, br365LootHold, 1
+    - string, bossRaidParticipantCid, <cid>
+    - string, bossRaidAttemptZdo, <load_<cid>enigma•bossRaid•activeAttempt>
+    maxDistance: 220
+    maxHeight: 160
+  bannedObjects:
+  - prefab: portal_wood
+    filters:
+    - int, br365Exit, 1
+    - string, bossRaidAttemptZdo, <load_<cid>enigma•bossRaid•activeAttempt>
+    maxDistance: 4
+    maxHeight: 6
+  bannedObjectsLimit: 1
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, br365LootHold, 1
+    - string, bossRaidParticipantCid, <cid>
+    - string, bossRaidAttemptZdo, <load_<cid>enigma•bossRaid•activeAttempt>
+    - int, br365ExitArmed, 0
+    maxDistance: 220
+    maxHeight: 160
+    parameter: br365ArmExit <cid>
+    limit: 1
+  separate: true
+- prefab: Skull1
+  type: poke, br365ArmExit
+  filters:
+  - int, bossRaidParticipant, 1
+  - int, br365LootHold, 1
+  - int, br365ExitArmed, 0
+  - string, bossRaidParticipantCid, <par1>
+  data: int, br365ExitArmed, 1
+  injectData: true
+  separate: true
+- prefab: Player
+  type: poke, brPerfLootStep
+  keys: <cid>bossraidactive 1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND ''attempt•<par1>'' = ''attempt•<load_<cid>enigma•bossRaid•activeAttempt>''
+    AND ''cid•<par2>'' = ''cid•<cid>'''
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 3;4
+    - int, br365LootOpen, 1
+    - string, bossRaidAttemptZdo, <load_<cid>enigma•bossRaid•activeAttempt>
+    maxDistance: 220
+    maxHeight: 160
+  - prefab: portal_wood
+    filters:
+    - int, br365Exit, 1
+    - string, bossRaidAttemptZdo, <load_<cid>enigma•bossRaid•activeAttempt>
+    maxDistance: 2
+    maxHeight: 5
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, br365LootHold, 1
+    - string, bossRaidParticipantCid, <cid>
+    - string, bossRaidAttemptZdo, <load_<cid>enigma•bossRaid•activeAttempt>
+    - int, br365ExitArmed, 1
+    - int, bossRaidReturned183, 0
+    maxDistance: 220
+    maxHeight: 160
+    limit: 1
+    pars: br365VoluntaryReturn, <cid>, <zdo>, <load_<cid>enigma•bossRaid•activeAttempt>
+  separate: true
+- prefab: Player
+  types:
+  - say, return
+  - say, leavearena
+  - say, leave arena
+  - say, returnraid
+  keys: <cid>bossraidactive 1
+  condition: ('<trim_<par>>' = 'return' OR '<trim_<par>>' = 'leavearena' OR '<trim_<par>>' = 'leave arena' OR '<trim_<par>>' = 'returnraid') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'
+    AND <owner> != 0 AND <int_dead> = 0)
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 3;4
+    - int, br365LootOpen, 1
+    - string, bossRaidAttemptZdo, <load_<cid>enigma•bossRaid•activeAttempt>
+    maxDistance: 220
+    maxHeight: 160
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, br365LootHold, 1
+    - string, bossRaidParticipantCid, <cid>
+    - string, bossRaidAttemptZdo, <load_<cid>enigma•bossRaid•activeAttempt>
+    - int, bossRaidReturned183, 0
+    maxDistance: 220
+    maxHeight: 160
+    limit: 1
+    pars: br365VoluntaryReturn, <cid>, <zdo>, <load_<cid>enigma•bossRaid•activeAttempt>
+- name: br365ReturnAccepted
+  ints:
+  - bossRaidParticipantState, 2
+  - br365ReturnRequested, 1
+  strings:
+  - bossRaidParticipantPlayerZdo, <par2>
+- prefab: Skull1
+  type: poke, br365VoluntaryReturn
+  filters:
+  - int, bossRaidParticipant, 1
+  - int, br365LootHold, 1
+  - int, bossRaidReturned183, 0
+  - string, bossRaidParticipantCid, <par1>
+  - string, bossRaidAttemptZdo, <par3>
+  condition: ('<par1>' != '' AND '<par2>' != '' AND '<par3>' != '' AND <load_<par1>bossraidactive=0> = 1 AND 'attempt•<par3>' = 'attempt•<load_<par1>enigma•bossRaid•activeAttempt>')
+    AND '<string_bossRaidParticipantBoss>' != 'eikthyr'
+  data: br365ReturnAccepted
+  injectData: true
+  poke:
+  - target: <par2>
+    parameter: bossRaidCacheParticipantRoute <zdo> <par3> <par1>
+  - self: true
+    parameter: bossRaidParticipantReturn
+    delay: 0.1
+  - self: true
+    parameter: bossRaidParticipantRetryVictory
+    delay: 0.2
+  - prefab: Player_tombstone
+    filter: long, owner, <par1>
+    position: <float_bossRaidArenaX>,<float_bossRaidArenaZ>,<float_bossRaidArenaY>
+    maxDistance: 220
+    maxHeight: 160
+    limit: 1
+    parameter: bossRaidMoveTombstone <float_bossRaidReturnX> <float_bossRaidReturnZ> <float_bossRaidReturnY> <par1> <par3> <float_bossRaidArenaX> <float_bossRaidArenaZ>
+      <float_bossRaidArenaY>
+  separate: true
+- prefab: Skull1
+  type: poke, bossRaidTimeout
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: (<long_br329TimeoutGeneration=0> = 0 OR ('generation•<par1>' = 'generation•<long_br329TimeoutGeneration>' AND 'attempt•<par2>' = 'attempt•<string_bossRaidAttemptZdo>'))
+    AND <long_br329FightUntil> > <realtime> AND <realtime> >= <long_br365NextNoticeAt> AND (<int_bossRaidBossId> = 1 OR <sublong_<long_br329FightUntil>_<realtime>> > 30)
+  data: long, br365NextNoticeAt, <addlong_<realtime>_<br3053•noticeTick•<eq_<int_bossRaidBossId>_1>>>
+  injectData: true
+  poke:
+  - prefab: Player
+    maxDistance: 220
+    maxHeight: 160
+    pars: br365TimeNotice, <string_bossRaidAttemptZdo>, <max_0_<sublong_<long_br329FightUntil>_<realtime>>>
+  separate: true
+- prefab: Player
+  type: poke, br365TimeNotice
+  keys: <cid>bossraidactive 1
+  condition: '''attempt•<par1>'' = ''attempt•<load_<cid>enigma•bossRaid•activeAttempt>'''
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, TopLeft
+    '2': 'string, Boss fight: <par2> seconds remain.'
+    '3': int, 0
+  separate: true
+- prefab: Player
+  type: poke, br365VisitorNotice
+  keys: <cid>bossraidactive 1
+  condition: '''attempt•<par1>'' = ''attempt•<load_<cid>enigma•bossRaid•activeAttempt>'''
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <par2> comes to defend <par_3=the Forsaken>!
+  separate: true
+- prefab: Skull1
+  type: poke, br365EnsureExit
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 3;4
+  - int, br365LootOpen, 1
+  bannedObjects:
+  - prefab: portal_wood
+    filters:
+    - int, br365Exit, 1
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 20
+    maxHeight: 20
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: portal_wood
+    data: br365Exit
+    pos: 0,8,<br3052•eikExitOffset•<eq_<int_bossRaidBossId>_1>>
+    triggerRules: false
+  separate: true
+  poke:
+  - self: true
+    parameter: brVIIIEnsureExitPeer
+    delay: 0.1
+- prefab: Player
+  type: poke, brPerfLootStep
+  keys: <cid>bossraidactive 1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND ''attempt•<par1>'' = ''attempt•<load_<cid>enigma•bossRaid•activeAttempt>''
+    AND ''cid•<par2>'' = ''cid•<cid>'''
+  bannedObjects:
+  - prefab: portal_wood
+    filters:
+    - int, br365Exit, 1
+    - string, bossRaidAttemptZdo, <load_<cid>enigma•bossRaid•activeAttempt>
+    maxDistance: 240
+    maxHeight: 180
+  bannedObjectsLimit: 1
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 3;4
+    - int, br365LootOpen, 1
+    - string, bossRaidAttemptZdo, <load_<cid>enigma•bossRaid•activeAttempt>
+    maxDistance: 220
+    maxHeight: 160
+    parameter: br365EnsureExit
+    limit: 1
+  separate: true
+- prefab: Skull1
+  type: poke, brVIIIResetPreviousArena
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 3;4
+  poke:
+  - prefab: portal_wood
+    filters:
+    - int, br365Exit, 1
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 20
+    maxHeight: 20
+    parameter: br365RemoveExit
+  - prefab: portal_wood
+    filters:
+    - int, brVIIIExitPeer, 1
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 20
+    maxHeight: 20
+    parameter: brVIIIRemoveExitPeer
+  separate: true
+- prefab: portal_wood
+  type: poke, br365RemoveExit
+  filter: int, br365Exit, 1
+  remove: true
+  triggerRules: false
+  separate: true
+- prefab: Skull1
+  type: create
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 3;4
+  - int, br365NormalCompletion, 1
+  - int, br365LootOpen, 0
+  poke:
+  - self: true
+    parameter: br365OpenLoot
+    delay: 0.05
+  separate: true
+- prefab: Skull1
+  type: create
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 3;4
+  - int, br365LootOpen, 1
+  poke:
+  - self: true
+    parameter: br365EnsureExit
+    delay: 0.1
+  - self: true
+    parameter: br365ClearCombat <string_bossRaidAttemptZdo>
+    delay: 1
+  separate: true
+- prefab: Skull1
+  type: poke, br365EventBirth9
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0>
+  spawn:
+  - prefab: Greydwarf
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: -18,10,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Greydwarf_Elite
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 0,-18,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Greydwarf
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 18,10,1
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 22
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth10
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0>
+  spawn:
+  - prefab: Draugr
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: -18,0,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Blob
+    data: enigma219•connect•parent•bossRaidAddBlob
+    pos: 0,18,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Draugr
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 18,0,1
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 22
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth11
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0>
+  spawn:
+  - prefab: Wolf
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: -16,-12,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Fenring
+    data: enigma219•connect•parent•bossRaidAddFenring
+    pos: 16,12,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Wolf
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 0,18,1
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 22
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth12
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0>
+  spawn:
+  - prefab: Goblin
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: -18,10,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: GoblinBrute
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 0,-18,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Goblin
+    data: enigma219•connect•parent•bossRaidAddBetrayer
+    pos: 18,10,1
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 22
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth13
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0> AND <int_bossRaidBossId> != 1
+  spawn:
+  - prefab: Seeker
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: -18,0,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: SeekerBrute
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 18,0,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Tick
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 0,18,1
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 22
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth13
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0> AND <int_bossRaidBossId> = 1
+  objectsLimit: 1
+  objects:
+  - prefab: SeekerQueen,Aspect_SeekerQueen
+    filters:
+    - int, br359Visitor, 1
+    - int, dead, 0
+    - int, br359Site, 1
+    - int, bossRaidBossId, 6
+    - string, br359World, <globalkey_enigma•world•id=unbound>
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    - long, br359Until, <addlong_<realtime>_1>;9223372036854775807
+    maxDistance: 110
+    maxHeight: 80
+  spawn:
+  - prefab: Seeker
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: -18,0,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: SeekerBrute
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 18,0,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Tick
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 0,18,1
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 22
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth14
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0>
+  spawn:
+  - prefab: Charred_Archer
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: -18,10,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Charred_Melee
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 0,-18,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Charred_Twitcher
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 18,10,1
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 22
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth15
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0>
+  spawn:
+  - prefab: Troll
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 22,0,1
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 24
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth16
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0>
+  spawn:
+  - prefab: Morgen
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: -22,0,1
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 24
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth79
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0>
+  spawn:
+  - prefab: Greydwarf
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: -16,12,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Greydwarf_Shaman
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 16,12,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Greydwarf_Elite
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 0,-18,1
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 22
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth82
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0>
+  spawn:
+  - prefab: Greydwarf
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: -16,10,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Greydwarf_Elite
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 0,-18,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Greydwarf
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 16,10,1
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 22
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth83
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0>
+  spawn:
+  - prefab: Troll
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 22,0,1
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 24
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth85
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0>
+  spawn:
+  - prefab: Greydwarf_Shaman
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 0,20,1
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 24
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth87
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0>
+  spawn:
+  - prefab: Blob
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: -16,12,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Ooze
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 0,-18,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Blob
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 16,12,1
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 22
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth88
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0>
+  spawn:
+  - prefab: BlobElite
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 0,20,1
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 24
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth89
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0>
+  spawn:
+  - prefab: Draugr
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: -18,0,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Draugr_Elite
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 0,18,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Draugr
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 18,0,1
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 22
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth93
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0>
+  spawn:
+  - prefab: Hatchling
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: -20,10,8
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Hatchling
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 0,-20,8
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Hatchling
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 20,10,8
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 22
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth95
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0>
+  spawn:
+  - prefab: Wolf
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: -18,-12,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Fenring
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 18,12,1
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 23
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth100
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0>
+  spawn:
+  - prefab: Goblin
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: -16,12,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: GoblinBrute
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 0,-18,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Goblin
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 16,12,1
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 22
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth101
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0>
+  spawn:
+  - prefab: GoblinShaman
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: -20,0,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: GoblinArcher
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 20,0,1
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 23
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth105
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0>
+  spawn:
+  - prefab: SeekerBrood
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: -16,12,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Seeker
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 0,-18,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: SeekerBrood
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 16,12,1
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 22
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth106
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0>
+  spawn:
+  - prefab: SeekerBrute
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 20,0,1
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 24
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth107
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0>
+  spawn:
+  - prefab: Tick
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: -16,-10,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Tick
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 0,18,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Tick
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 16,-10,1
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 22
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth108
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0>
+  spawn:
+  - prefab: Gjall
+    chance: 0.5
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 0,24,12
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 24
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth110
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0>
+  spawn:
+  - prefab: Charred_Archer
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: -16,12,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Charred_Melee
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 0,-18,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Charred_Twitcher
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 16,12,1
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 22
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth111
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0>
+  spawn:
+  - prefab: Charred_Mage
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: -20,0,1
+    connect: <zdo>
+    triggerRules: true
+  - prefab: Charred_Mage
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 20,0,1
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 23
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365EventBirth113
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: ('<par1>' != '' AND 'attempt•<par1>' = 'attempt•<string_bossRaidAttemptZdo>' AND <long_br329FightUntil> > <realtime>) AND <par2> != 0 AND <par2> = <load_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending=0>
+  spawn:
+  - prefab: Morgen
+    data: enigma219•connect•parent•bossRaidAddCommon
+    pos: 22,0,1
+    connect: <zdo>
+    triggerRules: true
+  separate: true
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidAdd, 1
+    - int, dead, 0
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 300
+    maxHeight: 300
+  bannedObjectsLimit: 24
+  exec: <save_bf393•wave•<globalkey_enigma•world•id=unbound>•<string_bossRaidAttemptZdo>•pending_0>
+- prefab: Skull1
+  type: poke, br365AllyBirth17
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''attempt•<par1>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND <long_br329FightUntil> > <realtime> AND <int_bossRaidAllyTier1>
+    >= 1'
+  spawn:
+  - prefab: Dverger
+    data: bossRaidAllySlot183_5
+    pos: -8,-24,1
+    triggerRules: false
+    owner: 0
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 5
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+  bannedObjectsLimit: 1
+  poke:
+  - self: true
+    parameter: bossRaidAllyWakeSlot183_5 <par1>
+    delay: 0.2
+  separate: true
+- prefab: Skull1
+  type: poke, br365AllyBirth19
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''attempt•<par1>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND <long_br329FightUntil> > <realtime> AND <int_bossRaidAllyTier2>
+    >= 1'
+  spawn:
+  - prefab: <bf393MagePrefab>
+    owner: 0
+    data: bossRaidAllySlot183_6
+    pos: 8,-24,1
+    triggerRules: false
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 6
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+  bannedObjectsLimit: 1
+  poke:
+  - self: true
+    parameter: bossRaidAllyWakeSlot183_6 <par1>
+    delay: 0.2
+  separate: true
+- prefab: Skull1
+  type: poke, br365AllyBirth21
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''attempt•<par1>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND <long_br329FightUntil> > <realtime> AND <int_bossRaidAllyTier3>
+    >= 1'
+  spawn:
+  - prefab: GoblinShaman
+    data: bossRaidAllySlot183_7
+    pos: -24,-8,1
+    triggerRules: false
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 7
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+  bannedObjectsLimit: 1
+  poke:
+  - self: true
+    parameter: bossRaidAllyWakeSlot183_7 <par1>
+    delay: 0.2
+  separate: true
+- prefab: Skull1
+  type: poke, br365AllyBirth23
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''attempt•<par1>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND <long_br329FightUntil> > <realtime> AND <int_bossRaidAllyTier4>
+    >= 1'
+  spawn:
+  - prefab: Dverger
+    owner: 0
+    data: bossRaidAllySlot183_8
+    pos: -8,-8,1
+    triggerRules: false
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 8
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+  bannedObjectsLimit: 1
+  poke:
+  - self: true
+    parameter: bossRaidAllyWakeSlot183_8 <par1>
+    delay: 0.2
+  separate: true
+- prefab: Skull1
+  type: poke, br365AllyBirth25
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''attempt•<par1>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND <long_br329FightUntil> > <realtime>'
+  spawn:
+  - prefab: DvergerMageSupport
+    owner: 0
+    data: bossRaidAllySlot183_9
+    pos: 8,-8,1
+    triggerRules: false
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 9
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+  bannedObjectsLimit: 1
+  poke:
+  - self: true
+    parameter: bossRaidAllyWakeSlot183_9 <par1>
+    delay: 0.2
+  separate: true
+- prefab: Skull1
+  type: poke, br365AllyBirth27
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''attempt•<par1>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND <long_br329FightUntil> > <realtime> AND <int_bossRaidAllyTier5>
+    >= 1'
+  spawn:
+  - prefab: GoblinShaman
+    data: bossRaidAllySlot183_10
+    pos: 24,-8,1
+    triggerRules: false
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 10
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+  bannedObjectsLimit: 1
+  poke:
+  - self: true
+    parameter: bossRaidAllyWakeSlot183_10 <par1>
+    delay: 0.2
+  separate: true
+- prefab: Skull1
+  type: poke, br365AllyBirth29
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''attempt•<par1>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND <long_br329FightUntil> > <realtime>'
+  spawn:
+  - prefab: GoblinShaman
+    data: bossRaidAllySlot183_11
+    pos: -24,8,1
+    triggerRules: false
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 11
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+  bannedObjectsLimit: 1
+  poke:
+  - self: true
+    parameter: bossRaidAllyWakeSlot183_11 <par1>
+    delay: 0.2
+  separate: true
+- prefab: Skull1
+  type: poke, br365AllyBirth31
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''attempt•<par1>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND <long_br329FightUntil> > <realtime> AND <int_bossRaidAllyTier6>
+    >= 1'
+  spawn:
+  - prefab: <bf393MagePrefab>
+    owner: 0
+    data: bossRaidAllySlot183_12
+    pos: -8,8,1
+    triggerRules: false
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 12
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+  bannedObjectsLimit: 1
+  poke:
+  - self: true
+    parameter: bossRaidAllyWakeSlot183_12 <par1>
+    delay: 0.2
+  separate: true
+- prefab: Skull1
+  type: poke, br365AllyBirth33
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''attempt•<par1>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND <long_br329FightUntil> > <realtime> AND <int_bossRaidAllyTier7>
+    >= 1'
+  spawn:
+  - prefab: JotunWitch
+    data: bossRaidAllySlot183_13
+    pos: 8,8,1
+    triggerRules: false
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 13
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+  bannedObjectsLimit: 1
+  poke:
+  - prefab: JotunWitch
+    offset: 8,8,1
+    maxDistance: 1
+    maxHeight: 2
+    limit: 2
+    pars: e6•jotunReg•register
+  - self: true
+    parameter: bossRaidAllyWakeSlot183_13 <par1>
+    delay: 0.2
+  separate: true
+- prefab: Skull1
+  type: poke, br365AllyBirth35
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''attempt•<par1>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND <long_br329FightUntil> > <realtime> AND <int_bossRaidAllyTier8>
+    >= 1'
+  spawn:
+  - prefab: JotunWitch
+    data: bossRaidAllySlot183_14
+    pos: -8,24,1
+    triggerRules: false
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 14
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+  bannedObjectsLimit: 1
+  poke:
+  - prefab: JotunWitch
+    offset: -8,24,1
+    maxDistance: 1
+    maxHeight: 2
+    limit: 2
+    pars: e6•jotunReg•register
+  - self: true
+    parameter: bossRaidAllyWakeSlot183_14 <par1>
+    delay: 0.2
+  separate: true
+- prefab: Skull1
+  type: poke, br365AllyBirth37
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  - int, bossRaidAllyRunning183, 1
+  condition: '''<par1>'' != '''' AND ''attempt•<par1>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND <long_br329FightUntil> > <realtime>'
+  spawn:
+  - prefab: JotunWitch
+    data: bossRaidAllySlot183_15
+    pos: 8,24,1
+    triggerRules: false
+  bannedObjects:
+  - prefab: MonsterAI
+    filters:
+    - int, bossRaidRoster183, 1
+    - int, bossRaidAllySlot183, 15
+    - string, bossRaidAttemptZdo, <par1>
+    maxDistance: 10000000
+    maxHeight: 10000000
+  bannedObjectsLimit: 1
+  poke:
+  - prefab: JotunWitch
+    offset: 8,24,1
+    maxDistance: 1
+    maxHeight: 2
+    limit: 2
+    pars: e6•jotunReg•register
+  - self: true
+    parameter: bossRaidAllyWakeSlot183_15 <par1>
+    delay: 0.2
+  separate: true
+- prefab: Skull1
+  type: poke, br365VisitorBirth12
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  bannedFilter: int, bossRaidBossId, 1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<par1>'' != '''' AND ''<par2>'' !=
+    '''' AND ''attempt•<par2>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND ''roll•<par1>'' = ''roll•<string_bossRaidCameoRoll>'' AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•state=0>
+    = 2 AND <long_br329FightUntil> > <realtime> AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•visit•<par1>•state=0> = 2 AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•weak•eikthyr=0>
+    = 0 AND <load_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued=0> = 0'
+  exec: <save_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued_1>
+  spawn:
+  - prefab: Eikthyr
+    data: br359FullEikthyr<load_br359•<globalkey_enigma•world•id=unbound>•<par2>•group=0>
+    pos: 0,18,3
+    triggerRules: true
+  poke:
+  - prefab: Player
+    maxDistance: 220
+    maxHeight: 160
+    pars: br365VisitorNotice, <par2>, Eikthyr, <br3071•defended•<int_bossRaidBossId>>
+  separate: true
+- prefab: Skull1
+  type: poke, br365VisitorBirth13
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  bannedFilter: int, bossRaidBossId, 1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<par1>'' != '''' AND ''<par2>'' !=
+    '''' AND ''attempt•<par2>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND ''roll•<par1>'' = ''roll•<string_bossRaidCameoRoll>'' AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•state=0>
+    = 2 AND <long_br329FightUntil> > <realtime> AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•visit•<par1>•state=0> = 2 AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•weak•eikthyr=0>
+    = 1 AND <load_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued=0> = 0'
+  exec: <save_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued_1>
+  spawn:
+  - prefab: Aspect_Eikthyr
+    data: br359WeakEikthyr
+    pos: 0,18,3
+    triggerRules: true
+  poke:
+  - prefab: Player
+    maxDistance: 220
+    maxHeight: 160
+    pars: br365VisitorNotice, <par2>, Eikthyr, <br3071•defended•<int_bossRaidBossId>>
+  separate: true
+- prefab: Skull1
+  type: poke, br365VisitorBirth15
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  bannedFilter: int, bossRaidBossId, 2
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<par1>'' != '''' AND ''<par2>'' !=
+    '''' AND ''attempt•<par2>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND ''roll•<par1>'' = ''roll•<string_bossRaidCameoRoll>'' AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•state=0>
+    = 2 AND <long_br329FightUntil> > <realtime> AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•visit•<par1>•state=0> = 2 AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•weak•elder=0>
+    = 0 AND <load_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued=0> = 0'
+  exec: <save_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued_1>
+  spawn:
+  - prefab: gd_king
+    data: br359FullTheElder<load_br359•<globalkey_enigma•world•id=unbound>•<par2>•group=0>
+    pos: 0,18,3
+    triggerRules: true
+  poke:
+  - prefab: Player
+    maxDistance: 220
+    maxHeight: 160
+    pars: br365VisitorNotice, <par2>, The Elder, <br3071•defended•<int_bossRaidBossId>>
+  separate: true
+- prefab: Skull1
+  type: poke, br365VisitorBirth16
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  bannedFilter: int, bossRaidBossId, 2
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<par1>'' != '''' AND ''<par2>'' !=
+    '''' AND ''attempt•<par2>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND ''roll•<par1>'' = ''roll•<string_bossRaidCameoRoll>'' AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•state=0>
+    = 2 AND <long_br329FightUntil> > <realtime> AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•visit•<par1>•state=0> = 2 AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•weak•elder=0>
+    = 1 AND <load_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued=0> = 0'
+  exec: <save_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued_1>
+  spawn:
+  - prefab: Aspect_Elder
+    data: br359WeakTheElder
+    pos: 0,18,3
+    triggerRules: true
+  poke:
+  - prefab: Player
+    maxDistance: 220
+    maxHeight: 160
+    pars: br365VisitorNotice, <par2>, The Elder, <br3071•defended•<int_bossRaidBossId>>
+  separate: true
+- prefab: Skull1
+  type: poke, br365VisitorBirth18
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  bannedFilter: int, bossRaidBossId, 3
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<par1>'' != '''' AND ''<par2>'' !=
+    '''' AND ''attempt•<par2>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND ''roll•<par1>'' = ''roll•<string_bossRaidCameoRoll>'' AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•state=0>
+    = 2 AND <long_br329FightUntil> > <realtime> AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•visit•<par1>•state=0> = 2 AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•weak•bonemass=0>
+    = 0 AND <load_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued=0> = 0'
+  exec: <save_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued_1>
+  spawn:
+  - prefab: Bonemass
+    data: br359FullBonemass<load_br359•<globalkey_enigma•world•id=unbound>•<par2>•group=0>
+    pos: 0,18,3
+    triggerRules: true
+  poke:
+  - prefab: Player
+    maxDistance: 220
+    maxHeight: 160
+    pars: br365VisitorNotice, <par2>, Bonemass, <br3071•defended•<int_bossRaidBossId>>
+  separate: true
+- prefab: Skull1
+  type: poke, br365VisitorBirth19
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  bannedFilter: int, bossRaidBossId, 3
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<par1>'' != '''' AND ''<par2>'' !=
+    '''' AND ''attempt•<par2>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND ''roll•<par1>'' = ''roll•<string_bossRaidCameoRoll>'' AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•state=0>
+    = 2 AND <long_br329FightUntil> > <realtime> AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•visit•<par1>•state=0> = 2 AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•weak•bonemass=0>
+    = 1 AND <load_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued=0> = 0'
+  exec: <save_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued_1>
+  spawn:
+  - prefab: Aspect_Bonemass
+    data: br359WeakBonemass
+    pos: 0,18,3
+    triggerRules: true
+  poke:
+  - prefab: Player
+    maxDistance: 220
+    maxHeight: 160
+    pars: br365VisitorNotice, <par2>, Bonemass, <br3071•defended•<int_bossRaidBossId>>
+  separate: true
+- prefab: Skull1
+  type: poke, br365VisitorBirth21
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  bannedFilter: int, bossRaidBossId, 4
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<par1>'' != '''' AND ''<par2>'' !=
+    '''' AND ''attempt•<par2>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND ''roll•<par1>'' = ''roll•<string_bossRaidCameoRoll>'' AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•state=0>
+    = 2 AND <long_br329FightUntil> > <realtime> AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•visit•<par1>•state=0> = 2 AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•weak•moder=0>
+    = 0 AND <load_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued=0> = 0'
+  exec: <save_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued_1>
+  spawn:
+  - prefab: Dragon
+    data: br359FullModer<load_br359•<globalkey_enigma•world•id=unbound>•<par2>•group=0>
+    pos: 0,18,3
+    triggerRules: true
+  poke:
+  - prefab: Player
+    maxDistance: 220
+    maxHeight: 160
+    pars: br365VisitorNotice, <par2>, Moder, <br3071•defended•<int_bossRaidBossId>>
+  separate: true
+- prefab: Skull1
+  type: poke, br365VisitorBirth22
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  bannedFilter: int, bossRaidBossId, 4
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<par1>'' != '''' AND ''<par2>'' !=
+    '''' AND ''attempt•<par2>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND ''roll•<par1>'' = ''roll•<string_bossRaidCameoRoll>'' AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•state=0>
+    = 2 AND <long_br329FightUntil> > <realtime> AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•visit•<par1>•state=0> = 2 AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•weak•moder=0>
+    = 1 AND <load_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued=0> = 0'
+  exec: <save_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued_1>
+  spawn:
+  - prefab: Aspect_Moder
+    data: br359WeakModer
+    pos: 0,18,3
+    triggerRules: true
+  poke:
+  - prefab: Player
+    maxDistance: 220
+    maxHeight: 160
+    pars: br365VisitorNotice, <par2>, Moder, <br3071•defended•<int_bossRaidBossId>>
+  separate: true
+- prefab: Skull1
+  type: poke, br365VisitorBirth24
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  bannedFilter: int, bossRaidBossId, 5
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<par1>'' != '''' AND ''<par2>'' !=
+    '''' AND ''attempt•<par2>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND ''roll•<par1>'' = ''roll•<string_bossRaidCameoRoll>'' AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•state=0>
+    = 2 AND <long_br329FightUntil> > <realtime> AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•visit•<par1>•state=0> = 2 AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•weak•yagluth=0>
+    = 0 AND <load_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued=0> = 0'
+  exec: <save_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued_1>
+  spawn:
+  - prefab: GoblinKing
+    data: br359FullYagluth<load_br359•<globalkey_enigma•world•id=unbound>•<par2>•group=0>
+    pos: 0,18,3
+    triggerRules: true
+  poke:
+  - prefab: Player
+    maxDistance: 220
+    maxHeight: 160
+    pars: br365VisitorNotice, <par2>, Yagluth, <br3071•defended•<int_bossRaidBossId>>
+  separate: true
+- prefab: Skull1
+  type: poke, br365VisitorBirth25
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  bannedFilter: int, bossRaidBossId, 5
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<par1>'' != '''' AND ''<par2>'' !=
+    '''' AND ''attempt•<par2>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND ''roll•<par1>'' = ''roll•<string_bossRaidCameoRoll>'' AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•state=0>
+    = 2 AND <long_br329FightUntil> > <realtime> AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•visit•<par1>•state=0> = 2 AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•weak•yagluth=0>
+    = 1 AND <load_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued=0> = 0'
+  exec: <save_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued_1>
+  spawn:
+  - prefab: Aspect_Yagluth
+    data: br359WeakYagluth
+    pos: 0,18,3
+    triggerRules: true
+  poke:
+  - prefab: Player
+    maxDistance: 220
+    maxHeight: 160
+    pars: br365VisitorNotice, <par2>, Yagluth, <br3071•defended•<int_bossRaidBossId>>
+  separate: true
+- prefab: Skull1
+  type: poke, br365VisitorBirth27
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  bannedFilter: int, bossRaidBossId, 6
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<par1>'' != '''' AND ''<par2>'' !=
+    '''' AND ''attempt•<par2>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND ''roll•<par1>'' = ''roll•<string_bossRaidCameoRoll>'' AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•state=0>
+    = 2 AND <long_br329FightUntil> > <realtime> AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•visit•<par1>•state=0> = 2 AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•weak•queen=0>
+    = 0 AND <load_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued=0> = 0'
+  exec: <save_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued_1>
+  spawn:
+  - prefab: SeekerQueen
+    data: br359FullTheQueen<load_br359•<globalkey_enigma•world•id=unbound>•<par2>•group=0>
+    pos: 0,18,3
+    triggerRules: true
+  poke:
+  - prefab: Player
+    maxDistance: 220
+    maxHeight: 160
+    pars: br365VisitorNotice, <par2>, The Queen, <br3071•defended•<int_bossRaidBossId>>
+  separate: true
+- prefab: Skull1
+  type: poke, br365VisitorBirth28
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  bannedFilter: int, bossRaidBossId, 6
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<par1>'' != '''' AND ''<par2>'' !=
+    '''' AND ''attempt•<par2>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND ''roll•<par1>'' = ''roll•<string_bossRaidCameoRoll>'' AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•state=0>
+    = 2 AND <long_br329FightUntil> > <realtime> AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•visit•<par1>•state=0> = 2 AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•weak•queen=0>
+    = 1 AND <load_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued=0> = 0'
+  exec: <save_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued_1>
+  spawn:
+  - prefab: Aspect_SeekerQueen
+    data: br359WeakTheQueen
+    pos: 0,18,3
+    triggerRules: true
+  poke:
+  - prefab: Player
+    maxDistance: 220
+    maxHeight: 160
+    pars: br365VisitorNotice, <par2>, The Queen, <br3071•defended•<int_bossRaidBossId>>
+  separate: true
+- prefab: Skull1
+  type: poke, br365VisitorBirth30
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  bannedFilter: int, bossRaidBossId, 7
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<par1>'' != '''' AND ''<par2>'' !=
+    '''' AND ''attempt•<par2>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND ''roll•<par1>'' = ''roll•<string_bossRaidCameoRoll>'' AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•state=0>
+    = 2 AND <long_br329FightUntil> > <realtime> AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•visit•<par1>•state=0> = 2 AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•weak•fader=0>
+    = 0 AND <load_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued=0> = 0'
+  exec: <save_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued_1>
+  spawn:
+  - prefab: Fader
+    data: br359FullFader<load_br359•<globalkey_enigma•world•id=unbound>•<par2>•group=0>
+    pos: 0,18,3
+    triggerRules: true
+  poke:
+  - prefab: Player
+    maxDistance: 220
+    maxHeight: 160
+    pars: br365VisitorNotice, <par2>, Fader, <br3071•defended•<int_bossRaidBossId>>
+  separate: true
+- prefab: Skull1
+  type: poke, br365VisitorBirth31
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  bannedFilter: int, bossRaidBossId, 7
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<par1>'' != '''' AND ''<par2>'' !=
+    '''' AND ''attempt•<par2>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND ''roll•<par1>'' = ''roll•<string_bossRaidCameoRoll>'' AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•state=0>
+    = 2 AND <long_br329FightUntil> > <realtime> AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•visit•<par1>•state=0> = 2 AND <load_br359•<globalkey_enigma•world•id=unbound>•<par2>•weak•fader=0>
+    = 1 AND <load_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued=0> = 0'
+  exec: <save_br365•visitor•<globalkey_enigma•world•id=unbound>•<par2>•<par1>•issued_1>
+  spawn:
+  - prefab: Aspect_Fader
+    data: br359WeakFader
+    pos: 0,18,3
+    triggerRules: true
+  poke:
+  - prefab: Player
+    maxDistance: 220
+    maxHeight: 160
+    pars: br365VisitorNotice, <par2>, Fader, <br3071•defended•<int_bossRaidBossId>>
+  separate: true
+- prefab: Skull1
+  types:
+  - poke, bossRaidParticipantEnd
+  - poke, bossRaidParticipantReconnectRoute
+  filters:
+  - int, bossRaidParticipant, 1
+  - int, br365LootHold, 1
+  - int, bossRaidReturned183, 0
+  condition: '''<string_bossRaidAttemptZdo>'' != '''' AND ''<string_bossRaidParticipantCid>'' != '''' AND ''<string_bossRaidParticipantCid>'' != ''0'''
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 3;4
+    - int, br365LootOpen, 1
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 8
+    maxHeight: 20
+  poke:
+  - target: <string_bossRaidParticipantPlayerZdo>
+    pars: br371ResumeOutsideLoot, <zdo>, <string_bossRaidParticipantCid>, <string_bossRaidAttemptZdo>, <float_bossRaidArenaX>, <float_bossRaidArenaZ>, <float_bossRaidArenaY>
+    delay: 0.05
+  separate: true
+- name: br371OutsideWake
+  longs:
+  - ewp_br371OutsideGeneration, <addlong_<long_ewp_br371OutsideGeneration=0>_1>
+  strings:
+  - ewp_br371OutsideAttempt, <par3>
+- prefab: Player
+  type: poke, br371ResumeOutsideLoot
+  keys: <cid>bossraidactive 1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''char•<pchar>'' = ''char•<zdo>''
+    OR (''pid•<pid>'' = ''pid•Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''cid•<cid>'' = ''cid•<par2>'' AND ''<par1>'' != '''' AND ''<par1>'' != ''none''
+    AND ''<par3>'' != '''' AND ''<par3>'' != ''none'' AND ''attempt•<load_<cid>enigma•bossRaid•activeAttempt>'' = ''attempt•<par3>'' AND ''participant•<string_ewp_bossRaidParticipantZdo=<string_bossRaidParticipantZdo=none>>''
+    = ''participant•<par1>'' AND (<distance_<x>,<z>,0_<par4>,<par5>,0> > 220 OR <abs_<sub_<y>_<par6>>> > 160)'
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, br365LootHold, 1
+    - int, bossRaidReturned183, 0
+    - string, bossRaidParticipantCid, <cid>
+    - string, bossRaidAttemptZdo, <par3>
+    - string, bossRaidParticipantPlayerZdo, <zdo>
+    position: <par4>,<par5>,<par6>
+    maxDistance: 8
+    maxHeight: 20
+  data: br371OutsideWake
+  injectData: true
+  poke:
+  - self: true
+    pars: br371OutsideReturnTick, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <addlong_<long_ewp_br371OutsideGeneration=0>_1>
+    delay: 0.05
+  separate: true
+- prefab: Player
+  type: poke, br371OutsideReturnTick
+  keys: <cid>bossraidactive 1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''char•<pchar>'' = ''char•<zdo>''
+    OR (''pid•<pid>'' = ''pid•Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''cid•<cid>'' = ''cid•<par2>'' AND ''<par1>'' != '''' AND ''<par1>'' != ''none''
+    AND ''<par3>'' != '''' AND ''<par3>'' != ''none'' AND ''attempt•<load_<cid>enigma•bossRaid•activeAttempt>'' = ''attempt•<par3>'' AND ''participant•<string_ewp_bossRaidParticipantZdo=<string_bossRaidParticipantZdo=none>>''
+    = ''participant•<par1>'' AND (<distance_<x>,<z>,0_<par4>,<par5>,0> > 220 OR <abs_<sub_<y>_<par6>>> > 160) AND <par7> > 0 AND ''generation•<par7>'' = ''generation•<long_ewp_br371OutsideGeneration=0>''
+    AND ''attempt•<par3>'' = ''attempt•<string_ewp_br371OutsideAttempt=none>'''
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, br365LootHold, 1
+    - int, bossRaidReturned183, 0
+    - string, bossRaidParticipantCid, <cid>
+    - string, bossRaidAttemptZdo, <par3>
+    - string, bossRaidParticipantPlayerZdo, <zdo>
+    position: <par4>,<par5>,<par6>
+    maxDistance: 8
+    maxHeight: 20
+  poke:
+  - self: true
+    pars: br371OutsideReturnReady, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>
+  - self: true
+    pars: br371OutsideReturnTick, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>
+    delay: 5
+  separate: true
+- prefab: Player
+  type: poke, br371OutsideReturnReady
+  keys: <cid>bossraidactive 1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''char•<pchar>'' = ''char•<zdo>''
+    OR (''pid•<pid>'' = ''pid•Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''cid•<cid>'' = ''cid•<par2>'' AND ''<par1>'' != '''' AND ''<par1>'' != ''none''
+    AND ''<par3>'' != '''' AND ''<par3>'' != ''none'' AND ''attempt•<load_<cid>enigma•bossRaid•activeAttempt>'' = ''attempt•<par3>'' AND ''participant•<string_ewp_bossRaidParticipantZdo=<string_bossRaidParticipantZdo=none>>''
+    = ''participant•<par1>'' AND (<distance_<x>,<z>,0_<par4>,<par5>,0> > 220 OR <abs_<sub_<y>_<par6>>> > 160) AND ''parent•<connected>'' = ''parent•0:0'''
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, br365LootHold, 1
+    - int, bossRaidReturned183, 0
+    - string, bossRaidParticipantCid, <cid>
+    - string, bossRaidAttemptZdo, <par3>
+    - string, bossRaidParticipantPlayerZdo, <zdo>
+    position: <par4>,<par5>,<par6>
+    maxDistance: 8
+    maxHeight: 20
+  poke:
+  - target: <par1>
+    pars: br371OutsideReturnCommit, <cid>, <zdo>, <par3>
+  separate: true
+- prefab: Skull1
+  type: poke, br371OutsideReturnCommit
+  filters:
+  - int, bossRaidParticipant, 1
+  - int, br365LootHold, 1
+  - int, bossRaidReturned183, 0
+  - string, bossRaidParticipantCid, <par1>
+  - string, bossRaidParticipantPlayerZdo, <par2>
+  - string, bossRaidAttemptZdo, <par3>
+  condition: '''<par1>'' != '''' AND ''<par1>'' != ''0'' AND ''<par2>'' != '''' AND ''<par2>'' != ''none'' AND ''<par3>'' != '''' AND ''<par3>'' != ''none'' AND <load_<par1>bossraidactive=0>
+    = 1 AND ''attempt•<par3>'' = ''attempt•<load_<par1>enigma•bossRaid•activeAttempt>'''
+  poke:
+  - self: true
+    pars: br365VoluntaryReturn, <par1>, <par2>, <par3>
+  separate: true
+- prefab: portal_wood
+  type: poke, brVIIIRemoveExitPeer
+  filter: int, brVIIIExitPeer, 1
+  remove: true
+  triggerRules: false
+- prefab: Skull1
+  type: poke, brVIIIEnsureExitPeer
+  filters:
+  - int, bossRaidController, 1
+  - int, br365LootOpen, 1
+  bannedObjects:
+  - prefab: portal_wood
+    filters:
+    - int, brVIIIExitPeer, 1
+    - string, bossRaidAttemptZdo, <string_bossRaidAttemptZdo>
+    maxDistance: 20
+    maxHeight: 20
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: portal_wood
+    data: brVIIIExitPeer
+    pos: 0,8,-12
+    triggerRules: false
+- prefab: Player
+  type: state, step
+  keys: <cid>bossraidactive 1
+  condition: '<long_playerID> != 0 AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND ''<load_<long_playerID>enigma•bossRaid•activeAttempt>''
+    != '''' AND ''<load_<long_playerID>enigma•bossRaid•activeAttempt>'' != ''none'''
+  poke:
+  - target: <load_<long_playerID>enigma•bossRaid•activeAttempt>
+    pars: brPerfLootStepAuthorize, <zdo>, <long_playerID>, <load_<long_playerID>enigma•bossRaid•activeAttempt>
+  separate: true
+- prefab: Skull1
+  type: poke, brPerfLootStepAuthorize
+  condition: (<int_bossRaidController> = 1 AND "‖phase•<int_bossRaidState>‖" IN "‖phase•3‖,‖phase•4‖" AND <int_br365LootOpen> = 1 AND 'attempt•<par3>' = 'attempt•<zdo>' AND 'attempt•<par3>'
+    = 'attempt•<string_bossRaidAttemptZdo>' AND '<par1>' != '' AND '<par2>' != '' AND '<par2>' != '0')
+  poke:
+  - target: <par1>
+    pars: brPerfLootStep, <par3>, <par2>
+  separate: true
+- prefab: Skull1
+  type: poke, bossRaidTimeout
+  filters:
+  - int, bossRaidController, 1
+  - int, bossRaidState, 2
+  condition: (<long_br329TimeoutGeneration=0> = 0 OR ('generation•<par1>' = 'generation•<long_br329TimeoutGeneration>' AND 'attempt•<par2>' = 'attempt•<string_bossRaidAttemptZdo>'))
+    AND <long_br329FightUntil> > <realtime> AND <int_bossRaidBossId> != 1 AND <sublong_<long_br329FightUntil>_<realtime>> <= 30 AND 'attempt•<string_br394HalfMinuteAttempt>' != 'attempt•<string_bossRaidAttemptZdo>'
+  data: string, br394HalfMinuteAttempt, <string_bossRaidAttemptZdo>
+  injectData: true
+  poke:
+  - prefab: Player
+    maxDistance: 220
+    maxHeight: 160
+    pars: br365TimeNotice, <string_bossRaidAttemptZdo>, <max_0_<sublong_<long_br329FightUntil>_<realtime>>>
+- prefab: Skull1
+  type: poke, br365VoluntaryReturn
+  filters:
+  - int, bossRaidParticipant, 1
+  - int, br365LootHold, 1
+  - int, bossRaidReturned183, 0
+  - string, bossRaidParticipantCid, <par1>
+  - string, bossRaidAttemptZdo, <par3>
+  condition: ('<par1>' != '' AND '<par2>' != '' AND '<par3>' != '' AND <load_<par1>bossraidactive=0> = 1 AND 'attempt•<par3>' = 'attempt•<load_<par1>enigma•bossRaid•activeAttempt>')
+    AND '<string_bossRaidParticipantBoss>' = 'eikthyr'
+  data: br365ReturnAccepted
+  injectData: true
+  poke:
+  - target: <par2>
+    parameter: bossRaidCacheParticipantRoute <zdo> <par3> <par1>
+  - self: true
+    parameter: bossRaidParticipantReturn
+    delay: 0.1
+  - self: true
+    parameter: bossRaidParticipantRetryVictory
+    delay: 0.2
+  - prefab: Player_tombstone
+    filter: long, owner, <par1>
+    position: <float_bossRaidArenaX>,<float_bossRaidArenaZ>,<float_bossRaidArenaY>
+    maxDistance: 220
+    maxHeight: 160
+    limit: 1
+    parameter: bossRaidMoveTombstone <float_bossRaidReturnX> <float_bossRaidReturnZ> <sub_<float_bossRaidReturnY>_1.8> <par1> <par3> <float_bossRaidArenaX> <float_bossRaidArenaZ>
+      <float_bossRaidArenaY>
+
+- value: br3052•eikExitOffset•true, -1.2
+- value: br3052•eikExitOffset•false, 0
+
+- value: br3053•noticeTick•true, 10
+- value: br3053•noticeTick•false, 60
+
+- value: br3071•defended•1, The Eikthyrs
+- value: br3071•defended•2, The Elder
+- value: br3071•defended•3, Bonemass
+- value: br3071•defended•4, Moder
+- value: br3071•defended•5, Yagluth
+- value: br3071•defended•6, The Queen
+- value: br3071•defended•7, Fader
+- value: br3071•defended•8, Karl

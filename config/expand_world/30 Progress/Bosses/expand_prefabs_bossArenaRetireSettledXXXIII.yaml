@@ -1,0 +1,64 @@
+# New registration checks eight arena envelopes in staggered sector-local steps.
+# Completion receipts target only the settled marker. No periodic polling.
+- prefab: Skull1
+  type: create
+  filters:
+  - int, bossRaidParticipant, 1
+  - int, bossRaidParticipantState, 1
+  condition: '''<string_bossRaidParticipantCid>'' != '''' AND ''<string_bossRaidAttemptZdo>'' != '''''
+  poke:
+  - self: true
+    pars: brXXXIII•retireSettled, 1
+    delay: 0.2
+  - self: true
+    pars: brXXXIII•retireSettled, 2
+    delay: 0.3
+  - self: true
+    pars: brXXXIII•retireSettled, 3
+    delay: 0.4
+  - self: true
+    pars: brXXXIII•retireSettled, 4
+    delay: 0.5
+  - self: true
+    pars: brXXXIII•retireSettled, 5
+    delay: 0.6
+  - self: true
+    pars: brXXXIII•retireSettled, 6
+    delay: 0.7
+  - self: true
+    pars: brXXXIII•retireSettled, 7
+    delay: 0.8
+  - self: true
+    pars: brXXXIII•retireSettled, 8
+    delay: 0.9
+- prefab: Skull1
+  type: poke, brXXXIII•retireSettled
+  filters:
+  - int, bossRaidParticipant, 1
+  - int, bossRaidParticipantState, 1
+  condition: '''<string_bossRaidParticipantCid>'' != '''' AND ''<string_bossRaidAttemptZdo>'' != '''' AND ''attempt•<load_<string_bossRaidParticipantCid>enigma•bossRaid•activeAttempt>'' = ''attempt•<string_bossRaidAttemptZdo>'' AND <par1> >= 1 AND <par1> <= 8'
+  poke:
+  - prefab: Skull1
+    maxDistance: 220
+    maxHeight: 30000
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, bossRaidParticipantState, 2
+    - int, bossRaidReturned183, 1
+    - string, bossRaidParticipantCid, <string_bossRaidParticipantCid>
+    filterLimit: 4
+    parameter: brVIIIRetireParticipant
+    position: <br366•x•<par1>>,<br366•z•<par1>>,<br366•y•<par1>>
+- prefab: Skull1
+  types:
+  - poke, enigma•terminal•commit•dd0ae98c93c3
+  - poke, enigma•terminal•commit•88118d59f9fa
+  - poke, enigma•terminal•commit•7fc4d48b95ed
+  - poke, bossRaidParticipantReturned
+  - poke, bossRaidParticipantAlreadyHome326
+  - poke, br332PaidNoSendEnded
+  filter: int, bossRaidParticipant, 1
+  poke:
+  - self: true
+    parameter: brVIIIRetireParticipant
+    delay: 0.01

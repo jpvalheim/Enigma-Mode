@@ -1,0 +1,985 @@
+- prefab: Greydwarf,Greydwarf_Elite,Greydwarf_Shaman,Skeleton,Draugr,Draugr_Elite,Goblin,GoblinArcher,GoblinBrute
+  type: poke, firstVariantBiomeBehaviorPass
+  biomes: BlackForest,Swamp,Plains
+  weight: 0.02
+  bannedFilters:
+  - int, tamed, 1
+  - int, stuck, 1
+  - int, shapeShifter, 1
+  - int, coward, 1
+  - int, hider, 1
+  - int, teletroller, 1
+  - int, pet, 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply stuckData
+  condition: <int_hasVariants> = <add_<int_parasitic>_<int_tank>>
+- prefab: Greydwarf,Greydwarf_Elite,Greydwarf_Shaman,Skeleton,Draugr,Draugr_Elite,Goblin,GoblinArcher,GoblinBrute
+  type: poke, secondVariantBiomeBehaviorPass
+  biomes: BlackForest,Swamp,Plains
+  weight: 0.02
+  bannedFilters:
+  - int, tamed, 1
+  - int, stuck, 1
+  - int, shapeShifter, 1
+  - int, coward, 1
+  - int, hider, 1
+  - int, teletroller, 1
+  - int, pet, 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply stuckDataSecond
+  condition: <int_hasVariants> = <add_<int_parasitic>_<int_tank>>
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, secondVariantBiomeBehaviorPass
+  filter: stuckCheck
+  weight: 1.0e+30
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <enigma•behavior•stuckPoolSecond>
+- prefab: MonsterAI
+  types:
+  - create
+  - state, action *
+  - change, assassin 1
+  filter: assassinCheck
+  bannedFilter: int, tamed, 1
+  condition: (<realtime> >= <long_enigma•aura•nextCheck> AND <int_enigma•behavior•assassinRefined> = 1)
+  poke:
+  - self: true
+    pars: enigma•aura•identify
+  - self: true
+    parameter: enigma•aura•ensure assassin
+- prefab: MonsterAI
+  type: poke, enigma•aura•ensure assassin
+  filter: assassinCheck
+  bannedFilter: int, tamed, 1
+  bannedObjects:
+  - prefab: vfx_Burning
+    filters:
+    - int, enigma•aura•owned, 1
+    - enigma•aura•attachedToSource
+    maxDistance: 20
+    maxHeight: 30
+  spawn:
+  - prefab: vfx_Burning
+    attach: <zdo>
+    pos: 0,0,0.8
+    data: enigma219•attach•enigma•aura•assassin
+    triggerRules: true
+- prefab: MonsterAI
+  types:
+  - create
+  - state, action *
+  - change, parasitic 1
+  filter: parasiticCheck
+  bannedFilter: int, tamed, 1
+  condition: (<realtime> >= <long_enigma•aura•nextCheck>)
+  poke:
+  - self: true
+    pars: enigma•aura•identify
+  - self: true
+    parameter: enigma•aura•ensure parasitic
+- prefab: MonsterAI
+  type: poke, enigma•aura•ensure parasitic
+  filter: parasiticCheck
+  bannedFilter: int, tamed, 1
+  bannedObjects:
+  - prefab: vfx_Poison
+    filters:
+    - int, enigma•aura•owned, 1
+    - enigma•aura•attachedToSource
+    maxDistance: 20
+    maxHeight: 30
+  spawn:
+  - prefab: vfx_Poison
+    attach: <zdo>
+    pos: 0,0,0.8
+    data: enigma219•attach•enigma•aura•parasitic
+    triggerRules: true
+- prefab: MonsterAI
+  type: poke, enigma•aura•identify
+  data: enigma•aura•hostIdentity
+  injectData: true
+- prefab: MonsterAI
+  types:
+  - destroy
+  - change, tamed 1
+  poke:
+  - connected: true
+    parameter: enigma•auraCleanupXVIII•hostEnded
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '')
+- prefab: vfx_Burning,vfx_Poison
+  types:
+  - poke, enigma•aura•remove
+  - poke, enigma•auraCleanupXVIII•hostEnded
+  filter: int, enigma•aura•owned, 1
+  remove: true
+- prefab: vfx_Burning
+  type: create
+  filter: int, enigma•aura•owned, 1
+  poke:
+  - self: true
+    pars: enigma•aura•watch
+    delay: 5
+- prefab: vfx_Burning
+  type: poke, enigma•aura•watch
+  filter: int, enigma•aura•owned, 1
+  condition: <realtime> < <long_ewp_enigma•aura•expiresAt=<long_enigma•aura•expiresAt>> AND <realtime> < <long_ewp_enigma•aura•watchAfter=<long_enigma•aura•watchAfter>> AND 'watch•<par1>' = 'watch•<long_ewp_enigma•aura•watchSequenceXXI=<long_enigma•aura•watchSequenceXXI>>'
+    AND <long_ewp_enigma•aura•watchSequenceXXI=<long_enigma•aura•watchSequenceXXI>> > 0
+  poke:
+  - self: true
+    pars: enigma•aura•watch, <par1>
+    delay: <max_1_<sublong_<long_ewp_enigma•aura•watchAfter=<long_enigma•aura•watchAfter>>_<realtime>>>
+- prefab: vfx_Burning
+  type: poke, enigma•aura•watch
+  filter: int, enigma•aura•owned, 1
+  bannedFilter: enigma•aura•attached
+  remove: true
+  condition: <realtime> < <long_ewp_enigma•aura•expiresAt=<long_enigma•aura•expiresAt>> AND <realtime> >= <long_ewp_enigma•aura•watchAfter=<long_enigma•aura•watchAfter>>
+- prefab: vfx_Burning
+  type: poke, enigma•aura•watch
+  filters:
+  - int, enigma•aura•owned, 1
+  - enigma•aura•attached
+  poke:
+  - target: <connected>
+    pars: enigma•aura•ack, <zdo>, <string_enigma•aura•kind>
+  - self: true
+    pars: enigma•aura•watch, <addlong_<long_ewp_enigma•aura•watchSequenceXXI=<long_enigma•aura•watchSequenceXXI>>_1>
+    delay: 5
+  condition: <realtime> < <long_ewp_enigma•aura•expiresAt=<long_enigma•aura•expiresAt>> AND <realtime> >= <long_ewp_enigma•aura•watchAfter=<long_enigma•aura•watchAfter>>
+  data: enigma•aura•watchClockXXI
+  injectData: true
+- prefab: vfx_Burning
+  type: poke, enigma•aura•watch
+  filter: int, enigma•aura•owned, 1
+  condition: <realtime> >= <long_ewp_enigma•aura•expiresAt=<long_enigma•aura•expiresAt>>
+  poke:
+  - self: true
+    pars: enigma•aura•expireCheckXXIII
+- prefab: vfx_Poison
+  type: create
+  filter: int, enigma•aura•owned, 1
+  poke:
+  - self: true
+    pars: enigma•aura•watch
+    delay: 5
+- prefab: vfx_Poison
+  type: poke, enigma•aura•watch
+  filter: int, enigma•aura•owned, 1
+  condition: <realtime> < <long_ewp_enigma•aura•expiresAt=<long_enigma•aura•expiresAt>> AND <realtime> < <long_ewp_enigma•aura•watchAfter=<long_enigma•aura•watchAfter>> AND 'watch•<par1>' = 'watch•<long_ewp_enigma•aura•watchSequenceXXI=<long_enigma•aura•watchSequenceXXI>>'
+    AND <long_ewp_enigma•aura•watchSequenceXXI=<long_enigma•aura•watchSequenceXXI>> > 0
+  poke:
+  - self: true
+    pars: enigma•aura•watch, <par1>
+    delay: <max_1_<sublong_<long_ewp_enigma•aura•watchAfter=<long_enigma•aura•watchAfter>>_<realtime>>>
+- prefab: vfx_Poison
+  type: poke, enigma•aura•watch
+  filter: int, enigma•aura•owned, 1
+  bannedFilter: enigma•aura•attached
+  remove: true
+  condition: <realtime> < <long_ewp_enigma•aura•expiresAt=<long_enigma•aura•expiresAt>> AND <realtime> >= <long_ewp_enigma•aura•watchAfter=<long_enigma•aura•watchAfter>>
+- prefab: vfx_Poison
+  type: poke, enigma•aura•watch
+  filters:
+  - int, enigma•aura•owned, 1
+  - enigma•aura•attached
+  poke:
+  - target: <connected>
+    pars: enigma•aura•ack, <zdo>, <string_enigma•aura•kind>
+  - self: true
+    pars: enigma•aura•watch, <addlong_<long_ewp_enigma•aura•watchSequenceXXI=<long_enigma•aura•watchSequenceXXI>>_1>
+    delay: 5
+  condition: <realtime> < <long_ewp_enigma•aura•expiresAt=<long_enigma•aura•expiresAt>> AND <realtime> >= <long_ewp_enigma•aura•watchAfter=<long_enigma•aura•watchAfter>>
+  data: enigma•aura•watchClockXXI
+  injectData: true
+- prefab: vfx_Poison
+  type: poke, enigma•aura•watch
+  filter: int, enigma•aura•owned, 1
+  condition: <realtime> >= <long_ewp_enigma•aura•expiresAt=<long_enigma•aura•expiresAt>>
+  poke:
+  - self: true
+    pars: enigma•aura•expireCheckXXIII
+- prefab: Player
+  type: state, resetcloth
+  condition: "(<realtime> >= <long_ewp_enigma•aura•scanAfter> AND <realtime> >= <long_enigma•aura•scanAfter>) AND NOT (<realtime> >= <long_ewp_enigma•phaseAura•scanAfter> AND <realtime> >= <long_enigma•phaseAura•scanAfter>)"
+  data: long, ewp_enigma•aura•scanAfter, <addlong_<realtime>_15>
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•aura•nearby3770
+- prefab: Player
+  type: poke, enigma•aura•nearby3770
+  poke:
+  - prefab: MonsterAI
+    maxDistance: 60
+    maxHeight: 60
+    limit: 2
+    filters:
+    - assassinCheck
+    - parasiticCheck
+    filterLimit: 1
+    pars: enigma•aura•candidate3770, <pokecount_1>
+  - self: <ge_<pokecount_1=0>_2>
+    pars: enigma•aura•overlap3770
+  triggerRules: false
+- prefab: MonsterAI
+  type: poke, enigma•aura•candidate3770 1
+  poke:
+  - self: <eq_<int_assassin=0>_1>
+    pars: enigma•aura•adopt, assassin
+  - self: <eq_<int_parasitic=0>_1>
+    pars: enigma•aura•adopt, parasitic
+  triggerRules: false
+- prefab: Player
+  type: poke, enigma•aura•overlap3770
+  poke:
+  - prefab: MonsterAI
+    filter: assassinCheck
+    limit: 12
+    maxDistance: 60
+    maxHeight: 60
+    parameter: enigma•aura•adopt assassin
+  - prefab: MonsterAI
+    filter: parasiticCheck
+    limit: 12
+    maxDistance: 60
+    maxHeight: 60
+    parameter: enigma•aura•adopt parasitic
+  triggerRules: false
+- prefab: MonsterAI
+  type: poke, enigma•aura•adopt assassin
+  filter: assassinCheck
+  bannedFilter: int, tamed, 1
+  poke:
+  - self: true
+    pars: enigma•aura•identify
+  - self: true
+    parameter: enigma•aura•ensure assassin
+  - prefab: vfx_Burning
+    maxDistance: 20
+    maxHeight: 30
+    filters:
+    - int, enigma•aura•owned, 1
+    - enigma•aura•attachedToSource
+    limit: 1
+    pars: enigma•aura•watch
+  condition: <int_enigma•behavior•assassinRefined> = 1
+- prefab: MonsterAI
+  type: poke, enigma•aura•adopt parasitic
+  filter: parasiticCheck
+  bannedFilter: int, tamed, 1
+  poke:
+  - self: true
+    pars: enigma•aura•identify
+  - self: true
+    parameter: enigma•aura•ensure parasitic
+  - prefab: vfx_Poison
+    maxDistance: 20
+    maxHeight: 30
+    filters:
+    - int, enigma•aura•owned, 1
+    - enigma•aura•attachedToSource
+    limit: 1
+    pars: enigma•aura•watch
+- prefab: Player
+  type: poke, infectPlayerParasites
+  condition: <long_playerID> != 0 AND 'cid:<cid>' = 'cid:<long_playerID>' AND <addlong_0_<load_<long_playerID>enigma•parasite•active>> = 0
+  exec: <save_<long_playerID>enigma•parasite•active_1> <save_<long_playerID>enigma•parasite•due_<addlong_<realtime>_<parasiteTimerRoller>>>
+  data: p293•enigma•parasite•infected
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•parasite•start
+  - target: <par1>
+    pars: enigma•visualLink•blueSource, <zdo>, <par2>
+- prefab: Player
+  types:
+  - state, join
+  - state, respawn
+  - poke, enigma•journey•actorReady
+  - state, resetcloth
+  condition: >-
+    <long_playerID> != 0 AND 'cid:<cid>' = 'cid:<long_playerID>'
+    AND ((<int_ewp_hasParasites=0> = 1 AND <int_ewp_cantBeSick=0> != 1 AND <addlong_0_<load_<long_playerID>enigma•parasite•active>> = 0)
+      OR (<addlong_0_<load_<long_playerID>enigma•parasite•active>> = 1 AND <realtime> >= <addlong_0_<load_<long_playerID>enigma•parasite•lease>>))
+  poke:
+  - self: <eq_<eq_<int_ewp_hasParasites=0>_1>•<ne_<int_ewp_cantBeSick=0>_1>_true•true>
+    parameter: enigma•parasite•migrate
+  - self: true
+    parameter: enigma•parasite•recover
+- prefab: Player
+  type: poke, enigma•parasite•migrate
+  filter: int, ewp_hasParasites, 1
+  bannedFilter: int, ewp_cantBeSick, 1
+  condition: <long_playerID> != 0 AND 'cid:<cid>' = 'cid:<long_playerID>' AND <addlong_0_<load_<long_playerID>enigma•parasite•active>> = 0
+  exec: <save_<long_playerID>enigma•parasite•active_1> <save_<long_playerID>enigma•parasite•due_<realtime>>
+  data: p293•enigma•parasite•infected
+  injectData: true
+- prefab: Player
+  type: poke, enigma•parasite•recover
+  condition: <long_playerID> != 0 AND 'cid:<cid>' = 'cid:<long_playerID>' AND <addlong_0_<load_<long_playerID>enigma•parasite•active>> = 1 AND <realtime> >= <addlong_0_<load_<long_playerID>enigma•parasite•lease>>
+  poke:
+  - self: true
+    parameter: enigma•parasite•start
+- prefab: Player
+  type: poke, enigma•parasite•start
+  condition: <long_playerID> != 0 AND 'cid:<cid>' = 'cid:<long_playerID>' AND <addlong_0_<load_<long_playerID>enigma•parasite•active>> = 1
+  exec: <save++_<long_playerID>enigma•parasite•generation> <save_<long_playerID>enigma•parasite•lease_<addlong_<realtime>_20>>
+  data: p293•enigma•parasite•infected
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•parasite•tick <load_<long_playerID>enigma•parasite•generation>
+    delay: 1
+- prefab: Player
+  type: poke, enigma•parasite•tick
+  condition: <long_playerID> != 0 AND 'cid:<cid>' = 'cid:<long_playerID>' AND <addlong_0_<load_<long_playerID>enigma•parasite•active>> = 1 AND <par1> = <addlong_0_<load_<long_playerID>enigma•parasite•generation>>
+  exec: <save_<long_playerID>enigma•parasite•lease_<addlong_<realtime>_20>>
+  poke:
+  - self: <le_<sublong_<addlong_0_<load_<long_playerID>enigma•parasite•due>>_<realtime>>_1>
+    parameter: enigma•parasite•symptom
+  - self: true
+    parameter: enigma•parasite•tick <par1>
+    delay: 10
+- prefab: Player
+  type: poke, enigma•parasite•symptom
+  condition: <long_playerID> != 0 AND 'cid:<cid>' = 'cid:<long_playerID>' AND <addlong_0_<load_<long_playerID>enigma•parasite•active>> = 1 AND <realtime> >= <addlong_0_<load_<long_playerID>enigma•parasite•due>>
+  exec: <save_<long_playerID>enigma•parasite•due_<addlong_<realtime>_<parasiteTimerRoller>>> <save_<long_playerID>enigma•parasite•generatedUntil_<addlong_<realtime>_20>>
+  objectRpc:
+  - name: RPC_Damage
+    1: hit, status=Puke
+  - name: RPC_Damage
+    1: hit, poison=5
+- prefab: fx_Puke
+  type: create
+  condition: <long_ownerZDOUserId> != 0 AND <long_ownerZDOId> != 0
+  poke:
+  - target: <long_ownerZDOUserId>:<long_ownerZDOId>
+    parameter: markPlayerNoParasites
+- prefab: fx_Puke
+  type: create
+  bannedObjectsLimit: 2
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 2
+    maxHeight: 3
+  poke:
+  - prefab: Player
+    maxDistance: 2
+    maxHeight: 3
+    limit: 1
+    random: false
+    parameter: markPlayerNoParasites
+  condition: <long_ownerZDOUserId> = 0 AND <long_ownerZDOId> = 0
+- prefab: Player
+  type: poke, markPlayerNoParasites
+  condition: <long_playerID> != 0 AND 'cid:<cid>' = 'cid:<long_playerID>' AND <addlong_0_<load_<long_playerID>enigma•parasite•active>> = 1 AND <realtime> > <addlong_0_<load_<long_playerID>enigma•parasite•generatedUntil>> AND
+    <int_dead> = 0 AND <owner> != 0
+  exec: <save_<long_playerID>enigma•parasite•active_0> <save++_<long_playerID>enigma•parasite•generation> <clear_<long_playerID>enigma•parasite•lease>
+  data: p293•enigma•parasite•cureReceipt116
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•parasite•relief116, <ticks>, <cid>, <addlong_0_<load_<long_playerID>enigma•parasite•generation>>
+    delay: 0.01
+- prefab: Player
+  type: state, death
+  condition: <long_playerID> != 0 AND 'cid:<cid>' = 'cid:<long_playerID>'
+  exec: <save_<long_playerID>enigma•parasite•active_0> <save++_<long_playerID>enigma•parasite•generation> <clear_<long_playerID>enigma•parasite•lease>
+  data: p293•enigma•parasite•cured
+  injectData: true
+- prefab: Player
+  type: state, join
+  condition: <long_playerID> != 0 AND <addlong_0_<load_<long_playerID>enigma•parasite•active>> = 1
+  poke:
+  - self: true
+    parameter: enigma•parasite•start
+    delay: 1
+- prefab: MonsterAI
+  filter: assassinCheck
+  bannedFilter: int, enigma•behavior•assassinRefined, 1
+  data: enigma•behavior•legacyAssassinSlow
+  injectData: false
+  types:
+  - poke, enigma•aura•adopt assassin
+  - state, action *
+- prefab: MonsterAI
+  filter: assassinCheck
+  bannedFilter: int, enigma•behavior•assassinRefined, 1
+  data: enigma•behavior•legacyAssassinSlow
+  injectData: true
+  type: create
+  poke:
+  - self: true
+    parameter: enigma•creatureBirth24•arm
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  types:
+  - state, action *
+  - poke, enigma•behavior•legacyRepair
+  filter: crazedCheck
+  condition: <int_crazed=0> = 1 AND (((<float_scaleScalar=1> != <mul_<float_enigma•behavior•baseScale=1>_1.05>)) AND (<int_isSlayerLord> = 1 OR <int_isSuperSlayerLord>
+    = 1 OR <int_isUberMonster> = 1 OR '<prefab>' = 'Volture'))
+  data: enigma•behavior•crazedScale
+  injectData: true
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, firstVariantBiomeBehaviorPass
+  biomes: Ocean
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <enigma•behavior•ocean>
+  maxY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '')
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, secondVariantBiomeBehaviorPass
+  biomes: Ocean
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <enigma•behavior•oceanSecond>
+  maxY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '')
+- name: stuckData
+  ints:
+  - stuck, 1
+  - hasMonsterVariantName, 1
+  - hasVariants, <add_<int_hasVariants>_1>
+  - thisBlocksEmpowerSystem, 1
+  floats:
+  - Humanoid.m_speed, 0
+  - Humanoid.m_walkSpeed, 0
+  - Humanoid.m_crouchSpeed, 0
+  - Humanoid.m_runSpeed, 0
+  - Humanoid.m_swimSpeed, 0
+  - Humanoid.m_flySlowSpeed, 0
+  - Humanoid.m_flyFastSpeed, 0
+  - MonsterAI.m_circleTargetInterval, 1e30
+  strings:
+  - Humanoid.m_name, <enigmaText.Display281.Stuck.db5f868737a7>
+- name: stuckDataSecond
+  ints:
+  - stuck, 1
+  - hasMonsterVariantName, 1
+  - hasVariants, <add_<int_hasVariants>_1>
+  - thisBlocksEmpowerSystem, 1
+  - hasMonsterSecondVariantName, 1
+  floats:
+  - Humanoid.m_speed, 0
+  - Humanoid.m_walkSpeed, 0
+  - Humanoid.m_crouchSpeed, 0
+  - Humanoid.m_runSpeed, 0
+  - Humanoid.m_swimSpeed, 0
+  - Humanoid.m_flySlowSpeed, 0
+  - Humanoid.m_flyFastSpeed, 0
+  - MonsterAI.m_circleTargetInterval, 1e30
+  strings:
+  - Humanoid.m_name, <enigmaText.Display281.Stuck.d5688ad21275>
+- name: stuckCheck
+  ints:
+  - stuck, 1
+- valueGroup: enigma•behavior•stuckPool
+  values:
+  - parasiticData
+  - tankData
+- valueGroup: enigma•behavior•stuckPoolSecond
+  values:
+  - parasiticDataSecond
+  - tankDataSecond
+- name: enigma•aura•assassin
+  persistent: true
+  ints:
+  - enigma•aura•owned, 1
+  longs:
+  - ewp_enigma•aura•expiresAt, <addlong_<realtime>_30>
+  strings:
+  - enigma•aura•kind, assassin
+  vecs:
+  - relPos, 0,0,0.8
+- name: enigma•aura•parasitic
+  persistent: true
+  ints:
+  - enigma•aura•owned, 1
+  longs:
+  - ewp_enigma•aura•expiresAt, <addlong_<realtime>_30>
+  strings:
+  - enigma•aura•kind, parasitic
+  vecs:
+  - relPos, 0,0,0.8
+- name: enigma•aura•hostIdentity
+  longs:
+  - enigma•aura•nextCheck, <addlong_<realtime>_10>
+- name: enigma•parasite•infected
+  ints:
+  - hasParasites, 1
+  - cantBeSick, 0
+- name: enigma•parasite•cured
+  ints:
+  - hasParasites, 0
+  - cantBeSick, 0
+- name: enigma•behavior•legacyAssassinSlow
+  ints:
+  - enigma•behavior•assassinRefined, 1
+  floats:
+  - Humanoid.m_speed, <mul_<sub_1_<int_stuck>>_<max_0.1_<min_0.65_<mul_<float_Humanoid.m_speed>_0.65>>>>
+  - Humanoid.m_walkSpeed, <mul_<sub_1_<int_stuck>>_<max_0.1_<min_0.65_<mul_<float_Humanoid.m_walkSpeed>_0.65>>>>
+  - Humanoid.m_crouchSpeed, <mul_<sub_1_<int_stuck>>_<max_0.1_<min_0.65_<mul_<float_Humanoid.m_crouchSpeed>_0.65>>>>
+  - Humanoid.m_runSpeed, <mul_<sub_1_<int_stuck>>_<max_0.1_<min_2.5_<mul_<float_Humanoid.m_runSpeed>_0.65>>>>
+  - Humanoid.m_swimSpeed, <mul_<sub_1_<int_stuck>>_<max_0.1_<min_1_<mul_<float_Humanoid.m_swimSpeed>_0.65>>>>
+  - Humanoid.m_flySlowSpeed, <mul_<sub_1_<int_stuck>>_<max_0.1_<min_1_<mul_<float_Humanoid.m_flySlowSpeed>_0.65>>>>
+  - Humanoid.m_flyFastSpeed, <mul_<sub_1_<int_stuck>>_<max_0.1_<min_2.5_<mul_<float_Humanoid.m_flyFastSpeed>_0.65>>>>
+- name: enigma•behavior•crazedScale
+  bools:
+  - ZSyncTransform.m_syncScale, true
+  floats:
+  - scaleScalar, <mul_<float_enigma•behavior•baseScale=1>_1.05>
+- valueGroup: enigma•behavior•ocean
+  values:
+  - cowardData
+  - vampiricData
+  - tidebornData
+  - regeneratingData
+- valueGroup: enigma•behavior•oceanSecond
+  values:
+  - cowardDataSecond
+  - vampiricDataSecond
+  - tidebornDataSecond
+  - regeneratingDataSecond
+- prefab: MonsterAI
+  types:
+  - create
+  - state, action *
+  - poke, enigma•phaseAura•refresh
+  filters:
+  - immortalCheck
+  - enigma•phaseAura•chargedGlutton4909
+  filterLimit: 1
+  condition: (<int_tamed> != 1 AND ((<int_immortal> = 1) OR (<int_immortal> = 0 AND <int_glutton> = 1 AND <int_eatenCount> >= 25 AND <int_eatenCount> < 30))) AND (<realtime> >= <long_enigma•phaseAura•checkAfter>)
+  poke:
+  - self: true
+    parameter: enigma•phaseAura•identify
+  - self: true
+    parameter: enigma•phaseAura•ensure
+- prefab: MonsterAI
+  type: poke, enigma•phaseAura•identify
+  data: enigma•phaseAura•hostIdentity
+  injectData: true
+- name: enigma•phaseAura•hostIdentity
+  strings:
+  - enigma•phaseAura•host, <zdo>
+  longs:
+  - enigma•phaseAura•checkAfter, <addlong_<realtime>_10>
+- prefab: MonsterAI
+  type: poke, enigma•phaseAura•ensure
+  condition: <int_immortal> = 1
+  bannedFilter: int, tamed, 1
+  bannedObjects:
+  - prefab: vfx_GoblinShield,vfx_Smoked,vfx_Potion_health_medium
+    filters:
+    - int, enigma•phaseAura•owned, 1
+    - string, enigma•phaseAura•kind, immortal
+    - enigma•phaseAura•attachedToSource
+    maxDistance: 20
+    maxHeight: 30
+  spawn:
+  - prefab: vfx_GoblinShield
+    attach: <zdo>
+    pos: 0,0,0.8
+    data: enigma219•attach•enigma•phaseAura•immortal
+    triggerRules: true
+- name: enigma•phaseAura•immortal
+  persistent: true
+  ints:
+  - enigma•phaseAura•owned, 1
+  strings:
+  - enigma•phaseAura•host, <zdo>
+  - enigma•phaseAura•kind, immortal
+  longs:
+  - enigma•phaseAura•expiresAt, <addlong_<realtime>_130>
+  vecs:
+  - relPos, 0,0,0.8
+- prefab: MonsterAI
+  type: poke, enigma•phaseAura•ensure
+  condition: <int_immortal> = 0 AND <int_glutton> = 1 AND <int_eatenCount> >= 25 AND <int_eatenCount> < 30
+  bannedFilter: int, tamed, 1
+  bannedObjects:
+  - prefab: vfx_GoblinShield,vfx_Smoked,vfx_Potion_health_medium
+    filters:
+    - int, enigma•phaseAura•owned, 1
+    - string, enigma•phaseAura•kind, glutton
+    - enigma•phaseAura•attachedToSource
+    maxDistance: 20
+    maxHeight: 30
+  spawn:
+  - prefab: vfx_Smoked
+    attach: <zdo>
+    pos: 0,0,0.8
+    data: enigma219•attach•enigma•phaseAura•glutton
+    triggerRules: true
+- name: enigma•phaseAura•glutton
+  persistent: true
+  ints:
+  - enigma•phaseAura•owned, 1
+  strings:
+  - enigma•phaseAura•host, <zdo>
+  - enigma•phaseAura•kind, glutton
+  longs:
+  - enigma•phaseAura•expiresAt, <addlong_<realtime>_40>
+  vecs:
+  - relPos, 0,0,0.8
+- prefab: MonsterAI
+  type: poke, enigma•phaseAura•show pretender
+  poke:
+  - self: true
+    parameter: enigma•phaseAura•identify
+  - self: true
+    parameter: enigma•phaseAura•render pretender
+- prefab: MonsterAI
+  type: poke, enigma•phaseAura•render pretender
+  bannedObjects:
+  - prefab: vfx_GoblinShield,vfx_Smoked,vfx_Potion_health_medium
+    filters:
+    - int, enigma•phaseAura•owned, 1
+    - string, enigma•phaseAura•kind, pretender
+    - enigma•phaseAura•attachedToSource
+    maxDistance: 20
+    maxHeight: 30
+  spawn:
+  - prefab: vfx_Smoked
+    attach: <zdo>
+    pos: 0,0,0.8
+    data: enigma219•attach•enigma•phaseAura•pretender
+    triggerRules: true
+- name: enigma•phaseAura•pretender
+  persistent: true
+  ints:
+  - enigma•phaseAura•owned, 1
+  strings:
+  - enigma•phaseAura•host, <zdo>
+  - enigma•phaseAura•kind, pretender
+  longs:
+  - enigma•phaseAura•expiresAt, <addlong_<realtime>_3>
+  vecs:
+  - relPos, 0,0,0.8
+- prefab: MonsterAI
+  type: poke, enigma•phaseAura•show regenerating
+  poke:
+  - self: true
+    parameter: enigma•phaseAura•identify
+  - self: true
+    parameter: enigma•phaseAura•render regenerating
+- prefab: MonsterAI
+  type: poke, enigma•phaseAura•render regenerating
+  bannedObjects:
+  - prefab: vfx_GoblinShield,vfx_Smoked,vfx_Potion_health_medium
+    filters:
+    - int, enigma•phaseAura•owned, 1
+    - string, enigma•phaseAura•kind, regenerating
+    - enigma•phaseAura•attachedToSource
+    maxDistance: 20
+    maxHeight: 30
+  spawn:
+  - prefab: vfx_Potion_health_medium
+    attach: <zdo>
+    pos: 0,0,0.8
+    data: enigma219•attach•enigma•phaseAura•regenerating
+    triggerRules: true
+- name: enigma•phaseAura•regenerating
+  persistent: true
+  ints:
+  - enigma•phaseAura•owned, 1
+  strings:
+  - enigma•phaseAura•host, <zdo>
+  - enigma•phaseAura•kind, regenerating
+  longs:
+  - enigma•phaseAura•expiresAt, <addlong_<realtime>_8>
+  vecs:
+  - relPos, 0,0,0.8
+- prefab: vfx_GoblinShield,vfx_Smoked,vfx_Potion_health_medium
+  type: create
+  filter: int, enigma•phaseAura•owned, 1
+  poke:
+  - self: true
+    parameter: enigma•phaseAura•watch
+    delay: 2
+- prefab: vfx_GoblinShield,vfx_Smoked,vfx_Potion_health_medium
+  type: poke, enigma•phaseAura•watch
+  filter: int, enigma•phaseAura•owned, 1
+  condition: <realtime> < <long_enigma•phaseAura•expiresAt>
+  bannedFilter: enigma•phaseAura•attached
+  remove: true
+  triggerRules: false
+- prefab: vfx_GoblinShield,vfx_Smoked,vfx_Potion_health_medium
+  type: poke, enigma•phaseAura•watch
+  filters:
+  - int, enigma•phaseAura•owned, 1
+  - enigma•phaseAura•attached
+  condition: <realtime> < <long_enigma•phaseAura•expiresAt>
+  poke:
+  - target: <connected>
+    pars: enigma•phaseAura•ack, <zdo>, <string_enigma•phaseAura•kind>
+  - self: true
+    parameter: enigma•phaseAura•watch
+    delay: 2
+- prefab: vfx_GoblinShield,vfx_Smoked,vfx_Potion_health_medium
+  type: poke, enigma•phaseAura•watch
+  filter: int, enigma•phaseAura•owned, 1
+  condition: <realtime> >= <long_enigma•phaseAura•expiresAt>
+  poke:
+  - self: true
+    parameter: enigma•phaseAura•expireCheckXXIV
+- prefab: vfx_GoblinShield,vfx_Smoked,vfx_Potion_health_medium
+  types:
+  - poke, enigma•phaseAura•remove
+  - poke, enigma•auraCleanupXVIII•hostEnded
+  filter: int, enigma•phaseAura•owned, 1
+  remove: true
+  triggerRules: false
+- prefab: Player
+  type: state, resetcloth
+  condition: "(<realtime> >= <long_ewp_enigma•phaseAura•scanAfter> AND <realtime> >= <long_enigma•phaseAura•scanAfter>) AND NOT (<realtime> >= <long_ewp_enigma•aura•scanAfter> AND <realtime> >= <long_enigma•aura•scanAfter>)"
+  data: long, ewp_enigma•phaseAura•scanAfter, <addlong_<realtime>_15>
+  injectData: true
+  poke:
+  - prefab: MonsterAI
+    filters:
+    - immortalCheck
+    - enigma•phaseAura•chargedGlutton4909
+    filterLimit: 1
+    limit: 12
+    maxDistance: 60
+    maxHeight: 40
+    parameter: enigma•phaseAura•refresh
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, firstVariantBiomeBehaviorPass
+  biomes: Ocean
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <enigma•distribution•indoor•enigma•behavior•ocean>
+  minY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '')
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  type: poke, secondVariantBiomeBehaviorPass
+  biomes: Ocean
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•behavior•apply <enigma•distribution•indoor•enigma•behavior•oceanSecond>
+  minY: 3000
+  condition: NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '')
+- name: enigma•aura•attached
+  connection: SyncTransform
+- name: enigma•aura•attachedToSource
+  connection: SyncTransform, <zdo>
+- name: enigma•phaseAura•attached
+  connection: SyncTransform
+- name: enigma•phaseAura•attachedToSource
+  connection: SyncTransform, <zdo>
+- prefab: MonsterAI
+  type: poke, enigma•aura•ack
+  condition: <float_health=1> > 0 AND <bool_tamed> = false AND (('<par2>' = 'assassin' AND <int_assassin> = 1 AND <int_enigma•behavior•assassinRefined> = 1) OR ('<par2>'
+    = 'parasitic' AND <int_parasitic> = 1) OR ('<par2>' = 'scurvyBat' AND '<prefab>' = 'Bat' AND '<string_Humanoid.m_group>' = 'SeaMonster' AND <int_ewp_enigma•scurvyBat•phase=0>
+    < 2))
+  poke:
+  - target: <par1>
+    pars: enigma•aura•renew, <zdo>
+- prefab: MonsterAI
+  type: poke, enigma•aura•ack
+  fallback: true
+  poke:
+  - target: <par1>
+    pars: enigma•aura•reject, <zdo>
+- prefab: vfx_Burning,vfx_Poison
+  type: poke, enigma•aura•renew
+  filter: int, enigma•aura•owned, 1
+  condition: '''route•<connected>'' = ''route•<par1>'''
+  data: enigma•aura•lease
+  injectData: true
+- prefab: vfx_Burning,vfx_Poison
+  type: poke, enigma•aura•reject
+  filter: int, enigma•aura•owned, 1
+  condition: '''route•<connected>'' = ''route•<par1>'''
+  remove: true
+  triggerRules: false
+- name: enigma•aura•lease
+  longs:
+  - ewp_enigma•aura•expiresAt, <addlong_<realtime>_30>
+- prefab: MonsterAI
+  type: poke, enigma•phaseAura•ack
+  condition: <float_health=1> > 0 AND (('<par2>' = 'immortal' AND <int_immortal> = 1 AND <bool_tamed> = false) OR ('<par2>' = 'glutton' AND <int_immortal> = 0 AND
+    <int_glutton> = 1 AND <int_eatenCount> >= 25 AND <int_eatenCount> < 30 AND <bool_tamed> = false) OR ('<par2>' = 'pretender' AND <int_pretender> = 1 AND <int_enigma•pretender•revealed>
+    = 1) OR ('<par2>' = 'regenerating' AND <int_regenerating> = 1))
+  poke:
+  - target: <par1>
+    pars: enigma•phaseAura•renew, <zdo>
+- prefab: MonsterAI
+  type: poke, enigma•phaseAura•ack
+  fallback: true
+  poke:
+  - target: <par1>
+    pars: enigma•phaseAura•reject, <zdo>
+- prefab: vfx_GoblinShield,vfx_Smoked,vfx_Potion_health_medium
+  type: poke, enigma•phaseAura•renew
+  filters:
+  - int, enigma•phaseAura•owned, 1
+  - string, enigma•phaseAura•kind, glutton
+  condition: '''route•<connected>'' = ''route•<par1>'''
+  data: enigma•phaseAura•gluttonLease
+  injectData: true
+- prefab: vfx_GoblinShield,vfx_Smoked,vfx_Potion_health_medium
+  type: poke, enigma•phaseAura•renew
+  filter: int, enigma•phaseAura•owned, 1
+  bannedFilter: string, enigma•phaseAura•kind, glutton
+  condition: '''route•<connected>'' = ''route•<par1>'''
+  data: string, enigma•phaseAura•host, <par1>
+  injectData: true
+- prefab: vfx_GoblinShield,vfx_Smoked,vfx_Potion_health_medium
+  type: poke, enigma•phaseAura•reject
+  filter: int, enigma•phaseAura•owned, 1
+  condition: '''route•<connected>'' = ''route•<par1>'''
+  remove: true
+  triggerRules: false
+- name: enigma•phaseAura•gluttonLease
+  strings:
+  - enigma•phaseAura•host, <par1>
+  longs:
+  - enigma•phaseAura•expiresAt, <addlong_<realtime>_40>
+- name: enigma•parasite•cureReceipt116
+  ints:
+  - hasParasites, 0
+  - cantBeSick, 0
+  longs:
+  - enigma•parasite•curedAt116, <ticks>
+- prefab: Player
+  type: poke, enigma•parasite•relief116
+  bannedFilter: int, dead, 1
+  condition: '''cid•<cid>'' = ''cid•<par2>'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <long_playerID> != 0 AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>''
+    AND <owner> != 0 AND <par3> > 0 AND <addlong_0_<load_<long_playerID>enigma•parasite•generation>> = <par3> AND <long_ewp_enigma•parasite•curedAt116=<long_enigma•parasite•curedAt116>>
+    = <par1> AND <ticks> <= <addlong_<par1>_300000000> AND <int_ewp_hasParasites=<int_hasParasites>> = 0 AND <addlong_0_<load_<long_playerID>enigma•parasite•active>>
+    = 0'
+  spawn:
+  - prefab: sfx_dverger_heal_finish
+    triggerRules: false
+- name: enigma•aura•watchClockXXI
+  longs:
+  - ewp_enigma•aura•watchAfter, <addlong_<realtime>_4>
+  - ewp_enigma•aura•watchSequenceXXI, <addlong_<long_ewp_enigma•aura•watchSequenceXXI=<long_enigma•aura•watchSequenceXXI>>_1>
+- prefab: vfx_Burning
+  type: poke, enigma•aura•expireCheckXXIII
+  filter: int, enigma•aura•owned, 1
+  condition: <realtime> >= <long_ewp_enigma•aura•expiresAt=<long_enigma•aura•expiresAt>>
+  remove: true
+- prefab: vfx_Poison
+  type: poke, enigma•aura•expireCheckXXIII
+  filter: int, enigma•aura•owned, 1
+  condition: <realtime> >= <long_ewp_enigma•aura•expiresAt=<long_enigma•aura•expiresAt>>
+  remove: true
+- prefab: vfx_GoblinShield,vfx_Smoked,vfx_Potion_health_medium
+  type: poke, enigma•phaseAura•expireCheckXXIV
+  filter: int, enigma•phaseAura•owned, 1
+  condition: <realtime> >= <long_enigma•phaseAura•expiresAt>
+  remove: true
+  triggerRules: false
+- prefab: Player
+  type: create
+  condition: '''<pid>'' = ''Server'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<pchar>'' = ''cid•<cid>''
+    AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0'
+  poke:
+  - self: true
+    parameter: enigma•parasite•localCreateResume
+    delay: 2
+  - self: true
+    parameter: enigma•parasite•localCreateResume
+    delay: 22
+- prefab: Player
+  type: poke, enigma•parasite•localCreateResume
+  condition: '''<pid>'' = ''Server'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<pchar>'' = ''cid•<cid>''
+    AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ''actor•<load_<cid>enigma•online•actor>'' = ''actor•<zdo>'''
+  poke:
+  - self: true
+    parameter: enigma•journey•actorReady
+
+- prefab: Player
+  type: state, resetcloth
+  condition: "(<realtime> >= <long_ewp_enigma•aura•scanAfter> AND <realtime> >= <long_enigma•aura•scanAfter>) AND (<realtime> >= <long_ewp_enigma•phaseAura•scanAfter> AND <realtime> >= <long_enigma•phaseAura•scanAfter>)"
+  data: enigma•aura•sharedDeadline4338
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•aura•sharedScan4338
+- name: enigma•aura•sharedDeadline4338
+  longs:
+  - ewp_enigma•aura•scanAfter, <addlong_<realtime>_15>
+  - ewp_enigma•phaseAura•scanAfter, <addlong_<realtime>_15>
+- prefab: Player
+  type: poke, enigma•aura•sharedScan4338
+  poke:
+  - prefab: MonsterAI
+    maxDistance: 60
+    maxHeight: 60
+    limit: 2
+    filters:
+    - assassinCheck
+    - parasiticCheck
+    - immortalCheck
+    - enigma•phaseAura•chargedGlutton4909
+    filterLimit: 1
+    pars: enigma•aura•sharedCandidate4338, <pokecount_1=0>, <y>, <zdo>
+  - self: <ge_<pokecount_1=0>_2>
+    pars: enigma•aura•nearby3770
+  - self: <ge_<pokecount_1=0>_2>
+    pars: enigma•phaseAura•soleScan4338
+- prefab: MonsterAI
+  type: poke, enigma•aura•sharedCandidate4338 1 * *
+  filters:
+  - assassinCheck
+  - parasiticCheck
+  filterLimit: 1
+  poke:
+  - self: true
+    pars: enigma•aura•candidate3770, 1
+- prefab: MonsterAI
+  type: poke, enigma•aura•sharedCandidate4338 1 * *
+  filters:
+  - immortalCheck
+  - enigma•phaseAura•chargedGlutton4909
+  filterLimit: 1
+  condition: <abs_<sub_<y>_<par2>>> < 39.999
+  poke:
+  - self: true
+    pars: enigma•phaseAura•refresh
+- prefab: MonsterAI
+  type: poke, enigma•aura•sharedCandidate4338 1 * *
+  filters:
+  - immortalCheck
+  - enigma•phaseAura•chargedGlutton4909
+  filterLimit: 1
+  condition: <abs_<sub_<y>_<par2>>> >= 39.999 AND <abs_<sub_<y>_<par2>>> <= 40.001
+  poke:
+  - target: <par3>
+    pars: enigma•phaseAura•soleScan4338
+- prefab: Player
+  type: poke, enigma•phaseAura•soleScan4338
+  poke:
+  - prefab: MonsterAI
+    filters:
+    - immortalCheck
+    - enigma•phaseAura•chargedGlutton4909
+    filterLimit: 1
+    limit: 12
+    maxDistance: 60
+    maxHeight: 40
+    parameter: enigma•phaseAura•refresh
+
+- name: enigma•phaseAura•chargedGlutton4909
+  ints:
+  - glutton, 1
+  - eatenCount, 25;29

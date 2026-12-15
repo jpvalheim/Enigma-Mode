@@ -1,0 +1,1140 @@
+# Night substitutions; existing single birth continuation owns brood maturation; terminal guard prevents repeated swaps.
+- prefab: Player
+  condition: ('<trim_<par>>' = 'biome' AND <search_, Pinetree Black Forest,_, <altbiome>,=-1> >= 0)
+  type: say, biome
+  cancel: true
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 2
+    '2': string, <color=white><enigmaText.BiomeMonsterAdjuster.ThisIsAshwood></color><enigma•commandHud•upper>
+    '3': int, 0
+- prefab: Player
+  condition: ('<trim_<par>>' = 'biome' AND <search_, Pinetree Black Forest,_, <altbiome>,=-1> < 0)
+  type: say, biome
+  cancel: true
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 2
+    '2': string, <color=white><enigmaText.BiomeMonsterAdjuster.ThisIsThe></color><enigma•commandHud•upper>
+    '3': int, 0
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  globalKeys: allowspicers
+  type: create
+  chance: 0.5
+  fallback: true
+  data: addVariation
+  injectData: true
+  condition: (NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (NOT (<int_isSlayerLord> = 1 OR <int_isSuperSlayerLord>
+    = 1 OR <int_isUberMonster> = 1 OR '<prefab>' = 'Volture')))
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  globalKeys: allowspicers
+  type: create
+  chance: 0.5
+  fallback: true
+  data: addVariationExempt192
+  injectData: true
+  condition: (NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND ((<int_isSlayerLord> = 1 OR <int_isSuperSlayerLord>
+    = 1 OR <int_isUberMonster> = 1 OR '<prefab>' = 'Volture')))
+- prefab: MonsterAI
+  excludePrefab: FrozenKing,FrozenKing_p2,FrozenKing_p3,Aspect_Eikthyr,Aspect_Elder,Aspect_Bonemass,Aspect_Moder,Aspect_Yagluth,Aspect_SeekerQueen,Aspect_Fader,Mistile,Mistile_kamikaze
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, bossNemesis, 1
+  - int, karlIntro, 1
+  - int, bossRaidEntity, 1
+  globalKeys: allowspicers
+  type: create
+  bannedBiomes: AshLands,DeepNorth
+  chance: 0.01
+  injectData: true
+  data: headNorth
+  condition: (NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != ''))
+- prefab: Troll,Greydwarf,Greydwarf_Shaman,Greydwarf_Elite,Skeleton
+  globalKeys: allowspicers
+  type: create
+  bannedBiomes: AshLands,DeepNorth
+  chance: 0.5
+  injectData: true
+  data: headNorth
+- prefab: Serpent
+  globalKeys: allowspicers
+  type: state, action taunt
+  spawn:
+  - prefab: Mistile
+    data: serpentMistile
+    pos: 0,-2,3
+    delay: 2.4
+    removeDelay: 30
+- prefab: Serpent,BonemawSerpent
+  globalKeys: allowspicers
+  type: state, action attack
+  objects:
+  - prefab: Player
+    filter: hash, HelmetItem, HelmetFlametal
+    maxDistance: 5
+    maxHeight: 5
+  bannedObjects:
+  - prefab: Karve,VikingShip,VikingShip_Ashlands
+    maxDistance: 5
+    maxHeight: 5
+  commands:
+  - wait 4000; s            <enigmaText.Delayed285.BiomeMonsterAdjuster.ADiedFromBitingWearingAFlametalHelmet.7fc069423e>
+  remove: true
+  removeDelay: 3.5
+- prefab: Goblin,Seeker,SeekerBrute,Charred_Mage,Charred_Melee,Charred_Archer,Charred_Twitcher
+  globalKeys: allowspicers
+  type: create
+  bannedFilters:
+  - int, arena•entity, 1
+  - int, tamed, 1
+  - int, immunePunitiveAttacker, 1
+  biomes: Meadows
+  remove: true
+- prefab: Troll
+  globalKeys: allowspicers
+  type: create
+  minY: 4000
+  data: OreGuardian
+  injectData: true
+  triggerRules: true
+  poke:
+  - self: true
+    parameter: enigma•creatureBirth24•arm
+- prefab: StoneGolem,Spawner_StoneGolem
+  type: create
+  bannedFilters:
+  - int, arena•entity, 1
+  - int, enigma•trollCave•golem, 1
+  biomes: BlackForest, Meadows
+  remove: true
+  drops: false
+  triggerRules: false
+- prefab: Draugr,Draugr_Ranged,Draugr_Elite,Blob,BlobElite
+  globalKeys: allowspicers
+  type: create
+  maxY: 3000
+  bannedObjects:
+  - Player, 15
+  data: castLevelRollerHard
+  injectData: true
+  biomes: Swamp
+  fallback: true
+- prefab: Skeleton
+  globalKeys: allowspicers
+  type: create
+  maxY: 3000
+  bannedObjects:
+  - Player, 15
+  data: base_lvl3
+  injectData: true
+  biomes: Swamp
+- prefab: Draugr_Elite, Wraith
+  type: create
+  minY: 4000
+  data: <enigma•scale193•smallerDungeonVariant•<eq_<int_isUberMonster>_1>>
+  bannedFilter: int, isSmall, 1
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•creatureBirth24•arm
+- prefab: Skeleton
+  globalKeys: allowspicers
+  type: create
+  bannedFilter: int, arena•entity, 1
+  data: castLevelRollerHard
+  injectData: true
+  remove: true
+  bannedObjects:
+  - Player, 5
+  objects:
+  - Player, 128
+  spawns:
+  - Spawner_Skeleton_poison
+  weight: 0.01
+- prefab: Skeleton,Skeleton_Poison
+  globalKeys: allowspicers
+  type: state, freezeframe
+  weight: 0.01
+  spawns:
+  - Spawner_Skeleton_rise
+  spawnDelay: 3
+- prefab: Skeleton
+  globalKeys: allowspicers
+  type: create
+  data: base_lvl3
+  injectData: true
+  bannedObjects:
+  - Player, 5
+  objects:
+  - Player, 128
+  spawns:
+  - Wraith, 0,0,0, 0,0,0, wraithTombGuard
+  - fx_backstab
+  weight: 0.03
+  biomes: BlackForest,Plains,Mountain,Swamp
+  triggerRules: true
+- prefab: Skeleton
+  globalKeys: allowspicers
+  type: create
+  bannedFilter: int, arena•entity, 1
+  fallback: true
+  biomes: Mountain,Plains,Mistlands,AshLands
+  weight: 0.3
+  swap:
+  - prefab: Skeleton_Poison
+    data: base_lvl3
+    triggerRules: false
+- prefab: Skeleton
+  globalKeys: allowspicers
+  type: create
+  data: base_lvl3
+  injectData: true
+  biomes: Mountain,Plains,Mistlands,AshLands
+  weight: 0.7
+  fallback: true
+- prefab: Skeleton_Poison
+  globalKeys: allowspicers
+  type: create
+  data: base_lvl3
+  injectData: true
+  biomes: Mountain,Plains,Mistlands,AshLands
+  fallback: true
+- prefab: Skeleton,Skeleton_Poison,Ghost
+  globalKeys: allowspicers
+  type: state, freezeframe
+  bannedFilters:
+  - int, enigma•graveWarden•identity, 1
+  - int, arena•entity, 1
+  weight: 0.03
+  biomes: Mountain, Plains, Mistlands, AshLands
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Player
+    bannedFilter: int, dead, 1
+    maxDistance: 14
+    maxHeight: 8
+  spawn:
+  - prefab: fx_ShieldCharge_4
+    delay: 0.15
+  - prefab: fx_ShieldCharge_4
+    delay: 0.8
+  poke:
+  - self: true
+    parameter: enigma•skeletonCharred5694•commit regular
+    delay: 1.1
+- prefab: Skeleton,Skeleton_Poison,Ghost
+  globalKeys: allowspicers
+  type: state, freezeframe
+  bannedFilters:
+  - int, enigma•graveWarden•identity, 1
+  - int, arena•entity, 1
+  weight: 0.1
+  biomes: Mountain, Plains, Mistlands, AshLands
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Player
+    bannedFilter: int, dead, 1
+    maxDistance: 14
+    maxHeight: 8
+  spawn:
+  - prefab: fx_ShieldCharge_4
+    delay: 0.15
+  - prefab: fx_ShieldCharge_4
+    delay: 0.8
+  poke:
+  - self: true
+    parameter: enigma•skeletonCharred5694•commit summoned
+    delay: 1.1
+- prefab: Skeleton,Skeleton_Poison,Ghost
+  globalKeys: allowspicers
+  type: poke, enigma•skeletonCharred5694•commit regular
+  bannedFilters:
+  - int, enigma•graveWarden•identity, 1
+  - int, arena•entity, 1
+  remove: true
+  removeDelay: 0.1
+  biomes: Mountain, Plains, Mistlands, AshLands
+  condition: <float_health=<float_max_health=1>> > 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Player
+    bannedFilter: int, dead, 1
+    maxDistance: 14
+    maxHeight: 8
+  spawn:
+  - prefab: vfx_skeleton_fire_death
+  - prefab: Charred_Twitcher
+- prefab: Skeleton,Skeleton_Poison,Ghost
+  globalKeys: allowspicers
+  type: poke, enigma•skeletonCharred5694•commit summoned
+  bannedFilters:
+  - int, enigma•graveWarden•identity, 1
+  - int, arena•entity, 1
+  remove: true
+  removeDelay: 0.1
+  biomes: Mountain, Plains, Mistlands, AshLands
+  condition: <float_health=<float_max_health=1>> > 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Player
+    bannedFilter: int, dead, 1
+    maxDistance: 14
+    maxHeight: 8
+  spawn:
+  - prefab: vfx_skeleton_fire_death
+  - prefab: Charred_Twitcher_Summoned
+- prefab: Goblin,GoblinBrute,GoblinShaman
+  globalKeys: allowspicers
+  type: create
+  maxY: 3000
+  bannedObjects:
+  - Player, 15
+  data: castLevelRollerHard
+  injectData: true
+  biomes: Plains
+  chance: 0.6
+  minDistance: 3500
+  fallback: true
+- prefab: Deathsquito
+  globalKeys: allowspicers
+  type: create
+  condition: <int_tamed=0> = 0
+  bannedFilter: int, arena•entity, 1
+  triggerRules: false
+  biomes: Plains
+  weight: 0.003
+  minDistance: 3500
+  bannedObjects:
+  - Player, 15
+  - bed, 50
+  - ashwood_bed, 50
+  - piece_bed02, 50
+  - NpcTalk, 60
+  bannedObjectsLimit: 1
+  remove: true
+  spawn:
+  - prefab: <DvergrRoller>
+    owner: 0
+    data: dvergrPlainscout
+- prefab: Deathsquito
+  globalKeys: allowspicers
+  type: create
+  condition: <int_tamed=0> = 0
+  bannedFilter: int, arena•entity, 1
+  triggerRules: false
+  biomes: Plains
+  weight: 0.003
+  bannedObjects:
+  - NpcTalk, 100
+  - Player, 15
+  - bed, 50
+  - ashwood_bed, 50
+  - piece_bed02, 50
+  bannedObjectsLimit: 1
+  remove: true
+  spawn:
+  - prefab: <DvergrRoller>
+    owner: 0
+    data: dvergrGemologist
+- prefab: CloudberryBush,Pickable_Dandelion,Deathsquito
+  globalKeys: allowspicers
+  type: create
+  triggerRules: true
+  biomes: Plains
+  chance: 0.0003
+  poke:
+  - self: true
+    parameter: trySpawnPlainsSG
+- prefab: CloudberryBush,Pickable_Dandelion,Deathsquito
+  globalKeys: allowspicers
+  type: poke, trySpawnPlainsSG
+  condition: "('<prefab>' != 'Deathsquito' OR <int_tamed=0> = 0)"
+  bannedFilter: int, arena•entity, 1
+  remove: true
+  bannedObjects:
+  - Player, 15
+  - bed, 50
+  - ashwood_bed, 50
+  - piece_bed02, 50
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: StoneGolem
+    data: cloudberryGuardian
+- prefab: CloudberryBush,Pickable_Dandelion,Deathsquito
+  globalKeys: allowspicers
+  type: create
+  biomes: Plains
+  chance: 0.0005
+  poke:
+  - self: true
+    parameter: trySpawnPlainsAbom
+- prefab: CloudberryBush,Pickable_Dandelion,Deathsquito
+  globalKeys: allowspicers
+  type: poke, trySpawnPlainsAbom
+  condition: "('<prefab>' != 'Deathsquito' OR <int_tamed=0> = 0)"
+  bannedFilter: int, arena•entity, 1
+  remove: true
+  bannedObjects:
+  - Player, 15
+  - bed, 50
+  - ashwood_bed, 50
+  - piece_bed02, 50
+  - Abomination, 100
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: Abomination
+    data: cloudberryGuardian
+- prefab: CloudberryBush,Pickable_Dandelion,Deathsquito
+  globalKeys: allowspicers
+  type: create
+  biomes: Plains
+  triggerRules: true
+  chance: 0.0003
+  poke:
+  - self: true
+    parameter: trySpawnPlainsHatchling
+- prefab: CloudberryBush,Pickable_Dandelion,Deathsquito
+  globalKeys: allowspicers
+  type: poke, trySpawnPlainsHatchling
+  condition: "('<prefab>' != 'Deathsquito' OR <int_tamed=0> = 0)"
+  bannedFilter: int, arena•entity, 1
+  remove: true
+  bannedObjects:
+  - Player, 15
+  - bed, 50
+  - ashwood_bed, 50
+  - piece_bed02, 50
+  - Hatchling, 50
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: Hatchling
+    data: Plainsdrake
+    pos: 3,0,0
+- prefab: CloudberryBush,Pickable_Dandelion,Deathsquito
+  globalKeys: allowspicers
+  type: create
+  biomes: Plains
+  triggerRules: true
+  chance: 0.002
+  minDistance: 3500
+  poke:
+  - self: true
+    parameter: trySpawnPlainsWolf
+- prefab: CloudberryBush,Pickable_Dandelion,Deathsquito
+  globalKeys: allowspicers
+  type: poke, trySpawnPlainsWolf
+  condition: "('<prefab>' != 'Deathsquito' OR <int_tamed=0> = 0)"
+  bannedFilter: int, arena•entity, 1
+  remove: true
+  bannedObjects:
+  - Player, 15
+  - bed, 50
+  - ashwood_bed, 50
+  - piece_bed02, 50
+  - Wolf, 50
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: Wolf
+    data: Plainswolf
+- prefab: CloudberryBush,Pickable_Dandelion,Deathsquito
+  globalKeys: allowspicers
+  type: create
+  biomes: Plains
+  triggerRules: true
+  chance: 0.001
+  poke:
+  - self: true
+    parameter: trySpawnPlainsScout
+- prefab: CloudberryBush,Pickable_Dandelion,Deathsquito
+  globalKeys: allowspicers
+  type: poke, trySpawnPlainsScout
+  condition: "('<prefab>' != 'Deathsquito' OR <int_tamed=0> = 0)"
+  bannedFilter: int, arena•entity, 1
+  remove: true
+  bannedObjects:
+  - Player, 15
+  - bed, 50
+  - ashwood_bed, 50
+  - piece_bed02, 50
+  - NpcTalk, 50
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: <DvergrRoller>
+    owner: 0
+    data: dvergrPlainscout
+- prefab: Seeker,SeekerBrute,Gjall,Tick,Dverger,DvergerMageSupport,DvergerMageFire,DvergerMageIce,Hare
+  globalKeys: allowspicers
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - isTamed
+  type: create
+  maxY: 110
+  bannedObjects:
+  - Player, 15
+  data: castLevelRollerHard
+  injectData: true
+  biomes: Mistlands
+  fallback: true
+  chance: 0.5
+  condition: <globalkey_enigma•pioneer•enabled> != 1 OR '<biome>' != 'DeepNorth'
+- prefab: Charred_*,Charred_Twitcher,Charred_Melee,Morgen,FallenValkyrie,Asksvin,BlobLava
+  excludePrefab: charred_bow_projectile,charred_fireball_projectile,charred_twitcher_projectile
+  globalKeys: allowspicers
+  bannedFilter: isTamed
+  maxY: 110
+  bannedObjects:
+  - Player, 15
+  type: create
+  data: castLevelRollerHard
+  injectData: true
+  biomes: AshLands
+  fallback: true
+- prefab: NpcTalk
+  globalKeys: allowspicers
+  type: create
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, isSwapTrader, 1
+  biomes: AshLands
+  maxY: 110
+  poke:
+  - prefab: NpcTalk
+    self: true
+    limit: 10
+    maxDistance: 10
+    pars: enigma•birthReceipt24•register, 5, 0, makeDvergrLevel3
+  - self: true
+    parameter: spawnHealerAshlandsRoller
+  condition: "(<globalkey_enigma•pioneer•enabled> != 1 OR '<biome>' != 'DeepNorth')"
+- prefab: NpcTalk
+  globalKeys: allowspicers
+  type: poke, makeDvergrLevel3
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, level, 3
+  - int, enigma•ashDvergr5277•rankRolled, 1
+  data: enigma•ashDvergr5277•initialLevel
+  injectData: true
+- name: enigma•ashDvergr5277•initialLevel
+  ints:
+  - level, 2;3
+  - enigma•ashDvergr5277•rankRolled, 1
+- prefab: NpcTalk
+  bannedFilter: int, enigma•summer•ally, 1
+  globalKeys: allowspicers
+  type: poke, spawnHealerAshlandsRoller
+  chance: 0.2
+  spawn:
+  - prefab: DvergerMageSupport
+    owner: 0
+    data: int, level, 3
+- prefab: Charred_Twitcher
+  globalKeys: allowspicers
+  type: create
+  bannedBiomes: Meadows
+  bannedObjectsLimit: 10
+  bannedObjects:
+  - MonsterAI, 20
+  chance: 0.85
+  poke:
+  - self: true
+    parameter: enigma•charredTwitcher•replacementRoll
+- prefab: Charred_Twitcher
+  globalKeys: allowspicers
+  type: poke, enigma•charredTwitcher•replacementRoll
+  weight: 40
+  triggerRules: false
+  remove: true
+  spawn:
+  - prefab: Charred_Archer
+    data: castLevelRollerHard
+    triggerRules: false
+- prefab: Charred_Twitcher
+  globalKeys: allowspicers
+  type: poke, enigma•charredTwitcher•replacementRoll
+  weight: 40
+  triggerRules: false
+  remove: true
+  spawn:
+  - prefab: Charred_Melee
+    data: castLevelRollerHard
+    triggerRules: false
+- prefab: Charred_Twitcher
+  globalKeys: allowspicers
+  type: poke, enigma•charredTwitcher•replacementRoll
+  weight: 5
+  triggerRules: false
+  remove: true
+  spawn:
+  - prefab: Charred_Mage
+    data: castLevelRollerHard
+    triggerRules: false
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: (NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (((<int_enigma•bosstest33•owned> != 1)) AND
+    (<int_bf132•owned> != 1)))
+  globalKeys: allowspicers
+  type: state, freezeframe
+  chance: 0.0001
+  minY: 31
+  poke:
+  - self: true
+    parameter: maybeSpawnSmith
+    delay: 30
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  globalKeys: allowspicers
+  type: poke, maybeSpawnSmith
+  triggerRules: true
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - DvergerMageFire, 100, checkDvergrSmith
+  - Player, 15
+  - bed, 50
+  - ashwood_bed, 50
+  - piece_bed02, 50
+  spawn:
+  - prefab: DvergerMageFire
+    owner: 0
+    data: dvergrSmith
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: (NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (((<int_enigma•bosstest33•owned> != 1)) AND
+    (<int_bf132•owned> != 1)))
+  globalKeys: allowspicers
+  type: state, freezeframe
+  chance: 0.0002
+  minY: 31
+  maxY: 3000
+  poke:
+  - self: true
+    parameter: maybeSpawnGemo
+    delay: 30
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  globalKeys: allowspicers
+  type: poke, maybeSpawnGemo
+  triggerRules: true
+  bannedObjects:
+  - NpcTalk, 120, checkDvergrGemologist
+  - Player, 30
+  - bed, 50
+  - ashwood_bed, 50
+  - piece_bed02, 50
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: <DvergrRoller>
+    owner: 0
+    data: dvergrGemologist
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: (NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (((<int_enigma•bosstest33•owned> != 1)) AND
+    (<int_bf132•owned> != 1)))
+  globalKeys: allowspicers
+  type: state, freezeframe
+  chance: 0.0002
+  minY: 31
+  poke:
+  - self: true
+    parameter: maybeSpawnForeman
+    delay: 30
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  globalKeys: allowspicers
+  type: poke, maybeSpawnForeman
+  triggerRules: true
+  bannedObjects:
+  - NpcTalk, 100, dvergrForemanCheck
+  - Player, 30
+  - bed, 50
+  - ashwood_bed, 50
+  - piece_bed02, 50
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: <DvergrRoller>
+    owner: 0
+    data: dvergrForeman
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: (NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (((<int_enigma•bosstest33•owned> != 1)) AND
+    (<int_bf132•owned> != 1)))
+  globalKeys: allowspicers
+  type: state, freezeframe
+  biomes: Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands,AshLands
+  maxY: 34
+  minY: 30
+  chance: 0.001
+  poke:
+  - self: true
+    parameter: maybeSpawnfishmonger
+    delay: 30
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  globalKeys: allowspicers
+  type: poke, maybeSpawnfishmonger
+  triggerRules: true
+  bannedObjects:
+  - NpcTalk, 100, checkFishMonger
+  - Player, 30
+  - bed, 50
+  - ashwood_bed, 50
+  - piece_bed02, 50
+  bannedObjectsLimit: 1
+  spawn:
+  - prefab: <DvergrRoller>
+    owner: 0
+    data: traderDvergrOcean
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: (NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != '') AND (((<int_enigma•bosstest33•owned> != 1)) AND
+    (<int_bf132•owned> != 1) AND (<int_isUberMonster> != 1)))
+  globalKeys: allowspicers
+  type: state, freezeframe
+  minY: 34
+  biomes: Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands
+  chance: 0.0002
+  poke:
+  - self: true
+    parameter: maybeSpawnwanderingDvergr
+    delay: 30
+- prefab: MonsterAI
+  excludePrefab: Mistile,Mistile_kamikaze
+  globalKeys: allowspicers
+  type: poke, maybeSpawnwanderingDvergr
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, enigma•summer•ally, 1
+  - int, arena•entity, 1
+  spawn:
+  - prefab: <DvergrRoller>
+    owner: 0
+    data: <rollWanderingDvergr>
+  remove: true
+  bannedObjectsLimit: 2
+  bannedObjects:
+  - Player, 15
+  - NpcTalk, 100, isWanderingDvergr
+  poke:
+  - prefab: NpcTalk
+    limit: 1
+    maxDistance: 4
+    filter: isWanderingDvergr
+    parameter: spawnDvergrData
+    delay: 3
+- prefab: GoblinArcher,Goblin,GoblinBrute,GoblinShaman
+  globalKeys: allowspicers
+  bannedFilter: isTamed
+  data: castLevelRollerHardForestFuling5239
+  injectData: true
+  maxY: 4000
+  type: create
+  locations: GoblinCamp2:BlackForest
+  locationDistance: 45
+  poke:
+  - self: true
+    parameter: enigma•creatureBirth24•arm
+- prefab: Deathsquito
+  globalKeys: allowspicers
+  bannedFilter: isTamed
+  data: castLevelRollerHardForestGoblin
+  injectData: true
+  maxY: 4000
+  type: create
+  locations: GoblinCamp2:BlackForest
+  locationDistance: 45
+  poke:
+  - self: true
+    parameter: enigma•creatureBirth24•arm
+- prefab: bonfire,fire_pit
+  globalKeys: allowspicers
+  type: create
+  locations: GoblinCamp2:BlackForest
+  locationDistance: 34
+  spawn:
+  - prefab: vfx_Smoked
+    data: int, isMagicBehaviorSmoke, 1
+    triggerRules: true
+    pos: <randi_-15_15>,<randi_-15_15>,-10
+    delay: <summonDelayRoller>
+  - prefab: vfx_Smoked
+    data: int, isMagicBehaviorSmoke, 1
+    triggerRules: true
+    pos: <randi_-15_15>,<randi_-15_15>,-10
+    delay: <summonDelayRoller>
+  - prefab: vfx_Smoked
+    data: int, isMagicBehaviorSmoke, 1
+    triggerRules: true
+    pos: <randi_-15_15>,<randi_-15_15>,-10
+    delay: <summonDelayRoller>
+  - prefab: vfx_Smoked
+    data: int, isMagicBehaviorSmoke, 1
+    triggerRules: true
+    pos: <randi_-15_15>,<randi_-15_15>,-10
+    delay: <summonDelayRoller>
+- prefab: Ghost,Skeleton,Wraith
+  globalKeys: allowspicers
+  type: create
+  biomes: Ocean
+  data: lvl2or3
+  injectData: true
+- prefab: SeekerBrood
+  bannedFilter: int, e118•tunnel•harmlessBrood, 1
+  globalKeys: allowspicers
+  type: create
+  poke:
+  - self: true
+    pars: enigma•birthReceipt24•register, <randi_30_301>, 0, growBrood
+- prefab: SeekerBrood
+  bannedFilter: int, e118•tunnel•harmlessBrood, 1
+  globalKeys: allowspicers
+  type: poke, growBrood
+  condition: <int_enigma•brood289•matured> = 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=0>> > 0
+  data: int, enigma•brood289•matured, 1
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•brood289•mature
+    delay: 0.01
+- prefab: MonsterAI,Deer
+  bannedFilter: int, enigma•summer•ally, 1
+  globalKeys: allowspicers
+  type: poke, triggerRemovalVisual
+  condition: <int_isUberMonster> != 1
+  spawn:
+  - prefab: fx_himminafl_hit
+    pos: 0,0,-4
+  - prefab: fx_Fader_CorpseExplosion
+  - prefab: fx_ShieldCharge_4
+    delay: 0.3
+  - prefab: fx_ShieldCharge_4
+    delay: 0.5
+  - prefab: fx_ShieldCharge_4
+    delay: 1
+- prefab: Skeleton_DeepNorth
+  type: create
+  bannedFilter: int, enigma•deepnorth•skeleton•scaled, 1
+  data: enigma•deepnorth•skeleton•tall
+  injectData: true
+- prefab: MonsterAI
+  excludePrefab: Eikthyr,gd_king,Bonemass,Dragon,GoblinKing,SeekerQueen,Fader,FrozenKing,FrozenKing_p2,FrozenKing_p3,Aspect_Eikthyr,Aspect_Elder,Aspect_Bonemass,Aspect_Moder,Aspect_Yagluth,Aspect_SeekerQueen,Aspect_Fader,Mistile,Mistile_kamikaze
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, bossNemesis, 1
+  - int, karlIntro, 1
+  - int, bossRaidEntity, 1
+  - checkDvergrSmith
+  globalKeys: allowspicers
+  type: create
+  biomes: BlackForest,Swamp
+  maxY: 3000
+  chance: 0.001
+  poke:
+  - self: true
+    parameter: makeGeorgeNow
+  condition: (NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != ''))
+- prefab: MonsterAI
+  excludePrefab: Eikthyr,gd_king,Bonemass,Dragon,GoblinKing,SeekerQueen,Fader,FrozenKing,FrozenKing_p2,FrozenKing_p3,Aspect_Eikthyr,Aspect_Elder,Aspect_Bonemass,Aspect_Moder,Aspect_Yagluth,Aspect_SeekerQueen,Aspect_Fader,Mistile,Mistile_kamikaze
+  globalKeys: allowspicers
+  type: poke, makeGeorgeNow
+  bannedFilters:
+  - int, bossNemesis, 1
+  - int, karlIntro, 1
+  - int, bossRaidEntity, 1
+  - int, enigma•summer•ally, 1
+  - int, arena•entity, 1
+  - checkDvergrSmith
+  swap:
+  - prefab: Greydwarf
+    delay: 0.1
+    data: georgeTheGreydwarf
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 15
+- prefab: MonsterAI
+  excludePrefab: FrozenKing,FrozenKing_p2,FrozenKing_p3,Aspect_Eikthyr,Aspect_Elder,Aspect_Bonemass,Aspect_Moder,Aspect_Yagluth,Aspect_SeekerQueen,Aspect_Fader,Mistile,Mistile_kamikaze
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, bossNemesis, 1
+  - int, karlIntro, 1
+  - int, bossRaidEntity, 1
+  globalKeys: allowspicers
+  type: create
+  chance: 0.002
+  condition: (NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != ''))
+- prefab: MonsterAI
+  excludePrefab: FrozenKing,FrozenKing_p2,FrozenKing_p3,Aspect_Eikthyr,Aspect_Elder,Aspect_Bonemass,Aspect_Moder,Aspect_Yagluth,Aspect_SeekerQueen,Aspect_Fader,Mistile,Mistile_kamikaze
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, bossNemesis, 1
+  - int, karlIntro, 1
+  - int, bossRaidEntity, 1
+  globalKeys: allowspicers
+  type: poke, spawnVanillaPurist
+  data: vanillaPuristData
+  injectData: false
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 15
+- prefab: Dverger,Troll
+  globalKeys: allowspicers
+  type: create
+  chance: 0.05
+  biomes: BlackForest,Meadows
+  maxY: 1000
+  poke:
+  - self: true
+    parameter: spawnHoneyHunter
+  condition: <globalkey_enigma•pioneer•enabled> != 1 OR '<biome>' != 'DeepNorth'
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, CoinTrader, 1
+- prefab: Fenring_Cultist
+  globalKeys: allowspicers
+  type: create
+  chance: 0.05
+  biomes: Mountain
+  maxY: 1000
+  poke:
+  - self: true
+    parameter: spawnHoneyHunter
+- prefab: GoblinBrute,GoblinShaman
+  globalKeys: allowspicers
+  type: create
+  condition: <int_enigma•ruintaker•guard=0> != 1
+  chance: 0.05
+  biomes: Plains
+  maxY: 1000
+  poke:
+  - self: true
+    parameter: spawnHoneyHunter
+- prefab: Dverger
+  bannedFilter: int, enigma•summer•ally, 1
+  globalKeys: allowspicers
+  type: poke, spawnHoneyHunter
+  data: <enigma•scale193•honeyHunterDvergrData•<eq_<int_isUberMonster>_1>>
+  injectData: false
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 15
+  - prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+    filter: int, isHoneyHunter, 1
+    maxDistance: 500
+  poke:
+  - prefab: Dverger
+    filter: string, enigma•honey•conversionSource, <zdo>
+    maxDistance: 5
+    maxHeight: 5
+    limit: 1
+    parameter: enigma•dvergr•promoteHoneyHunter
+    delay: 0.5
+  condition: <int_CoinTrader=0> != 1
+- prefab: Troll,Fenring_Cultist,GoblinBrute
+  globalKeys: allowspicers
+  type: poke, spawnHoneyHunter
+  condition: <int_enigma•ruintaker•guard=0> != 1
+  data: <enigma•scale193•honeyHunterData•<eq_<int_isUberMonster>_1>>
+  injectData: false
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 15
+  - prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+    filter: int, isHoneyHunter, 1
+    maxDistance: 500
+- prefab: GoblinShaman
+  globalKeys: allowspicers
+  type: poke, spawnHoneyHunter
+  condition: <int_enigma•ruintaker•guard=0> != 1 AND <int_isHoneyHunter=0> != 1 AND <int_tamed=0> != 1 AND <int_arena•entity=0> != 1 AND <int_bossRaidEntity=0> != 1 AND <int_bf132•owned=0> != 1 AND <int_enigma•summer•ally=0> != 1
+  data: <enigma•scale193•honeyHunterData•<eq_<int_isUberMonster>_1>>
+  injectData: false
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 15
+  - prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+    filter: int, isHoneyHunter, 1
+    maxDistance: 500
+- name: enigma•tarPit•reinforcementLevel2
+  ints:
+  - ewp_enigma•tarPit•reinforcement, 1
+  - level, 2
+- name: enigma•tarPit•reinforcementLevel3
+  ints:
+  - ewp_enigma•tarPit•reinforcement, 1
+  - level, 3
+- name: enigma•deepnorth•skeleton•tall
+  ints:
+  - enigma•deepnorth•skeleton•scaled, 1
+- value: enigma•scale193•smallerDungeonVariant•false, smallerDungeonVariant
+- value: enigma•scale193•smallerDungeonVariant•true, smallerDungeonVariantExempt193
+- name: smallerDungeonVariant
+  ints:
+  - isSmall, 1
+- prefab: Seeker
+  type: create
+  biomes: BlackForest,Mountain
+  maxY: 3000
+  remove: true
+  triggerRules: false
+- name: smallerDungeonVariantExempt193
+  ints:
+  - isSmall, 1
+  bools:
+  - ZSyncTransform.m_syncScale, true
+  floats:
+  - scaleScalar, 0.7
+- value: enigma•scale193•honeyHunterData•false, honeyHunterData
+- value: enigma•scale193•honeyHunterData•true, honeyHunterDataExempt193
+- name: honeyHunterDataExempt193
+  strings:
+  - Humanoid.m_name, <enigmaText.Display281.HoneyHunterFound0Hives.c423681e8671>
+  - honeyHunterTarget, none
+  ints:
+  - isHoneyHunter, 1
+  - honeyHivesFound, 0
+  - honeyHunterReady, 1
+  - honeyHunterTravelling, 0
+  - alert, 0
+  - hasName, 1
+  - thisBlocksEmpowerSystem, 1
+  bools:
+  - MonsterAI.m_avoidWater, true
+  - ZSyncTransform.m_syncScale, true
+  floats:
+  - scaleScalar, 1.1
+  - MonsterAI.m_maxChaseDistance, 10
+- value: enigma•scale193•honeyHunterDvergrData•false, honeyHunterDvergrData
+- value: enigma•scale193•honeyHunterDvergrData•true, honeyHunterDvergrDataExempt193
+- name: honeyHunterDvergrDataExempt193
+  strings:
+  - honeyHunterTarget, none
+  - enigma•honey•conversionSource, <zdo>
+  ints:
+  - isHoneyHunter, 1
+  - honeyHivesFound, 0
+  - honeyHunterReady, 1
+  - honeyHunterTravelling, 0
+  - alert, 0
+  - hasName, 1
+  - thisBlocksEmpowerSystem, 1
+  bools:
+  - MonsterAI.m_avoidWater, true
+  - ZSyncTransform.m_syncScale, true
+  floats:
+  - scaleScalar, 1.1
+  - MonsterAI.m_maxChaseDistance, 10
+- prefab: Seeker
+  globalKeys: allowspicers
+  type: create
+  biomes: Plains
+  maxY: 3000
+  filter: int, DespawnInDay, 1
+  bannedFilters:
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, EventCreature, 1
+  - int, tamed, 1
+  - int, questMonster, 1
+  - int, enigma•brood289•adult, 1
+  - int, enigma•summer•ally, 1
+  weight: 90
+  swap:
+  - prefab: Goblin
+    data: lvl2or3
+    triggerRules: true
+- prefab: Seeker
+  globalKeys: allowspicers
+  type: create
+  biomes: Plains
+  maxY: 3000
+  filter: int, DespawnInDay, 1
+  bannedFilters:
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, EventCreature, 1
+  - int, tamed, 1
+  - int, questMonster, 1
+  - int, enigma•brood289•adult, 1
+  - int, enigma•summer•ally, 1
+  weight: 10
+  swap:
+  - prefab: <DvergrRoller>
+    data: dvergrPlainscout
+    triggerRules: true
+- prefab: Seeker
+  globalKeys: allowspicers
+  type: create
+  biomes: Swamp
+  maxY: 3000
+  filter: int, DespawnInDay, 1
+  bannedFilters:
+  - int, arena•entity, 1
+  - int, bossRaidEntity, 1
+  - int, EventCreature, 1
+  - int, tamed, 1
+  - int, questMonster, 1
+  - int, enigma•brood289•adult, 1
+  - int, enigma•summer•ally, 1
+  swap:
+  - prefab: SeekerBrood
+    data: enigma•brood289•wild
+    triggerRules: true
+- name: enigma•brood289•wild
+  ints:
+  - enigma•brood289•wild, 1
+  - DespawnInDay, 0
+  - level, 1
+- prefab: SeekerBrood
+  bannedFilter: int, e118•tunnel•harmlessBrood, 1
+  type: poke, enigma•brood289•mature
+  filter: int, enigma•brood289•matured, 1
+  condition: <int_dead=0> = 0 AND <float_health=<float_max_health=0>> > 0
+  swap:
+  - prefab: Seeker
+    data: enigma•brood289•adult
+    triggerRules: true
+  spawn:
+  - prefab: fx_egg_splash
+    triggerRules: false
+- name: enigma•brood289•adult
+  ints:
+  - level, <randi_1_3>
+  - enigma•brood289•adult, 1
+  - DespawnInDay, 0
+
+- name: enigma•honey4666•friendlyShaman
+  strings:
+  - Humanoid.m_name, <enigmaText.Display281.HoneyHunterFound0Hives.c423681e8671>
+  - honeyHunterTarget, none
+  ints:
+  - isHoneyHunter, 1
+  - honeyHivesFound, 0
+  - honeyHunterReady, 1
+  - honeyHunterTravelling, 0
+  - alert, 0
+  - hasName, 1
+  - thisBlocksEmpowerSystem, 1
+  - tamed, 1
+  - level, 3
+  - enigma•honey4666•friendlyShaman, 1
+  bools:
+  - MonsterAI.m_avoidWater, true
+  floats:
+  - MonsterAI.m_maxChaseDistance, 10
+  persistent: true

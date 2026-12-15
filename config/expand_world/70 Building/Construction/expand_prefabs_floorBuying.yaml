@@ -1,0 +1,1141 @@
+- prefab: Player
+  condition: '''<trim_<par>>'' = ''buy'''
+  type: say, buy
+  bannedKeys: <cid>dvergrkiller 1
+  weight: 1e+30
+  poke:
+  - prefab: Coins
+    maxDistance: 10
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - enigma•floor•payableCoins
+    - enigma•itemService•sourceFree
+    - enigma•floor•knownPrices4255
+    pars: buypoker, <cid>, <zdo>, <globalkey_enigma•world•id=unbound>, say
+  - self: <eq_<pokecount_1=0>_0>
+    pars: enigma•floor•buyNoMatchingPrice
+  cancel: true
+- prefab: Player
+  types:
+  - change, emoteID *
+  bannedKeys: <cid>dvergrkiller 1
+  filter: string, emote, wave
+  poke:
+  - prefab: Coins
+    maxDistance: 10
+    maxHeight: 10
+    limit: 1
+    random: false
+    filters:
+    - enigma•floor•payableCoins
+    - enigma•itemService•sourceFree
+    - enigma•floor•knownPrices4255
+    pars: buypoker, <cid>, <zdo>, <globalkey_enigma•world•id=unbound>
+  bannedObjects:
+  - prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+    filter: int, isHoneyHunter, 1
+    maxDistance: 4
+    maxHeight: 5
+  bannedObjectsLimit: 1
+  condition: "(\"gesture•<string_emote>\" = \"gesture•wave\") AND (<par1> > 0 AND 'emote•<par1>' = 'emote•<int_emoteID>' AND NOT (<int_dead=0> = 0 AND <owner> != 0  AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND ('body•<pchar>' = 'body•<zdo>' OR ('<pid>' = 'Server' AND 'body•<pchar>' = 'body•<cid>'))  AND <int_ewp_enigma•help•active=0> = 0 AND <time> < <float_ewp_enigma•requestedHelp129•until=0>  AND 'session•<long_ewp_enigma•requestedHelp129•session>' = 'session•<long_ewp_enigma•hud•session>'  AND 'manual•<long_ewp_enigma•requestedHelp129•pageRevision>' = 'manual•<long_ewp_enigma•hud•manualRevision>'  AND '<enigmaHelpPageKnown.<string_ewp_enigma•requestedHelp129•page=none>>' = '1'))"
+- prefab: Player
+  condition: '''<trim_<par>>'' = ''buy'''
+  type: say, buy
+  keys: <cid>dvergrkiller 1
+  weight: 1e+30
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Bloodmarked players can’t trade.
+    3: int, 0
+- prefab: Player
+  types:
+  - change, emoteID *
+  keys: <cid>dvergrkiller 1
+  filter: string, emote, wave
+  poke:
+  - self: true
+    pars: pokerTradeBlockedBloodmarked
+  bannedObjects:
+  - prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+    filter: int, isHoneyHunter, 1
+    maxDistance: 4
+    maxHeight: 5
+  bannedObjectsLimit: 1
+  condition: "(\"gesture•<string_emote>\" = \"gesture•wave\") AND (<par1> > 0 AND 'emote•<par1>' = 'emote•<int_emoteID>' AND NOT (<int_dead=0> = 0 AND <owner> != 0  AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND ('body•<pchar>' = 'body•<zdo>' OR ('<pid>' = 'Server' AND 'body•<pchar>' = 'body•<cid>'))  AND <int_ewp_enigma•help•active=0> = 0 AND <time> < <float_ewp_enigma•requestedHelp129•until=0>  AND 'session•<long_ewp_enigma•requestedHelp129•session>' = 'session•<long_ewp_enigma•hud•session>'  AND 'manual•<long_ewp_enigma•requestedHelp129•pageRevision>' = 'manual•<long_ewp_enigma•hud•manualRevision>'  AND '<enigmaHelpPageKnown.<string_ewp_enigma•requestedHelp129•page=none>>' = '1'))"
+- prefab: Player
+  type: poke, pokerTradeBlockedBloodmarked
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.FloorBuying.TheDvergrRememberNoTradingWhileBloodmarked>
+  condition: '1 = 1'
+- prefab: Player
+  type: poke, enigma•floor•buyNoMatchingPrice
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, No nearby coin pile matches a price.
+    3: int, 0
+- prefab: Coins
+  type: poke, buypoker
+  filters:
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: <y> > 1400 AND <y> <= 4000 AND <distance_<x>,<z>,0_0,0,0> <= 10050
+  poke:
+  - self: true
+    pars: floorTradeFulfill, <par1>, <par2>, <BuildersIslandsBonusRate>, <enigmaText.Relay.Floortradefulfill.BuildersIslandsBonus>, <par3>, <par4=wave>
+- prefab: Coins
+  type: poke, buypoker
+  fallback: true
+  condition: '''<par4>'' = ''say'''
+  poke:
+  - target: <par2>
+    pars: enigma•floor•rejected365, <par1>, <par3>, <par2>
+- prefab: Coins
+  type: poke, buypoker
+  filters:
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: <y> > 110 AND <distance_<x>,<z>,0_0,0,0> > 10050
+  poke:
+  - self: true
+    pars: floorTradeFulfill, <par1>, <par2>, <worldSerpentBonusRate>, <enigmaText.Relay.Floortradefulfill.WorldSerpentBonus>, <par3>, <par4=wave>
+- prefab: Coins
+  type: poke, buypoker
+  filters:
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: NOT ((<y> > 1400 AND <y> <= 4000 AND <distance_<x>,<z>,0_0,0,0> <= 10050) OR (<y> > 110 AND <distance_<x>,<z>,0_0,0,0> > 10050))
+  poke:
+  - self: true
+    pars: floorTradeFulfill, <par1>, <par2>, 1, <enigma•floor•ordinarySuffix365>, <par3>, <par4=wave>
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <costRoundLog>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: RoundLog
+    pos: 0,0,1
+    data: enigma•paidDelivery•resultstacksizeRoundLog
+    triggerRules: false
+    repeat: <max_0_<sub_<par3>_1>>
+    repeatInterval: 0
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtCoreWoodForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  fallback: true
+  condition: '''<par6>'' = ''say'''
+  poke:
+  - target: <par2>
+    pars: enigma•floor•rejected365, <par1>, <par5>, <par2>
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <costQueenBee>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: QueenBee
+    pos: 0,0,1
+    data: enigma•paidDelivery•resultstacksizeQueenBee
+    triggerRules: false
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtQueenBeesForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <costshieldCore>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: ShieldCore
+    pos: 0,0,1
+    data: enigma•paidDelivery•single
+    triggerRules: false
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtShieldCoreForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <ultracartcost>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: Cart
+    pos: 0,0,1
+    data: ultraCart
+    triggerRules: false
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtUltraCartForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <supercartcost>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: Cart
+    pos: 0,0,1
+    data: superCart
+    triggerRules: false
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtSuperCartForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <cartcost>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: Cart
+    pos: 0,0,1
+    data: basicCart
+    triggerRules: false
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtCartForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <costLeatherScraps>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: LeatherScraps
+    pos: 0,0,1
+    data: enigma•paidDelivery•resultstacksizeLeatherScraps
+    triggerRules: false
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtLeatherScrapsForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <costFineWood>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: FineWood
+    pos: 0,0,1
+    data: enigma•paidDelivery•resultstacksizeFineWood
+    triggerRules: false
+    repeat: <max_0_<sub_<par3>_1>>
+    repeatInterval: 0
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtFineWoodForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <costJuteRed>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: JuteRed
+    pos: 0,0,1
+    data: enigma•paidDelivery•resultstacksizeJuteRed
+    triggerRules: false
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtRedJuteForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <costJuteBlue>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: JuteBlue
+    pos: 0,0,1
+    data: enigma•paidDelivery•resultstacksizeJuteBlue
+    triggerRules: false
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtBlueJuteForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <costMechanicalSpring>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: MechanicalSpring
+    pos: 0,0,1
+    data: enigma•paidDelivery•resultstacksizeMechanicalSpring
+    triggerRules: false
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtMechanicalSpringsForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <costBlackMarble>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: BlackMarble
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+    repeat: <sub_<mul_2_<par3>>_1>
+    repeatInterval: 0
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtBlackMarbleForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <costResin>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: Resin
+    pos: 0,0,1
+    data: enigma•paidDelivery•resultstacksizeResin
+    triggerRules: false
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtResinForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <costFlint>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: Flint
+    pos: 0,0,1
+    data: enigma•paidDelivery•resultstacksizeFlint
+    triggerRules: false
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtFlintForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <costGrausten>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: Grausten
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+    repeat: <sub_<mul_2_<par3>>_1>
+    repeatInterval: 0
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtGraustenForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <costCoal>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: Coal
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+  - prefab: Coal
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+  - prefab: Coal
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+  - prefab: Coal
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+  - prefab: Coal
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+  - prefab: Coal
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+  - prefab: Coal
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+  - prefab: Coal
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+  - prefab: Coal
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtCoalForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <costYggdrasilWood>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: YggdrasilWood
+    pos: 0,0,1
+    data: enigma•paidDelivery•resultstacksizeYggdrasilWood
+    triggerRules: false
+    repeat: <max_0_<sub_<par3>_1>>
+    repeatInterval: 0
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtYggdrasilWoodForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <costIron>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: IronScrap
+    pos: 0,0,1
+    data: enigma•paidDelivery•resultstacksizeIron
+    triggerRules: false
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtIronScrapForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <costBlackCore>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: BlackCore
+    pos: 0,0,1
+    data: enigma•paidDelivery•resultstacksizeBlackCore
+    triggerRules: false
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtBlackCoresForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <costSurtlingCore>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: SurtlingCore
+    pos: 0,0,1
+    data: enigma•paidDelivery•resultstacksizeSurtlingCore
+    triggerRules: false
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtSurtlingCoresForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <coststone>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: Stone
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+  - prefab: Stone
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+  - prefab: Stone
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+  - prefab: Stone
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+  - prefab: Stone
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+  - prefab: Stone
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+  - prefab: Stone
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+  - prefab: Stone
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+  - prefab: Stone
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtStoneForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <costwood>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: Wood
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+  - prefab: Wood
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+  - prefab: Wood
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+  - prefab: Wood
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+  - prefab: Wood
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+  - prefab: Wood
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtWoodForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <costashwood>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: Blackwood
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+    repeat: <max_0_<sub_<par3>_1>>
+    repeatInterval: 0
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtAshWoodForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <costFloorAncientBark>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: ElderBark
+    pos: 0,0,1
+    data: enigma•paidDelivery•stackFifty
+    triggerRules: false
+    repeat: <max_0_<sub_<par3>_1>>
+    repeatInterval: 0
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtAncientBarkForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <costFrostwood>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: Frostwood
+    pos: 0,0,1
+    data: enigma•paidDelivery•fifty
+    triggerRules: false
+    repeat: <max_0_<sub_<par3>_1>>
+    repeatInterval: 0
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtTimberwoodForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <costFloorIce>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: Ice
+    pos: 0,0,1
+    data: enigma•floor•IceDelivery365
+    triggerRules: false
+    repeat: <max_0_<sub_<par3>_1>>
+    repeatInterval: 0
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtIceForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, floorTradeFulfill
+  filters:
+  - int, stack, <costFloorTar>
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  bannedKeys: enigma•cartPacked68•<zdo>
+  condition: '''<par3>'' = ''1'' OR ''<par3>'' = ''2'''
+  spawn:
+  - prefab: Tar
+    pos: 0,0,1
+    data: enigma•floor•TarDelivery365
+    triggerRules: false
+    repeat: <max_0_<sub_<par3>_1>>
+    repeatInterval: 0
+  - prefab: sfx_wood_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 0,0,1
+    triggerRules: false
+  - prefab: fx_Fader_Roar
+    pos: 0,0,1
+    data: notPersistant
+    delay: 0.1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•floor•delivered
+  - target: <par2>
+    pars: enigma•floor•issued365, <par1>, <par5>, <enigmaText.FloorBuying.BoughtTarForCoin>, <par2>, <par6=wave>
+  remove: true
+  removeDelay: 0
+  triggerRules: false
+- prefab: Coins
+  type: poke, enigma•floor•delivered
+  filters:
+  - enigma•floor•payableCoins
+  - enigma•itemService•sourceFree
+  data: int, floorTradeProcessing, 2
+  injectData: true
+- prefab: Player
+  type: poke, enigma•floor•issued365
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''<pchar>'' = ''<cid>'')) AND
+    ''<par1>'' = ''<cid>'' AND ''<par2>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<par4>'' = ''<zdo>'' AND ''<par5=wave>'' != ''say'''
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 2
+    '2': string, <color=white><par3></color>
+    '3': int, 0
+- prefab: Player
+  type: poke, enigma•floor•issued365
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''<pchar>'' = ''<cid>'')) AND
+    ''<par1>'' = ''<cid>'' AND ''<par2>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<par4>'' = ''<zdo>'' AND ''<par5>'' = ''say'''
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white><par3></color><enigma•commandHud•upper>
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•floor•rejected365
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''<pchar>'' = ''<cid>'')) AND
+    ''<par1>'' = ''<cid>'' AND ''<par2>'' = ''<globalkey_enigma•world•id=unbound>'' AND ''<par3>'' = ''<zdo>'''
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, That coin pile is no longer available.
+    3: int, 0
+
+# One stack read; the editable individual price aliases remain the source of truth.
+- name: enigma•floor•knownPrices4255
+  ints:
+  - stack, <costRoundLog>,<costQueenBee>,<costshieldCore>,<ultracartcost>,<supercartcost>,<cartcost>,<costLeatherScraps>,<costFineWood>,<costJuteRed>,<costJuteBlue>,<costMechanicalSpring>,<costBlackMarble>,<costResin>,<costFlint>,<costGrausten>,<costCoal>,<costYggdrasilWood>,<costIron>,<costBlackCore>,<costSurtlingCore>,<coststone>,<costwood>,<costashwood>,<costFloorAncientBark>,<costFrostwood>,<costFloorIce>,<costFloorTar>

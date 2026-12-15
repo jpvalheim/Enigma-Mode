@@ -1,0 +1,89 @@
+# Wild POI loot replenishes every 48 real-world hours, at the next empty-server
+# hourly check. This legacy filename is retained so upgrades replace the old job.
+# A missing timestamp starts a full countdown; loading new scripts never refills
+# every chest immediately. A due pass survives busy/offline hours and days.
+# One saved timestamp per bound world owns its cycle. It is claimed before command dispatch,
+# preventing duplicate/legacy packets from starting another pass. Native command
+# completion is not acknowledged here; preserve backups and verify a live pass.
+# The synchronous custom refill uses the controller’s empty-server proof.
+# The signed cycle token cannot start a separate or delayed refill.
+# Hourly checks are finite, with no self-poke timer chain. They stop selecting
+# the controller while not due. All existing wild-prefab/readiness/item/base
+# protections remain. Player-built storage prefabs are never added to the list.
+# Mountain chests use the singleton-seed preset and the stricter custom empty-only
+# refill guard, not the native reset that also accepts leftover trinkets.
+- type: realtime, hour
+  condition: "'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND '<load_enigma•chestReset•<globalkey_enigma•world•id=unbound>•lastRunTwoDay>' = ''"
+  exec: <save_enigma•chestReset•<globalkey_enigma•world•id=unbound>•lastRunTwoDay_<realtime>>
+- type: realtime, hour
+  condition: "'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND '<load_enigma•chestReset•<globalkey_enigma•world•id=unbound>•lastRunTwoDay>' != '' AND <realtime> >= <addlong_<load_enigma•chestReset•<globalkey_enigma•world•id=unbound>•lastRunTwoDay>_172800>"
+  poke:
+  - prefab: Skull1
+    position: 7360,7420,5100
+    maxDistance: 2
+    maxHeight: 2
+    limit: 1
+    filter: int, enigma•maintenance•controller, 1
+    pars: enigma•chestReset•attemptTwoDay, <load_enigma•chestReset•<globalkey_enigma•world•id=unbound>•lastRunTwoDay>, <globalkey_enigma•world•id=unbound>
+- prefab: Skull1
+  type: poke, enigma•chestReset•attemptTwoDay
+  filter: int, enigma•maintenance•controller, 1
+  condition: "'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<load_enigma•chestReset•<globalkey_enigma•world•id=unbound>•lastRunTwoDay>' != '' AND 'epoch•<par1>' = 'epoch•<load_enigma•chestReset•<globalkey_enigma•world•id=unbound>•lastRunTwoDay>' AND <realtime> >= <addlong_<load_enigma•chestReset•<globalkey_enigma•world•id=unbound>•lastRunTwoDay>_172800>"
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 30000
+    maxHeight: 30000
+    position: 0,0,0
+  exec: <save_enigma•chestReset•<globalkey_enigma•world•id=unbound>•lastRunTwoDay_<realtime>>
+  poke:
+  - prefab: loot_deepNorth_TimberHall,loot_deepNorth_Granary,TreasureChest_memorial_buried,TreasureChest_mountains
+    position: 0,0,0
+    maxDistance: 30000
+    maxHeight: 30000
+    filters:
+    - int, enigma•chestReset•ready, 1
+    - int, addedDefaultItems, 1
+    - e138•weeklyEmptyInventory
+    pars: enigma•nativeLoot•reset4184, All, <realtime_yyyyMMdd_-6>, <globalkey_enigma•world•id=unbound>, <load_enigma•chestReset•<globalkey_enigma•world•id=unbound>•lastRunTwoDay>
+  commands:
+  - removekey enigma•chestReset•prepareIdentity
+  - chests_reset TreasureChest_ashland_stone looted <enigma•chestReset•allowedItems> filter=enigma•chestReset•ready,1 start biomes=Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands,AshLands,DeepNorth,Ocean
+  - chests_reset TreasureChest_blackforest looted <enigma•chestReset•allowedItems> filter=enigma•chestReset•ready,1 start biomes=Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands,AshLands,DeepNorth,Ocean
+  - chests_reset TreasureChest_charredfortress looted <enigma•chestReset•allowedItems> filter=enigma•chestReset•ready,1 start biomes=Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands,AshLands,DeepNorth,Ocean
+  - chests_reset TreasureChest_deepnorth_village looted <enigma•chestReset•allowedItems> filter=enigma•chestReset•ready,1 start biomes=Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands,AshLands,DeepNorth,Ocean
+  - chests_reset TreasureChest_dvergr_loose_stone looted <enigma•chestReset•allowedItems> filter=enigma•chestReset•ready,1 start biomes=Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands,AshLands,DeepNorth,Ocean
+  - chests_reset TreasureChest_dvergrtower looted <enigma•chestReset•allowedItems> filter=enigma•chestReset•ready,1 start biomes=Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands,AshLands,DeepNorth,Ocean
+  - chests_reset TreasureChest_dvergrtown looted <enigma•chestReset•allowedItems> filter=enigma•chestReset•ready,1 start biomes=Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands,AshLands,DeepNorth,Ocean
+  - chests_reset TreasureChest_fCrypt looted <enigma•chestReset•allowedItems> filter=enigma•chestReset•ready,1 start biomes=Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands,AshLands,DeepNorth,Ocean
+  - chests_reset TreasureChest_forestcrypt looted <enigma•chestReset•allowedItems> filter=enigma•chestReset•ready,1 start biomes=Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands,AshLands,DeepNorth,Ocean
+  - chests_reset TreasureChest_heath looted <enigma•chestReset•allowedItems> filter=enigma•chestReset•ready,1 start biomes=Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands,AshLands,DeepNorth,Ocean
+  - chests_reset TreasureChest_meadows looted <enigma•chestReset•allowedItems> filter=enigma•chestReset•ready,1 start biomes=Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands,AshLands,DeepNorth,Ocean
+  - chests_reset TreasureChest_meadows_01 looted <enigma•chestReset•allowedItems> filter=enigma•chestReset•ready,1 start biomes=Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands,AshLands,DeepNorth,Ocean
+  - chests_reset TreasureChest_meadows_02 looted <enigma•chestReset•allowedItems> filter=enigma•chestReset•ready,1 start biomes=Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands,AshLands,DeepNorth,Ocean
+  - chests_reset TreasureChest_meadows_buried looted <enigma•chestReset•allowedItems> filter=enigma•chestReset•ready,1 start biomes=Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands,AshLands,DeepNorth,Ocean
+  - chests_reset TreasureChest_morkhalla looted <enigma•chestReset•allowedItems> filter=enigma•chestReset•ready,1 start biomes=Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands,AshLands,DeepNorth,Ocean
+  - chests_reset TreasureChest_mountaincave looted <enigma•chestReset•allowedItems> filter=enigma•chestReset•ready,1 start biomes=Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands,AshLands,DeepNorth,Ocean
+  - chests_reset TreasureChest_plains_stone looted <enigma•chestReset•allowedItems> filter=enigma•chestReset•ready,1 start biomes=Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands,AshLands,DeepNorth,Ocean
+  - chests_reset TreasureChest_sunkencrypt looted <enigma•chestReset•allowedItems> filter=enigma•chestReset•ready,1 start biomes=Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands,AshLands,DeepNorth,Ocean
+  - chests_reset TreasureChest_swamp looted <enigma•chestReset•allowedItems> filter=enigma•chestReset•ready,1 start biomes=Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands,AshLands,DeepNorth,Ocean
+  - chests_reset TreasureChest_trollcave looted <enigma•chestReset•allowedItems> filter=enigma•chestReset•ready,1 start biomes=Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands,AshLands,DeepNorth,Ocean
+  - chests_reset Morkhalla_ChestAncient looted <enigma•chestReset•allowedItems> filter=enigma•chestReset•ready,1 start biomes=Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands,AshLands,DeepNorth,Ocean
+  - chests_reset shipwreck_vikingship_chest looted <enigma•chestReset•allowedItems> filter=enigma•chestReset•ready,1 start biomes=Meadows,BlackForest,Swamp,Mountain,Plains,Mistlands,AshLands,DeepNorth,Ocean
+- value: enigma•chestReset•allowedItems, Amber AmberPearl Coins Ruby
+- prefab: loot_deepNorth_TimberHall,loot_deepNorth_Granary,TreasureChest_memorial_buried,TreasureChest_mountains
+  type: poke, enigma•nativeLoot•reset4184 * * * *
+  filters:
+  - int, enigma•chestReset•ready, 1
+  - int, addedDefaultItems, 1
+  - e138•weeklyEmptyInventory
+  bannedFilters:
+  - int, InUse, 1
+  - bool, Container.m_autoDestroyEmpty, true
+  - int, isSlayerChest, 1
+  - float, WearNTear.m_health, 1200
+  condition: '(''<biome>'' = ''<par1>'' OR ''<par1>'' = ''All'') AND ''<par2>'' = ''<realtime_yyyyMMdd_-6>'' AND ''<string_enigma•nativeLoot•resetDate>'' != ''<par2>'' AND ''world•<par3>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''world•<par3>'' != ''world•'' AND ''world•<par3>'' != ''world•unbound'' AND ''run•<par4>'' != ''run•'' AND ''run•<par4>'' = ''run•<load_enigma•chestReset•<par3>•lastRunTwoDay>'''
+  data: enigma•nativeLoot•<prefab>
+  injectData: false
+- name: e138•weeklyEmptyInventory
+  bytes:
+  - items, bQAAAAAA,bgAAAAAA

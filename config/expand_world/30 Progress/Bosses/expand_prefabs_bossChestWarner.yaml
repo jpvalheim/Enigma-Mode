@@ -1,0 +1,179 @@
+# Send the private message to the owning Player object.
+# A new player body starts with an empty private warning timer.
+# Do not import a legacy warning bit without its surviving reset. Existing self reset remains 300s.
+
+# Approach Warner for Bosschests
+# Spawns tombstone recall point
+# Mostly relevant for when player starts to fight Forsaken later in Enigma
+
+- prefab: Player
+  condition: '<int_ewp_bossChestWarning> = 0 AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'') AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•'' AND <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•bossChestWarning•probeAt=0> <= <realtime>'
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>enigma•bossChestWarning•probeAt_<addlong_<realtime>_3>>
+  type: state, *
+  maxY: 3000
+  separate: true
+  locations: Bonemass,DN_Bossroom,Dragonqueen,Eikthyrnir,Eikthyrnir:TempleBlue,Eikthyrnir:TempleRed,Eikthyrnir:TempleGreen,Eikthyrnir:CentralMeadows,FaderLocation,FaderLocation:Plains,GDKing,GoblinKing,Mistlands_DvergrBossEntrance1
+  locationDistance: 90
+  poke:
+  - self: true
+    parameter: enigma•bossChestWarning•localScan
+- prefab: Player
+  type: poke, enigma•bossChestWarning•localScan
+  condition: "('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>')"
+  # Arm the existing five-minute reset; repeated state events must not reannounce.
+  filter: int, ewp_bossChestWarning, 0
+  data: int, ewp_bossChestWarning, 1
+  injectData: true
+  objects:
+  - prefab: Container
+    data: isBossChest
+    maxDistance: 70
+    maxHeight: 10
+    minDistance: 20
+  spawn:
+  - prefab: Skull1
+    data: blocksApproachWarningPersistant
+    delay: 0
+    triggerRules: true
+    pos: 0,0,-1
+  bannedObjects:
+  - prefab: Skull1
+    # Match stable identity, not the construction template's mutable location/name.
+    filters:
+    - int, isRecallGravePoint, 1
+    - int, blocksApproachWarning, 1
+    - long, enigma•recall•ownerCid, <cid>
+    maxDistance: 80
+    maxHeight: 6000
+  poke:
+  - self: true
+    parameter: warnPlayerBossChest
+  - self: true
+    parameter: resetTimerbossChestWarning
+    delay: 300
+- prefab: Player
+  type: poke, resetTimerbossChestWarning
+  data: int, ewp_bossChestWarning, 0
+  injectData: true
+- prefab: Player
+  type: poke, warnPlayerBossChest
+  # Keep discovery separate from opening; completed characters need no introduction.
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬eikthyr>> < 2 AND <load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•completedbosschest▬eikthyr=0> != 1 AND <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•bossChest374•opened•eikthyr=0> != 1 AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•gotfirstdragontear>> < 1 AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•gotseconddragontear>> < 1"
+  locations: Eikthyrnir,Eikthyrnir:TempleBlue,Eikthyrnir:TempleRed,Eikthyrnir:TempleGreen,Eikthyrnir:CentralMeadows
+  locationDistance: 80
+  clientRpc: []
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, <enigmaText.BossChestWarner.EikthyrBosschestNearbySayChestShowsIts>"
+    3: int, 0
+- prefab: Player
+  type: poke, warnPlayerBossChest
+  # Keep discovery separate from opening; completed characters need no introduction.
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬elder>> < 2 AND <load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•completedbosschest▬elder=0> != 1 AND <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•bossChest374•opened•elder=0> != 1"
+  locations: GDKing
+  locationDistance: 80
+  clientRpc: []
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, <enigmaText.BossChestWarner.ElderBosschestNearbySayChestShowsIts>"
+    3: int, 0
+- prefab: Player
+  type: poke, warnPlayerBossChest
+  # Keep discovery separate from opening; completed characters need no introduction.
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬bonemass>> < 2 AND <load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•completedbosschest▬bonemass=0> != 1 AND <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•bossChest374•opened•bonemass=0> != 1"
+  locations: Bonemass
+  locationDistance: 80
+  clientRpc: []
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, <enigmaText.BossChestWarner.BonemassBosschestNearbySayChestShowsIts>"
+    3: int, 0
+- prefab: Player
+  type: poke, warnPlayerBossChest
+  # Keep discovery separate from opening; completed characters need no introduction.
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬moder>> < 2 AND <load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•completedbosschest▬moder=0> != 1 AND <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•bossChest374•opened•moder=0> != 1"
+  locations: Dragonqueen
+  locationDistance: 80
+  clientRpc: []
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, <enigmaText.BossChestWarner.ModerBosschestNearbySayChestShowsIts>"
+    3: int, 0
+- prefab: Player
+  type: poke, warnPlayerBossChest
+  # Keep discovery separate from opening; completed characters need no introduction.
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬yagluth>> < 2 AND <load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•completedbosschest▬yagluth=0> != 1 AND <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•bossChest374•opened•yagluth=0> != 1"
+  locations: GoblinKing
+  locationDistance: 80
+  clientRpc: []
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, <enigmaText.BossChestWarner.YagluthBosschestNearbySayChestShowsIts>"
+    3: int, 0
+- prefab: Player
+  type: poke, warnPlayerBossChest
+  # Keep discovery separate from opening; completed characters need no introduction.
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬queen>> < 2 AND <load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•completedbosschest▬queen=0> != 1 AND <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•bossChest374•opened•queen=0> != 1"
+  locations: Mistlands_DvergrBossEntrance1
+  locationDistance: 80
+  clientRpc: []
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, <enigmaText.BossChestWarner.QueenBosschestNearbySayChestShowsIts>"
+    3: int, 0
+- prefab: Player
+  type: poke, warnPlayerBossChest
+  # Keep discovery separate from opening; completed characters need no introduction.
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬fader>> < 2 AND <load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•completedbosschest▬fader=0> != 1 AND <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•bossChest374•opened•fader=0> != 1"
+  locations: FaderLocation,FaderLocation:Plains
+  locationDistance: 80
+  clientRpc: []
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, <enigmaText.BossChestWarner.FaderBosschestNearbySayChestShowsIts>"
+    3: int, 0
+
+# Opening is observed from native chest audio, not a proximity guess. Its owner
+# identifies the opener. One exact open Bosschest relays its service to that body.
+# This is a bounded one-shot per real opening; it does not own loot or progression.
+- prefab: sfx_chest_open
+  type: create
+  condition: <long_ownerZDOUserId> != 0 AND <long_ownerZDOId> != 0
+  poke:
+  - prefab: Container
+    filter: int, Bosschest, 1
+    maxDistance: 0.05
+    maxHeight: 0.05
+    limit: 2
+    pars: enigma•bossChest374•opening, <long_ownerZDOUserId>:<long_ownerZDOId>, <globalkey_enigma•world•id=unbound>, <pokecount_1=0>
+- prefab: Container
+  type: poke, enigma•bossChest374•opening
+  filters:
+  - int, Bosschest, 1
+  - int, InUse, 1
+  - int, enigma•bossChest•serviceSchema, 1
+  condition: <par3=1> = 1 AND ('world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<par2>' != 'world•unbound' AND 'world•<par2>' != 'world•' AND ('service•<string_enigma•bossChest•serviceId>'
+    = 'service•eikthyr' OR 'service•<string_enigma•bossChest•serviceId>' = 'service•elder' OR 'service•<string_enigma•bossChest•serviceId>' = 'service•bonemass' OR 'service•<string_enigma•bossChest•serviceId>'
+    = 'service•moder' OR 'service•<string_enigma•bossChest•serviceId>' = 'service•yagluth' OR 'service•<string_enigma•bossChest•serviceId>' = 'service•queen' OR 'service•<string_enigma•bossChest•serviceId>'
+    = 'service•fader' OR 'service•<string_enigma•bossChest•serviceId>' = 'service•deepnorth'))
+  poke:
+  - target: <par1>
+    pars: enigma•bossChest374•rememberOpening, <string_enigma•bossChest•serviceId>, <par2>, <pos>
+- prefab: Player
+  type: poke, enigma•bossChest374•rememberOpening
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND '<load_<cid>enigma•online•actor>' = '<zdo>' AND 'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<par2>' != 'world•unbound' AND 'world•<par2>' != 'world•' AND ('service•<par1>' = 'service•eikthyr' OR 'service•<par1>' = 'service•elder' OR 'service•<par1>' = 'service•bonemass' OR 'service•<par1>' = 'service•moder' OR 'service•<par1>' = 'service•yagluth' OR 'service•<par1>' = 'service•queen' OR 'service•<par1>' = 'service•fader' OR 'service•<par1>' = 'service•deepnorth')"
+  exec: <save_<par2>•<cid>enigma•bossChest374•opened•<par1>_1>

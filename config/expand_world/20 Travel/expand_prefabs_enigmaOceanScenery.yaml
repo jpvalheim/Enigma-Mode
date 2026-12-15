@@ -1,0 +1,151 @@
+- prefab: LocationProxy
+  type: create
+  filter: int, location, 1537449447
+  locations: loki_oc_island
+  locationDistance: 64
+  commands:
+  - setkey enigma•lokiCleanup•used
+  data: ocean118•lokiFootprintPending
+  injectData: true
+  poke:
+  - prefab: rock4_coast,rock3_mountain
+    filter: int, enigma•ocean118•rock, 1
+    maxDistance: 124
+    maxHeight: 10000
+    parameter: ocean118•checkLoki
+    delay: 0.05
+  - prefab: rock4_heath
+    filter: int, enigma•ocean118•rock, 1
+    maxDistance: 78
+    maxHeight: 10000
+    parameter: ocean118•checkLoki
+    delay: 0.05
+  - prefab: rock2_heath
+    filter: int, enigma•ocean118•rock, 1
+    maxDistance: 88
+    maxHeight: 10000
+    parameter: ocean118•checkLoki
+    delay: 0.05
+  - self: true
+    parameter: ocean118•verifyLokiCleanup
+    delay: 0.15
+- prefab: rock4_coast,rock3_mountain
+  type: poke, ocean118•checkLoki
+  filter: int, enigma•ocean118•rock, 1
+  objects:
+  - prefab: LocationProxy
+    filter: int, enigma•ocean118•lokiFootprint, 1
+    maxDistance: 122
+    maxHeight: 10000
+  remove: true
+  triggerRules: false
+- prefab: rock4_heath
+  type: poke, ocean118•checkLoki
+  filter: int, enigma•ocean118•rock, 1
+  objects:
+  - prefab: LocationProxy
+    filter: int, enigma•ocean118•lokiFootprint, 1
+    maxDistance: 76
+    maxHeight: 10000
+  remove: true
+  triggerRules: false
+- prefab: rock2_heath
+  type: poke, ocean118•checkLoki
+  filter: int, enigma•ocean118•rock, 1
+  objects:
+  - prefab: LocationProxy
+    filter: int, enigma•ocean118•lokiFootprint, 1
+    maxDistance: 86
+    maxHeight: 10000
+  remove: true
+  triggerRules: false
+- prefab: Skull2
+  type: create
+  filter: int, enigma•ocean64•anchor, 1
+  separate: true
+  remove: true
+  removeDelay: 0.25
+  triggerRules: false
+- name: ocean118•admittedScene
+  rotation: <float_enigma•pathDesign•heading>,0,0
+  ints:
+  - enigma•ocean118•scene, 1
+# Shared occupied-cell Loki cleanup discovery; existing site retry and rock checks remain unchanged.
+- prefab: Player
+  type: poke, enigma•observation•pulse
+  globalKeys: enigma•lokiCleanup•used
+  separate: true
+  poke:
+  - prefab: LocationProxy
+    filterLimit: 2
+    filters:
+    - int, enigma•ocean118•lokiFootprint, 1
+    - int, enigma•ocean118•lokiCleanupPending, 1
+    maxDistance: 206
+    maxHeight: 10033
+    parameter: ocean118•retryLokiCleanup
+    position: <add_<mul_<floor_<div_<x>_64>>_64>_32>,<add_<mul_<floor_<div_<z>_64>>_64>_32>,<add_<mul_<floor_<div_<y>_64>>_64>_32>
+  condition: <owner> != 0 AND <int_dead=0> = 0 AND ('<load_lokiCell28•<globalkey_enigma•world•id=unbound>•<modlong_<addlong_<modlong_<add_<mul_<floor_<div_<x>_64>>_31>_<add_<mul_<floor_<div_<z>_64>>_17>_<floor_<div_<y>_64>>>>_256>_256>_256>•cell>'
+    != 'cell•<floor_<div_<x>_64>>•<floor_<div_<z>_64>>•<floor_<div_<y>_64>>' OR <sublong_<ticks>_<load_lokiCell28•<globalkey_enigma•world•id=unbound>•<modlong_<addlong_<modlong_<add_<mul_<floor_<div_<x>_64>>_31>_<add_<mul_<floor_<div_<z>_64>>_17>_<floor_<div_<y>_64>>>>_256>_256>_256>•next=0>>
+    >= 0 OR <sublong_<load_lokiCell28•<globalkey_enigma•world•id=unbound>•<modlong_<addlong_<modlong_<add_<mul_<floor_<div_<x>_64>>_31>_<add_<mul_<floor_<div_<z>_64>>_17>_<floor_<div_<y>_64>>>>_256>_256>_256>•next=0>_<ticks>>
+    > 300000000)
+  exec: <save_lokiCell28•<globalkey_enigma•world•id=unbound>•<modlong_<addlong_<modlong_<add_<mul_<floor_<div_<x>_64>>_31>_<add_<mul_<floor_<div_<z>_64>>_17>_<floor_<div_<y>_64>>>>_256>_256>_256>•cell_cell•<floor_<div_<x>_64>>•<floor_<div_<z>_64>>•<floor_<div_<y>_64>>> <save_lokiCell28•<globalkey_enigma•world•id=unbound>•<modlong_<addlong_<modlong_<add_<mul_<floor_<div_<x>_64>>_31>_<add_<mul_<floor_<div_<z>_64>>_17>_<floor_<div_<y>_64>>>>_256>_256>_256>•next_<addlong_<ticks>_300000000>>
+- prefab: LocationProxy
+  type: poke, ocean118•retryLokiCleanup
+  filterLimit: 2
+  filters:
+  - int, enigma•ocean118•lokiFootprint, 1
+  - int, enigma•ocean118•lokiCleanupPending, 1
+  condition: <time> >= <float_enigma•ocean118•lokiRetryAt>
+  data: float, enigma•ocean118•lokiRetryAt, <add_<time>_30>
+  injectData: true
+  poke:
+  - prefab: rock4_coast,rock3_mountain
+    filter: int, enigma•ocean118•rock, 1
+    maxDistance: 124
+    maxHeight: 10000
+    parameter: ocean118•checkLoki
+    delay: 0.05
+  - prefab: rock4_heath
+    filter: int, enigma•ocean118•rock, 1
+    maxDistance: 78
+    maxHeight: 10000
+    parameter: ocean118•checkLoki
+    delay: 0.05
+  - prefab: rock2_heath
+    filter: int, enigma•ocean118•rock, 1
+    maxDistance: 88
+    maxHeight: 10000
+    parameter: ocean118•checkLoki
+    delay: 0.05
+  - self: true
+    parameter: ocean118•verifyLokiCleanup
+    delay: 0.15
+- prefab: LocationProxy
+  type: poke, ocean118•verifyLokiCleanup
+  filterLimit: 2
+  filters:
+  - int, enigma•ocean118•lokiFootprint, 1
+  - int, enigma•ocean118•lokiCleanupPending, 1
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: rock4_coast,rock3_mountain
+    filter: int, enigma•ocean118•rock, 1
+    maxDistance: 122
+    maxHeight: 10000
+  - prefab: rock4_heath
+    filter: int, enigma•ocean118•rock, 1
+    maxDistance: 76
+    maxHeight: 10000
+  - prefab: rock2_heath
+    filter: int, enigma•ocean118•rock, 1
+    maxDistance: 86
+    maxHeight: 10000
+  data: int, enigma•ocean118•lokiCleanupPending, 0
+  injectData: true
+- name: ocean118•lokiFootprintPending
+  ints:
+  - enigma•ocean118•lokiFootprint, 1
+  - enigma•ocean118•lokiCleanupPending, 1
+  floats:
+  - enigma•ocean118•lokiRetryAt, <add_<time>_30>

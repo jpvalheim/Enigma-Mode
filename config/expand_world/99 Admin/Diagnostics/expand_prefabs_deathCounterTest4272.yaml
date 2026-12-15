@@ -1,0 +1,33 @@
+# Development test: set only the authenticated actor record. Native death still supplies the receipt.
+- prefab: Player
+  type: say, setdeathcounter *
+  admin: true
+  cancel: true
+  condition: >-
+    '<config_Enigma_mode>' = 'Development' AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'
+    AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0
+    AND ('actor•<pchar>' = 'actor•<zdo>')
+    AND '<par>' = 'setdeathcounter <par1>' AND '<par1>' = '<addlong_0_<par1>>' AND <addlong_0_<par1>> >= 0 AND <addlong_0_<par1>> <= 9999
+  exec: <save_<cid>deathcounter_<addlong_0_<par1>>>
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Test rebirth count set to <addlong_0_<par1>>.</color><enigma•commandHud•upper>
+    3: int, 0
+- prefab: Player
+  type: say, setdeathcounter *
+  admin: false
+  cancel: true
+  condition: >-
+    '<config_Enigma_mode>' = 'Development' AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'
+    AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0
+    AND ('pid•<pid>' = 'pid•Server' AND 'char•<pchar>' = 'char•<long_playerID>')
+    AND '<par>' = 'setdeathcounter <par1>' AND '<par1>' = '<addlong_0_<par1>>' AND <addlong_0_<par1>> >= 0 AND <addlong_0_<par1>> <= 9999
+  exec: <save_<cid>deathcounter_<addlong_0_<par1>>>
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Test rebirth count set to <addlong_0_<par1>>.</color><enigma•commandHud•upper>
+    3: int, 0

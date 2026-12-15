@@ -1,0 +1,335 @@
+# voluntary exact-attempt reentry and measured return.
+# No TeleportWorld, no offering, roster/scoring rewrite, or full-wipe grace timer.
+# Native EWP TeleportManager quarantines Player callbacks until owner synchronization;
+# the arrival observer additionally requires current identity and actual server coordinates.
+- prefab: Player
+  type: poke, bossRaidOfferReentry183
+  keys: <cid>bossraidactive 1
+  condition: "'<par6>' != '' AND '<par6>' != 'none' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'parent•<connected>' = 'parent•0:0' AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND 'attempt•<load_<cid>enigma•bossRaid•activeAttempt>' = 'attempt•<par5>' AND 'cid•<cid>' = 'cid•<par4>' AND 'participant•<string_ewp_bossRaidParticipantZdo=<string_bossRaidParticipantZdo=none>>' = 'participant•<par6>'"
+  data: int, ewp_bossRaidReentryWaiting183, 1
+  injectData: true
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 2
+    - string, bossRaidAttemptZdo, <par5>
+    position: <par1>,<par2>,<par3>
+    maxDistance: 8
+    maxHeight: 20
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': 'string, Before it ends: /say rejoinraid (free) or /say flee.'
+- prefab: Player
+  type: poke, bossRaidOfferReentry183
+  fallback: true
+  keys: <cid>bossraidactive 1
+  condition: "'<par6>' != '' AND '<par6>' != 'none' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'parent•<connected>' = 'parent•0:0' AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND 'attempt•<load_<cid>enigma•bossRaid•activeAttempt>' = 'attempt•<par5>' AND 'cid•<cid>' = 'cid•<par4>' AND 'participant•<string_ewp_bossRaidParticipantZdo=<string_bossRaidParticipantZdo=none>>' = 'participant•<par6>'"
+  data: int, ewp_bossRaidReentryWaiting183, 1
+  injectData: true
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 2
+    - string, bossRaidAttemptZdo, <par5>
+    maxDistance: 30000
+    maxHeight: 30000
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': 'string, Before it ends: /say rejoinraid (free) or /say flee.'
+- prefab: Skull1
+  type: poke, bossRaidReentryAuthorize183
+  condition: '''<par7>'' != '''' AND ''<par7>'' != ''none'' AND ''<par7>'' != ''0:0'' AND ''source•<load_<par2>br329PaidReentrySource>'' = ''source•<par7>''
+    AND ''intent•<load_<par2>br332ReentryIntent=none>'' = ''intent•<par3>•<par7>'' AND ''participant•<load_<par2>br332ReentryParticipant=none>'' = ''participant•<zdo>''
+    AND ''actor•<load_<par2>br332ReentryActor=none>'' = ''actor•<par1>'' AND <load_<par2>br332ReentryUntil=0> > <realtime> AND ''sent•<load_<par2>br332ReentrySent=none>''
+    != ''sent•<par3>•<par7>'''
+  filters:
+  - int, bossRaidParticipant, 1
+  - int, bossRaidParticipantState, 1
+  - string, bossRaidParticipantCid, <par2>
+  - string, bossRaidAttemptZdo, <par3>
+  - string, bossRaidParticipantPlayerZdo, <par1>
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 1;2
+    - string, bossRaidAttemptZdo, <par3>
+    - int, bossRaidBossId, 1;7
+    - int, br317FloorReady, 1
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 1;2
+    - string, bossRaidAttemptZdo, <par3>
+    - int, bossRaidBossId, 8
+    maxDistance: 8
+    maxHeight: 20
+  poke:
+  - target: <par1>
+    parameter: bossRaidReentryDispatch183 <float_bossRaidArenaX> <float_bossRaidArenaZ> <float_bossRaidArenaY> <par2> <par3> <zdo> <par4> <par5> <par6>
+      <par7>
+    delay: 2.1
+# Ready ordinary floor and a current paid intent are rechecked at this boundary.
+- prefab: Player
+  type: poke, bossRaidReentryDispatch183
+  keys: <cid>bossraidactive 1
+  condition: "'<par6>' != '' AND '<par6>' != 'none' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'parent•<connected>' = 'parent•0:0' AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND 'attempt•<load_<cid>enigma•bossRaid•activeAttempt>' = 'attempt•<par5>' AND 'cid•<cid>' = 'cid•<par4>' AND 'participant•<string_ewp_bossRaidParticipantZdo=<string_bossRaidParticipantZdo=none>>' = 'participant•<par6>' AND <distance_<x>,<z>,0_<par7>,<par8>,0> <= 1.7 AND <abs_<sub_<y>_<par9>>> <= 2 AND '<par_10>' != '' AND 'source•<load_<cid>br329PaidReentrySource>' = 'source•<par_10>' AND 'intent•<load_<cid>br332ReentryIntent=none>' = 'intent•<par5>•<par_10>' AND 'participant•<load_<cid>br332ReentryParticipant=none>' = 'participant•<par6>' AND 'actor•<load_<cid>br332ReentryActor=none>' = 'actor•<zdo>' AND <load_<cid>br332ReentryUntil=0> > <realtime> AND 'sent•<load_<cid>br332ReentrySent=none>' != 'sent•<par5>•<par_10>'"
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 1;2
+    - string, bossRaidAttemptZdo, <par5>
+    - int, bossRaidBossId, 1;7
+    - int, br317FloorReady, 1
+    position: <par1>,<par2>,<par3>
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 1;2
+    - string, bossRaidAttemptZdo, <par5>
+    - int, bossRaidBossId, 8
+    position: <par1>,<par2>,<par3>
+    maxDistance: 8
+    maxHeight: 20
+  clientRpc:
+  - name: RPC_TeleportPlayer
+    '1': vec, <par1>,<par2>,<par3>
+    '2': quat, 1
+    '3': bool, true
+  poke:
+  - parameter: bossRaidReentryArrived183 <par1> <par2> <par3> <par4> <par5> <par6> <par_10> <par7> <par8> <par9>
+    self: true
+    delay: 0.5
+    repeat: 8
+    repeatInterval: 2
+  exec: <save_<cid>br332ReentrySent_<par5>•<par_10>> <save_<cid>br332ReentrySentAttempt_<par5>>
+# Only this guarded spatial observation publishes arrival, never intent or send.
+- prefab: Player
+  type: poke, bossRaidReentryDispatch183
+  fallback: true
+  keys: <cid>bossraidactive 1
+  condition: "'<par6>' != '' AND '<par6>' != 'none' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'parent•<connected>' = 'parent•0:0' AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND 'attempt•<load_<cid>enigma•bossRaid•activeAttempt>' = 'attempt•<par5>' AND 'cid•<cid>' = 'cid•<par4>' AND 'participant•<string_ewp_bossRaidParticipantZdo=<string_bossRaidParticipantZdo=none>>' = 'participant•<par6>' AND <distance_<x>,<z>,0_<par7>,<par8>,0> <= 1.7 AND <abs_<sub_<y>_<par9>>> <= 2 AND '<par_10>' != '' AND 'source•<load_<cid>br329PaidReentrySource>' = 'source•<par_10>' AND 'intent•<load_<cid>br332ReentryIntent=none>' = 'intent•<par5>•<par_10>' AND 'participant•<load_<cid>br332ReentryParticipant=none>' = 'participant•<par6>' AND 'actor•<load_<cid>br332ReentryActor=none>' = 'actor•<zdo>' AND <load_<cid>br332ReentryUntil=0> > <realtime> AND 'sent•<load_<cid>br332ReentrySent=none>' != 'sent•<par5>•<par_10>'"
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 1;2
+    - string, bossRaidAttemptZdo, <par5>
+    - int, bossRaidBossId, 1;7
+    - int, br317FloorReady, 1
+    maxDistance: 30000
+    maxHeight: 30000
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 1;2
+    - string, bossRaidAttemptZdo, <par5>
+    - int, bossRaidBossId, 8
+    maxDistance: 30000
+    maxHeight: 30000
+  clientRpc:
+  - name: RPC_TeleportPlayer
+    '1': vec, <par1>,<par2>,<par3>
+    '2': quat, 1
+    '3': bool, true
+  poke:
+  - parameter: bossRaidReentryArrived183 <par1> <par2> <par3> <par4> <par5> <par6> <par_10> <par7> <par8> <par9>
+    self: true
+    delay: 0.5
+    repeat: 8
+    repeatInterval: 2
+  exec: <save_<cid>br332ReentrySent_<par5>•<par_10>> <save_<cid>br332ReentrySentAttempt_<par5>>
+# Only this guarded spatial observation publishes arrival, never intent or send.
+- prefab: Player
+  type: poke, bossRaidReentryArrived183
+  keys: <cid>bossraidactive 1
+  filter: int, ewp_bossRaidReentryWaiting183, 1
+  condition: "'<par6>' != '' AND '<par6>' != 'none' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'parent•<connected>' = 'parent•0:0' AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND 'attempt•<load_<cid>enigma•bossRaid•activeAttempt>' = 'attempt•<par5>' AND 'cid•<cid>' = 'cid•<par4>' AND 'participant•<string_ewp_bossRaidParticipantZdo=<string_bossRaidParticipantZdo=none>>' = 'participant•<par6>' AND <distance_<x>,<z>,0_<par1>,<par2>,0> <= 8 AND <abs_<sub_<y>_<par3>>> <= 12 AND '<par7>' != '' AND 'source•<load_<cid>br329PaidReentrySource>' = 'source•<par7>' AND 'sent•<load_<cid>br332ReentrySent=none>' = 'sent•<par5>•<par7>'"
+  data: int, ewp_bossRaidReentryWaiting183, 0
+  injectData: true
+  poke:
+  - target: <par6>
+    parameter: br332MarkReentryArrived <cid> <par5> <par7> <zdo>
+  - target: <par6>
+    pars: br329CommitLatestEntrance, <cid>, <par5>, <zdo>, <par8>, <par9>, <par_10>
+  - target: <par7>
+    pars: br329RetireJoinedSource, <par5>, <par7>
+    delay: 2
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.BossRaidReentry183.YouHaveReturnedToYourRaid>
+  exec: <save_<cid>br329ArrivedAttempt_<par5>> <save_<cid>br332ReentryObserved_<par5>•<par7>> <clear_<cid>br329PaidReentrySource>
+- prefab: Player
+  type: poke, bossRaidReturnBegin183
+  keys: <cid>bossraidactive 1
+  condition: "'<par4>' != '' AND '<par4>' != 'none' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'parent•<connected>' = 'parent•0:0' AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND 'cid•<cid>' = 'cid•<par5>' AND '<par6>' != '' AND '<par6>' != 'none' AND 'attempt•<load_<cid>enigma•bossRaid•activeAttempt>' = 'attempt•<par6>' AND 'participant•<string_ewp_bossRaidParticipantZdo=<string_bossRaidParticipantZdo=none>>' = 'participant•<par4>'"
+  data: p293•bossRaidReturnCapture183
+  injectData: true
+  poke:
+  - parameter: bossRaidReturnDispatch183 <par1> <par2> <par3> <par4> <par5> <par6>
+    self: true
+    delay: 0.1
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, bossRaidParticipantState, 2
+    - string, bossRaidParticipantCid, <par5>
+    - string, bossRaidAttemptZdo, <par6>
+    position: <brReturn2224•position•<brReturn2224•registered>>
+    maxDistance: <brReturn2224•distance•<brReturn2224•registered>>
+    maxHeight: <brReturn2224•height•<brReturn2224•registered>>
+- prefab: Player
+  type: poke, bossRaidReturnDispatch183
+  keys: <cid>bossraidactive 1
+  condition: "'<par4>' != '' AND '<par4>' != 'none' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'parent•<connected>' = 'parent•0:0' AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND 'cid•<cid>' = 'cid•<par5>' AND '<par6>' != '' AND '<par6>' != 'none' AND 'attempt•<load_<cid>enigma•bossRaid•activeAttempt>' = 'attempt•<par6>' AND 'participant•<string_ewp_bossRaidParticipantZdo=<string_bossRaidParticipantZdo=none>>' = 'participant•<par4>' AND ('return•<load_<cid>br6040ReturnSend•identity=unbound>' != 'return•<globalkey_enigma•world•id=unbound>•<par6>•<par4>' OR <ticks> >= <addlong_0_<load_<cid>br6040ReturnSend•until=0>> OR <addlong_0_<load_<cid>br6040ReturnSend•until=0>> > <addlong_<ticks>_15000000>)"
+  filter: int, ewp_bossRaidReturnPending183, 1
+  exec: <save_<cid>br6040ReturnSend•identity_<globalkey_enigma•world•id=unbound>•<par6>•<par4>> <save_<cid>br6040ReturnSend•until_<addlong_<ticks>_15000000>>
+  clientRpc:
+  - name: RPC_TeleportPlayer
+    '1': vec, <par1>,<par2>,<add_<par3>_2>
+    '2': quat, 1
+    '3': bool, true
+  poke:
+  - parameter: bossRaidReturnObserve183 <par1> <par2> <par3> <par4> <par5> <par6>
+    self: true
+    delay: 0.5
+    repeat: 12
+    repeatInterval: 2
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, bossRaidParticipantState, 2
+    - string, bossRaidParticipantCid, <par5>
+    - string, bossRaidAttemptZdo, <par6>
+    position: <brReturn2224•position•<brReturn2224•registered>>
+    maxDistance: <brReturn2224•distance•<brReturn2224•registered>>
+    maxHeight: <brReturn2224•height•<brReturn2224•registered>>
+- prefab: Player
+  type: poke, bossRaidReturnObserve183
+  keys: <cid>bossraidactive 1
+  filter: int, ewp_bossRaidReturnPending183, 1
+  condition: '''<par4>'' != '''' AND ''<par4>'' != ''none'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND ''parent•<connected>'' = ''parent•0:0'' AND (''char•<pchar>'' = ''char•<zdo>'' OR (''pid•<pid>'' = ''pid•Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''cid•<cid>'' = ''cid•<par5>'' AND ''<par6>'' != '''' AND ''<par6>'' != ''none'' AND ''attempt•<load_<cid>enigma•bossRaid•activeAttempt>'' = ''attempt•<par6>'' AND ''participant•<string_ewp_bossRaidParticipantZdo=<string_bossRaidParticipantZdo=none>>'' = ''participant•<par4>'' AND ''attempt•<string_ewp_bossRaidReturnAttempt183=<string_bossRaidReturnAttempt183=none>>'' = ''attempt•<par6>'' AND ''participant•<string_ewp_bossRaidReturnParticipant183=<string_bossRaidReturnParticipant183=none>>'' = ''participant•<par4>'' AND <distance_<x>,<z>,0_<par1>,<par2>,0> <= 8 AND <abs_<sub_<y>_<add_<par3>_2>>> <= 12'
+  triggerRules: false
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, bossRaidParticipantState, 2
+    - string, bossRaidParticipantCid, <par5>
+    - string, bossRaidAttemptZdo, <par6>
+    position: <brReturn2224•position•<brReturn2224•registered>>
+    maxDistance: <brReturn2224•distance•<brReturn2224•registered>>
+    maxHeight: <brReturn2224•height•<brReturn2224•registered>>
+    limit: 2
+    parameter: bossRaidReturnCandidate1777 <par1> <par2> <par3> <par4> <par5> <par6> <zdo> <pokecount_1=0>
+- prefab: Skull1
+  type: poke, bossRaidReturnCandidate1777
+  filters:
+  - int, bossRaidParticipant, 1
+  - int, bossRaidParticipantState, 2
+  - string, bossRaidParticipantCid, <par5>
+  - string, bossRaidAttemptZdo, <par6>
+  condition: <par8> = 1 AND '<par7>' != '' AND '<par7>' != '0:0'
+  triggerRules: false
+  poke:
+  - target: <par7>
+    parameter: bossRaidReturnCommit1777 <par1> <par2> <par3> <par4> <par5> <par6> <zdo> <int_fr390WithdrawIntent=0> <string_bossRaidParticipantBoss=none>
+- prefab: Player
+  type: poke, bossRaidReturnCommit1777
+  keys: <cid>bossraidactive 1
+  filter: int, ewp_bossRaidReturnPending183, 1
+  condition: '''<par4>'' != '''' AND ''<par4>'' != ''none'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND ''parent•<connected>'' = ''parent•0:0'' AND (''char•<pchar>'' = ''char•<zdo>'' OR (''pid•<pid>'' = ''pid•Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''cid•<cid>'' = ''cid•<par5>'' AND ''<par6>'' != '''' AND ''<par6>'' != ''none'' AND ''attempt•<load_<cid>enigma•bossRaid•activeAttempt>'' = ''attempt•<par6>'' AND ''participant•<string_ewp_bossRaidParticipantZdo=<string_bossRaidParticipantZdo=none>>'' = ''participant•<par4>'' AND ''attempt•<string_ewp_bossRaidReturnAttempt183=<string_bossRaidReturnAttempt183=none>>'' = ''attempt•<par6>'' AND ''participant•<string_ewp_bossRaidReturnParticipant183=<string_bossRaidReturnParticipant183=none>>'' = ''participant•<par4>'' AND <distance_<x>,<z>,0_<par1>,<par2>,0> <= 8 AND <abs_<sub_<y>_<add_<par3>_2>>> <= 12'
+  exec:
+  - <save_<cid>bossraidactive_0>
+  - condition: >-
+      <par8> = 1 AND '<par9>' = 'eikthyr' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound'
+    function: <save_br4360•<globalkey_enigma•world•id=unbound>•<cid>•returnAttempt_<par6>> <save_br4360•<globalkey_enigma•world•id=unbound>•<cid>•returnPose_<pos>> <save_br4360•<globalkey_enigma•world•id=unbound>•<cid>•armed_none> <save_br4360•<globalkey_enigma•world•id=unbound>•<cid>•permit_none> <save_br4360•<globalkey_enigma•world•id=unbound>•<cid>•until_0>
+  data: p293•bossRaidReturnObserved183
+  injectData: true
+  poke:
+  - target: <par7>
+    parameter: bossRaidParticipantReturned <par5> <par6> <x> <z> <y> <owner>
+  - self: <eq_<par8>_1>
+    pars: bossRaidFleeShout2198, <par9>
+- prefab: Player
+  type: poke, bossRaidFleeShout2198 *
+  condition: >-
+    '<par1>' = 'eikthyr' OR '<par1>' = 'elder' OR '<par1>' = 'bonemass' OR '<par1>' = 'moder'
+    OR '<par1>' = 'yagluth' OR '<par1>' = 'queen' OR '<par1>' = 'fader' OR '<par1>' = 'karl'
+  command: s <pname> fled from <fr390Boss.<par1>>.
+  triggerRules: false
+- prefab: Player
+  type: state, step
+  keys: <cid>bossraidactive 1
+  condition: <int_ewp_bossRaidReturnPending183> = 1 AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'parent•<connected>'
+    = 'parent•0:0' AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')))
+  poke:
+  - self: true
+    parameter: bossRaidReturnObserve183 <float_ewp_bossRaidReturnX183=<float_bossRaidReturnX183>> <float_ewp_bossRaidReturnZ183=<float_bossRaidReturnZ183>> <float_ewp_bossRaidReturnY183=<float_bossRaidReturnY183>>
+      <string_ewp_bossRaidReturnParticipant183=<string_bossRaidReturnParticipant183=none>> <cid> <string_ewp_bossRaidReturnAttempt183=<string_bossRaidReturnAttempt183=none>>
+- name: br329LatestEntrance
+  floats:
+  - bossRaidReturnX, <par4>
+  - bossRaidReturnZ, <par5>
+  - bossRaidReturnY, <par6>
+
+- prefab: Skull1
+  type: poke, br329CommitLatestEntrance
+  filters:
+  - int, bossRaidParticipant, 1
+  - int, bossRaidParticipantState, 1
+  - string, bossRaidParticipantCid, <par1>
+  - string, bossRaidAttemptZdo, <par2>
+  - string, bossRaidParticipantPlayerZdo, <par3>
+  condition: "'<par2>' != '' AND 'attempt•<load_<par1>enigma•bossRaid•activeAttempt>' = 'attempt•<par2>'"
+  data: br329LatestEntrance
+  injectData: true
+
+- prefab: stone_floor_2x2,dvergrprops_lantern_standing
+  types:
+  - create
+  - poke, bossRaidPedestalCheck183
+  - poke, bossRaidPedestalAudit183
+  - poke, bossRaidClosePedestal183
+  filter: int, bossRaidReentryPedestal183, 1
+  remove: true
+  triggerRules: false
+
+- value: brReturn2224•registered, <eq_attempt•<load_brMCCLVII•participant•<globalkey_enigma•world•id=unbound>•<cid>•attempt=none>_attempt•<par6>>
+- value: brReturn2224•position•true, <load_brMCCLVII•participant•<globalkey_enigma•world•id=unbound>•<cid>•x=0>,<load_brMCCLVII•participant•<globalkey_enigma•world•id=unbound>•<cid>•z=0>,<load_brMCCLVII•participant•<globalkey_enigma•world•id=unbound>•<cid>•y=0>
+- value: brReturn2224•position•false, <x>,<z>,<y>
+- value: brReturn2224•distance•true, 8
+- value: brReturn2224•distance•false, 30000
+- value: brReturn2224•height•true, 20
+- value: brReturn2224•height•false, 30000

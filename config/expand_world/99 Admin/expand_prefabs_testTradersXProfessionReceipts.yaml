@@ -1,0 +1,62 @@
+- prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+  type: poke, enigma•honey370•debit
+  separate: true
+  filters:
+  - string, enigma•honey370•payment, <par1>
+  - int, enigma•testTradersX•actor, 1
+  poke:
+  - self: true
+    pars: enigma•testTradersX•success
+    delay: 0.01
+- prefab: NpcTalk
+  type: poke, enigma•chef•purchaseAck
+  filters:
+  - checkDvergrChef
+  - int, enigma•chef•purchaseLock, 1
+  - string, enigma•chef•reservePayment, <par1>
+  - int, enigma•testTradersX•actor, 1
+  bannedFilter: int, enigma•summer•ally, 1
+  separate: true
+  poke:
+  - self: true
+    pars: enigma•testTradersX•success, <par2=unverified>
+    delay: 0.01
+- prefab: NpcTalk
+  type: poke, enigma•serviceText129•bankResultBound
+  condition: '''world•<par2>'' = ''world•<globalkey_enigma•world•id=unbound>'''
+  bannedFilter: isAngry
+  separate: true
+  filters:
+  - isBankTeller
+  - int, enigma•testTradersX•actor, 1
+  poke:
+  - self: true
+    pars: enigma•testTradersX•success, <par3=unverified>
+    delay: 0.01
+- prefab: Coins
+  type: poke, enigma•serviceText129•fishObserved
+  condition: '''buyer•<par1>'' = ''buyer•<string_enigma•serviceText129•buyer>'' AND ''input•<par2>'' = ''input•<string_enigma•serviceText129•input>'' AND
+    ''world•<par3>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''world•<par3>'' = ''world•<string_enigma•serviceText129•world>'' AND <int_stack>
+    > 0 AND <int_stack> = <int_enigma•serviceText129•expected>'
+  separate: true
+  poke:
+  - target: <par1>
+    pars: enigma•testTradersX•success
+    delay: 0.01
+- prefab: NpcTalk
+  type: poke, enigma•tradeText129•chefResult
+  condition: <addlong_0_<load_enigma•chef•consumed•<par1>>> = 1 AND <addlong_0_<load_enigma•chef•saleFinalized•<par1>>> = 1 AND <par2> > 0 AND <par2> =
+    <addlong_0_<load_enigma•chef•coinObservedAmount•<par1>>> AND <max_0_<sub_<float_enigma•tradeText129•resultUntil>_<time>>> <= 30
+  bannedFilters:
+  - isAngry
+  - int, enigma•summer•ally, 1
+  - int, e21•reset•condemned, 1
+  bannedKeys: enigma•tradeText129•resultShown•<par1>
+  separate: true
+  filters:
+  - bool, checkDvergrChef, true
+  - int, enigma•testTradersX•actor, 1
+  poke:
+  - self: true
+    pars: enigma•testTradersX•success, <par3=unverified>
+    delay: 0.01

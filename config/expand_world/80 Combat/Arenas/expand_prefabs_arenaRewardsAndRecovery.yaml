@@ -1,0 +1,1089 @@
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•addPower
+  condition: <int_arena•run> = <par3> AND <int_arena•state> >= 2 AND <int_arena•state> <= 3
+  filter: int, arena•chest, 1
+  data: arena•powerAdd
+  injectData: true
+  poke:
+  - self: true
+    pars: arena•earnMaterials, <par2>
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•awardWave
+  filterLimit: 2
+  filters:
+  - int, arena•chest, 1
+  - int, arena•runPower, 0;8
+  data: arena•rewardRolls1
+  injectData: true
+  poke:
+  - self: true
+    parameter: arena•spawnReward
+    delay: 0.5
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•awardWave
+  filterLimit: 2
+  filters:
+  - int, arena•chest, 1
+  - int, arena•runPower, 9;26
+  data: arena•rewardRolls2
+  injectData: true
+  poke:
+  - self: true
+    parameter: arena•spawnReward
+    delay: 0.5
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•awardWave
+  filterLimit: 2
+  filters:
+  - int, arena•chest, 1
+  - int, arena•runPower, 27;80
+  data: arena•rewardRolls3
+  injectData: true
+  poke:
+  - self: true
+    parameter: arena•spawnReward
+    delay: 0.5
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•awardWave
+  filterLimit: 2
+  filters:
+  - int, arena•chest, 1
+  - int, arena•runPower, 81;242
+  data: arena•rewardRolls5
+  injectData: true
+  poke:
+  - self: true
+    parameter: arena•spawnReward
+    delay: 0.5
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•awardWave
+  filterLimit: 2
+  filters:
+  - int, arena•chest, 1
+  - int, arena•runPower, 243;728
+  data: arena•rewardRolls8
+  injectData: true
+  poke:
+  - self: true
+    parameter: arena•spawnReward
+    delay: 0.5
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•awardWave
+  filterLimit: 2
+  filters:
+  - int, arena•chest, 1
+  - int, arena•runPower, 729;2186
+  data: arena•rewardRolls12
+  injectData: true
+  poke:
+  - self: true
+    parameter: arena•spawnReward
+    delay: 0.5
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•awardWave
+  filterLimit: 2
+  filters:
+  - int, arena•chest, 1
+  - int, arena•runPower, 2187;2147483647
+  data: arena•rewardRolls18
+  injectData: true
+  poke:
+  - self: true
+    parameter: arena•spawnReward
+    delay: 0.5
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  condition: <int_arena•run> = <par1> AND <int_arena•run> > 0 AND <int_arena•state> >= 2 AND <int_arena•state> <= 3
+  type: poke, arena•runComplete
+  filter: int, arena•chest, 1
+  data: arena•finalReward
+  injectData: true
+  spawn:
+  - prefab: fx_BonusYield
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: arena•prepareCash
+    delay: 0.1
+  - self: true
+    parameter: arena•spawnReward
+    delay: 0.6
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•prepareCash
+  filters:
+  - int, arena•chest, 1
+  - int, arena•schemaVersion, 3
+  - int, arena•rewardVersion, 3
+  - int, arena•state, 5
+  - int, arena•cashClaimState, 0
+  data: arena•prepareCashQuote
+  injectData: true
+  poke:
+  - self: true
+    parameter: arena•dispatchCash
+    delay: 0.1
+  - self: true
+    parameter: arena•announceComplete
+    delay: 0.2
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•dispatchCash
+  condition: "'owner•<long_arena•ownerCid>' != 'owner•0' AND '<trim_<string_arena•ownerPid>>' != ''"
+  filters:
+  - int, arena•chest, 1
+  - int, arena•schemaVersion, 3
+  - int, arena•rewardVersion, 3
+  - int, arena•state, 5
+  - int, arena•cashClaimState, 1
+  poke:
+  - prefab: Player
+    filter: long, playerID, <long_arena•ownerCid>
+    maxDistance: 1e30
+    maxHeight: 1e30
+    pars: arena•cashOffer, <zdo>, <long_arena•ownerCid>, <string_arena•ownerPid>, <int_arena•run>, <int_arena•cashQuote>, <int_arena•rewardVersion>, <int_arena•cashOrdinal>, <string_arena•transactionId>
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•dispatchCashTo
+  filterLimit: 8
+  filters:
+  - int, arena•chest, 1
+  - int, arena•schemaVersion, 3
+  - int, arena•rewardVersion, 3
+  - int, arena•state, 5
+  - int, arena•cashClaimState, 1
+  - long, creator, <par2>
+  - long, arena•ownerCid, <par2>
+  - string, arena•ownerPid, <par3>
+  poke:
+  - target: <par1>
+    pars: arena•cashOffer, <zdo>, <long_arena•ownerCid>, <string_arena•ownerPid>, <int_arena•run>, <int_arena•cashQuote>, <int_arena•rewardVersion>, <int_arena•cashOrdinal>, <string_arena•transactionId>
+- prefab: Player
+  type: poke, arena•cashOffer
+  poke:
+  - self: true
+    pars: arena•cashOfferAtXXV, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>, <realtime>
+- prefab: Player
+  type: poke, arena•cashOfferAtXXV
+  condition: >-
+    '<cid>' != '' AND <cid> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<cid>' = 'cid•<par2>' AND 'pid•<pid>' = 'pid•<par3>' AND <owner> != 0 AND <int_dead> = 0 AND
+    ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' !=
+    'unbound' AND '<par8>' != '' AND <par4> > 0 AND <par5> >= 10 AND <par5> <= 70 AND ('<cid>' != '0' AND (<addlong_0_<load_<cid>enigma•arena•cashReceipt•<par8>>> = 0 AND
+    <par9> >= <addlong_0_<load_<cid>enigma•arena•cashReadyAt>>))
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>•<par8>enigma•arena•cashIssue•x_<x>> <save_<globalkey_enigma•world•id=unbound>•<cid>•<par8>enigma•arena•cashIssue•z_<z>> <save_<globalkey_enigma•world•id=unbound>•<cid>•<par8>enigma•arena•cashIssue•y_<y>>  <save_<cid>enigma•arena•cashReceipt•<par8>_3> <save_<cid>enigma•arena•cashReadyAt_<addlong_<realtime>_7200>>
+  spawn:
+  - prefab: Coins
+    data: arena•cashPayout
+    pos: 0,1,0
+    triggerRules: false
+  poke:
+  - self: true
+    pars: arena•cashProof, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>, <par9>
+  - self: true
+    pars: arena•cashHeld, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>
+    delay: 0.1
+- prefab: Player
+  type: poke, arena•cashOfferAtXXV
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND (''cid•<cid>'' = ''cid•<par2>'' AND ''pid•<pid>'' = ''pid•<par3>'' AND <addlong_0_<load_<cid>enigma•arena•cashReceipt•<par8>>> = 0 AND <par9> < <addlong_0_<load_<cid>enigma•arena•cashReadyAt>>)'
+  exec: <save_<cid>enigma•arena•cashReceipt•<par8>_2>
+  poke:
+  - self: true
+    pars: enigma•hud•enqueue, <color=white><enigmaHudIII.enigma•arena•message•4916fac09b15></color>, 5, 16, 0.3
+  - target: <par1>
+    pars: arena•cashReceipt, <par8>, <par4>, <par7>, <par6>, <par2>, <par3>, 2
+    delay: 0.1
+- prefab: Player
+  type: poke, arena•cashOfferAtXXV
+  condition: '''cid•<cid>'' = ''cid•<par2>'' AND ''pid•<pid>'' = ''pid•<par3>'' AND (<addlong_0_<load_<cid>enigma•arena•cashReceipt•<par8>>> = 2 OR <addlong_0_<load_<cid>enigma•arena•cashReceipt•<par8>>> = 4)'
+  poke:
+  - target: <par1>
+    pars: arena•cashReceipt, <par8>, <par4>, <par7>, <par6>, <par2>, <par3>, <sub_3_<max_1_<sub_<load_<cid>enigma•arena•cashReceipt•<par8>>_2>>>
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•cashReceipt
+  filters:
+  - int, arena•chest, 1
+  - int, arena•state, 5
+  - int, arena•cashClaimState, 1
+  - int, arena•run, <par2>
+  - int, arena•cashOrdinal, <par3>
+  - int, arena•rewardVersion, <par4>
+  - long, arena•ownerCid, <par5>
+  - string, arena•ownerPid, <par6>
+  - string, arena•transactionId, <par1>
+  condition: <par7> = 1
+  data: arena•cashDelivered
+  injectData: true
+  poke:
+  - self: true
+    parameter: arena•settleRewards
+    delay: 0.2
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•cashReceipt
+  filters:
+  - int, arena•chest, 1
+  - int, arena•state, 5
+  - int, arena•cashClaimState, 1
+  - int, arena•run, <par2>
+  - int, arena•cashOrdinal, <par3>
+  - int, arena•rewardVersion, <par4>
+  - long, arena•ownerCid, <par5>
+  - string, arena•ownerPid, <par6>
+  - string, arena•transactionId, <par1>
+  condition: <par7> = 2
+  data: arena•cashSuppressed
+  injectData: true
+  poke:
+  - self: true
+    parameter: arena•settleRewards
+    delay: 0.2
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•announceComplete
+  condition: "'owner•<long_arena•ownerCid>' != 'owner•0' AND '<trim_<string_arena•ownerPid>>' != ''"
+  filters:
+  - int, arena•chest, 1
+  - int, arena•state, 5
+  - int, arena•rewardVersion, 3
+  poke:
+  - prefab: Player
+    filter: long, playerID, <long_arena•ownerCid>
+    maxDistance: 1e30
+    maxHeight: 1e30
+    pars: arena•messageComplete, <int_arena•power>, <int_arena•level>, <int_arena•pendingRewards>, <int_arena•cashQuote>, <zdo>, <long_arena•ownerCid>, <int_arena•run>, <string_arena•transactionId>, <long_enigma•arena•feedbackGeneration>, <string_arena•ownerPid>
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•spawnReward
+  filterLimit: 3
+  filters:
+  - int, arena•chest, 1
+  - int, arena•pendingRewards, 1;2147483647
+  - int, arena•claimState, 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: CargoCrate
+    filter: int, arena•rewardCrate, 1
+    maxDistance: 8
+    maxHeight: 8
+  data: arena•prepareRewardCrate
+  injectData: true
+  poke:
+  - self: true
+    pars: arena•spawnPreparedReward
+    delay: 0.05
+
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•tagReward
+  filter: int, arena•chest, 1
+  objectsLimit: 1;1
+  objects:
+  - prefab: CargoCrate
+    filters:
+    - int, arena•rewardCrate, 1
+    - int, arena•run, <int_arena•run>
+    - int, arena•rewardOrdinal, <int_arena•claimOrdinal>
+    - long, arena•ownerCid, <long_arena•ownerCid>
+    - string, arena•transactionId, <string_arena•transactionId>
+    - string, e20•arena•systemId, <string_e20•arena•systemId>
+    maxDistance: 8
+    maxHeight: 8
+  poke:
+  - prefab: CargoCrate
+    filters:
+    - int, arena•rewardCrate, 1
+    - int, arena•run, <int_arena•run>
+    - int, arena•rewardOrdinal, <int_arena•claimOrdinal>
+    - long, arena•ownerCid, <long_arena•ownerCid>
+    - string, arena•transactionId, <string_arena•transactionId>
+    - string, e20•arena•systemId, <string_e20•arena•systemId>
+    bannedFilter: int, arena•rewardPresented, 1
+    limit: 1
+    maxDistance: 8
+    maxHeight: 8
+    pars: arena•tagRewardCrate, <int_arena•run>, <zdo>, <int_arena•rewardVersion>, <int_arena•claimOrdinal>, <long_arena•ownerCid>, <string_arena•ownerPid>, <string_arena•transactionId>, <string_e20•arena•systemId>, <float_e20•arena•homeX>, <float_e20•arena•homeY>, <float_e20•arena•homeZ>, <int_arena•quotedWood>, <int_arena•quotedSinew>, <int_arena•quotedHeart>
+- prefab: CargoCrate
+  type: poke, arena•tagRewardCrate
+  filter: int, arena•rewardCrate, 1
+  bannedFilter: int, arena•rewardPresented, 1
+  data: arena•rewardCrate
+  injectData: true
+  poke:
+  - self: true
+    pars: arena•materialWood, <par_12>
+  - self: true
+    pars: arena•materialSinew, <par_13>
+  - self: true
+    pars: arena•materialHeart, <par_14>
+- prefab: CargoCrate
+  type: destroy
+  filterLimit: 2
+  filters:
+  - int, arena•rewardCrate, 1
+  - int, arena•rewardVersion, 3
+  poke:
+  - self: true
+    pars: e20•arena•ensureParent
+  - target: <connected>
+    pars: arena•rewardClaimed, <int_arena•run>, <int_arena•rewardOrdinal>, <string_arena•transactionId>, <int_arena•rewardVersion>, <long_arena•ownerCid>, <string_arena•ownerPid>
+- prefab: CargoCrate
+  type: destroy
+  filterLimit: 2
+  filters:
+  - int, arena•rewardCrate, 1
+  - int, arena•rewardVersion, 0
+  poke:
+  - self: true
+    pars: e20•arena•ensureParent
+  - target: <connected>
+    pars: arena•legacyRewardClaimed, <int_arena•run>
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•rewardClaimed
+  filterLimit: 8
+  filters:
+  - int, arena•chest, 1
+  - int, arena•rewardVersion, <par4>
+  - int, arena•run, <par1>
+  - int, arena•claimOrdinal, <par2>
+  - int, arena•claimState, 1
+  - long, arena•ownerCid, <par5>
+  - string, arena•ownerPid, <par6>
+  - string, arena•transactionId, <par3>
+  data: arena•rewardClaimed
+  injectData: true
+  poke:
+  - self: true
+    parameter: arena•spawnReward
+    delay: 2
+  - self: true
+    parameter: arena•settleRewards
+    delay: 2.2
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•legacyRewardClaimed
+  filters:
+  - int, arena•chest, 1
+  - int, arena•rewardVersion, 0
+  - int, arena•run, <par1>
+  - int, arena•pendingRewards, 1;2147483647
+  data: arena•legacyRewardClaimed
+  injectData: true
+  poke:
+  - self: true
+    parameter: arena•spawnReward
+    delay: 2
+  - self: true
+    parameter: arena•settleLegacyRewards
+    delay: 2.2
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•settleRewards
+  condition: <int_arena•earnedWood> = 0 AND <int_arena•earnedSinew> = 0 AND <int_arena•earnedHeart> = 0
+  filterLimit: 6
+  filters:
+  - int, arena•chest, 1
+  - int, arena•state, 5
+  - int, arena•pendingRewards, 0
+  - int, arena•rewardVersion, 3
+  - int, arena•claimState, 0
+  - int, arena•cashClaimState, 2;3
+  data: arena•chestIdle
+  injectData: true
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•settleLegacyRewards
+  filters:
+  - int, arena•chest, 1
+  - int, arena•state, 5
+  - int, arena•pendingRewards, 0
+  - int, arena•rewardVersion, 0
+  data: arena•chestIdle
+  injectData: true
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•setActive
+  filter: int, arena•chest, 1
+  data: arena•chestActive
+  injectData: true
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•setPaused
+  filter: int, arena•chest, 1
+  data: arena•chestPaused
+  injectData: true
+  poke:
+  - prefab: Player
+    limit: 20
+    maxDistance: 60
+    maxHeight: 60
+    pars: arena•messagePaused, <zdo>, <long_arena•ownerCid>, <int_arena•run>, <string_arena•transactionId>, <addlong_<long_enigma•arena•feedbackGeneration>_1>
+    delay: 0.01
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•setStalled
+  filter: int, arena•chest, 1
+  data: arena•chestStalled
+  injectData: true
+  poke:
+  - prefab: Player
+    limit: 20
+    maxDistance: 60
+    maxHeight: 60
+    pars: arena•messageStalled, <zdo>, <long_arena•ownerCid>, <int_arena•run>, <string_arena•transactionId>, <addlong_<long_enigma•arena•feedbackGeneration>_1>
+    delay: 0.01
+- prefab: Player
+  condition: ('<trim_<par>>' = 'recoverarena')
+  type: say, recoverarena
+  objectsLimit: 1
+  objects:
+  - prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+    filters:
+    - int, arena•chest, 1
+    - int, arena•schemaVersion, 3
+    - int, arena•rewardVersion, 3
+    - int, arena•state, 5
+    - int, arena•cashClaimState, 1
+    - long, creator, <cid>
+    - long, arena•ownerCid, <cid>
+    - string, arena•ownerPid, <pid>
+    maxDistance: 8
+    maxHeight: 8
+  poke:
+  - prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+    filters:
+    - int, arena•chest, 1
+    - int, arena•schemaVersion, 3
+    - int, arena•rewardVersion, 3
+    - int, arena•state, 5
+    - int, arena•cashClaimState, 1
+    - long, creator, <cid>
+    - long, arena•ownerCid, <cid>
+    - string, arena•ownerPid, <pid>
+    limit: 1
+    maxDistance: 8
+    maxHeight: 8
+    pars: arena•dispatchCashTo, <zdo>, <cid>, <pid>
+- prefab: Player
+  condition: ('<trim_<par>>' = 'recoverarena')
+  type: say, recoverarena
+  objectsLimit: 1
+  objects:
+  - prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+    filters:
+    - int, arena•chest, 1
+    - int, arena•state, 0;5
+    - int, arena•rewardVersion, 3
+    - int, arena•claimState, 0
+    - long, creator, <cid>
+    - long, arena•ownerCid, <cid>
+    - string, arena•ownerPid, <pid>
+    maxDistance: 8
+    maxHeight: 8
+  poke:
+  - prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+    filters:
+    - int, arena•chest, 1
+    - int, arena•state, 0;5
+    - int, arena•rewardVersion, 3
+    - int, arena•claimState, 0
+    - long, creator, <cid>
+    - long, arena•ownerCid, <cid>
+    - string, arena•ownerPid, <pid>
+    limit: 1
+    maxDistance: 8
+    maxHeight: 8
+    pars: arena•resumeMaterialQueue, <cid>, <pid>
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•resumeMaterialQueue
+  condition: <int_arena•pendingRewards> > 0 OR <int_arena•earnedWood> > 0 OR <int_arena•earnedSinew> > 0 OR <int_arena•earnedHeart> > 0
+  filterLimit: 7
+  filters:
+  - int, arena•chest, 1
+  - int, arena•state, 0;5
+  - int, arena•rewardVersion, 3
+  - int, arena•claimState, 0
+  - long, creator, <par1>
+  - long, arena•ownerCid, <par1>
+  - string, arena•ownerPid, <par2>
+  poke:
+  - self: true
+    parameter: arena•spawnReward
+- prefab: Player
+  condition: ('<trim_<par>>' = 'recoverarena')
+  type: say, recoverarena
+  objectsLimit: 1
+  objects:
+  - prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+    filters:
+    - int, arena•chest, 1
+    - int, arena•state, 5
+    - int, arena•rewardVersion, 3
+    - int, arena•pendingRewards, 0
+    - int, arena•claimState, 0
+    - int, arena•cashClaimState, 2;3
+    - long, creator, <cid>
+    - long, arena•ownerCid, <cid>
+    - string, arena•ownerPid, <pid>
+    maxDistance: 8
+    maxHeight: 8
+  poke:
+  - prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+    filters:
+    - int, arena•chest, 1
+    - int, arena•state, 5
+    - int, arena•rewardVersion, 3
+    - int, arena•pendingRewards, 0
+    - int, arena•claimState, 0
+    - int, arena•cashClaimState, 2;3
+    - long, creator, <cid>
+    - long, arena•ownerCid, <cid>
+    - string, arena•ownerPid, <pid>
+    limit: 1
+    maxDistance: 8
+    maxHeight: 8
+    pars: arena•resumeSettlement, <cid>, <pid>
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•resumeSettlement
+  filterLimit: 9
+  filters:
+  - int, arena•chest, 1
+  - int, arena•state, 5
+  - int, arena•rewardVersion, 3
+  - int, arena•pendingRewards, 0
+  - int, arena•claimState, 0
+  - int, arena•cashClaimState, 2;3
+  - long, creator, <par1>
+  - long, arena•ownerCid, <par1>
+  - string, arena•ownerPid, <par2>
+  poke:
+  - self: true
+    parameter: arena•settleRewards
+- prefab: Player
+  condition: ('<trim_<par>>' = 'recoverarena')
+  type: say, recoverarena
+  objectsLimit: 1
+  objects:
+  - prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+    filterLimit: 3
+    filters:
+    - int, arena•chest, 1
+    - int, arena•state, 2;4
+    - arena•ownedChest
+    maxDistance: 8
+    maxHeight: 8
+  poke:
+  - prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+    filterLimit: 3
+    filters:
+    - int, arena•chest, 1
+    - int, arena•state, 2;4
+    - long, creator, <cid>
+    limit: 1
+    maxDistance: 8
+    maxHeight: 8
+    parameter: arena•recover
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•recover
+  filter: int, arena•chest, 1
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, arena•controller, 1
+    - long, arena•ownerCid, <long_arena•ownerCid>
+    - string, e20•arena•systemId, <string_e20•arena•systemId>
+    position: <float_e20•arena•homeX>,<float_e20•arena•homeZ>,<float_e20•arena•homeY>
+    maxDistance: 20
+    maxHeight: 20
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, arena•controller, 1
+    - long, arena•ownerCid, <long_arena•ownerCid>
+    - string, e20•arena•systemId, <string_e20•arena•systemId>
+    limit: 1
+    position: <float_e20•arena•homeX>,<float_e20•arena•homeZ>,<float_e20•arena•homeY>
+    maxDistance: 20
+    maxHeight: 20
+    parameter: arena•recover
+- prefab: Skull1
+  type: poke, arena•recover
+  condition: <int_arena•alive> > 0 OR <int_arena•remaining> > 0
+  filterLimit: 2
+  filters:
+  - int, arena•controller, 1
+  - int, arena•state, 2;4
+  poke:
+  - self: true
+    pars: enigma•arena•guard•armRecovery, <int_arena•run>, <int_arena•stateToken>, <long_arena•ownerCid>, <string_arena•transactionId>
+  - prefab: MonsterAI,AnimalAI
+    filters:
+    - int, arena•entity, 1
+    - long, arena•ownerCid, <long_arena•ownerCid>
+    - string, e20•arena•systemId, <string_e20•arena•systemId>
+    maxDistance: 1e30
+    maxHeight: 1e30
+    pars: e20•arena•cleanupProbe, <zdo>, 1, <int_arena•run>, <int_arena•currentSlot>, <int_arena•stateToken>, <long_arena•ownerCid>, <string_arena•transactionId>
+  - self: true
+    pars: arena•finishRecovery, <int_arena•run>, <int_arena•stateToken>, <long_arena•ownerCid>, <string_arena•transactionId>
+    delay: 2
+- prefab: Skull1
+  type: poke, arena•finishRecovery
+  condition: <int_arena•controller> = 1 AND <int_arena•state> = 5 AND (<int_arena•run> = <par1> AND <par1> > 0 AND <int_arena•stateToken> = <par2> AND <par2> > 0 AND 'owner•<long_arena•ownerCid>' = 'owner•<par3>' AND '<par3>' != '0' AND '<string_arena•transactionId>' = '<par4>' AND '<par4>' != '' AND '<par4>' != 'none' AND <int_e20•arena•cleanupArmed> = 1 AND '<string_e20•arena•systemId>' != '') AND ('<par5>' = '' OR '<par5>' = '<long_ewp_arena•cleanupRetryGeneration>')
+  data: e20•arena•cleanupNextGeneration4698
+  injectData: true
+  objectsLimit: 1;1
+  objects:
+  - prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+    filters:
+    - int, arena•chest, 1
+    - int, arena•run, <par1>
+    - long, arena•ownerCid, <par3>
+    - string, arena•transactionId, <par4>
+    - string, e20•arena•systemId, <string_e20•arena•systemId>
+    position: <float_e20•arena•homeX>,<float_e20•arena•homeZ>,<float_e20•arena•homeY>
+    maxDistance: 20
+    maxHeight: 20
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: MonsterAI,AnimalAI
+    filter: e20•arena•cleanupRemainingRecovery
+    maxDistance: 1e30
+    maxHeight: 1e30
+  poke:
+  - self: true
+    pars: e20•arena•ensureParent
+  - target: <connected>
+    pars: e20•arena•releaseChest, <par1>, <par2>, <par3>, <par4>, 1, <zdo>
+  - self: true
+    pars: arena•finishRecovery, <par1>, <par2>, <par3>, <par4>, <addlong_<long_ewp_arena•cleanupRetryGeneration>_1>
+    delay: 10
+- prefab: MonsterAI,AnimalAI
+  type: poke, arena•cleanup
+  condition: ('<connected>' = '<par1>') AND ('<par1>' != '') AND ('<par1>' != '0:0') AND (<par2> = 1 OR <par2> = 2) AND (<par3> > 0) AND (<par5> > 0) AND (<par5> = <floor_<par5>>) AND ('<par6>' != '') AND ('<par6>' != '0') AND ('<par7>' != '') AND ('<par7>' != '0') AND ('<par7>' != 'none') AND (<par2> = 2 OR (<int_arena•run> = <par3> AND <int_arena•slot> = <par4>))
+  filters:
+  - int, arena•entity, 1
+  - int, arena•cleanup, 0
+  poke:
+  - self: true
+    pars: e20•arena•ensureParent
+  - target: <connected>
+    pars: enigma•arena•guard•authorize, <zdo>, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <int_arena•run>, <int_arena•slot>
+- prefab: MonsterAI,AnimalAI
+  type: poke, enigma•arena•removeCleaned
+  condition: (('<connected>' = '<par1>') AND ('<par1>' != '') AND ('<par1>' != '0:0') AND (<par2> = 1 OR <par2> = 2) AND (<par3> > 0) AND (<par5> > 0) AND (<par5> = <floor_<par5>>) AND ('<par6>' != '') AND ('<par6>' != '0') AND ('<par7>' != '') AND ('<par7>' != '0') AND ('<par7>' != 'none') AND (<par2> = 2 OR (<int_arena•run> = <par3> AND <int_arena•slot> = <par4>))) AND (<int_arena•run> = <par8>) AND (<int_arena•slot> = <par9>)
+  filters:
+  - int, arena•entity, 1
+  - int, arena•cleanup, 1
+  poke:
+  - self: true
+    pars: e20•arena•ensureParent
+  - target: <connected>
+    pars: enigma•arena•guard•authorizeRemoval, <zdo>, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>, <par9>
+- prefab: Player
+  condition: ('<trim_<par>>' = 'abortarena')
+  type: say, abortarena
+  objectsLimit: 1
+  objects:
+  - prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+    filterLimit: 3
+    filters:
+    - int, arena•chest, 1
+    - int, arena•state, 2;4
+    - arena•ownedChest
+    maxDistance: 8
+    maxHeight: 8
+  poke:
+  - prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+    filterLimit: 3
+    filters:
+    - int, arena•chest, 1
+    - int, arena•state, 2;4
+    - long, creator, <cid>
+    limit: 1
+    maxDistance: 8
+    maxHeight: 8
+    parameter: arena•abort
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•abort
+  filter: int, arena•chest, 1
+  data: e20•arena•cleanupChestLocked
+  injectData: true
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, arena•controller, 1
+    - long, arena•ownerCid, <long_arena•ownerCid>
+    - string, e20•arena•systemId, <string_e20•arena•systemId>
+    position: <float_e20•arena•homeX>,<float_e20•arena•homeZ>,<float_e20•arena•homeY>
+    maxDistance: 20
+    maxHeight: 20
+  poke:
+  - self: true
+    pars: arena•bankAbort
+  - prefab: Skull1
+    filters:
+    - int, arena•controller, 1
+    - long, arena•ownerCid, <long_arena•ownerCid>
+    - string, e20•arena•systemId, <string_e20•arena•systemId>
+    limit: 1
+    position: <float_e20•arena•homeX>,<float_e20•arena•homeZ>,<float_e20•arena•homeY>
+    maxDistance: 20
+    maxHeight: 20
+    parameter: arena•abort
+- prefab: Skull1
+  type: poke, arena•abort
+  filter: int, arena•controller, 1
+  poke:
+  - self: true
+    pars: enigma•arena•guard•armAbort, <int_arena•run>, <int_arena•stateToken>, <long_arena•ownerCid>, <string_arena•transactionId>
+  - prefab: MonsterAI,AnimalAI
+    filters:
+    - int, arena•entity, 1
+    - long, arena•ownerCid, <long_arena•ownerCid>
+    - string, e20•arena•systemId, <string_e20•arena•systemId>
+    maxDistance: 1e30
+    maxHeight: 1e30
+    pars: e20•arena•cleanupProbe, <zdo>, 2, <int_arena•run>, <int_arena•currentSlot>, <int_arena•stateToken>, <long_arena•ownerCid>, <string_arena•transactionId>
+  - self: true
+    pars: arena•finishAbort, <int_arena•run>, <int_arena•stateToken>, <long_arena•ownerCid>, <string_arena•transactionId>
+    delay: 2
+- prefab: Skull1
+  type: poke, arena•finishAbort
+  condition: <int_arena•controller> = 1 AND <int_arena•state> = 6 AND (<int_arena•run> = <par1> AND <par1> > 0 AND <int_arena•stateToken> = <par2> AND <par2> > 0 AND 'owner•<long_arena•ownerCid>' = 'owner•<par3>' AND '<par3>' != '0' AND '<string_arena•transactionId>' = '<par4>' AND '<par4>' != '' AND '<par4>' != 'none' AND <int_e20•arena•cleanupArmed> = 1 AND '<string_e20•arena•systemId>' != '') AND ('<par5>' = '' OR '<par5>' = '<long_ewp_arena•cleanupRetryGeneration>')
+  data: e20•arena•cleanupNextGeneration4698
+  injectData: true
+  objectsLimit: 1;1
+  objects:
+  - prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+    filters:
+    - int, arena•chest, 1
+    - int, arena•run, <par1>
+    - long, arena•ownerCid, <par3>
+    - string, arena•transactionId, <par4>
+    - string, e20•arena•systemId, <string_e20•arena•systemId>
+    position: <float_e20•arena•homeX>,<float_e20•arena•homeZ>,<float_e20•arena•homeY>
+    maxDistance: 20
+    maxHeight: 20
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: MonsterAI,AnimalAI
+    filter: e20•arena•cleanupRemainingAbort
+    maxDistance: 1e30
+    maxHeight: 1e30
+  poke:
+  - self: true
+    pars: e20•arena•ensureParent
+  - target: <connected>
+    pars: e20•arena•releaseChest, <par1>, <par2>, <par3>, <par4>, 2, <zdo>
+  - self: true
+    pars: arena•finishAbort, <par1>, <par2>, <par3>, <par4>, <addlong_<long_ewp_arena•cleanupRetryGeneration>_1>
+    delay: 10
+- prefab: Player
+  type: poke, arena•messageComplete
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<cid>' = 'cid•<par6>' AND '<trim_<par_10>>' != '' AND 'pid•<pid>' = 'pid•<par_10>'"
+  poke:
+  - target: <par5>
+    pars: enigma•arena•enqueueFeedback, <zdo>, <long_ewp_enigma•hud•session>, <enigma•arena•message•392c9e376fa1>, 9, 30, 0.3, <par6>, <par7>, <par8>, <par9>, -1
+- prefab: Player
+  type: poke, arena•messagePaused
+  poke:
+  - target: <par1>
+    pars: enigma•arena•enqueueFeedback, <zdo>, <long_ewp_enigma•hud•session>, <enigma•arena•message•5950d1c498f5>, 5, 16, 0.3, <par2>, <par3>, <par4>, <par5>, 3
+- prefab: Player
+  type: poke, arena•messageStalled
+  poke:
+  - target: <par1>
+    pars: enigma•arena•enqueueFeedback, <zdo>, <long_ewp_enigma•hud•session>, <enigma•arena•message•f4b07dac018f>, 5, 16, 0.3, <par2>, <par3>, <par4>, <par5>, 4
+- prefab: Player
+  type: poke, arena•messageAborted
+  poke:
+  - target: <par1>
+    pars: enigma•arena•enqueueFeedback, <zdo>, <long_ewp_enigma•hud•session>, <enigma•arena•message•03f51e478d52>, 7, 23, 0.3, <par2>, <par3>, <par4>, <par5>, 0
+- prefab: Skull1
+  type: poke, e20•arena•releaseAccepted1
+  condition: <int_arena•controller> = 1 AND <int_arena•state> = 5 AND (<int_arena•run> = <par1> AND <par1> > 0 AND <int_arena•stateToken> = <par2> AND <par2> > 0 AND 'owner•<long_arena•ownerCid>' = 'owner•<par3>' AND '<par3>' != '0' AND '<string_arena•transactionId>' = '<par4>' AND '<par4>' != '' AND '<par4>' != 'none' AND <int_e20•arena•cleanupArmed> = 1 AND '<string_e20•arena•systemId>' != '')
+  objectsLimit: 1;1
+  objects:
+  - prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+    filters:
+    - int, arena•chest, 1
+    - int, arena•state, 2
+    - int, arena•queueLock, 0
+    - int, InUse, 0
+    - int, arena•run, <par1>
+    - long, arena•ownerCid, <par3>
+    - string, arena•transactionId, <par4>
+    - string, e20•arena•systemId, <string_e20•arena•systemId>
+    position: <float_e20•arena•homeX>,<float_e20•arena•homeZ>,<float_e20•arena•homeY>
+    maxDistance: 20
+    maxHeight: 20
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: MonsterAI,AnimalAI
+    filter: e20•arena•cleanupRemainingRecovery
+    maxDistance: 1e30
+    maxHeight: 1e30
+  data: arena•activeController
+  injectData: true
+  poke:
+  - self: true
+    pars: arena•prepareBatch
+    delay: 2
+- prefab: Skull1
+  type: poke, e20•arena•releaseAccepted2
+  condition: <int_arena•controller> = 1 AND <int_arena•state> = 6 AND (<int_arena•run> = <par1> AND <par1> > 0 AND <int_arena•stateToken> = <par2> AND <par2> > 0 AND 'owner•<long_arena•ownerCid>' = 'owner•<par3>' AND '<par3>' != '0' AND '<string_arena•transactionId>' = '<par4>' AND '<par4>' != '' AND '<par4>' != 'none' AND <int_e20•arena•cleanupArmed> = 1 AND '<string_e20•arena•systemId>' != '')
+  objectsLimit: 1;1
+  objects:
+  - prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+    filters:
+    - int, arena•chest, 1
+    - int, arena•state, 0
+    - int, arena•queueLock, 0
+    - int, InUse, 0
+    - int, arena•run, <par1>
+    - long, arena•ownerCid, <par3>
+    - string, arena•transactionId, <par4>
+    - string, e20•arena•systemId, <string_e20•arena•systemId>
+    position: <float_e20•arena•homeX>,<float_e20•arena•homeZ>,<float_e20•arena•homeY>
+    maxDistance: 20
+    maxHeight: 20
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: MonsterAI,AnimalAI
+    filter: e20•arena•cleanupRemainingAbort
+    maxDistance: 1e30
+    maxHeight: 1e30
+  data: arena•idleController
+  injectData: true
+
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•earnMaterials
+  condition: "'<par1>' = 'Boar'"
+  filter: int, arena•chest, 1
+  data: arena•boarMaterials
+  injectData: true
+
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•earnMaterials
+  condition: "'<par1>' = 'Morgen'"
+  filter: int, arena•chest, 1
+  data: arena•morgenMaterials
+  injectData: true
+
+- prefab: CargoCrate
+  type: poke, arena•materialWood
+  condition: <par1> > 0
+  filter: int, arena•rewardCrate, 1
+  bannedFilter: int, arena•paidWood, 1
+  addItems: Wood, <par1>
+  data: int, arena•paidWood, 1
+  injectData: true
+
+- prefab: CargoCrate
+  type: poke, arena•materialSinew
+  condition: <par1> > 0
+  filter: int, arena•rewardCrate, 1
+  bannedFilter: int, arena•paidSinew, 1
+  addItems: MorgenSinew, <par1>
+  data: int, arena•paidSinew, 1
+  injectData: true
+
+- prefab: CargoCrate
+  type: poke, arena•materialHeart
+  condition: <par1> > 0
+  filter: int, arena•rewardCrate, 1
+  bannedFilter: int, arena•paidHeart, 1
+  addItems: MorgenHeart, <par1>
+  data: int, arena•paidHeart, 1
+  injectData: true
+
+# Paid slot cursor resumes without charging earlier trophy slots twice.
+- prefab: Player
+  type: say, recoverarena
+  condition: '''<trim_<par>>'' = ''recoverarena'''
+  objects:
+  - prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+    filters:
+    - int, arena•chest, 1
+    - int, arena•state, 1
+    - long, creator, <cid>
+    maxDistance: 8
+    maxHeight: 8
+  poke:
+  - prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+    filters:
+    - int, arena•chest, 1
+    - int, arena•state, 1
+    - long, creator, <cid>
+    limit: 1
+    maxDistance: 8
+    maxHeight: 8
+    pars: arena•resumeDebit
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•resumeDebit
+  filters:
+  - int, arena•state, 1
+  - int, arena•debitStarted, 1
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, arena•controller, 1
+    - int, arena•state, 1
+    - long, arena•ownerCid, <long_arena•ownerCid>
+    - string, e20•arena•systemId, <string_e20•arena•systemId>
+    maxDistance: 20
+    maxHeight: 20
+    limit: 1
+    pars: arena•consume, <int_arena•consumedThrough>
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•resumeDebit
+  filters:
+  - int, arena•state, 1
+  - int, arena•debitStarted, 0
+  poke:
+  - self: true
+    pars: arena•snapshotStart
+- prefab: Player
+  type: poke, arena•checkingTrophies
+  poke:
+  - self: true
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_0.5_<y>>, private, <enigmaText.Arena.CheckingTrophies>'
+
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•bankAbort
+  condition: <int_arena•runPower> > 0
+  filter: int, arena•chest, 1
+  poke:
+  - self: true
+    pars: arena•awardWave
+
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•spawnReward
+  condition: <int_arena•earnedWood> > 0 OR <int_arena•earnedSinew> > 0 OR <int_arena•earnedHeart> > 0
+  filterLimit: 3
+  filters:
+  - int, arena•chest, 1
+  - int, arena•pendingRewards, 0
+  - int, arena•claimState, 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: CargoCrate
+    filter: int, arena•rewardCrate, 1
+    maxDistance: 8
+    maxHeight: 8
+  data: arena•prepareRewardCrate
+  injectData: true
+  poke:
+  - self: true
+    pars: arena•spawnPreparedMaterials
+    delay: 0.05
+
+# EWP runs spawn/poke before rule data. Read the committed quote in a fresh callback.
+
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•spawnPreparedReward
+  filters:
+  - int, arena•chest, 1
+  - int, arena•claimState, 1
+  - int, arena•claimSpawned, 0
+  data: int, arena•claimSpawned, 1
+  injectData: true
+  spawn:
+  - prefab: fx_ShieldCharge_5
+    pos: 3,0,0
+    triggerRules: false
+  - prefab: CargoCrate
+    pos: 3,0,0
+    data: arena•rewardContents•<int_arena•level>
+    connect: <zdo>
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: arena•tagReward
+    delay: 0.4
+- prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+  type: poke, arena•spawnPreparedMaterials
+  filters:
+  - int, arena•chest, 1
+  - int, arena•claimState, 1
+  - int, arena•claimSpawned, 0
+  data: int, arena•claimSpawned, 1
+  injectData: true
+  spawn:
+  - prefab: fx_ShieldCharge_5
+    pos: 3,0,0
+    triggerRules: false
+  - prefab: CargoCrate
+    pos: 3,0,0
+    data: arena•rewardContents•materials
+    connect: <zdo>
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: arena•tagReward
+    delay: 0.4
+
+# Resume presentation of an existing exact pending claim; never respawn an uncertain crate.
+- prefab: Player
+  condition: ('<trim_<par>>' = 'recoverarena')
+  type: say, recoverarena
+  objectsLimit: 1
+  objects:
+  - prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+    filters:
+    - int, arena•chest, 1
+    - int, arena•state, 0;5
+    - int, arena•rewardVersion, 3
+    - int, arena•claimState, 1
+    - arena•ownedChest
+    maxDistance: 8
+    maxHeight: 8
+  poke:
+  - prefab: piece_chest_wood,piece_chest,piece_chest_barrel,piece_chest_blackmetal
+    filters:
+    - int, arena•chest, 1
+    - int, arena•state, 0;5
+    - int, arena•rewardVersion, 3
+    - int, arena•claimState, 1
+    - long, creator, <cid>
+    limit: 1
+    maxDistance: 8
+    maxHeight: 8
+    pars: arena•tagReward
+
+- prefab: Player
+  type: poke, arena•cashOfferAtXXV
+  condition: '''<cid>'' != '''' AND <cid> != 0 AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<cid>'' = ''cid•<par2>'' AND ''pid•<pid>'' = ''pid•<par3>'' AND <owner> != 0 AND <int_dead> = 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<par8>'' != '''' AND <par4> > 0 AND <par5> >= 10 AND <par5> <= 70 AND <addlong_0_<load_<cid>enigma•arena•cashReceipt•<par8>>> = 3'
+  poke:
+  - self: true
+    pars: arena•cashProof, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>, <par9>
+  - self: true
+    pars: arena•cashHeld, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>
+    delay: 0.1
+- prefab: Player
+  type: poke, arena•cashOfferAtXXV
+  condition: '''<cid>'' != '''' AND <cid> != 0 AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<cid>'' = ''cid•<par2>'' AND ''pid•<pid>'' = ''pid•<par3>'' AND <owner> != 0 AND <int_dead> = 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<par8>'' != '''' AND <par4> > 0 AND <par5> >= 10 AND <par5> <= 70 AND <addlong_0_<load_<cid>enigma•arena•cashReceipt•<par8>>> = 1'
+  poke:
+  - self: true
+    pars: arena•cashHeld, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>
+- prefab: Player
+  type: poke, arena•cashProof
+  condition: '''<cid>'' != '''' AND <cid> != 0 AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<cid>'' = ''cid•<par2>'' AND ''pid•<pid>'' = ''pid•<par3>'' AND <owner> != 0 AND <int_dead> = 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<par8>'' != '''' AND <par4> > 0 AND <par5> >= 10 AND <par5> <= 70 AND <addlong_0_<load_<cid>enigma•arena•cashReceipt•<par8>>> = 3 AND ''<load_<globalkey_enigma•world•id=unbound>•<cid>•<par8>enigma•arena•cashIssue•x>'' != '''' AND ''<load_<globalkey_enigma•world•id=unbound>•<cid>•<par8>enigma•arena•cashIssue•z>'' != '''' AND ''<load_<globalkey_enigma•world•id=unbound>•<cid>•<par8>enigma•arena•cashIssue•y>'' != '''''
+  objectsLimit: 1;1
+  objects:
+  - prefab: Coins
+    position: <load_<globalkey_enigma•world•id=unbound>•<cid>•<par8>enigma•arena•cashIssue•x>,<load_<globalkey_enigma•world•id=unbound>•<cid>•<par8>enigma•arena•cashIssue•z>,<load_<globalkey_enigma•world•id=unbound>•<cid>•<par8>enigma•arena•cashIssue•y>
+    maxDistance: 1.15
+    maxHeight: 1.15
+    filters:
+    - int, arena•cashPayout, 1
+    - int, arena•run, <par4>
+    - int, arena•rewardVersion, <par6>
+    - int, arena•rewardOrdinal, <par7>
+    - int, stack, <par5>
+    - long, arena•ownerCid, <par2>
+    - string, arena•ownerPid, <par3>
+    - string, arena•transactionId, <par8>
+  exec: <save_<cid>enigma•arena•cashReceipt•<par8>_4>
+  poke:
+  - target: <par1>
+    pars: arena•cashReceipt, <par8>, <par4>, <par7>, <par6>, <par2>, <par3>, 1
+- prefab: Player
+  type: poke, arena•cashHeld
+  condition: '''<cid>'' != '''' AND <cid> != 0 AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<cid>'' = ''cid•<par2>'' AND ''pid•<pid>'' = ''pid•<par3>'' AND <owner> != 0 AND <int_dead> = 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<par8>'' != '''' AND <par4> > 0 AND <par5> >= 10 AND <par5> <= 70 AND (<addlong_0_<load_<cid>enigma•arena•cashReceipt•<par8>>> = 3 OR <addlong_0_<load_<cid>enigma•arena•cashReceipt•<par8>>> = 1) AND <load_<globalkey_enigma•world•id=unbound>•<cid>•<par8>enigma•arena•cashIssue•nextHeld=0> <= <realtime>'
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>•<par8>enigma•arena•cashIssue•nextHeld_<addlong_<realtime>_30>>
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, Your arena coin payout is pending. An unverified payout will not be issued again.

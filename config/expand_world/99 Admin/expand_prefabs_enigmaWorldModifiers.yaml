@@ -1,0 +1,90 @@
+# Config owns combat and fire; No Portals remains an Enigma rule.
+# No Map is a first-world default. Afterward, Valheim owns that setting.
+# One world-level check per second catches native commands and saved-world changes.
+# Matching state does no writes, scans, spawns or player fan-out; no retry chains.
+# Keep earned skill levels; the death penalty preset and raid setting remain first-world defaults.
+- prefab: Player
+  type: poke, enigma•modifiers•initialize
+  bannedGlobalKeys: enigma•modifiers•initialized
+  condition: "'<globalkey_preset=absent>' = 'absent'"
+  commands:
+  - setkey enigma•modifiers•initialized
+  - setworldmodifier deathpenalty casual
+  - setworldmodifier raids none
+  - setkey nomap
+  - setkey noportals
+  - setkey skillreductionrate 0
+- prefab: Player
+  type: poke, enigma•modifiers•initialize
+  bannedGlobalKeys: enigma•modifiers•initialized
+  condition: "'<globalkey_preset=absent>' != 'absent'"
+  commands:
+  - setkey enigma•modifiers•initialized
+  - setkey noportals
+  - setkey skillreductionrate 0
+- prefab: Player
+  type: state, join
+  condition: "'<globalkey_noportals=absent>' = 'absent'"
+  commands:
+  - setkey noportals
+- type: realtime, second
+  globalKeys: enigmaran
+  condition: '''<globalkey_noportals=absent>'' = ''absent'''
+  commands:
+  - setkey noportals
+- type: realtime, second
+  globalKeys: enigmaran
+  condition: <globalkey_skillreductionrate=100> != 0
+  commands:
+  - setkey skillreductionrate 0
+- types:
+  - realtime, second
+  - config, Enigma combatDifficulty
+  globalKeys: enigmaran
+  condition: >-
+    ('‖<lower_<config_Enigma_combatDifficulty>>‖' IN '‖veryeasy‖,‖easy‖,‖default‖,‖hard‖,‖veryhard‖') AND (<globalkey_playerdamage=100> != <enigma•modifier4120•playerdamage•<lower_<config_Enigma_combatDifficulty>>> OR <globalkey_enemydamage=100> != <enigma•modifier4120•enemydamage•<lower_<config_Enigma_combatDifficulty>>> OR <globalkey_enemyspeedsize=100> != <enigma•modifier4120•enemyspeedsize•<lower_<config_Enigma_combatDifficulty>>> OR <globalkey_enemyleveluprate=100> != <enigma•modifier4120•enemyleveluprate•<lower_<config_Enigma_combatDifficulty>>>)
+  commands:
+  - removekey playerdamage
+  - removekey enemydamage
+  - removekey enemyspeedsize
+  - removekey enemyleveluprate
+  - setworldmodifier combat <enigma•modifier4120•preset•<lower_<config_Enigma_combatDifficulty>>>
+- value: enigma•modifier4120•preset•veryeasy, VeryEasy
+- value: enigma•modifier4120•playerdamage•veryeasy, 125
+- value: enigma•modifier4120•enemydamage•veryeasy, 50
+- value: enigma•modifier4120•enemyspeedsize•veryeasy, 90
+- value: enigma•modifier4120•enemyleveluprate•veryeasy, 100
+- value: enigma•modifier4120•preset•easy, Easy
+- value: enigma•modifier4120•playerdamage•easy, 110
+- value: enigma•modifier4120•enemydamage•easy, 75
+- value: enigma•modifier4120•enemyspeedsize•easy, 95
+- value: enigma•modifier4120•enemyleveluprate•easy, 100
+- value: enigma•modifier4120•preset•default, Default
+- value: enigma•modifier4120•playerdamage•default, 100
+- value: enigma•modifier4120•enemydamage•default, 100
+- value: enigma•modifier4120•enemyspeedsize•default, 100
+- value: enigma•modifier4120•enemyleveluprate•default, 100
+- value: enigma•modifier4120•preset•hard, Hard
+- value: enigma•modifier4120•playerdamage•hard, 85
+- value: enigma•modifier4120•enemydamage•hard, 150
+- value: enigma•modifier4120•enemyspeedsize•hard, 110
+- value: enigma•modifier4120•enemyleveluprate•hard, 120
+- value: enigma•modifier4120•preset•veryhard, VeryHard
+- value: enigma•modifier4120•playerdamage•veryhard, 70
+- value: enigma•modifier4120•enemydamage•veryhard, 200
+- value: enigma•modifier4120•enemyspeedsize•veryhard, 120
+- value: enigma•modifier4120•enemyleveluprate•veryhard, 140
+- types:
+  - realtime, second
+  - config, Enigma fireHazards
+  globalKeys: enigmaran
+  condition: "'<config_Enigma_fireHazards>' = 'true' AND '<globalkey_fire=absent>' = 'absent'"
+  commands:
+  - setkey fire
+- types:
+  - realtime, second
+  - config, Enigma fireHazards
+  globalKeys: enigmaran
+  condition: "'<config_Enigma_fireHazards>' = 'false' AND '<globalkey_fire=absent>' != 'absent'"
+  commands:
+  - removekey fire

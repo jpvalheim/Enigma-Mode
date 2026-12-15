@@ -1,0 +1,403 @@
+- prefab: Player
+  condition: (('<trim_<par>>' = 'spear' OR '<trim_<par>>' = 'myspear')) AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND '<pid>' != '' AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND '<pchar>' = '<cid>'))
+  types:
+  - say, spear
+  - say, myspear
+  weight: 1e+30
+  poke:
+  - prefab: enigma•finder•looseSpearPrefabs
+    maxDistance: 200
+    maxHeight: 500
+    limit: 1
+    parameter: findSpearLocation <zdo>
+    random: false
+  - self: <eq_<pokecount_1=0>_0>
+    pars: enigma•navigation365•spearMissing, <pokecount_1=0>
+  cancel: true
+- prefab: enigma•finder•looseSpearPrefabs
+  type: poke, findSpearLocation
+  poke:
+  - target: <par_1>
+    parameter: sendSpearLocation <x> <z> <y>
+- prefab: SpearFlint,SpearBronze,SpearElderbark,SpearWolfFang,SpearCarapace,SpearSplitner*
+  type: poke, spearPulser
+  filter: int, enigma•spear•pulsesRemaining, 2;6
+  data: int, enigma•spear•pulsesRemaining, <sub_<int_enigma•spear•pulsesRemaining>_1>
+  injectData: true
+  spawn:
+  - prefab: fx_redlightning_burst
+  poke:
+  - self: true
+    parameter: spearPulser
+    delay: 10
+- prefab: SpearFlint,SpearBronze,SpearElderbark,SpearWolfFang,SpearCarapace,SpearSplitner*
+  type: poke, spearPulser
+  filter: int, enigma•spear•pulsesRemaining, 1
+  data: int, enigma•spear•pulsesRemaining, 0
+  injectData: true
+  spawn:
+  - prefab: fx_redlightning_burst
+- prefab: SpearWood
+  type: create
+  condition: "<load_spearVI•<globalkey_enigma•world•id=unbound>•<left_<zdo>_<search_:_<zdo>>>•<prefab>•until=0> >= <ticks> AND <load_spearVI•<globalkey_enigma•world•id=unbound>•<left_<zdo>_<search_:_<zdo>>>•<prefab>•armEpoch=0> = <load_spearVI•<globalkey_enigma•world•id=unbound>•<left_<zdo>_<search_:_<zdo>>>•resetEpoch=0>"
+  exec: <clear_spearVI•<globalkey_enigma•world•id=unbound>•<left_<zdo>_<search_:_<zdo>>>•<prefab>•until> <clear_spearVI•<globalkey_enigma•world•id=unbound>•<left_<zdo>_<search_:_<zdo>>>•<prefab>•armEpoch>
+  filter: int, pickedUp, 1
+  spawn:
+  - prefab: vfx_skeleton_death
+  - prefab: sfx_skeleton_death
+  remove: true
+  removeDelay: 0.4
+  poke:
+  - prefab: Player
+    limit: 4
+    maxDistance: 10
+    maxHeight: 10
+    parameter: grantCorpseRunToPlayer
+  bannedFilter: int, enigma•spear348•serviceBirth, 1
+- prefab: Player
+  type: poke, grantCorpseRunToPlayer
+  objectRpc:
+  - name: RPC_AddStatusEffect
+    target: owner
+    1: hash, CorpseRun
+    2: bool, true
+    3: int, 0
+    4: float, 0
+    5: int, 0
+- prefab: SpearFlint,SpearBronze,SpearElderbark,SpearWolfFang,SpearCarapace,SpearSplitner*
+  type: create
+  condition: "<load_spearVI•<globalkey_enigma•world•id=unbound>•<left_<zdo>_<search_:_<zdo>>>•<prefab>•until=0> >= <ticks> AND <load_spearVI•<globalkey_enigma•world•id=unbound>•<left_<zdo>_<search_:_<zdo>>>•<prefab>•armEpoch=0> = <load_spearVI•<globalkey_enigma•world•id=unbound>•<left_<zdo>_<search_:_<zdo>>>•resetEpoch=0>"
+  exec: <clear_spearVI•<globalkey_enigma•world•id=unbound>•<left_<zdo>_<search_:_<zdo>>>•<prefab>•until> <clear_spearVI•<globalkey_enigma•world•id=unbound>•<left_<zdo>_<search_:_<zdo>>>•<prefab>•armEpoch>
+  data: int, enigma•spear•pulsesRemaining, 6
+  injectData: true
+  poke:
+  - self: true
+    parameter: activateMagicSpear
+  - self: true
+    parameter: spearPulser
+    delay: 10
+  - self: true
+    parameter: rollFailRate
+  bannedFilter: int, enigma•spear348•serviceBirth, 1
+- prefab: SpearFlint
+  type: poke, activateMagicSpear
+  spawn:
+  - prefab: vfx_lox_love
+    pos: 0,0,-2
+  - prefab: vfx_lox_soothed
+    pos: 0,0,-1
+  - prefab: vfx_lox_love
+    pos: 0,0,-2
+    data: visualfx
+    delay: 1
+  - prefab: vfx_lox_soothed
+    pos: 0,0,-1
+    data: visualfx
+    delay: 0.3
+  - prefab: vfx_lox_love
+    pos: 0,0,-2
+    data: visualfx
+    delay: 0.2
+  - prefab: vfx_lox_soothed
+    pos: 0,0,-1
+    data: visualfx
+    delay: 0.7
+  - prefab: sfx_Potion_health_minor
+  poke:
+  - prefab: Player
+    limit: 4
+    maxDistance: 10
+    maxHeight: 10
+    parameter: spearFlintHeal
+  - prefab: Humanoid
+    filter: int, tamed, 1
+    limit: 10
+    maxDistance: 10
+    maxHeight: 10
+    parameter: spearFlintHeal
+- prefab: Player
+  type: poke, spearFlintHeal
+  objectRpc:
+  - name: UseStamina
+    1: float, -30
+    delay: 0.3
+  - name: RPC_Heal
+    1: float, 30
+    2: bool, 1
+    delay: 0.3
+- prefab: Humanoid
+  type: poke, spearFlintHeal
+  filter: int, tamed, 1
+  objectRpc:
+  - name: RPC_Heal
+    1: float, 100
+    2: bool, 1
+    delay: 0.3
+- prefab: SpearBronze
+  type: poke, activateMagicSpear
+  spawn:
+  - prefab: vfx_lox_soothed
+  - prefab: fx_Fader_Roar
+  - prefab: sfx_dverger_heal_start
+  - prefab: sfx_dverger_heal_finish
+  poke:
+  - prefab: Player
+    limit: 10
+    maxDistance: 10
+    maxHeight: 10
+    parameter: spearHealer
+  - prefab: Humanoid
+    filter: int, tamed, 1
+    limit: 10
+    maxDistance: 10
+    maxHeight: 10
+    parameter: spearHealer
+- prefab: Player
+  type: poke, spearHealer
+  objectRpc:
+  - name: RPC_Heal
+    1: float, 150
+    2: bool, 1
+    delay: 0.3
+- prefab: Humanoid
+  type: poke, spearHealer
+  filter: int, tamed, 1
+  objectRpc:
+  - name: RPC_Heal
+    1: float, 150
+    2: bool, 1
+    delay: 0.3
+- prefab: SpearElderbark
+  type: poke, activateMagicSpear
+  spawn:
+  - prefab: vfx_prespawn
+  - prefab: fx_Fader_Roar_Projectile_Hit
+  - prefab: vfx_prespawn_fader
+  - prefab: fx_Fader_Roar
+  - prefab: sfx_Potion_stamina_Start
+  poke:
+  - prefab: Player
+    limit: 10
+    maxDistance: 10
+    maxHeight: 10
+    parameter: spearStamina
+- prefab: Player
+  type: poke, spearStamina
+  objectRpc:
+  - name: UseStamina
+    1: float, -150
+    delay: 0.3
+- prefab: SpearWolfFang
+  type: poke, activateMagicSpear
+  spawn:
+  - prefab: vfx_frostcore_pick
+    pos: 0,0,-6
+  - prefab: fx_Fader_Roar
+  - prefab: sfx_dverger_heal_start
+  - prefab: fx_fader_meteor_hit
+  poke:
+  - prefab: Player
+    limit: 10
+    maxDistance: 10
+    maxHeight: 10
+    parameter: spearShield
+- prefab: Player
+  type: poke, spearShield
+  objectRpc:
+  - name: RPC_AddStatusEffect
+    target: owner
+    1: hash, Staff_shield
+    2: bool, true
+    3: int, 2
+    4: float, 0
+    5: int, 0
+    delay: 0.3
+- prefab: SpearCarapace
+  type: poke, activateMagicSpear
+  spawn:
+  - prefab: fx_greenroots_projectile_hit
+  - prefab: fx_Fader_Roar
+  - prefab: sfx_dverger_heal_start
+  - prefab: sfx_dverger_heal_finish
+  poke:
+  - prefab: Player
+    limit: 12
+    maxDistance: 12
+    maxHeight: 12
+    parameter: spearCarapace
+  - prefab: Humanoid
+    filter: int, tamed, 1
+    limit: 12
+    maxDistance: 12
+    maxHeight: 12
+    parameter: spearCarapace
+- prefab: Player
+  type: poke, spearCarapace
+  objectRpc:
+  - name: UseStamina
+    1: float, -200
+    delay: 0.3
+  - name: RPC_Heal
+    1: float, 200
+    2: bool, 1
+    delay: 0.3
+- prefab: Humanoid
+  type: poke, spearCarapace
+  filter: int, tamed, 1
+  objectRpc:
+  - name: RPC_Heal
+    1: float, 200
+    2: bool, 1
+    delay: 0.3
+- prefab: SpearSplitner*
+  type: poke, activateMagicSpear
+  spawn:
+  - prefab: vfx_frostcore_pick
+    pos: 0,0,-6
+  - prefab: fx_Fader_Roar
+  - prefab: sfx_dverger_heal_start
+  - prefab: sfx_dverger_heal_finish
+  poke:
+  - prefab: Player
+    limit: 12
+    maxDistance: 12
+    maxHeight: 12
+    parameter: spearSplitnir
+  - prefab: Humanoid
+    filter: int, tamed, 1
+    limit: 12
+    maxDistance: 12
+    maxHeight: 12
+    parameter: spearSplitnir
+- prefab: Player
+  type: poke, spearSplitnir
+  objectRpc:
+  - name: UseStamina
+    1: float, -200
+    delay: 0.3
+  - name: RPC_Heal
+    1: float, 200
+    2: bool, 1
+    delay: 0.3
+  - name: RPC_AddStatusEffect
+    target: owner
+    1: hash, Staff_shield
+    2: bool, true
+    3: int, 1
+    4: float, 0
+    5: int, 0
+    delay: 0
+- prefab: Humanoid
+  type: poke, spearSplitnir
+  filter: int, tamed, 1
+  objectRpc:
+  - name: RPC_Heal
+    1: float, 200
+    2: bool, 1
+    delay: 0.3
+- prefab: Spear*
+  type: poke, rollFailRate
+  filter: int, quality, 1;63
+  chance: <enigma•spear2722•breakChance•<min_5_<int_quality>>>
+  poke:
+  - self: true
+    parameter: breakSpear
+- prefab: Spear*
+  type: poke, breakSpear
+  bannedFilter: isEnigmaUnique
+  spawn:
+  - prefab: fx_shieldgenerator_attack
+    pos: 0,0,0
+    rot: 0,0,0
+    data: visualfx
+  - prefab: fx_guardstone_permitted_removed
+    pos: 0,0,-0.6
+  remove: true
+  removeDelay: 0.2
+  clientRpc:
+  - name: RPC_DamageText
+    delay: 1.4
+    target: all
+    packaged: true
+    1: enum_damagetext, 0
+    2: vec, <x>,<z>,<add_0_<y>>
+    3: string, <enigmaText.SpearsAreMagical.Wrecked>
+    4: bool, false
+- prefab: ItemDrop
+  type: create
+  filter: isEnigmaUnique
+  poke:
+  - self: true
+    parameter: enigmaUniqueFlavor
+    delay: 2
+- prefab: ItemDrop
+  type: poke, enigmaUniqueFlavor
+  poke:
+  - self: true
+    pars: "enigma•floating23•all, 0, 0, 0.2, 0, false, <owner>, <enigmaWorldId>, <add_<time>_5>, <enigmaText.SpearsAreMagical.Unique>"
+    delay: "2"
+- prefab: Player
+  type: state, action spear_throw
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND (''p•<hash_RightItem>'' = ''p•SpearGold'' OR ''p•<hash_RightItem>'' = ''p•SpearGold_BloodLightning'' OR ''p•<hash_RightItem>'' = ''p•SpearGold_FrostFire'')'
+  exec: <save_dnSpear273•<globalkey_enigma•world•id=unbound>•<owner>•session_<globalkey_enigma•world•id=unbound>> <save_dnSpear273•<globalkey_enigma•world•id=unbound>•<owner>•actor_<zdo>> <save_dnSpear273•<globalkey_enigma•world•id=unbound>•<owner>•variant_<hash_RightItem>> <save_dnSpear273•<globalkey_enigma•world•id=unbound>•<owner>•armed_<ticks>> <save_dnSpear273•<globalkey_enigma•world•id=unbound>•<owner>•until_<calclong_<ticks>+150000000>>
+- prefab: SpearGold,SpearGold_BloodLightning,SpearGold_FrostFire
+  type: create
+  condition: (<long_spawntime> > 0) AND (<long_spawntime> >= <calclong_<load_dnSpear273•<globalkey_enigma•world•id=unbound>•<left_<zdo>_<search_:_<zdo>>>•armed=0>-10000000>) AND (<ticks>
+    <= <load_dnSpear273•<globalkey_enigma•world•id=unbound>•<left_<zdo>_<search_:_<zdo>>>•until=0>) AND ('p•<prefab>' = 'p•<load_dnSpear273•<globalkey_enigma•world•id=unbound>•<left_<zdo>_<search_:_<zdo>>>•variant=absent>')
+  poke:
+  - target: <load_dnSpear273•<globalkey_enigma•world•id=unbound>•<left_<zdo>_<search_:_<zdo>>>•actor=0:0>
+    parameter: dnSpear273•arrive <left_<zdo>_<search_:_<zdo>>> <prefab> <long_spawntime> <x> <z> <y> <zdo>
+  bannedFilter: int, enigma•spear348•serviceBirth, 1
+- prefab: Player
+  type: poke, dnSpear273•arrive
+  condition: ('peer•<owner>' = 'peer•<par1>') AND ('actor•<zdo>' = 'actor•<load_dnSpear273•<globalkey_enigma•world•id=unbound>•<par1>•actor=absent>') AND ('p•<par2>' = 'p•<load_dnSpear273•<globalkey_enigma•world•id=unbound>•<par1>•variant=absent>') AND (<load_dnSpear273•<globalkey_enigma•world•id=unbound>•<par1>•until=0> > 0) AND (<ticks> <= <load_dnSpear273•<globalkey_enigma•world•id=unbound>•<par1>•until=0>) AND (<par3> >= <calclong_<load_dnSpear273•<globalkey_enigma•world•id=unbound>•<par1>•armed=0>-10000000>) AND (<par3> <= <load_dnSpear273•<globalkey_enigma•world•id=unbound>•<par1>•until=0>) AND (<int_dead> = 0) AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0)
+  exec: <save_dnSpear273•<globalkey_enigma•world•id=unbound>•<par1>•until_0>
+  clientRpc:
+  - name: RPC_TeleportPlayer
+    1: vec, <par4>, <par5>, <par6>
+    2: quat, 1
+    3: bool, false
+- prefab: Player
+  types:
+  - state, leave
+  - state, join
+  - state, respawn
+  exec: <save_dnSpear273•<globalkey_enigma•world•id=unbound>•<owner>•until_0>
+- prefab: Player
+  type: poke, enigma•navigation365•spearMissing
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''<pchar>'' = ''<cid>'')) AND <par1> = 0'
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <enigmaText.Navigation.SpearNone>
+    '3': int, 0
+- valueGroup: enigma•finder•looseSpearPrefabs
+  # Prefab groups require one exact prefab per value; rule selectors use the bare group name.
+  values:
+  - SpearWood
+  - SpearFlint
+  - SpearBronze
+  - SpearElderbark
+  - SpearChitin
+  - SpearWolfFang
+  - SpearCarapace
+  - SpearSplitner
+  - SpearSplitner_Blood
+  - SpearSplitner_Lightning
+  - SpearSplitner_Nature
+  - SpearGold
+  - SpearGold_BloodLightning
+  - SpearGold_FrostFire
+
+# A throw arms one landing; inventory drops and service replacements do not.
+- prefab: Player
+  type: state, action spear_throw
+  condition: "<owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0"
+  exec: <save_spearVI•<globalkey_enigma•world•id=unbound>•<owner>•<hash_RightItem>•armEpoch_<load_spearVI•<globalkey_enigma•world•id=unbound>•<owner>•resetEpoch=0>> <save_spearVI•<globalkey_enigma•world•id=unbound>•<owner>•<hash_RightItem>•until_<calclong_<ticks>+150000000>>
+- prefab: Player
+  types:
+  - state, join
+  - state, leave
+  - state, respawn
+  exec: <save++_spearVI•<globalkey_enigma•world•id=unbound>•<owner>•resetEpoch>

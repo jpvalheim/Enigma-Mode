@@ -1,0 +1,499 @@
+
+# Bjorn and Unbjorn spicer
+
+# Bears retain broad trampling. Jotun footsteps only damage the three Morkhalla doors.
+# Destroys a lot of trees disable it if you don't like that
+# I prefer when players have these extra ways to get basic building materials
+
+- prefab: Bjorn
+  types:
+  - create
+  - poke, e6•encounter•bound
+  minY: 4000
+  locations: MountainCave02,BearCave
+  locationDistance: 160
+  bannedFilters:
+  - int, enigma•caveBear4864•named, 1
+  - int, tamed, 1
+  - int, hasMonsterVariantName, 1
+  - int, questMonster, 1
+  - int, arena•entity, 1
+  - int, enigma•nemesis•identity, 1
+  condition: <int_dead=0> = 0 AND <float_health=1> > 0
+  data: enigma•caveBear4864•identity
+  injectData: true
+  separate: true
+  triggerRules: false
+- name: enigma•caveBear4864•identity
+  strings:
+  - Humanoid.m_name, Cave Bear
+  ints:
+  - enigma•caveBear4864•named, 1
+- prefab: Bjorn,Unbjorn
+  type: state, step
+  poke:
+  - prefab: Destructible,TreeBase
+    maxDistance: 4
+    maxHeight: 5
+    limit: 2
+    parameter: pewpewtree
+- prefab: JotunWitch,JotunWarrior,JotunWarriorDualWield
+  type: state, step
+  bannedFilter: int, enigma•morkGuards•unit, 1
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  minY: 4000
+  poke:
+  - prefab: Morkhalla_GateDoor,Morkhalla_GateDoor02,Morkhalla_GateDoor03
+    maxDistance: 8
+    maxHeight: 4
+    limit: 2
+    parameter: enigma•mork118•barrierDamage
+- prefab: Morkhalla_GateDoor,Morkhalla_GateDoor02,Morkhalla_GateDoor03
+  type: poke, enigma•mork118•barrierDamage
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  objectRpc:
+  - name: RPC_Damage
+    '1': hit, damage=500 tier=2
+- prefab: Destructible,TreeBase
+  type: poke, pewpewtree
+  objectRpc:
+  - name: RPC_Damage
+    1: hit, damage=50 tier=2
+- prefab: Bjorn
+  type: destroy
+  condition: "<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_enigma•e21•reset•condemned> != 1 AND <int_e21•reset•condemned> != 1"
+  objects:
+  - prefab: Player
+    maxDistance: 20
+  spawn:
+  - prefab: BjornPaw
+    delay: 0.4
+  - prefab: BjornMeat
+    delay: 0.4
+  - prefab: BjornHide
+    delay: 0.4
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+- prefab: Bjorn
+  type: destroy
+  condition: "<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_enigma•e21•reset•condemned> != 1 AND <int_e21•reset•condemned> != 1"
+  objects:
+  - prefab: Player
+    maxDistance: 20
+  weight: 0.1
+  spawn:
+  - prefab: TrophyBjorn
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+- prefab: Unbjorn
+  type: destroy
+  condition: "<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_enigma•e21•reset•condemned> != 1 AND <int_e21•reset•condemned> != 1"
+  objects:
+  - prefab: Player
+    maxDistance: 20
+  spawn:
+  - prefab: UndeadBjornRibcage
+    delay: 0.4
+  - prefab: BjornMeat
+    delay: 0.4
+  - prefab: BjornHide
+    delay: 0.4
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+- prefab: Unbjorn
+  type: destroy
+  condition: "<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_enigma•e21•reset•condemned> != 1 AND <int_e21•reset•condemned> != 1"
+  objects:
+  - prefab: Player
+    maxDistance: 20
+  weight: 0.1
+  spawn:
+  - prefab: TrophyBjornUndead
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+- prefab: Bjorn
+  type: create
+  biomes: Meadows
+  objects:
+  - prefab: Player
+    maxDistance: 64
+  spawn:
+  - prefab: sfx_gdking_scream
+  commands:
+  - "s            <enigmaText.SpicerBjornAndUnbjorn.SmellsABearNearby>"
+- prefab: Bjorn
+  type: create
+  chance: 0.05
+  biomes: BlackForest
+  bannedObjects:
+  - prefab: Bjorn
+    maxDistance: 100
+  spawn:
+  - prefab: Bjorn
+    pos: 2,2,0
+    rot: 180,0,0
+- prefab: Bjorn
+  type: create
+  chance: 0.025
+  biomes: BlackForest
+  data: hulkingBear
+  injectData: true
+  bannedObjects:
+  - prefab: Bjorn
+    filter: isHulkingBear
+    maxDistance: 100
+  poke:
+  - self: true
+    parameter: enigma•creatureBirth24•arm
+- prefab: Abomination
+  # Arena identity and role are retained.
+  type: create
+  bannedFilter: int, arena•entity, 1
+  remove: true
+  chance: 0.05
+  biomes: BlackForest
+  triggerRules: false
+  bannedObjectsLimit: 2
+  bannedObjects:
+  - prefab: Bjorn
+    maxDistance: 100
+  spawn:
+  - prefab: Bjorn
+- prefab: Bat
+  type: create
+  condition: <int_tamed=0> = 0
+  bannedFilter: int, enigma•mork118•bat, 1
+  minY: 4000
+  biomes: Mountain
+  chance: 0.06
+  bannedObjectsLimit: 3
+  bannedObjects:
+  - prefab: Bjorn
+    maxDistance: 100
+  poke:
+  - self: true
+    parameter: enigma•mountainBat•bearReplacementRoll
+- prefab: Bat
+  type: poke, enigma•mountainBat•bearReplacementRoll
+  bannedLocations: MountainCave02
+  bannedLocationDistance: 160
+  condition: <int_tamed=0> = 0
+  remove: true
+  weight: 5
+  triggerRules: false
+  spawn:
+  - prefab: Bjorn
+- prefab: Bat
+  type: poke, enigma•mountainBat•bearReplacementRoll
+  bannedLocations: MountainCave02
+  bannedLocationDistance: 160
+  condition: <int_tamed=0> = 0
+  remove: true
+  weight: 1
+  triggerRules: false
+  spawn:
+  - prefab: Bjorn
+    data: hulkingBear
+- prefab: Bjorn
+  type: state, freezeframe
+  chance: 0.04
+  spawn:
+  - prefab: sfx_gdking_scream
+  poke:
+  - prefab: Wolf,piece_beehive,Beehive
+    limit: 1
+    maxDistance: 100
+    maxHeight: 100
+    parameter: returnHuntedObjectPOS <zdo>
+- prefab: Wolf,piece_beehive,Beehive
+  type: poke, returnHuntedObjectPOS
+  poke:
+  - target: <par1>
+    parameter: returnHuntedObjectPOSResult <pos>
+- prefab: Bjorn
+  type: poke, returnHuntedObjectPOSResult
+  spawns:
+  - vfx_Place_charcoalkiln
+  - sfx_gdking_scream
+  data: changeBjornUnbjornSpawnData
+  injectData: true
+- prefab: Wolf
+  condition: "(<int_enigma•bosstest33•owned> != 1) AND (<int_bf132•owned> != 1)"
+  type: destroy
+  poke:
+  - prefab: Bjorn
+    maxDistance: 8
+    maxHeight: 8
+    limit: 1
+    parameter: evolveBjorn
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+- prefab: Bjorn
+  type: poke, evolveBjorn
+  bannedFilter: isHulkingBear
+  commands:
+  - "s            <enigmaText.SpicerBjornAndUnbjorn.ABearNearEvolvedIntoAHulking>"
+  objects:
+  - prefab: Player
+    maxDistance: 200
+    maxHeight: 200
+  - prefab: Bjorn
+    self: true
+    maxDistance: 20
+    maxHeight: 20
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 15
+    maxHeight: 15
+  - prefab: Bjorn
+    filter: isHulkingBear
+    maxDistance: 100
+    maxHeight: 100
+  spawns:
+  - vfx_Place_charcoalkiln
+  - sfx_gdking_scream
+  data: hulkingBear
+  injectData: false
+- prefab: Bjorn
+  type: state, step
+  objectsLimit: 1
+  objects:
+  - prefab: piece_beehive
+    maxDistance: 3
+    maxHeight: 8
+  - prefab: Beehive
+    maxDistance: 3
+    maxHeight: 20
+  spawn:
+  - prefab: sfx_gdking_scream
+  poke:
+  - self: true
+    pars: enigma•homestead•beginBearSelection
+  - prefab: piece_beehive
+    maxDistance: 3
+    maxHeight: 8
+    limit: 1
+    random: false
+    pars: enigma•homestead•bearCandidate, <zdo>, <long_ewp_enigma•bjornHive365•generation>, <x>, <z>, <y>, 8, <globalkey_enigma•world•id=unbound>
+  - prefab: Beehive
+    maxDistance: 3
+    maxHeight: 20
+    limit: 1
+    random: false
+    pars: enigma•homestead•bearCandidate, <zdo>, <long_ewp_enigma•bjornHive365•generation>, <x>, <z>, <y>, 20, <globalkey_enigma•world•id=unbound>
+  - self: true
+    pars: enigma•homestead•finishBearSelection
+- prefab: piece_beehive,Beehive
+  type: destroy
+  poke:
+  - prefab: Bjorn
+    maxDistance: 10
+    maxHeight: 10
+    limit: 1
+    parameter: evolveBjorn
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+- prefab: Abomination
+  # Arena identity and role are retained.
+  type: create
+  bannedFilter: int, arena•entity, 1
+  remove: true
+  chance: 0.05
+  biomes: Swamp
+  triggerRules: false
+  bannedObjects:
+  - prefab: Unbjorn
+    maxDistance: 100
+  spawn:
+  - prefab: Unbjorn
+- prefab: Unbjorn
+  type: create
+  chance: 0.08
+  biomes: Plains
+  bannedObjectsLimit: 4
+  bannedObjects:
+  - prefab: Unbjorn
+    maxDistance: 120
+  spawn:
+  - prefab: Unbjorn
+- prefab: Unbjorn
+  type: create
+  chance: 0.015
+  biomes: Plains
+  data: dayVileLoxHunter
+  injectData: true
+  bannedObjectsLimit: 2
+  bannedObjects:
+  - prefab: Unbjorn
+    filter: isdayVileLoxHunter
+    maxDistance: 100
+  - prefab: Unbjorn
+    maxDistance: 120
+  poke:
+  - self: true
+    parameter: enigma•creatureBirth24•arm
+- prefab: Deathsquito
+  # Arena identity and role are retained.
+  type: create
+  condition: <int_tamed=0> = 0
+  bannedFilter: int, arena•entity, 1
+  remove: true
+  weight: 0.0025
+  triggerRules: false
+  spawn:
+  - prefab: Unbjorn
+    data: dayVileLoxHunter
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Unbjorn
+    maxDistance: 120
+  - prefab: Player
+    maxDistance: 10
+- prefab: Unbjorn
+  type: state, freezeframe
+  chance: 0.04
+  poke:
+  - prefab: Hare,Deer
+    limit: 1
+    maxDistance: 120
+    parameter: returnHuntedLoxPOS <zdo>
+- prefab: Deer,Hare
+  type: poke, returnHuntedLoxPOS
+  poke:
+  - target: <par1>
+    parameter: returnHuntedObjectPOSResult <pos>
+- prefab: Unbjorn
+  type: poke, returnHuntedObjectPOSResult
+  spawns:
+  - vfx_Place_charcoalkiln
+  - sfx_bear_bite_attack
+  data: changeBjornUnbjornSpawnData
+  injectData: true
+- prefab: Hare,Deer
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: <int_enigma•nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1
+  chance: 0.3
+  poke:
+  - prefab: Unbjorn
+    maxDistance: 10
+    limit: 1
+    parameter: evolveUnbjorn
+- prefab: Unbjorn
+  type: poke, evolveUnbjorn
+  bannedObjects:
+  - prefab: Unbjorn
+    filter: isdayVileLoxHunter
+    maxDistance: 100
+  spawns:
+  - vfx_Place_charcoalkiln
+  - sfx_bear_bite_attack
+  data: dayVileLoxHunter
+  injectData: false
+  commands:
+  - "s            <enigmaText.SpicerBjornAndUnbjorn.AVileNearEvolvedIntoADayvile>"
+- prefab: Bjorn
+  type: poke, enigma•homestead•beginBearSelection
+  data: enigma•homestead•bearSelection
+  injectData: true
+  triggerRules: false
+- prefab: piece_beehive,Beehive
+  type: poke, enigma•homestead•bearCandidate
+  condition: '''<par7>'' = ''<globalkey_enigma•world•id=unbound>'' AND <distance_<x>,<z>,0_<par3>,<par4>,0> <= 3 AND <abs_<sub_<y>_<par5>>> <= <par6>'
+  poke:
+  - target: <par1>
+    pars: enigma•homestead•bearChoose, <zdo>, <par2>, <distance_<x> <z> 0_<par3> <par4> 0>, <par6>, <par7>, <x>, <z>, <y>
+- prefab: Bjorn
+  type: poke, enigma•homestead•bearChoose
+  condition: <par2> = <long_ewp_enigma•bjornHive365•generation> AND <par3> < <float_ewp_enigma•bjornHive365•distance> AND '<par5>' = '<globalkey_enigma•world•id=unbound>'
+  data: enigma•homestead•bearChosen
+  injectData: true
+  triggerRules: false
+- prefab: Bjorn
+  type: poke, enigma•homestead•finishBearSelection
+  condition: '''<string_ewp_enigma•bjornHive365•target>'' != ''none'''
+  poke:
+  - target: <string_ewp_enigma•bjornHive365•target>
+    pars: enigma•homestead•bearEat, <zdo>, <long_ewp_enigma•bjornHive365•generation>, <x>, <z>, <y>, <float_ewp_enigma•bjornHive365•reachY>, <globalkey_enigma•world•id=unbound>
+- prefab: piece_beehive,Beehive
+  type: poke, enigma•homestead•bearEat
+  condition: '''<par7>'' = ''<globalkey_enigma•world•id=unbound>'' AND <distance_<x>,<z>,0_<par3>,<par4>,0> <= 3 AND <abs_<sub_<y>_<par5>>> <= <par6>'
+  poke:
+  - target: <par1>
+    pars: enigma•homestead•bearVerify, <zdo>, <par2>, <par7>
+- prefab: Bjorn
+  type: poke, enigma•homestead•bearVerify
+  condition: '''<par1>'' = ''<string_ewp_enigma•bjornHive365•target>'' AND <par2> = <long_ewp_enigma•bjornHive365•generation> AND ''<par3>'' = ''<globalkey_enigma•world•id=unbound>'''
+  poke:
+  - target: <par1>
+    pars: enigma•homestead•bearEatAccepted
+- prefab: piece_beehive,Beehive
+  type: poke, enigma•homestead•bearEatAccepted
+  commands:
+  - s            <enigmaText.SpicerBjornAndUnbjorn.ABearNearJustAteABeehive>
+  remove: true
+  triggerRules: true
+
+- name: enigma•caveBear4864•birth
+  ints:
+  - level, 3
+  - hasName, 1
+  - enigma•caveBear4864•named, 1
+  floats:
+  - scaleScalar, 0.7
+  strings:
+  - Humanoid.m_name, Cave Bear
+- name: enigma•caveBear4864•hulkingBirth
+  ints:
+  - HasFields, 1
+  - hasName, 1
+  - level, <add_3_<mul_0_<levelRollerHard>>>
+  - isHulkingBear, 1
+  - MonsterAI.m_circulateWhileChargingFlying, 0
+  - MonsterAI.m_circulateWhileCharging, 0
+  - enigma•caveBear4864•named, 1
+  floats:
+  - scaleScalar, 0.7
+  - Humanoid.m_turnSpeed, 120
+  - Humanoid.m_runTurnSpeed, 190
+  - MonsterAI.m_circleTargetInterval, 1e30
+  - Humanoid.m_walkSpeed, <mul_<sub_1_<int_stuck>>_<add_<mul_<sub_1_<int_assassin>>_5>_<mul_<int_assassin>_<max_0.1_<min_5_<max_0.1_<mul_<float_enigma•behavior•basewalkSpeed=<float_Humanoid.m_walkSpeed>>_0.65>>>>>>>
+  - Humanoid.m_speed, <mul_<sub_1_<int_stuck>>_<add_<mul_<sub_1_<int_assassin>>_9>_<mul_<int_assassin>_<max_0.1_<min_9_<max_0.1_<mul_<float_enigma•behavior•basespeed=<float_Humanoid.m_speed>>_0.65>>>>>>>
+  - Humanoid.m_runSpeed, <mul_<sub_1_<int_stuck>>_<add_<mul_<sub_1_<int_assassin>>_11>_<mul_<int_assassin>_<max_0.1_<min_11_<max_0.1_<mul_<float_enigma•behavior•baserunSpeed=<float_Humanoid.m_runSpeed>>_0.65>>>>>>>
+  - Humanoid.m_health, 1999
+  - max_health, 2000
+  - Humanoid.m_swimDepth, 2
+  - Humanoid.m_swimSpeed, <mul_<sub_1_<int_stuck>>_<add_<mul_<sub_1_<int_assassin>>_6>_<mul_<int_assassin>_<max_0.1_<min_6_<max_0.1_<mul_<float_enigma•behavior•baseswimSpeed=<float_Humanoid.m_swimSpeed>>_0.65>>>>>>>
+  - Humanoid.m_swimAcceleration, 0.2
+  - MonsterAI.m_maxChaseDistance, 1e30
+  - MonsterAI.m_minAttackInterval, 0.000001
+  - MonsterAI.m_viewRange, 20
+  - MonsterAI.m_viewAngle, 345
+  - Humanoid.m_jumpForce, 10
+  - Humanoid.m_jumpForceForward, 1
+  - Humanoid.m_jumpForceTiredFactor, 0.7
+  - Humanoid.m_airControl, 0.7
+  strings:
+  - Humanoid.m_name, Cave Bear
+- prefab: Bat
+  type: poke, enigma•mountainBat•bearReplacementRoll
+  condition: <int_tamed=0> = 0
+  remove: true
+  weight: 5
+  chance: 0.33333334
+  triggerRules: false
+  spawn:
+  - prefab: Bjorn
+    data: enigma•caveBear4864•birth
+  locations: MountainCave02
+  locationDistance: 160
+- prefab: Bat
+  type: poke, enigma•mountainBat•bearReplacementRoll
+  condition: <int_tamed=0> = 0
+  remove: true
+  weight: 1
+  chance: 0.33333334
+  triggerRules: false
+  spawn:
+  - prefab: Bjorn
+    data: enigma•caveBear4864•hulkingBirth
+  locations: MountainCave02
+  locationDistance: 160

@@ -1,0 +1,274 @@
+# Tombstone discovery and central memorial status are separate.
+# Public repair is opt-in at Meet and limited to one verified empty owned plot.
+# Exact full-text guards reject appended arguments. Question marks are literals.
+# Bind replies to the live Player's peer/character identity, not a nearby actor.
+- prefab: Player
+  type: say, grave remove
+  condition: "'<trim_<par>>' = 'grave remove' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND '<pid>' != '' AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'))"
+  cancel: true
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.EnigmaChunk7DeathAndReturn.UseSayCleargraveWithin10mToClear>
+- prefab: Player
+  type: say, tombstone?
+  condition: '''<trim_<par>>'' = ''tombstone?'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))'
+  cancel: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: "string, <color=white>Use <color=yellow>/say mybody</color> for graves or <color=yellow>/say meet</color> for memorials.</color><enigma•commandHud•upper>"
+    3: int, 0
+    overwrite: true
+- prefab: Player
+  type: say, grave?
+  condition: '''<trim_<par>>'' = ''grave?'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))'
+  cancel: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: "string, <color=white>Use <color=yellow>/say mybody</color> for graves or <color=yellow>/say meet</color> for memorials.</color><enigma•commandHud•upper>"
+    3: int, 0
+    overwrite: true
+- prefab: Player
+  type: say, deathmarker?
+  condition: "'<trim_<par>>' = 'deathmarker?' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND '<pid>' != '' AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'))"
+  cancel: true
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.EnigmaChunk7DeathAndReturn.UseSayCleargraveWithin10mToClear>
+- prefab: Player
+  type: say, memorial?
+  condition: '''<trim_<par>>'' = ''memorial?'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))'
+  cancel: true
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.MemorialStatus.Help>
+- prefab: Player
+  types:
+  - say, mymemorial
+  - say, memorial
+  condition: ('<trim_<par>>' = 'mymemorial' OR '<trim_<par>>' = 'memorial') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND '<pid>' != ''
+    AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'))) AND (NOT ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'
+    AND <distance_<pos>_<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•x=9496>,<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•z=-3929>,100> <= 100))
+  cancel: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, <enigmaText.MemorialStatus.Travel>
+    3: int, 0
+- prefab: Player
+  types:
+  - say, mymemorial
+  - say, memorial
+  condition: ('<trim_<par>>' = 'mymemorial' OR '<trim_<par>>' = 'memorial') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND '<pid>' != ''
+    AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'))) AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'
+    AND <distance_<pos>_<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•x=9496>,<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•z=-3929>,100> <= 100 AND <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>claimedCentralGrave>>
+    != 1)
+  cancel: true
+  bannedObjects:
+  - prefab: ashwood_pole_1m
+    filters:
+    - string, longpid, <cid>
+    - int, isGraveDataHolder, 1
+    - int, isVacantGrave, 0
+    position: <load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•x=9496>,<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•z=-3929>,100
+    maxDistance: 115
+    maxHeight: 20
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, <enigmaText.MemorialStatus.NoPlot>
+    3: int, 0
+- prefab: Player
+  types:
+  - say, mymemorial
+  - say, memorial
+  condition: ('<trim_<par>>' = 'mymemorial' OR '<trim_<par>>' = 'memorial') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND '<pid>' != ''
+    AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'))) AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'
+    AND <distance_<pos>_<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•x=9496>,<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•z=-3929>,100> <= 100 AND <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>claimedCentralGrave>>
+    = 1)
+  cancel: true
+  bannedObjects:
+  - prefab: ashwood_pole_1m
+    filters:
+    - string, longpid, <cid>
+    - int, isGraveDataHolder, 1
+    - int, isVacantGrave, 0
+    position: <load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•x=9496>,<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•z=-3929>,100
+    maxDistance: 115
+    maxHeight: 20
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, <enigmaText.MemorialStatus.NoAnchor>
+    3: int, 0
+- prefab: Player
+  types:
+  - say, mymemorial
+  - say, memorial
+  condition: ('<trim_<par>>' = 'mymemorial' OR '<trim_<par>>' = 'memorial') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND '<pid>' != ''
+    AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'))) AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'
+    AND <distance_<pos>_<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•x=9496>,<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•z=-3929>,100> <= 100)
+  cancel: true
+  objectsLimit: 2
+  objects:
+  - prefab: ashwood_pole_1m
+    filters:
+    - string, longpid, <cid>
+    - int, isGraveDataHolder, 1
+    - int, isVacantGrave, 0
+    position: <load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•x=9496>,<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•z=-3929>,100
+    maxDistance: 115
+    maxHeight: 20
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, <enigmaText.MemorialStatus.Duplicate>
+    3: int, 0
+- prefab: Player
+  types:
+  - say, mymemorial
+  - say, memorial
+  condition: ('<trim_<par>>' = 'mymemorial' OR '<trim_<par>>' = 'memorial') AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND '<pid>' != '' AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'))) AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <distance_<pos>_<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•x=9496>,<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•z=-3929>,100> <= 100)
+  cancel: true
+  objectsLimit: 1;1
+  objects:
+  - prefab: ashwood_pole_1m
+    filters:
+    - string, longpid, <cid>
+    - int, isGraveDataHolder, 1
+    - int, isVacantGrave, 0
+    position: <load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•x=9496>,<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•z=-3929>,100
+    maxDistance: 115
+    maxHeight: 20
+  poke:
+  - prefab: ashwood_pole_1m
+    filters:
+    - string, longpid, <cid>
+    - int, isGraveDataHolder, 1
+    - int, isVacantGrave, 0
+    position: <load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•x=9496>,<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•z=-3929>,100
+    maxDistance: 115
+    maxHeight: 20
+    limit: 1
+    pars: enigma•memorial•ownedStatusNew, <cid>, <zdo>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•ownedStatusNew
+  filters:
+  - string, longpid, <par1>
+  - int, isGraveDataHolder, 1
+  - int, isVacantGrave, 0
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND '<par1>' != '' AND '<par1>' != '0' AND '<par2>' != '' AND '<par2>' != '0:0' AND ((<int_enigma•memorial•building> != 0 OR <int_enigma•memorial•spawnIssued> != 0))
+  poke:
+  - target: <par2>
+    pars: enigma•memorial•statusReply•Busy, <par1>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•ownedStatusNew
+  filters:
+  - string, longpid, <par1>
+  - int, isGraveDataHolder, 1
+  - int, isVacantGrave, 0
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND '<par1>' != '' AND '<par1>' != '0' AND '<par2>' != '' AND '<par2>' != '0:0' AND (NOT (<int_enigma•memorial•building> != 0 OR <int_enigma•memorial•spawnIssued> != 0))
+  objectsLimit: 1
+  objects:
+  - prefab: Piece
+    filter: gravePieceChecker
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: ArmorStand_Male,ArmorStand_Female
+    maxDistance: 8
+    maxHeight: 20
+  poke:
+  - target: <par2>
+    pars: enigma•memorial•statusReply•Occupied, <par1>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•ownedStatusNew
+  filters:
+  - string, longpid, <par1>
+  - int, isGraveDataHolder, 1
+  - int, isVacantGrave, 0
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND '<par1>' != '' AND '<par1>' != '0' AND '<par2>' != '' AND '<par2>' != '0:0' AND (NOT (<int_enigma•memorial•building> != 0 OR <int_enigma•memorial•spawnIssued> != 0) AND NOT (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<par1>enigma•memorial•claimLease423>> <= <realtime> AND <addlong_0_<load_<par1>deathcounter>> >= 1 AND <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<par1>claimedCentralGrave>> = 1))
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Piece
+    filter: gravePieceChecker
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: ArmorStand_Male,ArmorStand_Female
+    maxDistance: 8
+    maxHeight: 20
+  poke:
+  - target: <par2>
+    pars: enigma•memorial•statusReply•Held, <par1>
+- prefab: ashwood_pole_1m
+  type: poke, enigma•memorial•ownedStatusNew
+  filters:
+  - string, longpid, <par1>
+  - int, isGraveDataHolder, 1
+  - int, isVacantGrave, 0
+  condition: ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound') AND '<par1>' != '' AND '<par1>' != '0' AND '<par2>' != '' AND '<par2>' != '0:0' AND (NOT (<int_enigma•memorial•building> != 0 OR <int_enigma•memorial•spawnIssued> != 0) AND (<addlong_0_<load_<globalkey_enigma•world•id=unbound>•<par1>enigma•memorial•claimLease423>> <= <realtime> AND <addlong_0_<load_<par1>deathcounter>> >= 1 AND <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<par1>claimedCentralGrave>> = 1))
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Piece
+    filter: gravePieceChecker
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: ArmorStand_Male,ArmorStand_Female
+    maxDistance: 8
+    maxHeight: 20
+  poke:
+  - self: true
+    pars: enigma•memorial•repairEmpty, <par1>
+  - target: <par2>
+    pars: enigma•memorial•statusReply•Requested, <par1>
+- prefab: Player
+  type: poke, enigma•memorial•statusReply•Busy
+  condition: '''<par1>'' != '''' AND ''<par1>'' != ''0'' AND ''cid•<long_playerID>'' = ''cid•<par1>'' AND <owner> != 0'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, <enigmaText.MemorialStatus.Busy>
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•memorial•statusReply•Occupied
+  condition: '''<par1>'' != '''' AND ''<par1>'' != ''0'' AND ''cid•<long_playerID>'' = ''cid•<par1>'' AND <owner> != 0'
+  poke:
+  - self: true
+    pars: enigma•hud•enqueue, <color=white><enigmaText.MemorialStatus.Occupied></color>, 4, 12, 0.3
+- prefab: Player
+  type: poke, enigma•memorial•statusReply•Held
+  condition: '''<par1>'' != '''' AND ''<par1>'' != ''0'' AND ''cid•<long_playerID>'' = ''cid•<par1>'' AND <owner> != 0'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, <enigmaText.MemorialStatus.Held>
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•memorial•statusReply•Requested
+  condition: '''<par1>'' != '''' AND ''<par1>'' != ''0'' AND ''cid•<long_playerID>'' = ''cid•<par1>'' AND <owner> != 0'
+  poke:
+  - self: true
+    pars: enigma•hud•enqueue, <color=white><enigmaText.MemorialStatus.Requested></color>, 4, 12, 0.3

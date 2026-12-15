@@ -1,0 +1,272 @@
+- prefab: vfx_barnacle_hit
+  type: create
+  poke:
+  - prefab: Dverger,DvergerAshlands,DvergerMageFire,DvergerMageIce,DvergerMageSupport
+    limit: 15
+    maxDistance: 20
+    maxHeight: 20
+    bannedFilters:
+    - int, enigma•boat•master, 1;3
+    - int, tamed, 1
+    - int, enigma•summer•ally, 1
+    parameter: aggroDvergrLeviathan
+- prefab: Dverger,DvergerAshlands,DvergerMageFire,DvergerMageIce,DvergerMageSupport
+  type: poke, aggroDvergrLeviathan
+  data: angryDvergr
+  injectData: false
+  spawns:
+  - Mistile, 0,0,5, 0,0,0, angryDvergr, 0
+  bannedFilters:
+  - int, enigma•boat•master, 1;3
+  - int, tamed, 1
+  - int, enigma•summer•ally, 1
+- prefab: Leviathan
+  type: create
+  spawns:
+  - rock4_coast, -22,-22,0, 0,0,0, e21•boat•leviathanRock, 0
+  - rock4_coast, 22,22,-0.5, 0,0,0, e21•boat•leviathanRock, 0
+  - rock4_coast, 22,-22,-1, 0,0,0, e21•boat•leviathanRock, 0
+  - rock4_coast, -22,22,0, 0,0,0, e21•boat•leviathanRock, 0
+- name: e21•boat•leviathanRock
+  ints:
+  - WearNTear.m_burnable, 0
+  - e21boatLeviathanRock, 1
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  strings:
+  - e21boatLeviathanSource, <zdo>
+- prefab: Leviathan
+  type: destroy
+  poke:
+  - prefab: rock4_coast
+    maxDistance: 60
+    maxHeight: 80
+    filters:
+    - int, e21boatLeviathanRock, 1
+    - string, e21boatLeviathanSource, <zdo>
+    pars: sinkingRockRemover, <zdo>
+- prefab: rock4_coast
+  type: poke, sinkingRockRemover *
+  filters:
+  - int, e21boatLeviathanRock, 1
+  - string, e21boatLeviathanSource, <par1>
+  remove: true
+  spawns:
+  - fx_Fader_CorpseExplosion, 0,0,1.5
+  triggerRules: false
+- prefab: Leviathan
+  commands:
+  - setkey enigma•boatBeacon•bardenUsed
+  type: create
+  bannedObjects:
+  - prefab: NpcTalk
+    maxDistance: 80
+    filter: int, enigma•boat•master, 3
+  spawn:
+  - prefab: Dverger
+    owner: 0
+    data: traderDvergrDrakkarQuest
+    pos: 0,0,8
+    triggerRules: false
+- prefab: NpcTalk
+  type: destroy
+  filter: int, enigma•boat•master, 3
+  poke:
+  - prefab: sign
+    maxDistance: 30
+    filterLimit: 2
+    filters:
+    - int, e21boatChart, 3
+    - string, e21boatStation, "<string_e21boatStation>"
+    pars: e21•boat•barden•removeChart
+  condition: "'station•<string_e21boatStation>' != 'station•'"
+- prefab: sign
+  type: poke, e21•boat•barden•removeChart
+  filter: int, e21boatChart, 3
+  remove: true
+  triggerRules: false
+- prefab: NpcTalk
+  filter: int, enigma•boat•master, 3
+  condition: <realtime> >= <long_e21boatBeaconAfter>
+  data: enigma•boat•clock4705•beacon
+  injectData: true
+  poke:
+  - self: true
+    pars: e21•boat•barden•greet
+  types:
+  - poke, e21•boat•barden•beacon
+  - poke, e21•boat•beaconCandidate2618 1
+- prefab: NpcTalk
+  type: poke, e21•boat•barden•greet
+  filter: int, enigma•boat•master, 3
+  condition: <realtime> >= <long_e21boatGreetingAfter>
+  data: enigma•boat•clock4705•greeting
+  injectData: true
+  poke:
+  - prefab: Player
+    maxDistance: 16
+    maxHeight: 20
+    bannedFilter: int, dead, 1
+    pars: e21•boat•barden•welcome
+  - self: <eq_<int_ChestItem=0>_0>
+    pars: e21•boat•barden•dress
+  - prefab: sign
+    maxDistance: 30
+    maxHeight: 30
+    condition: "'station•<string_e21boatStation>' != 'station•'"
+    filterLimit: 2
+    filters:
+    - int, e21boatChart, 3
+    - string, e21boatStation, "<string_e21boatStation>"
+    pars: e21•boat•barden•removeChart
+- prefab: Player
+  type: poke, e21•boat•barden•welcome
+  condition: <owner> != 0 AND <int_dead=0> = 0
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: 'string, <color=white><size=75%>Bring me a Drakkar to begin the Barden quest.<br>I need 200 Charcoal Resin, 20 Dvergr Needles,<br>40 Wisps, 40 Flametal, and 100 Yggdrasil Wood.</size><br><br><br><br><br><br><br><br><br><br><br></color>'
+    3: int, 0
+    overwrite: true
+    repeat: 24
+    repeatInterval: 0.3
+- prefab: NpcTalk
+  type: poke, e21•boat•barden•dress
+  filter: int, enigma•boat•master, 3
+  condition: <int_ChestItem=0> = 0
+  data: e21•boat•barden•workClothes
+  injectData: true
+  triggerRules: false
+# Closing the hold cannot commission a hull until the settlement port can
+# prove native delivery and custody. Older pending records stay available for review.
+- prefab: VikingShip_Ashlands
+  type: change, InUse 0
+  bannedFilters:
+  - enigma•boat07•barden
+  - drakkarQuestRewardShipCheck
+  - int, isDvergrTradership, 1
+  condition: "<int_InUse> = 0 AND <int_e21boatPhase> != 2 AND <realtime> >= <long_ewp_enigma•boat07•holdCueAfter> AND (<int_e21boatPhase> = 1 OR (<item_CharcoalResin> >= 200 AND <item_DvergrNeedle> >= 20 AND <item_Wisp> >= 40 AND <item_FlametalNew> >= 40 AND <item_YggdrasilWood> >= 100))"
+  objects:
+  - prefab: NpcTalk
+    maxDistance: 40
+    filter: int, enigma•boat•master, 3
+    maxHeight: 20
+  poke:
+  - self: true
+    pars: enigma•boat07•commissionHeld
+
+# The shared hull cycle has already accepted current crew and committed its
+# generation. Read the same generation, reserve local volley space and preserve
+# native Stormguard AI. An actor birth alone cannot establish a damaging hit.
+- prefab: VikingShip_Ashlands
+  type: poke, enigma•boat07•volley
+  filter: enigma•boat07•barden
+  condition: >-
+    <par1> > 0 AND <long_ewp_enigma•boat07•generation> = <par1> AND <long_ewp_enigma•boat07•cycleAt> = <par2>
+    AND <realtime> <= <addlong_<par2>_1> AND <long_ewp_enigma•boat07•lastVolley> < <par1>
+    AND 'hull•<string_ewp_enigma•boat07•hull>' != 'hull•'
+  objects:
+  - prefab: enigma•boat07•threats
+    maxDistance: 45
+    maxHeight: 30
+    bannedFilters:
+    - int, dead, 1
+    - isFriendly
+    - int, enigma•summer•ally, 1
+  bannedObjectsLimit: 5
+  bannedObjects:
+  - prefab: Mistile
+    maxDistance: 60
+    filters:
+    - int, e21boatDefender, 1
+    - string, ewp_enigma•boat07•hull, <string_ewp_enigma•boat07•hull>
+  data: long, ewp_enigma•boat07•lastVolley, <par1>
+  injectData: true
+  triggerRules: false
+  spawn:
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: -2,0,3
+    data: visualfx
+    delay: 0.05
+    triggerRules: false
+  - prefab: Mistile
+    pos: -2,0,3
+    data: e21•boat•barden•defender
+    removeDelay: 12
+    delay: 0.05
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 2,0,3
+    data: visualfx
+    delay: 0.05
+    triggerRules: false
+  - prefab: Mistile
+    pos: 2,0,3
+    data: e21•boat•barden•defender
+    removeDelay: 12
+    delay: 0.05
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: -2,3,3
+    data: visualfx
+    delay: 0.05
+    triggerRules: false
+  - prefab: Mistile
+    pos: -2,3,3
+    data: e21•boat•barden•defender
+    removeDelay: 12
+    delay: 0.05
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: 2,3,3
+    data: visualfx
+    delay: 0.05
+    triggerRules: false
+  - prefab: Mistile
+    pos: 2,3,3
+    data: e21•boat•barden•defender
+    removeDelay: 12
+    delay: 0.05
+    triggerRules: false
+- name: e21•boat•barden•cost
+  items:
+  - prefab: CharcoalResin
+    stack: 200
+  - prefab: DvergrNeedle
+    stack: 20
+  - prefab: Wisp
+    stack: 40
+  - prefab: FlametalNew
+    stack: 40
+  - prefab: YggdrasilWood
+    stack: 100
+- name: e21•boat•barden•defender
+  persistent: false
+  ints:
+  - tamed, 1
+  - level, 3
+  - e21boatDefender, 1
+  - thisBlocksEmpowerSystem, 1
+  - hasName, 1
+  - HasFields, 1
+  - HasFieldsHumanoid, 1
+  - HasFieldsMonsterAI, 1
+  - HasFieldsCharacterTimedDestruction, 1
+  bools:
+  - MonsterAI.m_attackPlayerObjects, false
+  - MonsterAI.m_enableHuntPlayer, false
+  floats:
+  - CharacterTimedDestruction.m_timeoutMin, 12
+  - CharacterTimedDestruction.m_timeoutMax, 12
+  - MonsterAI.m_viewRange, 60
+  - MonsterAI.m_viewAngle, 360
+  - MonsterAI.m_maxChaseDistance, 80
+  strings:
+  - ewp_enigma•boat07•hull, <string_ewp_enigma•boat07•hull>
+  - Humanoid.m_name, <enigmaText.Display281.BardenStormguard.b76d9ada590a>
+- name: e21•boat•barden•workClothes
+  hashes:
+  - ChestItem, DvergerSuitArbalest
+

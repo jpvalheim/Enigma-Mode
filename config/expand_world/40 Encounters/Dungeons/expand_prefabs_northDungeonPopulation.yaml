@@ -1,0 +1,888 @@
+# Winding sources refill from their native points, paced by current active population.
+# Blocked attempts retry after 15s; absent/disabled work retries after 45s.
+# Unbound, suspended and depleted sites park until player-driven recovery.
+# Sequence commits coalesce duplicate callbacks. No monster quiet veto.
+# The existing tier quota is an active target, not a lifetime birth allowance.
+# Central death-driven children remain uncapped. Issued-but-unobserved source births
+# reserve capacity; never erase or replay those uncertain births to obtain a free slot.
+- prefab: Spawner_Hole
+  types:
+  - create
+  - poke, e158•north•takeover
+  condition: <int_e158•north•source> != 1
+  minY: 4000
+  locations: TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 120
+  data: e158•north•quietSource
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: Spawner_Hole
+    maxDistance: 0.25
+    maxHeight: 0.25
+    filters:
+    - int, e158•north•source, 1
+    - string, e158•north•seed, <zdo>
+    pars: e158•north•bind, 0
+- prefab: Spawner_Hole_double
+  type: create
+  condition: <int_e158•north•source> != 1
+  minY: 4000
+  locations: TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 120
+  data: e158•north•quietDoubleSource
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: Spawner_Hole_double
+    maxDistance: 0.25
+    maxHeight: 0.25
+    filters:
+    - int, e158•north•source, 1
+    - string, e158•north•seed, <zdo>
+    pars: e158•north•bind, 0
+- prefab: Spawner_Hole_double
+  type: poke, e158•north•takeover
+  condition: <int_e158•north•source> != 1
+  minY: 4000
+  locations: TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 120
+  data: e158•north•quietDoubleSource
+  injectData: false
+  triggerRules: false
+  poke:
+  - prefab: Spawner_Hole_double
+    maxDistance: 0.25
+    maxHeight: 0.25
+    filters:
+    - int, e158•north•source, 1
+    - string, e158•north•seed, <zdo>
+    pars: e158•north•bind, 0
+# Check for players and tunnel foes near the birth point before using it.
+- prefab: LocationProxy
+  type: poke, e158•north•census
+  condition: ('<globalkey_enigma•world•id=unbound>' != '') AND ('<globalkey_enigma•world•id=unbound>' != 'unbound')
+  filter: enigma•filter199•locationPair10
+  poke:
+  - prefab: Spawner_Hole,Spawner_Hole_double
+    maxDistance: 120
+    minHeight: 1000
+    maxHeight: 12000
+    bannedFilter: int, e158•north•source, 1
+    pars: e158•north•takeover
+  - prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+    maxDistance: 120
+    minHeight: 1000
+    maxHeight: 12000
+    filter: int, e158•north•source, 1
+    pars: e158•north•wake
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•bind
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 0 AND <long_e158•north•bindSeq> = <par1> AND <par1> < 12
+  data: long, e158•north•bindSeq, <addlong_<par1>_1>
+  injectData: true
+  poke:
+  - self: true
+    pars: e158•north•findSite
+  - self: true
+    pars: e158•north•begin
+    delay: 0.1
+  - self: true
+    pars: e158•north•bind, <addlong_<par1>_1>
+    delay: 5
+  triggerRules: false
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•findSite
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 0 AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound'
+  poke:
+  - prefab: LocationProxy
+    filter: enigma•filter199•locationPair10
+    maxDistance: 120
+    maxHeight: 12000
+    pars: e6•encounter•bindSource, <zdo>, <pokecount_1=0>, 0, <prefab>
+    limit: 2
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•begin
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 0 AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<string_e6•encounter•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_enigma•encounter•site>' != '' AND '<string_enigma•encounter•family>' = 'hole' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>)
+  data: e158•north•beginState
+  injectData: true
+  poke:
+  - self: true
+    pars: e158•north•poll, 1
+    delay: 20
+  - self: true
+    pars: e158•north•sound, preRolled3295
+    chance: 0.1
+    delay: 0.2
+  triggerRules: false
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•wake
+  condition: (<int_e158•north•source> = 1) AND (<int_e158•north•phase> = 0) AND (<long_e158•north•bindSeq> < 12)
+  poke:
+  - self: true
+    pars: e158•north•bind, <long_e158•north•bindSeq>
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•bind
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 0 AND <long_e158•north•bindSeq> = 12 AND <par1> = 12 AND <int_e158•north•bindingHeld> != 1
+  data: int, e158•north•bindingHeld, 1
+  injectData: true
+  triggerRules: false
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•wake
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 1 AND <ticks> >= <long_e158•north•due>
+  poke:
+  - self: true
+    pars: e158•north•poll, <long_e158•north•seq>
+    delay: 0.1
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•wake
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 2 AND <ticks> >= <long_e158•north•due>
+  poke:
+  - self: true
+    pars: e158•north•commit, <long_e158•north•seq>
+    delay: 0.1
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•poll
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 1 AND <long_e158•north•seq> = <par1> AND <ticks> < <long_e158•north•due>
+  poke:
+  - self: true
+    pars: e158•north•poll, <par1>
+    delay: <max_0.1_<div_<sublong_<long_e158•north•due>_<ticks>>_10000000>>
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•commit
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 2 AND <long_e158•north•seq> = <par1> AND <ticks> < <long_e158•north•due>
+  poke:
+  - self: true
+    pars: e158•north•commit, <par1>
+    delay: <max_0.1_<div_<sublong_<long_e158•north•due>_<ticks>>_10000000>>
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•poll
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 1 AND <long_e158•north•seq> = <par1> AND <ticks> >= <long_e158•north•due> AND ('<globalkey_enigma•world•id=unbound>'
+    = '' OR '<globalkey_enigma•world•id=unbound>' = 'unbound' OR (('world•<string_e6•encounter•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_enigma•encounter•site>'
+    != '' AND '<string_enigma•encounter•family>' = 'hole' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>)
+    AND (<addlong_0_<load_e6•encounter•suspended•<string_enigma•encounter•site>>> != 0 OR <addlong_0_<load_e6•encounter•quota•<string_enigma•encounter•site>•<int_enigma•encounter•generation>>>
+    <= 0) AND
+    '<load_e158•north•issued•<string_e158•north•slot>•<int_e158•north•episode>>' = ''))
+  data: e158•north•wait45
+  injectData: true
+  triggerRules: false
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•poll
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 1 AND <long_e158•north•seq> = <par1> AND <ticks> >= <long_e158•north•due> AND ('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<string_e6•encounter•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_enigma•encounter•site>'
+    != '' AND '<string_enigma•encounter•family>' = 'hole' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>)
+    AND '<load_e158•north•issued•<string_e158•north•slot>•<int_e158•north•episode>>' = ''
+  bannedGlobalKeys: allowspicers
+  triggerRules: false
+  data: e158•north•wait45
+  injectData: true
+  poke:
+  - self: true
+    pars: e158•north•poll, <addlong_<par1>_1>
+    delay: 45
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•poll
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 1 AND <long_e158•north•seq> = <par1> AND <ticks> >= <long_e158•north•due> AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND (('world•<string_e6•encounter•world>' != 'world•<globalkey_enigma•world•id=unbound>') OR <int_enigma•encounter•generation> != <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>)
+  data: e158•north•retired
+  injectData: true
+  poke:
+  - self: <eq_<prefab>_LocationProxy>
+    pars: e158•north•retire
+    delay: 0.1
+  triggerRules: false
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•commit
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 2 AND <long_e158•north•seq> = <par1> AND <ticks> >= <long_e158•north•due> AND ('<globalkey_enigma•world•id=unbound>'
+    = '' OR '<globalkey_enigma•world•id=unbound>' = 'unbound' OR (('world•<string_e6•encounter•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_enigma•encounter•site>'
+    != '' AND '<string_enigma•encounter•family>' = 'hole' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>)
+    AND (<addlong_0_<load_e6•encounter•suspended•<string_enigma•encounter•site>>> != 0 OR <addlong_0_<load_e6•encounter•quota•<string_enigma•encounter•site>•<int_enigma•encounter•generation>>>
+    <= 0) AND
+    '<load_e158•north•issued•<string_e158•north•slot>•<int_e158•north•episode>>' = ''))
+  data: e158•north•wait45
+  injectData: true
+  triggerRules: false
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•commit
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 2 AND <long_e158•north•seq> = <par1> AND <ticks> >= <long_e158•north•due> AND ('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<string_e6•encounter•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_enigma•encounter•site>'
+    != '' AND '<string_enigma•encounter•family>' = 'hole' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>)
+    AND '<load_e158•north•issued•<string_e158•north•slot>•<int_e158•north•episode>>' = ''
+  bannedGlobalKeys: allowspicers
+  triggerRules: false
+  data: e158•north•wait45
+  injectData: true
+  poke:
+  - self: true
+    pars: e158•north•poll, <addlong_<par1>_1>
+    delay: 45
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•commit
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 2 AND <long_e158•north•seq> = <par1> AND <ticks> >= <long_e158•north•due> AND '<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND (('world•<string_e6•encounter•world>' != 'world•<globalkey_enigma•world•id=unbound>') OR <int_enigma•encounter•generation> != <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>)
+  data: e158•north•retired
+  injectData: true
+  poke:
+  - self: <eq_<prefab>_LocationProxy>
+    pars: e158•north•retire
+    delay: 0.1
+  triggerRules: false
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•poll
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 1 AND <long_e158•north•seq> = <par1> AND <ticks> >= <long_e158•north•due> AND
+    ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<string_e6•encounter•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND '<string_enigma•encounter•site>' != '' AND '<string_enigma•encounter•family>' = 'hole' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation>
+    = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>) AND '<load_e158•north•issued•<string_e158•north•slot>•<int_e158•north•episode>>'
+    != ''
+  data: e158•north•issued
+  injectData: true
+  triggerRules: false
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•commit
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 2 AND <long_e158•north•seq> = <par1> AND <ticks> >= <long_e158•north•due> AND
+    ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<string_e6•encounter•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND '<string_enigma•encounter•site>' != '' AND '<string_enigma•encounter•family>' = 'hole' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation>
+    = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>) AND '<load_e158•north•issued•<string_e158•north•slot>•<int_e158•north•episode>>'
+    != ''
+  data: e158•north•issued
+  injectData: true
+  triggerRules: false
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•poll
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 1 AND <long_e158•north•seq> = <par1> AND <ticks> >= <long_e158•north•due> AND (('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<string_e6•encounter•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_enigma•encounter•site>'
+    != '' AND '<string_enigma•encounter•family>' = 'hole' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>)
+    AND <addlong_0_<load_e6•encounter•suspended•<string_enigma•encounter•site>>> = 0) AND <addlong_0_<load_e6•encounter•quota•<string_enigma•encounter•site>•<int_enigma•encounter•generation>>>
+    > 0 AND '<load_e158•north•issued•<string_e158•north•slot>•<int_e158•north•episode>>' = ''
+  globalKeys: allowspicers
+  objects:
+  - prefab: Player
+    position: <pos_<vec_e158•north•birthOffset>>
+    maxDistance: 12
+    maxHeight: 5
+  triggerRules: false
+  poke:
+  - self: true
+    pars: e335•north•wait15, <par1>
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•commit
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 2 AND <long_e158•north•seq> = <par1> AND <ticks> >= <long_e158•north•due> AND (('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<string_e6•encounter•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_enigma•encounter•site>'
+    != '' AND '<string_enigma•encounter•family>' = 'hole' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>)
+    AND <addlong_0_<load_e6•encounter•suspended•<string_enigma•encounter•site>>> = 0) AND <addlong_0_<load_e6•encounter•quota•<string_enigma•encounter•site>•<int_enigma•encounter•generation>>>
+    > 0 AND '<load_e158•north•issued•<string_e158•north•slot>•<int_e158•north•episode>>' = ''
+  globalKeys: allowspicers
+  objects:
+  - prefab: Player
+    position: <pos_<vec_e158•north•birthOffset>>
+    maxDistance: 12
+    maxHeight: 5
+  triggerRules: false
+  poke:
+  - self: true
+    pars: e335•north•wait15, <par1>
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•poll
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 1 AND <long_e158•north•seq> = <par1> AND <ticks> >= <long_e158•north•due> AND (('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<string_e6•encounter•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_enigma•encounter•site>'
+    != '' AND '<string_enigma•encounter•family>' = 'hole' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>)
+    AND <addlong_0_<load_e6•encounter•suspended•<string_enigma•encounter•site>>> = 0) AND <addlong_0_<load_e6•encounter•quota•<string_enigma•encounter•site>•<int_enigma•encounter•generation>>>
+    > 0 AND '<load_e158•north•issued•<string_e158•north•slot>•<int_e158•north•episode>>' = ''
+  globalKeys: allowspicers
+  bannedObjects:
+  - prefab: Player
+    position: <pos_<vec_e158•north•birthOffset>>
+    maxDistance: 30
+    maxHeight: 5
+  data: e158•north•wait45
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    pars: e158•north•poll, <addlong_<par1>_1>
+    delay: 45
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•commit
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 2 AND <long_e158•north•seq> = <par1> AND <ticks> >= <long_e158•north•due> AND (('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<string_e6•encounter•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_enigma•encounter•site>'
+    != '' AND '<string_enigma•encounter•family>' = 'hole' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>)
+    AND <addlong_0_<load_e6•encounter•suspended•<string_enigma•encounter•site>>> = 0) AND <addlong_0_<load_e6•encounter•quota•<string_enigma•encounter•site>•<int_enigma•encounter•generation>>>
+    > 0 AND '<load_e158•north•issued•<string_e158•north•slot>•<int_e158•north•episode>>' = ''
+  globalKeys: allowspicers
+  bannedObjects:
+  - prefab: Player
+    position: <pos_<vec_e158•north•birthOffset>>
+    maxDistance: 30
+    maxHeight: 5
+  data: e158•north•wait45
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    pars: e158•north•poll, <addlong_<par1>_1>
+    delay: 45
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•commit
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 2 AND <long_e158•north•seq> = <par1> AND <ticks> >= <long_e158•north•due> AND (('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<string_e6•encounter•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_enigma•encounter•site>'
+    != '' AND '<string_enigma•encounter•family>' = 'hole' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>)
+    AND <addlong_0_<load_e6•encounter•suspended•<string_enigma•encounter•site>>> = 0) AND <addlong_0_<load_e6•encounter•quota•<string_enigma•encounter•site>•<int_enigma•encounter•generation>>>
+    > 0 AND '<load_e158•north•issued•<string_e158•north•slot>•<int_e158•north•episode>>' = ''
+  globalKeys: allowspicers
+  objects:
+  - prefab: Player
+    position: <pos_<vec_e158•north•birthOffset>>
+    maxDistance: 30
+    maxHeight: 5
+  bannedObjects:
+  - prefab: Player
+    position: <pos_<vec_e158•north•birthOffset>>
+    maxDistance: 12
+    maxHeight: 5
+  poke:
+  - self: true
+    pars: e339•north•populationCheck, <par1>
+  triggerRules: false
+- prefab: Elaking,ElakingLantern,ElakingMole
+  type: create
+  condition: <int_e158•north•actor> = 1
+  separate: true
+  poke:
+  - prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+    position: <vec_e158•north•anchor>
+    maxDistance: 0.25
+    maxHeight: 0.25
+    filters:
+    - int, e158•north•source, 1
+    - string, e158•north•slot, <string_e158•north•slot>
+    pars: e158•north•observed, <string_e158•north•slot>, <int_e158•north•episode>, <zdo>
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•observed
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 3 AND '<par1>' = '<string_e158•north•slot>' AND <par2> = <int_e158•north•episode> AND ('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<string_e6•encounter•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_enigma•encounter•site>'
+    != '' AND '<string_enigma•encounter•family>' = 'hole' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>)
+    AND <int_e158•north•observed> = 0
+  triggerRules: false
+  poke:
+  - self: true
+    pars: e335•north•observedCommit, <par1>, <par2>, <par3>
+  - self: true
+    pars: e335•north•arrival, <par1>, <par2>, <par3>
+- prefab: Elaking,ElakingLantern,ElakingMole
+  type: destroy
+  condition: (<float_health=1> <= 0 OR (<int_EventCreature> = 0 AND <int_DespawnInDay> = 0)) AND <int_e158•north•actor> = 1 AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<string_e6•encounter•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_enigma•encounter•site>' != '' AND '<string_enigma•encounter•family>' = 'hole' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>)
+  separate: true
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, tamed, 1
+  - int, trinketMinion, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, nonKillDeparture, 1
+  - int, e21•reset•condemned, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, EventCreature, 1
+  poke:
+  - prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+    position: <vec_e158•north•anchor>
+    maxDistance: 0.25
+    maxHeight: 0.25
+    filters:
+    - int, e158•north•source, 1
+    - string, e158•north•slot, <string_e158•north•slot>
+    pars: e158•north•vacated, <string_e158•north•slot>, <int_e158•north•episode>
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•vacated
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 3 AND <int_e158•north•observed> = 1 AND '<par1>' = '<string_e158•north•slot>' AND <par2> = <int_e158•north•episode>
+    AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<string_e6•encounter•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND '<string_enigma•encounter•site>' != '' AND '<string_enigma•encounter•family>' = 'hole' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation>
+    = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>)
+  data: e158•north•returnState
+  injectData: true
+  poke:
+  - self: true
+    pars: e158•north•poll, <addlong_<long_e158•north•seq>_1>
+    delay: 90
+  - self: true
+    pars: e158•north•sound, preRolled3295
+    chance: 0.1
+    delay: 30
+  triggerRules: false
+- prefab: LocationProxy
+  type: poke, e158•north•retire
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 5
+  filter: int, e33•tunnel•rootVisitor, 1
+  remove: true
+  triggerRules: false
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•sound
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 1 AND (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>'
+    != 'unbound' AND 'world•<string_e6•encounter•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_enigma•encounter•site>' != '' AND '<string_enigma•encounter•family>'
+    = 'hole' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>)
+    AND <addlong_0_<load_e6•encounter•suspended•<string_enigma•encounter•site>>> = 0)
+  chance: <max_0.1_<enigmaPublic282Bool•<eq_<par1=legacy>_preRolled3295>>>
+  objects:
+  - prefab: Player
+    position: <pos_<vec_e158•north•birthOffset>>
+    maxDistance: 30
+    maxHeight: 5
+  bannedObjects:
+  - prefab: Player
+    position: <pos_<vec_e158•north•birthOffset>>
+    maxDistance: 12
+    maxHeight: 5
+  spawn:
+  - prefab: sfx_elaking_idle
+    triggerRules: false
+- name: e158•north•quietSource
+  persistent: true
+  ints:
+  - e158•north•source, 1
+  - e158•north•phase, 0
+  - e158•north•episode, 0
+  - e158•north•born, 0
+  - e158•north•observed, 0
+  - HasFields, 1
+  - HasFieldsSpawnArea, 1
+  - SpawnArea.m_maxNear, 0
+  - SpawnArea.m_maxTotal, 0
+  longs:
+  - e158•north•bindSeq, 0
+  - e158•north•seq, 0
+  strings:
+  - e158•north•bindSession, <globalkey_enigma•world•id=unbound>
+  - e158•north•seed, <zdo>
+  - e158•north•slot, <globalkey_enigma•world•id=unbound>•<zdo>
+  - e158•north•choice, <enigma•tunnel•rootVisitors>
+  vecs:
+  - e158•north•birthOffset, 0,0,0.5
+- name: e158•north•quietDoubleSource
+  persistent: true
+  ints:
+  - e158•north•source, 1
+  - e158•north•phase, 0
+  - e158•north•episode, 0
+  - e158•north•born, 0
+  - e158•north•observed, 0
+  - HasFields, 1
+  - HasFieldsSpawnArea, 1
+  - SpawnArea.m_maxNear, 0
+  - SpawnArea.m_maxTotal, 0
+  longs:
+  - e158•north•bindSeq, 0
+  - e158•north•seq, 0
+  strings:
+  - e158•north•bindSession, <globalkey_enigma•world•id=unbound>
+  - e158•north•seed, <zdo>
+  - e158•north•slot, <globalkey_enigma•world•id=unbound>•<zdo>
+  - e158•north•choice, <enigma•tunnel•rootVisitors>
+  vecs:
+  - e158•north•birthOffset, <e158•north•side>,0,0.5
+- valueGroup: e158•north•side
+  values:
+  - '-3'
+  - '3'
+- name: e158•north•carrierSource
+  persistent: true
+  ints:
+  - e158•north•source, 1
+  - e158•north•phase, 0
+  - e158•north•episode, 0
+  - e158•north•born, 0
+  - e158•north•observed, 0
+  longs:
+  - e158•north•bindSeq, 0
+  - e158•north•seq, 0
+  strings:
+  - e158•north•bindSession, <globalkey_enigma•world•id=unbound>
+  - e158•north•seed, <zdo>
+  - e158•north•slot, <globalkey_enigma•world•id=unbound>•<zdo>
+  - e158•north•choice, <string_e33•tunnel•rootVisitorPrefab>
+  vecs:
+  - e158•north•birthOffset, 0,0,0.5
+- name: e158•north•rebindState
+  ints:
+  - e158•north•bindingHeld, 0
+  longs:
+  - e158•north•bindSeq, 0
+  strings:
+  - e158•north•bindSession, <globalkey_enigma•world•id=unbound>
+- name: e158•north•beginState
+  ints:
+  - e158•north•phase, 1
+  - e158•north•episode, 1
+  longs:
+  - e158•north•seq, 1
+  - e158•north•due, <addlong_<ticks>_200000000>
+- name: e158•north•wait15
+  ints:
+  - e158•north•phase, 1
+  longs:
+  - e158•north•seq, <addlong_<par1>_1>
+  - e158•north•due, <addlong_<ticks>_150000000>
+- name: e158•north•wait45
+  ints:
+  - e158•north•phase, 1
+  longs:
+  - e158•north•seq, <addlong_<par1>_1>
+  - e158•north•due, <addlong_<ticks>_450000000>
+- name: e158•north•claim
+  ints:
+  - e158•north•phase, 2
+  longs:
+  - e158•north•seq, <addlong_<par1>_1>
+  - e158•north•due, <addlong_<ticks>_500000>
+- name: e158•north•issued
+  ints:
+  - e158•north•phase, 3
+  - e158•north•born, <add_<int_e158•north•born>_1>
+  - e158•north•observed, 0
+  longs:
+  - e158•north•seq, <addlong_<par1>_1>
+- name: e158•north•observedState
+  ints:
+  - e158•north•observed, 1
+  strings:
+  - e158•north•lastObservedZdo, <par3>
+- name: e158•north•returnState
+  ints:
+  - e158•north•phase, 1
+  - e158•north•episode, <add_<int_e158•north•episode>_1>
+  - e158•north•observed, 0
+  longs:
+  - e158•north•seq, <addlong_<long_e158•north•seq>_1>
+  - e158•north•due, <addlong_<ticks>_900000000>
+  strings:
+  - e158•north•choice, <enigma•tunnel•rootVisitors>
+- name: e158•north•retired
+  ints:
+  - e158•north•phase, 5
+- prefab: StoneGolem
+  type: create
+  condition: <int_e158•north•mountainGolem> = 1 AND <int_e158•north•actor> = 1
+  separate: true
+  poke:
+  - prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+    position: <vec_e158•north•anchor>
+    maxDistance: 0.25
+    maxHeight: 0.25
+    filters:
+    - int, e158•north•source, 1
+    - string, e158•north•slot, <string_e158•north•slot>
+    pars: e158•north•observed, <string_e158•north•slot>, <int_e158•north•episode>, <zdo>
+  locations: TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 120
+  minY: 4000
+- prefab: StoneGolem
+  type: destroy
+  condition: <int_e158•north•mountainGolem> = 1 AND (<float_health=1> <= 0 OR (<int_EventCreature> = 0 AND <int_DespawnInDay> = 0)) AND <int_e158•north•actor> = 1 AND ('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<string_e6•encounter•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_enigma•encounter•site>' != '' AND '<string_enigma•encounter•family>' = 'hole' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>)
+  separate: true
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, tamed, 1
+  - int, trinketMinion, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, nonKillDeparture, 1
+  - int, e21•reset•condemned, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, EventCreature, 1
+  poke:
+  - prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+    position: <vec_e158•north•anchor>
+    maxDistance: 0.25
+    maxHeight: 0.25
+    filters:
+    - int, e158•north•source, 1
+    - string, e158•north•slot, <string_e158•north•slot>
+    pars: e158•north•vacated, <string_e158•north•slot>, <int_e158•north•episode>
+  locations: TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 120
+  minY: 4000
+- name: e158•north•mountainClaim
+  ints:
+  - e158•north•phase, 2
+  - e158•north•mountainSource, 1
+  longs:
+  - e158•north•seq, <addlong_<par1>_1>
+  - e158•north•due, <addlong_<ticks>_500000>
+  strings:
+  - e158•north•choice, <e158•north•mountainRoster>
+- name: e158•north•mountainGolemActor
+  ints:
+  - e158•north•actor, 1
+  - e158•north•episode, <int_e158•north•episode>
+  - enigma•encounter•schema, 1
+  - enigma•encounter•generation, <int_enigma•encounter•generation>
+  - enigma•encounter•theme, <int_enigma•encounter•theme>
+  - e158•north•mountainGolem, 1
+  strings:
+  - e158•north•slot, <string_e158•north•slot>
+  - e6•encounter•actor, <string_e158•north•slot>•<int_e158•north•episode>
+  - e6•encounter•world, <string_e6•encounter•world>
+  - enigma•encounter•site, <string_enigma•encounter•site>
+  - enigma•encounter•family, hole
+  vecs:
+  - e158•north•anchor, <pos>
+- valueGroup: e158•north•mountainRoster
+  values:
+  - StoneGolem
+  - StoneGolem
+  - StoneGolem
+  - StoneGolem
+  - Elaking
+  - Elaking
+  - Elaking
+  - Elaking
+  - ElakingLantern
+  - Elaking
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•poll
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 1 AND <long_e158•north•seq> = <par1> AND <ticks> >= <long_e158•north•due> AND (('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<string_e6•encounter•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_enigma•encounter•site>'
+    != '' AND '<string_enigma•encounter•family>' = 'hole' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>)
+    AND <addlong_0_<load_e6•encounter•suspended•<string_enigma•encounter•site>>> = 0) AND <addlong_0_<load_e6•encounter•quota•<string_enigma•encounter•site>•<int_enigma•encounter•generation>>>
+    > 0 AND '<load_e158•north•issued•<string_e158•north•slot>•<int_e158•north•episode>>' = ''
+  globalKeys: allowspicers
+  objects:
+  - prefab: Player
+    position: <pos_<vec_e158•north•birthOffset>>
+    maxDistance: 30
+    maxHeight: 5
+  bannedObjects:
+  - prefab: Player
+    position: <pos_<vec_e158•north•birthOffset>>
+    maxDistance: 12
+    maxHeight: 5
+  data: e158•north•claim
+  injectData: true
+  poke:
+  - self: true
+    pars: e158•north•commit, <addlong_<par1>_1>
+    delay: 0.05
+  triggerRules: false
+  locationDistance: 120
+  bannedFilter: int, e158•north•mineSource, 1
+- prefab: LocationProxy
+  type: poke, e158•north•poll
+  condition: <int_e158•north•mineSource> = 1 AND (<int_e158•north•source> = 1 AND <int_e158•north•phase> = 1 AND <long_e158•north•seq> = <par1> AND <ticks> >= <long_e158•north•due> AND
+    (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<string_e6•encounter•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND '<string_enigma•encounter•site>' != '' AND '<string_enigma•encounter•family>' = 'hole' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>)
+    AND <addlong_0_<load_e6•encounter•suspended•<string_enigma•encounter•site>>> = 0) AND <addlong_0_<load_e6•encounter•quota•<string_enigma•encounter•site>•<int_enigma•encounter•generation>>>
+    > 0 AND '<load_e158•north•issued•<string_e158•north•slot>•<int_e158•north•episode>>' = '')
+  globalKeys: allowspicers
+  objects:
+  - prefab: Player
+    position: <pos_<vec_e158•north•birthOffset>>
+    maxDistance: 30
+    maxHeight: 5
+  bannedObjects:
+  - prefab: Player
+    position: <pos_<vec_e158•north•birthOffset>>
+    maxDistance: 12
+    maxHeight: 5
+  data: e158•north•mountainClaim
+  injectData: true
+  poke:
+  - self: true
+    pars: e158•north•commit, <addlong_<par1>_1>
+    delay: 0.05
+  triggerRules: false
+  locations: TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 120
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e335•north•emit
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 3 AND <long_e158•north•seq> = <addlong_<par1>_1> AND '<load_e158•north•issued•<string_e158•north•slot>•<int_e158•north•episode>>'
+    = 'issued'
+  spawn:
+  - prefab: <string_e158•north•choice>
+    condition: '''<string_e158•north•choice>'' = ''Elaking'' OR ''<string_e158•north•choice>'' = ''ElakingLantern'' OR ''<string_e158•north•choice>''
+      = ''ElakingMole'''
+    data: e158•north•actor
+    pos: <vec_e158•north•birthOffset>
+    triggerRules: true
+  - prefab: Elaking
+    condition: '''<string_e158•north•choice>'' = ''Spawner_ElakingMole_Wakeup'''
+    data: e158•north•actor
+    pos: <vec_e158•north•birthOffset>
+    triggerRules: true
+  - prefab: StoneGolem
+    condition: '''<string_e158•north•choice>'' = ''StoneGolem'' AND <int_e158•north•mountainSource> = 1'
+    data: e158•north•mountainGolemActor
+    pos: <vec_e158•north•birthOffset>
+    triggerRules: true
+  triggerRules: false
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e335•north•observedCommit
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 3 AND '<par1>' = '<string_e158•north•slot>' AND <par2> = <int_e158•north•episode> AND ('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<string_e6•encounter•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_enigma•encounter•site>'
+    != '' AND '<string_enigma•encounter•family>' = 'hole' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>)
+    AND <int_e158•north•observed> = 0
+  data: e158•north•observedState
+  injectData: true
+  triggerRules: false
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e335•north•wait15
+  condition: <int_e158•north•source> = 1 AND (<int_e158•north•phase> = 1 OR <int_e158•north•phase> = 2) AND <long_e158•north•seq> = <par1>
+  data: e158•north•wait15
+  injectData: true
+  poke:
+  - self: true
+    pars: e335•north•retryArm, <addlong_<par1>_1>
+    delay: 0.05
+  triggerRules: false
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e335•north•wait45
+  condition: <int_e158•north•source> = 1 AND (<int_e158•north•phase> = 1 OR <int_e158•north•phase> = 2) AND <long_e158•north•seq> = <par1>
+  data: e158•north•wait45
+  injectData: true
+  poke:
+  - self: true
+    pars: e158•north•poll, <addlong_<par1>_1>
+    delay: 45
+  triggerRules: false
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e335•north•retryArm
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 1 AND <long_e158•north•seq> = <par1>
+  poke:
+  - self: true
+    pars: e158•north•poll, <par1>
+    delay: <max_0.1_<div_<sublong_<long_e158•north•due>_<ticks>>_10000000>>
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e335•north•issueCommit
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 2 AND <long_e158•north•seq> = <par1> AND '<load_e158•north•issued•<string_e158•north•slot>•<int_e158•north•episode>>'
+    = 'issued'
+  data: e158•north•issued
+  injectData: true
+  triggerRules: false
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e335•north•arrival
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 3 AND <int_e158•north•observed> = 1 AND '<par1>' = '<string_e158•north•slot>' AND <par2> = <int_e158•north•episode>
+    AND '<par3>' = '<string_e158•north•lastObservedZdo>'
+  spawn:
+  - prefab: fx_lightningstaffprojectile_hit
+    pos: <vec_e158•north•birthOffset>
+    triggerRules: false
+
+# Population guard runs only after player attendance and source clearance pass.
+# Count current same-site threats, including central descendants, plus unresolved issues.
+# A local 160m horizontal search is deliberate: this is pacing, not a global hard cap.
+# Full capacity waits 15s rather than retiring the source; accepted vacancy waits 90s.
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e339•north•issue
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 2 AND <long_e158•north•seq> = <par1> AND <ticks> >= <long_e158•north•due> AND (('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<string_e6•encounter•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_enigma•encounter•site>'
+    != '' AND '<string_enigma•encounter•family>' = 'hole' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>)
+    AND <addlong_0_<load_e6•encounter•suspended•<string_enigma•encounter•site>>> = 0) AND <addlong_0_<load_e6•encounter•quota•<string_enigma•encounter•site>•<int_enigma•encounter•generation>>>
+    > 0 AND '<load_e158•north•issued•<string_e158•north•slot>•<int_e158•north•episode>>' = ''
+  globalKeys: allowspicers
+  objects:
+  - prefab: Player
+    position: <pos_<vec_e158•north•birthOffset>>
+    maxDistance: 30
+    maxHeight: 5
+  bannedObjects:
+  - prefab: Player
+    position: <pos_<vec_e158•north•birthOffset>>
+    maxDistance: 12
+    maxHeight: 5
+  exec: <save_e158•north•issued•<string_e158•north•slot>•<int_e158•north•episode>_issued>
+  poke:
+  - self: true
+    pars: e335•north•issueCommit, <par1>
+  - self: true
+    pars: e335•north•emit, <par1>
+  triggerRules: false
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e339•north•populationCheck
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 2 AND <long_e158•north•seq> = <par1> AND <ticks> >= <long_e158•north•due> AND (('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'world•<string_e6•encounter•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_enigma•encounter•site>'
+    != '' AND '<string_enigma•encounter•family>' = 'hole' AND <int_enigma•encounter•generation> >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>)
+    AND <addlong_0_<load_e6•encounter•suspended•<string_enigma•encounter•site>>> = 0) AND <addlong_0_<load_e6•encounter•quota•<string_enigma•encounter•site>•<int_enigma•encounter•generation>>>
+    > 0 AND '<load_e158•north•issued•<string_e158•north•slot>•<int_e158•north•episode>>' = ''
+  objectsLimit: <addlong_0_<load_e6•encounter•quota•<string_enigma•encounter•site>•<int_enigma•encounter•generation>>>;0
+  objects:
+  - prefab: MonsterAI
+    maxDistance: 160
+    maxHeight: 12000
+    filters:
+    - string, e6•encounter•world, <string_e6•encounter•world>
+    - string, enigma•encounter•site, <string_enigma•encounter•site>
+    - string, enigma•encounter•family, hole
+    - int, enigma•encounter•generation, <int_enigma•encounter•generation>
+    - float, health, 0.0001;1e30
+    bannedFilters:
+    - int, tamed, 1
+    - int, e118•tunnel•harmlessBrood, 1
+    - int, enigma•quest•protected, 1
+  - prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+    self: true
+    maxDistance: 160
+    maxHeight: 12000
+    filters:
+    - string, e6•encounter•world, <string_e6•encounter•world>
+    - string, enigma•encounter•site, <string_enigma•encounter•site>
+    - string, enigma•encounter•family, hole
+    - int, enigma•encounter•generation, <int_enigma•encounter•generation>
+    - int, e158•north•source, 1
+    - int, e158•north•phase, 3
+    - int, e158•north•observed, 0
+  poke:
+  - self: true
+    pars: e335•north•wait15, <par1>
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e339•north•populationCheck
+  condition: <int_e158•north•source> = 1 AND <int_e158•north•phase> = 2 AND <long_e158•north•seq> = <par1> AND <ticks> >= <long_e158•north•due> AND (('<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>'
+    != 'unbound' AND 'world•<string_e6•encounter•world>' = 'world•<globalkey_enigma•world•id=unbound>' AND '<string_enigma•encounter•site>' != '' AND '<string_enigma•encounter•family>' = 'hole' AND <int_enigma•encounter•generation>
+    >= 1 AND <int_enigma•encounter•generation> = <max_1_<addlong_0_<load_e6•encounter•generation•<string_enigma•encounter•site>>>>) AND <addlong_0_<load_e6•encounter•suspended•<string_enigma•encounter•site>>>
+    = 0) AND <addlong_0_<load_e6•encounter•quota•<string_enigma•encounter•site>•<int_enigma•encounter•generation>>> > 0 AND '<load_e158•north•issued•<string_e158•north•slot>•<int_e158•north•episode>>' = ''
+  poke:
+  - self: true
+    pars: e339•north•issue, <par1>
+  fallback: true
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•recoverHeld81
+  globalKeys: allowspicers
+  minY: 4000
+  condition: (<int_e158•north•source> = 1 AND <int_e158•north•phase> = 0 AND <long_e158•north•bindSeq> = 12 AND <int_e158•north•bindingHeld> = 1 AND <int_e158•north•episode>
+    = 0 AND <int_e158•north•born> = 0 AND <int_e158•north•observed> = 0) AND ('<par1>' != '' AND '<par1>' != 'unbound' AND 'world•<par1>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND '<par2>' != '' AND <par3> >= 1 AND <par3> = <max_1_<addlong_0_<load_e6•encounter•generation•<par2>>>> AND <addlong_0_<load_e6•encounter•suspended•<par2>>>
+    = 0 AND <addlong_0_<load_e6•encounter•quota•<par2>•<par3>>> > 0) AND ('<string_e158•north•seed>' != '' AND '<string_e158•north•slot>' != '' AND '<load_e158•north•issued•<string_e158•north•slot>•<int_e158•north•episode>>'
+    = '' AND ('<string_e158•north•bindSession>' = '' OR '<string_e158•north•bindSession>' = 'unbound' OR 'world•<string_e158•north•bindSession>' = 'world•<par1>'))
+    AND ((('<string_enigma•encounter•site>' = '' AND ('<string_e6•encounter•world>' = '' OR '<string_e6•encounter•world>' = 'unbound' OR 'world•<string_e6•encounter•world>'
+    = 'world•<par1>')) OR ('site•<string_enigma•encounter•site>' = 'site•<par2>' AND 'world•<string_e6•encounter•world>' = 'world•<par1>' AND <int_enigma•encounter•generation>
+    = <par3> AND '<string_enigma•encounter•family>' = 'hole'))) AND <realtime> >= <long_e158•north•recoverAfter81>
+  objectsLimit: 1;1
+  objects:
+  - prefab: LocationProxy
+    filter: enigma•filter199•locationPair10
+    maxDistance: 120
+    maxHeight: 12000
+  data: long, e158•north•recoverAfter81, <addlong_<realtime>_10>
+  injectData: true
+  triggerRules: false
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 120
+    maxHeight: 12000
+    pars: e6•encounter•bindSource, <zdo>, 1, 0, <prefab>
+    filters:
+    - enigma•filter199•locationPair10
+    - string, e6•encounter•world, <par1>
+    - string, enigma•encounter•site, <par2>
+    - int, enigma•encounter•generation, <par3>
+    - string, enigma•encounter•family, hole
+    limit: 1
+  - self: true
+    pars: e158•north•beginHeld81, <par1>, <par2>, <par3>
+    delay: 0.1
+- prefab: Spawner_Hole,Spawner_Hole_double,LocationProxy
+  type: poke, e158•north•beginHeld81
+  globalKeys: allowspicers
+  minY: 4000
+  condition: (<int_e158•north•source> = 1 AND <int_e158•north•phase> = 0 AND <long_e158•north•bindSeq> = 12 AND <int_e158•north•bindingHeld> = 1 AND <int_e158•north•episode>
+    = 0 AND <int_e158•north•born> = 0 AND <int_e158•north•observed> = 0) AND ('<par1>' != '' AND '<par1>' != 'unbound' AND 'world•<par1>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND '<par2>' != '' AND <par3> >= 1 AND <par3> = <max_1_<addlong_0_<load_e6•encounter•generation•<par2>>>> AND <addlong_0_<load_e6•encounter•suspended•<par2>>>
+    = 0 AND <addlong_0_<load_e6•encounter•quota•<par2>•<par3>>> > 0) AND ('<string_e158•north•seed>' != '' AND '<string_e158•north•slot>' != '' AND '<load_e158•north•issued•<string_e158•north•slot>•<int_e158•north•episode>>'
+    = '' AND ('<string_e158•north•bindSession>' = '' OR '<string_e158•north•bindSession>' = 'unbound' OR 'world•<string_e158•north•bindSession>' = 'world•<par1>'))
+    AND ('site•<string_enigma•encounter•site>' = 'site•<par2>' AND 'world•<string_e6•encounter•world>' = 'world•<par1>' AND <int_enigma•encounter•generation> = <par3>
+    AND '<string_enigma•encounter•family>' = 'hole')
+  poke:
+  - self: true
+    pars: e158•north•begin

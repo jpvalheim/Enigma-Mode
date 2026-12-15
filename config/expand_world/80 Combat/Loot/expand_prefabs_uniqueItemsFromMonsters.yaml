@@ -1,0 +1,4130 @@
+# 361 selected: Suppress explicitly marked cleanup before any reward draw or Slayer soul.
+# Keep all original death/late-health admission, including day/event actors.
+# Unmarked removal is not distinguishable from a late-health kill by this fence.
+#  Expand World Prefabs is developed by Jere Kuusela
+
+
+# One empowering attempt unlocks rare Uber summons.
+# Uber deaths give the nearest player within 15 meters a 10% Unique roll.
+- prefab: MonsterAI,Deer
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  filter: int, dropsUnique, 1
+  bannedFilters:
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  - int, immunePunitiveAttacker, 1
+  poke:
+  - prefab: Player
+    parameter: <string_dropsUniquePoke> <prefab>
+    limit: 1
+    maxDistance: 15
+  condition: "(<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+- prefab: Player
+  type: poke, spawnUberSkull
+  keys: <cid>hasempoweredonce 1
+  spawn:
+  - prefab: Flies
+    data: uberSkullTrigger
+    triggerRules: true
+# The summon tells its story with FX; its 16-second controller has no hitbox.
+- prefab: Flies
+  type: create
+  filter: int, isUberSkull, 1
+  remove: true
+  removeDelay: 16
+  spawn:
+  - prefab: fx_himminafl_hit
+  - prefab: fx_guardstone_permitted_removed
+    delay: 1
+    repeat: 13
+    repeatInterval: 1
+  - prefab: fx_himminafl_hit
+    delay: 14.7
+  - prefab: fx_Fader_CorpseExplosion
+    delay: 14.9
+  - prefab: <string_monsterPrefab>
+    data: <e7•uber•data•<string_monsterPrefab>>
+    owner: 0
+    condition: ('•<string_monsterPrefab>•' IN '<e7•uber•producerBoundary>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '') AND
+      ('<string_monsterPrefab>' != 'Gjall')
+    delay: 15.2
+    triggerRules: true
+  - prefab: <string_monsterPrefab>
+    data: <e7•uber•data•<string_monsterPrefab>>
+    owner: 0
+    condition: ('•<string_monsterPrefab>•' IN '<e7•uber•producerBoundary>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '') AND
+      ('<string_monsterPrefab>' = 'Gjall')
+    delay: 15.2
+    triggerRules: true
+    chance: 0.5
+- prefab: Abomination
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnSpearSplitner <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnSpearSplitner
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotShadowreachByDefeatingTheUber.829a08b0dc>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: SpearSplitner
+    data: uniqueSpearSplitner
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Ghost_old
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnKnifeVoid <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnKnifeVoid
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotVoidcallerByDefeatingTheUber.3881236e3a>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: KnifeVoid
+    data: uniqueKnifeVoid
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: JotunWarrior
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnSwordGold <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnSwordGold
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotSunwakeByDefeatingTheUber.c5db0b42d5>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: SwordGold
+    data: uniqueSwordGold
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: ElakingLantern
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnBowGold <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnBowGold
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotGleamstringByDefeatingTheUber.a3a1b11d39>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: BowGold
+    data: uniqueBowGold
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: JotunWarriorDualWield
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnBattleaxeGold <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnBattleaxeGold
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotCrowncleaverByDefeatingTheUber.80800dbc46>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: BattleaxeGold
+    data: uniqueBattleaxeGold
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: JotunWarrior
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnSpearGold <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnSpearGold
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotGungnirByDefeatingTheUber.2cad325f35>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: SpearGold
+    data: uniqueSpearGold
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Barka
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnAxeGold <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnAxeGold
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotTheKingSWoodsmanByDefeatingTheUber.4dc9e3d947>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: AxeGold
+    data: uniqueAxeGold
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: ShadowPerson
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnKnifeGold <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnKnifeGold
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotLastGleamByDefeatingTheUber.c04fac25db>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: KnifeGold
+    data: uniqueKnifeGold
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: GoblinDeepNorth
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnCrossbowGold <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnCrossbowGold
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotGildedWarningByDefeatingTheUber.4b68bffaf5>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: CrossbowGold
+    data: uniqueCrossbowGold
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Moose
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorLoxChest <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorLoxChest
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotBaccaChestByDefeatingTheUber.ec5ee88640>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorLoxChest
+    data: uniqueArmorLoxChest
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Moose
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorLoxLegs <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorLoxLegs
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotBaccaLeggingsByDefeatingTheUber.d7c312be94>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorLoxLegs
+    data: uniqueArmorLoxLegs
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Moose
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnHelmetLox <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnHelmetLox
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotBaccaMaskByDefeatingTheUber.f437d621eb>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: HelmetLox
+    data: uniqueHelmetLox
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: JotunWarrior
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorDeepNorthHeavyChest <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorDeepNorthHeavyChest
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotLastwatchChestByDefeatingTheUber.51f589dcba>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorDeepNorthHeavyChest
+    data: uniqueArmorDeepNorthHeavyChest
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: JotunWarriorDualWield
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorDeepNorthHeavylegs <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorDeepNorthHeavylegs
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotLastwatchLeggingsByDefeatingTheUber.95b3df6455>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorDeepNorthHeavylegs
+    data: uniqueArmorDeepNorthHeavylegs
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: JotunWitch
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnHelmetDNHeavy <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnHelmetDNHeavy
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotLastwatchHelmByDefeatingTheUber.02e8f21bb7>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: HelmetDNHeavy
+    data: uniqueHelmetDNHeavy
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Greydwarf_Frozen
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnShovel <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnShovel
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotWinterSAnswerByDefeatingTheUber.b99c6a0ceb>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: Shovel
+    data: uniqueShovel
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: ElakingMole
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnGrapplingHook <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnGrapplingHook
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotTheShortWayUpByDefeatingTheUber.cdea6f32ab>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: GrapplingHook
+    data: uniqueGrapplingHook
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Abomination
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorIronChest <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorIronChest
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotWorldCarverChestByDefeatingTheUber.be6f634316>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorIronChest
+    data: uniqueArmorIronChest
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Asksvin
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnCapeAsksvin <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnCapeAsksvin
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotAshrunnerCloakByDefeatingTheUber.e50b3e3707>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: CapeAsksvin
+    data: uniqueCapeAsksvin
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Asksvin
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorFlametalLegs <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorFlametalLegs
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotInfernoGuardLeggingsByDefeatingTheUber.c73184002e>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorFlametalLegs
+    data: uniqueArmorFlametalLegs
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Bjorn
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnFistBjornClaw <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnFistBjornClaw
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotRedPawsByDefeatingTheUber.8a916c61de>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: FistBjornClaw
+    data: uniqueFistBjornClaw
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Bjorn
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorBerserkerChest <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorBerserkerChest
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotBloodfuryChestByDefeatingTheUber.0f69485a8a>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorBerserkerChest
+    data: uniqueArmorBerserkerChest
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Blob
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorRootLegs <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorRootLegs
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotThornboundLeggingsByDefeatingTheUber.8765d67469>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorRootLegs
+    data: uniqueArmorRootLegs
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Blob
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnHelmetRoot <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnHelmetRoot
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotThornboundMaskByDefeatingTheUber.47291d4b21>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: HelmetRoot
+    data: uniqueHelmetRoot
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: BlobElite
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnAtgeirIron <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnAtgeirIron
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotIronVowByDefeatingTheUber.4975ad0728>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: AtgeirIron
+    data: uniqueAtgeirIron
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: BlobElite
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorRootChest <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorRootChest
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotThornboundChestByDefeatingTheUber.c95ab2ff04>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorRootChest
+    data: uniqueArmorRootChest
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: BlobTar
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnHelmetPadded <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnHelmetPadded
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotNorthguardHelmByDefeatingTheUber.a8304cad16>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: HelmetPadded
+    data: uniqueHelmetPadded
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: BlobTar
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnShieldBanded <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnShieldBanded
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotWaywardForceByDefeatingTheUber.dc696e48db>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ShieldBanded
+    data: uniqueShieldBanded
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Boar
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnFeaster <prefab>
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnFeaster
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotDecoratorSDelightByDefeatingTheUber.6d5e56f7de>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: Feaster
+    data: uniqueFeaster
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Boar
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnScythe <prefab>
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnScythe
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotTheGivingEdgeByDefeatingTheUber.1f8797f838>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: Scythe
+    data: uniqueScythe
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Charred_Archer
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnBowAshlands <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnBowAshlands
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotKonarSReachByDefeatingTheUber.8c3804b726>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: BowAshlands
+    data: uniqueBowAshlands
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Charred_Archer
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnHelmetAshlandsMediumHood <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnHelmetAshlandsMediumHood
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotEmberboundHelmByDefeatingTheUber.ed79ef2285>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: HelmetAshlandsMediumHood
+    data: uniqueHelmetAshlandsMediumHood
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Charred_Melee
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnMaceEldner <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnMaceEldner
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotBludgeonByDefeatingTheUber.c15d485abf>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: MaceEldner
+    data: uniqueMaceEldner
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Charred_Melee
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnSledgeIron <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnSledgeIron
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotGroundshakerByDefeatingTheUber.5d07864f4e>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: SledgeIron
+    data: uniqueSledgeIron
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Charred_Twitcher
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorAshlandsMediumChest <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorAshlandsMediumChest
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotEmberboundChestByDefeatingTheUber.e9beb2d591>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorAshlandsMediumChest
+    data: uniqueArmorAshlandsMediumChest
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Charred_Twitcher
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorAshlandsMediumlegs <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorAshlandsMediumlegs
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotEmberboundLeggingsByDefeatingTheUber.8bd03cebb2>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorAshlandsMediumlegs
+    data: uniqueArmorAshlandsMediumlegs
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Fenring_Cultist
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnSwordDyrnwyn <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnSwordDyrnwyn
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotBaneOfTheNorthByDefeatingTheUber.e34803936b>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: SwordDyrnwyn
+    data: uniqueSwordDyrnwyn
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Fenring_Cultist
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnStaffIceShards <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnStaffIceShards
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotSoulfrostByDefeatingTheUber.5ea5b702d3>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: StaffIceShards
+    data: uniqueStaffIceShards
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Lox
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnShieldBronzeBuckler <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnShieldBronzeBuckler
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotCloseCallByDefeatingTheUber.ad4f8e3e03>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ShieldBronzeBuckler
+    data: uniqueShieldBronzeBuckler
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Unbjorn
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.02
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnMaceNeedle <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnMaceNeedle
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotTheLastPointByDefeatingTheUber.0c17d7596b>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: MaceNeedle
+    data: uniqueMaceNeedle
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Deer
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnBowFineWood <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnBowFineWood
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotFaithByDefeatingTheUber.e03760f3fe>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: BowFineWood
+    data: uniqueBowFineWood
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Deer
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnBowHuntsman <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnBowHuntsman
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotTrueshotByDefeatingTheUber.be0fc25bc2>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: BowHuntsman
+    data: uniqueBowHuntsman
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Draugr
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnStaffSkeleton <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnStaffSkeleton
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotBonecallerByDefeatingTheUber.7cc00e6830>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: StaffSkeleton
+    data: uniqueStaffSkeleton
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Draugr
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnSwordNiedhogg <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnSwordNiedhogg
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotHearthpiercerByDefeatingTheUber.93ec6bcd5a>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: SwordNiedhogg
+    data: uniqueSwordNiedhogg
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Draugr_Elite
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnFistBjornUndeadClaw <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnFistBjornUndeadClaw
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotGorefathersByDefeatingTheUber.7a872f1357>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: FistBjornUndeadClaw
+    data: uniqueFistBjornUndeadClaw
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Draugr_Ranged
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnShieldIronBuckler <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnShieldIronBuckler
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotPanandSWayByDefeatingTheUber.dc5100a9ea>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ShieldIronBuckler
+    data: uniqueShieldIronBuckler
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Draugr_Ranged
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnCrossbowArbalest <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnCrossbowArbalest
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotDeadeyeByDefeatingTheUber.0980353662>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: CrossbowArbalest
+    data: uniqueCrossbowArbalest
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: DvergerMageFire
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorLeatherChest <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorLeatherChest
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotThiefSChestByDefeatingTheUber.5ea33c2136>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorLeatherChest
+    data: uniqueArmorLeatherChest
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: DvergerMageFire
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorLeatherLegs <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorLeatherLegs
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotThiefSLeggingsByDefeatingTheUber.14d7dc34eb>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorLeatherLegs
+    data: uniqueArmorLeatherLegs
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: DvergerMageIce
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnHelmetPointyHat <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnHelmetPointyHat
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotWizardSCapByDefeatingTheUber.1cf91d9a72>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: HelmetPointyHat
+    data: uniqueHelmetPointyHat
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Dverger
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnHelmetLeather <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnHelmetLeather
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotThiefSHoodByDefeatingTheUber.9400dcd5bd>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: HelmetLeather
+    data: uniqueHelmetLeather
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: FallenValkyrie
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorFlametalChest <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorFlametalChest
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotInfernoGuardChestByDefeatingTheUber.59632fde2a>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorFlametalChest
+    data: uniqueArmorFlametalChest
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: FallenValkyrie
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnHelmetFlametal <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnHelmetFlametal
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotInfernoGuardHelmByDefeatingTheUber.900b7f738e>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: HelmetFlametal
+    data: uniqueHelmetFlametal
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Fenring
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnCapeWolf <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnCapeWolf
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotFenrirSCloakByDefeatingTheUber.aa21ca5d9a>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: CapeWolf
+    data: uniqueCapeWolf
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Fenring
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorFenringChest <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorFenringChest
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotNightwolfChestByDefeatingTheUber.7b9cfcbc02>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorFenringChest
+    data: uniqueArmorFenringChest
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Ghost
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnHelmetFenring <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnHelmetFenring
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotNightwolfHoodByDefeatingTheUber.414a8d1ba3>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: HelmetFenring
+    data: uniqueHelmetFenring
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Ghost
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnHelmetMage <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnHelmetMage
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotSoulfireHoodByDefeatingTheUber.105c30ee87>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: HelmetMage
+    data: uniqueHelmetMage
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Gjall
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorIronLegs <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorIronLegs
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotWorldCarverLeggingsByDefeatingTheUber.e904747e52>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorIronLegs
+    data: uniqueArmorIronLegs
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Gjall
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnHelmetIron <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnHelmetIron
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotWorldCarverHelmByDefeatingTheUber.a3b4a61eb9>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: HelmetIron
+    data: uniqueHelmetIron
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Gjall
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorMageChest <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorMageChest
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotSoulfireChestByDefeatingTheUber.058ef64608>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorMageChest
+    data: uniqueArmorMageChest
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Gjall
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorMageLegs <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorMageLegs
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotSoulfireLeggingsByDefeatingTheUber.cf52968f31>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorMageLegs
+    data: uniqueArmorMageLegs
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Goblin
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnKnifeBlackMetal <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnKnifeBlackMetal
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotGoblinGutterByDefeatingTheUber.56fb31dbcf>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: KnifeBlackMetal
+    data: uniqueKnifeBlackMetal
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Goblin
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnCapeLinen <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnCapeLinen
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotBloodstainedCloakByDefeatingTheUber.dc5831a31c>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: CapeLinen
+    data: uniqueCapeLinen
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Goblin
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnBow <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnBow
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotKonarSMortarByDefeatingTheUber.8fee8b2025>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: Bow
+    data: uniqueBow
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: GoblinArcher
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnAtgeirHimminAfl <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnAtgeirHimminAfl
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotThunderWraithByDefeatingTheUber.5eb07b901c>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: AtgeirHimminAfl
+    data: uniqueAtgeirHimminAfl
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: GoblinArcher
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnAtgeirBlackmetal <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnAtgeirBlackmetal
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotRavenPikeByDefeatingTheUber.f1d5144c33>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: AtgeirBlackmetal
+    data: uniqueAtgeirBlackmetal
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: GoblinBrute
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnSwordBlackmetal <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnSwordBlackmetal
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotWorldshaperByDefeatingTheUber.ceef52146f>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: SwordBlackmetal
+    data: uniqueSwordBlackmetal
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: GoblinBrute
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnBattleaxeBlackmetal <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnBattleaxeBlackmetal
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotGrimHarvestByDefeatingTheUber.758adbe1aa>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: BattleaxeBlackmetal
+    data: uniqueBattleaxeBlackmetal
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: GoblinBrute
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnShieldSerpentscale <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnShieldSerpentscale
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotMawscaleGuardByDefeatingTheUber.931ac49dd6>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ShieldSerpentscale
+    data: uniqueShieldSerpentscale
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: GoblinShaman
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorBerserkerLegs <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorBerserkerLegs
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotBloodfuryLeggingsByDefeatingTheUber.9ec101c058>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorBerserkerLegs
+    data: uniqueArmorBerserkerLegs
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: GoblinShaman
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnHelmetBerserkerHood <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnHelmetBerserkerHood
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotBloodfuryHelmByDefeatingTheUber.2bb19e36af>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: HelmetBerserkerHood
+    data: uniqueHelmetBerserkerHood
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Greydwarf_Shaman
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnFishingRod <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnFishingRod
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotLeviathanLineByDefeatingTheUber.f1b08b03bc>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: FishingRod
+    data: uniqueFishingRod
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Greydwarf
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnCultivator <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnCultivator
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotGardenSGloryByDefeatingTheUber.9813535c36>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: Cultivator
+    data: uniqueCultivator
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Greydwarf_Elite
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnHammer <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnHammer
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotCarpenterSHammerByDefeatingTheUber.3797dccab9>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: Hammer
+    data: uniqueHammer
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Greydwarf_Elite
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnAxeJotunBane <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnAxeJotunBane
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotElderhewByDefeatingTheUber.e0465cc85b>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: AxeJotunBane
+    data: uniqueAxeJotunBane
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Charred_Mage
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnStaffGreenRoots <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnStaffGreenRoots
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotStaffOfTheWorldTreeByDefeatingTheUber.a7791bcba5>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: StaffGreenRoots
+    data: uniqueStaffGreenRoots
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Troll
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnAxeEarly <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnAxeEarly
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotTreefellersByDefeatingTheUber.9497bfca5e>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: AxeEarly
+    data: uniqueAxeEarly
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Greyling
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnSledgeWood <prefab>
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnSledgeWood
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotLargeMalletByDefeatingTheUber.daf7fd47fb>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: SledgeWood
+    data: uniqueSledgeWood
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Hatchling
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnHelmetDrake <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnHelmetDrake
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotFrostfangHelmByDefeatingTheUber.3b6cfaf853>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: HelmetDrake
+    data: uniqueHelmetDrake
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Leech
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnAtgeirBronze <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnAtgeirBronze
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotBronzeOathByDefeatingTheUber.8db7e62d2c>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: AtgeirBronze
+    data: uniqueAtgeirBronze
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Lox
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorPaddedCuirass <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorPaddedCuirass
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotNorthguardChestByDefeatingTheUber.bbd07cc80a>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorPaddedCuirass
+    data: uniqueArmorPaddedCuirass
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Lox
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorPaddedGreaves <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorPaddedGreaves
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotNorthguardLeggingsByDefeatingTheUber.999c3be88f>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorPaddedGreaves
+    data: uniqueArmorPaddedGreaves
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Morgen
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnShieldFlametalTower <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnShieldFlametalTower
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotInfernoBastionByDefeatingTheUber.9383ce5f0d>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ShieldFlametalTower
+    data: uniqueShieldFlametalTower
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Morgen
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnMaceIron <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnMaceIron
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotIronMercyByDefeatingTheUber.a54f1ee1e8>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: MaceIron
+    data: uniqueMaceIron
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Morgen
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnBattleaxeSkullSplittur <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnBattleaxeSkullSplittur
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotGravecleaverByDefeatingTheUber.4a8aeb1a08>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: BattleaxeSkullSplittur
+    data: uniqueBattleaxeSkullSplittur
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Neck
+  condition: "(((<int_enigma•bosstest33•owned> != 1)) AND (<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnKnifeFlint <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnKnifeFlint
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotNeckToothByDefeatingTheUber.9f2f23bd21>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: KnifeFlint
+    data: uniqueKnifeFlint
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Neck
+  condition: "(((<int_enigma•bosstest33•owned> != 1)) AND (<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnHoe <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnHoe
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotAHeftyHoeByDefeatingTheUber.9355cf96ec>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: Hoe
+    data: uniqueHoe
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Seeker
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnSpearCarapace <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnSpearCarapace
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotJaggedGraceByDefeatingTheUber.80a6117a6b>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: SpearCarapace
+    data: uniqueSpearCarapace
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Seeker
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnShieldCarapaceBuckler <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnShieldCarapaceBuckler
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotHardAnswerByDefeatingTheUber.4983595120>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ShieldCarapaceBuckler
+    data: uniqueShieldCarapaceBuckler
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: SeekerBrute
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnTHSwordKrom <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnTHSwordKrom
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotKonarSGreatswordByDefeatingTheUber.5534b1be4b>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: THSwordKrom
+    data: uniqueTHSwordKrom
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: SeekerBrute
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnSwordMistwalker <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnSwordMistwalker
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotFogrenderByDefeatingTheUber.473fe87ea1>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: SwordMistwalker
+    data: uniqueSwordMistwalker
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Skeleton_Poison
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.006
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnKnifeChitin <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnKnifeChitin
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotGlintByDefeatingTheUber.8c9ce340c2>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: KnifeChitin
+    data: uniqueKnifeChitin
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Wraith
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnSpearBronze <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnSpearBronze
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotOldCenturionByDefeatingTheUber.17588e62d5>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: SpearBronze
+    data: uniqueSpearBronze
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: StoneGolem
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnPickaxeIron <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnPickaxeIron
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotMetalMasherByDefeatingTheUber.e7722c62ab>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: PickaxeIron
+    data: uniquePickaxeIron
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: StoneGolem
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnShieldSilver <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnShieldSilver
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotPaleCatapultByDefeatingTheUber.5561fe75a4>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ShieldSilver
+    data: uniqueShieldSilver
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: StoneGolem
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnHelmetTrollLeather <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnHelmetTrollLeather
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotFrostThiefHoodByDefeatingTheUber.9b3afd2816>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: HelmetTrollLeather
+    data: uniqueHelmetTrollLeather
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: StoneGolem
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnBattleaxeCrystal <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnBattleaxeCrystal
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotGlacierSEdgeByDefeatingTheUber.3e84a0b340>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: BattleaxeCrystal
+    data: uniqueBattleaxeCrystal
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Surtling
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnTorch <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnTorch
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotLastEmberByDefeatingTheUber.7d10c26297>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: Torch
+    data: uniqueTorch
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Surtling
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnCapeAsh <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnCapeAsh
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotCinderveilByDefeatingTheUber.c5c168efea>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: CapeAsh
+    data: uniqueCapeAsh
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Tick
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorTrollLeatherChest <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorTrollLeatherChest
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotFrostThiefChestByDefeatingTheUber.b571f7f013>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorTrollLeatherChest
+    data: uniqueArmorTrollLeatherChest
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Tick
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorTrollLeatherLegs <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorTrollLeatherLegs
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotFrostThiefLeggingsByDefeatingTheUber.b7b507e6e8>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorTrollLeatherLegs
+    data: uniqueArmorTrollLeatherLegs
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Troll
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnClub <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnClub
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotSkullCrusherByDefeatingTheUber.7818e0879e>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: Club
+    data: uniqueClub
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Troll
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnBattleaxe <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnBattleaxe
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotWarhewByDefeatingTheUber.3877f4e1d7>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: Battleaxe
+    data: uniqueBattleaxe
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Troll
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnCapeTrollHide <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnCapeTrollHide
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotFrostThiefCloakByDefeatingTheUber.0bd789291c>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: CapeTrollHide
+    data: uniqueCapeTrollHide
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Ulv
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorWolfLegs <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorWolfLegs
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotFrostfangLeggingsByDefeatingTheUber.0c69f670fe>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorWolfLegs
+    data: uniqueArmorWolfLegs
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Ulv
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorFenringLegs <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorFenringLegs
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotNightwolfLeggingsByDefeatingTheUber.3a453136c4>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorFenringLegs
+    data: uniqueArmorFenringLegs
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Fenring
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnSpearWolfFang <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnSpearWolfFang
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotFenrirSFangByDefeatingTheUber.ae470e3e3c>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: SpearWolfFang
+    data: uniqueSpearWolfFang
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Fenring
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnArmorWolfChest <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnArmorWolfChest
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotFrostfangChestByDefeatingTheUber.2f4c30516b>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: ArmorWolfChest
+    data: uniqueArmorWolfChest
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Wraith
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnMaceSilver <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnMaceSilver
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotRimefallByDefeatingTheUber.39fde2b68a>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: MaceSilver
+    data: uniqueMaceSilver
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6
+- prefab: Wraith
+  type: destroy
+  condition: "((<int_bf132•owned> != 1)) AND (<int_enigma•nonKillDeparture> != 1 AND <int_nonKillDeparture> != 1 AND <int_enigma•creatureBirth24•retiring> != 1 AND <int_e21•reset•condemned> != 1)"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, isUberMonster, 1
+  - int, immunePunitiveAttacker, 1
+  - int, bossRaidEntity, 1
+  - int, bossRaidAdd, 1
+  chance: 0.002
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 6
+    maxHeight: 15
+    parameter: spawnUberSkull uniqueSpawnSwordSilver <prefab>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, uniqueSpawnSwordSilver
+  exec: <save++_<cid>uniquesfound>
+  commands:
+  - wait 8000; s            <enigmaText.Delayed285.UniqueItemsFromMonsters.GotDawnrenderByDefeatingTheUber.91428e1f86>
+  chance: 0.1
+  spawn:
+  - prefab: fx_BonusYield
+    delay: 0.7
+  - prefab: vfx_arbalest_fire
+    rot: 0,-90,0
+    delay: 0.6
+    repeat: 8
+    repeatInterval: 0.5
+  - prefab: SwordSilver
+    data: uniqueSwordSilver
+    triggerRules: true
+    delay: 5.9
+  - prefab: fx_himminafl_hit
+    delay: 5.6

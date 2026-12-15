@@ -1,0 +1,1483 @@
+# Eligibility: at least 10 lifetime deaths. Display up to 20 eligible recent players.
+# Hide sub-ten rows and reject new ones. Preserve lifetime counts.
+
+# Recently active players ranked by lifetime deaths.
+# The native EWP scheduler removes this key to clear only the twenty leaderboard slots.
+# Lifetime player death counters are intentionally preserved.
+# The blackmarble piece is intentional infrastructure. It gives the key-triggered
+# route a normal GameObject context and must exist somewhere in the world.
+- type: globalkey, resetdeathleaderboards
+  remove: true
+  # Monday slot (UTC epoch day mod 7 == 4); replay must not clear rebuilt rows.
+  condition: <divlong_<sublong_<divlong_<realtime>_86400>_4>_7> > <load_enigma•deathBoard•resetDueSlot=-1> AND <divlong_<sublong_<divlong_<realtime>_86400>_4>_7> > <load_enigma•deathBoard•resetAppliedSlot=-1>
+  exec: <save_enigma•deathBoard•resetDueSlot_<divlong_<sublong_<divlong_<realtime>_86400>_4>_7>>
+  poke:
+  - prefab: blackmarble_1x1
+    limit: 1
+    maxDistance: 20000
+    parameter: enigma•deathBoard•applyReset
+- prefab: blackmarble_1x1,Player
+  type: poke, enigma•deathBoard•applyReset
+  condition: <sublong_<ticks>_<load_dlbprocessinguntil=0>> >= 0 AND <load_enigma•deathBoard•resetDueSlot=-1> > <load_enigma•deathBoard•resetAppliedSlot=-1>
+  # Same host dispatch/save ledger: do not wipe lifetime totals or player names.
+  exec: <clear_deathleaderboard*> <save_enigma•deathBoard•resetAppliedSlot_<load_enigma•deathBoard•resetDueSlot=-1>> <save++_enigma•deathBoard•displayGeneration>
+- prefab: Player
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'"
+  types:
+  - state, join
+  - state, respawn
+  bannedKeys: <cid>name <pname>
+  exec: <save_<cid>name_<pname>>
+- prefab: Player
+  types:
+  - poke, startDeathLeaderboardCalc
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardLock <ge_<sublong_<ticks>_<load_dlbprocessinguntil>>_0> <addlong_<ticks>_50000000> <par_1> <par_2>
+    delay: 0.01
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND <par_1> >= 10
+- prefab: Player
+  type: poke, checkDeathLeaderboardLock true
+  condition: <sublong_<ticks>_<load_dlbprocessinguntil=0>> >= 0
+  poke:
+  - self: true
+    parameter: enigma•deathBoard•applyReset
+  - self: true
+    parameter: enigma•deathBoard•claimWriter <par_3> <par_4>
+- prefab: Player
+  type: poke, enigma•deathBoard•claimWriter
+  condition: <sublong_<ticks>_<load_dlbprocessinguntil=0>> >= 0 AND <load_enigma•deathBoard•resetDueSlot=-1> <= <load_enigma•deathBoard•resetAppliedSlot=-1>
+  exec: "<save_dlbprocessinguntil_<addlong_<ticks>_50000000>>"
+  poke:
+  - self: true
+    parameter: enigma•deathBoard•initializeRows
+  - self: true
+    parameter: runDeathLeaderboardCalc <par_1> <par_2> <load_deathleaderboard1> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.05
+  - self: true
+    parameter: releaseDeathLeaderboardLock <load_dlbprocessinguntil> <load_enigma•deathBoard•resetAppliedSlot=0>
+    delay: 2.5
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardLock false
+  poke:
+  - self: true
+    parameter: startDeathLeaderboardCalc <par_3> <par_4>
+    delay: 0.25
+- prefab: Player
+  types:
+  - poke, releaseDeathLeaderboardLock
+  keys: dlbprocessinguntil <par_1>
+  condition: <par2=-1> = <load_enigma•deathBoard•resetAppliedSlot=0>
+  exec: <clear_dlbprocessinguntil>
+  poke:
+  - self: true
+    parameter: enigma•deathBoard•applyReset
+- prefab: Player
+  types:
+  - poke, runDeathLeaderboardCalc
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboard1 <min_1_<max_0_<sub_<par_1>_<par_3>>>> <par_1> <par_2> <par_3> <par_4> <load_deathleaderboard2>
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND <par_1> >= 10 AND <par5=-1> = <load_enigma•deathBoard•resetAppliedSlot=0> AND 'lock•<par6=-1>' = 'lock•<load_dlbprocessinguntil=0>'
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard1 0
+  bannedKeys: deathleaderboard1 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboard2 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard1 0
+  keys: deathleaderboard1 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard1 1
+  bannedKeys: deathleaderboard1 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite2 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard3>
+  - self: true
+    parameter: newDeathLeaderboard1 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard1 1
+  keys: deathleaderboard1 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard1 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  type: poke, newDeathLeaderboard*
+  condition: <len_<par0>> <= 21 AND "‖<par0>‖" IN "‖newDeathLeaderboard1‖newDeathLeaderboard2‖newDeathLeaderboard3‖newDeathLeaderboard4‖newDeathLeaderboard5‖newDeathLeaderboard6‖newDeathLeaderboard7‖newDeathLeaderboard8‖newDeathLeaderboard9‖newDeathLeaderboard10‖newDeathLeaderboard11‖newDeathLeaderboard12‖newDeathLeaderboard13‖newDeathLeaderboard14‖newDeathLeaderboard15‖newDeathLeaderboard16‖newDeathLeaderboard17‖newDeathLeaderboard18‖newDeathLeaderboard19‖" AND (<par3=-1> = <load_enigma•deathBoard•resetAppliedSlot=0> AND 'lock•<par4=-1>' = 'lock•<load_dlbprocessinguntil=0>')
+  exec: <save_deathleaderboard<mid_<par0>_19_2>_<par_1> <par_2>>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard2 0
+  bannedKeys: deathleaderboard2 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboard3 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard4>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard2 0
+  keys: deathleaderboard2 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard2 1
+  bannedKeys: deathleaderboard2 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite3 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard4>
+  - self: true
+    parameter: newDeathLeaderboard2 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard2 1
+  keys: deathleaderboard2 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard2 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard3 0
+  bannedKeys: deathleaderboard3 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboard4 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard5>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard3 0
+  keys: deathleaderboard3 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard3 1
+  bannedKeys: deathleaderboard3 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite4 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard5>
+  - self: true
+    parameter: newDeathLeaderboard3 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard3 1
+  keys: deathleaderboard3 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard3 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard4 0
+  bannedKeys: deathleaderboard4 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboard5 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard6>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard4 0
+  keys: deathleaderboard4 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard4 1
+  bannedKeys: deathleaderboard4 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite5 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard6>
+  - self: true
+    parameter: newDeathLeaderboard4 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard4 1
+  keys: deathleaderboard4 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard4 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard5 0
+  bannedKeys: deathleaderboard5 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboard6 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard7>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard5 0
+  keys: deathleaderboard5 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard5 1
+  bannedKeys: deathleaderboard5 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite6 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard7>
+  - self: true
+    parameter: newDeathLeaderboard5 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard5 1
+  keys: deathleaderboard5 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard5 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard6 0
+  bannedKeys: deathleaderboard6 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboard7 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard8>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard6 0
+  keys: deathleaderboard6 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard6 1
+  bannedKeys: deathleaderboard6 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite7 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard8>
+  - self: true
+    parameter: newDeathLeaderboard6 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard6 1
+  keys: deathleaderboard6 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard6 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard7 0
+  bannedKeys: deathleaderboard7 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboard8 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard9>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard7 0
+  keys: deathleaderboard7 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard7 1
+  bannedKeys: deathleaderboard7 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite8 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard9>
+  - self: true
+    parameter: newDeathLeaderboard7 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard7 1
+  keys: deathleaderboard7 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard7 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard8 0
+  bannedKeys: deathleaderboard8 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboard9 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard10>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard8 0
+  keys: deathleaderboard8 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard8 1
+  bannedKeys: deathleaderboard8 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite9 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard10>
+  - self: true
+    parameter: newDeathLeaderboard8 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard8 1
+  keys: deathleaderboard8 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard8 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard9 0
+  bannedKeys: deathleaderboard9 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboard10 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard11>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard10 0
+  bannedKeys: deathleaderboard10 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboard11 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard12>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard11 0
+  bannedKeys: deathleaderboard11 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboard12 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard13>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard12 0
+  bannedKeys: deathleaderboard12 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboard13 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard14>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard13 0
+  bannedKeys: deathleaderboard13 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboard14 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard15>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard14 0
+  bannedKeys: deathleaderboard14 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboard15 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard16>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard15 0
+  bannedKeys: deathleaderboard15 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboard16 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard17>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard16 0
+  bannedKeys: deathleaderboard16 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboard17 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard18>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard17 0
+  bannedKeys: deathleaderboard17 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboard18 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard19>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard18 0
+  bannedKeys: deathleaderboard18 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboard19 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard20>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard19 0
+  bannedKeys: deathleaderboard19 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboard20 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard9 0
+  keys: deathleaderboard9 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard10 0
+  keys: deathleaderboard10 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard11 0
+  keys: deathleaderboard11 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard12 0
+  keys: deathleaderboard12 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard13 0
+  keys: deathleaderboard13 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard14 0
+  keys: deathleaderboard14 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard15 0
+  keys: deathleaderboard15 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard16 0
+  keys: deathleaderboard16 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard17 0
+  keys: deathleaderboard17 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard18 0
+  keys: deathleaderboard18 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard19 0
+  keys: deathleaderboard19 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard9 1
+  bannedKeys: deathleaderboard9 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite10 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard11>
+  - self: true
+    parameter: newDeathLeaderboard9 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard10 1
+  bannedKeys: deathleaderboard10 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite11 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard12>
+  - self: true
+    parameter: newDeathLeaderboard10 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard11 1
+  bannedKeys: deathleaderboard11 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite12 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard13>
+  - self: true
+    parameter: newDeathLeaderboard11 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard12 1
+  bannedKeys: deathleaderboard12 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite13 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard14>
+  - self: true
+    parameter: newDeathLeaderboard12 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard13 1
+  bannedKeys: deathleaderboard13 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite14 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard15>
+  - self: true
+    parameter: newDeathLeaderboard13 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard14 1
+  bannedKeys: deathleaderboard14 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite15 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard16>
+  - self: true
+    parameter: newDeathLeaderboard14 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard15 1
+  bannedKeys: deathleaderboard15 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite16 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard17>
+  - self: true
+    parameter: newDeathLeaderboard15 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard16 1
+  bannedKeys: deathleaderboard16 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite17 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard18>
+  - self: true
+    parameter: newDeathLeaderboard16 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard17 1
+  bannedKeys: deathleaderboard17 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite18 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard19>
+  - self: true
+    parameter: newDeathLeaderboard17 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard18 1
+  bannedKeys: deathleaderboard18 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite19 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard20>
+  - self: true
+    parameter: newDeathLeaderboard18 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard19 1
+  bannedKeys: deathleaderboard19 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite20 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7>
+  - self: true
+    parameter: newDeathLeaderboard19 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard9 1
+  keys: deathleaderboard9 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard9 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard10 1
+  keys: deathleaderboard10 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard10 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard11 1
+  keys: deathleaderboard11 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard11 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard12 1
+  keys: deathleaderboard12 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard12 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard13 1
+  keys: deathleaderboard13 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard13 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard14 1
+  keys: deathleaderboard14 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard14 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard15 1
+  keys: deathleaderboard15 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard15 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard16 1
+  keys: deathleaderboard16 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard16 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard17 1
+  keys: deathleaderboard17 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard17 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard18 1
+  keys: deathleaderboard18 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard18 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard19 1
+  keys: deathleaderboard19 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard19 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard20 0
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboard20 1
+  exec: <save_deathleaderboard20_<par_2> <par_3>>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite2 0
+  bannedKeys: deathleaderboard2 <par_4> <par_3>, deathleaderboard2 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite3 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard4>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite2 0
+  keys: deathleaderboard2 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite2 1
+  bannedKeys: deathleaderboard2 <par_4> <par_3>, deathleaderboard2 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite3 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard4>
+  - self: true
+    parameter: newDeathLeaderboard2 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite2 1
+  keys: deathleaderboard2 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard2 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite2
+  keys: deathleaderboard2 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard2 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite3 0
+  bannedKeys: deathleaderboard3 <par_4> <par_3>, deathleaderboard3 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite4 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard5>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite3 0
+  keys: deathleaderboard3 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite3 1
+  bannedKeys: deathleaderboard3 <par_4> <par_3>, deathleaderboard3 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite4 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard5>
+  - self: true
+    parameter: newDeathLeaderboard3 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite3 1
+  keys: deathleaderboard3 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard3 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite3
+  keys: deathleaderboard3 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard3 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite4 0
+  bannedKeys: deathleaderboard4 <par_4> <par_3>, deathleaderboard4 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite5 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard6>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite4 0
+  keys: deathleaderboard4 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite4 1
+  bannedKeys: deathleaderboard4 <par_4> <par_3>, deathleaderboard4 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite5 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard6>
+  - self: true
+    parameter: newDeathLeaderboard4 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite4 1
+  keys: deathleaderboard4 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard4 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite4
+  keys: deathleaderboard4 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard4 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite5 0
+  bannedKeys: deathleaderboard5 <par_4> <par_3>, deathleaderboard5 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite6 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard7>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite5 0
+  keys: deathleaderboard5 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite5 1
+  bannedKeys: deathleaderboard5 <par_4> <par_3>, deathleaderboard5 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite6 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard7>
+  - self: true
+    parameter: newDeathLeaderboard5 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite5 1
+  keys: deathleaderboard5 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard5 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite5
+  keys: deathleaderboard5 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard5 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite6 0
+  bannedKeys: deathleaderboard6 <par_4> <par_3>, deathleaderboard6 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite7 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard8>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite6 0
+  keys: deathleaderboard6 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite6 1
+  bannedKeys: deathleaderboard6 <par_4> <par_3>, deathleaderboard6 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite7 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard8>
+  - self: true
+    parameter: newDeathLeaderboard6 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite6 1
+  keys: deathleaderboard6 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard6 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite6
+  keys: deathleaderboard6 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard6 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite7 0
+  bannedKeys: deathleaderboard7 <par_4> <par_3>, deathleaderboard7 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite8 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard9>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite7 0
+  keys: deathleaderboard7 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite7 1
+  bannedKeys: deathleaderboard7 <par_4> <par_3>, deathleaderboard7 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite8 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard9>
+  - self: true
+    parameter: newDeathLeaderboard7 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite7 1
+  keys: deathleaderboard7 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard7 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite7
+  keys: deathleaderboard7 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard7 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite8 0
+  bannedKeys: deathleaderboard8 <par_4> <par_3>, deathleaderboard8 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite9 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard10>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite8 0
+  keys: deathleaderboard8 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite8 1
+  bannedKeys: deathleaderboard8 <par_4> <par_3>, deathleaderboard8 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite9 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard10>
+  - self: true
+    parameter: newDeathLeaderboard8 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite8 1
+  keys: deathleaderboard8 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard8 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite8
+  keys: deathleaderboard8 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard8 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite9 0
+  bannedKeys: deathleaderboard9 <par_4> <par_3>, deathleaderboard9 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite10 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard11>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite10 0
+  bannedKeys: deathleaderboard10 <par_4> <par_3>, deathleaderboard10 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite11 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard12>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite11 0
+  bannedKeys: deathleaderboard11 <par_4> <par_3>, deathleaderboard11 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite12 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard13>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite12 0
+  bannedKeys: deathleaderboard12 <par_4> <par_3>, deathleaderboard12 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite13 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard14>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite13 0
+  bannedKeys: deathleaderboard13 <par_4> <par_3>, deathleaderboard13 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite14 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard15>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite14 0
+  bannedKeys: deathleaderboard14 <par_4> <par_3>, deathleaderboard14 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite15 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard16>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite15 0
+  bannedKeys: deathleaderboard15 <par_4> <par_3>, deathleaderboard15 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite16 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard17>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite16 0
+  bannedKeys: deathleaderboard16 <par_4> <par_3>, deathleaderboard16 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite17 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard18>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite17 0
+  bannedKeys: deathleaderboard17 <par_4> <par_3>, deathleaderboard17 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite18 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard19>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite18 0
+  bannedKeys: deathleaderboard18 <par_4> <par_3>, deathleaderboard18 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite19 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7> <load_deathleaderboard20>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite19 0
+  bannedKeys: deathleaderboard19 <par_4> <par_3>, deathleaderboard19 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite20 <min_1_<max_0_<sub_<par_2>_<par_6>>>> <par_2> <par_3> <par_6> <par_7>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite9 0
+  keys: deathleaderboard9 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite10 0
+  keys: deathleaderboard10 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite11 0
+  keys: deathleaderboard11 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite12 0
+  keys: deathleaderboard12 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite13 0
+  keys: deathleaderboard13 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite14 0
+  keys: deathleaderboard14 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite15 0
+  keys: deathleaderboard15 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite16 0
+  keys: deathleaderboard16 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite17 0
+  keys: deathleaderboard17 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite18 0
+  keys: deathleaderboard18 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite19 0
+  keys: deathleaderboard19 <par_4> <par_3>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite9 1
+  bannedKeys: deathleaderboard9 <par_4> <par_3>, deathleaderboard9 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite10 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard11>
+  - self: true
+    parameter: newDeathLeaderboard9 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite10 1
+  bannedKeys: deathleaderboard10 <par_4> <par_3>, deathleaderboard10 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite11 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard12>
+  - self: true
+    parameter: newDeathLeaderboard10 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite11 1
+  bannedKeys: deathleaderboard11 <par_4> <par_3>, deathleaderboard11 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite12 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard13>
+  - self: true
+    parameter: newDeathLeaderboard11 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite12 1
+  bannedKeys: deathleaderboard12 <par_4> <par_3>, deathleaderboard12 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite13 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard14>
+  - self: true
+    parameter: newDeathLeaderboard12 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite13 1
+  bannedKeys: deathleaderboard13 <par_4> <par_3>, deathleaderboard13 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite14 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard15>
+  - self: true
+    parameter: newDeathLeaderboard13 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite14 1
+  bannedKeys: deathleaderboard14 <par_4> <par_3>, deathleaderboard14 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite15 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard16>
+  - self: true
+    parameter: newDeathLeaderboard14 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite15 1
+  bannedKeys: deathleaderboard15 <par_4> <par_3>, deathleaderboard15 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite16 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard17>
+  - self: true
+    parameter: newDeathLeaderboard15 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite16 1
+  bannedKeys: deathleaderboard16 <par_4> <par_3>, deathleaderboard16 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite17 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard18>
+  - self: true
+    parameter: newDeathLeaderboard16 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite17 1
+  bannedKeys: deathleaderboard17 <par_4> <par_3>, deathleaderboard17 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite18 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard19>
+  - self: true
+    parameter: newDeathLeaderboard17 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite18 1
+  bannedKeys: deathleaderboard18 <par_4> <par_3>, deathleaderboard18 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite19 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7> <load_deathleaderboard20>
+  - self: true
+    parameter: newDeathLeaderboard18 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite19 1
+  bannedKeys: deathleaderboard19 <par_4> <par_3>, deathleaderboard19 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: checkDeathLeaderboardOverwrite20 <min_1_<max_0_<sub_<par_4>_<par_6>>>> <par_4> <par_5> <par_6> <par_7>
+  - self: true
+    parameter: newDeathLeaderboard19 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+    delay: 0.1
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite9 1
+  keys: deathleaderboard9 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard9 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite10 1
+  keys: deathleaderboard10 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard10 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite11 1
+  keys: deathleaderboard11 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard11 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite12 1
+  keys: deathleaderboard12 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard12 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite13 1
+  keys: deathleaderboard13 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard13 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite14 1
+  keys: deathleaderboard14 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard14 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite15 1
+  keys: deathleaderboard15 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard15 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite16 1
+  keys: deathleaderboard16 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard16 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite17 1
+  keys: deathleaderboard17 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard17 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite18 1
+  keys: deathleaderboard18 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard18 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite19 1
+  keys: deathleaderboard19 <par_4> <par_3>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard19 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite9
+  keys: deathleaderboard9 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard9 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite10
+  keys: deathleaderboard10 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard10 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite11
+  keys: deathleaderboard11 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard11 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite12
+  keys: deathleaderboard12 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard12 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite13
+  keys: deathleaderboard13 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard13 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite14
+  keys: deathleaderboard14 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard14 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite15
+  keys: deathleaderboard15 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard15 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite16
+  keys: deathleaderboard16 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard16 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite17
+  keys: deathleaderboard17 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard17 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite18
+  keys: deathleaderboard18 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard18 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite19
+  keys: deathleaderboard19 <par_4> <cid>
+  poke:
+  - self: true
+    parameter: newDeathLeaderboard19 <par_2> <par_3> <load_enigma•deathBoard•resetAppliedSlot=0> <load_dlbprocessinguntil>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite20 0
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite20 1
+  bannedKeys: deathleaderboard20 <par_4> <cid>
+  exec: <save_deathleaderboard20_<par_2> <par_3>>
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardOverwrite20
+  keys: deathleaderboard20 <par_4> <cid>
+  exec: <save_deathleaderboard20_<par_2> <par_3>>
+- type: globalkey, rundeathleaderboard
+  remove: true
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 22000
+    maxHeight: 6000
+    parameter: checkPlayerPresenceLeaderboard
+- prefab: Player
+  type: poke, checkPlayerPresenceLeaderboard
+  poke:
+  - prefab: blackmarble_1x1
+    limit: 1
+    maxDistance: 20000
+    parameter: requestDeathLeaderboardDisplay
+    delay: 3
+- prefab: blackmarble_1x1
+  type: poke, requestDeathLeaderboardDisplay
+  poke:
+  - self: true
+    parameter: enigma•deathBoard•applyReset
+  - self: true
+    parameter: checkDeathLeaderboardDisplayLock true
+  condition: <sublong_<ticks>_<addlong_0_<load_dlbprocessinguntil>>> >= 0 AND <sublong_<ticks>_<addlong_0_<load_enigma•deathBoard•displayUntil>>> >= 0
+- prefab: blackmarble_1x1
+  type: poke, checkDeathLeaderboardDisplayLock true
+  poke:
+  - self: true
+    parameter: rebornVikingList
+- prefab: blackmarble_1x1
+  type: poke, rebornVikingList
+  condition: >-
+    <addlong_0_<left_<load_deathleaderboard1=0 0>_2>> >= 10 OR
+    <addlong_0_<left_<load_deathleaderboard2=0 0>_2>> >= 10 OR
+    <addlong_0_<left_<load_deathleaderboard3=0 0>_2>> >= 10 OR
+    <addlong_0_<left_<load_deathleaderboard4=0 0>_2>> >= 10 OR
+    <addlong_0_<left_<load_deathleaderboard5=0 0>_2>> >= 10 OR
+    <addlong_0_<left_<load_deathleaderboard6=0 0>_2>> >= 10 OR
+    <addlong_0_<left_<load_deathleaderboard7=0 0>_2>> >= 10 OR
+    <addlong_0_<left_<load_deathleaderboard8=0 0>_2>> >= 10 OR
+    <addlong_0_<left_<load_deathleaderboard9=0 0>_2>> >= 10 OR
+    <addlong_0_<left_<load_deathleaderboard10=0 0>_2>> >= 10 OR
+    <addlong_0_<left_<load_deathleaderboard11=0 0>_2>> >= 10 OR
+    <addlong_0_<left_<load_deathleaderboard12=0 0>_2>> >= 10 OR
+    <addlong_0_<left_<load_deathleaderboard13=0 0>_2>> >= 10 OR
+    <addlong_0_<left_<load_deathleaderboard14=0 0>_2>> >= 10 OR
+    <addlong_0_<left_<load_deathleaderboard15=0 0>_2>> >= 10 OR
+    <addlong_0_<left_<load_deathleaderboard16=0 0>_2>> >= 10 OR
+    <addlong_0_<left_<load_deathleaderboard17=0 0>_2>> >= 10 OR
+    <addlong_0_<left_<load_deathleaderboard18=0 0>_2>> >= 10 OR
+    <addlong_0_<left_<load_deathleaderboard19=0 0>_2>> >= 10 OR
+    <addlong_0_<left_<load_deathleaderboard20=0 0>_2>> >= 10
+  exec: <save++_enigma•deathBoard•displayGeneration> <save_enigma•deathBoard•displayUntil_<addlong_<ticks>_510000000>>
+  commands:
+  - "s            <enigmaText.EwpDeathLeaderboardsByDhakhar.RebirthLeaderboard>"
+  poke:
+  - self: true
+    parameter: enigma•deathBoard•display <load_enigma•deathBoard•displayGeneration>
+    delay: 0.01
+    evaluate: false
+- prefab: blackmarble_1x1
+  type: poke, enigma•deathBoard•print
+  condition: (<par_1> >= 10) AND (<par3> = <load_enigma•deathBoard•displayGeneration>)
+  commands:
+  - "s            <enigmaText.EwpDeathLeaderboardsByDhakhar.Symbol>"
+- prefab: Player
+  type: poke, enigma•deathBoard•initializeRows
+  condition: ('<load_deathleaderboard1>' = '0' OR '<load_deathleaderboard1>' = '') OR ('<load_deathleaderboard2>' = '0' OR '<load_deathleaderboard2>' = '') OR ('<load_deathleaderboard3>' = '0' OR '<load_deathleaderboard3>' = '') OR ('<load_deathleaderboard4>' = '0' OR '<load_deathleaderboard4>' = '') OR ('<load_deathleaderboard5>' = '0' OR '<load_deathleaderboard5>' = '') OR ('<load_deathleaderboard6>' = '0' OR '<load_deathleaderboard6>' = '') OR ('<load_deathleaderboard7>' = '0' OR '<load_deathleaderboard7>' = '') OR ('<load_deathleaderboard8>' = '0' OR '<load_deathleaderboard8>' = '') OR ('<load_deathleaderboard9>' = '0' OR '<load_deathleaderboard9>' = '') OR ('<load_deathleaderboard10>' = '0' OR '<load_deathleaderboard10>' = '') OR ('<load_deathleaderboard11>' = '0' OR '<load_deathleaderboard11>' = '') OR ('<load_deathleaderboard12>' = '0' OR '<load_deathleaderboard12>' = '') OR ('<load_deathleaderboard13>' = '0' OR '<load_deathleaderboard13>' = '') OR ('<load_deathleaderboard14>' = '0' OR '<load_deathleaderboard14>' = '') OR ('<load_deathleaderboard15>' = '0' OR '<load_deathleaderboard15>' = '') OR ('<load_deathleaderboard16>' = '0' OR '<load_deathleaderboard16>' = '') OR ('<load_deathleaderboard17>' = '0' OR '<load_deathleaderboard17>' = '') OR ('<load_deathleaderboard18>' = '0' OR '<load_deathleaderboard18>' = '') OR ('<load_deathleaderboard19>' = '0' OR '<load_deathleaderboard19>' = '') OR ('<load_deathleaderboard20>' = '0' OR '<load_deathleaderboard20>' = '')
+  exec:
+  - condition: '''<load_deathleaderboard1>'' = ''0'' OR ''<load_deathleaderboard1>'' = '''''
+    function: <save_deathleaderboard1_0 0>
+  - condition: '''<load_deathleaderboard2>'' = ''0'' OR ''<load_deathleaderboard2>'' = '''''
+    function: <save_deathleaderboard2_0 0>
+  - condition: '''<load_deathleaderboard3>'' = ''0'' OR ''<load_deathleaderboard3>'' = '''''
+    function: <save_deathleaderboard3_0 0>
+  - condition: '''<load_deathleaderboard4>'' = ''0'' OR ''<load_deathleaderboard4>'' = '''''
+    function: <save_deathleaderboard4_0 0>
+  - condition: '''<load_deathleaderboard5>'' = ''0'' OR ''<load_deathleaderboard5>'' = '''''
+    function: <save_deathleaderboard5_0 0>
+  - condition: '''<load_deathleaderboard6>'' = ''0'' OR ''<load_deathleaderboard6>'' = '''''
+    function: <save_deathleaderboard6_0 0>
+  - condition: '''<load_deathleaderboard7>'' = ''0'' OR ''<load_deathleaderboard7>'' = '''''
+    function: <save_deathleaderboard7_0 0>
+  - condition: '''<load_deathleaderboard8>'' = ''0'' OR ''<load_deathleaderboard8>'' = '''''
+    function: <save_deathleaderboard8_0 0>
+  - condition: '''<load_deathleaderboard9>'' = ''0'' OR ''<load_deathleaderboard9>'' = '''''
+    function: <save_deathleaderboard9_0 0>
+  - condition: '''<load_deathleaderboard10>'' = ''0'' OR ''<load_deathleaderboard10>'' = '''''
+    function: <save_deathleaderboard10_0 0>
+  - condition: '''<load_deathleaderboard11>'' = ''0'' OR ''<load_deathleaderboard11>'' = '''''
+    function: <save_deathleaderboard11_0 0>
+  - condition: '''<load_deathleaderboard12>'' = ''0'' OR ''<load_deathleaderboard12>'' = '''''
+    function: <save_deathleaderboard12_0 0>
+  - condition: '''<load_deathleaderboard13>'' = ''0'' OR ''<load_deathleaderboard13>'' = '''''
+    function: <save_deathleaderboard13_0 0>
+  - condition: '''<load_deathleaderboard14>'' = ''0'' OR ''<load_deathleaderboard14>'' = '''''
+    function: <save_deathleaderboard14_0 0>
+  - condition: '''<load_deathleaderboard15>'' = ''0'' OR ''<load_deathleaderboard15>'' = '''''
+    function: <save_deathleaderboard15_0 0>
+  - condition: '''<load_deathleaderboard16>'' = ''0'' OR ''<load_deathleaderboard16>'' = '''''
+    function: <save_deathleaderboard16_0 0>
+  - condition: '''<load_deathleaderboard17>'' = ''0'' OR ''<load_deathleaderboard17>'' = '''''
+    function: <save_deathleaderboard17_0 0>
+  - condition: '''<load_deathleaderboard18>'' = ''0'' OR ''<load_deathleaderboard18>'' = '''''
+    function: <save_deathleaderboard18_0 0>
+  - condition: '''<load_deathleaderboard19>'' = ''0'' OR ''<load_deathleaderboard19>'' = '''''
+    function: <save_deathleaderboard19_0 0>
+  - condition: '''<load_deathleaderboard20>'' = ''0'' OR ''<load_deathleaderboard20>'' = '''''
+    function: <save_deathleaderboard20_0 0>
+- prefab: Player
+  type: state, join
+  poke:
+  - self: true
+    parameter: enigma•deathBoard•reconcile
+    delay: 5
+- prefab: Player
+  type: poke, enigma•deathBoard•reconcile
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <load_<cid>deathcounter> >= 10'
+  poke:
+  - self: true
+    parameter: startDeathLeaderboardCalc <load_<cid>deathcounter> <cid>
+- prefab: blackmarble_1x1
+  type: poke, enigma•deathBoard•display
+  condition: <par_1> = <load_enigma•deathBoard•displayGeneration>
+  poke:
+  - self: true
+    parameter: enigma•deathBoard•print <load_deathleaderboard1> <par_1>
+    delay: 2.5
+    evaluate: false
+  - self: true
+    parameter: enigma•deathBoard•print <load_deathleaderboard2> <par_1>
+    delay: 5.0
+    evaluate: false
+  - self: true
+    parameter: enigma•deathBoard•print <load_deathleaderboard3> <par_1>
+    delay: 7.5
+    evaluate: false
+  - self: true
+    parameter: enigma•deathBoard•print <load_deathleaderboard4> <par_1>
+    delay: 10.0
+    evaluate: false
+  - self: true
+    parameter: enigma•deathBoard•print <load_deathleaderboard5> <par_1>
+    delay: 12.5
+    evaluate: false
+  - self: true
+    parameter: enigma•deathBoard•print <load_deathleaderboard6> <par_1>
+    delay: 15.0
+    evaluate: false
+  - self: true
+    parameter: enigma•deathBoard•print <load_deathleaderboard7> <par_1>
+    delay: 17.5
+    evaluate: false
+  - self: true
+    parameter: enigma•deathBoard•print <load_deathleaderboard8> <par_1>
+    delay: 20.0
+    evaluate: false
+  - self: true
+    parameter: enigma•deathBoard•print <load_deathleaderboard9> <par_1>
+    delay: 22.5
+    evaluate: false
+  - self: true
+    parameter: enigma•deathBoard•print <load_deathleaderboard10> <par_1>
+    delay: 25.0
+    evaluate: false
+  - self: true
+    parameter: enigma•deathBoard•print <load_deathleaderboard11> <par_1>
+    delay: 27.5
+    evaluate: false
+  - self: true
+    parameter: enigma•deathBoard•print <load_deathleaderboard12> <par_1>
+    delay: 30.0
+    evaluate: false
+  - self: true
+    parameter: enigma•deathBoard•print <load_deathleaderboard13> <par_1>
+    delay: 32.5
+    evaluate: false
+  - self: true
+    parameter: enigma•deathBoard•print <load_deathleaderboard14> <par_1>
+    delay: 35.0
+    evaluate: false
+  - self: true
+    parameter: enigma•deathBoard•print <load_deathleaderboard15> <par_1>
+    delay: 37.5
+    evaluate: false
+  - self: true
+    parameter: enigma•deathBoard•print <load_deathleaderboard16> <par_1>
+    delay: 40.0
+    evaluate: false
+  - self: true
+    parameter: enigma•deathBoard•print <load_deathleaderboard17> <par_1>
+    delay: 42.5
+    evaluate: false
+  - self: true
+    parameter: enigma•deathBoard•print <load_deathleaderboard18> <par_1>
+    delay: 45.0
+    evaluate: false
+  - self: true
+    parameter: enigma•deathBoard•print <load_deathleaderboard19> <par_1>
+    delay: 47.5
+    evaluate: false
+  - self: true
+    parameter: enigma•deathBoard•print <load_deathleaderboard20> <par_1>
+    delay: 50.0
+    evaluate: false
+
+# A cached true admission must retry if another submission claimed the lock first.
+- prefab: Player
+  types:
+  - poke, checkDeathLeaderboardLock true
+  condition: <sublong_<ticks>_<addlong_0_<load_dlbprocessinguntil>>> < 0
+  poke:
+  - self: true
+    parameter: startDeathLeaderboardCalc <par_3> <par_4>
+    delay: 0.25

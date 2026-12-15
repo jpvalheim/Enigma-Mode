@@ -1,0 +1,300 @@
+# Five lamps from one builder; visitor memory survives ordinary visits.
+- prefab: piece_Lavalantern
+  type: create
+  bannedFilters:
+  - int, enigma•shoutingLamp•pending, 1
+  - int, enigma•shoutingLamp•paid, 1
+  - isShoutingLamp
+  objectsLimit: 4
+  objects:
+  - prefab: piece_Lavalantern
+    maxDistance: 1
+    maxHeight: 1
+    bannedFilters:
+    - int, enigma•shoutingLamp•pending, 1
+    - int, enigma•shoutingLamp•paid, 1
+    - isShoutingLamp
+    filter: long, creator, <long_creator>
+  spawn:
+  - prefab: fx_Fader_CorpseExplosion
+  - prefab: fx_himminafl_hit
+  poke:
+  - self: true
+    pars: enigma•shoutingLamp•arm
+  - prefab: piece_Lavalantern
+    self: false
+    limit: 4
+    maxDistance: 1
+    maxHeight: 1
+    bannedFilters:
+    - int, enigma•shoutingLamp•pending, 1
+    - int, enigma•shoutingLamp•paid, 1
+    - isShoutingLamp
+    pars: enigma•shoutingLamp•reserveCost, <long_creator>, <zdo>
+    filter: long, creator, <long_creator>
+  condition: '''<long_creator>'' != ''0'''
+- prefab: piece_Lavalantern
+  type: create
+  bannedFilters:
+  - int, enigma•shoutingLamp•pending, 1
+  - int, enigma•shoutingLamp•paid, 1
+  - isShoutingLamp
+  condition: '''<long_creator>'' != ''0'''
+  objectsLimit: 3;3
+  objects:
+  - prefab: piece_Lavalantern
+    maxDistance: 1
+    maxHeight: 1
+    bannedFilters:
+    - int, enigma•shoutingLamp•pending, 1
+    - int, enigma•shoutingLamp•paid, 1
+    - isShoutingLamp
+    filter: long, creator, <long_creator>
+  spawn:
+  - prefab: fx_himminafl_hit
+    triggerRules: false
+    removeDelay: 3
+  clientRpc: []
+  poke:
+  - self: true
+    pars: enigma•shoutingLamp•hintCheck
+    delay: 2.1
+- prefab: piece_Lavalantern
+  type: poke, enigma•shoutingLamp•hintCheck
+  condition: '''<long_creator>'' != ''0'''
+  bannedFilters:
+  - int, enigma•shoutingLamp•pending, 1
+  - int, enigma•shoutingLamp•paid, 1
+  - isShoutingLamp
+  objectsLimit: 3;3
+  objects:
+  - prefab: piece_Lavalantern
+    maxDistance: 1
+    maxHeight: 1
+    bannedFilters:
+    - int, enigma•shoutingLamp•pending, 1
+    - int, enigma•shoutingLamp•paid, 1
+    - isShoutingLamp
+    filter: long, creator, <long_creator>
+  poke:
+  - prefab: Player
+    filter: long, playerID, <long_creator>
+    maxDistance: 30
+    pars: enigma•shoutingLamp•recipe
+- prefab: piece_Lavalantern
+  type: poke, enigma•shoutingLamp•arm
+  bannedFilters:
+  - int, enigma•shoutingLamp•pending, 1
+  - int, enigma•shoutingLamp•paid, 1
+  - isShoutingLamp
+  data: enigma•shoutingLamp•pendingData
+  injectData: true
+  poke:
+  - prefab: Player
+    filter: long, playerID, <long_creator>
+    maxDistance: 30
+    pars: enigma•shoutingLamp•identify, <zdo>
+  - self: true
+    pars: enigma•shoutingLamp•hitCue
+    delay: 0.1
+  - self: true
+    pars: enigma•shoutingLamp•explosionCue
+    delay: 4
+  - self: true
+    pars: enigma•shoutingLamp•hitCue
+    delay: 4.3
+  - self: true
+    pars: enigma•shoutingLamp•finish
+    delay: 4.4
+- prefab: piece_Lavalantern
+  type: poke, enigma•shoutingLamp•reserveCost
+  bannedFilters:
+  - int, enigma•shoutingLamp•pending, 1
+  - int, enigma•shoutingLamp•paid, 1
+  - isShoutingLamp
+  data: enigma•shoutingLamp•paidData
+  injectData: true
+  poke:
+  - target: <par2>
+    pars: enigma•shoutingLamp•costAccepted, <long_creator>
+  - self: true
+    pars: removeCostLampsShoutingLamp
+    delay: 0.1
+  filter: long, creator, <par1>
+- prefab: piece_Lavalantern
+  type: poke, removeCostLampsShoutingLamp
+  filter: int, enigma•shoutingLamp•paid, 1
+  remove: true
+  spawn:
+  - prefab: fx_himminafl_hit
+- prefab: piece_Lavalantern
+  type: poke, enigma•shoutingLamp•explosionCue
+  filter: int, enigma•shoutingLamp•pending, 1
+  spawn:
+  - prefab: fx_Fader_CorpseExplosion
+- prefab: piece_Lavalantern
+  type: poke, enigma•shoutingLamp•hitCue
+  filter: int, enigma•shoutingLamp•pending, 1
+  spawn:
+  - prefab: fx_himminafl_hit
+- prefab: piece_Lavalantern
+  type: poke, enigma•shoutingLamp•finish
+  commands:
+  - setkey enigma•shoutingLamp•built
+  - s            <enigmaText.ShoutingLanterns.BuiltAShoutingLampInThe>
+  data: enigma•shoutingLamp•created
+  injectData: true
+  filters:
+  - int, enigma•shoutingLamp•pending, 1
+  - int, enigma•shoutingLamp•costCount, 4
+  poke:
+  - prefab: Player
+    filter: long, playerID, <long_creator>
+    maxDistance: 30
+    pars: enigma•shoutingLamp•ready
+- prefab: vfx_MeadBzerker
+  type: create
+  filter: isShoutingLampBlocker
+  remove: true
+  removeDelay: 600
+- prefab: Player
+  poke:
+  - prefab: piece_Lavalantern
+    limit: 1
+    filter: isShoutingLamp
+    maxDistance: 30
+    pars: noticedByShoutingLamp, <pname>, <zdo>, <cid>
+  type: state, resetcloth
+  globalKeys: enigma•shoutingLamp•built
+- prefab: piece_Lavalantern
+  type: poke, noticedByShoutingLamp
+  injectData: true
+  data: enigma•shoutingLamp•seenVisitor
+  fallback: true
+  commands:
+  - s            <enigmaText.ShoutingLanterns.IsNearSShoutingLamp>
+  spawn:
+  - prefab: fx_himminafl_aoe
+  - prefab: vfx_MeadBzerker
+    data: isShoutingLampBlocker
+    pos: 0,0,-2
+    triggerRules: true
+  filter: isShoutingLamp
+  bannedFilter: long, creator, <par3>
+  bannedObjects:
+  - prefab: vfx_MeadBzerker
+    data: isShoutingLampBlocker
+    maxDistance: 62
+  poke:
+  - target: <par2>
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_0.5_<y>>, private, <enigmaText.ShoutingLanterns.SaysHello>'
+    delay: 3.333333
+- prefab: piece_Lavalantern
+  type: poke, noticedByShoutingLamp
+  filters:
+  - int, shoutingLamp, 1
+  - enigma•shoutingLamp•visitorIsOwner
+  bannedFilter: string, lastSoulSeen, 0
+  spawn:
+  - prefab: fx_himminafl_aoe
+    delay: 0
+  condition: <realtime> >= <long_enigma•shoutingLamp•ownerReadAt>
+  data: enigma•shoutingLamp•ownerRead
+  injectData: true
+  poke:
+  - target: <par2>
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_0.5_<y>>, private, <enigmaText.ShoutingLanterns.TheLastOtherSoulISawWas>'
+    delay: 2
+- prefab: piece_Lavalantern
+  type: poke, noticedByShoutingLamp
+  filters:
+  - int, shoutingLamp, 1
+  - string, lastSoulSeen, 0
+  - enigma•shoutingLamp•visitorIsOwner
+  spawn:
+  - prefab: fx_himminafl_aoe
+    delay: 0
+  condition: <realtime> >= <long_enigma•shoutingLamp•ownerReadAt>
+  data: enigma•shoutingLamp•ownerRead
+  injectData: true
+  poke:
+  - target: <par2>
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_0.5_<y>>, private, <enigmaText.ShoutingLanterns.IHaveNotSeenAnybodyExceptYou>'
+    delay: 2
+- name: enigma•shoutingLamp•seenVisitor
+  strings:
+  - lastSoulSeen, <par1>
+- name: enigma•shoutingLamp•visitorIsOwner
+  longs:
+  - creator, <par3>
+- name: enigma•shoutingLamp•created
+  ints:
+  - shoutingLamp, 1
+  - enigma•shoutingLamp•pending, 0
+  strings:
+  - lastSoulSeen, 0
+- name: enigma•shoutingLamp•pendingData
+  persistent: true
+  ints:
+  - enigma•shoutingLamp•pending, 1
+  - enigma•shoutingLamp•costCount, 0
+- name: enigma•shoutingLamp•paidData
+  persistent: true
+  ints:
+  - enigma•shoutingLamp•paid, 1
+- name: enigma•shoutingLamp•ownerRead
+  longs:
+  - enigma•shoutingLamp•ownerReadAt, <addlong_<realtime>_60>
+- prefab: piece_Lavalantern
+  type: poke, enigma•shoutingLamp•costAccepted
+  filters:
+  - int, enigma•shoutingLamp•pending, 1
+  - long, creator, <par1>
+  data: enigma•shoutingLamp•costIncrement
+  injectData: true
+- name: enigma•shoutingLamp•costIncrement
+  ints:
+  - enigma•shoutingLamp•costCount, <add_<int_enigma•shoutingLamp•costCount>_1>
+- prefab: Player
+  type: poke, enigma•shoutingLamp•recipe
+  poke:
+  - self: true
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_0.5_<y>>, private, <enigmaText.ShoutingLanterns.OneMoreLamp>'
+- prefab: Player
+  type: poke, enigma•shoutingLamp•ready
+  poke:
+  - self: true
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_0.5_<y>>, private, <enigmaText.ShoutingLanterns.Ready>'
+- prefab: piece_Lavalantern
+  type: create
+  condition: '''<long_creator>'' != ''0'''
+  bannedFilters:
+  - isShoutingLamp
+  - int, enigma•shoutingLamp•pending, 1
+  - int, enigma•shoutingLamp•paid, 1
+  poke:
+  - prefab: Player
+    filter: long, playerID, <long_creator>
+    maxDistance: 30
+    pars: enigma•shoutingLamp•discover
+    delay: 0.2
+- prefab: Player
+  type: poke, enigma•shoutingLamp•discover
+  condition: <addlong_0_<load_<globalkey_enigma•world•id=unbound>•<cid>•shoutingLampDiscovered>> = 0
+  exec: <save_<enigmaWorldId>•<cid>•shoutingLampDiscovered_1>
+  poke:
+  - self: true
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_0.5_<y>>, private, <enigmaText.ShoutingLanterns.Discover>'
+- prefab: Player
+  type: poke, enigma•shoutingLamp•identify
+  poke:
+  - target: <par1>
+    pars: enigma•shoutingLamp•setName, <pname>, <cid>
+- prefab: piece_Lavalantern
+  type: poke, enigma•shoutingLamp•setName
+  filter: long, creator, <par2>
+  data: enigma•shoutingLamp•creatorName
+  injectData: true
+- name: enigma•shoutingLamp•creatorName
+  strings:
+  - playersName, <par1>

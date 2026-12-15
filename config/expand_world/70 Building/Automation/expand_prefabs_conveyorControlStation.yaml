@@ -1,0 +1,353 @@
+# The right control owns power, the attendance deadline, and the station sounds.
+- prefab: Mushroom,MushroomYellow
+  type: create
+  objects:
+  - maxDistance: 1
+    prefab: itemstandh
+    filters:
+    - beltbuttonleft
+    - beltbuttonright
+    filterLimit: 1
+  objectsLimit: 1
+  poke:
+  - self: true
+    parameter: enigma•conveyor21•tokenCleanup
+    delay: 0.1
+- prefab: Mushroom,MushroomYellow
+  type: poke, enigma•conveyor21•tokenCleanup
+  condition: <enigmaPublic282Bool•<eq_<string_crafterName>_<enigmaText.Display281.PacketLabel.46ec5ecb4070>>> = 1
+  remove: true
+
+- prefab: itemstandh
+  type: state, item <none> 0 0
+  filter: beltbuttonleftRed
+  weight: 1e+30
+  data: buttonBlue
+  injectData: true
+  spawns:
+  - sfx_WishbonePing_med
+  poke:
+  - self: true
+    parameter: enigma•conveyor•openBuild
+- prefab: itemstandh
+  type: state, item <none> 0 0
+  filter: beltbuttonleftBlue
+  weight: 1e+30
+  data: buttonRed
+  injectData: true
+  spawns:
+  - sfx_WishbonePing_far
+
+# Tagged controls must share the construction ID. Old controls must have one local mate.
+- prefab: itemstandh
+  type: poke, enigma•conveyor•openBuild
+  filter: beltbuttonleftRed
+  condition: (<int_enigma•conveyor•taggedStation> = 0 OR '<string_enigma•conveyor•station>' != '')
+  objects:
+  - prefab: itemstandh
+    maxDistance: 2.25
+    maxHeight: 1
+    filters:
+    - beltbuttonright
+    - enigma•conveyor•pairedControl
+  objectsLimit: 1;1
+  poke:
+  - prefab: itemstandh
+    maxDistance: 2.25
+    maxHeight: 1
+    filters:
+    - beltbuttonrightBlue
+    - enigma•conveyor•pairedControl
+    limit: 1
+    parameter: enigma•conveyor•offForBuild
+- prefab: itemstandh
+  type: poke, enigma•conveyor•offForBuild
+  filter: beltbuttonrightBlue
+  objects:
+  - prefab: itemstandh
+    maxDistance: 2.25
+    maxHeight: 1
+    filters:
+    - beltbuttonleft
+    - enigma•conveyor•pairedControl
+  objectsLimit: 1;1
+  poke:
+  - self: true
+    pars: beltpoweroff, <long_enigma•conveyor21•noiseSequence>
+- prefab: itemstandh
+  type: poke, enigma•conveyor•closeBuildOnPower
+  filter: beltbuttonrightBlue
+  condition: (<int_enigma•conveyor•taggedStation> = 0 OR '<string_enigma•conveyor•station>' != '')
+  objects:
+  - prefab: itemstandh
+    maxDistance: 2.25
+    maxHeight: 1
+    filters:
+    - beltbuttonleft
+    - enigma•conveyor•pairedControl
+  objectsLimit: 1;1
+  poke:
+  - prefab: itemstandh
+    maxDistance: 2.25
+    maxHeight: 1
+    filters:
+    - beltbuttonleftBlue
+    - enigma•conveyor•pairedControl
+    limit: 1
+    parameter: enigma•conveyor•closeBuild
+- prefab: itemstandh
+  type: poke, enigma•conveyor•closeBuild
+  filter: beltbuttonleftBlue
+  data: buttonRed
+  injectData: true
+
+- prefab: itemstandh
+  type: state, item <none> 0 0
+  filter: beltbuttonrightRed
+  bannedObjects:
+  - prefab: Dverger
+    maxDistance: 40
+    filter: dvergrForemanCheck
+  weight: 1e+30
+  data: buttonRed
+  injectData: true
+  spawns:
+  - fx_lightningstaffprojectile_hit, 0,0,0.6
+  poke:
+  - prefab: Player
+    maxDistance: 10
+    limit: 1
+    parameter: noDvergrWarning
+    delay: 0.5
+- prefab: Player
+  type: poke, noDvergrWarning
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.ConveyorControlStation.TheConveyorForemanMustBeNearby>
+- prefab: itemstandh
+  type: state, item <none> 0 0
+  filter: beltbuttonrightRed
+  objects:
+  - prefab: Dverger
+    maxDistance: 40
+    filter: dvergrForemanCheck
+  weight: 1e+30
+  commands:
+  - setkey enigma•conveyor•used
+  data: enigma•conveyor•powerOn
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•conveyor•armPower, <addlong_1_<long_enigma•conveyor21•noiseSequence>>
+    delay: 0.05
+
+# The delayed arm reads the committed colour and generation. A second arm cannot start another chain.
+- prefab: itemstandh
+  type: poke, enigma•conveyor•armPower
+  filters:
+  - beltbuttonrightBlue
+  - enigma•conveyor•liveLease
+  condition: <par1=-1> = <long_enigma•conveyor21•noiseSequence> AND <long_ewp_enigma•conveyor•watchSequence> = 0 AND '<string_ewp_enigma•conveyor•powerId>' != ''
+  data: enigma•conveyor•advanceWatch
+  injectData: true
+  spawn:
+  - prefab: fx_guardstone_permitted_add
+    pos: 0,0,-1
+  - prefab: vfx_LightFoot
+    removeDelay: 15
+  poke:
+  - self: true
+    pars: enigma•conveyor•powerWatch, <par1>, 1
+    delay: <max_0.25_<sublong_<long_ewp_enigma•conveyor•attendUntil>_<realtime>>>
+  - self: true
+    pars: powerNoiseFirst, <par1>, 0
+    delay: 0.55
+  - self: true
+    parameter: enigma•conveyor•closeBuildOnPower
+  - prefab: ashwood_halfwall_1x2
+    maxDistance: 32
+    maxHeight: 32
+    filters:
+    - conveyor
+    - int, ewp_enigma•conveyor•powerBound, 0
+    bannedFilters:
+    - int, splitterbelt, 1
+    - int, belttype, 0
+    limit: 64
+    pars: enigma•conveyor•legacyProbe, manual
+  - prefab: ashwood_halfwall_1x2
+    maxDistance: 32
+    maxHeight: 32
+    filters:
+    - conveyor
+    - string, ewp_enigma•conveyor•powerStation, <string_ewp_enigma•conveyor•powerId>
+    bannedFilters:
+    - int, splitterbelt, 1
+    - int, belttype, 0
+    limit: 64
+    pars: enigma•conveyor•startHalf, <par1>, <string_ewp_enigma•conveyor•powerId>
+
+# An observation can extend a live lease. Expired or old-format blue switches go through Off first.
+- prefab: itemstandh
+  type: poke, enigma•conveyor•observe
+  filter: beltbuttonrightBlue
+  condition: (<long_ewp_enigma•conveyor•attendUntil> <= <realtime> OR <long_ewp_enigma•conveyor•attendUntil> > <addlong_12_<realtime>>)
+  poke:
+  - self: true
+    pars: beltpoweroff, <long_enigma•conveyor21•noiseSequence>
+- prefab: itemstandh
+  type: poke, enigma•conveyor•observe
+  filters:
+  - beltbuttonrightBlue
+  - enigma•conveyor•liveLease
+  condition: <long_enigma•conveyor21•noiseSequence> > 0 AND '<string_ewp_enigma•conveyor•powerId>' != ''
+  objects:
+  - prefab: ashwood_halfwall_1x2
+    position: <par1>
+    maxDistance: 40
+    maxHeight: 20
+    filters:
+    - conveyor
+    - string, ewp_enigma•conveyor•powerStation, <string_ewp_enigma•conveyor•powerId>
+    bannedFilters:
+    - int, splitterbelt, 1
+    - int, belttype, 0
+  poke:
+  - self: true
+    pars: enigma•conveyor•renew, <long_enigma•conveyor21•noiseSequence>
+  - prefab: ashwood_halfwall_1x2
+    position: <par1>
+    maxDistance: 40
+    maxHeight: 20
+    filters:
+    - conveyor
+    - string, ewp_enigma•conveyor•powerStation, <string_ewp_enigma•conveyor•powerId>
+    - long, ewp_enigma•conveyor•halfAt, 0;<addlong_-4_<realtime>>
+    bannedFilters:
+    - int, splitterbelt, 1
+    - int, belttype, 0
+    limit: 16
+    pars: enigma•conveyor•startHalf, <long_enigma•conveyor21•noiseSequence>, <string_ewp_enigma•conveyor•powerId>
+- prefab: itemstandh
+  type: poke, enigma•conveyor•renew
+  filters:
+  - beltbuttonrightBlue
+  - enigma•conveyor•liveLease
+  condition: <par1=-1> = <long_enigma•conveyor21•noiseSequence> AND <long_ewp_enigma•conveyor•attendUntil> <= <addlong_10_<realtime>>
+  data: enigma•conveyor•renewAttendance
+  injectData: true
+
+# One persistent self-poke follows the lease. Its arguments contain only generation and sequence.
+- prefab: itemstandh
+  type: poke, enigma•conveyor•powerWatch
+  filters:
+  - beltbuttonrightBlue
+  - enigma•conveyor•liveLease
+  condition: <par1=-1> = <long_enigma•conveyor21•noiseSequence> AND <par2=-1> = <long_ewp_enigma•conveyor•watchSequence>
+  data: enigma•conveyor•advanceWatch
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•conveyor•powerWatch, <par1>, <addlong_1_<par2>>
+    delay: <max_0.25_<sublong_<long_ewp_enigma•conveyor•attendUntil>_<realtime>>>
+- prefab: itemstandh
+  type: poke, enigma•conveyor•powerWatch
+  filter: beltbuttonrightBlue
+  condition: <par1=-1> = <long_enigma•conveyor21•noiseSequence> AND <par2=-1> = <long_ewp_enigma•conveyor•watchSequence> AND (<long_ewp_enigma•conveyor•attendUntil> <= <realtime> OR <long_ewp_enigma•conveyor•attendUntil> > <addlong_12_<realtime>>)
+  poke:
+  - self: true
+    pars: beltpoweroff, <par1>
+
+# A terminal Player event can shorten the wait only if no living body could attend any part of this line.
+# A retained body or a possible co-worker falls back to the authenticated-pulse deadline.
+- prefab: itemstandh
+  type: poke, enigma•conveyor•recheckExit
+  filter: beltbuttonrightBlue
+  condition: <long_ewp_enigma•conveyor•nextExitCheck> <= <realtime>
+  data: long, ewp_enigma•conveyor•nextExitCheck, <addlong_1_<realtime>>
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•conveyor•checkExit, <long_enigma•conveyor21•noiseSequence>
+    delay: 0.2
+- prefab: itemstandh
+  type: poke, enigma•conveyor•checkExit
+  filter: beltbuttonrightBlue
+  condition: <par1=-1> = <long_enigma•conveyor21•noiseSequence>
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 72
+    maxHeight: 52
+    filters:
+    - int, dead, 0
+    bannedFilters:
+    - long, playerID, 0
+  poke:
+  - self: true
+    pars: beltpoweroff, <par1>
+
+- prefab: itemstandh
+  type: state, item <none> 0 0
+  filter: beltbuttonrightBlue
+  weight: 1e+30
+  poke:
+  - self: true
+    pars: beltpoweroff, <long_enigma•conveyor21•noiseSequence>
+- prefab: itemstandh
+  type: poke, beltpoweroff
+  filter: beltbuttonrightBlue
+  condition: <par1=-1> = <long_enigma•conveyor21•noiseSequence>
+  data: buttonRed
+  injectData: true
+  spawns:
+  - fx_guardstone_permitted_removed, 0,0,-1
+
+- prefab: itemstandh
+  type: poke, powerNoiseFirst
+  filters:
+  - beltbuttonrightBlue
+  - enigma•conveyor•liveLease
+  condition: <par1=-1> = <long_enigma•conveyor21•noiseSequence> AND <par2=-1> = <long_ewp_enigma•conveyor•soundSequence>
+  data: enigma•conveyor•advanceSound
+  injectData: true
+  spawns:
+  - vfx_Place_smallitem, 0,0,-1
+  - sfx_obliterator_open, 0,0,-1
+  poke:
+  - self: true
+    pars: powerNoiseLoop1, <par1>, <addlong_1_<par2>>
+    delay: 0.7
+- prefab: itemstandh
+  type: poke, powerNoiseLoop1
+  filters:
+  - beltbuttonrightBlue
+  - enigma•conveyor•liveLease
+  condition: <par1=-1> = <long_enigma•conveyor21•noiseSequence> AND <par2=-1> = <long_ewp_enigma•conveyor•soundSequence>
+  data: enigma•conveyor•advanceSound
+  injectData: true
+  spawns:
+  - vfx_Place_wood_pole, 0,0,-1
+  - sfx_obliterator_close, 0,0,-1
+  poke:
+  - self: true
+    pars: powerNoiseLoop2, <par1>, <addlong_1_<par2>>
+    delay: 0.8
+- prefab: itemstandh
+  type: poke, powerNoiseLoop2
+  filters:
+  - beltbuttonrightBlue
+  - enigma•conveyor•liveLease
+  condition: <par1=-1> = <long_enigma•conveyor21•noiseSequence> AND <par2=-1> = <long_ewp_enigma•conveyor•soundSequence>
+  data: enigma•conveyor•advanceSound
+  injectData: true
+  spawns:
+  - vfx_silvermace_hit, 0,0,-1
+  - sfx_reload_done
+  poke:
+  - self: true
+    pars: powerNoiseFirst, <par1>, <addlong_1_<par2>>
+    delay: 0.5

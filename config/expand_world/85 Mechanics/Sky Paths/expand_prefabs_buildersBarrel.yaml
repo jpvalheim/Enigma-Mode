@@ -1,0 +1,968 @@
+# Character/world-owned renewable building barrel; no remote removal or refill loop.
+# Frostwood is the internal prefab ID for Timberwood.
+# bar188: Durable berth and monotonic birth receipt; refill commits state with native inventory.
+- prefab: Player
+  type: say, buildersbarrel
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖"
+    IN "‖w•‖,‖w•unbound‖") AND <int_dead> = 0 AND (''actor•<pchar>'' = ''actor•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''<trim_<par>>'' = ''buildersbarrel'''
+  cancel: true
+  poke:
+  - self: true
+    pars: bar188•request
+- prefab: Player
+  type: say, buildersbarrel remove
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖"
+    IN "‖w•‖,‖w•unbound‖") AND <int_dead> = 0 AND (''actor•<pchar>'' = ''actor•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''<trim_<par>>'' = ''buildersbarrel
+    remove'''
+  cancel: true
+  poke:
+  - self: true
+    pars: bar188•removeRequest
+- prefab: Player
+  type: poke, bar188•request
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖"
+    IN "‖w•‖,‖w•unbound‖") AND <int_dead> = 0 AND (''actor•<pchar>'' = ''actor•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND <load_pil188•<globalkey_enigma•world•id=unbound>•<cid>•earned=0>
+    != 1'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Complete the Builder’s Pilgrimage to unlock this barrel.
+    3: int, 0
+- prefab: Player
+  type: poke, bar188•request
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>''
+    = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND <load_pil188•<globalkey_enigma•world•id=unbound>•<cid>•earned=0>
+    = 1 AND ''<load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•id>'' = '''' AND ''<load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•nonce>'' = '''' AND ''<load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•pending>''
+    = '''''
+  poke:
+  - self: true
+    pars: bar188•place
+- prefab: Player
+  type: poke, bar188•request
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>''
+    = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND <load_pil188•<globalkey_enigma•world•id=unbound>•<cid>•earned=0>
+    = 1 AND ''<load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•pending>'' != '''' AND ''<load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•nonce>'' = '''' AND ''<load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•id>''
+    = '''' AND ''<load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•birthPos>'' != '''''
+  objects:
+  - prefab: piece_chest_barrel
+    maxDistance: 2
+    maxHeight: 2
+    filters:
+    - int, bar188•barrel, 1
+    - string, bar188•world, <globalkey_enigma•world•id=unbound>
+    - long, bar188•summoner, <cid>
+    - string, ewp_bar188•nonce, <load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•pending>
+    position: <load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•birthPos=0,0,-30000>
+  objectsLimit: 1;1
+  poke:
+  - prefab: piece_chest_barrel
+    maxDistance: 2
+    maxHeight: 2
+    filters:
+    - int, bar188•barrel, 1
+    - string, bar188•world, <globalkey_enigma•world•id=unbound>
+    - long, bar188•summoner, <cid>
+    - string, ewp_bar188•nonce, <load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•pending>
+    position: <load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•birthPos=0,0,-30000>
+    limit: 1
+    pars: bar188•bindRecovered
+  - self: true
+    pars: bar188•verifyBirth
+- prefab: Player
+  type: poke, bar188•request
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>''
+    = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND <load_pil188•<globalkey_enigma•world•id=unbound>•<cid>•earned=0>
+    = 1 AND ''<load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•nonce>'' != '''' AND ''<load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•birthPos>'' != '''''
+  objects:
+  - prefab: piece_chest_barrel
+    maxDistance: 2
+    maxHeight: 2
+    filters:
+    - int, bar188•barrel, 1
+    - string, bar188•world, <globalkey_enigma•world•id=unbound>
+    - long, bar188•summoner, <cid>
+    - string, ewp_bar188•nonce, <load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•nonce>
+    position: <load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•birthPos=0,0,-30000>
+  objectsLimit: 1;1
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Remove your existing Builder’s Barrel first.
+    3: int, 0
+- prefab: Player
+  type: poke, bar188•request
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>''
+    = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND <load_pil188•<globalkey_enigma•world•id=unbound>•<cid>•earned=0>
+    = 1'
+  fallback: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Couldn’t confirm your barrel; supplies untouched.
+    3: int, 0
+- prefab: Player
+  type: poke, bar188•place
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖"
+    IN "‖w•‖,‖w•unbound‖") AND <int_dead> = 0 AND (''actor•<pchar>'' = ''actor•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND <load_pil188•<globalkey_enigma•world•id=unbound>•<cid>•earned=0>
+    = 1 AND ''<load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•id>'' = '''' AND ''<load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•pending>'' = '''' AND ''<load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•nonce>''
+    = '''' AND ''<platform>'' != '''' AND (''<load_barHour•<globalkey_enigma•world•id=unbound>•<cid>•account>'' = '''' OR ''<load_barHour•<globalkey_enigma•world•id=unbound>•<cid>•account>''
+    = ''<builderXP.Account>'')'
+  objects:
+  - prefab: cliff_ashlands*
+    maxDistance: 64
+    maxHeight: 24
+    filters:
+    - int, worldSerpent, 1
+    - int, enigma•privateTest•active, 0
+  - prefab: LocationProxy
+    maxDistance: 120
+    maxHeight: 32
+    filters:
+    - int, enigma•island•arrival, 1
+    - string, enigma•island•world, <globalkey_enigma•world•id=unbound>
+  objectsLimit: 1
+  exec:
+  - function: <bar188•reserveBirth>
+  - function: <save_barHour•<globalkey_enigma•world•id=unbound>•<cid>•account_<builderXP.Account>>
+  spawn:
+  - prefab: piece_chest_barrel
+    pos: 0,0.5,0
+    data: bar188•born
+    triggerRules: true
+  - prefab: vfx_Place_bed
+  - prefab: sfx_haldor_yea
+  poke:
+  - self: true
+    pars: bar188•verifyBirth
+    delay: 0.2
+- prefab: Player
+  type: poke, bar188•place
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖"
+    IN "‖w•‖,‖w•unbound‖") AND <int_dead> = 0 AND (''actor•<pchar>'' = ''actor•<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))'
+  bannedObjects:
+  - prefab: cliff_ashlands*
+    maxDistance: 64
+    maxHeight: 24
+    filters:
+    - int, worldSerpent, 1
+    - int, enigma•privateTest•active, 0
+  - prefab: LocationProxy
+    maxDistance: 120
+    maxHeight: 32
+    filters:
+    - int, enigma•island•arrival, 1
+    - string, enigma•island•world, <globalkey_enigma•world•id=unbound>
+  bannedObjectsLimit: 1
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Stand at a World Serpent or floating island building site.
+    3: int, 0
+- prefab: piece_chest_barrel
+  types:
+  - poke, bar188•bindRecovered
+  - create
+  condition: <int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'world•<string_bar188•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'cid•<long_bar188•summoner>' != 'cid•0' AND '<string_ewp_bar188•nonce>' != '' AND '<string_ewp_bar188•nonce>' = '<load_bar188•<string_bar188•world>•<long_bar188•summoner>•pending>'
+    AND '<load_bar188•<string_bar188•world>•<long_bar188•summoner>•nonce>' = '' AND '<load_bar188•<string_bar188•world>•<long_bar188•summoner>•id>' = ''
+  exec:
+  - function: <save_bar188•<string_bar188•world>•<long_bar188•summoner>•nonce_<string_ewp_bar188•nonce>> <save_bar188•<string_bar188•world>•<long_bar188•summoner>•birthPos_<pos>> <clear_bar188•<string_bar188•world>•<long_bar188•summoner>•pending>
+      <save_bar188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•id_<zdo>>
+  - function: <save_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•bar188•<long_bar188•summoner>•id_<zdo>>
+    condition: '''<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>'' != '''''
+  poke:
+  - self: true
+    pars: bar347•birthFill
+    delay: 0.02
+- prefab: Player
+  type: poke, bar188•verifyBirth
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>''
+    = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND <load_pil188•<globalkey_enigma•world•id=unbound>•<cid>•earned=0>
+    = 1 AND ''<load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•nonce>'' != '''' AND ''<load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•birthPos>'' != '''''
+  objects:
+  - prefab: piece_chest_barrel
+    maxDistance: 2
+    maxHeight: 2
+    filters:
+    - int, bar188•barrel, 1
+    - string, bar188•world, <globalkey_enigma•world•id=unbound>
+    - long, bar188•summoner, <cid>
+    - string, ewp_bar188•nonce, <load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•nonce>
+    position: <load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•birthPos=0,0,-30000>
+  objectsLimit: 1;1
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Builder’s Barrel placed.</color><enigma•commandHud•upper>
+    3: int, 0
+- prefab: Player
+  type: poke, bar188•verifyBirth
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>''
+    = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND <load_pil188•<globalkey_enigma•world•id=unbound>•<cid>•earned=0>
+    = 1'
+  fallback: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Couldn’t confirm your barrel; supplies untouched.
+    3: int, 0
+- prefab: Player
+  type: poke, bar188•removeRequest
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>''
+    = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND <load_pil188•<globalkey_enigma•world•id=unbound>•<cid>•earned=0>
+    = 1 AND ''<load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•nonce>'' != '''' AND ''<load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•birthPos>'' != '''''
+  objects:
+  - prefab: piece_chest_barrel
+    maxDistance: 3
+    maxHeight: 2
+    filters:
+    - int, bar188•barrel, 1
+    - string, bar188•world, <globalkey_enigma•world•id=unbound>
+    - long, bar188•summoner, <cid>
+    - string, ewp_bar188•nonce, <load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•nonce>
+  objectsLimit: 1;1
+  poke:
+  - prefab: piece_chest_barrel
+    maxDistance: 3
+    maxHeight: 2
+    filters:
+    - int, bar188•barrel, 1
+    - string, bar188•world, <globalkey_enigma•world•id=unbound>
+    - long, bar188•summoner, <cid>
+    - string, ewp_bar188•nonce, <load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•nonce>
+    limit: 1
+    pars: bar188•remove, <zdo>, <cid>, <globalkey_enigma•world•id=unbound>, <load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•nonce>, <owner>
+- prefab: Player
+  type: poke, bar188•removeRequest
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>''
+    = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖")'
+  fallback: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Stand beside your own Builder’s Barrel.
+    3: int, 0
+- prefab: piece_chest_barrel
+  type: poke, bar188•remove
+  condition: <int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'world•<string_bar188•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'cid•<long_bar188•summoner>' != 'cid•0' AND '<string_ewp_bar188•nonce>' != '' AND '<string_ewp_bar188•nonce>' = '<load_bar188•<string_bar188•world>•<long_bar188•summoner>•nonce>'
+    AND 'cid•<long_bar188•summoner>' = 'cid•<par2>' AND 'world•<string_bar188•world>' = 'world•<par3>' AND 'nonce•<string_ewp_bar188•nonce>' = 'nonce•<par4>' AND <int_InUse> = 0
+    AND <item_*> = 0 AND <int_ewp_bar347•phase> = 0 AND <int_ewp_bar347•releasePending> = 0
+  objects:
+  - prefab: Player
+    maxDistance: 3
+    maxHeight: 2
+    filters:
+    - long, playerID, <par2>
+  remove: true
+  triggerRules: true
+  poke:
+  - target: <par1>
+    pars: bar188•removedReceipt, <par4>, <par5>
+    delay: 0.05
+- prefab: piece_chest_barrel
+  type: destroy
+  condition: <int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'world•<string_bar188•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'cid•<long_bar188•summoner>' != 'cid•0' AND '<string_ewp_bar188•nonce>' != '' AND '<string_ewp_bar188•nonce>' = '<load_bar188•<string_bar188•world>•<long_bar188•summoner>•nonce>'
+  exec:
+  - function: <save_bar188•<string_bar188•world>•<long_bar188•summoner>•lastDead_<string_ewp_bar188•nonce>> <clear_bar188•<string_bar188•world>•<long_bar188•summoner>•nonce> <clear_bar188•<string_bar188•world>•<long_bar188•summoner>•birthPos>
+  - function: <clear_bar188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•id>
+    condition: '''<zdo>'' = ''<load_bar188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•id>'''
+  - function: <clear_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•bar188•<long_bar188•summoner>•id>
+    condition: '''<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>'' != '''' AND ''<zdo>'' = ''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•bar188•<long_bar188•summoner>•id>'''
+- prefab: Player
+  type: poke, bar188•removedReceipt
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>''
+    = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND ''<par1>'' != '''' AND ''<par1>'' = ''<load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•lastDead>''
+    AND ''<load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•nonce>'' = '''' AND ''<par2>'' = ''<owner>'''
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Builder’s Barrel removed.</color><enigma•commandHud•upper>
+    3: int, 0
+- name: bar188•born
+  persistent: true
+  ints:
+  - bar188•barrel, 1
+  - HasFields, 1
+  - HasFieldsContainer, 1
+  - HasFieldsPiece, 1
+  - HasFieldsWearNTear, 1
+  - Container.m_width, 4
+  - Container.m_height, 2
+  - Container.m_checkGuardStone, 0
+  - Container.m_autoDestroyEmpty, 0
+  - Piece.m_canBeRemoved, 0
+  - WearNTear.m_burnable, 0
+  longs:
+  - bar188•summoner, <cid>
+  - creator, <cid>
+  strings:
+  - bar188•world, <globalkey_enigma•world•id=unbound>
+  - Container.m_name, <enigmaText.BuildersBarrel188.Name>
+  - ewp_bar188•nonce, <load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•pending>
+  floats:
+  - health, -1
+  - WearNTear.m_health, -1
+  containerSize: 4,2
+- name: bar188•supplies
+  containerSize: 4,2
+  items:
+  - prefab: Wood
+    stack: 50
+    pos: 0,0
+  - prefab: Stone
+    stack: 50
+    pos: 1,0
+  - prefab: RoundLog
+    stack: 50
+    pos: 2,0
+  - prefab: Grausten
+    stack: 50
+    pos: 3,0
+  - prefab: BlackMarble
+    stack: 50
+    pos: 0,1
+  - prefab: Blackwood
+    stack: 50
+    pos: 1,1
+  - prefab: Frostwood
+    stack: 50
+    pos: 2,1
+  - prefab: Tar
+    stack: 50
+    pos: 3,1
+- valueGroup: bar188•reserveBirth
+  values:
+  - <save++_bar188•<globalkey_enigma•world•id=unbound>•<cid>•serial> <save_bar188•<globalkey_enigma•world•id=unbound>•<cid>•birthPos_<pos_0,0.5,0>> <save_bar188•<globalkey_enigma•world•id=unbound>•<cid>•pending_<load_bar188•<globalkey_enigma•world•id=unbound>•<cid>•serial>•<realtime>•<randomint_1_2000000000>>
+- prefab: Player
+  type: say, buildersbarrel refill
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND ''<pid>'' != '''' AND ''<platform>'' !=
+    '''' AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))
+    AND ''<trim_<par>>'' = ''buildersbarrel refill'' AND (''<load_barHour•<globalkey_enigma•world•id=unbound>•<cid>•account>'' = '''' OR ''<load_barHour•<globalkey_enigma•world•id=unbound>•<cid>•account>''
+    = ''<builderXP.Account>'')'
+  cancel: true
+  poke:
+  - target: <load_barHour•<globalkey_enigma•world•id=unbound>•<builderXP.Account>•holder>
+    pars: barHour•recover, <builderXP.Account>
+    delay: 0
+  - self: true
+    pars: bar347•requestRegistered
+    delay: 0.12
+  exec: <save_barHour•<globalkey_enigma•world•id=unbound>•<cid>•account_<builderXP.Account>>
+- prefab: Player
+  type: say, buildersbarrel refill
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND ''<trim_<par>>'' = ''buildersbarrel refill'''
+  fallback: true
+  cancel: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Stand within 3 m of one Builder’s Barrel.
+    3: int, 0
+- prefab: piece_chest_barrel
+  type: poke, bar347•reserve
+  condition: >-
+    <int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'world•<string_bar188•world>' =
+    'world•<globalkey_enigma•world•id=unbound>' AND 'cid•<long_bar188•summoner>' != 'cid•0' AND '<string_ewp_bar188•nonce>' != '' AND
+    '<string_ewp_bar188•nonce>' = '<load_bar188•<string_bar188•world>•<long_bar188•summoner>•nonce>' AND
+    <load_pil188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•earned=0> = 1 AND '<globalkey_enigma•world•id=unbound>' = '<par2>' AND
+    'cid•<par3>' != 'cid•0' AND '<par4>' != '0' AND <int_InUse> = 0 AND <item_*> = 0 AND <int_ewp_bar347•phase> = 0 AND <int_ewp_bar347•releasePending> = 0
+    AND 'c•<long_bar188•summoner>' != 'c•0' AND '<string_ewp_bar188•nonce>' =
+    '<load_bar188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•nonce>' AND
+    '<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>' != '' AND '<zdo>' =
+    '<load_bar188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•id>' AND '<par5>' =
+    '<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>' AND
+    '<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>' = '' AND
+    <addlong_0_<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•due=0>> <=
+    <realtime> AND (<long_ewp_barHour•issued=0> = 0 OR <addlong_<long_ewp_barHour•issued=0>_3600> <= <realtime>)
+  objects:
+  - prefab: cliff_ashlands*
+    maxDistance: 64
+    maxHeight: 24
+    filters:
+    - int, worldSerpent, 1
+    - int, enigma•privateTest•active, 0
+  - prefab: LocationProxy
+    maxDistance: 120
+    maxHeight: 32
+    filters:
+    - int, enigma•island•arrival, 1
+    - string, enigma•island•world, <globalkey_enigma•world•id=unbound>
+  objectsLimit: 1
+  data: bar347•stage
+  injectData: true
+  triggerRules: false
+  owner: server
+  poke:
+  - self: true
+    pars: bar347•apply, <addlong_<long_ewp_bar347•generation>_1>, <par1>, <par3>, <par4>
+    delay: 0.05
+  - self: true
+    pars: bar347•readback, <addlong_<long_ewp_bar347•generation>_1>, <par1>, <par3>, <par4>, final
+    delay: 2
+  exec:
+  - function: <save_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim_<zdo>|<string_ewp_bar188•nonce>|<addlong_1_<long_ewp_bar347•generation>>>
+      <save_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•holder_<zdo>> <save_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•lock_<addlong_<realtime>_3603>>
+- prefab: piece_chest_barrel
+  type: poke, bar347•apply
+  condition: >-
+    <int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'world•<string_bar188•world>' =
+    'world•<globalkey_enigma•world•id=unbound>' AND 'cid•<long_bar188•summoner>' != 'cid•0' AND '<string_ewp_bar188•nonce>' != '' AND
+    '<string_ewp_bar188•nonce>' = '<load_bar188•<string_bar188•world>•<long_bar188•summoner>•nonce>' AND
+    <load_pil188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•earned=0> = 1 AND '<par1>' = '<long_ewp_bar347•generation>' AND <par1> > 0 AND
+    <int_ewp_bar347•phase> = 1 AND <int_InUse> = 0 AND <item_*> = 0 AND <int_ewp_server_owned> = 1 AND 'c•<long_bar188•summoner>' != 'c•0' AND
+    '<string_ewp_bar188•nonce>' = '<load_bar188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•nonce>' AND
+    '<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>' != '' AND '<zdo>' =
+    '<load_bar188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•id>' AND
+    '<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>' =
+    '<zdo>|<string_ewp_bar188•nonce>|<par1>' AND
+    <addlong_0_<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•due=0>> <=
+    <realtime> AND
+    <sublong_<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•lock=0>_3600>
+    >= <realtime>
+  objects:
+  - prefab: cliff_ashlands*
+    maxDistance: 64
+    maxHeight: 24
+    filters:
+    - int, worldSerpent, 1
+    - int, enigma•privateTest•active, 0
+  - prefab: LocationProxy
+    maxDistance: 120
+    maxHeight: 32
+    filters:
+    - int, enigma•island•arrival, 1
+    - string, enigma•island•world, <globalkey_enigma•world•id=unbound>
+  objectsLimit: 1
+  data: bar347•applied
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    pars: bar347•readback, <par1>, <par2>, <par3>, <par4>
+    delay: 0.1
+- prefab: piece_chest_barrel
+  type: poke, bar347•readback
+  condition: <int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'world•<string_bar188•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'cid•<long_bar188•summoner>' != 'cid•0' AND '<string_ewp_bar188•nonce>' != '' AND '<string_ewp_bar188•nonce>' = '<load_bar188•<string_bar188•world>•<long_bar188•summoner>•nonce>'
+    AND <load_pil188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•earned=0> = 1 AND '<par1>' = '<long_ewp_bar347•generation>' AND <par1> > 0 AND <int_ewp_bar347•phase>
+    = 2 AND <int_ewp_bar347•releasePending> = 0 AND <int_InUse> = 0 AND <int_ewp_server_owned> = 1 AND ('<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>'
+    = '' OR '<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>' = '<zdo>|<string_ewp_bar188•nonce>|<par1>'
+    OR '<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>' = '')
+  data: bar347•cleared
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    pars: bar347•releaseOwner, <par1>
+    delay: 0.001
+  - target: <par2>
+    pars: bar347•ready, <par3>, <par4>
+  filter: bar188•supplies
+  exec:
+  - function: <save_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•due_<addlong_<long_ewp_barHour•issued=<realtime>>_3600>>
+    condition: '''<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>'' != '''' AND (''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>''
+      = ''<zdo>|<string_ewp_bar188•nonce>|<par1>'' OR ''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>''
+      = '''') AND NOT (''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•settled>'' = ''<zdo>|<string_ewp_bar188•nonce>|<par1>'')
+      AND <addlong_0_<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•due=0>> < <addlong_<long_ewp_barHour•issued=<realtime>>_3600>'
+  - function: <save_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•settled_<zdo>|<string_ewp_bar188•nonce>|<par1>>
+    condition: '''<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>'' != '''' AND (''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>''
+      = ''<zdo>|<string_ewp_bar188•nonce>|<par1>'' OR ''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>''
+      = '''') AND NOT (''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•settled>'' = ''<zdo>|<string_ewp_bar188•nonce>|<par1>'')'
+  - function: <clear_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim> <clear_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•holder>
+      <clear_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•lock>
+    condition: '''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>'' = ''<zdo>|<string_ewp_bar188•nonce>|<par1>'''
+- prefab: piece_chest_barrel
+  type: poke, bar347•readback
+  condition: <int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'world•<string_bar188•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'cid•<long_bar188•summoner>' != 'cid•0' AND '<string_ewp_bar188•nonce>' != '' AND '<string_ewp_bar188•nonce>' = '<load_bar188•<string_bar188•world>•<long_bar188•summoner>•nonce>'
+    AND <load_pil188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•earned=0> = 1 AND '<par1>' = '<long_ewp_bar347•generation>' AND <par1> > 0 AND <int_ewp_bar347•phase>
+    = 2 AND <int_ewp_bar347•releasePending> = 0 AND <int_InUse> = 0 AND <int_ewp_server_owned> != 1 AND ('<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>'
+    = '' OR '<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>' = '<zdo>|<string_ewp_bar188•nonce>|<par1>'
+    OR '<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>' = '')
+  data: bar347•clearedUnlocked
+  injectData: true
+  triggerRules: false
+  filter: bar188•supplies
+  poke:
+  - target: <par2>
+    pars: bar347•ready, <par3>, <par4>
+  exec:
+  - function: <save_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•due_<addlong_<long_ewp_barHour•issued=<realtime>>_3600>>
+    condition: '''<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>'' != '''' AND (''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>''
+      = ''<zdo>|<string_ewp_bar188•nonce>|<par1>'' OR ''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>''
+      = '''') AND NOT (''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•settled>'' = ''<zdo>|<string_ewp_bar188•nonce>|<par1>'')
+      AND <addlong_0_<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•due=0>> < <addlong_<long_ewp_barHour•issued=<realtime>>_3600>'
+  - function: <save_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•settled_<zdo>|<string_ewp_bar188•nonce>|<par1>>
+    condition: '''<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>'' != '''' AND (''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>''
+      = ''<zdo>|<string_ewp_bar188•nonce>|<par1>'' OR ''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>''
+      = '''') AND NOT (''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•settled>'' = ''<zdo>|<string_ewp_bar188•nonce>|<par1>'')'
+  - function: <clear_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim> <clear_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•holder>
+      <clear_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•lock>
+    condition: '''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>'' = ''<zdo>|<string_ewp_bar188•nonce>|<par1>'''
+- prefab: piece_chest_barrel
+  type: poke, bar347•readback
+  condition: (<int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'world•<string_bar188•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'cid•<long_bar188•summoner>' != 'cid•0' AND '<string_ewp_bar188•nonce>' != '' AND '<string_ewp_bar188•nonce>' = '<load_bar188•<string_bar188•world>•<long_bar188•summoner>•nonce>'
+    AND <load_pil188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•earned=0> = 1 AND '<par1>' = '<long_ewp_bar347•generation>' AND <par1> > 0 AND <int_ewp_bar347•phase>
+    = 1) AND 'v•<par5>' = 'v•final'
+  data: bar347•cleared
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    pars: bar347•releaseOwner, <par1>
+    delay: 0.001
+  - target: <par2>
+    pars: bar347•refused, <par3>, <par4>
+  exec:
+  - function: <clear_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim> <clear_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•holder>
+      <clear_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•lock>
+    condition: '''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>'' = ''<zdo>|<string_ewp_bar188•nonce>|<par1>'' AND <par5=0> = 0 AND
+      <addlong_<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•lock=0>_-3596> >= <realtime>'
+  fallback: true
+- prefab: piece_chest_barrel
+  type: poke, bar347•readback
+  condition: (<int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'world•<string_bar188•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'cid•<long_bar188•summoner>' != 'cid•0' AND '<string_ewp_bar188•nonce>' != '' AND '<string_ewp_bar188•nonce>' = '<load_bar188•<string_bar188•world>•<long_bar188•summoner>•nonce>'
+    AND <load_pil188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•earned=0> = 1 AND '<par1>' = '<long_ewp_bar347•generation>' AND <par1> > 0 AND <int_ewp_bar347•phase>
+    = 2 AND <int_ewp_bar347•releasePending> = 0 AND <int_ewp_server_owned> = 1 AND <long_ewp_barHour•issued=0> = 0) AND 'v•<par5>' = 'v•final'
+  data: bar347•releasedHold
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    pars: bar347•releaseOwner, <par1>
+    delay: 0.001
+  - target: <par2>
+    pars: bar347•held, <par3>, <par4>
+  fallback: true
+- prefab: piece_chest_barrel
+  type: poke, bar347•readback
+  condition: '''v•<par5>'' = ''v•final'' AND ((<int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND ''world•<string_bar188•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''cid•<long_bar188•summoner>'' != ''cid•0'' AND ''<string_ewp_bar188•nonce>'' != '''' AND ''<string_ewp_bar188•nonce>'' = ''<load_bar188•<string_bar188•world>•<long_bar188•summoner>•nonce>'' AND <load_pil188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•earned=0> = 1 AND ''<par1>'' = ''<long_ewp_bar347•generation>'' AND <par1> > 0 AND <int_ewp_bar347•phase> = 2 AND <int_ewp_bar347•releasePending> = 0 AND <int_ewp_server_owned> = 1 AND <long_ewp_barHour•issued=0> > 0 AND (''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>'' = '''' OR ''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>'' = ''<zdo>|<string_ewp_bar188•nonce>|<par1>'')))'
+  data: bar347•cleared
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    pars: bar347•releaseOwner, <par1>
+    delay: 0.001
+  - target: <par2>
+    pars: bar347•held, <par3>, <par4>
+  exec:
+  - function: <save_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•due_<addlong_<long_ewp_barHour•issued=0>_3600>>
+    condition: '''<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>'' != '''' AND (''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>''
+      = ''<zdo>|<string_ewp_bar188•nonce>|<par1>'' OR ''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>'' = '''') AND NOT (''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•settled>''
+      = ''<zdo>|<string_ewp_bar188•nonce>|<par1>'') AND <addlong_0_<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•due=0>> < <addlong_<long_ewp_barHour•issued=0>_3600>'
+  - function: <save_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•settled_<zdo>|<string_ewp_bar188•nonce>|<par1>>
+    condition: '''<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>'' != '''' AND (''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>''
+      = ''<zdo>|<string_ewp_bar188•nonce>|<par1>'' OR ''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>'' = '''') AND NOT (''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•settled>''
+      = ''<zdo>|<string_ewp_bar188•nonce>|<par1>'')'
+  - function: <clear_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim> <clear_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•holder>
+      <clear_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•lock>
+    condition: '''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>'' = ''<zdo>|<string_ewp_bar188•nonce>|<par1>'''
+  fallback: true
+- prefab: piece_chest_barrel
+  type: poke, bar347•readback
+  condition: (<int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'world•<string_bar188•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'cid•<long_bar188•summoner>' != 'cid•0' AND '<string_ewp_bar188•nonce>' != '' AND '<string_ewp_bar188•nonce>' = '<load_bar188•<string_bar188•world>•<long_bar188•summoner>•nonce>'
+    AND <load_pil188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•earned=0> = 1 AND '<par1>' = '<long_ewp_bar347•generation>' AND <par1> > 0 AND <int_ewp_bar347•phase>
+    = 2 AND <int_ewp_bar347•releasePending> = 0 AND <int_ewp_server_owned> != 1 AND <long_ewp_barHour•issued=0> = 0) AND 'v•<par5>' = 'v•final'
+  poke:
+  - target: <par2>
+    pars: bar347•held, <par3>, <par4>
+  fallback: true
+- prefab: piece_chest_barrel
+  type: poke, bar347•readback
+  condition: '''v•<par5>'' = ''v•final'' AND ((<int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND ''world•<string_bar188•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''cid•<long_bar188•summoner>'' != ''cid•0'' AND ''<string_ewp_bar188•nonce>'' != '''' AND ''<string_ewp_bar188•nonce>'' = ''<load_bar188•<string_bar188•world>•<long_bar188•summoner>•nonce>'' AND <load_pil188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•earned=0> = 1 AND ''<par1>'' = ''<long_ewp_bar347•generation>'' AND <par1> > 0 AND <int_ewp_bar347•phase> = 2 AND <int_ewp_bar347•releasePending> = 0 AND <int_ewp_server_owned> != 1 AND <long_ewp_barHour•issued=0> > 0 AND (''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>'' = '''' OR ''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>'' = ''<zdo>|<string_ewp_bar188•nonce>|<par1>'')))'
+  poke:
+  - target: <par2>
+    pars: bar347•held, <par3>, <par4>
+  data: bar347•clearedUnlocked
+  triggerRules: false
+  injectData: true
+  exec:
+  - function: <save_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•due_<addlong_<long_ewp_barHour•issued=0>_3600>>
+    condition: '''<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>'' != '''' AND (''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>''
+      = ''<zdo>|<string_ewp_bar188•nonce>|<par1>'' OR ''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>'' = '''') AND NOT (''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•settled>''
+      = ''<zdo>|<string_ewp_bar188•nonce>|<par1>'') AND <addlong_0_<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•due=0>> < <addlong_<long_ewp_barHour•issued=0>_3600>'
+  - function: <save_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•settled_<zdo>|<string_ewp_bar188•nonce>|<par1>>
+    condition: '''<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>'' != '''' AND (''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>''
+      = ''<zdo>|<string_ewp_bar188•nonce>|<par1>'' OR ''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>'' = '''') AND NOT (''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•settled>''
+      = ''<zdo>|<string_ewp_bar188•nonce>|<par1>'')'
+  - function: <clear_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim> <clear_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•holder>
+      <clear_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•lock>
+    condition: '''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>'' = ''<zdo>|<string_ewp_bar188•nonce>|<par1>'''
+  fallback: true
+- prefab: piece_chest_barrel
+  type: poke, bar347•reserve
+  condition: <int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'world•<string_bar188•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'cid•<long_bar188•summoner>' != 'cid•0' AND '<string_ewp_bar188•nonce>' != '' AND '<string_ewp_bar188•nonce>' = '<load_bar188•<string_bar188•world>•<long_bar188•summoner>•nonce>'
+    AND <load_pil188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•earned=0> = 1 AND '<globalkey_enigma•world•id=unbound>' = '<par2>' AND 'cid•<par3>' != 'cid•0' AND
+    '<par4>' != '0' AND <int_ewp_bar347•phase> = 2 AND <int_ewp_bar347•releasePending> = 0
+  poke:
+  - self: true
+    pars: bar347•readback, <long_ewp_bar347•generation>, <par1>, <par3>, <par4>
+    delay: 0.05
+  - self: true
+    pars: bar347•readback, <long_ewp_bar347•generation>, <par1>, <par3>, <par4>, final
+    delay: 0.2
+- prefab: piece_chest_barrel
+  type: poke, bar347•reserve
+  condition: <int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'world•<string_bar188•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'cid•<long_bar188•summoner>' != 'cid•0' AND '<string_ewp_bar188•nonce>' != '' AND '<string_ewp_bar188•nonce>' = '<load_bar188•<string_bar188•world>•<long_bar188•summoner>•nonce>'
+    AND <load_pil188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•earned=0> = 1 AND '<globalkey_enigma•world•id=unbound>' = '<par2>' AND 'cid•<par3>' != 'cid•0' AND
+    '<par4>' != '0' AND <int_ewp_bar347•releasePending> = 1
+  poke:
+  - self: true
+    pars: bar347•releaseOwner, <long_ewp_bar347•generation>
+  - target: <par1>
+    pars: bar347•held, <par3>, <par4>
+- prefab: piece_chest_barrel
+  type: poke, bar347•reserve
+  condition: <int_bar188•barrel> = 1 AND ('<string_ewp_bar188•nonce>' = '' OR '<string_ewp_bar188•nonce>' != '<load_bar188•<string_bar188•world>•<long_bar188•summoner>•nonce>')
+  poke:
+  - target: <par1>
+    pars: bar347•unknown, <par3>, <par4>
+- prefab: piece_chest_barrel
+  type: poke, bar347•reserve
+  condition: <int_bar188•barrel> = 1
+  fallback: true
+  poke:
+  - target: <par1>
+    pars: bar347•refused, <par3>, <par4>
+- prefab: Player
+  type: poke, bar347•refused
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Empty and close the barrel at its sky building site.
+    3: int, 0
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>''
+    = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND ''cid•<cid>'' = ''cid•<par1>'' AND ''<owner>''
+    = ''<par2>'''
+- prefab: Player
+  type: poke, bar347•ready
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Builder’s Barrel refilled.</color><enigma•commandHud•upper>
+    3: int, 0
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>''
+    = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND ''cid•<cid>'' = ''cid•<par1>'' AND ''<owner>''
+    = ''<par2>'''
+- prefab: Player
+  type: poke, bar347•held
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Refill pending; leave the supplies in the barrel.
+    3: int, 0
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>''
+    = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND ''cid•<cid>'' = ''cid•<par1>'' AND ''<owner>''
+    = ''<par2>'''
+- prefab: Player
+  type: poke, bar347•unknown
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>''
+    = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND ''cid•<cid>'' = ''cid•<par1>'' AND ''<owner>''
+    = ''<par2>'''
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Couldn’t confirm your barrel; supplies untouched.
+    3: int, 0
+- prefab: piece_chest_barrel
+  type: poke, bar188•remove
+  condition: <int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'world•<string_bar188•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'cid•<long_bar188•summoner>' != 'cid•0' AND '<string_ewp_bar188•nonce>' != '' AND '<string_ewp_bar188•nonce>' = '<load_bar188•<string_bar188•world>•<long_bar188•summoner>•nonce>'
+    AND 'cid•<long_bar188•summoner>' = 'cid•<par2>' AND 'world•<string_bar188•world>' = 'world•<par3>' AND 'nonce•<string_ewp_bar188•nonce>' = 'nonce•<par4>'
+  fallback: true
+  poke:
+  - target: <par1>
+    pars: bar347•removeBlocked, <eq_<int_ewp_bar347•phase>•<int_ewp_bar347•releasePending>_0•0>, <eq_<int_InUse>•<item_*>_0•0>
+- prefab: Player
+  type: poke, bar347•removeBlocked
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, <enigma•barrelRemoval•reply<par1>•<par2>>
+    3: int, 0
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>''
+    = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖")'
+- prefab: piece_chest_barrel
+  type: poke, bar347•reserve
+  condition: <int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'world•<string_bar188•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'cid•<long_bar188•summoner>' != 'cid•0' AND '<string_ewp_bar188•nonce>' != '' AND '<string_ewp_bar188•nonce>' = '<load_bar188•<string_bar188•world>•<long_bar188•summoner>•nonce>'
+    AND <load_pil188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•earned=0> = 1 AND '<globalkey_enigma•world•id=unbound>' = '<par2>' AND 'cid•<par3>' != 'cid•0' AND
+    '<par4>' != '0' AND <int_ewp_bar347•phase> = 1 AND <int_ewp_bar347•releasePending> = 0
+  poke:
+  - self: true
+    pars: bar347•apply, <long_ewp_bar347•generation>, <par1>, <par3>, <par4>
+    delay: 0.05
+  - self: true
+    pars: bar347•readback, <long_ewp_bar347•generation>, <par1>, <par3>, <par4>, final
+    delay: 2
+- prefab: piece_chest_barrel
+  type: poke, bar347•releaseOwner
+  condition: <int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'world•<string_bar188•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'cid•<long_bar188•summoner>' != 'cid•0' AND '<string_ewp_bar188•nonce>' != '' AND '<string_ewp_bar188•nonce>' = '<load_bar188•<string_bar188•world>•<long_bar188•summoner>•nonce>'
+    AND '<par1>' = '<long_ewp_bar347•generation>' AND <par1> > 0 AND <int_ewp_bar347•releasePending> = 1 AND '<string_ewp_bar347•priorPid>' != '' AND '<string_ewp_bar347•priorPid>'
+    != 'Server' AND '<string_ewp_bar347•priorBody>' != ''
+  poke:
+  - target: <string_ewp_bar347•priorBody>
+    pars: bar347•priorPeer, <zdo>, <par1>, <long_ewp_bar347•priorPeer>, <long_ewp_bar347•priorCid>, <string_ewp_bar347•priorPid>
+  - self: true
+    pars: bar347•noPriorPeer, <par1>
+    delay: 0.05
+- prefab: Player
+  type: poke, bar347•priorPeer
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>''
+    = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND ''<owner>'' = ''<par3>'' AND ''cid•<cid>'' =
+    ''cid•<par4>'' AND ''<pid>'' = ''<par5>'''
+  poke:
+  - target: <par1>
+    pars: bar347•restoreExact, <par2>, <owner>, <zdo>, <cid>, <pid>
+- prefab: piece_chest_barrel
+  type: poke, bar347•restoreExact
+  condition: <int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'world•<string_bar188•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'cid•<long_bar188•summoner>' != 'cid•0' AND '<string_ewp_bar188•nonce>' != '' AND '<string_ewp_bar188•nonce>' = '<load_bar188•<string_bar188•world>•<long_bar188•summoner>•nonce>'
+    AND '<par1>' = '<long_ewp_bar347•generation>' AND <par1> > 0 AND <int_ewp_bar347•releasePending> = 1 AND '<par2>' = '<long_ewp_bar347•priorPeer>' AND '<par3>' = '<string_ewp_bar347•priorBody>'
+    AND 'cid•<par4>' = 'cid•<long_ewp_bar347•priorCid>' AND '<par5>' = '<string_ewp_bar347•priorPid>'
+  data: bar347•ownerReleased
+  injectData: true
+  triggerRules: false
+  owner: <par2>
+- prefab: piece_chest_barrel
+  type: poke, bar347•releaseOwner
+  condition: <int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'world•<string_bar188•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'cid•<long_bar188•summoner>' != 'cid•0' AND '<string_ewp_bar188•nonce>' != '' AND '<string_ewp_bar188•nonce>' = '<load_bar188•<string_bar188•world>•<long_bar188•summoner>•nonce>'
+    AND '<par1>' = '<long_ewp_bar347•generation>' AND <par1> > 0 AND <int_ewp_bar347•releasePending> = 1 AND '<string_ewp_bar347•priorPid>' = 'Server' AND '<pid>' = 'Server' AND
+    'cid•<cid>' = 'cid•<long_ewp_bar347•priorCid>' AND '<owner>' = '<long_ewp_bar347•priorPeer>'
+  data: bar347•ownerReleased
+  injectData: true
+  triggerRules: false
+  owner: <long_ewp_bar347•priorPeer>
+  objects:
+  - prefab: Player
+    maxDistance: 3
+    maxHeight: 3
+    filters:
+    - long, playerID, <long_ewp_bar347•priorCid>
+    bannedFilters:
+    - int, dead, 1
+  objectsLimit: 1
+- prefab: piece_chest_barrel
+  type: poke, bar347•releaseOwner
+  condition: <int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'world•<string_bar188•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'cid•<long_bar188•summoner>' != 'cid•0' AND '<string_ewp_bar188•nonce>' != '' AND '<string_ewp_bar188•nonce>' = '<load_bar188•<string_bar188•world>•<long_bar188•summoner>•nonce>'
+    AND '<par1>' = '<long_ewp_bar347•generation>' AND <par1> > 0 AND <int_ewp_bar347•releasePending> = 1
+  data: bar347•ownerReleased
+  injectData: true
+  triggerRules: false
+  owner: '0'
+  fallback: true
+- prefab: piece_chest_barrel
+  type: poke, bar347•noPriorPeer
+  condition: <int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'world•<string_bar188•world>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND 'cid•<long_bar188•summoner>' != 'cid•0' AND '<string_ewp_bar188•nonce>' != '' AND '<string_ewp_bar188•nonce>' = '<load_bar188•<string_bar188•world>•<long_bar188•summoner>•nonce>'
+    AND '<par1>' = '<long_ewp_bar347•generation>' AND <par1> > 0 AND <int_ewp_bar347•releasePending> = 1
+  data: bar347•ownerReleased
+  injectData: true
+  triggerRules: false
+  owner: '0'
+- name: bar347•stage
+  ints:
+  - ewp_bar347•phase, 1
+  - ewp_bar347•releasePending, 0
+  longs:
+  - ewp_bar347•generation, <addlong_<long_ewp_bar347•generation>_1>
+  - ewp_bar347•priorPeer, <owner>
+  - ewp_bar347•priorCid, <addlong_0_<cid>>
+  strings:
+  - ewp_bar347•priorPid, <pid>
+  - ewp_bar347•priorBody, <pchar>
+- name: bar347•applied
+  containerSize: 4,2
+  items:
+  - prefab: Wood
+    stack: 50
+    pos: 0,0
+  - prefab: Stone
+    stack: 50
+    pos: 1,0
+  - prefab: RoundLog
+    stack: 50
+    pos: 2,0
+  - prefab: Grausten
+    stack: 50
+    pos: 3,0
+  - prefab: BlackMarble
+    stack: 50
+    pos: 0,1
+  - prefab: Blackwood
+    stack: 50
+    pos: 1,1
+  - prefab: Frostwood
+    stack: 50
+    pos: 2,1
+  - prefab: Tar
+    stack: 50
+    pos: 3,1
+  ints:
+  - ewp_bar347•phase, 2
+  longs:
+  - ewp_barHour•issued, <realtime>
+- name: bar347•cleared
+  ints:
+  - ewp_bar347•phase, 0
+  - ewp_bar347•releasePending, 1
+- name: bar347•clearedUnlocked
+  ints:
+  - ewp_bar347•phase, 0
+- name: bar347•releasedHold
+  ints:
+  - ewp_bar347•releasePending, 1
+- name: bar347•ownerReleased
+  ints:
+  - ewp_bar347•releasePending, 0
+- prefab: Player
+  type: poke, bar347•requestRegistered
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND ''<pid>'' != '''' AND ''<platform>'' !=
+    '''' AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))
+    AND ''<load_barHour•<globalkey_enigma•world•id=unbound>•<cid>•account>'' = ''<builderXP.Account>'''
+  exec:
+  - function: <clear_barHour•<globalkey_enigma•world•id=unbound>•<builderXP.Account>•claim> <clear_barHour•<globalkey_enigma•world•id=unbound>•<builderXP.Account>•holder> <clear_barHour•<globalkey_enigma•world•id=unbound>•<builderXP.Account>•lock>
+    condition: '''<load_barHour•<globalkey_enigma•world•id=unbound>•<builderXP.Account>•claim>'' != '''' AND <addlong_0_<load_barHour•<globalkey_enigma•world•id=unbound>•<builderXP.Account>•lock=0>>
+      <= <realtime>'
+  - function: <save++_barHour•refillRequest•bar188•<zdo>•serial>
+  poke:
+  - target: <load_barHour•<globalkey_enigma•world•id=unbound>•<builderXP.Account>•bar188•<cid>•id>
+    pars: bar347•arrive, <zdo>, <cid>, <owner>, <builderXP.Account>, <x>, <z>, <y>, <load_barHour•refillRequest•bar188•<zdo>•serial>
+  - self: <ne_<load_barHour•refillRequest•bar188•<zdo>•serial>_<load_barHour•refillRequest•bar188•<zdo>•verified=0>>
+    pars: bar347•findOlder
+- prefab: Player
+  type: poke, bar347•findOlder
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND ''<pid>'' != '''' AND ''<platform>'' !=
+    '''' AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))
+    AND ''<load_barHour•<globalkey_enigma•world•id=unbound>•<cid>•account>'' = ''<builderXP.Account>'''
+  poke:
+  - prefab: piece_chest_barrel
+    maxDistance: 3
+    maxHeight: 3
+    limit: 1
+    random: false
+    filters:
+    - int, bar188•barrel, 1
+    - string, bar188•world, <globalkey_enigma•world•id=unbound>
+    - long, bar188•summoner, <cid>
+    pars: bar347•arrive, <zdo>, <cid>, <owner>, <builderXP.Account>, <x>, <z>, <y>, <load_barHour•refillRequest•bar188•<zdo>•serial>
+  - self: <ne_<load_barHour•refillRequest•bar188•<zdo>•serial>_<load_barHour•refillRequest•bar188•<zdo>•verified=0>>
+    pars: bar347•unknown, <cid>, <owner>
+- prefab: piece_chest_barrel
+  type: poke, bar347•arrive
+  condition: <int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'w•<string_bar188•world>' = 'w•<globalkey_enigma•world•id=unbound>'
+    AND 'c•<long_bar188•summoner>' != 'c•0' AND '<string_ewp_bar188•nonce>' != '' AND '<string_ewp_bar188•nonce>' = '<load_bar188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•nonce>'
+    AND '<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>' != '' AND ('<zdo>' = '<load_bar188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•id>'
+    OR <distance_<pos>_<load_bar188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•birthPos=0,0,-30000>> <= 0.10) AND 'cid•<par2>' = 'cid•<long_bar188•summoner>' AND
+    '<par4>' = '<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>' AND <add_<pow_<sub_<x>_<par5>>_2>_<pow_<sub_<z>_<par6>>_2>> <= 9 AND <abs_<sub_<y>_<par7>>>
+    <= 3
+  exec: <save_bar188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•id_<zdo>> <save_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•bar188•<long_bar188•summoner>•id_<zdo>>
+    <save_barHour•refillRequest•bar188•<par1>•verified_<par8>>
+  poke:
+  - self: true
+    pars: bar347•reserve, <par1>, <globalkey_enigma•world•id=unbound>, <par2>, <par3>, <load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>
+    delay: 0.02
+- prefab: piece_chest_barrel
+  type: poke, bar347•birthFill
+  condition: <int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'w•<string_bar188•world>' = 'w•<globalkey_enigma•world•id=unbound>'
+    AND 'c•<long_bar188•summoner>' != 'c•0' AND '<string_ewp_bar188•nonce>' != '' AND '<string_ewp_bar188•nonce>' = '<load_bar188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•nonce>'
+    AND '<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>' != '' AND '<zdo>' = '<load_bar188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•id>'
+  poke:
+  - target: <load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•holder>
+    pars: barHour•recover, <load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>
+  - self: true
+    pars: bar347•birthReserve
+    delay: 0.12
+- prefab: piece_chest_barrel
+  type: poke, bar347•birthReserve
+  condition: <int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'w•<string_bar188•world>' = 'w•<globalkey_enigma•world•id=unbound>'
+    AND 'c•<long_bar188•summoner>' != 'c•0' AND '<string_ewp_bar188•nonce>' != '' AND '<string_ewp_bar188•nonce>' = '<load_bar188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•nonce>'
+    AND '<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>' != '' AND '<zdo>' = '<load_bar188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•id>'
+  exec:
+  - function: <clear_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim> <clear_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•holder>
+      <clear_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•lock>
+    condition: '''<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•claim>'' != '''' AND <addlong_0_<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•lock=0>>
+      <= <realtime>'
+  poke:
+  - self: true
+    pars: bar347•reserve, 0:0, <globalkey_enigma•world•id=unbound>, <long_bar188•summoner>, 1, <load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>
+- prefab: piece_chest_barrel
+  type: poke, barHour•recover
+  condition: <int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'w•<string_bar188•world>' = 'w•<globalkey_enigma•world•id=unbound>'
+    AND 'c•<long_bar188•summoner>' != 'c•0' AND '<string_ewp_bar188•nonce>' != '' AND '<string_ewp_bar188•nonce>' = '<load_bar188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•nonce>'
+    AND '<par1>' = '<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>' AND '<zdo>' = '<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•holder>'
+    AND <int_ewp_bar347•phase> > 0
+  poke:
+  - self: true
+    pars: bar347•readback, <long_ewp_bar347•generation>, 0:0, <long_bar188•summoner>, 1
+  - self: true
+    pars: bar347•readback, <long_ewp_bar347•generation>, 0:0, <long_bar188•summoner>, 1, final
+    delay: 0.07
+- prefab: piece_chest_barrel
+  type: poke, bar347•reserve
+  condition: <int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'w•<string_bar188•world>' = 'w•<globalkey_enigma•world•id=unbound>'
+    AND 'c•<long_bar188•summoner>' != 'c•0' AND '<string_ewp_bar188•nonce>' != '' AND '<string_ewp_bar188•nonce>' = '<load_bar188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•nonce>'
+    AND '<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>' != '' AND '<zdo>' = '<load_bar188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•id>'
+    AND '<par2>' = '<globalkey_enigma•world•id=unbound>' AND '<par5>' = '<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>' AND <int_ewp_bar347•phase>
+    = 0 AND <int_ewp_bar347•releasePending> = 0 AND <addlong_0_<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•due=0>>
+    > <realtime> AND <addlong_0_<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•due=0>> >= <addlong_<long_ewp_barHour•issued=0>_3600>
+  poke:
+  - target: <par1>
+    pars: bar347•cooldown, <par3>, <par4>, <ceil_<div_<sublong_<addlong_0_<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•due=0>>_<realtime>>_60>>
+- prefab: piece_chest_barrel
+  type: poke, bar347•reserve
+  condition: <int_bar188•barrel> = 1 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND 'w•<string_bar188•world>' = 'w•<globalkey_enigma•world•id=unbound>'
+    AND 'c•<long_bar188•summoner>' != 'c•0' AND '<string_ewp_bar188•nonce>' != '' AND '<string_ewp_bar188•nonce>' = '<load_bar188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•nonce>'
+    AND '<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>' != '' AND '<zdo>' = '<load_bar188•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•id>'
+    AND '<par2>' = '<globalkey_enigma•world•id=unbound>' AND '<par5>' = '<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>' AND <int_ewp_bar347•phase>
+    = 0 AND <int_ewp_bar347•releasePending> = 0 AND <addlong_<long_ewp_barHour•issued=0>_3600> > <realtime> AND <addlong_0_<load_barHour•<globalkey_enigma•world•id=unbound>•<load_barHour•<globalkey_enigma•world•id=unbound>•<long_bar188•summoner>•account>•due=0>>
+    < <addlong_<long_ewp_barHour•issued=0>_3600>
+  poke:
+  - target: <par1>
+    pars: bar347•cooldown, <par3>, <par4>, <ceil_<div_<sublong_<addlong_<long_ewp_barHour•issued=0>_3600>_<realtime>>_60>>
+- prefab: Player
+  type: poke, bar347•cooldown
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND ''<pid>'' != '''' AND ''<platform>'' !=
+    '''' AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))
+    AND ''cid•<par1>'' = ''cid•<cid>'' AND ''peer•<par2>'' = ''peer•<owner>'''
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Shared barrel refill ready in <par3> min.
+    3: int, 0
+- prefab: piece_chest_barrel
+  type: poke, bar347•timeout
+  condition: <int_bar188•barrel> = 1 AND <par1> > 0 AND <par1> = <long_ewp_bar347•generation> AND <int_ewp_bar347•phase> > 0
+  poke:
+  - self: true
+    pars: bar347•readback, <par1>, <par2>, <par3>, <par4>, final
+- value: enigma•barrelRemoval•replytrue•true, Stand beside your barrel.
+- value: enigma•barrelRemoval•replytrue•false, Empty and close your barrel first.
+- value: enigma•barrelRemoval•replyfalse•true, Refill pending. Try again when it finishes.
+- value: enigma•barrelRemoval•replyfalse•false, Refill pending. Try again when it finishes.

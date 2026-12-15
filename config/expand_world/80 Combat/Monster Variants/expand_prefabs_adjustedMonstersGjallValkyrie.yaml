@@ -1,0 +1,123 @@
+
+# Gjall and Valkyrie attacks immobilize players and strike shields twice.
+
+# Makes Gjall able to see through the mist
+- prefab: Gjall
+  type: create
+  bannedFilter: int, enigma•p01•presentationPrepared, 1
+  data: enigma•publicTravel•mistPrepare
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•p01•mistPresentation
+    delay: 0.1
+- prefab: Gjall
+  type: state, *
+  filter: int, level, 2;2147483647
+  condition: <int_level> >= 2 AND <int_level> <= 2147483647
+  chance: 0.2
+  spawn:
+  - prefab: fx_Queen_Death
+    delay: 1.3
+  - prefab: sfx_HiveQueen_alerted
+    delay: 0
+  - prefab: MistArea
+    data: int, gjallMist, 1
+    triggerRules: true
+    delay: 3
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: MistArea,sfx_HiveQueen_alerted
+    maxDistance: 20
+    maxHeight: 30
+- prefab: MistArea
+  type: create
+  filter: int, gjallMist, 1
+  remove: true
+  removeDelay: 120
+- prefab: Gjall
+  type: state, action attack_eggs
+  filter: int, level, 3;2147483647
+  poke:
+  - prefab: Player
+    limit: 3
+    maxDistance: 40
+    parameter: gjallEntangle <zdo> gjall:<ticks>
+    delay: 0
+- prefab: Gjall
+  type: change, alert 1
+  filter: int, level, 3;2147483647
+  bannedFilter: int, tamed, 1
+  poke:
+  - prefab: Player
+    limit: 3
+    maxDistance: 40
+    parameter: gjallEntangle <zdo> gjall:<ticks>
+    delay: 0
+- prefab: Player
+  type: poke, gjallEntangle
+  chance: 0.3
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - VikingShip, 15
+  - Raft, 15
+  - Karve, 15
+  - VikingShip_Ashlands, 15
+  spawns:
+  - fx_RootAshlands
+  objectRpc:
+  - name: RPC_Damage
+    1: hit, status=Immobilized
+  - name: Message
+    target: owner
+    1: enum_message, TopLeft
+    2: "string, The Gjall entangled you."
+    3: int, 0
+  poke:
+  - target: <par1>
+    pars: enigma•visualLink•blueSource, <zdo>, <par2>
+- prefab: Tick
+  type: state, freezeframe
+  chance: 0.2
+  poke:
+  - self: true
+    parameter: delayParasiteInjection
+    delay: 3
+- prefab: Tick
+  type: poke, delayParasiteInjection
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 2
+    maxHeight: 2
+    parameter: infectPlayerParasites <zdo> tick:<ticks>
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 20
+    maxHeight: 20
+    bannedFilters:
+    - int, dead, 1
+    filters:
+    - hasLanternRight
+    - hasLanternLeft
+    filterLimit: 1
+  - prefab: piece_dvergr_lantern,piece_dvergr_lantern_pole,Lantern_DN,Lantern_hooded,piece_hoodedlantern,piece_snowlantern,piece_Lavalantern
+    maxDistance: 22
+    maxHeight: 22
+  - prefab: piece_shieldgenerator
+    filterLimit: 5
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 1
+    - string, enigma•refuge•state, active
+    - float, fuel, 0;10
+    bannedFilter: float, fuel, 0
+    maxDistance: 36
+    maxHeight: 36
+  bannedObjectsLimit: 1;0
+- prefab: Gjall
+  type: poke, enigma•p01•mistPresentation
+  filter: int, enigma•p01•followPending, 1
+  data: enigma•publicTravel•mistApplied
+  injectData: false

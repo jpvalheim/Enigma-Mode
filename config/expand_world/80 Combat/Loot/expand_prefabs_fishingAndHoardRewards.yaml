@@ -1,0 +1,292 @@
+
+# Exclusive fishing contexts and Drowned Hoard.
+
+# Deep sea: Ocean biome plus the same supported exact vessel within 8 metres.
+# At most one material bonus is rolled, with a 60 percent chance.
+- prefab: Player
+  type: poke, enigma•fishing•context
+  biomes: Ocean
+  objects:
+  - prefab: Karve,VikingShip,VikingShip_Ashlands
+    maxDistance: 8
+    maxHeight: 12
+  - prefab: Raft
+    filter: int, fishmongerFishingRaft, 1
+    maxDistance: 8
+    maxHeight: 12
+  bannedGlobalKeys: enigma•fishingContext•disabled
+  poke:
+  - self: true
+    pars: rollFishingReward, <par1>
+    chance: 0.6
+  - self: true
+    pars: rollFishingSpecialFind
+  - self: true
+    pars: rollFishingEvents
+  - self: true
+    pars: enigma•hoard•qualityRoll, <par2>
+  objectsLimit: 1
+- prefab: Player
+  type: poke, enigma•fishing•context
+  bannedBiomes: Ocean
+  objects:
+  - prefab: Karve,VikingShip,VikingShip_Ashlands
+    maxDistance: 8
+    maxHeight: 12
+  - prefab: Raft
+    filter: int, fishmongerFishingRaft, 1
+    maxDistance: 8
+    maxHeight: 12
+  bannedGlobalKeys: enigma•fishingContext•disabled
+  poke:
+  - self: true
+    pars: rollFishingReward, <par1>
+    chance: 0.4
+  - self: true
+    pars: rollFishingSpecialFind
+  - self: true
+    pars: rollFishingEvents
+  objectsLimit: 1
+- prefab: Player
+  type: poke, enigma•fishing•context
+  # If neither vessel route admitted, the same vessel search found no match.
+  fallback: true
+  bannedGlobalKeys: enigma•fishingContext•disabled
+  poke:
+  - self: true
+    pars: rollFishingReward, <par1>
+    chance: 0.25
+  - self: true
+    pars: rollFishingSpecialFind
+  - self: true
+    pars: rollFishingEvents
+- prefab: Player
+  type: poke, enigma•hoard•qualityRoll 1
+  chance: 0.0005
+  poke:
+  - self: true
+    parameter: enigma•hoard•begin
+- prefab: Player
+  type: poke, enigma•hoard•qualityRoll 2
+  chance: 0.001
+  poke:
+  - self: true
+    parameter: enigma•hoard•begin
+- prefab: Player
+  type: poke, enigma•hoard•qualityRoll 3;12
+  chance: 0.0015
+  poke:
+  - self: true
+    parameter: enigma•hoard•begin
+- prefab: Player
+  type: poke, enigma•hoard•begin
+  bannedGlobalKeys: enigma•drownedHoard•disabled
+  spawn:
+  - prefab: FireFlies
+    pos: 0,0,<sub_30_<y>>
+    data: fh346•root
+    triggerRules: true
+  biomes: Ocean
+  condition: <snap> < 24
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: FireFlies
+    filter: int, fh346•site, 1
+    maxDistance: 100
+    maxHeight: 100
+  - prefab: Piece
+    maxDistance: 15
+  - prefab: Serpent,BonemawSerpent,Leech
+    maxDistance: 100
+- prefab: FireFlies
+  type: poke, enigma•hoard•crates 2
+  spawn:
+  - prefab: CargoCrate
+    pos: 6,4,0
+    data: <boxRoller>
+  - prefab: CargoCrate
+    pos: -6,-4,0
+    data: <boxRoller>
+  filter: int, fh346•site, 1
+  condition: <int_fh346•stage> = 1
+  data: int, fh346•stage, 2
+  injectData: true
+- prefab: FireFlies
+  type: poke, enigma•hoard•crates 3
+  spawn:
+  - prefab: CargoCrate
+    pos: 7,4,0
+    data: <boxRoller>
+  - prefab: CargoCrate
+    pos: -7,-4,0
+    data: <boxRoller>
+  - prefab: CargoCrate
+    pos: 0,8,0
+    data: <boxRoller>
+  filter: int, fh346•site, 1
+  condition: <int_fh346•stage> = 1
+  data: int, fh346•stage, 2
+  injectData: true
+- prefab: FireFlies
+  type: poke, enigma•hoard•crates 4
+  spawn:
+  - prefab: CargoCrate
+    pos: 7,5,0
+    data: <boxRoller>
+  - prefab: CargoCrate
+    pos: -7,-5,0
+    data: <boxRoller>
+  - prefab: CargoCrate
+    pos: 5,-7,0
+    data: <boxRoller>
+  - prefab: CargoCrate
+    pos: -5,7,0
+    data: <boxRoller>
+  filter: int, fh346•site, 1
+  condition: <int_fh346•stage> = 1
+  data: int, fh346•stage, 2
+  injectData: true
+- prefab: FireFlies
+  type: poke, enigma•hoard•crates 5
+  spawn:
+  - prefab: CargoCrate
+    pos: 8,5,0
+    data: <boxRoller>
+  - prefab: CargoCrate
+    pos: -8,-5,0
+    data: <boxRoller>
+  - prefab: CargoCrate
+    pos: 5,-8,0
+    data: <boxRoller>
+  - prefab: CargoCrate
+    pos: -5,8,0
+    data: <boxRoller>
+  - prefab: CargoCrate
+    pos: 0,10,0
+    data: <boxRoller>
+  filter: int, fh346•site, 1
+  condition: <int_fh346•stage> = 1
+  data: int, fh346•stage, 2
+  injectData: true
+- prefab: FireFlies
+  type: poke, enigma•hoard•warning
+  objectRpc: []
+  poke:
+  - self: true
+    parameter: enigma•hoard•threats
+    delay: 10
+  - prefab: Player
+    maxDistance: 100
+    maxHeight: 30
+    pars: fh346•warning
+  filter: int, fh346•site, 1
+  objects:
+  - prefab: Player
+    maxDistance: 120
+    maxHeight: 40
+  condition: <int_fh346•stage> = 2
+  data: fh346•warned
+  injectData: true
+- prefab: FireFlies
+  type: poke, enigma•hoard•threats
+  spawn:
+  - prefab: <enigma•hoard•threatFamily>
+    pos: 28,8,0
+    data: enigma•hoard•threat
+  - prefab: <enigma•hoard•threatFamily>
+    pos: -28,-8,0
+    data: enigma•hoard•threat
+  - prefab: <enigma•hoard•threatFamily>
+    pos: 8,-28,0
+    data: enigma•hoard•threat
+    chance: 0.5
+  poke:
+  - self: true
+    parameter: enigma•hoard•secondGroup
+    chance: 0.15
+    delay: 0.05
+  - self: true
+    pars: fh346•retire
+    delay: 5
+  filter: int, fh346•site, 1
+  objects:
+  - prefab: Player
+    maxDistance: 120
+    maxHeight: 40
+  condition: <int_fh346•stage> = 3
+  data: fh346•settled
+  injectData: true
+- prefab: FireFlies
+  type: poke, enigma•hoard•secondGroup
+  spawn:
+  - prefab: <enigma•hoard•threatFamily>
+    pos: -35,16,0
+    data: enigma•hoard•threat
+  - prefab: <enigma•hoard•threatFamily>
+    pos: 35,-16,0
+    data: enigma•hoard•threat
+  filter: int, fh346•site, 1
+  condition: <int_fh346•stage> = 4
+- prefab: shipwreck_karve_chest
+  type: create
+  biomes: Ocean
+  bannedFilters:
+  - int, enigma•gemstoneCache•attempted, 1
+  - int, enigma•gemstoneCache•started, 1
+  - int, enigma•gemstoneCache•enriched, 1
+  data: int, enigma•gemstoneCache•attempted, 1
+  injectData: true
+  spawn:
+  - prefab: FireFlies
+    data: enigma219•connect•parent•enigma•gemstoneCache•router
+    connect: <zdo>
+    triggerRules: true
+    chance: 0.20
+- prefab: FireFlies
+  type: create
+  filter: int, enigma•gemstoneCache•router, 1
+  poke:
+  - target: <connected>
+    parameter: enigma•gemstoneCache•tier1
+  remove: true
+  removeDelay: 1
+- prefab: shipwreck_karve_chest
+  type: poke, enigma•gemstoneCache•tier1
+  bannedFilter: int, enigma•gemstoneCache•started, 1
+  data: enigma•gemstoneCache•started•1
+  injectData: true
+  spawn:
+  - prefab: FireFlies
+    data: enigma219•connect•parent•enigma•gemstoneCache•rollLow
+    connect: <zdo>
+    triggerRules: true
+  poke:
+  - self: true
+    parameter: enigma•gemstoneCache•finalize
+    delay: 2
+- prefab: FireFlies
+  type: create
+  filter: int, enigma•gemstoneCache•rollLow, 1
+  poke:
+  - target: <connected>
+    parameter: enigma•gemstoneCache•addLow
+  remove: true
+  removeDelay: 1
+- prefab: shipwreck_karve_chest
+  type: poke, enigma•gemstoneCache•addLow
+  filter: int, enigma•gemstoneCache•started, 1
+  addItems: <enigma•gemstoneCache•gem>, <randi_5_10>
+  # Inventory.Load consumes updated items on this same chest. Regeneration here
+  # would orphan tier1's already-queued finalize timer on the original identity.
+  injectData: true
+- prefab: shipwreck_karve_chest
+  types:
+  - poke, enigma•gemstoneCache•finalize
+  - change, InUse 0
+  filter: int, enigma•gemstoneCache•started, 1
+  bannedFilter: int, enigma•gemstoneCache•enriched, 1
+  condition: <int_InUse> = 0
+  data: enigma•gemstoneCache•complete
+  # Terminal presentation refresh retains the inventory. Never replace an open
+  # chest; closing it resumes this exact pending completion without polling.
+  injectData: false

@@ -1,0 +1,353 @@
+- value: enigma•hud•gapSeconds, 15
+- prefab: Player
+  separate: true
+  types:
+  - create
+  - state, join
+  data: enigma•hud•resetSession
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 0
+    delay: 1
+- prefab: Player
+  type: poke, enigma•hud•enqueue
+  condition: '''<par1>'' != ''<string_ewp_enigma•hud•lastText>'' OR <time> >= <float_ewp_enigma•hud•dedupUntil>'
+  data: enigma•hud•reserve
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•hud•displaySlot, <long_ewp_enigma•hud•session>, <addlong_<long_ewp_enigma•hud•queuedSlot>_1>, <par1>, <float_ewp_enigma•hud•fifoShift>, <par5>, <par6>
+    delay: <add_<max_0_<sub_<float_ewp_enigma•hud•next>_<time>>>_0.01>
+    repeat: <par3>
+    repeatInterval: <par4>
+  - self: true
+    pars: enigma•hud•clearSlot, <long_ewp_enigma•hud•session>, <addlong_<long_ewp_enigma•hud•queuedSlot>_1>, <float_ewp_enigma•hud•fifoShift>
+    delay: <add_<max_0_<sub_<float_ewp_enigma•hud•next>_<time>>>_<sub_<par2>_0.05>>
+  - self: true
+    pars: enigma•hud•activity, 0
+    delay: 0.05
+- prefab: Player
+  type: poke, enigma•hud•displaySlot
+  condition: (('session•<par1>' = 'session•<long_ewp_enigma•hud•session>') AND ((<par2> > 0) AND ('slot•<par2>' = 'slot•<addlong_<par2>_0>') AND (<long_ewp_enigma•hud•queuedSlot>
+    >= 0) AND (<sublong_<long_ewp_enigma•hud•queuedSlot>_<par2>> >= 0) AND (<long_ewp_enigma•hud•closedSlot> >= 0) AND (<sublong_<par2>_<long_ewp_enigma•hud•closedSlot>>
+    > 0) AND (<long_ewp_enigma•hud•displayedSlot> >= 0) AND (<sublong_<par2>_<long_ewp_enigma•hud•displayedSlot>> >= 0) AND (<float_ewp_enigma•hud•fifoShift> = <par4>)))
+    AND '<par5>' != 'onboarding68Choice' AND ("lane•<par5>" != "lane•serpentNewcomer" OR (("<cid>" != "" AND "<cid>"
+    != "0" AND "cid•<cid>" = "cid•<long_playerID>" AND <owner> != 0 AND "<pid>" != "" AND "<pid>" != "0" AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>>
+    > 0 AND ("body•<pchar>" = "body•<zdo>" OR ("pid•<pid>" = "pid•Server" AND "body•<pchar>" = "body•<cid>"))) AND ("world•<globalkey_enigma•world•id=unbound>" !=
+    "world•" AND "world•<globalkey_enigma•world•id=unbound>" != "world•unbound" AND <long_ewp_enigma•hud•session> > 0) AND "t•<par6>" = "t•notice•<globalkey_enigma•world•id=unbound>•<zdo>•<cid>•<owner>•<long_ewp_enigma•hud•session>"
+    AND "t•<par6>" = "t•<string_ewp_enigma•serpent•hintPending>")) AND ('lane•<par5>' != 'lane•builderBarrelNewcomer' OR (<int_dead=0> = 0 AND <owner> != 0 AND ('body•<pchar>' = 'body•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'body•<pchar>' = 'body•<cid>')) AND 'tag•<par6>' = 'tag•<string_ewp_pil188•hintPending>' AND 'tag•<par6>' = 'tag•barrel•<globalkey_enigma•world•id=unbound>•<zdo>•<cid>•<owner>•<long_ewp_enigma•hud•session>'))
+  data: long, ewp_enigma•hud•displayedSlot, <par2>
+  injectData: true
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: string, <par3>
+    3: int, 0
+    overwrite: false
+  poke:
+  - self: <eq_<par5>_serpentNewcomer>
+    pars: enigma•serpent•hintDispatched, <par1>, <par6>
+  - self: <eq_<par5>_builderBarrelNewcomer>
+    pars: pil188•hintDispatched, <par1>, <par6>
+- prefab: Player
+  type: poke, enigma•hud•displaySlot * * * * serpentNewcomer *
+  poke:
+  - self: true
+    pars: enigma•serpent•hintInterrupted, <par1>, <par6>
+  condition: (('session•<par1>' = 'session•<long_ewp_enigma•hud•session>') AND ((<par2> > 0) AND ('slot•<par2>' = 'slot•<addlong_<par2>_0>') AND (<long_ewp_enigma•hud•queuedSlot>
+    >= 0) AND (<sublong_<long_ewp_enigma•hud•queuedSlot>_<par2>> >= 0) AND (<long_ewp_enigma•hud•closedSlot> >= 0) AND (<sublong_<par2>_<long_ewp_enigma•hud•closedSlot>>
+    > 0) AND (<long_ewp_enigma•hud•displayedSlot> >= 0) AND (<sublong_<par2>_<long_ewp_enigma•hud•displayedSlot>> >= 0) AND (<float_ewp_enigma•hud•fifoShift> = <par4>)))
+    AND ("lane•<par5>" = "lane•serpentNewcomer" AND "t•<par6>" = "t•notice•<globalkey_enigma•world•id=unbound>•<zdo>•<cid>•<owner>•<long_ewp_enigma•hud•session>"
+    AND "t•<par6>" = "t•<string_ewp_enigma•serpent•hintPending>" AND NOT ("<cid>" != "" AND "<cid>" != "0" AND "cid•<cid>" = "cid•<long_playerID>" AND <owner> !=
+    0 AND "<pid>" != "" AND "<pid>" != "0" AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ("body•<pchar>" = "body•<zdo>"
+    OR ("pid•<pid>" = "pid•Server" AND "body•<pchar>" = "body•<cid>"))))
+- prefab: Player
+  type: poke, enigma•hud•displaySlot
+  condition: ('session•<par1>' = 'session•<long_ewp_enigma•hud•session>') AND ((<par2> > 0) AND ('slot•<par2>' = 'slot•<addlong_<par2>_0>') AND (<long_ewp_enigma•hud•queuedSlot> >= 0) AND (<sublong_<long_ewp_enigma•hud•queuedSlot>_<par2>> >= 0) AND (<long_ewp_enigma•hud•closedSlot> >= 0) AND (<sublong_<par2>_<long_ewp_enigma•hud•closedSlot>> > 0) AND (<long_ewp_enigma•hud•displayedSlot> >= 0) AND (<sublong_<par2>_<long_ewp_enigma•hud•displayedSlot>> >= 0) AND (<float_ewp_enigma•hud•fifoShift> > <par4>)) AND '<par5>' != 'onboarding68Choice'
+  poke:
+  - self: true
+    pars: enigma•hud•displaySlot, <par1>, <par2>, <par3>, <float_ewp_enigma•hud•fifoShift>, <par5>, <par6>
+    delay: <sub_<float_ewp_enigma•hud•fifoShift>_<par4>>
+- prefab: Player
+  type: poke, enigma•hud•clearSlot
+  condition: ('session•<par1>' = 'session•<long_ewp_enigma•hud•session>') AND ((<par2> > 0) AND ('slot•<par2>' = 'slot•<addlong_<par2>_0>') AND (<long_ewp_enigma•hud•queuedSlot> >= 0) AND (<sublong_<long_ewp_enigma•hud•queuedSlot>_<par2>> >= 0) AND (<long_ewp_enigma•hud•closedSlot> >= 0) AND (<sublong_<par2>_<long_ewp_enigma•hud•closedSlot>> > 0) AND (<float_ewp_enigma•hud•fifoShift> = <par3>))
+  data: long, ewp_enigma•hud•closedSlot, <par2>
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•hud•blankClosedSlot, <par1>, <par2>
+- prefab: Player
+  type: poke, enigma•hud•clearSlot
+  condition: ('session•<par1>' = 'session•<long_ewp_enigma•hud•session>') AND ((<par2> > 0) AND ('slot•<par2>' = 'slot•<addlong_<par2>_0>') AND (<long_ewp_enigma•hud•queuedSlot> >= 0) AND (<sublong_<long_ewp_enigma•hud•queuedSlot>_<par2>> >= 0) AND (<long_ewp_enigma•hud•closedSlot> >= 0) AND (<sublong_<par2>_<long_ewp_enigma•hud•closedSlot>> > 0) AND (<float_ewp_enigma•hud•fifoShift> > <par3>))
+  poke:
+  - self: true
+    pars: enigma•hud•clearSlot, <par1>, <par2>, <float_ewp_enigma•hud•fifoShift>
+    delay: <sub_<float_ewp_enigma•hud•fifoShift>_<par3>>
+- prefab: Player
+  type: poke, enigma•hud•blankClosedSlot
+  condition: ('session•<par1>' = 'session•<long_ewp_enigma•hud•session>') AND ((<par2> > 0) AND ('slot•<par2>' = 'slot•<addlong_<par2>_0>') AND (<long_ewp_enigma•hud•queuedSlot> >= 0) AND (<sublong_<long_ewp_enigma•hud•queuedSlot>_<par2>> >= 0) AND (<long_ewp_enigma•hud•closedSlot> >= 0) AND (<sublong_<par2>_<long_ewp_enigma•hud•closedSlot>> > 0) AND ('slot•<par2>' = 'slot•<long_ewp_enigma•hud•displayedSlot>'))
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: string, <size=1> </size>
+    3: int, 0
+    overwrite: false
+- name: enigma•hud•resetSession
+  ints:
+  - ewp_enigma•help•active, 0
+  longs:
+  - ewp_enigma•help•generation, <addlong_<long_ewp_enigma•help•generation>_1>
+  - ewp_enigma•help•drawGeneration, 0
+  - ewp_enigma•help•drawRevision, 0
+  - ewp_enigma•hud•session, <addlong_<long_ewp_enigma•hud•session>_1>
+  - ewp_enigma•hud•queuedSlot, 0
+  - ewp_enigma•hud•displayedSlot, 0
+  - ewp_enigma•hud•closedSlot, 0
+  - ewp_enigma•hud•quietRevision, <addlong_<long_ewp_enigma•hud•quietRevision>_1>
+  floats:
+  - ewp_enigma•help•until, 0
+  - ewp_enigma•help•leaseUntil, 0
+  - ewp_enigma•hud•next, 0
+  - ewp_enigma•hud•dedupUntil, 0
+  - ewp_enigma•hud•busyUntil, 0
+  - ewp_enigma•hud•manualUntil, 0
+  - ewp_enigma•hud•fifoShift, 0
+  strings:
+  - ewp_enigma•hud•lastText,
+- name: enigma•hud•reserve
+  longs:
+  - ewp_enigma•hud•queuedSlot, <addlong_<long_ewp_enigma•hud•queuedSlot>_1>
+  floats:
+  - ewp_enigma•hud•next, <add_<add_<max_<time>_<float_ewp_enigma•hud•next>>_<par2>>_<enigma•hud•gapSeconds>>
+  - ewp_enigma•hud•dedupUntil, <add_<time>_2>
+  strings:
+  - ewp_enigma•hud•lastText, <par1>
+- valueGroup: enigma•hud•text0019
+  values:
+  - <enigma•progressBar•topPad><size=<enigma•progressBar•size>><endcapl><eikthyrprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬eikthyr=0>>>>><elderprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬elder=0>>>>><bonemassprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬bonemass=0>>>>><moderprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬moder=0>>>>><yagluthprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬yagluth=0>>>>><queenprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬queen=0>>>>><faderprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬fader=0>>>>><deepnorthprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬deepnorth=0>>>>><endcapr></size>
+- valueGroup: enigma•hud•text0025
+  values:
+  - <enigma•progressBar•topPad><size=<enigma•progressBar•size>><endcapl><eikthyrprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬eikthyr=0>>>>><elderprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬elder=0>>>>><bonemassprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬bonemass=0>>>>><moderprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬moder=0>>>>><yagluthprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬yagluth=0>>>>><queenprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬queen=0>>>>><faderprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬fader=0>>>>><deepnorthprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬deepnorth=0>>>>><endcapr></size>
+- valueGroup: enigma•hud•progressManualCIII
+  values:
+  - <enigma•progressBar•topPad><size=<enigma•progressBar•size>><endcapl><eikthyrprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬eikthyr=0>>>>><elderprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬elder=0>>>>><bonemassprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬bonemass=0>>>>><moderprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬moder=0>>>>><yagluthprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬yagluth=0>>>>><queenprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬queen=0>>>>><faderprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬fader=0>>>>><deepnorthprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬deepnorth=0>>>>><endcapr></size>
+- value: enigma•hud•progressManualMode•false, <enigma•progressPad3153•mode•<eq_<lower_<config_Enigma_mode>>_development>>
+- value: enigma•hud•progressManualMode•true, <enigma•hud•progressManualPlain>
+- valueGroup: enigma•hud•progressManualPlain
+  values:
+  - <size=<enigma•progressBar•size>><endcapl><eikthyrprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬eikthyr=0>>>>><elderprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬elder=0>>>>><bonemassprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬bonemass=0>>>>><moderprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬moder=0>>>>><yagluthprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬yagluth=0>>>>><queenprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬queen=0>>>>><faderprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬fader=0>>>>><deepnorthprogression<min_3_<max_0_<load_enigma•worldProgress•<enigmaWorldId>•<cid>•bosschest▬deepnorth=0>>>>><endcapr></size>
+- valueGroup: enigma•hud•text0045
+  values:
+  - <size=75%><color=white><sailingSerpentWarning></color></size><br><br><br><br><br><br><br><br><br><br><br>
+  - <enigmaText.Thunderstone.CargoHelp>
+- prefab: Player
+  type: poke, enigma•hud•clearIfIdle
+  condition: <time> >= <float_ewp_enigma•hud•next>
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: string, <size=1> </size>
+    3: int, 0
+    overwrite: true
+- value: enigma•hud•quietSeconds, 8
+- prefab: Player
+  type: poke, enigma•hud•activity
+  data: enigma•hud•recordActivity
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•arena•tryQuiet, <long_ewp_enigma•hud•session>, <addlong_<long_ewp_enigma•hud•quietRevision>_1>
+    delay: <add_<max_0_<sub_<max_<float_ewp_enigma•hud•busyUntil>_<max_<add_<float_ewp_enigma•hud•next>_<max_0_<sub_<add_<time>_<max_0_<par1>>>_<max_<time>_<float_ewp_enigma•hud•manualUntil>>>>>_<max_<float_ewp_enigma•hud•manualUntil>_<add_<time>_<max_0_<par1>>>>>>_<time>>>_<enigma•hud•quietSeconds>>
+- name: enigma•hud•recordActivity
+  longs:
+  - ewp_enigma•hud•manualRevision, <addlong_<long_ewp_enigma•hud•manualRevision>_<ceil_<min_1_<max_0_<par1>>>>>
+  - ewp_enigma•hud•quietRevision, <addlong_<long_ewp_enigma•hud•quietRevision>_1>
+  floats:
+  - ewp_enigma•hud•busyUntil, <max_<float_ewp_enigma•hud•busyUntil>_<max_<add_<float_ewp_enigma•hud•next>_<max_0_<sub_<add_<time>_<max_0_<par1>>>_<max_<time>_<float_ewp_enigma•hud•manualUntil>>>>>_<max_<float_ewp_enigma•hud•manualUntil>_<add_<time>_<max_0_<par1>>>>>>
+  - ewp_enigma•hud•next, <max_<add_<float_ewp_enigma•hud•next>_<max_0_<sub_<add_<time>_<max_0_<par1>>>_<max_<time>_<float_ewp_enigma•hud•manualUntil>>>>>_<max_<float_ewp_enigma•hud•manualUntil>_<add_<time>_<max_0_<par1>>>>>
+  - ewp_enigma•hud•fifoShift, <add_<float_ewp_enigma•hud•fifoShift>_<max_0_<sub_<add_<time>_<max_0_<par1>>>_<max_<time>_<float_ewp_enigma•hud•manualUntil>>>>>
+  - ewp_enigma•hud•manualUntil, <max_<float_ewp_enigma•hud•manualUntil>_<add_<time>_<max_0_<par1>>>>
+- prefab: Player
+  type: state, respawn
+  separate: true
+  poke:
+  - self: true
+    pars: enigma•hud•activity, 0
+    delay: 2
+- name: enigma•hud•reserveOptionalIntroduction
+  longs:
+  - ewp_enigma•hud•queuedSlot, <addlong_<long_ewp_enigma•hud•queuedSlot>_1>
+  - ewp_enigma•hud•displayedSlot, <addlong_<long_ewp_enigma•hud•queuedSlot>_1>
+  floats:
+  - ewp_enigma•hud•next, <add_<time>_22>
+  - ewp_enigma•hud•dedupUntil, <add_<time>_2>
+  strings:
+  - ewp_enigma•hud•lastText, <enigma•arena•introductionText>
+- prefab: Player
+  type: poke, enigma•hud•displayOptionalSlot
+  condition: (<par1> = <long_ewp_enigma•hud•session>) AND (<par2> = <long_ewp_enigma•hud•queuedSlot>) AND (<par2> = <long_ewp_enigma•hud•displayedSlot>) AND (<par4> = <long_ewp_enigma•hud•quietRevision>) AND (<addlong_0_<load_<pid>lesshelp>> = 0)
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: string, <par3>
+    3: int, 0
+    overwrite: false
+- prefab: Player
+  type: poke, enigma•hud•clearOptionalSlot
+  condition: (<par1> = <long_ewp_enigma•hud•session>) AND (<par2> = <long_ewp_enigma•hud•queuedSlot>) AND (<par2> = <long_ewp_enigma•hud•displayedSlot>) AND (<par3> = <long_ewp_enigma•hud•quietRevision>)
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: string, <size=1> </size>
+    3: int, 0
+    overwrite: false
+- prefab: Player
+  type: poke, enigma•hud•calendarRebase
+  data: enigma•hud•resetSession
+  injectData: true
+- name: enigma•help•refresh
+  ints:
+  - ewp_enigma•help•traceCount, <min_3_<addlong_<int_ewp_enigma•help•traceCount>_1>>
+  - ewp_enigma•help•paused, 0
+  longs:
+  - ewp_enigma•help•drawGeneration, <par2>
+  - ewp_enigma•help•drawRevision, <addlong_<long_ewp_enigma•hud•quietRevision>_1>
+  - ewp_enigma•hud•quietRevision, <addlong_<long_ewp_enigma•hud•quietRevision>_1>
+  floats:
+  - ewp_enigma•help•leaseUntil, <max_<float_ewp_enigma•hud•manualUntil>_<add_<time>_0.6>>
+  - ewp_enigma•hud•busyUntil, <max_<float_ewp_enigma•hud•busyUntil>_<max_<add_<float_ewp_enigma•hud•next>_<max_0_<sub_<add_<time>_<max_0_0.6>>_<max_<time>_<float_ewp_enigma•hud•manualUntil>>>>>_<max_<float_ewp_enigma•hud•manualUntil>_<add_<time>_<max_0_0.6>>>>>
+  - ewp_enigma•hud•next, <max_<add_<float_ewp_enigma•hud•next>_<max_0_<sub_<add_<time>_<max_0_0.6>>_<max_<time>_<float_ewp_enigma•hud•manualUntil>>>>>_<max_<float_ewp_enigma•hud•manualUntil>_<add_<time>_<max_0_0.6>>>>
+  - ewp_enigma•hud•fifoShift, <add_<float_ewp_enigma•hud•fifoShift>_<max_0_<sub_<add_<time>_<max_0_0.6>>_<max_<time>_<float_ewp_enigma•hud•manualUntil>>>>>
+  - ewp_enigma•hud•manualUntil, <max_<float_ewp_enigma•hud•manualUntil>_<add_<time>_<max_0_0.6>>>
+- prefab: Player
+  type: state, leave
+  separate: true
+  data: enigma•hud•resetSession
+  injectData: true
+- prefab: Player
+  types:
+  - say, nextreward
+  - say, nextrewards
+  condition: ('<trim_<par>>' = 'nextreward' OR '<trim_<par>>' = 'nextrewards') AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'
+  poke:
+  - self: true
+    pars: "enigma•hud•requested, <color=white><enigmaHudIII.enigma•eik147•nextReward></color>, 10, 30"
+- prefab: Player
+  type: poke, enigma•hud•requested
+  poke:
+  - self: true
+    pars: enigma•hud•activity, <par2>
+  - self: true
+    pars: enigma•hud•requestedSchedule, <par1>, <par3>, <long_ewp_enigma•hud•manualRevision>, <long_ewp_enigma•hud•session>
+    delay: 0.01
+- prefab: Player
+  type: poke, enigma•hud•requestedSchedule
+  condition: (<long_ewp_enigma•hud•manualRevision> = <par3>) AND (<long_ewp_enigma•hud•session> = <par4>) AND <par2> >= 0
+  poke:
+  - self: true
+    pars: enigma•hud•requestedDraw, <par3>, <par1>, <par4>, <par2>
+    delay: 0.01
+- prefab: Player
+  type: poke, enigma•hud•requestedDraw
+  condition: (<long_ewp_enigma•hud•manualRevision> = <par1>) AND (<long_ewp_enigma•hud•session> = <par3>) AND <par4> >= 0 AND <time> <= <float_ewp_enigma•hud•manualUntil>
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: string, <par2>
+    3: int, 0
+    overwrite: true
+  poke:
+  - self: <gt_<par4>_0>
+    pars: enigma•hud•requestedDraw, <par1>, <par2>, <par3>, <sublong_<par4>_1>
+    delay: 0.3
+
+- value: enigma•progressPad3153•mode•false, <enigma•hud•progressManualCIII>
+- value: enigma•progressPad3153•mode•true, <enigma•progressPad3153•render•<min_28_<max_0_<load_enigma•progressPad3153•<globalkey_enigma•world•id=unbound>•<cid>=27>>>>
+- valueGroup: enigma•progressPad3153•render•0
+  values:
+  - <enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•1
+  values:
+  - <br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•2
+  values:
+  - <br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•3
+  values:
+  - <br><br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•4
+  values:
+  - <br><br><br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•5
+  values:
+  - <br><br><br><br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•6
+  values:
+  - <br><br><br><br><br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•7
+  values:
+  - <br><br><br><br><br><br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•8
+  values:
+  - <br><br><br><br><br><br><br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•9
+  values:
+  - <br><br><br><br><br><br><br><br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•10
+  values:
+  - <br><br><br><br><br><br><br><br><br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•11
+  values:
+  - <br><br><br><br><br><br><br><br><br><br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•12
+  values:
+  - <br><br><br><br><br><br><br><br><br><br><br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•13
+  values:
+  - <br><br><br><br><br><br><br><br><br><br><br><br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•14
+  values:
+  - <br><br><br><br><br><br><br><br><br><br><br><br><br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•15
+  values:
+  - <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•16
+  values:
+  - <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•17
+  values:
+  - <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•18
+  values:
+  - <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•19
+  values:
+  - <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•20
+  values:
+  - <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•21
+  values:
+  - <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•22
+  values:
+  - <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•23
+  values:
+  - <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•24
+  values:
+  - <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•25
+  values:
+  - <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•26
+  values:
+  - <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•27
+  values:
+  - <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><enigma•hud•progressManualPlain>
+- valueGroup: enigma•progressPad3153•render•28
+  values:
+  - <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><enigma•hud•progressManualPlain>

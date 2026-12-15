@@ -1,0 +1,148 @@
+# Candidate 344: reversible bell. See ACCEPTANCE.md before deployment.
+- prefab: Player
+  condition: ('str•<trim_<par>>' = 'str•bell?')
+  type: say, bell?
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.DinnerBell.DinnerBellSayBellCreatesOneStrike></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+    repeat: 14
+    repeatInterval: 0.3
+  cancel: true
+- prefab: Player
+  condition: ('str•<trim_<par>>' = 'str•bell')
+  type: say, bell
+  cancel: true
+  poke:
+  - self: true
+    parameter: dinnerBell•checkPlacement3110
+- prefab: Player
+  type: poke, dinnerBell•checkPlacement3110
+  objectsLimit: 1
+  objects:
+  - prefab: fader_bellholder
+    filter: dinnerBell•identity
+    maxDistance: 100
+    maxHeight: 100
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, <enigmaText.DinnerBell.ADinnerBellIsAlreadyWithin100>
+    3: int, 0
+- prefab: Player
+  type: poke, dinnerBell•checkPlacement3110
+  spawn:
+  - prefab: fader_bellholder
+    data: dinnerBell
+    pos: 0,0.6,0
+    triggerRules: true
+  poke:
+  - prefab: fader_bellholder
+    filter: dinnerBell•identity
+    maxDistance: 1
+    maxHeight: 1
+    limit: 1
+    pars: dinnerBell•placeWitness, <zdo>, <cid>, <owner>
+  - self: <eq_<pokecount_1=0>_0>
+    parameter: dinnerBell•placeMissing
+  fallback: true
+- prefab: fader_bellholder
+  type: poke, dinnerBell•placeWitness * * *
+  filter: dinnerBell•identity
+  condition: '''<par1>'' != '''' AND ''<par1>'' != ''0:0'' AND ''<par2>'' != '''' AND ''<par2>'' != ''0'' AND ''<par3>'' != '''' AND ''<par3>'' != ''0'''
+  spawn:
+  - prefab: vfx_Place_bed
+  - prefab: sfx_haldor_yea
+  poke:
+  - target: <par1>
+    pars: dinnerBell•placedOwner, <par2>, <par3>
+  triggerRules: false
+- prefab: Player
+  type: poke, dinnerBell•placedOwner * *
+  condition: '''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<cid>'' != ''cid•'' AND ''cid•<cid>'' != ''cid•0'' AND <owner> != 0 AND ''cid•<par1>'' =
+    ''cid•<cid>'' AND ''peer•<par2>'' = ''peer•<owner>'''
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white><enigmaText.DinnerBell.DinnerBellReadyStrikeItToCall></color><enigma•commandHud•upper>
+    3: int, 0
+- prefab: Player
+  type: poke, dinnerBell•placeMissing
+  condition: '''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<cid>'' != ''cid•'' AND ''cid•<cid>'' != ''cid•0'' AND <owner> != 0'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, No dinner bell was placed here.
+    3: int, 0
+
+- prefab: Player
+  condition: ('str•<trim_<par>>' = 'str•removebell')
+  type: say, removebell
+  objectsLimit: 1
+  objects:
+  - prefab: fader_bellholder
+    filter: dinnerBell•identity
+    maxDistance: 20
+    maxHeight: 20
+  poke:
+  - prefab: fader_bellholder
+    filter: dinnerBell•identity
+    limit: 1
+    maxDistance: 20
+    maxHeight: 20
+    parameter: dinnerBell•remove
+    random: false
+  cancel: true
+- prefab: Player
+  condition: ('str•<trim_<par>>' = 'str•removedinnerbell')
+  type: say, removedinnerbell
+  objectsLimit: 1
+  objects:
+  - prefab: fader_bellholder
+    filter: dinnerBell•identity
+    maxDistance: 20
+    maxHeight: 20
+  poke:
+  - prefab: fader_bellholder
+    filter: dinnerBell•identity
+    limit: 1
+    maxDistance: 20
+    maxHeight: 20
+    parameter: dinnerBell•remove
+    random: false
+  cancel: true
+- prefab: fader_bellholder
+  type: poke, dinnerBell•remove
+  filter: dinnerBell•identity
+  remove: true
+  cancel: false
+  triggerRules: false
+  poke:
+  - self: true
+    parameter: enigmaBell•cleanup
+- name: dinnerBell
+  ints:
+  - worldLevel, 0
+  - HasFieldsItemStand, 1
+  - HasFields, 1
+  - stack, 1
+  - ItemStand.m_canBeRemoved, 0
+  - quality, 1
+  floats:
+  - durability, 100
+  hashes:
+  - item, Bell
+  strings:
+  - crafterName, <enigmaText.Label.CrafterName.Symbol>
+  longs:
+  - crafterID, 12341234
+- name: dinnerBell•identity
+  hashes:
+  - item, Bell
+  longs:
+  - crafterID, 12341234

@@ -1,0 +1,45 @@
+# Narrate an accepted contribution once per Tribute Stop in ten minutes.
+- prefab: treasure_pile
+  type: poke, p339•announceTribute
+  filter: int, enigma•tribute•paymentPending, 1
+  condition: >-
+    "cap•<par1>" = "cap•<string_enigma•seq53•paymentCap>"
+    AND "payment•<par2>" = "payment•<string_enigma•public6•paymentToken>"
+    AND "episode•<par3>" != "episode•" AND "episode•<par3>" != "episode•0"
+    AND <realtime> >= <load_p339•tributeNotice•<par3>=0>
+  exec: <save_p339•tributeNotice•<par3>_<addlong_<realtime>_600>>
+  clientRpc:
+  - name: ChatMessage
+    target: all
+    '1': vec, 0,0,-30000
+    '2': int, 2
+    '3': userinfo,
+    '4': string, <load_enigma•progressBoard•<globalkey_enigma•world•id=unbound>•name•<long_creator=0>=<load_<globalkey_enigma•world•id=unbound>•<long_creator=0>pocket•displayName=Someone>> started paying tribute.
+  triggerRules: false
+
+# The ordinary builders outside signed windows have their own verified row boundary.
+- prefab: Flies
+  type: poke, pd•acceptedBoundary
+  filters:
+  - int, enigma•seq53•schema, 53
+  - int, enigma•seq53•main, 1
+  - int, enigma•pathDesign•role, 0
+  - int, p133•intentSchema, 1
+  - int, p133•intentCount, 5
+  bannedFilter: int, p10r•rowActor, 1
+  condition: <int_enigma•pathDesign•rowIndex> > 0 AND <int_enigma•seq53•generation> > 0 AND <int_enigma•seq53•attempt> > 0 AND "route•<string_enigma•pathDesign•routeId>" != "route•"
+    AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND (<int_pomPathForwardMain> = 1 OR <int_pomPathUpMain> = 1 OR <int_pomPathDownMain> = 1) AND <int_enigma•pathDesign•rowIndex>
+    = <addlong_0_<load_enigma•pathDesign•accepted•<globalkey_enigma•world•id=unbound>•<string_enigma•pathDesign•routeId>>> AND <modlong_<int_enigma•pathDesign•rowIndex>_5> <= 2
+    AND <modlong_<int_enigma•pathDesign•rowIndex>_5> != 1 AND <int_enigma•pathDesign•rowIndex> > <load_p339•visual•<globalkey_enigma•world•id>•<string_enigma•pathDesign•routeId>•g<int_enigma•seq53•generation>•a<int_enigma•seq53•attempt>=0>
+  objects:
+  - prefab: Player
+    maxDistance: 120
+    maxHeight: 120
+  exec: <save_p339•visual•<globalkey_enigma•world•id>•<string_enigma•pathDesign•routeId>•g<int_enigma•seq53•generation>•a<int_enigma•seq53•attempt>_<int_enigma•pathDesign•rowIndex>>
+  spawn:
+  - prefab: p10vz•sealFxChoice<modlong_<addlong_<mullong_<divlong_<int_enigma•pathDesign•rowIndex>_5>_2>_<divlong_<modlong_<int_enigma•pathDesign•rowIndex>_5>_2>>_4>
+    removeDelay: 24
+    data: p339•shape<modlong_<addlong_<mullong_<divlong_<int_enigma•pathDesign•rowIndex>_5>_2>_<divlong_<modlong_<int_enigma•pathDesign•rowIndex>_5>_2>>_4>
+    triggerRules: false
+  triggerRules: false
+

@@ -1,0 +1,111 @@
+# First-claim comforts; no perpetual refresh and no Player ZDO writes.
+# Native SE_Rested.UpdateTTL extends only when the current comfort duration is longer.
+# Staff birth is requested once per character and acknowledged by its actual object.
+# Unknown birth never retries, so duplicate credit/commands cannot duplicate rewards.
+- prefab: Player
+  type: poke, enigma•earned347•firstRested
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>''
+    != '''' AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>'' AND <int_dead> = 0 AND <load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•hasperk▬bonemass=0> = 1)'
+  objectRpc:
+  - name: RPC_AddStatusEffect
+    target: owner
+    '1': hash, Rested
+    '2': bool, true
+    '3': int, 0
+    '4': float, 0
+    '5': int, -1
+- prefab: Player
+  type: say, mistile staff
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND '<pid>' != '' AND '<load_<cid>enigma•online•actor>' = '<zdo>' AND <int_dead> = 0 AND '<trim_<par>>' = 'mistile staff'"
+  cancel: true
+  poke:
+  - self: true
+    parameter: enigma•earned347•staffRequest
+- prefab: Player
+  type: poke, enigma•earned347•staffRequest
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner>
+    != 0 AND ''<pid>'' != '''' AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>'' AND <int_dead> = 0 AND <load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•hasperk▬yagluth=0> = 1 AND <load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•enigma•earned347•staffState=0>
+    = 0) AND <load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•enigma•earned347•chestStaffPolicy=0> = 0'
+  exec: <save_enigma•worldProgress•<enigmaWorldId>•<cid>•enigma•earned347•staffState_1> <save_enigma•worldProgress•<enigmaWorldId>•<cid>•enigma•earned347•staffActor_<zdo>>
+  spawn:
+  - prefab: StaffSkeleton
+    pos: 0,0.5,0.4
+    data: enigma•earned347•starterStaff
+    triggerRules: true
+  - prefab: vfx_Place_bed
+  - prefab: sfx_haldor_yea
+  poke:
+  - self: true
+    parameter: enigma•earned347•staffStatus
+    delay: 1
+- prefab: StaffSkeleton
+  type: create
+  filter: int, enigma•earned347•starterStaff, 1
+  condition: "'world•<string_enigma•earned347•claimWorld>' != 'world•' AND 'world•<string_enigma•earned347•claimWorld>' != 'world•unbound' AND (<long_enigma•earned347•recipient> != 0 AND <int_quality> = 1 AND <int_stack> = 1 AND <load_enigma•worldProgress•<string_enigma•earned347•claimWorld>•<long_enigma•earned347•recipient>•enigma•earned347•staffState=0> = 1)"
+  exec: <save_enigma•worldProgress•<string_enigma•earned347•claimWorld>•<long_enigma•earned347•recipient>•enigma•earned347•staffState_2> <save_enigma•worldProgress•<string_enigma•earned347•claimWorld>•<long_enigma•earned347•recipient>•enigma•earned347•staffZdo_<zdo>>
+- prefab: Player
+  type: poke, enigma•earned347•staffRequest
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•''
+    AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND
+    ''<load_<cid>enigma•online•actor>'' = ''<zdo>'' AND <int_dead> = 0 AND <load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•hasperk▬yagluth=0>
+    != 1)'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Complete Yagluth’s Bosschest first.
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•earned347•staffRequest
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner>
+    != 0 AND ''<pid>'' != '''' AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>'' AND <int_dead> = 0 AND <load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•hasperk▬yagluth=0> = 1 AND <load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•enigma•earned347•staffState=0>
+    > 0)'
+  poke:
+  - self: true
+    parameter: enigma•earned347•staffStatus
+- prefab: Player
+  type: poke, enigma•earned347•staffRequest
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner>
+    != 0 AND ''<pid>'' != '''' AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>'' AND <int_dead> = 0 AND <load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•hasperk▬yagluth=0> = 1 AND <load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•enigma•earned347•staffState=0>
+    = 0) AND <load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•enigma•earned347•chestStaffPolicy=0> = 1'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, The Dead Raiser is in the first Bosschest reward.
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•earned347•staffStatus
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•''
+    AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND
+    ''<load_<cid>enigma•online•actor>'' = ''<zdo>'' AND <int_dead> = 0 AND <load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•enigma•earned347•staffState=0>
+    = 2)'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Your Dead Raiser was placed at your original claim spot.</color><enigma•commandHud•upper>
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•earned347•staffStatus
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•''
+    AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND
+    ''<load_<cid>enigma•online•actor>'' = ''<zdo>'' AND <int_dead> = 0 AND <load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•enigma•earned347•staffState=0>
+    = 1)'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Check the original claim spot; the staff drop wasn’t confirmed.
+    3: int, 0
+- name: enigma•earned347•starterStaff
+  ints:
+  - stack, 1
+  - quality, 1
+  - enigma•earned347•starterStaff, 1
+  longs:
+  - enigma•earned347•recipient, <cid>
+  - crafterID, 2087560593
+  strings:
+  - enigma•earned347•claimWorld, <enigmaWorldId>
+  - crafterName, <enigmaText.Label.CrafterName.EnigmaMode>

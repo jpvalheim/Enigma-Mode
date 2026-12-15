@@ -1,0 +1,80 @@
+# Player activity still wakes ecology when logging is off.
+- prefab: Player
+  types:
+  - state, step
+  - state, action attack
+  minY: 0
+  maxY: 1000
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound') AND <long_playerID> != 0 AND 'cid•<long_playerID>' = 'cid•<cid>' AND <int_dead> = 0 AND ((('body•<load_enigma•ecology•<globalkey_enigma•world•id=unbound>•<long_playerID>•pendingActivity•actor=none>' != 'body•<zdo>') OR NOT ('‖<sublong_<realtime>_<load_enigma•ecology•<globalkey_enigma•world•id=unbound>•<long_playerID>•pendingActivity•at=0>>‖' IN '‖0‖1‖2‖3‖4‖5‖6‖7‖8‖9‖10‖11‖12‖13‖14‖'))) AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0
+  poke:
+  - self: <gt_<sublong_<divlong_<realtime>_60>_<addlong_0_<load_enigma•ecology•<enigmaWorldId>•<long_playerID>•lastMinute>>>_0>
+    pars: enigma•heatmapper•sample, <long_playerID>, <enigmaWorldId>
+    delay: 0.01
+  separate: true
+  exec:
+  - condition: '''body•<load_enigma•ecology•<globalkey_enigma•world•id=unbound>•<long_playerID>•pendingActivity•actor=none>'' != ''body•<zdo>'''
+    function: <save_enigma•ecology•<enigmaWorldId>•<long_playerID>•pendingActivity•actor_<zdo>>
+  - function: <save_enigma•ecology•<enigmaWorldId>•<long_playerID>•pendingActivity•at_<realtime>>
+- prefab: Player
+  type: poke, enigma•heatmapper•sample
+  minY: 0
+  maxY: 1000
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>') AND <long_playerID> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND (<float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND 'cid•<long_playerID>' = 'cid•<par_1>' AND <distance_<x>,<z>,0_0,0,0> <= 10200 AND 'body•<load_enigma•ecology•<globalkey_enigma•world•id=unbound>•<long_playerID>•pendingActivity•actor=none>' = 'body•<zdo>' AND <load_enigma•ecology•<globalkey_enigma•world•id=unbound>•<long_playerID>•pendingActivity•at=0> > 0 AND <rank_<sublong_<realtime>_<load_enigma•ecology•<globalkey_enigma•world•id=unbound>•<long_playerID>•pendingActivity•at=0>>_0_66> = 1 AND <divlong_<realtime>_60> > <addlong_0_<load_enigma•ecology•<globalkey_enigma•world•id=unbound>•<long_playerID>•lastMinute>>)
+  exec: <save_enigma•ecology•<enigmaWorldId>•<long_playerID>•lastMinute_<divlong_<realtime>_60>>
+  poke:
+  - self: true
+    pars: enigma•ecology•credit, <i>, <j>, <realtime>, <long_playerID>, <load_enigma•ecology•<enigmaWorldId>•<long_playerID>•lastMinute>, <par2>
+  separate: true
+- prefab: Player
+  type: poke, enigma•ecology•credit
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<par6>' = 'world•<globalkey_enigma•world•id=unbound>') AND <long_playerID> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND ('cid•<long_playerID>' = 'cid•<par4>' AND <par5> > <addlong_0_<load_enigma•ecology•<globalkey_enigma•world•id=unbound>•<long_playerID>•appliedMinute>> AND <load_enigma•ecology•<globalkey_enigma•world•id=unbound>•<long_playerID>•lastMinute> = <par5>)
+  exec:
+  - condition: <sublong_<par3>_<addlong_0_<load_enigma•ecology•<globalkey_enigma•world•id=unbound>•<par1>•<par2>•lastActive>>> > 604800
+    function: <save_enigma•ecology•<enigmaWorldId>•<par1>•<par2>•credit_0>
+  - function: <save_enigma•ecology•<enigmaWorldId>•<long_playerID>•appliedMinute_<par5>> <save_enigma•ecology•<enigmaWorldId>•<par1>•<par2>•credit_<min_240_<add_<addlong_0_<load_enigma•ecology•<enigmaWorldId>•<par1>•<par2>•credit>>_1>>> <save_enigma•ecology•<enigmaWorldId>•<par1>•<par2>•lastActive_<par3>>
+  poke:
+  - self: true
+    pars: enigma•ecology•renew, <par1>, <par2>, <par3>, <par6>
+    delay: 0.1
+- prefab: Player
+  type: poke, enigma•ecology•credit
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<par6>' = 'world•<globalkey_enigma•world•id=unbound>') AND 'cid•<cid>' = 'cid•<par4>' AND <load_enigma•ecology•<globalkey_enigma•world•id=unbound>•<cid>•lastMinute> = <par5>
+  exec:
+  - condition: <sublong_<par3>_<addlong_0_<load_enigma•ecology•<globalkey_enigma•world•id=unbound>•<par1>•<par2>•lastActive>>> > 604800
+    function: <save_enigma•ecology•<enigmaWorldId>•<par1>•<par2>•credit_0>
+  fallback: true
+- prefab: Player
+  type: poke, enigma•ecology•renew
+  minY: 0
+  maxY: 1000
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<par4>' = 'world•<globalkey_enigma•world•id=unbound>') AND <long_playerID> != 0 AND 'cid•<long_playerID>' = 'cid•<cid>' AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND <i> = <par1> AND <j> = <par2> AND <load_enigma•ecology•<globalkey_enigma•world•id=unbound>•<par1>•<par2>•credit> >= 240 AND <realtime> >= <addlong_0_<load_enigma•ecology•<globalkey_enigma•world•id=unbound>•<par1>•<par2>•nextRenew>> AND <realtime> >= <addlong_0_<load_enigma•ecology•<globalkey_enigma•world•id=unbound>•<par1>•<par2>•harvestUntil>> AND <realtime> >= <addlong_0_<load_enigma•ecology•<globalkey_enigma•world•id=unbound>•nextDispatch>>
+  exec: <save_enigma•ecology•<enigmaWorldId>•<par1>•<par2>•credit_0> <save_enigma•ecology•<enigmaWorldId>•<par1>•<par2>•nextRenew_<addlong_<realtime>_3600>> <save_enigma•ecology•<enigmaWorldId>•nextDispatch_<addlong_<realtime>_60>>
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: piece_groundtorch_mist
+    position: <mul_<par1>_64>,<mul_<par2>_64>,0
+    maxDistance: 66
+    maxHeight: 1000
+  - prefab: LocationProxy
+    position: <mul_<par1>_64>,<mul_<par2>_64>,0
+    maxDistance: 70
+    maxHeight: 10000
+    filter: enigma•ravineRegrowth141•row
+  - prefab: LocationProxy
+    position: <mul_<par1>_64>,<mul_<par2>_64>,0
+    maxDistance: 47
+    maxHeight: 10000
+    filter: enigma•ravineRegrowth141•pad
+  - prefab: LocationProxy
+    position: <mul_<par1>_64>,<mul_<par2>_64>,0
+    maxDistance: 64
+    maxHeight: 10000
+    filter: enigma•ravineRegrowth141•terrace
+  commands:
+  - vegetation_add * zone=<par1>,<par2> force start maxDistance=0 ignore=*cliff_ashlands2*,*Pickable_Ashstone*
+- prefab: TreeBase
+  type: destroy
+  minY: 0
+  maxY: 1000
+  condition: ('world•<globalkey_enigma•world•id=unbound>' != 'world•' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound') AND <distance_<x>,<z>,0_0,0,0> <= 10200
+  exec: <save_enigma•ecology•<enigmaWorldId>•<i>•<j>•harvestUntil_<addlong_<realtime>_300>>

@@ -1,0 +1,2320 @@
+# The temporary helper holds optional salvage state and takes it when it leaves.
+# Phase: 0 awaiting, 1 accepted, 2 dispatch admitted, 4 spawn issued, 5 observed item, 9 rejected.
+# Native destroy is the source claim. Helpers expire after five seconds and cannot resume after restart.
+# All delayed continuations target the helper; decision/dispatch commits finish before publication.
+# Durable visit/minute/award progress stays in world/character scoped saved storage.
+- prefab: Player
+  type: state, join
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'''
+  poke:
+  - self: true
+    parameter: resident6•join
+    delay: 0.1
+- prefab: Player
+  type: poke, resident6•join
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> = 0'
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•visits_1> <save_enigma•resident•<enigmaWorldId>•<cid>•lastPresence_<realtime>>
+  poke:
+  - self: true
+    parameter: resident6•present
+    delay: 0.001
+- prefab: Player
+  type: poke, resident6•join
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> > 0 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•lastPresence>> > 0 AND <sublong_<realtime>_<addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•lastPresence>>> >= 7200 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•returnReceipt>> != <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•lastPresence>>'
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•returnReceipt_<addlong_0_<load_enigma•resident•<enigmaWorldId>•<cid>•lastPresence>>> <save_enigma•resident•<enigmaWorldId>•<cid>•visits_<save++_enigma•resident•<enigmaWorldId>•<cid>•visits>>
+  poke:
+  - self: true
+    parameter: resident6•present
+    delay: 0.001
+- prefab: Player
+  type: poke, resident6•join
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'''
+  fallback: true
+  poke:
+  - self: true
+    parameter: resident6•present
+    delay: 0.001
+- prefab: Player
+  type: poke, resident6•present
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'''
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•actor_<zdo>> <save_enigma•resident•<enigmaWorldId>•<cid>•lastPresence_<realtime>>
+  data: resident6•present
+  injectData: true
+  poke:
+  - self: true
+    parameter: resident6•tier
+    delay: 0.001
+- prefab: Player
+  type: state, leave
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>'' = ''str•<zdo>'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'''
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•lastPresence_<realtime>> <clear_enigma•resident•<enigmaWorldId>•<cid>•actor>
+  data: resident6•left
+  injectData: true
+- prefab: Player
+  type: poke, resident6•presence
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>'' = ''str•<zdo>'' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> > 0'
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•lastPresence_<realtime>>
+  data: resident6•present
+  injectData: true
+  poke:
+  - self: true
+    parameter: resident6•tier
+    delay: 0.001
+- prefab: Player
+  type: poke, resident6•tier
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> < 3'
+  data: resident6•tier0
+  injectData: true
+- prefab: Player
+  type: poke, resident6•tier
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 3 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> <= 5'
+  data: resident6•tier1
+  injectData: true
+- prefab: Player
+  type: poke, resident6•tier
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 6 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> <= 9'
+  data: resident6•tier2
+  injectData: true
+- prefab: Player
+  type: poke, resident6•tier
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 10'
+  data: resident6•tier3
+  injectData: true
+- prefab: Player
+  type: state, respawn
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'''
+  poke:
+  - self: true
+    parameter: resident6•present
+    delay: 0.2
+- prefab: Player
+  types:
+  - state, step
+  - state, action *
+  - poke, increaseBuilderExperience
+  separate: true
+  condition: (<addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 3 AND 'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound' AND <int_dead> = 0) AND (('body•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•activity•actor=none>' != 'body•<zdo>') OR <load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•activity•at=0> != <realtime>)
+  exec:
+  - function: <save_enigma•resident•<enigmaWorldId>•<cid>•activity•actor_<zdo>>
+    condition: '''body•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•activity•actor=none>'' != ''body•<zdo>'''
+  - function: <save_enigma•resident•<enigmaWorldId>•<cid>•activity•at_<realtime>>
+- prefab: Player
+  type: poke, enigma•patient•activeMinute
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound' AND <int_dead> = 0 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 3 AND (('body•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•activity•actor=none>' = 'body•<zdo>' AND (<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•activity•at=0> > 0 AND <sublong_<realtime>_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•activity•at=0>> <= 90)) OR ('body•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•activity•actor=none>' != 'body•<zdo>' AND (<long_ewp_enigma•resident26•activeAt=0> > 0 AND <sublong_<realtime>_<long_ewp_enigma•resident26•activeAt=0>> <= 90))) AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•lastMinute>> != <divlong_<realtime>_60>"
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•lastMinute_<divlong_<realtime>_60>> <save++_enigma•resident•<enigmaWorldId>•<cid>•minutes>
+  poke:
+  - self: true
+    parameter: resident6•award
+    delay: 0.001
+- prefab: Player
+  type: poke, resident6•award
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•minutes>> >= 20'
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•minutes_0> <save++_enigma•resident•<enigmaWorldId>•<cid>•awards>
+  poke:
+  - self: true
+    parameter: resident6•claimAward
+    delay: 0.001
+- prefab: Player
+  type: poke, resident6•claimOrdinaryAward
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND
+    (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND
+    ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•awards>•state>''
+    = ''str•preview-ordinary'' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•awards>> >= 1 AND <int_ewp_enigma•resident6•tier> >= 1 AND <int_ewp_enigma•resident6•tier>
+    <= 3'
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<load_enigma•resident•<enigmaWorldId>•<cid>•awards>•state_executing> <save_enigma•resident•<enigmaWorldId>•<cid>•award•<load_enigma•resident•<enigmaWorldId>•<cid>•awards>•actor_<zdo>>
+    <save_enigma•resident•<enigmaWorldId>•<cid>•award•<load_enigma•resident•<enigmaWorldId>•<cid>•awards>•expected_<int_ewp_enigma•resident6•tier>>
+  poke:
+  - self: true
+    pars: resident6•drawEarly, <load_enigma•resident•<enigmaWorldId>•<cid>•awards>, <int_ewp_enigma•resident6•tier>
+    delay: 0.001
+  - self: true
+    pars: resident6•drawMiddle, <load_enigma•resident•<enigmaWorldId>•<cid>•awards>, <int_ewp_enigma•resident6•tier>
+    delay: 0.002
+  - self: true
+    pars: resident6•drawFull, <load_enigma•resident•<enigmaWorldId>•<cid>•awards>, <int_ewp_enigma•resident6•tier>
+    delay: 0.003
+  - self: true
+    pars: resident6•awardReadback, <load_enigma•resident•<enigmaWorldId>•<cid>•awards>
+    delay: 1
+- prefab: Player
+  type: poke, resident6•drawEarly
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 1 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category1•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: CopperOre
+    data: resident46•metal•1
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category1•issued_1>
+- prefab: Player
+  type: poke, resident6•drawEarly
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 1 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category1•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: TinOre
+    data: resident46•metal•1
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category1•issued_1>
+- prefab: Player
+  type: poke, resident6•drawEarly
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 1 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category1•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: IronScrap
+    data: resident46•metal•1
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category1•issued_1>
+- prefab: Player
+  type: poke, resident6•drawEarly
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 1 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category1•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: SurtlingCore
+    data: resident6•material3•1
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category1•issued_1>
+- prefab: Player
+  type: poke, resident6•drawEarly
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 1 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category1•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: Wood
+    data: resident6•material50•1
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category1•issued_1>
+- prefab: Player
+  type: poke, resident6•drawEarly
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 1 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category1•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: RoundLog
+    data: resident6•material30•1
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category1•issued_1>
+- prefab: Player
+  type: poke, resident6•drawEarly
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 1 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category1•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: FineWood
+    data: resident6•material25•1
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category1•issued_1>
+- prefab: Player
+  type: poke, resident6•drawEarly
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 1 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category1•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: Stone
+    data: resident6•material50•1
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category1•issued_1>
+- prefab: Player
+  type: poke, resident6•drawMiddle
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 2 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category2•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: SilverOre
+    data: resident46•metal•2
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category2•issued_1>
+- prefab: Player
+  type: poke, resident6•drawMiddle
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 2 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category2•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: BlackMetalScrap
+    data: resident46•metal•2
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category2•issued_1>
+- prefab: Player
+  type: poke, resident6•drawMiddle
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 2 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category2•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: Blackwood
+    data: resident6•material30•2
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category2•issued_1>
+- prefab: Player
+  type: poke, resident6•drawMiddle
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 2 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category2•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: BlackMarble
+    data: resident6•material30•2
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category2•issued_1>
+- prefab: Player
+  type: poke, resident6•drawMiddle
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 2 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category2•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: Crystal
+    data: resident6•material12•2
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category2•issued_1>
+- prefab: Player
+  type: poke, resident6•drawMiddle
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 2 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category2•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: JuteRed
+    data: resident6•material10•2
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category2•issued_1>
+- prefab: Player
+  type: poke, resident6•drawMiddle
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 2 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category2•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: JuteBlue
+    data: resident6•material10•2
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category2•issued_1>
+- prefab: Player
+  type: poke, resident6•drawMiddle
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 2 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category2•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: YggdrasilWood
+    data: resident6•material25•2
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category2•issued_1>
+- prefab: Player
+  type: poke, resident6•drawFull
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 3 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category3•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: BlackCore
+    data: resident6•material3•3
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category3•issued_1>
+- prefab: Player
+  type: poke, resident6•drawFull
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 3 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category3•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: MoltenCore
+    data: resident6•material3•3
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category3•issued_1>
+- prefab: Player
+  type: poke, resident6•drawFull
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 3 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category3•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: FrostCore
+    data: resident6•material3•3
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category3•issued_1>
+- prefab: Player
+  type: poke, resident6•drawFull
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 3 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category3•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: FlametalOreNew
+    data: resident46•metal•3
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category3•issued_1>
+- prefab: Player
+  type: poke, resident6•drawFull
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 3 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category3•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: Frostwood
+    data: resident6•material30•3
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category3•issued_1>
+- prefab: Player
+  type: poke, resident6•drawFull
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 3 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category3•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: Grausten
+    data: resident6•material40•3
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category3•issued_1>
+- prefab: Player
+  type: poke, resident6•drawFull
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 3 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category3•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: Flint
+    data: resident6•material20•3
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category3•issued_1>
+- prefab: Player
+  type: poke, resident6•drawFull
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 3 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category3•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: Resin
+    data: resident6•material20•3
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category3•issued_1>
+- prefab: Player
+  type: poke, resident6•drawFull
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 3 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category3•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: Tar
+    data: resident6•material15•3
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category3•issued_1>
+- prefab: Player
+  type: poke, resident6•drawFull
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 3 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category3•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: BoneFragments
+    data: resident6•material20•3
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category3•issued_1>
+- prefab: Player
+  type: poke, resident6•drawFull
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 3 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category3•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: TrophyDeer
+    data: resident6•material1•3
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category3•issued_1>
+- prefab: Player
+  type: poke, resident6•drawFull
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <par2> >= 3 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•category3•issued>> != 1'
+  weight: 1
+  spawn:
+  - prefab: TrophyBoar
+    data: resident6•material1•3
+    pos: 3,0,0.4
+    triggerRules: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•category3•issued_1>
+- name: resident6•material1•1
+  ints:
+  - stack, 1
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 1
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material1•2
+  ints:
+  - stack, 1
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 2
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material1•3
+  ints:
+  - stack, 1
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 3
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material3•1
+  ints:
+  - stack, 3
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 1
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material3•2
+  ints:
+  - stack, 3
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 2
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material3•3
+  ints:
+  - stack, 3
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 3
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material8•1
+  ints:
+  - stack, 8
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 1
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material8•2
+  ints:
+  - stack, 8
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 2
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material8•3
+  ints:
+  - stack, 8
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 3
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material10•1
+  ints:
+  - stack, 10
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 1
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material10•2
+  ints:
+  - stack, 10
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 2
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material10•3
+  ints:
+  - stack, 10
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 3
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material12•1
+  ints:
+  - stack, 12
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 1
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material12•2
+  ints:
+  - stack, 12
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 2
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material12•3
+  ints:
+  - stack, 12
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 3
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material15•1
+  ints:
+  - stack, 15
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 1
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material15•2
+  ints:
+  - stack, 15
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 2
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material15•3
+  ints:
+  - stack, 15
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 3
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material20•1
+  ints:
+  - stack, 20
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 1
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material20•2
+  ints:
+  - stack, 20
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 2
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material20•3
+  ints:
+  - stack, 20
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 3
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material25•1
+  ints:
+  - stack, 25
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 1
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material25•2
+  ints:
+  - stack, 25
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 2
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material25•3
+  ints:
+  - stack, 25
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 3
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material30•1
+  ints:
+  - stack, 30
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 1
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material30•2
+  ints:
+  - stack, 30
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 2
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material30•3
+  ints:
+  - stack, 30
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 3
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material40•1
+  ints:
+  - stack, 40
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 1
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material40•2
+  ints:
+  - stack, 40
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 2
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material40•3
+  ints:
+  - stack, 40
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 3
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material50•1
+  ints:
+  - stack, 50
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 1
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material50•2
+  ints:
+  - stack, 50
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 2
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident6•material50•3
+  ints:
+  - stack, 50
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 3
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- prefab: ItemDrop
+  type: create
+  filter: int, enigma•resident6•material, 1
+  condition: ('str•<string_enigma•resident6•world>' = 'str•<globalkey_enigma•world•id=unbound>' AND <int_stack> > 0) AND (<int_tfAFK•fixture> != 1 AND NOT (<ticks> <= <load_tfAFK•lootUntil=0> AND 'r•<load_tfAFK•lootRun=absent>' = 'r•<load_enigma•privateTest•activeRun>' AND 'w•<load_tfAFK•lootWorld=absent>' = 'w•<globalkey_enigma•world•id=unbound>' AND 's•<load_tfAFK•status•<load_tfAFK•lootRun=absent>=absent>' = 's•running' AND <load_tfAFK•active•<load_tfAFK•lootRun=absent>•<load_tfAFK•lootCase=0>=0> = 1 AND <distance_<x>,<z>,<y>_<load_tfAFK•lootX=0>,<load_tfAFK•lootZ=0>,<load_tfAFK•lootY=0>> <= 8))
+  poke:
+  - target: <string_enigma•resident6•actor>
+    pars: resident6•stackObserved, <string_enigma•resident6•owner>, <string_enigma•resident6•sequence>, <int_enigma•resident6•category>, <zdo>, <pos>
+    delay: 0.001
+- prefab: Player
+  type: poke, resident6•stackObserved
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<cid>'' = ''str•<par1>'' AND (''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par2>•state>'' = ''str•executing'' OR ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par2>•state>'' = ''str•held-partial'') AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par2>•actor>'' = ''str•<zdo>'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par2>•category•<par3>>'' = ''str•'' AND (<par3> = 1 OR <par3> = 2 OR <par3> = 3) AND <par3> <= <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par2>•expected>> AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par2>•category<par3>•issued>> = 1 AND ''str•<par4>'' != ''str•'' AND ''str•<par4>'' != ''str•0:0'''
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par2>•category•<par3>_<par4>> <save++_enigma•resident•<enigmaWorldId>•<cid>•award•<par2>•observed> <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par2>•giftCuePos_<par5>>
+  poke:
+  - self: true
+    pars: resident6•awardReadback, <par2>, receipt
+    delay: 0.001
+- prefab: Player
+  type: poke, resident6•awardReadback
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND (''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' OR ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•held-partial'') AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•observed>> = <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•expected>> AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•expected>> >= 1 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•expected>> <= 3'
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•state_complete>
+  spawn:
+  - prefab: fx_BonusYield
+    data: resident46•giftCueBirthPos
+    condition: "'position•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•giftCuePos>' != 'position•'"
+    triggerRules: false
+  poke:
+  - self: true
+    pars: resident46•giftNotice, <cid>, <globalkey_enigma•world•id=unbound>, <par1>, <realtime>
+    delay: 1.4
+- prefab: Player
+  type: poke, resident6•awardReadback
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>'' = ''str•executing'' AND ''str•<par2>'' != ''str•receipt'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•actor>'' = ''str•<zdo>'' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•expected>> >= 1 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•expected>> <= 3'
+  fallback: true
+  exec: <save_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•state_held-partial>
+- name: resident6•present
+  ints:
+  - ewp_enigma•resident6•present, 1
+  strings:
+  - ewp_enigma•resident6•actor, <zdo>
+- name: resident6•left
+  ints:
+  - ewp_enigma•resident6•present, 0
+  - ewp_enigma•resident6•tier, 0
+- name: resident6•tier0
+  ints:
+  - ewp_enigma•resident6•tier, 0
+- name: resident6•tier1
+  ints:
+  - ewp_enigma•resident6•tier, 1
+- name: resident6•tier2
+  ints:
+  - ewp_enigma•resident6•tier, 2
+- name: resident6•tier3
+  ints:
+  - ewp_enigma•resident6•tier, 3
+- name: enigma•patient•stack1
+  ints:
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - stack, 1
+- name: enigma•patient•stack3
+  ints:
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - stack, 3
+- name: enigma•patient•stack8
+  ints:
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - stack, 8
+- name: enigma•patient•stack10
+  ints:
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - stack, 10
+- name: enigma•patient•stack12
+  ints:
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - stack, 12
+- name: enigma•patient•stack15
+  ints:
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - stack, 15
+- name: enigma•patient•stack20
+  ints:
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - stack, 20
+- name: enigma•patient•stack25
+  ints:
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - stack, 25
+- name: enigma•patient•stack30
+  ints:
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - stack, 30
+- name: enigma•patient•stack40
+  ints:
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - stack, 40
+- name: enigma•patient•stack50
+  ints:
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - stack, 50
+- prefab: Player
+  type: poke, resident26•salvageChoice
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<par5>' = 'str•<globalkey_enigma•world•id=unbound>' AND <int_dead> = 0 AND <int_ewp_enigma•resident6•tier> = 1"
+  weight: 0.04
+  poke:
+  - target: <par6>
+    pars: resident26•salvageAccept, <cid>, <zdo>, 1, <par7>, <par5>
+  objects:
+  - prefab: Flies
+    filters:
+    - int, enigma•resident26•salvageHelper, 1
+    - int, enigma•resident6•selectionIssued, 1
+    - string, enigma•resident6•world, <par5>
+    - string, enigma•resident6•killId, <par7>
+    - string, enigma•resident6•candidateActor, <zdo>
+    - string, enigma•resident6•candidateCID, <cid>
+    - int, ewp_enigma•resident26•phase, 0
+    maxDistance: 60
+    maxHeight: 60
+  objectsLimit: 1;1
+- prefab: Player
+  type: poke, resident26•salvageChoice
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<par5>' = 'str•<globalkey_enigma•world•id=unbound>' AND <int_dead> = 0 AND <int_ewp_enigma•resident6•tier> = 1"
+  weight: 0.94
+  objects:
+  - prefab: Flies
+    filters:
+    - int, enigma•resident26•salvageHelper, 1
+    - int, enigma•resident6•selectionIssued, 1
+    - string, enigma•resident6•world, <par5>
+    - string, enigma•resident6•killId, <par7>
+    - string, enigma•resident6•candidateActor, <zdo>
+    - string, enigma•resident6•candidateCID, <cid>
+    - int, ewp_enigma•resident26•phase, 0
+    maxDistance: 60
+    maxHeight: 60
+  objectsLimit: 1;1
+  poke:
+  - target: <par6>
+    pars: resident26•salvageReject, <cid>, <zdo>, 1, <par7>, <par5>
+  bannedObjects:
+  - prefab: Flies
+    filters:
+    - int, enigma•resident26•salvageHelper, 1
+    - int, enigma•resident6•selectionIssued, 1
+    - string, enigma•resident6•world, <par5>
+    - string, enigma•resident6•killId, <par7>
+    - string, enigma•resident6•candidateActor, <zdo>
+    - string, enigma•resident6•candidateCID, <cid>
+    - int, ewp_enigma•resident26•phase, 0
+    maxDistance: <max_1_<min_60_<loot348CloseRadius>>>
+    maxHeight: <max_1_<min_60_<loot348CloseHeight>>>
+    condition: <loot348Enabled> = 1
+- prefab: Flies
+  type: poke, resident26•salvageDraw1
+  condition: '''str•<string_enigma•resident6•world>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND <int_ewp_enigma•resident26•phase> = 2 AND <int_enigma•resident6•candidateTier> = 1 AND ''str•<par1>'' = ''str•<string_enigma•resident6•candidateCID>'' AND ''str•<par1>'' != ''str•'' AND ''str•<par1>'' != ''str•0'''
+  spawn:
+  - prefab: CopperOre
+    data: resident26•salvageMaterial12
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: TinOre
+    data: resident26•salvageMaterial8
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: IronScrap
+    data: loot347•ironAmount
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: SurtlingCore
+    data: resident26•salvageMaterial3
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: Wood
+    data: resident26•salvageMaterial50
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: RoundLog
+    data: resident26•salvageMaterial30
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: FineWood
+    data: resident26•salvageMaterial25
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: Stone
+    data: resident26•salvageMaterial50
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  filter: int, enigma•resident26•salvageHelper, 1
+  data: int, ewp_enigma•resident26•phase, 4
+  injectData: true
+- prefab: Player
+  type: poke, resident26•salvageChoice
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<par5>' = 'str•<globalkey_enigma•world•id=unbound>' AND <int_dead> = 0 AND <int_ewp_enigma•resident6•tier> = 2"
+  weight: 0.08
+  poke:
+  - target: <par6>
+    pars: resident26•salvageAccept, <cid>, <zdo>, 2, <par7>, <par5>
+  objects:
+  - prefab: Flies
+    filters:
+    - int, enigma•resident26•salvageHelper, 1
+    - int, enigma•resident6•selectionIssued, 1
+    - string, enigma•resident6•world, <par5>
+    - string, enigma•resident6•killId, <par7>
+    - string, enigma•resident6•candidateActor, <zdo>
+    - string, enigma•resident6•candidateCID, <cid>
+    - int, ewp_enigma•resident26•phase, 0
+    maxDistance: 60
+    maxHeight: 60
+  objectsLimit: 1;1
+- prefab: Player
+  type: poke, resident26•salvageChoice
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<par5>' = 'str•<globalkey_enigma•world•id=unbound>' AND <int_dead> = 0 AND <int_ewp_enigma•resident6•tier> = 2"
+  weight: 0.89
+  objects:
+  - prefab: Flies
+    filters:
+    - int, enigma•resident26•salvageHelper, 1
+    - int, enigma•resident6•selectionIssued, 1
+    - string, enigma•resident6•world, <par5>
+    - string, enigma•resident6•killId, <par7>
+    - string, enigma•resident6•candidateActor, <zdo>
+    - string, enigma•resident6•candidateCID, <cid>
+    - int, ewp_enigma•resident26•phase, 0
+    maxDistance: 60
+    maxHeight: 60
+  objectsLimit: 1;1
+  poke:
+  - target: <par6>
+    pars: resident26•salvageReject, <cid>, <zdo>, 2, <par7>, <par5>
+  bannedObjects:
+  - prefab: Flies
+    filters:
+    - int, enigma•resident26•salvageHelper, 1
+    - int, enigma•resident6•selectionIssued, 1
+    - string, enigma•resident6•world, <par5>
+    - string, enigma•resident6•killId, <par7>
+    - string, enigma•resident6•candidateActor, <zdo>
+    - string, enigma•resident6•candidateCID, <cid>
+    - int, ewp_enigma•resident26•phase, 0
+    maxDistance: <max_1_<min_60_<loot348CloseRadius>>>
+    maxHeight: <max_1_<min_60_<loot348CloseHeight>>>
+    condition: <loot348Enabled> = 1
+- prefab: Flies
+  type: poke, resident26•salvageDraw2
+  condition: '''str•<string_enigma•resident6•world>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND <int_ewp_enigma•resident26•phase> = 2 AND <int_enigma•resident6•candidateTier> = 2 AND ''str•<par1>'' = ''str•<string_enigma•resident6•candidateCID>'' AND ''str•<par1>'' != ''str•'' AND ''str•<par1>'' != ''str•0'''
+  spawn:
+  - prefab: CopperOre
+    data: resident26•salvageMaterial12
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: TinOre
+    data: resident26•salvageMaterial8
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: IronScrap
+    data: loot347•ironAmount
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: SurtlingCore
+    data: resident26•salvageMaterial3
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: Wood
+    data: resident26•salvageMaterial50
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: RoundLog
+    data: resident26•salvageMaterial30
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: FineWood
+    data: resident26•salvageMaterial25
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: Stone
+    data: resident26•salvageMaterial50
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: SilverOre
+    data: resident26•salvageMaterial8
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: BlackMetalScrap
+    data: resident26•salvageMaterial10
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: Blackwood
+    data: resident26•salvageMaterial30
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: BlackMarble
+    data: resident26•salvageMaterial30
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: Crystal
+    data: resident26•salvageMaterial12
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: JuteRed
+    data: resident26•salvageMaterial10
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: JuteBlue
+    data: resident26•salvageMaterial10
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: YggdrasilWood
+    data: resident26•salvageMaterial25
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  filter: int, enigma•resident26•salvageHelper, 1
+  data: int, ewp_enigma•resident26•phase, 4
+  injectData: true
+- prefab: Player
+  type: poke, resident26•salvageChoice
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<par5>' = 'str•<globalkey_enigma•world•id=unbound>' AND <int_dead> = 0 AND <int_ewp_enigma•resident6•tier> = 3"
+  weight: 0.145
+  poke:
+  - target: <par6>
+    pars: resident26•salvageAccept, <cid>, <zdo>, 3, <par7>, <par5>
+  objects:
+  - prefab: Flies
+    filters:
+    - int, enigma•resident26•salvageHelper, 1
+    - int, enigma•resident6•selectionIssued, 1
+    - string, enigma•resident6•world, <par5>
+    - string, enigma•resident6•killId, <par7>
+    - string, enigma•resident6•candidateActor, <zdo>
+    - string, enigma•resident6•candidateCID, <cid>
+    - int, ewp_enigma•resident26•phase, 0
+    maxDistance: 60
+    maxHeight: 60
+  objectsLimit: 1;1
+- prefab: Player
+  type: poke, resident26•salvageChoice
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<par5>' = 'str•<globalkey_enigma•world•id=unbound>' AND <int_dead> = 0 AND <int_ewp_enigma•resident6•tier> = 3"
+  weight: 0.82
+  objects:
+  - prefab: Flies
+    filters:
+    - int, enigma•resident26•salvageHelper, 1
+    - int, enigma•resident6•selectionIssued, 1
+    - string, enigma•resident6•world, <par5>
+    - string, enigma•resident6•killId, <par7>
+    - string, enigma•resident6•candidateActor, <zdo>
+    - string, enigma•resident6•candidateCID, <cid>
+    - int, ewp_enigma•resident26•phase, 0
+    maxDistance: 60
+    maxHeight: 60
+  objectsLimit: 1;1
+  poke:
+  - target: <par6>
+    pars: resident26•salvageReject, <cid>, <zdo>, 3, <par7>, <par5>
+  bannedObjects:
+  - prefab: Flies
+    filters:
+    - int, enigma•resident26•salvageHelper, 1
+    - int, enigma•resident6•selectionIssued, 1
+    - string, enigma•resident6•world, <par5>
+    - string, enigma•resident6•killId, <par7>
+    - string, enigma•resident6•candidateActor, <zdo>
+    - string, enigma•resident6•candidateCID, <cid>
+    - int, ewp_enigma•resident26•phase, 0
+    maxDistance: <max_1_<min_60_<loot348CloseRadius>>>
+    maxHeight: <max_1_<min_60_<loot348CloseHeight>>>
+    condition: <loot348Enabled> = 1
+- prefab: Flies
+  type: poke, resident26•salvageDraw3
+  condition: '''str•<string_enigma•resident6•world>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND <int_ewp_enigma•resident26•phase> = 2 AND <int_enigma•resident6•candidateTier> = 3 AND ''str•<par1>'' = ''str•<string_enigma•resident6•candidateCID>'' AND ''str•<par1>'' != ''str•'' AND ''str•<par1>'' != ''str•0'''
+  spawn:
+  - prefab: CopperOre
+    data: resident26•salvageMaterial12
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: TinOre
+    data: resident26•salvageMaterial8
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: IronScrap
+    data: loot347•ironAmount
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: SurtlingCore
+    data: resident26•salvageMaterial3
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: Wood
+    data: resident26•salvageMaterial50
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: RoundLog
+    data: resident26•salvageMaterial30
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: FineWood
+    data: resident26•salvageMaterial25
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: Stone
+    data: resident26•salvageMaterial50
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: SilverOre
+    data: resident26•salvageMaterial8
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: BlackMetalScrap
+    data: resident26•salvageMaterial10
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: Blackwood
+    data: resident26•salvageMaterial30
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: BlackMarble
+    data: resident26•salvageMaterial30
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: Crystal
+    data: resident26•salvageMaterial12
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: JuteRed
+    data: resident26•salvageMaterial10
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: JuteBlue
+    data: resident26•salvageMaterial10
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: YggdrasilWood
+    data: resident26•salvageMaterial25
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: BlackCore
+    data: resident26•salvageMaterial3
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: MoltenCore
+    data: resident26•salvageMaterial3
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: FrostCore
+    data: resident26•salvageMaterial3
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: FlametalOreNew
+    data: resident26•salvageMaterial8
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: Frostwood
+    data: resident26•salvageMaterial30
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: Grausten
+    data: resident26•salvageMaterial40
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: Flint
+    data: resident26•salvageMaterial20
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: Resin
+    data: resident26•salvageMaterial20
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: Tar
+    data: resident26•salvageMaterial15
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: BoneFragments
+    data: resident26•salvageMaterial20
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: TrophyDeer
+    data: resident26•salvageMaterial1
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: TrophyBoar
+    data: resident26•salvageMaterial1
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  filter: int, enigma•resident26•salvageHelper, 1
+  data: int, ewp_enigma•resident26•phase, 4
+  injectData: true
+- name: resident26•salvageMaterial1
+  ints:
+  - stack, 1
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident26•salvage, 1
+  strings:
+  - enigma•resident6•world, <string_enigma•resident6•world>
+  - enigma•resident6•source, <string_enigma•resident6•source>
+  - enigma•resident6•owner, <par1>
+  - enigma•resident6•killId, <string_enigma•resident6•killId>
+  - enigma•resident26•helper, <zdo>
+- name: resident26•salvageMaterial3
+  ints:
+  - stack, 3
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident26•salvage, 1
+  strings:
+  - enigma•resident6•world, <string_enigma•resident6•world>
+  - enigma•resident6•source, <string_enigma•resident6•source>
+  - enigma•resident6•owner, <par1>
+  - enigma•resident6•killId, <string_enigma•resident6•killId>
+  - enigma•resident26•helper, <zdo>
+- name: resident26•salvageMaterial8
+  ints:
+  - stack, 8
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident26•salvage, 1
+  strings:
+  - enigma•resident6•world, <string_enigma•resident6•world>
+  - enigma•resident6•source, <string_enigma•resident6•source>
+  - enigma•resident6•owner, <par1>
+  - enigma•resident6•killId, <string_enigma•resident6•killId>
+  - enigma•resident26•helper, <zdo>
+- name: resident26•salvageMaterial10
+  ints:
+  - stack, 10
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident26•salvage, 1
+  strings:
+  - enigma•resident6•world, <string_enigma•resident6•world>
+  - enigma•resident6•source, <string_enigma•resident6•source>
+  - enigma•resident6•owner, <par1>
+  - enigma•resident6•killId, <string_enigma•resident6•killId>
+  - enigma•resident26•helper, <zdo>
+- name: resident26•salvageMaterial12
+  ints:
+  - stack, 12
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident26•salvage, 1
+  strings:
+  - enigma•resident6•world, <string_enigma•resident6•world>
+  - enigma•resident6•source, <string_enigma•resident6•source>
+  - enigma•resident6•owner, <par1>
+  - enigma•resident6•killId, <string_enigma•resident6•killId>
+  - enigma•resident26•helper, <zdo>
+- name: resident26•salvageMaterial15
+  ints:
+  - stack, 15
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident26•salvage, 1
+  strings:
+  - enigma•resident6•world, <string_enigma•resident6•world>
+  - enigma•resident6•source, <string_enigma•resident6•source>
+  - enigma•resident6•owner, <par1>
+  - enigma•resident6•killId, <string_enigma•resident6•killId>
+  - enigma•resident26•helper, <zdo>
+- name: resident26•salvageMaterial20
+  ints:
+  - stack, 20
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident26•salvage, 1
+  strings:
+  - enigma•resident6•world, <string_enigma•resident6•world>
+  - enigma•resident6•source, <string_enigma•resident6•source>
+  - enigma•resident6•owner, <par1>
+  - enigma•resident6•killId, <string_enigma•resident6•killId>
+  - enigma•resident26•helper, <zdo>
+- name: resident26•salvageMaterial25
+  ints:
+  - stack, 25
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident26•salvage, 1
+  strings:
+  - enigma•resident6•world, <string_enigma•resident6•world>
+  - enigma•resident6•source, <string_enigma•resident6•source>
+  - enigma•resident6•owner, <par1>
+  - enigma•resident6•killId, <string_enigma•resident6•killId>
+  - enigma•resident26•helper, <zdo>
+- name: resident26•salvageMaterial30
+  ints:
+  - stack, 30
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident26•salvage, 1
+  strings:
+  - enigma•resident6•world, <string_enigma•resident6•world>
+  - enigma•resident6•source, <string_enigma•resident6•source>
+  - enigma•resident6•owner, <par1>
+  - enigma•resident6•killId, <string_enigma•resident6•killId>
+  - enigma•resident26•helper, <zdo>
+- name: resident26•salvageMaterial40
+  ints:
+  - stack, 40
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident26•salvage, 1
+  strings:
+  - enigma•resident6•world, <string_enigma•resident6•world>
+  - enigma•resident6•source, <string_enigma•resident6•source>
+  - enigma•resident6•owner, <par1>
+  - enigma•resident6•killId, <string_enigma•resident6•killId>
+  - enigma•resident26•helper, <zdo>
+- name: resident26•salvageMaterial50
+  ints:
+  - stack, 50
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident26•salvage, 1
+  strings:
+  - enigma•resident6•world, <string_enigma•resident6•world>
+  - enigma•resident6•source, <string_enigma•resident6•source>
+  - enigma•resident6•owner, <par1>
+  - enigma•resident6•killId, <string_enigma•resident6•killId>
+  - enigma•resident26•helper, <zdo>
+- prefab: ItemDrop
+  type: create
+  filter: int, enigma•resident26•salvage, 1
+  condition: '''str•<string_enigma•resident6•world>'' = ''str•<globalkey_enigma•world•id=unbound>'''
+  poke:
+  - target: <string_enigma•resident26•helper>
+    pars: resident26•salvageReceipt, <string_enigma•resident6•killId>, <string_enigma•resident6•world>, <string_enigma•resident6•owner>, <zdo>
+- name: resident26•salvageHelper
+  persistent: false
+  ints:
+  - enigma•resident26•salvageHelper, 1
+  - ewp_enigma•resident26•phase, 0
+  strings:
+  - enigma•resident6•source, <zdo>
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•killId, <zdo>
+  rotation: 0,0,0
+- prefab: Flies
+  type: create
+  filter: int, enigma•resident26•salvageHelper, 1
+  poke:
+  - prefab: Player
+    maxDistance: 60
+    maxHeight: 60
+    parameter: resident26•salvageCandidate <zdo> <string_enigma•resident6•killId> <string_enigma•resident6•world> <x> <z> <y>
+  - self: true
+    parameter: resident26•selectSalvageThenContinue114
+    delay: 0.001
+  triggerRules: false
+- prefab: Player
+  type: poke, resident6•presence
+  condition: ('str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>'))) AND ('str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound') AND ('str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>' != 'str•<zdo>' OR <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> = 0)
+  poke:
+  - self: true
+    parameter: resident6•join
+- prefab: Player
+  type: poke, resident6•presence
+  condition: NOT ('str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')))
+  data: resident6•left
+  injectData: true
+- prefab: Player
+  type: poke, resident26•salvageCandidate
+  biomes: Meadows,BlackForest,Ocean
+  maxY: 3999.999
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound' AND 'str•<par3>' = 'str•<globalkey_enigma•world•id=unbound>' AND <int_dead> = 0 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 3 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> <= 5 AND 'str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>' = 'str•<zdo>'"
+  objects:
+  - prefab: Flies
+    filters:
+    - int, enigma•resident26•salvageHelper, 1
+    - string, enigma•resident6•killId, <par2>
+    - string, enigma•resident6•world, <par3>
+    maxDistance: 60
+    maxHeight: 60
+  objectsLimit: 1;1
+  poke:
+  - target: <par1>
+    pars: resident26•offerSalvage, <zdo>, <cid>, 1, <add_<pow_<sub_<x>_<par4>>_2>_<pow_<sub_<z>_<par5>>_2>>, <par2>, <par3>
+- prefab: Player
+  type: poke, resident26•salvageCandidate
+  biomes: Meadows,BlackForest,Ocean
+  maxY: 3999.999
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound' AND 'str•<par3>' = 'str•<globalkey_enigma•world•id=unbound>' AND <int_dead> = 0 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 6 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> <= 9 AND 'str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>' = 'str•<zdo>'"
+  objects:
+  - prefab: Flies
+    filters:
+    - int, enigma•resident26•salvageHelper, 1
+    - string, enigma•resident6•killId, <par2>
+    - string, enigma•resident6•world, <par3>
+    maxDistance: 60
+    maxHeight: 60
+  objectsLimit: 1;1
+  poke:
+  - target: <par1>
+    pars: resident26•offerSalvage, <zdo>, <cid>, 2, <add_<pow_<sub_<x>_<par4>>_2>_<pow_<sub_<z>_<par5>>_2>>, <par2>, <par3>
+- prefab: Player
+  type: poke, resident26•salvageCandidate
+  biomes: Meadows,BlackForest,Ocean
+  maxY: 3999.999
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound' AND 'str•<par3>' = 'str•<globalkey_enigma•world•id=unbound>' AND <int_dead> = 0 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 10 AND 'str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>' = 'str•<zdo>'"
+  objects:
+  - prefab: Flies
+    filters:
+    - int, enigma•resident26•salvageHelper, 1
+    - string, enigma•resident6•killId, <par2>
+    - string, enigma•resident6•world, <par3>
+    maxDistance: 60
+    maxHeight: 60
+  objectsLimit: 1;1
+  poke:
+  - target: <par1>
+    pars: resident26•offerSalvage, <zdo>, <cid>, 3, <add_<pow_<sub_<x>_<par4>>_2>_<pow_<sub_<z>_<par5>>_2>>, <par2>, <par3>
+- prefab: Flies
+  type: poke, resident26•offerSalvage
+  filter: int, enigma•resident26•salvageHelper, 1
+  condition: '''str•<par5>'' = ''str•<string_enigma•resident6•killId>'' AND ''str•<par6>'' = ''str•<string_enigma•resident6•world>'' AND ''str•<par6>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND <int_enigma•resident6•selectionIssued> = 0 AND <par3> >= 1 AND <par3> <= 3 AND <par4> >= 0 AND (<int_enigma•resident6•candidateSelected> = 0 OR <par4> < <float_enigma•resident6•candidateDistance>) AND <int_ewp_enigma•resident26•phase> = 0'
+  objects:
+  - prefab: Player
+    filters:
+    - string, ewp_enigma•resident6•actor, <par1>
+    - long, playerID, <par2>
+    maxDistance: 60
+    maxHeight: 60
+  objectsLimit: 1;1
+  data: resident26•nearestCandidate
+  injectData: true
+- prefab: Flies
+  type: poke, resident26•selectSalvage
+  filters:
+  - int, enigma•resident26•salvageHelper, 1
+  - int, enigma•resident6•candidateSelected, 1
+  - int, enigma•resident6•selectionIssued, 0
+  condition: '''str•<string_enigma•resident6•world>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND <int_ewp_enigma•resident26•phase> = 0'
+  data: resident26•selectionIssued
+  injectData: true
+  poke:
+  - self: true
+    pars: resident26•salvageChoiceContinue114, <string_enigma•resident6•source>, <x>, <z>, <y>, <string_enigma•resident6•world>, <zdo>, <string_enigma•resident6•killId>, <string_enigma•resident6•candidateActor>
+    delay: 0.001
+- name: resident26•nearestCandidate
+  ints:
+  - enigma•resident6•candidateSelected, 1
+  - enigma•resident6•candidateTier, <par3>
+  strings:
+  - enigma•resident6•candidateActor, <par1>
+  - enigma•resident6•candidateCID, <par2>
+  floats:
+  - enigma•resident6•candidateDistance, <par4>
+- name: resident26•selectionIssued
+  ints:
+  - enigma•resident6•selectionIssued, 1
+- prefab: Flies
+  type: poke, resident26•selectSalvageThenContinue114
+  filter: int, enigma•resident26•salvageHelper, 1
+  condition: <int_enigma•resident6•candidateSelected=0> != 1 AND <int_enigma•resident6•selectionIssued> != 1 AND <int_ewp_enigma•resident26•phase> = 0
+  data: int, ewp_enigma•resident26•phase, 9
+  injectData: true
+  poke:
+  - self: true
+    parameter: resident26•salvageTerminalCleanup114
+    delay: 0.001
+- prefab: Flies
+  type: poke, resident26•selectSalvageThenContinue114
+  filter: int, enigma•resident26•salvageHelper, 1
+  condition: <int_enigma•resident6•candidateSelected=0> = 1
+  poke:
+  - self: true
+    parameter: resident26•selectSalvage
+  - self: true
+    parameter: resident26•salvageNoSelectionCleanup114
+- prefab: Flies
+  type: poke, resident26•salvageNoSelectionCleanup114
+  filter: int, enigma•resident26•salvageHelper, 1
+  condition: <int_enigma•resident6•selectionIssued> != 1 AND <int_ewp_enigma•resident26•phase> = 0
+  data: int, ewp_enigma•resident26•phase, 9
+  injectData: true
+  poke:
+  - self: true
+    parameter: resident26•salvageTerminalCleanup114
+    delay: 0.001
+- prefab: Flies
+  type: poke, resident26•salvageChoiceContinue114
+  filter: int, enigma•resident26•salvageHelper, 1
+  poke:
+  - target: <par8>
+    pars: resident26•salvageChoice, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>
+  - self: true
+    parameter: resident26•salvageNoDrawCleanup114
+  condition: '''str•<string_enigma•resident6•world>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND <int_ewp_enigma•resident26•phase> = 0 AND <int_enigma•resident6•selectionIssued> = 1 AND ''str•<par6>'' = ''str•<zdo>'' AND ''str•<par7>'' = ''str•<string_enigma•resident6•killId>'' AND ''str•<par8>'' = ''str•<string_enigma•resident6•candidateActor>'''
+- prefab: Flies
+  type: poke, resident26•salvageNoDrawCleanup114
+  filter: int, enigma•resident26•salvageHelper, 1
+  condition: <int_ewp_enigma•resident26•phase> = 0
+  data: int, ewp_enigma•resident26•phase, 9
+  injectData: true
+  poke:
+  - self: true
+    parameter: resident26•salvageTerminalCleanup114
+- prefab: Flies
+  type: poke, resident26•salvageDraw1ThenCleanup114
+  filter: int, enigma•resident26•salvageHelper, 1
+  poke:
+  - self: true
+    parameter: resident26•salvageDispatchCommit
+  - self: true
+    pars: resident26•salvageDraw1, <par1>
+  remove: true
+  removeDelay: 2
+  condition: '''str•<string_enigma•resident6•world>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND <int_ewp_enigma•resident26•phase> = 1 AND <int_enigma•resident6•candidateTier> = 1 AND ''str•<par1>'' = ''str•<string_enigma•resident6•candidateCID>'''
+- prefab: Flies
+  type: poke, resident26•salvageDraw2ThenCleanup114
+  filter: int, enigma•resident26•salvageHelper, 1
+  poke:
+  - self: true
+    parameter: resident26•salvageDispatchCommit
+  - self: true
+    pars: resident26•salvageDraw2, <par1>
+  remove: true
+  removeDelay: 2
+  condition: '''str•<string_enigma•resident6•world>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND <int_ewp_enigma•resident26•phase> = 1 AND <int_enigma•resident6•candidateTier> = 2 AND ''str•<par1>'' = ''str•<string_enigma•resident6•candidateCID>'''
+- prefab: Flies
+  type: poke, resident26•salvageDraw3ThenCleanup114
+  filter: int, enigma•resident26•salvageHelper, 1
+  poke:
+  - self: true
+    parameter: resident26•salvageDispatchCommit
+  - self: true
+    pars: resident26•salvageDraw3, <par1>
+  remove: true
+  removeDelay: 2
+  condition: '''str•<string_enigma•resident6•world>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND <int_ewp_enigma•resident26•phase> = 1 AND <int_enigma•resident6•candidateTier> = 3 AND ''str•<par1>'' = ''str•<string_enigma•resident6•candidateCID>'''
+- prefab: Flies
+  type: poke, resident26•salvageTerminalCleanup114
+  filter: int, enigma•resident26•salvageHelper, 1
+  remove: true
+  removeDelay: 2
+
+- prefab: Flies
+  type: poke, resident26•salvageAccept
+  filter: int, enigma•resident26•salvageHelper, 1
+  condition: '''str•<string_enigma•resident6•world>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND <int_ewp_enigma•resident26•phase> = 0 AND <int_enigma•resident6•selectionIssued> = 1 AND ''str•<par1>'' = ''str•<string_enigma•resident6•candidateCID>'' AND ''str•<par1>'' != ''str•'' AND ''str•<par1>'' != ''str•0'' AND ''str•<par2>'' = ''str•<string_enigma•resident6•candidateActor>'' AND <par3> = <int_enigma•resident6•candidateTier> AND <par3> >= 1 AND <par3> <= 3 AND ''str•<par4>'' = ''str•<string_enigma•resident6•killId>'' AND ''str•<par5>'' = ''str•<string_enigma•resident6•world>'' AND <par3> = 1'
+  data: int, ewp_enigma•resident26•phase, 1
+  injectData: true
+  poke:
+  - self: true
+    pars: resident26•salvageDraw1ThenCleanup114, <par1>
+    delay: 0.001
+- prefab: Flies
+  type: poke, resident26•salvageAccept
+  filter: int, enigma•resident26•salvageHelper, 1
+  condition: '''str•<string_enigma•resident6•world>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND <int_ewp_enigma•resident26•phase> = 0 AND <int_enigma•resident6•selectionIssued> = 1 AND ''str•<par1>'' = ''str•<string_enigma•resident6•candidateCID>'' AND ''str•<par1>'' != ''str•'' AND ''str•<par1>'' != ''str•0'' AND ''str•<par2>'' = ''str•<string_enigma•resident6•candidateActor>'' AND <par3> = <int_enigma•resident6•candidateTier> AND <par3> >= 1 AND <par3> <= 3 AND ''str•<par4>'' = ''str•<string_enigma•resident6•killId>'' AND ''str•<par5>'' = ''str•<string_enigma•resident6•world>'' AND <par3> = 2'
+  data: int, ewp_enigma•resident26•phase, 1
+  injectData: true
+  poke:
+  - self: true
+    pars: resident26•salvageDraw2ThenCleanup114, <par1>
+    delay: 0.001
+- prefab: Flies
+  type: poke, resident26•salvageAccept
+  filter: int, enigma•resident26•salvageHelper, 1
+  condition: '''str•<string_enigma•resident6•world>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND <int_ewp_enigma•resident26•phase> = 0 AND <int_enigma•resident6•selectionIssued> = 1 AND ''str•<par1>'' = ''str•<string_enigma•resident6•candidateCID>'' AND ''str•<par1>'' != ''str•'' AND ''str•<par1>'' != ''str•0'' AND ''str•<par2>'' = ''str•<string_enigma•resident6•candidateActor>'' AND <par3> = <int_enigma•resident6•candidateTier> AND <par3> >= 1 AND <par3> <= 3 AND ''str•<par4>'' = ''str•<string_enigma•resident6•killId>'' AND ''str•<par5>'' = ''str•<string_enigma•resident6•world>'' AND <par3> = 3'
+  data: int, ewp_enigma•resident26•phase, 1
+  injectData: true
+  poke:
+  - self: true
+    pars: resident26•salvageDraw3ThenCleanup114, <par1>
+    delay: 0.001
+- prefab: Flies
+  type: poke, resident26•salvageReject
+  filter: int, enigma•resident26•salvageHelper, 1
+  condition: '''str•<string_enigma•resident6•world>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND <int_ewp_enigma•resident26•phase> = 0 AND <int_enigma•resident6•selectionIssued> = 1 AND ''str•<par1>'' = ''str•<string_enigma•resident6•candidateCID>'' AND ''str•<par1>'' != ''str•'' AND ''str•<par1>'' != ''str•0'' AND ''str•<par2>'' = ''str•<string_enigma•resident6•candidateActor>'' AND <par3> = <int_enigma•resident6•candidateTier> AND <par3> >= 1 AND <par3> <= 3 AND ''str•<par4>'' = ''str•<string_enigma•resident6•killId>'' AND ''str•<par5>'' = ''str•<string_enigma•resident6•world>'''
+  data: int, ewp_enigma•resident26•phase, 9
+  injectData: true
+  poke:
+  - self: true
+    parameter: resident26•salvageTerminalCleanup114
+    delay: 0.001
+- prefab: Flies
+  type: poke, resident26•salvageDispatchCommit
+  filter: int, enigma•resident26•salvageHelper, 1
+  condition: '''str•<string_enigma•resident6•world>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND <int_ewp_enigma•resident26•phase> = 1'
+  data: int, ewp_enigma•resident26•phase, 2
+  injectData: true
+- prefab: Flies
+  type: poke, resident26•salvageReceipt
+  filter: int, enigma•resident26•salvageHelper, 1
+  condition: '''str•<string_enigma•resident6•world>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND <int_ewp_enigma•resident26•phase> = 4 AND ''str•<par1>'' = ''str•<string_enigma•resident6•killId>'' AND ''str•<par2>'' = ''str•<string_enigma•resident6•world>'' AND ''str•<par3>'' = ''str•<string_enigma•resident6•candidateCID>'' AND ''str•<par4>'' != ''str•'''
+  data: int, ewp_enigma•resident26•phase, 5
+  injectData: true
+
+# 347: additive 2/3/3.5 percentage-point branch, exact existing helper/actor/world receipt. Existing hit probabilities stay 4/8/14.5%. New branch accepts phase 0 once, commits phase 6 before delayed draw, then reuses phase 4 item receipt and bounded cleanup. Iron is 80% eight; 20% nine–eleven, never reduced.
+- prefab: Player
+  type: poke, resident26•salvageChoice
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<par5>' = 'str•<globalkey_enigma•world•id=unbound>' AND <int_dead> = 0 AND <int_ewp_enigma•resident6•tier> = 1"
+  weight: 0.02
+  poke:
+  - target: <par6>
+    pars: loot347•residentAccept, <cid>, <zdo>, 1, <par7>, <par5>
+  objects:
+  - prefab: Flies
+    filters:
+    - int, enigma•resident26•salvageHelper, 1
+    - int, enigma•resident6•selectionIssued, 1
+    - string, enigma•resident6•world, <par5>
+    - string, enigma•resident6•killId, <par7>
+    - string, enigma•resident6•candidateActor, <zdo>
+    - string, enigma•resident6•candidateCID, <cid>
+    - int, ewp_enigma•resident26•phase, 0
+    maxDistance: 60
+    maxHeight: 60
+  objectsLimit: 1;1
+  bannedObjects:
+  - prefab: Flies
+    filters:
+    - int, enigma•resident26•salvageHelper, 1
+    - int, enigma•resident6•selectionIssued, 1
+    - string, enigma•resident6•world, <par5>
+    - string, enigma•resident6•killId, <par7>
+    - string, enigma•resident6•candidateActor, <zdo>
+    - string, enigma•resident6•candidateCID, <cid>
+    - int, ewp_enigma•resident26•phase, 0
+    maxDistance: <max_1_<min_60_<loot348CloseRadius>>>
+    maxHeight: <max_1_<min_60_<loot348CloseHeight>>>
+    condition: <loot348Enabled> = 1
+- prefab: Player
+  type: poke, resident26•salvageChoice
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<par5>' = 'str•<globalkey_enigma•world•id=unbound>' AND <int_dead> = 0 AND <int_ewp_enigma•resident6•tier> = 2"
+  weight: 0.03
+  poke:
+  - target: <par6>
+    pars: loot347•residentAccept, <cid>, <zdo>, 2, <par7>, <par5>
+  objects:
+  - prefab: Flies
+    filters:
+    - int, enigma•resident26•salvageHelper, 1
+    - int, enigma•resident6•selectionIssued, 1
+    - string, enigma•resident6•world, <par5>
+    - string, enigma•resident6•killId, <par7>
+    - string, enigma•resident6•candidateActor, <zdo>
+    - string, enigma•resident6•candidateCID, <cid>
+    - int, ewp_enigma•resident26•phase, 0
+    maxDistance: 60
+    maxHeight: 60
+  objectsLimit: 1;1
+  bannedObjects:
+  - prefab: Flies
+    filters:
+    - int, enigma•resident26•salvageHelper, 1
+    - int, enigma•resident6•selectionIssued, 1
+    - string, enigma•resident6•world, <par5>
+    - string, enigma•resident6•killId, <par7>
+    - string, enigma•resident6•candidateActor, <zdo>
+    - string, enigma•resident6•candidateCID, <cid>
+    - int, ewp_enigma•resident26•phase, 0
+    maxDistance: <max_1_<min_60_<loot348CloseRadius>>>
+    maxHeight: <max_1_<min_60_<loot348CloseHeight>>>
+    condition: <loot348Enabled> = 1
+- prefab: Player
+  type: poke, resident26•salvageChoice
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<par5>' = 'str•<globalkey_enigma•world•id=unbound>' AND <int_dead> = 0 AND <int_ewp_enigma•resident6•tier> = 3"
+  weight: 0.035
+  poke:
+  - target: <par6>
+    pars: loot347•residentAccept, <cid>, <zdo>, 3, <par7>, <par5>
+  objects:
+  - prefab: Flies
+    filters:
+    - int, enigma•resident26•salvageHelper, 1
+    - int, enigma•resident6•selectionIssued, 1
+    - string, enigma•resident6•world, <par5>
+    - string, enigma•resident6•killId, <par7>
+    - string, enigma•resident6•candidateActor, <zdo>
+    - string, enigma•resident6•candidateCID, <cid>
+    - int, ewp_enigma•resident26•phase, 0
+    maxDistance: 60
+    maxHeight: 60
+  objectsLimit: 1;1
+  bannedObjects:
+  - prefab: Flies
+    filters:
+    - int, enigma•resident26•salvageHelper, 1
+    - int, enigma•resident6•selectionIssued, 1
+    - string, enigma•resident6•world, <par5>
+    - string, enigma•resident6•killId, <par7>
+    - string, enigma•resident6•candidateActor, <zdo>
+    - string, enigma•resident6•candidateCID, <cid>
+    - int, ewp_enigma•resident26•phase, 0
+    maxDistance: <max_1_<min_60_<loot348CloseRadius>>>
+    maxHeight: <max_1_<min_60_<loot348CloseHeight>>>
+    condition: <loot348Enabled> = 1
+- prefab: Flies
+  type: poke, loot347•residentAccept
+  filter: int, enigma•resident26•salvageHelper, 1
+  condition: '''str•<string_enigma•resident6•world>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND <int_ewp_enigma•resident26•phase> = 0 AND <int_enigma•resident6•selectionIssued>
+    = 1 AND ''str•<par1>'' = ''str•<string_enigma•resident6•candidateCID>'' AND ''str•<par1>'' != ''str•'' AND ''str•<par1>'' != ''str•0'' AND ''str•<par2>'' = ''str•<string_enigma•resident6•candidateActor>''
+    AND <par3> = <int_enigma•resident6•candidateTier> AND <par3> >= 1 AND <par3> <= 3 AND ''str•<par4>'' = ''str•<string_enigma•resident6•killId>'' AND ''str•<par5>'' = ''str•<string_enigma•resident6•world>''
+    AND <par3> = 1'
+  data: int, ewp_enigma•resident26•phase, 6
+  injectData: true
+  poke:
+  - self: true
+    pars: loot347•residentDraw1, <par1>
+    delay: 0.001
+- prefab: Flies
+  type: poke, loot347•residentDraw1
+  condition: '''str•<string_enigma•resident6•world>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND <int_ewp_enigma•resident26•phase> = 6 AND <int_enigma•resident6•candidateTier>
+    = 1 AND ''str•<par1>'' = ''str•<string_enigma•resident6•candidateCID>'' AND ''str•<par1>'' != ''str•'' AND ''str•<par1>'' != ''str•0'''
+  spawn:
+  - prefab: CopperOre
+    data: resident26•salvageMaterial8
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: TinOre
+    data: resident26•salvageMaterial8
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: SurtlingCore
+    data: resident26•salvageMaterial3
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  filter: int, enigma•resident26•salvageHelper, 1
+  data: int, ewp_enigma•resident26•phase, 4
+  injectData: true
+  poke:
+  - self: true
+    parameter: resident26•salvageTerminalCleanup114
+    delay: 0.001
+- prefab: Flies
+  type: poke, loot347•residentAccept
+  filter: int, enigma•resident26•salvageHelper, 1
+  condition: '''str•<string_enigma•resident6•world>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND <int_ewp_enigma•resident26•phase> = 0 AND <int_enigma•resident6•selectionIssued>
+    = 1 AND ''str•<par1>'' = ''str•<string_enigma•resident6•candidateCID>'' AND ''str•<par1>'' != ''str•'' AND ''str•<par1>'' != ''str•0'' AND ''str•<par2>'' = ''str•<string_enigma•resident6•candidateActor>''
+    AND <par3> = <int_enigma•resident6•candidateTier> AND <par3> >= 1 AND <par3> <= 3 AND ''str•<par4>'' = ''str•<string_enigma•resident6•killId>'' AND ''str•<par5>'' = ''str•<string_enigma•resident6•world>''
+    AND <par3> = 2'
+  data: int, ewp_enigma•resident26•phase, 6
+  injectData: true
+  poke:
+  - self: true
+    pars: loot347•residentDraw2, <par1>
+    delay: 0.001
+- prefab: Flies
+  type: poke, loot347•residentDraw2
+  condition: '''str•<string_enigma•resident6•world>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND <int_ewp_enigma•resident26•phase> = 6 AND <int_enigma•resident6•candidateTier>
+    = 2 AND ''str•<par1>'' = ''str•<string_enigma•resident6•candidateCID>'' AND ''str•<par1>'' != ''str•'' AND ''str•<par1>'' != ''str•0'''
+  spawn:
+  - prefab: Crystal
+    data: resident26•salvageMaterial10
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: Tar
+    data: resident26•salvageMaterial10
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: BlackMarble
+    data: resident26•salvageMaterial20
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  filter: int, enigma•resident26•salvageHelper, 1
+  data: int, ewp_enigma•resident26•phase, 4
+  injectData: true
+  poke:
+  - self: true
+    parameter: resident26•salvageTerminalCleanup114
+    delay: 0.001
+- prefab: Flies
+  type: poke, loot347•residentAccept
+  filter: int, enigma•resident26•salvageHelper, 1
+  condition: '''str•<string_enigma•resident6•world>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND <int_ewp_enigma•resident26•phase> = 0 AND <int_enigma•resident6•selectionIssued>
+    = 1 AND ''str•<par1>'' = ''str•<string_enigma•resident6•candidateCID>'' AND ''str•<par1>'' != ''str•'' AND ''str•<par1>'' != ''str•0'' AND ''str•<par2>'' = ''str•<string_enigma•resident6•candidateActor>''
+    AND <par3> = <int_enigma•resident6•candidateTier> AND <par3> >= 1 AND <par3> <= 3 AND ''str•<par4>'' = ''str•<string_enigma•resident6•killId>'' AND ''str•<par5>'' = ''str•<string_enigma•resident6•world>''
+    AND <par3> = 3'
+  data: int, ewp_enigma•resident26•phase, 6
+  injectData: true
+  poke:
+  - self: true
+    pars: loot347•residentDraw3, <par1>
+    delay: 0.001
+- prefab: Flies
+  type: poke, loot347•residentDraw3
+  condition: '''str•<string_enigma•resident6•world>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND <int_ewp_enigma•resident26•phase> = 6 AND <int_enigma•resident6•candidateTier>
+    = 3 AND ''str•<par1>'' = ''str•<string_enigma•resident6•candidateCID>'' AND ''str•<par1>'' != ''str•'' AND ''str•<par1>'' != ''str•0'''
+  spawn:
+  - prefab: Grausten
+    data: resident26•salvageMaterial20
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: YggdrasilWood
+    data: resident26•salvageMaterial15
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: Blackwood
+    data: resident26•salvageMaterial10
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  - prefab: Crystal
+    data: resident26•salvageMaterial15
+    pos: 0,0,0.4
+    triggerRules: true
+    weight: 1
+  filter: int, enigma•resident26•salvageHelper, 1
+  data: int, ewp_enigma•resident26•phase, 4
+  injectData: true
+  poke:
+  - self: true
+    parameter: resident26•salvageTerminalCleanup114
+    delay: 0.001
+- name: loot347•ironAmount
+  ints:
+  - stack, <loot347IronAmount>
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident26•salvage, 1
+  strings:
+  - enigma•resident6•world, <string_enigma•resident6•world>
+  - enigma•resident6•source, <string_enigma•resident6•source>
+  - enigma•resident6•owner, <par1>
+  - enigma•resident6•killId, <string_enigma•resident6•killId>
+  - enigma•resident26•helper, <zdo>
+
+# 348: proximity is measured at the existing selected-resident decision, not inferred as melee or last-hit proof. The 15 m close band doubles only the 347 additive material chance; the original success weights and all nearby 60 m admission remain. Enabled=0 selects the unchanged 347 weights. Tunable multiplier is clamped to 1–4.
+- prefab: Player
+  type: poke, resident26•salvageChoice
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<par5>' = 'str•<globalkey_enigma•world•id=unbound>' AND <int_dead> = 0 AND <int_ewp_enigma•resident6•tier> = 1 AND <loot348Enabled> = 1"
+  weight: <sub_0.96_<mul_0.02_<max_1_<min_4_<loot348ResidentCloseMultiplier>>>>>
+  objects:
+  - prefab: Flies
+    filters:
+    - int, enigma•resident26•salvageHelper, 1
+    - int, enigma•resident6•selectionIssued, 1
+    - string, enigma•resident6•world, <par5>
+    - string, enigma•resident6•killId, <par7>
+    - string, enigma•resident6•candidateActor, <zdo>
+    - string, enigma•resident6•candidateCID, <cid>
+    - int, ewp_enigma•resident26•phase, 0
+    maxDistance: <max_1_<min_60_<loot348CloseRadius>>>
+    maxHeight: <max_1_<min_60_<loot348CloseHeight>>>
+  objectsLimit: 1;1
+  poke:
+  - target: <par6>
+    pars: resident26•salvageReject, <cid>, <zdo>, 1, <par7>, <par5>
+- prefab: Player
+  type: poke, resident26•salvageChoice
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<par5>' = 'str•<globalkey_enigma•world•id=unbound>' AND <int_dead> = 0 AND <int_ewp_enigma•resident6•tier> = 2 AND <loot348Enabled> = 1"
+  weight: <sub_0.92_<mul_0.03_<max_1_<min_4_<loot348ResidentCloseMultiplier>>>>>
+  objects:
+  - prefab: Flies
+    filters:
+    - int, enigma•resident26•salvageHelper, 1
+    - int, enigma•resident6•selectionIssued, 1
+    - string, enigma•resident6•world, <par5>
+    - string, enigma•resident6•killId, <par7>
+    - string, enigma•resident6•candidateActor, <zdo>
+    - string, enigma•resident6•candidateCID, <cid>
+    - int, ewp_enigma•resident26•phase, 0
+    maxDistance: <max_1_<min_60_<loot348CloseRadius>>>
+    maxHeight: <max_1_<min_60_<loot348CloseHeight>>>
+  objectsLimit: 1;1
+  poke:
+  - target: <par6>
+    pars: resident26•salvageReject, <cid>, <zdo>, 2, <par7>, <par5>
+- prefab: Player
+  type: poke, resident26•salvageChoice
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<par5>' = 'str•<globalkey_enigma•world•id=unbound>' AND <int_dead> = 0 AND <int_ewp_enigma•resident6•tier> = 3 AND <loot348Enabled> = 1"
+  weight: <sub_0.855_<mul_0.035_<max_1_<min_4_<loot348ResidentCloseMultiplier>>>>>
+  objects:
+  - prefab: Flies
+    filters:
+    - int, enigma•resident26•salvageHelper, 1
+    - int, enigma•resident6•selectionIssued, 1
+    - string, enigma•resident6•world, <par5>
+    - string, enigma•resident6•killId, <par7>
+    - string, enigma•resident6•candidateActor, <zdo>
+    - string, enigma•resident6•candidateCID, <cid>
+    - int, ewp_enigma•resident26•phase, 0
+    maxDistance: <max_1_<min_60_<loot348CloseRadius>>>
+    maxHeight: <max_1_<min_60_<loot348CloseHeight>>>
+  objectsLimit: 1;1
+  poke:
+  - target: <par6>
+    pars: resident26•salvageReject, <cid>, <zdo>, 3, <par7>, <par5>
+- prefab: Player
+  type: poke, resident26•salvageChoice
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<par5>' = 'str•<globalkey_enigma•world•id=unbound>' AND <int_dead> = 0 AND <int_ewp_enigma•resident6•tier> = 1 AND <loot348Enabled> = 1"
+  weight: <mul_0.02_<max_1_<min_4_<loot348ResidentCloseMultiplier>>>>
+  poke:
+  - target: <par6>
+    pars: loot347•residentAccept, <cid>, <zdo>, 1, <par7>, <par5>
+  objects:
+  - prefab: Flies
+    filters:
+    - int, enigma•resident26•salvageHelper, 1
+    - int, enigma•resident6•selectionIssued, 1
+    - string, enigma•resident6•world, <par5>
+    - string, enigma•resident6•killId, <par7>
+    - string, enigma•resident6•candidateActor, <zdo>
+    - string, enigma•resident6•candidateCID, <cid>
+    - int, ewp_enigma•resident26•phase, 0
+    maxDistance: <max_1_<min_60_<loot348CloseRadius>>>
+    maxHeight: <max_1_<min_60_<loot348CloseHeight>>>
+  objectsLimit: 1;1
+- prefab: Player
+  type: poke, resident26•salvageChoice
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<par5>' = 'str•<globalkey_enigma•world•id=unbound>' AND <int_dead> = 0 AND <int_ewp_enigma•resident6•tier> = 2 AND <loot348Enabled> = 1"
+  weight: <mul_0.03_<max_1_<min_4_<loot348ResidentCloseMultiplier>>>>
+  poke:
+  - target: <par6>
+    pars: loot347•residentAccept, <cid>, <zdo>, 2, <par7>, <par5>
+  objects:
+  - prefab: Flies
+    filters:
+    - int, enigma•resident26•salvageHelper, 1
+    - int, enigma•resident6•selectionIssued, 1
+    - string, enigma•resident6•world, <par5>
+    - string, enigma•resident6•killId, <par7>
+    - string, enigma•resident6•candidateActor, <zdo>
+    - string, enigma•resident6•candidateCID, <cid>
+    - int, ewp_enigma•resident26•phase, 0
+    maxDistance: <max_1_<min_60_<loot348CloseRadius>>>
+    maxHeight: <max_1_<min_60_<loot348CloseHeight>>>
+  objectsLimit: 1;1
+- prefab: Player
+  type: poke, resident26•salvageChoice
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<par5>' = 'str•<globalkey_enigma•world•id=unbound>' AND <int_dead> = 0 AND <int_ewp_enigma•resident6•tier> = 3 AND <loot348Enabled> = 1"
+  weight: <mul_0.035_<max_1_<min_4_<loot348ResidentCloseMultiplier>>>>
+  poke:
+  - target: <par6>
+    pars: loot347•residentAccept, <cid>, <zdo>, 3, <par7>, <par5>
+  objects:
+  - prefab: Flies
+    filters:
+    - int, enigma•resident26•salvageHelper, 1
+    - int, enigma•resident6•selectionIssued, 1
+    - string, enigma•resident6•world, <par5>
+    - string, enigma•resident6•killId, <par7>
+    - string, enigma•resident6•candidateActor, <zdo>
+    - string, enigma•resident6•candidateCID, <cid>
+    - int, ewp_enigma•resident26•phase, 0
+    maxDistance: <max_1_<min_60_<loot348CloseRadius>>>
+    maxHeight: <max_1_<min_60_<loot348CloseHeight>>>
+  objectsLimit: 1;1
+
+# Feedback follows the existing confirmed award effect, never a new loot roll.
+- prefab: Player
+  type: poke, resident46•giftNotice
+  condition: "<owner> != 0 AND 'c•<cid>' = 'c•<par1>' AND 'c•<long_playerID>' = 'c•<par1>' AND 'w•<globalkey_enigma•world•id=unbound>' = 'w•<par2>' AND 's•<load_enigma•resident•<par2>•<par1>•award•<par3>•state>' = 's•complete' AND 'a•<load_enigma•resident•<par2>•<par1>•award•<par3>•actor>' = 'a•<zdo>' AND <sublong_<realtime>_<par4>> >= 0 AND <sublong_<realtime>_<par4>> <= 5"
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: "string, A gift for you."
+    3: int, 0
+
+# Ordinary resident metal gifts use 1–4 pieces; randi upper bound is exclusive.
+- name: resident46•metal•1
+  ints:
+  - stack, <randi_1_5>
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 1
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident46•metal•2
+  ints:
+  - stack, <randi_1_5>
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 2
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+- name: resident46•metal•3
+  ints:
+  - stack, <randi_1_5>
+  - pickedUp, 1
+  - enigma•resources•refined, 1
+  - enigma•mining•doubled, 1
+  - enigma•nimbleMining•doubled, 1
+  - enigma•resident6•material, 1
+  - enigma•resident6•category, 3
+  strings:
+  - enigma•resident6•world, <enigmaWorldId>
+  - enigma•resident6•owner, <cid>
+  - enigma•resident6•actor, <zdo>
+  - enigma•resident6•sequence, <par1>
+
+# Absolute ItemDrop birth position captured before the receiver is queued.
+- name: resident46•giftCueBirthPos
+  position: <load_enigma•resident•<enigmaWorldId>•<cid>•award•<par1>•giftCuePos>
+
+- prefab: Player
+  type: poke, resident26•salvagePreflight4625 * *
+  biomes: Meadows,BlackForest,Ocean
+  maxY: 3999.999
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND (''str•<pchar>''
+    = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND ''str•<globalkey_enigma•world•id=unbound>''
+    != ''str•unbound'' AND ''str•<par2>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND <int_dead> = 0 AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>>
+    >= 3 AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>'' = ''str•<zdo>'' AND ''source•<par1>'' != ''source•'' AND ''source•<par1>'' != ''source•0:0'''
+  triggerRules: false
+  poke:
+  - target: <par1>
+    pars: resident26•salvageOpen4625, <par1>, <par2>
+- prefab: MonsterAI
+  type: poke, resident26•salvageOpen4625 * *
+  condition: <int_ewp_enigma•resident26•helperIssued4625=0> = 0 AND "kill•<par1>" = "kill•<zdo>" AND "world•<par2>" = "world•<globalkey_enigma•world•id=unbound>" AND "world•<par2>" !=
+    "world•unbound" AND "world•<par2>" != "world•"
+  data: int, ewp_enigma•resident26•helperIssued4625, 1
+  injectData: true
+  triggerRules: false
+  spawn:
+  - prefab: Flies
+    data: resident26•salvageHelper
+    triggerRules: true
+    removeDelay: 5

@@ -1,0 +1,214 @@
+- name: e30•mork•rubbleRequest•melee
+  persistent: true
+  ints:
+  - e26•mork•rubbleRequest, 1
+  - e30•mork•requestPhase, 0
+  - e30•mork•siteI, <i>
+  - e30•mork•siteJ, <j>
+  strings:
+  - e30•mork•kind, <e26•mork•rubbleMelee>
+  - e30•mork•world, <globalkey_enigma•world•id=unbound>
+  - e30•mork•generation, unset
+  longs:
+  - e30•mork•next, 0
+- name: e30•mork•rubbleRequest•hexen
+  persistent: true
+  ints:
+  - e26•mork•rubbleRequest, 1
+  - e30•mork•requestPhase, 0
+  - e30•mork•siteI, <i>
+  - e30•mork•siteJ, <j>
+  strings:
+  - e30•mork•kind, JotunWitch
+  - e30•mork•world, <globalkey_enigma•world•id=unbound>
+  - e30•mork•generation, unset
+  longs:
+  - e30•mork•next, 0
+- name: e30•mork•rubbleRequest•mixed
+  persistent: true
+  ints:
+  - e26•mork•rubbleRequest, 1
+  - e30•mork•requestPhase, 0
+  - e30•mork•siteI, <i>
+  - e30•mork•siteJ, <j>
+  strings:
+  - e30•mork•kind, <e26•mork•rubbleKinds>
+  - e30•mork•world, <globalkey_enigma•world•id=unbound>
+  - e30•mork•generation, unset
+  longs:
+  - e30•mork•next, 0
+- prefab: LocationProxy
+  type: create
+  filter: int, e26•mork•rubbleRequest, 1
+  poke:
+  - self: true
+    pars: e30•mork•wake
+    delay: 4
+- prefab: BlackIce_Start
+  type: poke, enigma•mork20Renew•run
+  minY: 4000
+  condition: <int_ewp_mork20•active> = 1 AND <int_ewp_mork20•terminal> = 0 AND '<string_ewp_mork20•generation>' != ''
+  poke:
+  - prefab: LocationProxy
+    filter: int, e26•mork•rubbleRequest, 1
+    maxDistance: 96
+    maxHeight: 512
+    limit: 16
+    random: true
+    pars: e30•mork•wake
+- prefab: LocationProxy
+  type: poke, e30•mork•wake
+  filters:
+  - int, e26•mork•rubbleRequest, 1
+  - int, e30•mork•requestPhase, 0
+  minY: 4000
+  condition: '''<string_e6•reset•clearOperation>'' = '''' AND ''<string_e30•mork•world>'' = ''<globalkey_enigma•world•id=unbound>'' AND <ticks> >= <long_e30•mork•next>'
+  objects:
+  - prefab: Player
+    maxDistance: 45
+    maxHeight: 10
+  data: long, e30•mork•next, <addlong_<ticks>_40000000>
+  injectData: true
+  poke:
+  - prefab: BlackIce_Start
+    maxDistance: 96
+    maxHeight: 512
+    limit: 1
+    pars: e30•mork•validate, <zdo>, <string_e30•mork•generation=unset>, <int_e30•mork•siteI>, <int_e30•mork•siteJ>, <string_e30•mork•world>
+- prefab: BlackIce_Start
+  type: poke, e30•mork•validate
+  minY: 4000
+  condition: <int_ewp_mork20•active> = 1 AND <int_ewp_mork20•terminal> = 0 AND '<string_ewp_mork20•generation>' != '' AND '<string_e6•reset•clearOperation>' = '' AND <i> = <par3> AND
+    <j> = <par4> AND '<par5>' = '<globalkey_enigma•world•id=unbound>' AND ('<par2>' = '' OR '<par2>' = 'unset' OR '<par2>' = '<string_ewp_mork20•generation>')
+  poke:
+  - target: <par1>
+    pars: e30•mork•validated, <string_ewp_mork20•generation>, <i>, <j>, <par5>
+- prefab: BlackIce_Start
+  type: poke, e30•mork•validate
+  minY: 4000
+  condition: <i> = <par3> AND <j> = <par4> AND '<par5>' = '<globalkey_enigma•world•id=unbound>' AND (<int_ewp_mork20•terminal> = 1 OR ('<par2>' != '' AND '<par2>' != 'unset' AND '<par2>'
+    != '<string_ewp_mork20•generation>'))
+  poke:
+  - target: <par1>
+    pars: e30•mork•cancel, <par5>, <par3>, <par4>
+- prefab: LocationProxy
+  type: poke, e30•mork•validated
+  filters:
+  - int, e26•mork•rubbleRequest, 1
+  - int, e30•mork•requestPhase, 0
+  condition: '''<par1>'' != '''' AND <int_e30•mork•siteI> = <par2> AND <int_e30•mork•siteJ> = <par3> AND ''<string_e30•mork•world>'' = ''<par4>'' AND (''<string_e30•mork•generation>''
+    = '''' OR ''<string_e30•mork•generation>'' = ''unset'' OR ''<string_e30•mork•generation>'' = ''<par1>'')'
+  data: string, e30•mork•generation, <par1>
+  injectData: true
+  poke:
+  - self: true
+    pars: e30•mork•try, <par1>
+    delay: 0.05
+- prefab: LocationProxy
+  type: poke, enigma•mork49•rubbleChecked
+  filters:
+  - int, e26•mork•rubbleRequest, 1
+  - int, e30•mork•requestPhase, 0
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_e30•mork•generation>'' AND ''<string_e6•reset•clearOperation>'' = '''''
+  objects:
+  - prefab: Player
+    maxDistance: 45
+    maxHeight: 10
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 10
+    maxHeight: 10
+  bannedObjectsLimit: 1
+  data: int, e30•mork•requestPhase, 1
+  injectData: true
+  poke:
+  - self: true
+    pars: e30•mork•issue
+    delay: 0.05
+  - self: true
+    pars: e30•mork•retire
+    delay: 0.4
+- prefab: LocationProxy
+  type: poke, e30•mork•try
+  filters:
+  - int, e26•mork•rubbleRequest, 1
+  - int, e30•mork•requestPhase, 0
+  condition: '''<par1>'' != '''' AND ''<par1>'' = ''<string_e30•mork•generation>'''
+  objects:
+  - prefab: Player
+    maxDistance: 10
+    maxHeight: 10
+  poke:
+  - self: true
+    pars: e30•mork•wake
+    delay: 4
+- prefab: LocationProxy
+  type: poke, e30•mork•issue
+  filters:
+  - int, e26•mork•rubbleRequest, 1
+  - int, e30•mork•requestPhase, 1
+  globalKeys: allowspicers
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: '''<string_e6•reset•clearOperation>'' = '''''
+  bannedObjects:
+  - prefab: JotunWarrior,JotunWarriorDualWield,JotunWitch
+    maxDistance: 90
+    maxHeight: 8
+  - prefab: Flies
+    maxDistance: 90
+    maxHeight: 8
+    filter: int, enigma•packXIV•packed, 1
+  bannedObjectsLimit: 4
+  poke:
+  - self: true
+    pars: e27•mork•rubbleIssue, <string_e30•mork•kind>
+- prefab: LocationProxy
+  type: poke, e30•mork•retire
+  filters:
+  - int, e26•mork•rubbleRequest, 1
+  - int, e30•mork•requestPhase, 1
+  remove: true
+  triggerRules: false
+- prefab: LocationProxy
+  type: poke, e30•mork•cancel
+  filter: int, e26•mork•rubbleRequest, 1
+  condition: '''<par1>'' = ''<string_e30•mork•world>'' AND <par2> = <int_e30•mork•siteI> AND <par3> = <int_e30•mork•siteJ>'
+  remove: true
+  triggerRules: false
+- prefab: BlackIce_Start
+  type: destroy
+  minY: 4000
+  filter: int, ewp_mork20•active, 1
+  poke:
+  - prefab: LocationProxy
+    filters:
+    - int, e26•mork•rubbleRequest, 1
+    - string, e30•mork•generation, <string_ewp_mork20•generation>
+    maxDistance: 96
+    maxHeight: 512
+    pars: e30•mork•cancel, <globalkey_enigma•world•id=unbound>, <i>, <j>
+  - prefab: LocationProxy
+    filters:
+    - int, e26•mork•rubbleRequest, 1
+    - string, e30•mork•generation, unset
+    - string, e30•mork•world, <globalkey_enigma•world•id=unbound>
+    - int, e30•mork•siteI, <i>
+    - int, e30•mork•siteJ, <j>
+    maxDistance: 96
+    maxHeight: 512
+    pars: e30•mork•cancel, <globalkey_enigma•world•id=unbound>, <i>, <j>
+- prefab: BlackIce_Start
+  types:
+  - poke, enigma•mork20•initialize
+  - poke, enigma•mork20•completionWake
+  minY: 4000
+  filters:
+  - int, ewp_mork20•active, 1
+  - int, ewp_mork20•ready, 1
+  - int, ewp_mork20•kills, 20
+  data: int, ewp_mork20•kills, 100
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•mork20•completionWake, <i>, <j>
+    delay: 0.1

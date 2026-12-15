@@ -1,0 +1,836 @@
+# Siege extras for layout30. No new bosses, native faction changes, global culls or loot deletion.
+# Keep spawn-authored encounter groups; native factions decide other hostility.
+- name: enigma•fort366•inject•2
+  ints:
+  - enigma•skyStarter•owned, 1
+  strings:
+  - enigma•skyStarter•run, <par1>
+  - enigma•blackIce•run, <par2>
+  - enigma•skyStarter•role, petrified_gammelfather
+- name: enigma•fort366•inject•3
+  ints:
+  - enigma•skyStarter•owned, 1
+  strings:
+  - enigma•skyStarter•run, <par1>
+  - enigma•blackIce•run, <par2>
+  - enigma•skyStarter•role, generated_combat_altar
+- name: enigma•fort366•sign
+  persistent: true
+  ints:
+  - enigma•skyStarter•owned, 1
+  strings:
+  - enigma•skyStarter•run, <string_enigma•skyStarter•run>
+  - enigma•blackIce•run, <string_enigma•skyStarter•coreRun>
+  - enigma•skyStarter•role, supplied_sign
+  - text, <fort3076•gateSign•<int_enigma•fort3065•gateCount=3>>
+  longs:
+  - creator, 0
+- prefab: LocationProxy
+  type: poke, enigma•fort29•wake
+  separate: true
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 30
+  - int, enigma•skyStarter•state, 2
+  - int, enigma•skyAuto•enabled, 1
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<par1>'' = ''<string_enigma•skyStarter•run>''
+    AND ''<par1>'' != '''' AND ''<string_enigma•skyStarter•coreRun>'' != '''' AND <load_enigma•fort366•signs•<globalkey_enigma•world•id=unbound>•<string_enigma•skyStarter•coreRun>•<string_enigma•skyStarter•run>=0>
+    = 0 AND <load_enigma•fort30•cleanup•<globalkey_enigma•world•id=unbound>•<string_enigma•skyStarter•coreRun>=0> = 0'
+  objects:
+  - prefab: BlackIce_Core
+    offset: 0,0,40
+    maxDistance: 2
+    maxHeight: 5
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - string, enigma•blackIce•run, <string_enigma•skyStarter•coreRun>
+    - string, enigma•skyStarter•liftRun, <string_enigma•skyStarter•run>
+    - float, health, 0.001;1E30
+    bannedFilters:
+    - int, e21•reset•condemned, 1
+    - int, enigma•nonKillDeparture, 1
+  exec: <save_enigma•fort366•signs•<globalkey_enigma•world•id=unbound>•<string_enigma•skyStarter•coreRun>•<string_enigma•skyStarter•run>_1>
+  spawn:
+  - prefab: sign
+    pos: -16.6,-6.8,40.7
+    rot: 66,0,0
+    snap: false
+    data: enigma•fort366•sign
+    triggerRules: false
+  - prefab: sign
+    pos: 12.2,-11.7,40.7
+    rot: 314,0,0
+    snap: false
+    data: enigma•fort366•sign
+    condition: <int_enigma•fort3065•gateCount=3> = 3
+    triggerRules: false
+  - prefab: sign
+    pos: 0,16.8,40.7
+    rot: 180,0,0
+    snap: false
+    data: enigma•fort366•sign
+    condition: <int_enigma•fort3065•gateCount=3> = 3
+    triggerRules: false
+- prefab: BlackIce_Core
+  types:
+  - poke, enigma•fort29•killFeedback
+  - poke, enigma•fort29•ramFeedback
+  - change, health
+  separate: true
+  filters:
+  - int, enigma•blackIce•heart, 1
+  - int, enigma•fort30•liftOffset, 40
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<string_enigma•blackIce•run>'' != ''''
+    AND <float_health> > 0'
+  poke:
+  - self: true
+    pars: enigma•fort366•thresholds
+    delay: 0.01
+- prefab: BlackIce_Core
+  type: poke, enigma•fort366•thresholds
+  separate: true
+  filters:
+  - int, enigma•blackIce•heart, 1
+  - int, enigma•fort30•liftOffset, 40
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<string_enigma•blackIce•run>''
+    != '''' AND <float_health> > 0'
+  poke:
+  - self: true
+    pars: enigma•fort366•thresholdScore5276, <max_<sub_1000_<div_<max_0_<float_health>>_1000>>_<add_<int_enigma•blackIce•jotunnKills>_<mul_<int_enigma•blackIce•ramHits>_<enigmaFort29RamCredit>>>>,
+      <globalkey_enigma•world•id=unbound>, <string_enigma•blackIce•run>
+- prefab: BlackIce_Core
+  type: poke, enigma•fort366•thresholdScore5276 * * *
+  separate: true
+  filters:
+  - int, enigma•blackIce•heart, 1
+  - int, enigma•fort30•liftOffset, 40
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  condition: ('world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>') AND ('run•<par3>' = 'run•<string_enigma•blackIce•run>') AND ('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<string_enigma•blackIce•run>' != '' AND <float_health> > 0 AND <par1> >= 100 AND <par1>
+    < 200 AND <load_enigma•fort366•coreShout•<globalkey_enigma•world•id=unbound>•<string_enigma•blackIce•run>=0> < 1)
+  exec: <save_enigma•fort366•coreShout•<globalkey_enigma•world•id=unbound>•<string_enigma•blackIce•run>_1>
+  poke:
+  - prefab: Player
+    maxDistance: 180
+    maxHeight: 300
+    limit: 64
+    pars: enigma•fort366•shout, 90, <x>, <z>, <y>
+- prefab: BlackIce_Core
+  type: poke, enigma•fort366•thresholdScore5276 * * *
+  separate: true
+  filters:
+  - int, enigma•blackIce•heart, 1
+  - int, enigma•fort30•liftOffset, 40
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  condition: ('world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>') AND ('run•<par3>' = 'run•<string_enigma•blackIce•run>') AND ('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<string_enigma•blackIce•run>' != '' AND <float_health> > 0 AND <par1> >= 200 AND <par1>
+    < 300 AND <load_enigma•fort366•coreShout•<globalkey_enigma•world•id=unbound>•<string_enigma•blackIce•run>=0> < 2)
+  exec: <save_enigma•fort366•coreShout•<globalkey_enigma•world•id=unbound>•<string_enigma•blackIce•run>_2>
+  poke:
+  - prefab: Player
+    maxDistance: 180
+    maxHeight: 300
+    limit: 64
+    pars: enigma•fort366•shout, 80, <x>, <z>, <y>
+- prefab: BlackIce_Core
+  type: poke, enigma•fort366•thresholdScore5276 * * *
+  separate: true
+  filters:
+  - int, enigma•blackIce•heart, 1
+  - int, enigma•fort30•liftOffset, 40
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  condition: ('world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>') AND ('run•<par3>' = 'run•<string_enigma•blackIce•run>') AND ('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<string_enigma•blackIce•run>' != '' AND <float_health> > 0 AND <par1> >= 300 AND <par1>
+    < 400 AND <load_enigma•fort366•coreShout•<globalkey_enigma•world•id=unbound>•<string_enigma•blackIce•run>=0> < 3)
+  exec: <save_enigma•fort366•coreShout•<globalkey_enigma•world•id=unbound>•<string_enigma•blackIce•run>_3>
+  poke:
+  - prefab: Player
+    maxDistance: 180
+    maxHeight: 300
+    limit: 64
+    pars: enigma•fort366•shout, 70, <x>, <z>, <y>
+- prefab: BlackIce_Core
+  type: poke, enigma•fort366•thresholdScore5276 * * *
+  separate: true
+  filters:
+  - int, enigma•blackIce•heart, 1
+  - int, enigma•fort30•liftOffset, 40
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  condition: ('world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>') AND ('run•<par3>' = 'run•<string_enigma•blackIce•run>') AND ('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<string_enigma•blackIce•run>' != '' AND <float_health> > 0 AND <par1> >= 400 AND <par1>
+    < 500 AND <load_enigma•fort366•coreShout•<globalkey_enigma•world•id=unbound>•<string_enigma•blackIce•run>=0> < 4)
+  exec: <save_enigma•fort366•coreShout•<globalkey_enigma•world•id=unbound>•<string_enigma•blackIce•run>_4>
+  poke:
+  - prefab: Player
+    maxDistance: 180
+    maxHeight: 300
+    limit: 64
+    pars: enigma•fort366•shout, 60, <x>, <z>, <y>
+- prefab: BlackIce_Core
+  type: poke, enigma•fort366•thresholdScore5276 * * *
+  separate: true
+  filters:
+  - int, enigma•blackIce•heart, 1
+  - int, enigma•fort30•liftOffset, 40
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  condition: ('world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>') AND ('run•<par3>' = 'run•<string_enigma•blackIce•run>') AND ('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<string_enigma•blackIce•run>' != '' AND <float_health> > 0 AND <par1> >= 500 AND <par1>
+    < 600 AND <load_enigma•fort366•coreShout•<globalkey_enigma•world•id=unbound>•<string_enigma•blackIce•run>=0> < 5)
+  exec: <save_enigma•fort366•coreShout•<globalkey_enigma•world•id=unbound>•<string_enigma•blackIce•run>_5>
+  poke:
+  - prefab: Player
+    maxDistance: 180
+    maxHeight: 300
+    limit: 64
+    pars: enigma•fort366•shout, 50, <x>, <z>, <y>
+- prefab: BlackIce_Core
+  type: poke, enigma•fort366•thresholdScore5276 * * *
+  separate: true
+  filters:
+  - int, enigma•blackIce•heart, 1
+  - int, enigma•fort30•liftOffset, 40
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  condition: ('world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>') AND ('run•<par3>' = 'run•<string_enigma•blackIce•run>') AND ('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<string_enigma•blackIce•run>' != '' AND <float_health> > 0 AND <par1> >= 600 AND <par1>
+    < 700 AND <load_enigma•fort366•coreShout•<globalkey_enigma•world•id=unbound>•<string_enigma•blackIce•run>=0> < 6)
+  exec: <save_enigma•fort366•coreShout•<globalkey_enigma•world•id=unbound>•<string_enigma•blackIce•run>_6>
+  poke:
+  - prefab: Player
+    maxDistance: 180
+    maxHeight: 300
+    limit: 64
+    pars: enigma•fort366•shout, 40, <x>, <z>, <y>
+- prefab: BlackIce_Core
+  type: poke, enigma•fort366•thresholdScore5276 * * *
+  separate: true
+  filters:
+  - int, enigma•blackIce•heart, 1
+  - int, enigma•fort30•liftOffset, 40
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  condition: ('world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>') AND ('run•<par3>' = 'run•<string_enigma•blackIce•run>') AND ('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<string_enigma•blackIce•run>' != '' AND <float_health> > 0 AND <par1> >= 700 AND <par1>
+    < 800 AND <load_enigma•fort366•coreShout•<globalkey_enigma•world•id=unbound>•<string_enigma•blackIce•run>=0> < 7)
+  exec: <save_enigma•fort366•coreShout•<globalkey_enigma•world•id=unbound>•<string_enigma•blackIce•run>_7>
+  poke:
+  - prefab: Player
+    maxDistance: 180
+    maxHeight: 300
+    limit: 64
+    pars: enigma•fort366•shout, 30, <x>, <z>, <y>
+- prefab: BlackIce_Core
+  type: poke, enigma•fort366•thresholdScore5276 * * *
+  separate: true
+  filters:
+  - int, enigma•blackIce•heart, 1
+  - int, enigma•fort30•liftOffset, 40
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  condition: ('world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>') AND ('run•<par3>' = 'run•<string_enigma•blackIce•run>') AND ('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<string_enigma•blackIce•run>' != '' AND <float_health> > 0 AND <par1> >= 800 AND <par1>
+    < 900 AND <load_enigma•fort366•coreShout•<globalkey_enigma•world•id=unbound>•<string_enigma•blackIce•run>=0> < 8)
+  exec: <save_enigma•fort366•coreShout•<globalkey_enigma•world•id=unbound>•<string_enigma•blackIce•run>_8>
+  poke:
+  - prefab: Player
+    maxDistance: 180
+    maxHeight: 300
+    limit: 64
+    pars: enigma•fort366•shout, 20, <x>, <z>, <y>
+- prefab: BlackIce_Core
+  type: poke, enigma•fort366•thresholdScore5276 * * *
+  separate: true
+  filters:
+  - int, enigma•blackIce•heart, 1
+  - int, enigma•fort30•liftOffset, 40
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  condition: ('world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>') AND ('run•<par3>' = 'run•<string_enigma•blackIce•run>') AND ('<globalkey_enigma•world•id=unbound>'
+    != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<string_enigma•blackIce•run>' != '' AND <float_health> > 0 AND <par1> >= 900 AND <par1>
+    < 1000 AND <load_enigma•fort366•coreShout•<globalkey_enigma•world•id=unbound>•<string_enigma•blackIce•run>=0> < 9)
+  exec: <save_enigma•fort366•coreShout•<globalkey_enigma•world•id=unbound>•<string_enigma•blackIce•run>_9>
+  poke:
+  - prefab: Player
+    maxDistance: 180
+    maxHeight: 300
+    limit: 64
+    pars: enigma•fort366•shout, 10, <x>, <z>, <y>
+- prefab: BlackIce_Core
+  type: destroy
+  separate: true
+  filters:
+  - int, enigma•blackIce•heart, 1
+  - int, enigma•fort30•liftOffset, 40
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<string_enigma•blackIce•run>'' != ''''
+    AND <load_enigma•fort366•coreShout•<globalkey_enigma•world•id=unbound>•<string_enigma•blackIce•run>=0> < 10'
+  exec: <save_enigma•fort366•coreShout•<globalkey_enigma•world•id=unbound>•<string_enigma•blackIce•run>_10>
+  poke:
+  - prefab: Player
+    maxDistance: 180
+    maxHeight: 300
+    limit: 64
+    pars: enigma•fort366•shout, 0, <x>, <z>, <y>
+- prefab: Player
+  type: poke, enigma•fort366•shout
+  separate: true
+  condition: <par1> > 0 AND <par1> <= 90 AND <owner> != 0
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, <par2>,<par3>,<par4>
+    '2': int, 1
+    '3': userinfo,
+    '4': 'string, Malicious Ice: <par1>% resistance remains!'
+- prefab: Player
+  type: poke, enigma•fort366•shout
+  separate: true
+  condition: <par1> = 0 AND <owner> != 0
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, <par2>,<par3>,<par4>
+    '2': int, 1
+    '3': userinfo,
+    '4': "string, The Jotun Fortress is about to collapse."
+- prefab: GoblinDeepNorth
+  type: create
+  separate: true
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, tamed, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  objects:
+  - prefab: LocationProxy
+    offset: 0,0,-40
+    maxDistance: 130
+    maxHeight: 4
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 30
+    - int, enigma•skyStarter•state, 2
+    - int, enigma•skyAuto•enabled, 1
+    bannedFilters:
+    - int, e21•reset•condemned, 1
+    - int, enigma•nonKillDeparture, 1
+    - int, enigma•creatureBirth24•retiring, 1
+  bannedObjects:
+  - prefab: GoblinDeepNorth
+    maxDistance: 12
+    maxHeight: 4
+    self: false
+    bannedFilters:
+    - int, e21•reset•condemned, 1
+    - int, enigma•nonKillDeparture, 1
+    - int, enigma•creatureBirth24•retiring, 1
+    - int, tamed, 1
+  bannedObjectsLimit: 0;3
+  remove: true
+  triggerRules: false
+- prefab: TrollFrost
+  type: destroy
+  separate: true
+  filters:
+  - int, enigma•skyStarter•owned, 1
+  - int, enigma•fort30•member, 1
+  - string, enigma•fort29•bossRole, gammelfather
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, tamed, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<string_enigma•skyStarter•run>'' !=
+    '''' AND ''<string_enigma•blackIce•run>'' != '''''
+  poke:
+  - prefab: TrollFrost_Dead
+    maxDistance: 6
+    maxHeight: 4
+    limit: 1
+    bannedFilters:
+    - int, enigma•skyStarter•owned, 1
+    pars: enigma•fort366•corpseOwn, <string_enigma•skyStarter•run>, <string_enigma•blackIce•run>
+    delay: 0.1
+- prefab: TrollFrost_Dead
+  type: poke, enigma•fort366•corpseOwn
+  separate: true
+  bannedFilters:
+  - int, enigma•skyStarter•owned, 1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<par1>'' != '''' AND ''<par2>'' !=
+    '''''
+  data: enigma•fort366•inject•2
+  injectData: true
+- prefab: TrollFrost_Dead
+  type: destroy
+  separate: true
+  filters:
+  - int, enigma•skyStarter•owned, 1
+  - string, enigma•skyStarter•role, petrified_gammelfather
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  condition: '''<string_enigma•skyStarter•run>'' != '''' AND ''<string_enigma•blackIce•run>'' != '''''
+  poke:
+  - prefab: TrollFrost_Frac,TrollFrost_Frac_arm,TrollFrost_Frac_legs
+    maxDistance: 12
+    maxHeight: 12
+    limit: 7
+    bannedFilters:
+    - int, enigma•skyStarter•owned, 1
+    pars: enigma•fort366•fractureOwn, <string_enigma•skyStarter•run>, <string_enigma•blackIce•run>
+    delay: 0.1
+- prefab: TrollFrost_Frac
+  type: destroy
+  separate: true
+  filters:
+  - int, enigma•skyStarter•owned, 1
+  - string, enigma•skyStarter•role, petrified_gammelfather
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  condition: '''<string_enigma•skyStarter•run>'' != '''' AND ''<string_enigma•blackIce•run>'' != '''''
+  poke:
+  - prefab: TrollFrost_Frac_arm,TrollFrost_Frac_legs
+    maxDistance: 8
+    maxHeight: 12
+    limit: 6
+    bannedFilters:
+    - int, enigma•skyStarter•owned, 1
+    pars: enigma•fort366•fractureOwn, <string_enigma•skyStarter•run>, <string_enigma•blackIce•run>
+    delay: 0.1
+- prefab: TrollFrost_Frac,TrollFrost_Frac_arm,TrollFrost_Frac_legs
+  type: poke, enigma•fort366•fractureOwn
+  separate: true
+  bannedFilters:
+  - int, enigma•skyStarter•owned, 1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<par1>'' != '''' AND ''<par2>'' !=
+    '''''
+  data: enigma•fort366•inject•2
+  injectData: true
+- prefab: LocationProxy
+  types:
+  - poke, enigma•skyAuto•cleanup
+  - poke, enigma•skyAuto•recover
+  - poke, enigma•fort30•collapseWake
+  separate: true
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 30
+  - int, enigma•skyStarter•state, 7
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<string_enigma•skyStarter•run>'' !=
+    '''' AND ''<string_enigma•skyStarter•coreRun>'' != '''' AND <load_enigma•fort29•birth•<string_enigma•skyStarter•run>•gammelfather=0> = 1 AND <load_enigma•fort29•paid•<string_enigma•skyStarter•run>•gammelfather=0>
+    = 1 AND <load_enigma•fort366•oldCorpse•<globalkey_enigma•world•id=unbound>•<string_enigma•skyStarter•run>=0> = 0'
+  exec: <save_enigma•fort366•oldCorpse•<globalkey_enigma•world•id=unbound>•<string_enigma•skyStarter•run>_1>
+  poke:
+  - prefab: TrollFrost_Dead
+    offset: 56,0,40.45
+    maxDistance: 12
+    maxHeight: 6
+    limit: 1
+    bannedFilters:
+    - int, enigma•skyStarter•owned, 1
+    pars: enigma•fort366•corpseOwn, <string_enigma•skyStarter•run>, <string_enigma•skyStarter•coreRun>
+- prefab: BossStone_Eikthyr
+  type: create
+  separate: true
+  filter: string, enigma•bossStone•pending, BossStone_Eikthyr
+  bannedFilters:
+  - int, enigma•skyStarter•owned, 1
+  poke:
+  - prefab: LocationProxy
+    offset: 0,0,-124
+    maxDistance: 130
+    maxHeight: 90
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 30
+    - int, enigma•skyStarter•state, 2;7
+    limit: 1
+    pars: enigma•fort366•altarAdopt, <zdo>, BossStone_Eikthyr
+- prefab: BossStone_TheElder
+  type: create
+  separate: true
+  filter: string, enigma•bossStone•pending, BossStone_TheElder
+  bannedFilters:
+  - int, enigma•skyStarter•owned, 1
+  poke:
+  - prefab: LocationProxy
+    offset: 0,0,-124
+    maxDistance: 130
+    maxHeight: 90
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 30
+    - int, enigma•skyStarter•state, 2;7
+    limit: 1
+    pars: enigma•fort366•altarAdopt, <zdo>, BossStone_TheElder
+- prefab: BossStone_Bonemass
+  type: create
+  separate: true
+  filter: string, enigma•bossStone•pending, BossStone_Bonemass
+  bannedFilters:
+  - int, enigma•skyStarter•owned, 1
+  poke:
+  - prefab: LocationProxy
+    offset: 0,0,-124
+    maxDistance: 130
+    maxHeight: 90
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 30
+    - int, enigma•skyStarter•state, 2;7
+    limit: 1
+    pars: enigma•fort366•altarAdopt, <zdo>, BossStone_Bonemass
+- prefab: BossStone_DragonQueen
+  type: create
+  separate: true
+  filter: string, enigma•bossStone•pending, BossStone_DragonQueen
+  bannedFilters:
+  - int, enigma•skyStarter•owned, 1
+  poke:
+  - prefab: LocationProxy
+    offset: 0,0,-124
+    maxDistance: 130
+    maxHeight: 90
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 30
+    - int, enigma•skyStarter•state, 2;7
+    limit: 1
+    pars: enigma•fort366•altarAdopt, <zdo>, BossStone_DragonQueen
+- prefab: BossStone_Yagluth
+  type: create
+  separate: true
+  filter: string, enigma•bossStone•pending, BossStone_Yagluth
+  bannedFilters:
+  - int, enigma•skyStarter•owned, 1
+  poke:
+  - prefab: LocationProxy
+    offset: 0,0,-124
+    maxDistance: 130
+    maxHeight: 90
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 30
+    - int, enigma•skyStarter•state, 2;7
+    limit: 1
+    pars: enigma•fort366•altarAdopt, <zdo>, BossStone_Yagluth
+- prefab: BossStone_TheQueen
+  type: create
+  separate: true
+  filter: string, enigma•bossStone•pending, BossStone_TheQueen
+  bannedFilters:
+  - int, enigma•skyStarter•owned, 1
+  poke:
+  - prefab: LocationProxy
+    offset: 0,0,-124
+    maxDistance: 130
+    maxHeight: 90
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 30
+    - int, enigma•skyStarter•state, 2;7
+    limit: 1
+    pars: enigma•fort366•altarAdopt, <zdo>, BossStone_TheQueen
+- prefab: BossStone_Fader
+  type: create
+  separate: true
+  filter: string, enigma•bossStone•pending, BossStone_Fader
+  bannedFilters:
+  - int, enigma•skyStarter•owned, 1
+  poke:
+  - prefab: LocationProxy
+    offset: 0,0,-124
+    maxDistance: 130
+    maxHeight: 90
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 30
+    - int, enigma•skyStarter•state, 2;7
+    limit: 1
+    pars: enigma•fort366•altarAdopt, <zdo>, BossStone_Fader
+- prefab: LocationProxy
+  type: poke, enigma•fort366•altarAdopt
+  separate: true
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 30
+  - int, enigma•skyStarter•state, 2;7
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<string_enigma•skyStarter•run>'' !=
+    '''' AND ''<string_enigma•skyStarter•coreRun>'' != '''''
+  poke:
+  - target: <par1>
+    pars: enigma•fort366•altarOwn, <string_enigma•skyStarter•run>, <string_enigma•skyStarter•coreRun>, <par1>
+- prefab: BossStone_Eikthyr,BossStone_TheElder,BossStone_Bonemass,BossStone_DragonQueen,BossStone_Yagluth,BossStone_TheQueen,BossStone_Fader
+  type: poke, enigma•fort366•altarOwn
+  separate: true
+  bannedFilters:
+  - int, enigma•skyStarter•owned, 1
+  condition: '''<zdo>'' = ''<par3>'' AND ''<par1>'' != '''' AND ''<par2>'' != '''' AND ''<string_enigma•bossStone•pending>'' = ''<prefab>'''
+  data: enigma•fort366•inject•3
+  injectData: true
+- prefab: LocationProxy
+  types:
+  - poke, enigma•fort29•wake
+  - poke, enigma•skyAuto•cleanup
+  - poke, enigma•skyAuto•recover
+  - poke, enigma•fort30•collapseWake
+  separate: true
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 30
+  - int, enigma•skyStarter•state, 2;7
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<string_enigma•skyStarter•run>'' !=
+    '''' AND ''<string_enigma•skyStarter•coreRun>'' != '''' AND <load_enigma•fort366•altarSweep•<globalkey_enigma•world•id=unbound>•<string_enigma•skyStarter•run>=0>
+    < <int_enigma•skyStarter•state>'
+  poke:
+  - prefab: BossStone_Eikthyr
+    offset: 0,0,124
+    maxDistance: 130
+    maxHeight: 90
+    filters:
+    - string, enigma•bossStone•pending, BossStone_Eikthyr
+    bannedFilters:
+    - int, enigma•skyStarter•owned, 1
+    limit: 7
+    pars: enigma•fort366•altarRecover, <string_enigma•skyStarter•run>, <string_enigma•skyStarter•coreRun>
+  - prefab: BossStone_TheElder
+    offset: 0,0,124
+    maxDistance: 130
+    maxHeight: 90
+    filters:
+    - string, enigma•bossStone•pending, BossStone_TheElder
+    bannedFilters:
+    - int, enigma•skyStarter•owned, 1
+    limit: 7
+    pars: enigma•fort366•altarRecover, <string_enigma•skyStarter•run>, <string_enigma•skyStarter•coreRun>
+  - prefab: BossStone_Bonemass
+    offset: 0,0,124
+    maxDistance: 130
+    maxHeight: 90
+    filters:
+    - string, enigma•bossStone•pending, BossStone_Bonemass
+    bannedFilters:
+    - int, enigma•skyStarter•owned, 1
+    limit: 7
+    pars: enigma•fort366•altarRecover, <string_enigma•skyStarter•run>, <string_enigma•skyStarter•coreRun>
+  - prefab: BossStone_DragonQueen
+    offset: 0,0,124
+    maxDistance: 130
+    maxHeight: 90
+    filters:
+    - string, enigma•bossStone•pending, BossStone_DragonQueen
+    bannedFilters:
+    - int, enigma•skyStarter•owned, 1
+    limit: 7
+    pars: enigma•fort366•altarRecover, <string_enigma•skyStarter•run>, <string_enigma•skyStarter•coreRun>
+  - prefab: BossStone_Yagluth
+    offset: 0,0,124
+    maxDistance: 130
+    maxHeight: 90
+    filters:
+    - string, enigma•bossStone•pending, BossStone_Yagluth
+    bannedFilters:
+    - int, enigma•skyStarter•owned, 1
+    limit: 7
+    pars: enigma•fort366•altarRecover, <string_enigma•skyStarter•run>, <string_enigma•skyStarter•coreRun>
+  - prefab: BossStone_TheQueen
+    offset: 0,0,124
+    maxDistance: 130
+    maxHeight: 90
+    filters:
+    - string, enigma•bossStone•pending, BossStone_TheQueen
+    bannedFilters:
+    - int, enigma•skyStarter•owned, 1
+    limit: 7
+    pars: enigma•fort366•altarRecover, <string_enigma•skyStarter•run>, <string_enigma•skyStarter•coreRun>
+  - prefab: BossStone_Fader
+    offset: 0,0,124
+    maxDistance: 130
+    maxHeight: 90
+    filters:
+    - string, enigma•bossStone•pending, BossStone_Fader
+    bannedFilters:
+    - int, enigma•skyStarter•owned, 1
+    limit: 7
+    pars: enigma•fort366•altarRecover, <string_enigma•skyStarter•run>, <string_enigma•skyStarter•coreRun>
+  exec: <save_enigma•fort366•altarSweep•<globalkey_enigma•world•id=unbound>•<string_enigma•skyStarter•run>_<int_enigma•skyStarter•state>>
+- prefab: BossStone_Eikthyr,BossStone_TheElder,BossStone_Bonemass,BossStone_DragonQueen,BossStone_Yagluth,BossStone_TheQueen,BossStone_Fader
+  type: poke, enigma•fort366•altarRecover
+  separate: true
+  bannedFilters:
+  - int, enigma•skyStarter•owned, 1
+  condition: '''<par1>'' != '''' AND ''<par2>'' != '''' AND ''<string_enigma•bossStone•pending>'' = ''<prefab>'''
+  data: enigma•fort366•inject•3
+  injectData: true
+
+- value: fort3076•gateSign•3, <color=#7FFFFF>GATE CRYSTAL</color><br>Break the crystal to unseal a gate
+- value: fort3076•gateSign•4, <color=#7FFFFF>FOUR GATE CRYSTALS</color><br>Search the tower to unseal the gates.
+
+# Use the normal twenty-core fuse and warning. Damage is sent only to the
+# verified fortress run's creatures and gate crystals, never to the heart.
+- prefab: MoltenCore
+  globalKeys: allowspicers
+  type: create
+  separate: true
+  filter: stack20CoreBomb
+  bannedFilter: playerPickedUpFalse
+  condition: "'<string_ewp_fort3077•run=none>' = 'none'"
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 96
+    maxHeight: 300
+    limit: 1
+    filters:
+    - int, enigma•skyStarter•root, 1
+    - int, enigma•skyStarter•layout, 30
+    - int, enigma•skyStarter•state, 2
+    - int, enigma•skyAuto•enabled, 1
+    pars: enigma•fort3077•armRequest, <zdo>
+
+- prefab: LocationProxy
+  type: poke, enigma•fort3077•armRequest *
+  filters:
+  - int, enigma•skyStarter•root, 1
+  - int, enigma•skyStarter•layout, 30
+  - int, enigma•skyStarter•state, 2
+  - int, enigma•skyAuto•enabled, 1
+  condition: "'<par1>' != '' AND '<par1>' != '0:0' AND '<string_enigma•skyStarter•run>' != ''"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  bannedFilters:
+  - int, e21•reset•condemned, 1
+  - int, enigma•nonKillDeparture, 1
+  poke:
+  - target: <par1>
+    pars: enigma•fort3077•armed, <string_enigma•skyStarter•run>
+
+- prefab: MoltenCore
+  type: poke, enigma•fort3077•armed *
+  globalKeys: allowspicers
+  filter: stack20CoreBomb
+  bannedFilter: playerPickedUpFalse
+  condition: "'<par1>' != '' AND '<string_ewp_fort3077•run=none>' = 'none'"
+  data: string, ewp_fort3077•run, <par1>
+  injectData: true
+  spawn:
+  - prefab: fx_lightningstaffprojectile_hit
+    delay: 1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•fort3077•burst, <par1>
+    delay: 6
+  - prefab: Player
+    limit: 10
+    maxDistance: 40
+    parameter: grenadeWarning
+
+- prefab: MoltenCore
+  type: poke, enigma•fort3077•burst *
+  globalKeys: allowspicers
+  filter: stack20CoreBomb
+  condition: "'<par1>' != '' AND 'r•<par1>' = 'r•<string_ewp_fort3077•run=none>'"
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  spawn:
+  - prefab: fx_guardstone_permitted_removed
+    pos: 0,0,-0.3
+    triggerRules: false
+  - prefab: fx_lightningstaffprojectile_hit
+    delay: 1.5
+    triggerRules: false
+  - prefab: vfx_frozenking_death
+    delay: 3
+    triggerRules: false
+  poke:
+  - prefab: MonsterAI
+    maxDistance: 10
+    maxHeight: 10
+    limit: 16
+    filters:
+    - int, enigma•blackIce•invasion, 1
+    - string, enigma•skyStarter•run, <par1>
+    bannedFilters:
+    - int, enigma•summer•ally, 1
+    - int, tamed, 1
+    - int, e21•reset•condemned, 1
+    pars: enigma•fort3077•hitCreature, <par1>
+    delay: 3
+  - prefab: blackmarble_altar_crystal
+    maxDistance: 10
+    maxHeight: 10
+    limit: 4
+    filters:
+    - int, enigma•fort29•crystal, 1
+    - string, enigma•skyStarter•run, <par1>
+    pars: enigma•fort3077•hitGate, <par1>
+    delay: 3
+  remove: true
+  triggerRules: true
+
+- prefab: MonsterAI
+  type: poke, enigma•fort3077•hitCreature *
+  filter: int, enigma•blackIce•invasion, 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, tamed, 1
+  - int, e21•reset•condemned, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: "'<par1>' != '' AND 'r•<par1>' = 'r•<string_enigma•skyStarter•run>' AND <float_health=0> > 0"
+  objectRpc:
+  - name: RPC_Damage
+    target: owner
+    1: hit, spirit=100
+
+- prefab: blackmarble_altar_crystal
+  type: poke, enigma•fort3077•hitGate *
+  filter: int, enigma•fort29•crystal, 1
+  bannedFilter: int, e21•reset•condemned, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  condition: "'<par1>' != '' AND 'r•<par1>' = 'r•<string_enigma•skyStarter•run>' AND <float_health=0> > 0"
+  objectRpc:
+  - name: RPC_Damage
+    target: owner
+    1: hit, damage=100 tier=2

@@ -1,0 +1,331 @@
+# Both retry timers are one-shot. Keep their signed work on the route home if they expire during the pause.
+# The removal event is an EWP prefix: choose targets now but wait until after the native key changes.
+- type: globalkey, blockenigmapathing
+  remove: true
+  condition: NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖")
+  poke:
+  - prefab: LocationProxy
+    position: 0,0,0
+    maxDistance: 11000
+    maxHeight: 10000
+    filters:
+    - int, p10hc•home, 1
+    - int, p10hc•owner, 1
+    - string, p10hc•world, <globalkey_enigma•world•id=unbound>
+    parameter: p10wu•open
+    delay: 0.05
+  - prefab: Flies
+    position: 0,0,0
+    maxDistance: 11000
+    maxHeight: 10000
+    filters:
+    - int, p10fwd•frontier, 1
+    - int, p10fwd•width, 2
+    - int, p10fcr•owner, 1
+    - int, p10fcr•stage, 0;4
+    - string, p10fwd•world, <globalkey_enigma•world•id=unbound>
+    parameter: p10fcr•resumeEnabled
+    delay: 0.05
+
+- type: config, Enigma enablePaths
+  bannedGlobalKeys: blockenigmapathing
+  condition: NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND "<config_Enigma_enablePaths>" = "true"
+  poke:
+  - prefab: LocationProxy
+    position: 0,0,0
+    maxDistance: 11000
+    maxHeight: 10000
+    filters:
+    - int, p10hc•home, 1
+    - int, p10hc•owner, 1
+    - string, p10hc•world, <globalkey_enigma•world•id=unbound>
+    parameter: p10wu•open
+    delay: 0.05
+  - prefab: Flies
+    position: 0,0,0
+    maxDistance: 11000
+    maxHeight: 10000
+    filters:
+    - int, p10fwd•frontier, 1
+    - int, p10fwd•width, 2
+    - int, p10fcr•owner, 1
+    - int, p10fcr•stage, 0;4
+    - string, p10fwd•world, <globalkey_enigma•world•id=unbound>
+    parameter: p10fcr•resumeEnabled
+    delay: 0.05
+
+- prefab: LocationProxy
+  type: poke, p10hw•dispatchTimeout2629 * *
+  globalKeys: blockenigmapathing
+  triggerRules: false
+  condition: (<int_p10sp•state> = 0 AND <int_p10hc•home> = 1 AND <int_p10hc•owner> = 1 AND <int_p10hc•firstStage> = 2 AND <int_p10hc•generation> > 0 AND <int_p10hc•attempt> > 0 AND
+    "world•<string_p10hc•world>" = "world•<globalkey_enigma•world•id=unbound>" AND "world•<string_p10hc•world>" != "world•unbound" AND "world•<string_p10hc•world>" != "world•" AND
+    "route•<string_p10hc•route>" != "route•" AND "owner•<string_p10hc•firstToken>" != "owner•" AND "owner•<string_p10hc•firstToken>" != "owner•0" AND "owner•<string_p10hc•firstToken>"
+    = "owner•<load_p10hc•routeFence•<string_p10hc•world>•<string_p10hc•route>•g<int_p10hc•generation>•a<int_p10hc•attempt>>" AND <abs_<sub_<x>_<float_p10hc•homeX>>> <= 0.005 AND
+    <abs_<sub_<y>_<float_p10hc•homeY>>> <= 0.005 AND <abs_<sub_<z>_<float_p10hc•homeZ>>> <= 0.005 AND <int_p10hw•base> > 0 AND <long_p10hw•serial> > 0 AND "ticket•<par1>" != "ticket•"
+    AND "ticket•<par1>" != "ticket•none" AND ("lane•<par2>" = "lane•first" OR "lane•<par2>" = "lane•rolling") AND ((<int_p10hw•stage> = 1 AND "ticket•<par1>" = "ticket•p10hw•window•<string_p10hc•world>•<string_p10hc•route>•g<int_p10hc•generation>•a<int_p10hc•attempt>•b<int_p10hw•base>•<long_p10hw•serial>")
+    OR ("‖phase•<int_p10hw•stage>‖" IN "‖phase•2‖,‖phase•3‖" AND "ticket•<par1>" = "ticket•<string_p10hw•ticket>")))
+  data: p10wu•windowMemo
+  injectData: true
+
+- prefab: LocationProxy
+  type: poke, p10hw•recheckRow * *
+  globalKeys: blockenigmapathing
+  triggerRules: false
+  condition: >-
+    <par2> = <int_p10hc•row> AND <int_p10hw•stage> = 2 AND <int_p10hx•batchActive> = 1 AND <int_p10sp•state> = 0 AND <int_p10hc•row> > 0 AND "ticket•<par1>" != "ticket•"
+    AND "ticket•<par1>" = "ticket•<string_p10hw•ticket>" AND <int_p10hc•home> = 1 AND <int_p10hc•owner> = 1 AND <int_p10hc•firstStage> = 2 AND <int_p10hc•generation> > 0
+    AND <int_p10hc•attempt> > 0 AND "world•<string_p10hc•world>" = "world•<globalkey_enigma•world•id=unbound>" AND "world•<string_p10hc•world>" != "world•unbound"
+    AND "world•<string_p10hc•world>" != "world•" AND "route•<string_p10hc•route>" != "route•" AND "owner•<string_p10hc•firstToken>" != "owner•" AND "owner•<string_p10hc•firstToken>" != "owner•0"
+    AND "owner•<string_p10hc•firstToken>" = "owner•<load_p10hc•routeFence•<string_p10hc•world>•<string_p10hc•route>•g<int_p10hc•generation>•a<int_p10hc•attempt>>"
+    AND <abs_<sub_<x>_<float_p10hc•homeX>>> <= 0.005 AND <abs_<sub_<y>_<float_p10hc•homeY>>> <= 0.005 AND <abs_<sub_<z>_<float_p10hc•homeZ>>> <= 0.005
+    AND <int_p10hc•row> = <addlong_<int_p10hc•cursor>_1> AND "row•<string_p10hc•token>" = "row•<string_p10hw•ticket>•r<int_p10hc•row>"
+  data: p10wu•rowMemo
+  injectData: true
+
+- prefab: LocationProxy
+  type: poke, p10wu•open
+  bannedGlobalKeys: blockenigmapathing
+  triggerRules: false
+  condition: '<int_p10hc•home> = 1 AND <int_p10hc•owner> = 1 AND <int_p10hc•firstStage> = 2 AND <int_p10hc•generation> > 0 AND <int_p10hc•attempt>
+    > 0 AND "world•<string_p10hc•world>" = "world•<globalkey_enigma•world•id=unbound>" AND "world•<string_p10hc•world>" != "world•unbound"
+    AND "world•<string_p10hc•world>" != "world•" AND "route•<string_p10hc•route>" != "route•" AND "owner•<string_p10hc•firstToken>" !=
+    "owner•" AND "owner•<string_p10hc•firstToken>" != "owner•0" AND "<config_Enigma_enablePaths>" = "true" AND "owner•<string_p10hc•firstToken>"
+    = "owner•<load_p10hc•routeFence•<string_p10hc•world>•<string_p10hc•route>•g<int_p10hc•generation>•a<int_p10hc•attempt>>" AND <abs_<sub_<x>_<float_p10hc•homeX>>>
+    <= 0.005 AND <abs_<sub_<y>_<float_p10hc•homeY>>> <= 0.005 AND <abs_<sub_<z>_<float_p10hc•homeZ>>> <= 0.005 AND <int_p10wu•pending>
+    = 1'
+  poke:
+  - self: true
+    pars: p10wu•consume, <string_p10wu•windowTicket=none>, <string_p10wu•windowLane=none>, <string_p10wu•rowTicket=none>, <int_p10wu•row>
+
+- prefab: LocationProxy
+  type: poke, p10wu•consume * * * *
+  bannedGlobalKeys: blockenigmapathing
+  triggerRules: false
+  condition: '<int_p10hc•home> = 1 AND <int_p10hc•owner> = 1 AND <int_p10hc•firstStage> = 2 AND <int_p10hc•generation> > 0 AND <int_p10hc•attempt>
+    > 0 AND "world•<string_p10hc•world>" = "world•<globalkey_enigma•world•id=unbound>" AND "world•<string_p10hc•world>" != "world•unbound"
+    AND "world•<string_p10hc•world>" != "world•" AND "route•<string_p10hc•route>" != "route•" AND "owner•<string_p10hc•firstToken>" !=
+    "owner•" AND "owner•<string_p10hc•firstToken>" != "owner•0" AND "<config_Enigma_enablePaths>" = "true" AND "owner•<string_p10hc•firstToken>"
+    = "owner•<load_p10hc•routeFence•<string_p10hc•world>•<string_p10hc•route>•g<int_p10hc•generation>•a<int_p10hc•attempt>>" AND <abs_<sub_<x>_<float_p10hc•homeX>>>
+    <= 0.005 AND <abs_<sub_<y>_<float_p10hc•homeY>>> <= 0.005 AND <abs_<sub_<z>_<float_p10hc•homeZ>>> <= 0.005 AND <int_p10wu•pending>
+    = 1 AND "ticket•<par1>" = "ticket•<string_p10wu•windowTicket=none>" AND "lane•<par2>" = "lane•<string_p10wu•windowLane=none>" AND
+    "ticket•<par3>" = "ticket•<string_p10wu•rowTicket=none>" AND <par4> = <int_p10wu•row> AND <int_p10sp•state> = 0 AND "ticket•<par3>"
+    != "ticket•" AND "ticket•<par3>" != "ticket•none" AND "ticket•<par3>" = "ticket•<string_p10hw•ticket>" AND <par4> = <int_p10hc•row>
+    AND <int_p10hw•stage> = 2 AND <int_p10hx•batchActive> = 1 AND <int_p10hc•row> > 0 AND <int_p10hc•row> = <addlong_<int_p10hc•cursor>_1>
+    AND "row•<string_p10hc•token>" = "row•<string_p10hw•ticket>•r<int_p10hc•row>" AND "row•<string_p10hw•earlyRow>" != "row•<string_p10hc•token>"
+    AND (NOT (("ticket•<par1>" != "ticket•" AND "ticket•<par1>" != "ticket•none" AND ("lane•<par2>" = "lane•first" OR "lane•<par2>" =
+    "lane•rolling") AND ((<int_p10hw•stage> = 1 AND "ticket•<par1>" = "ticket•p10hw•window•<string_p10hc•world>•<string_p10hc•route>•g<int_p10hc•generation>•a<int_p10hc•attempt>•b<int_p10hw•base>•<long_p10hw•serial>")
+    OR ("‖phase•<int_p10hw•stage>‖" IN "‖phase•2‖,‖phase•3‖" AND "ticket•<par1>" = "ticket•<string_p10hw•ticket>")))) OR "row•<string_p10hw•timeoutRow>"
+    = "row•<string_p10hc•token>")'
+  data: p10wu•clear
+  injectData: true
+  log: P10_PATH|event=pause-retry-dispatched|lane=reserved-row|route=<string_p10hc•route>|cursor=<int_p10hc•cursor>
+  poke:
+  - self: true
+    pars: p10hw•recheckRow, <par3>, <par4>
+
+- prefab: LocationProxy
+  type: poke, p10wu•consume * * * *
+  bannedGlobalKeys: blockenigmapathing
+  triggerRules: false
+  condition: '<int_p10hc•home> = 1 AND <int_p10hc•owner> = 1 AND <int_p10hc•firstStage> = 2 AND <int_p10hc•generation> > 0 AND <int_p10hc•attempt>
+    > 0 AND "world•<string_p10hc•world>" = "world•<globalkey_enigma•world•id=unbound>" AND "world•<string_p10hc•world>" != "world•unbound"
+    AND "world•<string_p10hc•world>" != "world•" AND "route•<string_p10hc•route>" != "route•" AND "owner•<string_p10hc•firstToken>" !=
+    "owner•" AND "owner•<string_p10hc•firstToken>" != "owner•0" AND "<config_Enigma_enablePaths>" = "true" AND "owner•<string_p10hc•firstToken>"
+    = "owner•<load_p10hc•routeFence•<string_p10hc•world>•<string_p10hc•route>•g<int_p10hc•generation>•a<int_p10hc•attempt>>" AND <abs_<sub_<x>_<float_p10hc•homeX>>>
+    <= 0.005 AND <abs_<sub_<y>_<float_p10hc•homeY>>> <= 0.005 AND <abs_<sub_<z>_<float_p10hc•homeZ>>> <= 0.005 AND <int_p10wu•pending>
+    = 1 AND "ticket•<par1>" = "ticket•<string_p10wu•windowTicket=none>" AND "lane•<par2>" = "lane•<string_p10wu•windowLane=none>" AND
+    "ticket•<par3>" = "ticket•<string_p10wu•rowTicket=none>" AND <par4> = <int_p10wu•row> AND <int_p10sp•state> = 0 AND "ticket•<par1>"
+    != "ticket•" AND "ticket•<par1>" != "ticket•none" AND ("lane•<par2>" = "lane•first" OR "lane•<par2>" = "lane•rolling") AND ((<int_p10hw•stage>
+    = 1 AND "ticket•<par1>" = "ticket•p10hw•window•<string_p10hc•world>•<string_p10hc•route>•g<int_p10hc•generation>•a<int_p10hc•attempt>•b<int_p10hw•base>•<long_p10hw•serial>")
+    OR ("‖phase•<int_p10hw•stage>‖" IN "‖phase•2‖,‖phase•3‖" AND "ticket•<par1>" = "ticket•<string_p10hw•ticket>")) AND NOT ((("ticket•<par3>"
+    != "ticket•" AND "ticket•<par3>" != "ticket•none" AND "ticket•<par3>" = "ticket•<string_p10hw•ticket>" AND <par4> = <int_p10hc•row>
+    AND <int_p10hw•stage> = 2 AND <int_p10hx•batchActive> = 1 AND <int_p10hc•row> > 0 AND <int_p10hc•row> = <addlong_<int_p10hc•cursor>_1>
+    AND "row•<string_p10hc•token>" = "row•<string_p10hw•ticket>•r<int_p10hc•row>" AND "row•<string_p10hw•earlyRow>" != "row•<string_p10hc•token>")
+    AND (NOT (("ticket•<par1>" != "ticket•" AND "ticket•<par1>" != "ticket•none" AND ("lane•<par2>" = "lane•first" OR "lane•<par2>" =
+    "lane•rolling") AND ((<int_p10hw•stage> = 1 AND "ticket•<par1>" = "ticket•p10hw•window•<string_p10hc•world>•<string_p10hc•route>•g<int_p10hc•generation>•a<int_p10hc•attempt>•b<int_p10hw•base>•<long_p10hw•serial>")
+    OR ("‖phase•<int_p10hw•stage>‖" IN "‖phase•2‖,‖phase•3‖" AND "ticket•<par1>" = "ticket•<string_p10hw•ticket>")))) OR "row•<string_p10hw•timeoutRow>"
+    = "row•<string_p10hc•token>")))'
+  data: p10wu•clear
+  injectData: true
+  log: P10_PATH|event=pause-retry-dispatched|lane=window|route=<string_p10hc•route>|cursor=<int_p10hc•cursor>
+  poke:
+  - self: true
+    pars: p10hw•checkWindowTimeout, <par1>, <par2>
+
+- prefab: LocationProxy
+  type: poke, p10wu•consume * * * *
+  bannedGlobalKeys: blockenigmapathing
+  triggerRules: false
+  condition: '<int_p10hc•home> = 1 AND <int_p10hc•owner> = 1 AND <int_p10hc•firstStage> = 2 AND <int_p10hc•generation> > 0 AND <int_p10hc•attempt>
+    > 0 AND "world•<string_p10hc•world>" = "world•<globalkey_enigma•world•id=unbound>" AND "world•<string_p10hc•world>" != "world•unbound"
+    AND "world•<string_p10hc•world>" != "world•" AND "route•<string_p10hc•route>" != "route•" AND "owner•<string_p10hc•firstToken>" !=
+    "owner•" AND "owner•<string_p10hc•firstToken>" != "owner•0" AND "<config_Enigma_enablePaths>" = "true" AND "owner•<string_p10hc•firstToken>"
+    = "owner•<load_p10hc•routeFence•<string_p10hc•world>•<string_p10hc•route>•g<int_p10hc•generation>•a<int_p10hc•attempt>>" AND <abs_<sub_<x>_<float_p10hc•homeX>>>
+    <= 0.005 AND <abs_<sub_<y>_<float_p10hc•homeY>>> <= 0.005 AND <abs_<sub_<z>_<float_p10hc•homeZ>>> <= 0.005 AND <int_p10wu•pending>
+    = 1 AND "ticket•<par1>" = "ticket•<string_p10wu•windowTicket=none>" AND "lane•<par2>" = "lane•<string_p10wu•windowLane=none>" AND
+    "ticket•<par3>" = "ticket•<string_p10wu•rowTicket=none>" AND <par4> = <int_p10wu•row> AND (NOT (<int_p10sp•state> = 0) OR (NOT ((("ticket•<par3>"
+    != "ticket•" AND "ticket•<par3>" != "ticket•none" AND "ticket•<par3>" = "ticket•<string_p10hw•ticket>" AND <par4> = <int_p10hc•row>
+    AND <int_p10hw•stage> = 2 AND <int_p10hx•batchActive> = 1 AND <int_p10hc•row> > 0 AND <int_p10hc•row> = <addlong_<int_p10hc•cursor>_1>
+    AND "row•<string_p10hc•token>" = "row•<string_p10hw•ticket>•r<int_p10hc•row>" AND "row•<string_p10hw•earlyRow>" != "row•<string_p10hc•token>")
+    AND (NOT (("ticket•<par1>" != "ticket•" AND "ticket•<par1>" != "ticket•none" AND ("lane•<par2>" = "lane•first" OR "lane•<par2>" =
+    "lane•rolling") AND ((<int_p10hw•stage> = 1 AND "ticket•<par1>" = "ticket•p10hw•window•<string_p10hc•world>•<string_p10hc•route>•g<int_p10hc•generation>•a<int_p10hc•attempt>•b<int_p10hw•base>•<long_p10hw•serial>")
+    OR ("‖phase•<int_p10hw•stage>‖" IN "‖phase•2‖,‖phase•3‖" AND "ticket•<par1>" = "ticket•<string_p10hw•ticket>")))) OR "row•<string_p10hw•timeoutRow>"
+    = "row•<string_p10hc•token>"))) AND NOT ((("ticket•<par1>" != "ticket•" AND "ticket•<par1>" != "ticket•none" AND ("lane•<par2>" =
+    "lane•first" OR "lane•<par2>" = "lane•rolling") AND ((<int_p10hw•stage> = 1 AND "ticket•<par1>" = "ticket•p10hw•window•<string_p10hc•world>•<string_p10hc•route>•g<int_p10hc•generation>•a<int_p10hc•attempt>•b<int_p10hw•base>•<long_p10hw•serial>")
+    OR ("‖phase•<int_p10hw•stage>‖" IN "‖phase•2‖,‖phase•3‖" AND "ticket•<par1>" = "ticket•<string_p10hw•ticket>"))) AND NOT ((("ticket•<par3>"
+    != "ticket•" AND "ticket•<par3>" != "ticket•none" AND "ticket•<par3>" = "ticket•<string_p10hw•ticket>" AND <par4> = <int_p10hc•row>
+    AND <int_p10hw•stage> = 2 AND <int_p10hx•batchActive> = 1 AND <int_p10hc•row> > 0 AND <int_p10hc•row> = <addlong_<int_p10hc•cursor>_1>
+    AND "row•<string_p10hc•token>" = "row•<string_p10hw•ticket>•r<int_p10hc•row>" AND "row•<string_p10hw•earlyRow>" != "row•<string_p10hc•token>")
+    AND (NOT (("ticket•<par1>" != "ticket•" AND "ticket•<par1>" != "ticket•none" AND ("lane•<par2>" = "lane•first" OR "lane•<par2>" =
+    "lane•rolling") AND ((<int_p10hw•stage> = 1 AND "ticket•<par1>" = "ticket•p10hw•window•<string_p10hc•world>•<string_p10hc•route>•g<int_p10hc•generation>•a<int_p10hc•attempt>•b<int_p10hw•base>•<long_p10hw•serial>")
+    OR ("‖phase•<int_p10hw•stage>‖" IN "‖phase•2‖,‖phase•3‖" AND "ticket•<par1>" = "ticket•<string_p10hw•ticket>")))) OR "row•<string_p10hw•timeoutRow>"
+    = "row•<string_p10hc•token>")))))))'
+  data: p10wu•clear
+  injectData: true
+
+- prefab: LocationProxy
+  type: poke, p10hw•dispatchTimeout2629 * *
+  bannedGlobalKeys: blockenigmapathing
+  triggerRules: false
+  condition: '"<config_Enigma_enablePaths>" = "false"'
+  poke:
+  - self: true
+    pars: p10wu•memoConfigWindow2704, <par1>, <par2>
+
+- prefab: LocationProxy
+  type: poke, p10wu•memoConfigWindow2704 * *
+  bannedGlobalKeys: blockenigmapathing
+  triggerRules: false
+  condition: (<int_p10sp•state> = 0 AND "<config_Enigma_enablePaths>" = "false" AND <int_p10hc•home> = 1 AND <int_p10hc•owner> = 1 AND <int_p10hc•firstStage> = 2 AND <int_p10hc•generation>
+    > 0 AND <int_p10hc•attempt> > 0 AND "world•<string_p10hc•world>" = "world•<globalkey_enigma•world•id=unbound>" AND "world•<string_p10hc•world>" != "world•unbound" AND "world•<string_p10hc•world>"
+    != "world•" AND "route•<string_p10hc•route>" != "route•" AND "owner•<string_p10hc•firstToken>" != "owner•" AND "owner•<string_p10hc•firstToken>" != "owner•0" AND "owner•<string_p10hc•firstToken>"
+    = "owner•<load_p10hc•routeFence•<string_p10hc•world>•<string_p10hc•route>•g<int_p10hc•generation>•a<int_p10hc•attempt>>" AND <abs_<sub_<x>_<float_p10hc•homeX>>> <= 0.005 AND
+    <abs_<sub_<y>_<float_p10hc•homeY>>> <= 0.005 AND <abs_<sub_<z>_<float_p10hc•homeZ>>> <= 0.005 AND <int_p10hw•base> > 0 AND <long_p10hw•serial> > 0 AND "ticket•<par1>" != "ticket•"
+    AND "ticket•<par1>" != "ticket•none" AND ("lane•<par2>" = "lane•first" OR "lane•<par2>" = "lane•rolling") AND ((<int_p10hw•stage> = 1 AND "ticket•<par1>" = "ticket•p10hw•window•<string_p10hc•world>•<string_p10hc•route>•g<int_p10hc•generation>•a<int_p10hc•attempt>•b<int_p10hw•base>•<long_p10hw•serial>")
+    OR ("‖phase•<int_p10hw•stage>‖" IN "‖phase•2‖,‖phase•3‖" AND "ticket•<par1>" = "ticket•<string_p10hw•ticket>")))
+  data: p10wu•windowMemo
+  injectData: true
+
+- prefab: LocationProxy
+  type: poke, p10hw•recheckRow * *
+  bannedGlobalKeys: blockenigmapathing
+  triggerRules: false
+  condition: >-
+    <par2> = <int_p10hc•row> AND <int_p10hw•stage> = 2 AND <int_p10hx•batchActive> = 1 AND <int_p10sp•state> = 0 AND <int_p10hc•row> > 0 AND "ticket•<par1>" != "ticket•"
+    AND "ticket•<par1>" = "ticket•<string_p10hw•ticket>" AND "<config_Enigma_enablePaths>" = "false" AND <int_p10hc•home> = 1 AND <int_p10hc•owner> = 1 AND <int_p10hc•firstStage> = 2
+    AND <int_p10hc•generation> > 0 AND <int_p10hc•attempt> > 0 AND "world•<string_p10hc•world>" = "world•<globalkey_enigma•world•id=unbound>" AND "world•<string_p10hc•world>" != "world•unbound"
+    AND "world•<string_p10hc•world>" != "world•" AND "route•<string_p10hc•route>" != "route•" AND "owner•<string_p10hc•firstToken>" != "owner•" AND "owner•<string_p10hc•firstToken>" != "owner•0"
+    AND "owner•<string_p10hc•firstToken>" = "owner•<load_p10hc•routeFence•<string_p10hc•world>•<string_p10hc•route>•g<int_p10hc•generation>•a<int_p10hc•attempt>>"
+    AND <abs_<sub_<x>_<float_p10hc•homeX>>> <= 0.005 AND <abs_<sub_<y>_<float_p10hc•homeY>>> <= 0.005 AND <abs_<sub_<z>_<float_p10hc•homeZ>>> <= 0.005
+    AND <int_p10hc•row> = <addlong_<int_p10hc•cursor>_1> AND "row•<string_p10hc•token>" = "row•<string_p10hw•ticket>•r<int_p10hc•row>"
+  data: p10wu•rowMemo
+  injectData: true
+
+- prefab: LocationProxy
+  types:
+  - poke, p10wu•open
+  - poke, enigma•path•startupResume
+  bannedGlobalKeys: blockenigmapathing
+  triggerRules: false
+  condition: >-
+    "<config_Enigma_enablePaths>" = "true"
+    AND <int_p10hc•home> = 1 AND <int_p10hc•owner> = 1 AND <int_p10hc•firstStage> = 2
+    AND <int_p10hc•generation> = 1 AND <int_p10hc•attempt> = 1 AND <int_p10hc•cursor> > 0
+    AND "world•<string_p10hc•world>" = "world•<globalkey_enigma•world•id=unbound>"
+    AND "world•<string_p10hc•world>" != "world•unbound" AND "world•<string_p10hc•world>" != "world•"
+    AND "kind•<string_p10sp•kind>" = "kind•ravineScout"
+    AND (<int_p10sp•state> = 1 OR <int_p10sp•state> = 2) AND <int_p10rt•exit> = 0
+    AND NOT (<int_p10sp•state> = 1
+      AND (<int_p10rt•entryRow> = 0 OR (<int_p10rt•entryRow> = <addlong_<int_p10hc•cursor>_1>
+      AND <int_p10rp•row> = <addlong_<int_p10hc•cursor>_1>)))
+  poke:
+  - self: true
+    pars: p10rt•handoffExpired, <int_p10hc•cursor>, ravineScout•<string_p10hc•world>•<string_p10hc•route>•g1•a1•r<addlong_<int_p10hc•cursor>_1>
+    delay: 12
+  - self: <eq_<int_p10sp•state>_2>
+    pars: p10rt•terminalFromCut, <int_p10hc•cursor>, <string_p10rp•ticket>
+    delay: 0.02
+
+- prefab: LocationProxy
+  types:
+  - poke, p10wu•open
+  - poke, enigma•path•startupResume
+  bannedGlobalKeys: blockenigmapathing
+  triggerRules: false
+  condition: >-
+    "<config_Enigma_enablePaths>" = "true"
+    AND <int_p10hc•home> = 1 AND <int_p10hc•owner> = 1 AND <int_p10hc•firstStage> = 2
+    AND <int_p10hc•generation> = 1 AND <int_p10hc•attempt> = 1 AND <int_p10hc•cursor> > 0
+    AND "world•<string_p10hc•world>" = "world•<globalkey_enigma•world•id=unbound>"
+    AND "world•<string_p10hc•world>" != "world•unbound" AND "world•<string_p10hc•world>" != "world•"
+    AND "kind•<string_p10sp•kind>" = "kind•ravineScout"
+    AND <int_p10rt•exit> = 0 AND (<int_p10sp•state> = 1
+      AND (<int_p10rt•entryRow> = 0 OR (<int_p10rt•entryRow> = <addlong_<int_p10hc•cursor>_1>
+      AND <int_p10rp•row> = <addlong_<int_p10hc•cursor>_1>)))
+
+  poke:
+  - self: true
+    pars: p10ri•entryExpired, <addlong_<int_p10hc•cursor>_1>, ravineScout•<string_p10hc•world>•<string_p10hc•route>•g1•a1•r<addlong_<int_p10hc•cursor>_1>
+    delay: 9.5
+
+- prefab: LocationProxy
+  types:
+  - poke, p10wu•open
+  - poke, enigma•path•startupResume
+  bannedGlobalKeys: blockenigmapathing
+  triggerRules: false
+  condition: >-
+    "<config_Enigma_enablePaths>" = "true"
+    AND <int_p10hc•home> = 1 AND <int_p10hc•owner> = 1 AND <int_p10hc•firstStage> = 2
+    AND <int_p10hc•generation> = 1 AND <int_p10hc•attempt> = 1 AND <int_p10hc•cursor> > 0
+    AND "world•<string_p10hc•world>" = "world•<globalkey_enigma•world•id=unbound>"
+    AND "world•<string_p10hc•world>" != "world•unbound" AND "world•<string_p10hc•world>" != "world•"
+    AND "kind•<string_p10sp•kind>" = "kind•ravineScout"
+    AND <int_p10sp•state> = 2 AND <int_p10rt•exit> = 1 AND <int_p10rl•stage> = 1
+  poke:
+  - self: true
+    pars: p10rt•exitExpired, <int_p10hc•cursor>, <string_p10rt•exitTicket>
+    delay: 9
+
+- prefab: LocationProxy
+  type: poke, p10wu•open
+  bannedGlobalKeys: blockenigmapathing
+  triggerRules: false
+  condition: >-
+    "<config_Enigma_enablePaths>" = "true"
+    AND <int_p10hc•home> = 1 AND <int_p10hc•owner> = 1 AND <int_p10hc•firstStage> = 2
+    AND "world•<string_p10hc•world>" = "world•<globalkey_enigma•world•id=unbound>"
+    AND "world•<string_p10hc•world>" != "world•unbound" AND "world•<string_p10hc•world>" != "world•"
+    AND <int_p10sp•state> = 0 AND <int_p10sf•stage> = 1 AND <int_p10hw•stage> = 3
+    AND <int_p10sf•landRow> = <int_p10hc•cursor>
+    AND "t•<string_p10sf•landTicket>" = "t•<string_p10hw•ticket>"
+    AND "t•<string_p10hw•ticket>" != "t•"
+  poke:
+  - self: true
+    pars: p10sf•finish, <string_p10hw•ticket>
+    delay: 0.01
+  - self: true
+    pars: p10escape•settledShore, <string_p10hw•ticket>
+    delay: 0.31
+
+- prefab: LocationProxy
+  type: poke, p10wu•open
+  bannedGlobalKeys: blockenigmapathing
+  triggerRules: false
+  condition: >-
+    "<config_Enigma_enablePaths>" = "true"
+    AND <int_p10hc•home> = 1 AND <int_p10hc•owner> = 1 AND <int_p10hc•firstStage> = 2
+    AND <int_p10hc•generation> = 1 AND <int_p10hc•attempt> = 1 AND <int_p10hc•cursor> > 0
+    AND "world•<string_p10hc•world>" = "world•<globalkey_enigma•world•id=unbound>"
+    AND "world•<string_p10hc•world>" != "world•unbound" AND "world•<string_p10hc•world>" != "world•"
+    AND <int_p10sp•state> = 0 AND "t•<string_p10hw•ticket>" != "t•"
+    AND ((<int_p10hw•stage> = 2 AND <int_p10px•reason> = 2
+      AND <int_p10px•stage> = 2 AND <int_p10tx•stage> = 2 AND <int_p10tx•due> = <int_p10hc•cursor>
+      AND "t•<string_p10px•ticket>" = "t•<string_p10hw•ticket>")
+      OR (<int_p10hw•stage> = 3 AND <int_p10co•phase> = 1
+      AND "t•<string_p10co•settledWindow>" = "t•<string_p10hw•ticket>"))
+  poke:
+  - self: true
+    pars: p10cg•gap, <string_p10hw•ticket>, deadline
+    delay: 1

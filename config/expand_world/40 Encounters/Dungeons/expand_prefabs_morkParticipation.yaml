@@ -1,0 +1,311 @@
+# Morkhalla participation uses server receipts so it can survive a player’s death or reconnect.
+# Persistent expiry callbacks need EWP Server side data.
+- prefab: Player
+  type: poke, enigma•mork20•registerLife
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <long_playerID> != 0 AND ''<cid>''
+    != '''' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))
+    AND ''<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•body>'' != ''<zdo>'''
+  exec: <save_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•body_<zdo>> <save_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•life_life•<zdo>•<ticks>•<realtime>>
+- prefab: Player
+  type: state, join
+  separate: true
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <long_playerID> != 0 AND ''<cid>''
+    != '''' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))'
+  poke:
+  - self: true
+    pars: enigma•mork20•registerLife
+  - self: true
+    pars: enigma•mork20•notice
+  exec: <save++_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•session> <save_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•body_<zdo>>
+    <save_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•life_session•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•session>•<zdo>•<ticks>>
+- prefab: Player
+  type: state, respawn
+  separate: true
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <long_playerID> != 0 AND ''<cid>''
+    != '''' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))'
+  poke:
+  - self: true
+    pars: enigma•mork20•registerLife
+  - self: true
+    pars: enigma•mork20•notice
+- prefab: Player
+  type: poke, enigma•session3•adoptNearby
+  separate: true
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <long_playerID> != 0 AND ''<cid>''
+    != '''' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND (''<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•body>'' != ''<zdo>''
+    OR (<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•notice=0> = 1
+    AND <load_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•northRide116•unlocked=0> = 1))'
+  poke:
+  - self: true
+    pars: enigma•mork20•registerLife
+  - self: true
+    pars: enigma•mork20•notice
+- prefab: Player
+  types:
+  - state, death
+  - state, leave
+  separate: true
+  minY: 3000
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <long_playerID> != 0 AND ''<cid>'' != '''' AND ''cid•<cid>''
+    = ''cid•<long_playerID>'' AND <owner> != 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•deathGen>''
+    != '''' AND <load_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•deathAt=0> >= <sublong_<realtime>_300> AND (<i> != <load_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•deathI=0>
+    OR <j> != <load_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•deathJ=0> OR <y> <= 4000)'
+  exec: <save_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•denyGen_<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•deathGen>>
+- prefab: Player
+  type: state, death
+  separate: true
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <long_playerID> != 0 AND ''<cid>''
+    != '''' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))'
+  poke:
+  - self: true
+    pars: enigma•mork20•registerLife
+  - self: true
+    pars: enigma•mork20•captureIncident, death
+- prefab: Player
+  type: state, leave
+  separate: true
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  condition: "'<globalkey_enigma•world•id=unbound>' != '' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <long_playerID> != 0 AND '<cid>' != '' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND NOT ('<config_Enigma_dailyRestartEnabled>' = 'true' AND <modlong_<realtime>_86400> >= 42780 AND <modlong_<realtime>_86400> < 43200 AND (<modlong_<divlong_<realtime>_86400>_7> != 1 OR '<config_Enigma_weeklyMaintenanceEnabled>' != 'true')) AND NOT ('<config_Enigma_weeklyMaintenanceEnabled>' = 'true' AND '<globalkey_enigma•host•weeklyMaintenance=absent>' != 'absent' AND '<globalkey_enigma•maintenance144•joinBlock=absent>' != 'absent')"
+  poke:
+  - self: true
+    pars: enigma•mork20•registerLife
+  - self: true
+    pars: enigma•mork20•captureIncident, leave
+# ╭─ Capture the character, life and dungeon when the server sees a death or remote leave.
+- prefab: Player
+  type: poke, enigma•mork20•captureIncident
+  minY: 4000
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <long_playerID> != 0 AND ''<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•body>''
+    = ''<zdo>'' AND ''<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•life>'' != '''' AND (''<par1>'' = ''death'' OR ''<par1>'' = ''leave'')'
+  poke:
+  - prefab: BlackIce_Start
+    maxDistance: 96
+    maxHeight: 1000
+    pars: enigma•mork20•receiveIncident, <long_playerID>, <load_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•life>, <pos>, <i>, <j>, <par1>,
+      <realtime>
+- prefab: BlackIce_Start
+  type: poke, enigma•mork20•receiveIncident
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  condition: <i> = <par4> AND <j> = <par5> AND <vecy_<par3>> > 4000 AND <abs_<sub_<vecy_<par3>>_<y>>> <= 1000
+  poke:
+  - self: true
+    pars: enigma•mork20•initialize
+  - self: true
+    pars: enigma•mork20•incident, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <string_ewp_mork20•generation>
+- prefab: BlackIce_Start
+  type: poke, enigma•mork20•incident
+  separate: true
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <int_ewp_mork20•active> = 1
+    AND <int_ewp_mork20•terminal> = 0 AND <int_ewp_mork20•kills> < 100 AND ''<string_ewp_mork20•generation>'' != '''' AND ''<par8>'' = ''<string_ewp_mork20•generation>''
+    AND <par1> != 0 AND ''<par2>'' != '''' AND <i> = <par4> AND <j> = <par5> AND <vecy_<par3>> > 4000 AND <abs_<sub_<vecy_<par3>>_<y>>> <= 1000 AND ''<string_e6•reset•clearOperation>''
+    = '''' AND <realtime> >= <par7> AND <realtime> <= <addlong_<par7>_2> AND (''<load_<globalkey_enigma•world•id=unbound>•<par1>•mork20•penaltyGen>'' !=
+    ''<par8>'' OR ''<load_<globalkey_enigma•world•id=unbound>•<par1>•mork20•penaltyLife>'' != ''<par2>'')'
+  bannedFilters:
+  - int, enigma•publicShip•bound, 1
+  - int, enigma•publicShip•sourceReady, 1
+  - int, e21•reset•condemned, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  exec: <save_<globalkey_enigma•world•id=unbound>•<par1>•mork20•penaltyGen_<par8>> <save_<globalkey_enigma•world•id=unbound>•<par1>•mork20•penaltyLife_<par2>>
+  poke:
+  - self: true
+    pars: enigma•mork20•penalty, <par8>, <par2>, <par1>, <par3>, <par4>, <par5>, <par7>
+- prefab: BlackIce_Start
+  type: poke, enigma•mork20•incident
+  separate: true
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <int_ewp_mork20•active> = 1
+    AND ((<int_ewp_mork20•terminal> = 0 AND <int_ewp_mork20•kills> < 100) OR (<int_ewp_mork20•terminal> = 1 AND <int_ewp_mork20•kills> = 100 AND <load_<globalkey_enigma•world•id=unbound>•mork20•<par8>•victory=0> = 0 AND ''<load_<globalkey_enigma•world•id=unbound>•<par1>•mork20•denyGen>'' != ''<par8>'')) AND ''<string_ewp_mork20•generation>'' != '''' AND ''<par8>'' = ''<string_ewp_mork20•generation>''
+    AND <par1> != 0 AND ''<par2>'' != '''' AND <i> = <par4> AND <j> = <par5> AND <vecy_<par3>> > 4000 AND <abs_<sub_<vecy_<par3>>_<y>>> <= 1000 AND ''<string_e6•reset•clearOperation>''
+    = '''' AND <realtime> >= <par7> AND <realtime> <= <addlong_<par7>_2> AND ''<par6>'' = ''death'' AND (''<load_<globalkey_enigma•world•id=unbound>•<par1>•mork20•deathGen>''
+    != ''<par8>'' OR ''<load_<globalkey_enigma•world•id=unbound>•<par1>•mork20•deathLife>'' != ''<par2>'')'
+  bannedFilters:
+  - int, enigma•publicShip•bound, 1
+  - int, enigma•publicShip•sourceReady, 1
+  - int, e21•reset•condemned, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  exec: <save_<globalkey_enigma•world•id=unbound>•<par1>•mork20•deathGen_<par8>> <save_<globalkey_enigma•world•id=unbound>•<par1>•mork20•deathLife_<par2>>
+    <save_<globalkey_enigma•world•id=unbound>•<par1>•mork20•deathAt_<par7>> <save_<globalkey_enigma•world•id=unbound>•<par1>•mork20•deathI_<i>> <save_<globalkey_enigma•world•id=unbound>•<par1>•mork20•deathJ_<j>>
+    <clear_<globalkey_enigma•world•id=unbound>•<par1>•mork20•denyGen>
+  spawn:
+  - prefab: LocationProxy
+    data: enigma•mork20•recentDeathData
+    owner: server
+    triggerRules: true
+- name: enigma•mork20•recentDeathData
+  persistent: true
+  ints:
+  - ewp_mork20•recentDeath, 1
+  - ewp_mork20•siteI, <i>
+  - ewp_mork20•siteJ, <j>
+  longs:
+  - ewp_mork20•cid, <par1>
+  - ewp_mork20•deathAt, <par7>
+  - ewp_mork20•until, <addlong_<par7>_300>
+  strings:
+  - ewp_mork20•generation, <par8>
+  - ewp_mork20•life, <par2>
+- prefab: LocationProxy
+  type: create
+  separate: true
+  filter: int, ewp_mork20•recentDeath, 1
+  owner: server
+  poke:
+  - self: true
+    pars: enigma•mork20•expireRecent
+    delay: 301
+# ├─ Keep the participation receipt for five minutes so a recovering player can still qualify.
+- prefab: LocationProxy
+  type: poke, enigma•mork20•expireRecent
+  filter: int, ewp_mork20•recentDeath, 1
+  condition: <realtime> > <long_ewp_mork20•until>
+  remove: true
+  drops: false
+  triggerRules: false
+- prefab: Player
+  type: poke, enigma•mork•maintenance2521•recent * * *
+  poke:
+  - prefab: LocationProxy
+    filters:
+    - int, ewp_mork20•recentDeath, 1
+    - long, ewp_mork20•until, -9223372036854775808;<realtime>
+    maxDistance: 96
+    maxHeight: 1000
+    pars: enigma•mork20•expireRecent
+    position: <par1>
+- prefab: BlackIce_Start
+  type: poke, enigma•mork20•shareUnlock
+  minY: 4000
+  locations: MorkBorg,MorkBorg:MountainHeights
+  locationDistance: 96
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <int_ewp_mork20•active> = 1
+    AND <int_ewp_mork20•terminal> = 1 AND <int_ewp_mork20•kills> = 100 AND ''<par1>'' = ''<string_ewp_mork20•generation>'' AND ''<par1>'' != '''' AND <load_<globalkey_enigma•world•id=unbound>•mork20•<par1>•victory=0>
+    = 0 AND ''<string_e6•reset•clearOperation>'' = '''''
+  bannedFilters:
+  - int, enigma•publicShip•bound, 1
+  - int, enigma•publicShip•sourceReady, 1
+  - int, e21•reset•condemned, 1
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  exec: <save_<globalkey_enigma•world•id=unbound>•mork20•<par1>•victory_<realtime>> <save_<globalkey_enigma•world•id=unbound>•mork20•<par1>•snapshotOpen_1>
+  poke:
+  - prefab: Player
+    position: 0,0,0
+    maxDistance: 50000
+    maxHeight: 30000
+    pars: enigma•mork20•victoryPlayer, <par1>, <i>, <j>, <load_<globalkey_enigma•world•id=unbound>•mork20•<par1>•victory=0>, <pos>
+  - prefab: LocationProxy
+    filter: int, ewp_mork20•recentDeath, 1
+    maxDistance: 96
+    maxHeight: 1000
+    pars: enigma•mork20•victoryRecent, <par1>, <i>, <j>, <load_<globalkey_enigma•world•id=unbound>•mork20•<par1>•victory=0>, <pos>
+  - self: true
+    pars: enigma•mork20•closeSnapshot, <par1>, <load_<globalkey_enigma•world•id=unbound>•mork20•<par1>•victory=0>
+- prefab: Player
+  type: poke, enigma•mork20•victoryPlayer
+  separate: true
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <long_playerID> != 0 AND ''<cid>''
+    != '''' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))
+    AND ''<par1>'' != '''' AND <load_<globalkey_enigma•world•id=unbound>•mork20•<par1>•victory=0> = <par4> AND ''<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•deathGen>''
+    = ''<par1>'' AND <load_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•deathAt=0> > 0 AND <load_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•deathAt=0>
+    <= <par4> AND <load_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•deathAt=0> >= <sublong_<par4>_300> AND NOT (<y> < 3000 OR (<y> > 4000
+    AND <i> = <par2> AND <j> = <par3> AND <abs_<sub_<y>_<vecy_<par5>>>> <= 1000)) AND <load_<globalkey_enigma•world•id=unbound>•mork20•<par1>•snapshotOpen=0>
+    = 1'
+  exec: <save_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•denyGen_<par1>>
+  objects:
+  - prefab: BlackIce_Start
+    position: <par5>
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filters:
+    - string, ewp_mork20•generation, <par1>
+    - int, ewp_mork20•active, 1
+    - int, ewp_mork20•terminal, 1
+    - int, ewp_mork20•kills, 100
+- prefab: Player
+  type: poke, enigma•mork20•victoryPlayer
+  separate: true
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <long_playerID> != 0 AND ''<cid>''
+    != '''' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))
+    AND ''<par1>'' != '''' AND <load_<globalkey_enigma•world•id=unbound>•mork20•<par1>•victory=0> = <par4> AND ((<y> > 4000 AND <i> = <par2> AND <j> = <par3>
+    AND <abs_<sub_<y>_<vecy_<par5>>>> <= 1000) OR (''<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•deathGen>'' = ''<par1>'' AND <load_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•deathAt=0>
+    > 0 AND <load_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•deathAt=0> <= <par4> AND <load_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•deathAt=0>
+    >= <sublong_<par4>_300> AND (<y> < 3000 OR (<y> > 4000 AND <i> = <par2> AND <j> = <par3> AND <abs_<sub_<y>_<vecy_<par5>>>> <= 1000)))) AND <load_<globalkey_enigma•world•id=unbound>•mork20•<par1>•snapshotOpen=0>
+    = 1'
+  poke:
+  - self: true
+    pars: enigma•mork20•grantShared, <par1>, <par4>, <par5>
+  exec: <save_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•inviteGen_<par1>> <save_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•inviteAt_<par4>>
+  objects:
+  - prefab: BlackIce_Start
+    position: <par5>
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filters:
+    - string, ewp_mork20•generation, <par1>
+    - int, ewp_mork20•active, 1
+    - int, ewp_mork20•terminal, 1
+    - int, ewp_mork20•kills, 100
+- prefab: Player
+  type: poke, enigma•mork20•grantShared
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <long_playerID> != 0 AND ''<cid>''
+    != '''' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))
+    AND ''<par1>'' != '''' AND <load_<globalkey_enigma•world•id=unbound>•mork20•<par1>•victory=0> = <par2> AND <load_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•northRide116•unlocked=0>
+    != 1 AND ''<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•inviteGen>'' = ''<par1>'' AND <load_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•inviteAt=0>
+    = <par2> AND <load_<globalkey_enigma•world•id=unbound>•mork20•<par1>•snapshotOpen=0> = 1'
+  exec: <save_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•northRide116•unlocked_1> <save_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•northRide116•source_<par1>>
+    <save_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•northRide116•earnedAt_<par2>>
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, Northern passage unlocked.
+    3: int, 0
+    delay: 10
+- prefab: LocationProxy
+  type: poke, enigma•mork20•victoryRecent
+  filter: int, ewp_mork20•recentDeath, 1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<par1>'' = ''<string_ewp_mork20•generation>''
+    AND <i> = <par2> AND <j> = <par3> AND <long_ewp_mork20•cid> != 0 AND <long_ewp_mork20•deathAt> <= <par4> AND <long_ewp_mork20•until> >= <par4> AND <load_<globalkey_enigma•world•id=unbound>•mork20•<par1>•victory=0>
+    = <par4> AND ''<load_<globalkey_enigma•world•id=unbound>•<long_ewp_mork20•cid>•mork20•deathGen>'' = ''<par1>'' AND ''<load_<globalkey_enigma•world•id=unbound>•<long_ewp_mork20•cid>•mork20•deathLife>''
+    = ''<string_ewp_mork20•life>'' AND ''<load_<globalkey_enigma•world•id=unbound>•<long_ewp_mork20•cid>•mork20•denyGen>'' != ''<par1>'' AND <load_<globalkey_enigma•world•id=unbound>•<long_ewp_mork20•cid>enigma•northRide116•unlocked=0>
+    != 1 AND <load_<globalkey_enigma•world•id=unbound>•mork20•<par1>•snapshotOpen=0> = 1'
+  exec: <save_<globalkey_enigma•world•id=unbound>•<long_ewp_mork20•cid>enigma•northRide116•unlocked_1> <save_<globalkey_enigma•world•id=unbound>•<long_ewp_mork20•cid>enigma•northRide116•source_<par1>>
+    <save_<globalkey_enigma•world•id=unbound>•<long_ewp_mork20•cid>enigma•northRide116•earnedAt_<par4>> <save_<globalkey_enigma•world•id=unbound>•<long_ewp_mork20•cid>•mork20•notice_1>
+  objects:
+  - prefab: BlackIce_Start
+    position: <par5>
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filters:
+    - string, ewp_mork20•generation, <par1>
+    - int, ewp_mork20•active, 1
+    - int, ewp_mork20•terminal, 1
+    - int, ewp_mork20•kills, 100
+- prefab: Player
+  type: poke, enigma•mork20•notice
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <long_playerID> != 0 AND ''<cid>''
+    != '''' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))
+    AND <load_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•notice=0> = 1 AND <load_<globalkey_enigma•world•id=unbound>•<long_playerID>enigma•northRide116•unlocked=0>
+    = 1'
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<long_playerID>•mork20•notice>
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, Northern passage unlocked.
+    3: int, 0
+# ╰─ Close the victory snapshot once the one-time sharing pass has had its window.
+- prefab: BlackIce_Start
+  type: poke, enigma•mork20•closeSnapshot
+  condition: '''<par1>'' = ''<string_ewp_mork20•generation>'' AND <load_<globalkey_enigma•world•id=unbound>•mork20•<par1>•victory=0> = <par2> AND <load_<globalkey_enigma•world•id=unbound>•mork20•<par1>•snapshotOpen=0>
+    = 1'
+  exec: <clear_<globalkey_enigma•world•id=unbound>•mork20•<par1>•snapshotOpen>

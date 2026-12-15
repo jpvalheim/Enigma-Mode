@@ -1,0 +1,683 @@
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: state, resetcloth
+  # Meet anchor is fixed at x=9464; discovery requires being within 30 m.
+  minX: 9300
+  bannedKeys: <cid>landmark•graveyard•discovered 1
+  objects:
+  - prefab: LocationProxy
+    filter: int, meet248•anchor, 1
+    maxDistance: 30
+    maxHeight: 30
+  exec: <save_<cid>landmark•graveyard•discovered_1>
+  # Discovery is recorded quietly; only a deliberate request locates a grave.
+- prefab: Player
+  condition: ('<trim_<par>>' = 'mybody' OR '<trim_<par>>' = 'mybody?' OR '<trim_<par>>' = 'my body' OR '<trim_<par>>' = 'my body?')
+  types:
+  - say, mybody
+  - say, mybody?
+  - say, my body
+  - say, my body?
+  weight: 1e+30
+  poke:
+  - self: true
+    parameter: enigma•graveyard•routeLocator
+- prefab: Player
+  type: change, emoteID true
+  filter: string, emote, despair
+  poke:
+  - self: true
+    parameter: enigma•graveyard•routeLocator
+- prefab: Player
+  type: poke, enigma•graveyard•routeLocator
+  poke:
+  - self: true
+    pars: enigma•graveyard•locate, <par1>
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' =
+    ''Server'' AND ''<pchar>'' = ''<cid>'')) AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <realtime> >= <load_<globalkey_enigma•world•id=unbound>•<cid>landmark•graveyard•locatorNextAt=0>'
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>landmark•graveyard•locatorNextAt_<addlong_<realtime>_2>>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' =
+    ''Server'' AND ''<pchar>'' = ''<cid>'')) AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'''
+  type: poke, enigma•graveyard•locate
+  exec: <save_<cid>landmark•graveyard•locatorGeneration255_<addlong_<load_<cid>landmark•graveyard•locatorGeneration255=0>_1>> <clear_<cid>landmark•graveyard•locatorFound>
+  poke:
+  - prefab: Player_tombstone
+    filter: long, owner, <cid>
+    maxDistance: 20000
+    maxHeight: 12000
+    limit: 1
+    pars: enigma•graveyard•find255, <zdo>, <cid>, <load_<cid>landmark•graveyard•locatorGeneration255>, <globalkey_enigma•world•id=unbound>
+    random: false
+  - self: <eq_<pokecount_1=0>_0>
+    pars: enigma•graveyard•locateAbandoned, <load_<cid>landmark•graveyard•locatorGeneration255>, <globalkey_enigma•world•id=unbound>
+  - self: <eq_locator•<ne_<par1>_discovery>•<ne_g•<load_<cid>landmark•graveyard•locatorFound=0>_g•<load_<cid>landmark•graveyard•locatorGeneration255=0>>_locator•true•true>
+    delay: 1
+    pars: enigma•graveyard•noResult, <load_<cid>landmark•graveyard•locatorGeneration255>, <globalkey_enigma•world•id=unbound>, <cid>, <zdo>
+- prefab: Player
+  type: poke, enigma•graveyard•noResult
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' =
+    ''Server'' AND ''<pchar>'' = ''<cid>'')) AND <par1> > 0 AND ''<par1>'' = ''<load_<cid>landmark•graveyard•locatorGeneration255>'' AND ''<par2>'' = ''<globalkey_enigma•world•id=unbound>''
+    AND ''<par3>'' = ''<cid>'' AND ''<par4>'' = ''<zdo>'''
+  bannedKeys: <cid>landmark•graveyard•locatorFound <par1>
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, <enigmaText.LandmarkDiscoveryPerks.NoTombstoneAnswersYourCall>
+    '3': int, 0
+- prefab: Player
+  condition: "('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND ('id•<cid>' != 'id•' AND 'id•<cid>' != 'id•0' AND 'id•<cid>' = 'id•<long_playerID>' AND <owner> != 0 AND 'id•<pid>' != 'id•' AND ('id•<pchar>' = 'id•<zdo>' OR ('id•<pid>' = 'id•Server' AND 'id•<pchar>' = 'id•<cid>')) AND <int_dead> = 0)"
+  bannedKeys: <cid>landmark•bank•account 1
+  objects:
+  - prefab: NpcTalk
+    filter: int, landmark•bank•fixedTeller, 1
+    maxDistance: 12
+    maxHeight: 8
+  exec: <save_<cid>landmark•bank•account_1>
+  type: state, resetcloth
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    1: vec, 0,0,-30000
+    2: int, 1
+    3: userinfo,
+    4: string, <enigmaText.DvergrBankers.DiscoveredTellerI30>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•bank•migrate
+  bannedKeys: <cid>landmark•bank•account 1
+  exec: <save_<cid>landmark•bank•account_1> <save_<cid>landmark•bank•migrationShown_1>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.LandmarkDiscoveryPerks.YouAlreadyKnowTheDvergrBankingRites>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: state, join
+  exec: <clear_<cid>landmark•bank•remoteFeePending>
+- prefab: Player
+  condition: "('id•<cid>' != 'id•' AND 'id•<cid>' != 'id•0' AND 'id•<cid>' = 'id•<long_playerID>' AND <owner> != 0 AND 'id•<pid>' != 'id•' AND ('id•<pchar>' = 'id•<zdo>' OR ('id•<pid>' = 'id•Server' AND 'id•<pchar>' = 'id•<cid>')) AND <int_dead> = 0 AND 'id•<globalkey_enigma•world•id=unbound>' != 'id•' AND 'id•<globalkey_enigma•world•id=unbound>' != 'id•unbound' AND ('<trim_<par>>' = 'coins' OR '<trim_<par>>' = 'coin') AND (<y> < 1000 OR <y> > 3000)) AND (<addlong_0_<load_<cid>landmark•bank•remoteFeePending>> <= <realtime>)"
+  types:
+  - say, coins
+  - say, coin
+  weight: 1e+30
+  keys: <cid>dvergrbank 2;2147483647
+  bannedKeys: <cid>landmark•bank•feeUnderstood 1, <cid>bank•withdrawal•pendingState 1;3
+  bannedObjects:
+  - prefab: NpcTalk
+    maxDistance: 30
+    maxHeight: 15
+    filter: isBankTeller
+    bannedFilters:
+    - isAngry
+    - enigma•coinPay•alertedAndAggravated
+    - int, e21•reset•condemned, 1
+    - int, enigma•summer•ally, 1
+  exec: <save_<cid>landmark•bank•remoteFeePending_<addlong_<realtime>_10>>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    1: vec, 0,0,-30000
+    2: int, 1
+    3: userinfo,
+    4: string, <enigmaText.LandmarkDiscoveryPerks.RemoteWithdrawalDeducts2BankedCoinPiles>
+- prefab: Player
+  condition: "('id•<cid>' != 'id•' AND 'id•<cid>' != 'id•0' AND 'id•<cid>' = 'id•<long_playerID>' AND <owner> != 0 AND 'id•<pid>' != 'id•' AND ('id•<pchar>' = 'id•<zdo>' OR ('id•<pid>' = 'id•Server' AND 'id•<pchar>' = 'id•<cid>')) AND <int_dead> = 0 AND 'id•<globalkey_enigma•world•id=unbound>' != 'id•' AND 'id•<globalkey_enigma•world•id=unbound>' != 'id•unbound' AND ('<trim_<par>>' = 'coins' OR '<trim_<par>>' = 'coin') AND (<y> < 1000 OR <y> > 3000)) AND (<addlong_0_<load_<cid>landmark•bank•remoteFeePending>> > <realtime>)"
+  types:
+  - say, coins
+  - say, coin
+  weight: 1e+30
+  keys: <cid>dvergrbank 2;2147483647
+  bannedKeys: <cid>landmark•bank•feeUnderstood 1, <cid>bank•withdrawal•pendingState 1;3
+  bannedObjects:
+  - prefab: NpcTalk
+    maxDistance: 30
+    maxHeight: 15
+    filter: isBankTeller
+    bannedFilters:
+    - isAngry
+    - enigma•coinPay•alertedAndAggravated
+    - int, e21•reset•condemned, 1
+    - int, enigma•summer•ally, 1
+  exec: <save_<cid>landmark•bank•feeUnderstood_1> <clear_<cid>landmark•bank•remoteFeePending>
+  poke:
+  - self: true
+    parameter: enigma•bank•remoteConfirmed
+- prefab: Player
+  condition: >-
+    'cid•<cid>' != 'cid•' AND 'cid•<cid>' != 'cid•0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•'
+  types:
+  - state, step
+  - state, resetcloth
+  - poke, enigma•konar•deliverApprenticeIntro
+  bannedKeys: <cid>landmark•konar•discovered 1, <cid>landmark•konar•initiated 1, <cid>slayerontask 1, <cid>slayertaskcomplete 1, <cid>slayer•contract•assignmentPending 1, <cid>enigma•assignment•slayerLock
+    1
+  objects:
+  - prefab: NpcTalk
+    filter: isKonar
+    maxDistance: 12
+    maxHeight: 12
+  exec: <save_<cid>landmark•konar•discovered_1> <save_<cid>landmark•konar•apprenticeActive_1> <save_<cid>slayergreydwarftask_1> <save_<cid>slayertaskcounter_11> <save_<cid>slayertaskcounterstart_11>
+    <save_<cid>slayertaskhasnovariant_1> <save_<cid>slayerontask_1> <save_<cid>slayerontaskprocessed_1> <save_<cid>slayertaskpart1_Slay 10 Greydwarves> <save_<cid>slayer•contract•designVersion_67>
+    <save_<cid>slayer•contract•activeId_apprentice-<cid>-<ticks>> <save_<cid>landmark•konar•introOwed426•<globalkey_enigma•world•id=unbound>_apprentice-<cid>-<ticks>> <clear_<cid>landmark•konar•introLocked> <save_<cid>enigma•konar•feedbackUntil_<addlong_<realtime>_10>>
+  poke:
+  - self: true
+    pars: enigma•konar•firstQuestCue, apprentice-<cid>-<ticks>, <cid>, <owner>, <globalkey_enigma•world•id=unbound>
+    delay: 6
+  - self: true
+    pars: enigma•hud•activity, 10
+  spawn:
+  - prefab: fx_radiation_hit
+    triggerRules: false
+  - prefab: fx_ShieldCharge_2
+    triggerRules: false
+- prefab: Player
+  type: poke, enigma•konar•firstQuestCue
+  condition: '''task•<par1>'' != ''task•'' AND (''cid•<cid>'' != ''cid•'' AND ''cid•<cid>'' != ''cid•0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<par2>'' = ''cid•<cid>'' AND <owner> != 0 AND ''peer•<par3>'' = ''peer•<owner>'' AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead=0> = 0 AND (''body•<pchar>'' = ''body•<zdo>'' OR (''pid•<pid>'' = ''pid•Server'' AND ''body•<pchar>'' = ''body•<cid>'')) AND ''world•<par4>'' != ''world•unbound'' AND ''world•<par4>'' != ''world•'' AND ''world•<par4>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''task•<par1>'' = ''task•<load_<cid>slayer•contract•activeId>'' AND <load_<cid>landmark•konar•apprenticeActive=0> = 1 AND <load_<cid>slayertaskcounter=0> > 1 AND ''task•<par1>'' = ''task•<load_<cid>landmark•konar•introOwed426•<globalkey_enigma•world•id=unbound>>'')'
+  exec: <clear_<cid>landmark•konar•introOwed426•<globalkey_enigma•world•id=unbound>>
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.LandmarkDiscoveryPerks.ApprenticeTaskSlay10GreydwarvesThenReturn></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+    repeat: 15
+    repeatInterval: 0.3
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.LandmarkDiscoveryPerks.ApprenticeTaskSlay10GreydwarvesThenReturn>
+- prefab: Player
+  types:
+  - state, join
+  - state, respawn
+  poke:
+  - self: true
+    parameter: enigma•konar•deliverApprenticeIntro
+    delay: 0.5
+- prefab: Player
+  types:
+  - state, join
+  - state, respawn
+  - create
+  condition: ('event•<par0=none>' = 'event•join' OR 'event•<par0=none>' = 'event•respawn' OR ('<pid>' = 'Server' AND 'id•<pchar>' = 'id•<cid>' AND <owner> != 0))
+    AND ('cid•<cid>' != 'cid•' AND 'cid•<cid>' != 'cid•0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound'
+    AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND 'task•<load_<cid>landmark•konar•introOwed426•<globalkey_enigma•world•id=unbound>>' != 'task•')
+  poke:
+  - self: true
+    pars: enigma•konar•recoverFirstQuestCue426, <cid>, <globalkey_enigma•world•id=unbound>
+    delay: 6
+    repeat: 1
+    repeatInterval: 5
+- prefab: Player
+  type: poke, enigma•konar•recoverFirstQuestCue426
+  condition: >-
+    'cid•<cid>' != 'cid•' AND 'cid•<cid>' != 'cid•0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<par1>' = 'cid•<cid>'
+    AND <owner> != 0 AND 'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>' AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead=0> = 0
+    AND ('body•<pchar>' = 'body•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'body•<pchar>' = 'body•<cid>'))
+    AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound'
+    AND 'task•<load_<cid>landmark•konar•introOwed426•<globalkey_enigma•world•id=unbound>>' != 'task•' AND 'task•<load_<cid>landmark•konar•introOwed426•<globalkey_enigma•world•id=unbound>>' = 'task•<load_<cid>slayer•contract•activeId>'
+    AND <load_<cid>landmark•konar•apprenticeActive=0> = 1 AND <load_<cid>slayertaskcounter=0> > 1
+  poke:
+  - self: true
+    pars: enigma•konar•firstQuestCue, <load_<cid>landmark•konar•introOwed426•<globalkey_enigma•world•id=unbound>>, <cid>, <owner>, <globalkey_enigma•world•id=unbound>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•konar•unlockAfterIntro
+  exec: <clear_<cid>landmark•konar•introLocked>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•konar•apprenticeFinished
+  keys: <cid>landmark•konar•apprenticeActive 1, <cid>slayertaskcounter 1
+  exec: <save_<cid>landmark•konar•apprenticeReturnPending_1>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.LandmarkDiscoveryPerks.ApprenticeTaskCompleteReturnToSlayerMasterKonar>
+- prefab: Player
+  types:
+  - state, step
+  - state, resetcloth
+  keys: <cid>landmark•konar•apprenticeActive 1, <cid>slayertaskcomplete 1
+  bannedKeys: <cid>landmark•konar•initiated 1
+  condition: "'id•<cid>' != 'id•' AND 'id•<cid>' != 'id•0' AND 'id•<cid>' = 'id•<long_playerID>' AND <owner> != 0 AND 'id•<pid>' != 'id•' AND ('id•<pchar>' = 'id•<zdo>' OR ('id•<pid>' = 'id•Server' AND 'id•<pchar>' = 'id•<cid>')) AND <int_dead> = 0"
+  objects:
+  - prefab: NpcTalk
+    filter: isKonar
+    maxDistance: 10
+    maxHeight: 10
+  poke:
+  - self: true
+    parameter: enigma•konar•returnApprenticeI30
+- prefab: Player
+  type: state, join
+  keys: <cid>slayerontask 1
+  bannedKeys: <cid>landmark•konar•initiated 1
+  poke:
+  - self: true
+    parameter: enigma•konar•migrate
+    delay: 0.35
+- prefab: Player
+  type: state, join
+  keys: <cid>slayertaskcomplete 1
+  bannedKeys: <cid>landmark•konar•initiated 1
+  poke:
+  - self: true
+    parameter: enigma•konar•migrate
+    delay: 0.45
+- prefab: Player
+  type: state, join
+  keys: <cid>keyslayerturnins 1;2147483647
+  bannedKeys: <cid>landmark•konar•initiated 1
+  poke:
+  - self: true
+    parameter: enigma•konar•migrate
+    delay: 0.55
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: poke, enigma•konar•migrate
+  bannedKeys: <cid>landmark•konar•initiated 1, <cid>landmark•konar•apprenticeActive 1
+  exec: <save_<cid>landmark•konar•discovered_1> <save_<cid>landmark•konar•initiated_1> <save_<cid>landmark•konar•migrationShown_1>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.LandmarkDiscoveryPerks.KonarRecognizesYourExistingSlayerRecord>
+- prefab: Player
+  condition: ('<trim_<par>>' = 'task' OR '<trim_<par>>' = 'task?')
+  types:
+  - say, task
+  - say, task?
+  weight: 1e+31
+  poke:
+  - self: true
+    parameter: enigma•konar•status
+- prefab: Player
+  type: change, emoteID true
+  filter: string, emote, challenge
+  poke:
+  - self: true
+    pars: br3063Challenge
+# An active Eikthyr attempt gets first use of this gesture at its own arena.
+# No public encounter lookup for players who have no active attempt.
+- prefab: Player
+  type: poke, br3063Challenge
+  condition: >-
+    '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'
+    AND <owner> != 0 AND <int_dead=0> = 0 AND 'parent•<connected>' = 'parent•0:0'
+    AND <load_<cid>bossraidactive=0> = 1
+    AND '<load_<cid>enigma•bossRaid•activeAttempt=none>' != 'none'
+    AND '<load_<cid>enigma•bossRaid•activeAttempt=none>' != ''
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidBossId, 1
+    - int, bossRaidState, 1
+    - int, br329PreparationOpen, 1
+    - int, br329PreparationDone, 0
+    - string, bossRaidAttemptZdo, <load_<cid>enigma•bossRaid•activeAttempt>
+    maxDistance: 220
+    maxHeight: 160
+    limit: 1
+    pars: br329BeginFight, <load_<cid>enigma•bossRaid•activeAttempt>
+  - self: <eq_<pokecount_1=0>_0>
+    pars: enigma•konar•status
+- prefab: Player
+  type: poke, br3063Challenge
+  fallback: true
+  poke:
+  - self: true
+    pars: enigma•konar•status
+- prefab: Player
+  type: poke, enigma•konar•status
+  bannedKeys: <cid>landmark•konar•discovered 1
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.LandmarkDiscoveryPerks.FindSlayerMasterKonarToBeginYour></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+- prefab: Player
+  type: poke, enigma•konar•status
+  keys: <cid>landmark•konar•apprenticeActive 1, <cid>slayertaskcounter 1
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.LandmarkDiscoveryPerks.ApprenticeTaskCompleteReturnToSlayerMasterKonar></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+- prefab: Player
+  type: poke, enigma•konar•status
+  keys: <cid>landmark•konar•apprenticeActive 1, <cid>slayertaskcounter 2;11
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.LandmarkDiscoveryPerks.Slay10GreydwarvesYouHaveDefeatedOf></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+- prefab: Player
+  type: poke, enigma•konar•status
+  keys: <cid>landmark•konar•discovered 1
+  bannedKeys: <cid>landmark•konar•initiated 1, <cid>landmark•konar•apprenticeActive 1
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.LandmarkDiscoveryPerks.ReturnToKonarForYourApprenticeTask></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+- prefab: Player
+  type: poke, enigma•konar•status
+  keys: <cid>landmark•konar•initiated 1, <cid>slayerontask 1
+  bannedKeys: <cid>slayertaskcomplete 1, <cid>slayer•contract•assignmentPending 1
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.LandmarkDiscoveryPerks.YouHaveDefeatedOf></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+- prefab: Player
+  type: poke, enigma•konar•status
+  keys: <cid>landmark•konar•initiated 1, <cid>slayer•contract•assignmentPending 1
+  bannedKeys: <cid>slayertaskcomplete 1
+  condition: "'id•<load_<cid>enigma•slayerFee68•id>' != 'id•' AND 'id•<pid>' != 'id•' AND 'id•<load_<cid>enigma•slayerFee68•pid>' = 'id•<pid>'
+    AND 'id•<globalkey_enigma•world•id=unbound>' != 'id•' AND 'id•<globalkey_enigma•world•id=unbound>' != 'id•unbound'
+    AND 'id•<load_<cid>enigma•slayerFee68•world>' = 'id•<globalkey_enigma•world•id=unbound>'
+    AND ('state•<load_<cid>enigma•slayerFee68•state>' = 'state•intent' OR 'state•<load_<cid>enigma•slayerFee68•state>' = 'state•held'
+    OR ('state•<load_<cid>enigma•slayerFee68•state>' = 'state•consumed' AND ('id•<load_<cid>slayer•contract•consumedFeeId>' != 'id•<load_<cid>enigma•slayerFee68•id>'
+    OR 'id•<load_<cid>slayer•contract•activeId>' = 'id•<load_<cid>enigma•slayerFee68•id>')))"
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.LandmarkDiscoveryPerks.SlayerPendingPayment></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+- prefab: Player
+  type: poke, enigma•konar•status
+  fallback: true
+  condition: (<addlong_0_<load_<cid>slayertaskcounter>> > 0 OR (<addlong_0_<load_<cid>enigma•assignment•slayerLock>> = 1 AND (<addlong_0_<load_<cid>slayer•contract•assignmentState>> = 1 OR <addlong_0_<load_<cid>slayer•contract•assignmentState>> = 2)))
+  keys: <cid>landmark•konar•initiated 1, <cid>slayer•contract•assignmentPending 1
+  bannedKeys: <cid>slayertaskcomplete 1
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.LandmarkDiscoveryPerks.SlayerPendingAssignment></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+- prefab: Player
+  type: poke, enigma•konar•status
+  fallback: true
+  condition: NOT (<addlong_0_<load_<cid>slayertaskcounter>> > 0 OR (<addlong_0_<load_<cid>enigma•assignment•slayerLock>> = 1 AND (<addlong_0_<load_<cid>slayer•contract•assignmentState>> = 1 OR <addlong_0_<load_<cid>slayer•contract•assignmentState>> = 2)))
+  keys: <cid>landmark•konar•initiated 1, <cid>slayer•contract•assignmentPending 1
+  bannedKeys: <cid>slayertaskcomplete 1
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.LandmarkDiscoveryPerks.SlayerPendingUnsettled></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+- prefab: Player
+  type: poke, enigma•konar•status
+  keys: <cid>landmark•konar•initiated 1, <cid>slayertaskcomplete 1
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.LandmarkDiscoveryPerks.ContractCompleteReturnToSlayerMasterKonar></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+- prefab: Player
+  type: poke, enigma•konar•status
+  keys: <cid>landmark•konar•initiated 1
+  bannedKeys: <cid>slayerontask 1, <cid>slayertaskcomplete 1, <cid>slayer•contract•assignmentPending 1
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.LandmarkDiscoveryPerks.YouHaveNoActiveSlayerContractCoinPile></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: true
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: state, step
+  keys: <cid>slayerontask 1, <cid>slayerindungeon 1
+  bannedKeys: <cid>slayerontaskindungeon 1
+  exec: <save_<cid>slayerontaskindungeon_1>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: state, step
+  keys: <cid>slayerontask 1, <cid>slayernotindungeon 1
+  bannedKeys: <cid>slayerontasknotdungeon 1
+  exec: <save_<cid>slayerontasknotdungeon_1>
+- prefab: vfx_LightFoot
+  type: create
+  filter: int, landmark•konar•failureBlocker, 1
+  remove: true
+  removeDelay: 8
+- prefab: Player
+  type: poke, enigma•konar•failureDungeon
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: vfx_LightFoot
+    filters:
+    - int, landmark•konar•failureBlocker, 1
+    - string, landmark•konar•failureBlockerActor, actor•<zdo>
+    maxDistance: 3
+    maxHeight: 5
+  spawn:
+  - prefab: vfx_LightFoot
+    data: h60•slayer•failureBlocker
+    pos: 0,0,-3
+    triggerRules: true
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.LandmarkDiscoveryPerks.SlayerTargetMustDieInADungeon>
+- prefab: Player
+  type: poke, enigma•konar•failureOpenWorld
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: vfx_LightFoot
+    filters:
+    - int, landmark•konar•failureBlocker, 1
+    - string, landmark•konar•failureBlockerActor, actor•<zdo>
+    maxDistance: 3
+    maxHeight: 5
+  spawn:
+  - prefab: vfx_LightFoot
+    data: h60•slayer•failureBlocker
+    pos: 0,0,-3
+    triggerRules: true
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.LandmarkDiscoveryPerks.SlayerTargetMustDieInTheOpen>
+- prefab: Player
+  type: poke, enigma•konar•failureBiome
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: vfx_LightFoot
+    filters:
+    - int, landmark•konar•failureBlocker, 1
+    - string, landmark•konar•failureBlockerActor, actor•<zdo>
+    maxDistance: 3
+    maxHeight: 5
+  spawn:
+  - prefab: vfx_LightFoot
+    data: h60•slayer•failureBlocker
+    pos: 0,0,-3
+    triggerRules: true
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.LandmarkDiscoveryPerks.SlayerTargetMustDieInTheAssigned>
+- prefab: Player
+  type: poke, enigma•konar•failureEquipment
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: vfx_LightFoot
+    filters:
+    - int, landmark•konar•failureBlocker, 1
+    - string, landmark•konar•failureBlockerActor, actor•<zdo>
+    maxDistance: 3
+    maxHeight: 5
+  spawn:
+  - prefab: vfx_LightFoot
+    data: h60•slayer•failureBlocker
+    pos: 0,0,-3
+    triggerRules: true
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.LandmarkDiscoveryPerks.SlayerEquipmentRequirementUnmetUseChallengeTo>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: state, resetcloth
+  maxY: 1000
+  locations: TheFloorTradeHQ
+  locationDistance: 20
+  bannedKeys: <cid>landmark•floortraderHQ•discovered 1
+  exec: <save_<cid>landmark•floortraderHQ•discovered_1>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.LandmarkDiscoveryPerks.TheHeadOfficeFindTheFloorTradersAnd>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  type: state, resetcloth
+  keys: enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬elder 1
+  bannedKeys: <cid>service•farLedger•account 1, <cid>service•farLedger•elderRumor 1
+  exec: <save_<cid>service•farLedger•elderRumor_1>
+  poke:
+  - self: true
+    parameter: enigma•farLedger•showElderRumor
+- prefab: Player
+  type: poke, enigma•farLedger•showElderRumor
+  bannedKeys: <pid>lesshelp 1
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.LandmarkDiscoveryPerks.THEHEADOFFICEFloorTradersMaintainAHidden>
+- prefab: Player
+  condition: ('<trim_<par>>' = 'office?' OR '<trim_<par>>' = 'ledger?')
+  types:
+  - say, office?
+  - say, ledger?
+  poke:
+  - self: true
+    pars: enigma•requestedHelp280•show, help1991•1•1, <enigmaHudIII.enigmaText.LandmarkDiscoveryPerks.FloorTradersWhisperOfAHeadOffice><size=28><br><br><br><br></size>, 3.0
+- prefab: Player_tombstone
+  type: poke, enigma•graveyard•find255
+  condition: '''owner•<long_owner>'' = ''owner•<par2>'' AND ''<par1>'' != '''' AND ''<par1>'' != ''0:0'' AND <par3> > 0 AND ''<par4>'' = ''<globalkey_enigma•world•id=unbound>''
+    AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND NOT (<int_enigma•raidGrave•pending> =
+    1 AND <long_enigma•raidGrave•sequence> > 0 AND <long_enigma•raidGrave•owner> != 0 AND ''cid•<long_owner>'' = ''cid•<long_enigma•raidGrave•owner>'' AND <long_enigma•raidGrave•death>
+    > 0 AND <sublong_<long_timeOfDeath>_<long_enigma•raidGrave•death>> = 0 AND ''<string_enigma•raidGrave•world>'' = ''<globalkey_enigma•world•id=unbound>''
+    AND ''<string_enigma•raidGrave•world>'' != ''unbound'' AND ''<string_enigma•raidGrave•world>'' != '''' AND ''<string_enigma•raidGrave•attempt>'' != ''''
+    AND ''<string_enigma•raidGrave•attempt>'' != ''none'' AND ''<string_enigma•raidGrave•ticket>'' != '''' AND <distance_<x>,<z>,0_<float_enigma•raidGrave•arenaX>,<float_enigma•raidGrave•arenaZ>,0>
+    <= 220 AND <abs_<sub_<y>_<float_enigma•raidGrave•arenaY>>> <= 160 AND <distance_<pos>_<float_enigma•raidGrave•sourceX>,<float_enigma•raidGrave•sourceZ>,<float_enigma•raidGrave•sourceY>>
+    <= 0.1)'
+  poke:
+  - target: <par1>
+    pars: enigma•graveyard•found255, <x>, <z>, <par2>, <par3>, <y>, <zdo>, <par4>, current
+
+- prefab: Player
+  type: poke, enigma•graveyard•found255
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' =
+    ''Server'' AND ''<pchar>'' = ''<cid>'')) AND ''<cid>'' = ''<par3>'' AND <par4> > 0 AND ''<par4>'' = ''<load_<cid>landmark•graveyard•locatorGeneration255>'' AND ''<par7>'' = ''<globalkey_enigma•world•id=unbound>''
+    AND ''<par8>'' = ''current'''
+  exec: <save_<cid>landmark•graveyard•locatorFound_<par4>>
+  poke:
+  - self: true
+    pars: sendTombstoneLocation, <par1>, <par2>, <par5>
+- prefab: Player_tombstone
+  type: poke, enigma•graveyard•find255
+  condition: '''owner•<long_owner>'' = ''owner•<par2>'' AND ''<par1>'' != '''' AND ''<par1>'' != ''0:0'' AND <par3> > 0 AND ''<par4>'' = ''<globalkey_enigma•world•id=unbound>''
+    AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND (<int_enigma•raidGrave•pending> = 1 AND
+    <long_enigma•raidGrave•sequence> > 0 AND <long_enigma•raidGrave•owner> != 0 AND ''cid•<long_owner>'' = ''cid•<long_enigma•raidGrave•owner>'' AND <long_enigma•raidGrave•death>
+    > 0 AND <sublong_<long_timeOfDeath>_<long_enigma•raidGrave•death>> = 0 AND ''<string_enigma•raidGrave•world>'' = ''<globalkey_enigma•world•id=unbound>''
+    AND ''<string_enigma•raidGrave•world>'' != ''unbound'' AND ''<string_enigma•raidGrave•world>'' != '''' AND ''<string_enigma•raidGrave•attempt>'' != ''''
+    AND ''<string_enigma•raidGrave•attempt>'' != ''none'' AND ''<string_enigma•raidGrave•ticket>'' != '''' AND <distance_<x>,<z>,0_<float_enigma•raidGrave•arenaX>,<float_enigma•raidGrave•arenaZ>,0>
+    <= 220 AND <abs_<sub_<y>_<float_enigma•raidGrave•arenaY>>> <= 160 AND <distance_<pos>_<float_enigma•raidGrave•sourceX>,<float_enigma•raidGrave•sourceZ>,<float_enigma•raidGrave•sourceY>>
+    <= 0.1)'
+  poke:
+  - target: <par1>
+    pars: enigma•graveyard•found255, <x>, <z>, <par2>, <par3>, <y>, <zdo>, <par4>, pending
+
+- prefab: Player
+  type: poke, enigma•graveyard•found255
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<pid>'' != '''' AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' =
+    ''Server'' AND ''<pchar>'' = ''<cid>'')) AND ''<cid>'' = ''<par3>'' AND <par4> > 0 AND ''<par4>'' = ''<load_<cid>landmark•graveyard•locatorGeneration255>'' AND ''<par7>'' = ''<globalkey_enigma•world•id=unbound>''
+    AND ''<par8>'' = ''pending'''
+  exec: <save_<cid>landmark•graveyard•locatorFound_<par4>>
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 2
+    '2': "string, <color=white><enigmaHudIII.enigmaText.Navigation.GraveTransfer></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    '3': int, 0
+- prefab: Player
+  type: poke, enigma•graveyard•locateAbandoned
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<par2>'' = ''<globalkey_enigma•world•id=unbound>'' AND <par1> = <load_<cid>landmark•graveyard•locatorGeneration255>'
+  poke:
+  - prefab: Chest
+    filters:
+    - int, enigma•graveyard•relocated, 1
+    - long, owner, <cid>
+    maxDistance: 30000
+    maxHeight: 12000
+    limit: 1
+    random: false
+    pars: enigma•graveyard•findAbandoned, <zdo>, <cid>, <par1>, <par2>
+- prefab: Chest
+  type: poke, enigma•graveyard•findAbandoned
+  filters:
+  - int, enigma•graveyard•relocated, 1
+  - long, owner, <par2>
+  condition: '''<par4>'' = ''<globalkey_enigma•world•id=unbound>'' AND <par3> > 0'
+  poke:
+  - target: <par1>
+    pars: enigma•graveyard•found255, <x>, <z>, <par2>, <par3>, <y>, <zdo>, <par4>, current
+
+- name: h60•slayer•failureBlocker
+  ints:
+  - landmark•konar•failureBlocker, 1
+  strings:
+  - landmark•konar•failureBlockerActor, actor•<zdo>

@@ -1,0 +1,90 @@
+# One-time retry for never-launched schema53 starts stranded before create dispatch.
+- prefab: LocationProxy
+  type: poke, seq53•recoverContinuationMCCXLI
+  filter: seq53•proxyForRoute
+  condition: <int_enigma•privateTest•active> = 0 AND ('<config_Enigma_mode>' = 'Playing' OR '<config_Enigma_mode>' = 'Development') AND '<config_Enigma_enablePaths>' = 'true'
+    AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND <int_enigma•path•startupState> = 4 AND <int_enigma•path•started> = 0 AND <int_enigma•path•launchCommitted>
+    = 0 AND <int_enigma•seq53•started> = 0 AND <int_enigma•seq53•completed> = 0 AND <int_enigma•path•startupRetryCount> >= 2 AND <long_enigma•path•startupAttemptDeadlineUtc> < <realtime>
+    AND <int_enigma•pathDesign•schema> = 1 AND <int_enigma•pathDesign•ready> = 1 AND <int_enigma•pathDesign•rowIndex> = 1 AND <int_enigma•pathDesign•receiptCount> = 0 AND <int_enigma•pathLIV•startupRecovered>
+    = 0 AND ('<config_Enigma_mode>' != 'Development' OR <load_enigma•pathTest•noPlayerUntil•<globalkey_enigma•world•id>=0> <= <realtime> OR 'key•<globalkey_noplayerreq=absent>'
+    != 'key•')
+  bannedGlobalKeys: blockenigmapathing
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Flies
+    maxDistance: 200
+    maxHeight: 300
+    filters:
+    - seq53•sameRoute
+    - int, pathPlacerMain, 1
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 200
+    maxHeight: 300
+    filters:
+    - seq53•sameRoute
+    - pomPathPieceMainCenter
+    - int, enigma•seq53•main, 1
+  - prefab: Skull1
+    maxDistance: 30
+    maxHeight: 300
+    filters:
+    - seq53•sameRoute
+    - int, mainPathDeciderSkull, 1
+    - long, enigma•seq53•continuationUntil, <addlong_<realtime>_1>;9223372036854775807
+  objects:
+  - prefab: Player
+    maxDistance: 120
+    maxHeight: 100
+  data: enigma•pathLIV•startupRecovery
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    parameter: enigma•path•startupDeadlineCheck
+    delay: 0.05
+- prefab: LocationProxy
+  type: poke, seq53•recoverContinuationMCCXLI
+  filter: seq53•proxyForRoute
+  condition: (<int_enigma•privateTest•active> = 0) AND ('<config_Enigma_enablePaths>' = 'true') AND (NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖"))
+    AND (<int_enigma•path•startupState> = 4) AND (<int_enigma•path•started> = 0) AND (<int_enigma•path•launchCommitted> = 0) AND (<int_enigma•seq53•started> = 0) AND (<int_enigma•seq53•completed>
+    = 0) AND (<int_enigma•path•startupRetryCount> >= 2) AND (<long_enigma•path•startupAttemptDeadlineUtc> < <realtime>) AND (<int_enigma•pathDesign•schema> = 1) AND (<int_enigma•pathDesign•ready>
+    = 1) AND (<int_enigma•pathDesign•rowIndex> = 1) AND (<int_enigma•pathDesign•receiptCount> = 0) AND (<int_enigma•pathLIV•startupRecovered> = 0) AND ('<config_Enigma_mode>' = 'Development')
+    AND (<load_enigma•pathTest•noPlayerUntil•<globalkey_enigma•world•id>=0> > <realtime>)
+  bannedGlobalKeys: blockenigmapathing
+  globalKeys: noplayerreq
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Flies
+    maxDistance: 200
+    maxHeight: 300
+    filters:
+    - seq53•sameRoute
+    - int, pathPlacerMain, 1
+  - prefab: iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+    maxDistance: 200
+    maxHeight: 300
+    filters:
+    - seq53•sameRoute
+    - pomPathPieceMainCenter
+    - int, enigma•seq53•main, 1
+  - prefab: Skull1
+    maxDistance: 30
+    maxHeight: 300
+    filters:
+    - seq53•sameRoute
+    - int, mainPathDeciderSkull, 1
+    - long, enigma•seq53•continuationUntil, <addlong_<realtime>_1>;9223372036854775807
+  data: enigma•pathLIV•startupRecovery
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    parameter: enigma•path•startupDeadlineCheck
+    delay: 0.05
+- name: enigma•pathLIV•startupRecovery
+  ints:
+  - enigma•pathLIV•startupRecovered, 1
+  - enigma•path•startupState, 1
+  longs:
+  - enigma•path•startupDeadlineUtc, <realtime>
+  - enigma•path•startupAttemptDeadlineUtc, 0

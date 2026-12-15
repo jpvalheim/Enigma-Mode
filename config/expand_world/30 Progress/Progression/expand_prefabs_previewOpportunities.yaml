@@ -1,0 +1,938 @@
+# Cross-biome previews replace selected rewards; they never add a second payout.
+# Third separated resident visit; no boss or physical-biome gate on catalogue/admission.
+# Building: 10% per accepted XP/capped opportunity, max once/600s, arms one next
+# earned material gift. That gift consumes the arm; cooldown uses the ordinary gift.
+# Monster: 10% of already selected starred-monster chests; original odds/exclusions.
+# Exploration: 10% of the existing 10% builder-core bonus, only when the nearest Player
+# within3m is eligible at generation/resume. Proximity is NOT a chest-open hook.
+# All issue/receipt stages are synchronous zero-delay calls against pinned public EWP.
+# Exec commits precede child publication; same-rule data never acts as a child guard.
+# Shared world/PID lock before issue; successful stamped-ZDO readback starts1800s cooldown.
+# Missing/duplicate receipt is terminal issued-unconfirmed, quarantined1800s, never
+# replayed or replaced by an ordinary payout. This is not a native inventory receipt.
+# Source-world/ZDO or build-character/award ordinal owns one consumed decision.
+# Monster boxes retain the existing7200s expiry; building/exploration boxes persist
+# until emptied (autoDestroyEmpty). Receipt effects have a finite12s cleanup.
+# No new recurring timers, global polling, helpers, client Player bookkeeping, or normal-loot rewrites.
+# If the source chest opens before ordinary cores are dispatched, existing resume settles
+# on close. A dispatch whose inventory effect is uncertain is held, never auto-replayed.
+
+- prefab: Player
+  type: poke, enigma•preview•bindIdentity
+  condition: "'str•<pid>' != 'str•Server' AND 'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND 'str•<pchar>' = 'str•<zdo>' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound' AND <int_dead> = 0 AND 'str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>' = 'str•<zdo>' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 3"
+  exec: <save_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>_<pid>>
+- prefab: Player
+  type: poke, enigma•preview•bindIdentity
+  condition: "'str•<pid>' = 'str•Server' AND 'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND ('str•<pchar>' = 'str•<zdo>' OR 'str•<pchar>' = 'str•<cid>') AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound' AND <int_dead> = 0 AND 'str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>' = 'str•<zdo>' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 3"
+  exec: <save_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>_Server•<cid>>
+- prefab: Player
+  type: poke, enigma•preview•buildAccepted
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound' AND <int_dead> = 0 AND 'str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>' = 'str•<zdo>' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 3"
+  poke:
+  - self: true
+    pars: enigma•preview•bindIdentity
+  - self: true
+    pars: enigma•preview•buildAcceptedBound, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>
+- prefab: Player
+  type: poke, enigma•preview•buildAcceptedBound
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound' AND <int_dead> = 0 AND 'str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>' = 'str•<zdo>' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 3 AND 'str•<par1>' = 'str•<globalkey_enigma•world•id=unbound>' AND 'str•<par2>' = 'str•<zdo>' AND 'str•<par3>' = 'str•<cid>' AND 'str•<par4>' = 'str•<pid>' AND 'owner•<par5>' = 'owner•<owner>' AND <par6> > 0 AND <par6> = <min_320_<max_0_<load_<builderXP.Account>•experience=<mullong_<builderXP.Bool•<eq_platform•<load_builderXP•legacyClaim•<pid>=<platform>>_platform•<platform>>>_<load_<pid>•builder•experience=0>>>>> AND <par7> = <load_<builderXP.Account>•nextAwardAt=<mullong_<builderXP.Bool•<eq_platform•<load_builderXP•legacyClaim•<pid>=<platform>>_platform•<platform>>>_<load_<pid>•builder•nextAwardAt=0>>> AND <par7> != <load_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•buildToken=0>"
+  poke:
+  - self: true
+    pars: enigma•preview•buildOpportunity, xp•<par7>, <zdo>, <cid>, <pid>, <owner>
+- prefab: Player
+  type: poke, increaseBuilderExperience
+  separate: true
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound' AND <int_dead> = 0 AND 'str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>' = 'str•<zdo>' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 3 AND <min_320_<max_0_<load_<builderXP.Account>•experience=<mullong_<builderXP.Bool•<eq_platform•<load_builderXP•legacyClaim•<pid>=<platform>>_platform•<platform>>>_<load_<pid>•builder•experience=0>>>>> >= 320 AND <par_11> = 321"
+  poke:
+  - self: true
+    pars: enigma•preview•bindIdentity
+  - self: true
+    pars: enigma•preview•buildOpportunity, cap•<realtime>, <zdo>, <cid>, <pid>, <owner>
+- prefab: Player
+  type: poke, enigma•preview•buildOpportunity
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound' AND <int_dead> = 0 AND 'str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>' = 'str•<zdo>' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 3 AND 'str•<par2>' = 'str•<zdo>' AND 'str•<par3>' = 'str•<cid>' AND 'str•<par4>' = 'str•<pid>' AND 'owner•<par5>' = 'owner•<owner>' AND <realtime> >= <load_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•buildNextAt=0> AND <load_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•armed=0> != 1 AND 'str•<par1>' != 'str•<load_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•buildDecision>'"
+  exec: <save_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•buildNextAt_<addlong_<realtime>_600>>
+    <save_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•buildDecision_<par1>> <save_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•buildToken_<load_<builderXP.Account>•nextAwardAt=<mullong_<builderXP.Bool•<eq_platform•<load_builderXP•legacyClaim•<pid>=<platform>>_platform•<platform>>>_<load_<pid>•builder•nextAwardAt=0>>>>
+    <save_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•buildRoll_reserved>
+  poke:
+  - self: true
+    pars: enigma•preview•buildRoll, <par1>, <par2>, <par3>, <par4>, <par5>
+- prefab: Player
+  type: poke, enigma•preview•buildRoll
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound' AND <int_dead> = 0 AND 'str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>' = 'str•<zdo>' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 3 AND 'str•<par2>' = 'str•<zdo>' AND 'str•<par3>' = 'str•<cid>' AND 'str•<par4>' = 'str•<pid>' AND 'owner•<par5>' = 'owner•<owner>' AND 'str•<load_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•buildDecision>' = 'str•<par1>' AND 'str•<load_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•buildRoll>' = 'str•reserved'"
+  weight: 1
+  exec: <save_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•buildRoll_armed> <save_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•armed_1>
+    <save_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•armedCID_<cid>>
+- prefab: Player
+  type: poke, enigma•preview•buildRoll
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound' AND <int_dead> = 0 AND 'str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>' = 'str•<zdo>' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 3 AND 'str•<par2>' = 'str•<zdo>' AND 'str•<par3>' = 'str•<cid>' AND 'str•<par4>' = 'str•<pid>' AND 'owner•<par5>' = 'owner•<owner>' AND 'str•<load_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•buildDecision>' = 'str•<par1>' AND 'str•<load_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•buildRoll>' = 'str•reserved'"
+  weight: 9
+  exec: <save_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•buildRoll_miss>
+- prefab: Player
+  type: poke, resident6•claimAward
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND
+    (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND
+    ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•awards>•state>''
+    = ''str•'' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•awards>> >= 1 AND <int_ewp_enigma•resident6•tier> >= 1 AND <int_ewp_enigma•resident6•tier>
+    <= 3'
+  exec: <save_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•awards>•state_preview-held>
+  poke:
+  - self: true
+    pars: enigma•preview•bindIdentity
+  - self: true
+    pars: enigma•preview•buildCapture
+  - self: true
+    pars: enigma•preview•buildPreserveOrdinary, <load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•awards>
+- prefab: Player
+  type: poke, enigma•preview•buildPreserveOrdinary
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND
+    (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND
+    ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•awards>•state>''
+    = ''str•preview-held'' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•awards>> >= 1 AND <int_ewp_enigma•resident6•tier> >= 1 AND <int_ewp_enigma•resident6•tier>
+    <= 3'
+  exec:
+  - function: <save_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•armed_0>
+    condition: '''str•<load_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•armedCID>'' = ''str•<cid>'''
+  - function: <save_enigma•preview•source•<globalkey_enigma•world•id=unbound>•build•<cid>•<par1>_ordinary-issued> <save_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state_preview-ordinary>
+  poke:
+  - self: true
+    pars: resident6•claimOrdinaryAward
+- prefab: Player
+  type: poke, enigma•preview•buildCapture
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound' AND <int_dead> = 0 AND 'str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>' = 'str•<zdo>' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 3"
+  poke:
+  - self: true
+    pars: enigma•preview•buildConsider, <load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•awards>, <int_ewp_enigma•resident6•tier>, <load_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•armed=0>,
+      <load_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•armedCID=none>
+- prefab: Player
+  type: poke, enigma•preview•buildConsider
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound' AND <int_dead> = 0 AND 'str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>' = 'str•<zdo>' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 3 AND 'str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>' = 'str•preview-held' AND 'str•<load_enigma•preview•source•<globalkey_enigma•world•id=unbound>•build•<cid>•<par1>>' = 'str•'"
+  exec:
+  - function: <save_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•armed_0>
+    condition: '''str•<par4>'' = ''str•<cid>'''
+  - function: <save_enigma•preview•source•<globalkey_enigma•world•id=unbound>•build•<cid>•<par1>_offered>
+  poke:
+  - self: true
+    pars: enigma•preview•buildTry, <par1>, <par3>, <par4>
+  - self: true
+    pars: enigma•preview•buildFallback, <par1>
+  - self: true
+    pars: enigma•preview•buildResult, <par1>
+- prefab: Player
+  type: poke, enigma•preview•buildTry
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound' AND <int_dead> = 0 AND 'str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>' = 'str•<zdo>' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 3 AND <par2> = 1 AND 'str•<par3>' = 'str•<cid>' AND <realtime> >= <load_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•nextAt=0> AND <realtime> >= <load_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•issueHoldUntil=0> AND 'str•<load_enigma•preview•source•<globalkey_enigma•world•id=unbound>•build•<cid>•<par1>>' = 'str•offered'"
+  poke:
+  - self: true
+    pars: enigma•preview•reserve, <globalkey_enigma•world•id=unbound>, build•<cid>•<par1>, <zdo>, <cid>, <load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>,
+      build, <zdo>, <randi_1_7>, <owner>
+- prefab: Player
+  type: poke, enigma•preview•buildFallback
+  condition: '''str•<load_enigma•preview•source•<globalkey_enigma•world•id=unbound>•build•<cid>•<par1>>'' = ''str•offered'''
+  exec: <save_enigma•preview•source•<globalkey_enigma•world•id=unbound>•build•<cid>•<par1>_ordinary-issued> <save_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state_preview-ordinary>
+  poke:
+  - self: true
+    pars: resident6•claimOrdinaryAward
+- prefab: Player
+  type: poke, enigma•preview•buildResult
+  condition: '''str•<load_enigma•preview•source•<globalkey_enigma•world•id=unbound>•build•<cid>•<par1>>'' = ''str•preview-issued'' AND ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state>''
+    = ''str•preview-held'''
+  exec: <save_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<par1>•state_preview-<load_enigma•preview•op•<globalkey_enigma•world•id=unbound>•build•<cid>•<par1>•state>>
+- prefab: Player
+  type: poke, enigma•patient•activeMinute
+  condition: '''str•<cid>'' != ''str•'' AND ''str•<cid>'' != ''str•0'' AND ''str•cid•<cid>'' = ''str•cid•<long_playerID>'' AND <owner> != 0 AND ''str•<pid>'' != ''str•'' AND
+    (''str•<pchar>'' = ''str•<zdo>'' OR (''str•<pid>'' = ''str•Server'' AND ''str•<pchar>'' = ''str•<cid>'')) AND ''str•<globalkey_enigma•world•id=unbound>'' != ''str•'' AND
+    ''str•<globalkey_enigma•world•id=unbound>'' != ''str•unbound'' AND (''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•awards>•state>''
+    = ''str•preview-held'' OR ''str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•awards>•state>''
+    = ''str•preview-ordinary'') AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•awards>> >= 1 AND <int_ewp_enigma•resident6•tier> >= 1 AND <int_ewp_enigma•resident6•tier>
+    <= 3'
+  exec:
+  - function: <save_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•awards>•previewHeldFrom_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•awards>•state>>
+      <save_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•award•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•awards>•state_preview-held-interrupted>
+  - function: <save_enigma•preview•source•<globalkey_enigma•world•id=unbound>•build•<cid>•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•awards>_held-interrupted>
+    condition: '''str•<load_enigma•preview•source•<globalkey_enigma•world•id=unbound>•build•<cid>•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•awards>>''
+      = ''str•offered'''
+  - function: <save_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•armed_0>
+    condition: '''str•<load_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•armedCID>'' = ''str•<cid>'''
+- prefab: MonsterAI
+  type: poke, enigma•starLoot•chest•award
+  condition: >-
+    <int_ewp_enigma•starLoot•ordinaryFinal=0> = 0 AND
+    ((<par1> = 1 AND 'key•<load_enigma•preview•source•<globalkey_enigma•world•id=unbound>•monster•<zdo>>' = 'key•') OR
+    (<par1> = 2 AND 'key•<load_enigma•preview•source•<globalkey_enigma•world•id=unbound>•monster•<zdo>>' = 'key•rolling'))
+  exec: <save_enigma•preview•source•<globalkey_enigma•world•id=unbound>•monster•<zdo>_offered>
+  poke:
+  - prefab: Player
+    maxDistance: 60
+    maxHeight: 60
+    limit: 1
+    filters:
+    - int, dead, 0
+    pars: enigma•preview•externalOffer, <globalkey_enigma•world•id=unbound>, monster•<zdo>, <zdo>, monster, <x>, <z>, <y>, 60
+  - self: true
+    pars: enigma•preview•monsterFallback
+  - self: <eq_<eq_<par2>_close348>•<eq_<eq_<eq_<int_level>_3>•<ne_<eq_<biome>_Ocean>•<eq_<safeprefab>_Serpent>_false•false>_true•true>_false>_true•true>
+    pars: enigma•meleeSignals•cacheCue, <zdo>, <globalkey_enigma•world•id=unbound>
+  - self: true
+    pars: enigma•preview•settleOrdinaryMonster, <globalkey_enigma•world•id=unbound>, <zdo>
+# A destroyed monster's completed ordinary award has no restart consumer.
+# Keep this source state through all synchronous issue/cue calls, then retain
+# only an object-local duplicate fence for callbacks before the body is removed.
+- prefab: MonsterAI
+  type: poke, enigma•preview•settleOrdinaryMonster
+  condition: >-
+    'world•<par1>' = 'world•<globalkey_enigma•world•id=unbound>' AND
+    'world•<par1>' != 'world•' AND 'world•<par1>' != 'world•unbound' AND
+    'source•<par2>' = 'source•<zdo>' AND
+    'state•<load_enigma•preview•source•<globalkey_enigma•world•id=unbound>•monster•<zdo>>' = 'state•ordinary-dispatched'
+  exec: <clear_enigma•preview•source•<par1>•monster•<par2>>
+  data: int, ewp_enigma•starLoot•ordinaryFinal, 1
+  injectData: true
+  triggerRules: false
+- prefab: MonsterAI
+  type: poke, enigma•preview•monsterFallback
+  condition: '''str•<load_enigma•preview•source•<globalkey_enigma•world•id=unbound>•monster•<zdo>>'' = ''str•offered'''
+  exec: <save_enigma•preview•source•<globalkey_enigma•world•id=unbound>•monster•<zdo>_ordinary-issued>
+  poke:
+  - self: true
+    pars: enigma•starLoot•chest•ordinaryAward
+- prefab: TreasureChest_ashland_stone,TreasureChest_blackforest,TreasureChest_charredfortress,TreasureChest_deepnorth_village,TreasureChest_dvergr_loose_stone,TreasureChest_dvergrtower,TreasureChest_dvergrtown,TreasureChest_fCrypt,TreasureChest_forestcrypt,TreasureChest_heath,TreasureChest_meadows,TreasureChest_meadows_01,TreasureChest_meadows_02,TreasureChest_meadows_buried,TreasureChest_memorial_buried,TreasureChest_morkhalla,TreasureChest_mountaincave,TreasureChest_mountains,TreasureChest_plains_stone,TreasureChest_sunkencrypt,TreasureChest_swamp,TreasureChest_trollcave,Morkhalla_ChestAncient,loot_deepNorth_Granary,loot_deepNorth_TimberHall,shipwreck_vikingship_chest
+  type: poke, enigma•wildTreasure•resume
+  condition: "<int_enigma•wildTreasure•builderCoreProcessed> != 1 AND 'str•<load_enigma•preview•source•<globalkey_enigma•world•id=unbound>•explore•<zdo>>' = 'str•ordinary-issued' AND <int_InUse> != 1"
+  poke:
+  - self: true
+    pars: enigma•wildTreasure•builderCoreOrdinaryAward
+  - self: true
+    pars: enigma•wildTreasure•complete
+- prefab: TreasureChest_ashland_stone,TreasureChest_blackforest,TreasureChest_charredfortress,TreasureChest_deepnorth_village,TreasureChest_dvergr_loose_stone,TreasureChest_dvergrtower,TreasureChest_dvergrtown,TreasureChest_fCrypt,TreasureChest_forestcrypt,TreasureChest_heath,TreasureChest_meadows,TreasureChest_meadows_01,TreasureChest_meadows_02,TreasureChest_meadows_buried,TreasureChest_memorial_buried,TreasureChest_morkhalla,TreasureChest_mountaincave,TreasureChest_mountains,TreasureChest_plains_stone,TreasureChest_sunkencrypt,TreasureChest_swamp,TreasureChest_trollcave,Morkhalla_ChestAncient,loot_deepNorth_Granary,loot_deepNorth_TimberHall,shipwreck_vikingship_chest
+  type: poke, enigma•wildTreasure•resume
+  condition: "<int_enigma•wildTreasure•builderCoreProcessed> != 1 AND 'str•<load_enigma•preview•source•<globalkey_enigma•world•id=unbound>•explore•<zdo>>' = 'str•preview-issued'"
+  poke:
+  - self: true
+    pars: enigma•preview•exploreComplete
+  - self: true
+    pars: enigma•wildTreasure•complete
+- prefab: TreasureChest_ashland_stone,TreasureChest_blackforest,TreasureChest_charredfortress,TreasureChest_deepnorth_village,TreasureChest_dvergr_loose_stone,TreasureChest_dvergrtower,TreasureChest_dvergrtown,TreasureChest_fCrypt,TreasureChest_forestcrypt,TreasureChest_heath,TreasureChest_meadows,TreasureChest_meadows_01,TreasureChest_meadows_02,TreasureChest_meadows_buried,TreasureChest_memorial_buried,TreasureChest_morkhalla,TreasureChest_mountaincave,TreasureChest_mountains,TreasureChest_plains_stone,TreasureChest_sunkencrypt,TreasureChest_swamp,TreasureChest_trollcave,Morkhalla_ChestAncient,loot_deepNorth_Granary,loot_deepNorth_TimberHall,shipwreck_vikingship_chest
+  type: poke, enigma•wildTreasure•resume
+  condition: "<int_enigma•wildTreasure•builderCoreProcessed> != 1 AND ('str•<load_enigma•preview•source•<globalkey_enigma•world•id=unbound>•explore•<zdo>>' = 'str•ordinary-dispatched' OR 'str•<load_enigma•preview•source•<globalkey_enigma•world•id=unbound>•explore•<zdo>>' = 'str•ordinary-held')"
+  poke:
+  - self: true
+    pars: enigma•preview•holdUncertainCore
+  - self: true
+    pars: enigma•wildTreasure•complete
+- prefab: TreasureChest_ashland_stone,TreasureChest_blackforest,TreasureChest_charredfortress,TreasureChest_deepnorth_village,TreasureChest_dvergr_loose_stone,TreasureChest_dvergrtower,TreasureChest_dvergrtown,TreasureChest_fCrypt,TreasureChest_forestcrypt,TreasureChest_heath,TreasureChest_meadows,TreasureChest_meadows_01,TreasureChest_meadows_02,TreasureChest_meadows_buried,TreasureChest_memorial_buried,TreasureChest_morkhalla,TreasureChest_mountaincave,TreasureChest_mountains,TreasureChest_plains_stone,TreasureChest_sunkencrypt,TreasureChest_swamp,TreasureChest_trollcave,Morkhalla_ChestAncient,loot_deepNorth_Granary,loot_deepNorth_TimberHall,shipwreck_vikingship_chest
+  type: poke, enigma•preview•holdUncertainCore
+  condition: ('str•<load_enigma•preview•source•<globalkey_enigma•world•id=unbound>•explore•<zdo>>' = 'str•ordinary-dispatched' OR 'str•<load_enigma•preview•source•<globalkey_enigma•world•id=unbound>•explore•<zdo>>'
+    = 'str•ordinary-held') AND <int_enigma•wildTreasure•builderCoreProcessed> != 1
+  exec: <save_enigma•preview•source•<globalkey_enigma•world•id=unbound>•explore•<zdo>_ordinary-held>
+  data: int, enigma•wildTreasure•builderCoreProcessed, 1
+  injectData: true
+- prefab: TreasureChest_ashland_stone,TreasureChest_blackforest,TreasureChest_charredfortress,TreasureChest_deepnorth_village,TreasureChest_dvergr_loose_stone,TreasureChest_dvergrtower,TreasureChest_dvergrtown,TreasureChest_fCrypt,TreasureChest_forestcrypt,TreasureChest_heath,TreasureChest_meadows,TreasureChest_meadows_01,TreasureChest_meadows_02,TreasureChest_meadows_buried,TreasureChest_memorial_buried,TreasureChest_morkhalla,TreasureChest_mountaincave,TreasureChest_mountains,TreasureChest_plains_stone,TreasureChest_sunkencrypt,TreasureChest_swamp,TreasureChest_trollcave,Morkhalla_ChestAncient,loot_deepNorth_Granary,loot_deepNorth_TimberHall,shipwreck_vikingship_chest
+  type: poke, enigma•wildTreasure•resume
+  condition: "<int_enigma•wildTreasure•builderCoreProcessed> != 1 AND ('str•<load_enigma•preview•source•<globalkey_enigma•world•id=unbound>•explore•<zdo>>' = 'str•offered' OR 'str•<load_enigma•preview•source•<globalkey_enigma•world•id=unbound>•explore•<zdo>>' = 'str•held-interrupted')"
+  poke:
+  - self: true
+    pars: enigma•preview•holdInterruptedCore
+  - self: true
+    pars: enigma•wildTreasure•complete
+- prefab: TreasureChest_ashland_stone,TreasureChest_blackforest,TreasureChest_charredfortress,TreasureChest_deepnorth_village,TreasureChest_dvergr_loose_stone,TreasureChest_dvergrtower,TreasureChest_dvergrtown,TreasureChest_fCrypt,TreasureChest_forestcrypt,TreasureChest_heath,TreasureChest_meadows,TreasureChest_meadows_01,TreasureChest_meadows_02,TreasureChest_meadows_buried,TreasureChest_memorial_buried,TreasureChest_morkhalla,TreasureChest_mountaincave,TreasureChest_mountains,TreasureChest_plains_stone,TreasureChest_sunkencrypt,TreasureChest_swamp,TreasureChest_trollcave,Morkhalla_ChestAncient,loot_deepNorth_Granary,loot_deepNorth_TimberHall,shipwreck_vikingship_chest
+  type: poke, enigma•preview•holdInterruptedCore
+  condition: ('str•<load_enigma•preview•source•<globalkey_enigma•world•id=unbound>•explore•<zdo>>' = 'str•offered' OR 'str•<load_enigma•preview•source•<globalkey_enigma•world•id=unbound>•explore•<zdo>>'
+    = 'str•held-interrupted') AND <int_enigma•wildTreasure•builderCoreProcessed> != 1
+  exec: <save_enigma•preview•source•<globalkey_enigma•world•id=unbound>•explore•<zdo>_held-interrupted>
+  data: int, enigma•wildTreasure•builderCoreProcessed, 1
+  injectData: true
+- prefab: TreasureChest_ashland_stone,TreasureChest_blackforest,TreasureChest_charredfortress,TreasureChest_deepnorth_village,TreasureChest_dvergr_loose_stone,TreasureChest_dvergrtower,TreasureChest_dvergrtown,TreasureChest_fCrypt,TreasureChest_forestcrypt,TreasureChest_heath,TreasureChest_meadows,TreasureChest_meadows_01,TreasureChest_meadows_02,TreasureChest_meadows_buried,TreasureChest_memorial_buried,TreasureChest_morkhalla,TreasureChest_mountaincave,TreasureChest_mountains,TreasureChest_plains_stone,TreasureChest_sunkencrypt,TreasureChest_swamp,TreasureChest_trollcave,Morkhalla_ChestAncient,loot_deepNorth_Granary,loot_deepNorth_TimberHall,shipwreck_vikingship_chest
+  type: poke, enigma•wildTreasure•builderCoreAward
+  condition: '''str•<load_enigma•preview•source•<globalkey_enigma•world•id=unbound>•explore•<zdo>>'' = ''str•'''
+  biomes: Meadows,BlackForest,Mountain,Swamp,Plains,Mistlands,AshLands,DeepNorth
+  bannedFilter: int, enigma•wildTreasure•builderCoreProcessed, 1
+  exec: <save_enigma•preview•source•<globalkey_enigma•world•id=unbound>•explore•<zdo>_offered>
+  poke:
+  - prefab: Player
+    maxDistance: 3
+    maxHeight: 3
+    limit: 1
+    filters:
+    - int, dead, 0
+    pars: enigma•preview•externalOffer, <globalkey_enigma•world•id=unbound>, explore•<zdo>, <zdo>, explore, <x>, <z>, <y>, 3
+  - self: true
+    pars: enigma•preview•exploreFallback
+  - self: true
+    pars: enigma•preview•exploreComplete
+- prefab: TreasureChest_ashland_stone,TreasureChest_blackforest,TreasureChest_charredfortress,TreasureChest_deepnorth_village,TreasureChest_dvergr_loose_stone,TreasureChest_dvergrtower,TreasureChest_dvergrtown,TreasureChest_fCrypt,TreasureChest_forestcrypt,TreasureChest_heath,TreasureChest_meadows,TreasureChest_meadows_01,TreasureChest_meadows_02,TreasureChest_meadows_buried,TreasureChest_memorial_buried,TreasureChest_morkhalla,TreasureChest_mountaincave,TreasureChest_mountains,TreasureChest_plains_stone,TreasureChest_sunkencrypt,TreasureChest_swamp,TreasureChest_trollcave,Morkhalla_ChestAncient,loot_deepNorth_Granary,loot_deepNorth_TimberHall,shipwreck_vikingship_chest
+  type: poke, enigma•wildTreasure•builderCoreAward
+  condition: '''str•<load_enigma•preview•source•<globalkey_enigma•world•id=unbound>•explore•<zdo>>'' = ''str•'''
+  biomes: Ocean
+  bannedFilter: int, enigma•wildTreasure•builderCoreProcessed, 1
+  # Complete the no-award branch without changing the shared weighted draw.
+  data: int, enigma•wildTreasure•builderCoreProcessed, 1
+  injectData: true
+- prefab: TreasureChest_ashland_stone,TreasureChest_blackforest,TreasureChest_charredfortress,TreasureChest_deepnorth_village,TreasureChest_dvergr_loose_stone,TreasureChest_dvergrtower,TreasureChest_dvergrtown,TreasureChest_fCrypt,TreasureChest_forestcrypt,TreasureChest_heath,TreasureChest_meadows,TreasureChest_meadows_01,TreasureChest_meadows_02,TreasureChest_meadows_buried,TreasureChest_memorial_buried,TreasureChest_morkhalla,TreasureChest_mountaincave,TreasureChest_mountains,TreasureChest_plains_stone,TreasureChest_sunkencrypt,TreasureChest_swamp,TreasureChest_trollcave,Morkhalla_ChestAncient,loot_deepNorth_Granary,loot_deepNorth_TimberHall,shipwreck_vikingship_chest
+  type: poke, enigma•preview•exploreFallback
+  condition: '''str•<load_enigma•preview•source•<globalkey_enigma•world•id=unbound>•explore•<zdo>>'' = ''str•offered'''
+  exec: <save_enigma•preview•source•<globalkey_enigma•world•id=unbound>•explore•<zdo>_ordinary-issued>
+  poke:
+  - self: true
+    pars: enigma•wildTreasure•builderCoreOrdinaryAward
+- prefab: TreasureChest_ashland_stone,TreasureChest_blackforest,TreasureChest_charredfortress,TreasureChest_deepnorth_village,TreasureChest_dvergr_loose_stone,TreasureChest_dvergrtower,TreasureChest_dvergrtown,TreasureChest_fCrypt,TreasureChest_forestcrypt,TreasureChest_heath,TreasureChest_meadows,TreasureChest_meadows_01,TreasureChest_meadows_02,TreasureChest_meadows_buried,TreasureChest_memorial_buried,TreasureChest_morkhalla,TreasureChest_mountaincave,TreasureChest_mountains,TreasureChest_plains_stone,TreasureChest_sunkencrypt,TreasureChest_swamp,TreasureChest_trollcave,Morkhalla_ChestAncient,loot_deepNorth_Granary,loot_deepNorth_TimberHall,shipwreck_vikingship_chest
+  type: poke, enigma•preview•exploreComplete
+  condition: '''str•<load_enigma•preview•source•<globalkey_enigma•world•id=unbound>•explore•<zdo>>'' = ''str•preview-issued'''
+  data: int, enigma•wildTreasure•builderCoreProcessed, 1
+  injectData: true
+- prefab: Player
+  type: poke, enigma•preview•externalOffer
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound' AND <int_dead> = 0 AND 'str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>' = 'str•<zdo>' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 3"
+  poke:
+  - self: true
+    pars: enigma•preview•bindIdentity
+  - self: true
+    pars: enigma•preview•externalOfferBound, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>
+- prefab: Player
+  type: poke, enigma•preview•externalOfferBound
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound' AND <int_dead> = 0 AND 'str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>' = 'str•<zdo>' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 3 AND 'str•<par1>' = 'str•<globalkey_enigma•world•id=unbound>' AND ('str•<par4>' = 'str•monster' OR 'str•<par4>' = 'str•explore') AND 'str•<par2>' = 'str•<par4>•<par3>' AND 'str•<load_enigma•preview•source•<par1>•<par2>>' = 'str•offered' AND 'str•<load_enigma•preview•op•<par1>•<par2>•state>' = 'str•' AND <realtime> >= <load_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•nextAt=0> AND <realtime> >= <load_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•issueHoldUntil=0> AND <distance_<x>,<z>,<y>_<par5>,<par6>,<par7>> <= <par8>"
+  exec: <save_enigma•preview•op•<par1>•<par2>•state_roll-reserved> <save_enigma•preview•op•<par1>•<par2>•actor_<zdo>> <save_enigma•preview•op•<par1>•<par2>•owner_<owner>>
+  poke:
+  - self: true
+    pars: enigma•preview•externalRoll, <par1>, <par2>, <zdo>, <cid>, <load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>, <par4>, <par3>, <randi_1_7>,
+      <owner>
+- prefab: Player
+  type: poke, enigma•preview•externalRoll
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound' AND <int_dead> = 0 AND 'str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>' = 'str•<zdo>' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 3 AND 'str•<par1>' = 'str•<globalkey_enigma•world•id=unbound>' AND 'str•<par3>' = 'str•<zdo>' AND 'str•<par4>' = 'str•<cid>' AND 'str•<par5>' = 'str•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>' AND 'owner•<par9>' = 'owner•<owner>' AND <par8> >= 1 AND <par8> <= 6 AND 'str•<load_enigma•preview•op•<par1>•<par2>•state>' = 'str•roll-reserved' AND 'str•<load_enigma•preview•op•<par1>•<par2>•actor>' = 'str•<zdo>' AND 'owner•<load_enigma•preview•op•<par1>•<par2>•owner=0>' = 'owner•<owner>' AND 'str•<load_enigma•preview•source•<par1>•<par2>>' = 'str•offered'"
+  weight: 1
+  poke:
+  - self: true
+    pars: enigma•preview•reserve, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>, <par9>
+- prefab: Player
+  type: poke, enigma•preview•externalRoll
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound' AND <int_dead> = 0 AND 'str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>' = 'str•<zdo>' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 3 AND 'str•<par1>' = 'str•<globalkey_enigma•world•id=unbound>' AND 'str•<par3>' = 'str•<zdo>' AND 'str•<par4>' = 'str•<cid>' AND 'str•<par5>' = 'str•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>' AND 'owner•<par9>' = 'owner•<owner>' AND <par8> >= 1 AND <par8> <= 6 AND 'str•<load_enigma•preview•op•<par1>•<par2>•state>' = 'str•roll-reserved' AND 'str•<load_enigma•preview•op•<par1>•<par2>•actor>' = 'str•<zdo>' AND 'owner•<load_enigma•preview•op•<par1>•<par2>•owner=0>' = 'owner•<owner>' AND 'str•<load_enigma•preview•source•<par1>•<par2>>' = 'str•offered'"
+  weight: 9
+  exec: <save_enigma•preview•op•<par1>•<par2>•state_miss>
+- prefab: Player
+  type: poke, enigma•preview•reserve
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound' AND <int_dead> = 0 AND 'str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>' = 'str•<zdo>' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 3 AND 'str•<par1>' = 'str•<globalkey_enigma•world•id=unbound>' AND 'str•<par3>' = 'str•<zdo>' AND 'str•<par4>' = 'str•<cid>' AND 'str•<par5>' = 'str•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>' AND 'owner•<par9>' = 'owner•<owner>' AND <par8> >= 1 AND <par8> <= 6 AND <realtime> >= <load_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•nextAt=0> AND <realtime> >= <load_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•issueHoldUntil=0> AND 'str•<load_enigma•preview•source•<par1>•<par2>>' = 'str•offered' AND ('str•<load_enigma•preview•op•<par1>•<par2>•state>' = 'str•roll-reserved' OR ('str•<par6>' = 'str•build' AND 'str•<load_enigma•preview•op•<par1>•<par2>•state>' = 'str•'))"
+  exec: <save_enigma•preview•op•<par1>•<par2>•state_reserved> <save_enigma•preview•op•<par1>•<par2>•actor_<par3>> <save_enigma•preview•op•<par1>•<par2>•cid_<par4>> <save_enigma•preview•op•<par1>•<par2>•pid_<par5>>
+    <save_enigma•preview•op•<par1>•<par2>•kind_<par6>> <save_enigma•preview•op•<par1>•<par2>•source_<par7>> <save_enigma•preview•op•<par1>•<par2>•entry_<par8>> <save_enigma•preview•op•<par1>•<par2>•owner_<par9>>
+    <save_enigma•preview•op•<par1>•<par2>•expiresAt_<addlong_<realtime>_2>> <save_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•issueHoldUntil_<addlong_<realtime>_1800>>
+    <save_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•issueTicket_<par2>>
+  poke:
+  - self: true
+    pars: enigma•preview•authorize, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>, <par9>
+  - self: true
+    pars: enigma•preview•settleReservation, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>, <par9>
+- prefab: Player
+  type: poke, enigma•preview•authorize
+  condition: "'str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>')) AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound' AND <int_dead> = 0 AND 'str•<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•actor>' = 'str•<zdo>' AND <addlong_0_<load_enigma•resident•<globalkey_enigma•world•id=unbound>•<cid>•visits>> >= 3 AND 'str•<par1>' = 'str•<globalkey_enigma•world•id=unbound>' AND 'str•<par3>' = 'str•<zdo>' AND 'str•<par4>' = 'str•<cid>' AND 'str•<par5>' = 'str•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>' AND 'owner•<par9>' = 'owner•<owner>' AND <par8> >= 1 AND <par8> <= 6 AND 'str•<load_enigma•preview•op•<par1>•<par2>•state>' = 'str•reserved' AND 'str•<load_enigma•preview•op•<par1>•<par2>•actor>' = 'str•<zdo>' AND 'owner•<load_enigma•preview•op•<par1>•<par2>•owner=0>' = 'owner•<owner>' AND 'str•<load_enigma•preview•<globalkey_enigma•world•id=unbound>•<load_enigma•preview•identity•<globalkey_enigma•world•id=unbound>•<cid>>•issueTicket>' = 'str•<par2>'"
+  poke:
+  - target: <par7>
+    self: <eq_kind•build•src•<zdo>_kind•<par6>•src•<par7>=false>
+    pars: enigma•preview•issue, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>, <par9>
+- prefab: Player
+  type: poke, enigma•preview•settleReservation
+  condition: '''str•<load_enigma•preview•source•<par1>•<par2>>'' = ''str•offered'' AND ''str•<load_enigma•preview•op•<par1>•<par2>•state>'' = ''str•reserved'' AND ''str•<load_enigma•preview•<par1>•<par5>•issueTicket>''
+    = ''str•<par2>'''
+  exec: <save_enigma•preview•op•<par1>•<par2>•state_rejected-before-issue> <save_enigma•preview•<par1>•<par5>•issueHoldUntil_0>
+- prefab: Player,MonsterAI,TreasureChest_ashland_stone,TreasureChest_blackforest,TreasureChest_charredfortress,TreasureChest_deepnorth_village,TreasureChest_dvergr_loose_stone,TreasureChest_dvergrtower,TreasureChest_dvergrtown,TreasureChest_fCrypt,TreasureChest_forestcrypt,TreasureChest_heath,TreasureChest_meadows,TreasureChest_meadows_01,TreasureChest_meadows_02,TreasureChest_meadows_buried,TreasureChest_memorial_buried,TreasureChest_morkhalla,TreasureChest_mountaincave,TreasureChest_mountains,TreasureChest_plains_stone,TreasureChest_sunkencrypt,TreasureChest_swamp,TreasureChest_trollcave,Morkhalla_ChestAncient,loot_deepNorth_Granary,loot_deepNorth_TimberHall,shipwreck_vikingship_chest
+  type: poke, enigma•preview•issue
+  condition: '''str•<par1>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND ''str•<par7>'' = ''str•<zdo>'' AND ''str•<load_enigma•preview•source•<par1>•<par2>>''
+    = ''str•offered'' AND ''str•<load_enigma•preview•op•<par1>•<par2>•state>'' = ''str•reserved'' AND ''str•<load_enigma•preview•op•<par1>•<par2>•actor>'' = ''str•<par3>''
+    AND ''str•<load_enigma•preview•op•<par1>•<par2>•cid>'' = ''str•<par4>'' AND ''str•<load_enigma•preview•op•<par1>•<par2>•pid>'' = ''str•<par5>'' AND ''str•<load_enigma•preview•op•<par1>•<par2>•kind>''
+    = ''str•<par6>'' AND ''str•<load_enigma•preview•op•<par1>•<par2>•source>'' = ''str•<par7>'' AND <load_enigma•preview•op•<par1>•<par2>•entry=0> = <par8> AND ''owner•<load_enigma•preview•op•<par1>•<par2>•owner=0>''
+    = ''owner•<par9>'' AND <realtime> <= <load_enigma•preview•op•<par1>•<par2>•expiresAt=0> AND ''str•<load_enigma•preview•<par1>•<par5>•issueTicket>'' = ''str•<par2>''
+    AND ''str•<load_enigma•resident•<par1>•<par4>•actor>'' = ''str•<par3>'' AND NOT (''str•<par6>'' = ''str•monster'' AND <int_level> = 3 AND (''sea•<biome>'' = ''sea•Ocean'' OR ''sea•<prefab>'' = ''sea•Serpent''))'
+  exec: <save_enigma•preview•op•<par1>•<par2>•state_issued-unconfirmed> <save_enigma•preview•source•<par1>•<par2>_preview-issued>
+  spawn:
+  - prefab: Chest
+    data: enigma•preview•box•<par8>
+    pos: 0,1.5,0.4
+    triggerRules: false
+    condition: '''str•<par6>'' = ''str•monster'''
+  - prefab: Chest
+    data: enigma•preview•box•<par8>
+    pos: 0,1.5,0.4
+    triggerRules: false
+    condition: '''str•<par6>'' = ''str•build'' OR ''str•<par6>'' = ''str•explore'''
+  poke:
+  - self: true
+    pars: enigma•preview•readback, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>, <par9>
+- prefab: MonsterAI
+  type: poke, enigma•preview•issue
+  condition: '''str•<par1>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND ''str•<par7>'' = ''str•<zdo>'' AND ''str•<load_enigma•preview•source•<par1>•<par2>>''
+    = ''str•offered'' AND ''str•<load_enigma•preview•op•<par1>•<par2>•state>'' = ''str•reserved'' AND ''str•<load_enigma•preview•op•<par1>•<par2>•actor>'' = ''str•<par3>''
+    AND ''str•<load_enigma•preview•op•<par1>•<par2>•cid>'' = ''str•<par4>'' AND ''str•<load_enigma•preview•op•<par1>•<par2>•pid>'' = ''str•<par5>'' AND ''str•<load_enigma•preview•op•<par1>•<par2>•kind>''
+    = ''str•<par6>'' AND ''str•<load_enigma•preview•op•<par1>•<par2>•source>'' = ''str•<par7>'' AND <load_enigma•preview•op•<par1>•<par2>•entry=0> = <par8> AND ''owner•<load_enigma•preview•op•<par1>•<par2>•owner=0>''
+    = ''owner•<par9>'' AND <realtime> <= <load_enigma•preview•op•<par1>•<par2>•expiresAt=0> AND ''str•<load_enigma•preview•<par1>•<par5>•issueTicket>'' = ''str•<par2>''
+    AND ''str•<load_enigma•resident•<par1>•<par4>•actor>'' = ''str•<par3>'' AND (''str•<par6>'' = ''str•monster'' AND <int_level> = 3 AND (''sea•<biome>'' = ''sea•Ocean'' OR ''sea•<prefab>'' = ''sea•Serpent'')) AND <y> < 30'
+  data: enigma•preview•marineDelivery
+  injectData: true
+  triggerRules: false
+  exec: <save_enigma•preview•op•<par1>•<par2>•state_issued-unconfirmed> <save_enigma•preview•source•<par1>•<par2>_preview-issued> <save_enigma•preview•op•<par1>•<par2>•deliveryX_<x>> <save_enigma•preview•op•<par1>•<par2>•deliveryZ_<z>> <save_enigma•preview•op•<par1>•<par2>•deliveryY_30.5>
+  spawn:
+  - prefab: CargoCrate
+    data: enigma•preview•marineBox•<par8>
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•preview•readback, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>, <par9>
+- prefab: MonsterAI
+  type: poke, enigma•preview•issue
+  condition: '''str•<par1>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND ''str•<par7>'' = ''str•<zdo>'' AND ''str•<load_enigma•preview•source•<par1>•<par2>>''
+    = ''str•offered'' AND ''str•<load_enigma•preview•op•<par1>•<par2>•state>'' = ''str•reserved'' AND ''str•<load_enigma•preview•op•<par1>•<par2>•actor>'' = ''str•<par3>''
+    AND ''str•<load_enigma•preview•op•<par1>•<par2>•cid>'' = ''str•<par4>'' AND ''str•<load_enigma•preview•op•<par1>•<par2>•pid>'' = ''str•<par5>'' AND ''str•<load_enigma•preview•op•<par1>•<par2>•kind>''
+    = ''str•<par6>'' AND ''str•<load_enigma•preview•op•<par1>•<par2>•source>'' = ''str•<par7>'' AND <load_enigma•preview•op•<par1>•<par2>•entry=0> = <par8> AND ''owner•<load_enigma•preview•op•<par1>•<par2>•owner=0>''
+    = ''owner•<par9>'' AND <realtime> <= <load_enigma•preview•op•<par1>•<par2>•expiresAt=0> AND ''str•<load_enigma•preview•<par1>•<par5>•issueTicket>'' = ''str•<par2>''
+    AND ''str•<load_enigma•resident•<par1>•<par4>•actor>'' = ''str•<par3>'' AND (''str•<par6>'' = ''str•monster'' AND <int_level> = 3 AND (''sea•<biome>'' = ''sea•Ocean'' OR ''sea•<prefab>'' = ''sea•Serpent'')) AND <y> >= 30'
+  data: enigma•preview•marineDelivery
+  injectData: true
+  triggerRules: false
+  exec: <save_enigma•preview•op•<par1>•<par2>•state_issued-unconfirmed> <save_enigma•preview•source•<par1>•<par2>_preview-issued> <save_enigma•preview•op•<par1>•<par2>•deliveryX_<x>> <save_enigma•preview•op•<par1>•<par2>•deliveryZ_<z>> <save_enigma•preview•op•<par1>•<par2>•deliveryY_<y>>
+  spawn:
+  - prefab: CargoCrate
+    data: enigma•preview•marineBox•<par8>
+    triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•preview•readback, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>, <par9>
+- prefab: Player,MonsterAI,TreasureChest_ashland_stone,TreasureChest_blackforest,TreasureChest_charredfortress,TreasureChest_deepnorth_village,TreasureChest_dvergr_loose_stone,TreasureChest_dvergrtower,TreasureChest_dvergrtown,TreasureChest_fCrypt,TreasureChest_forestcrypt,TreasureChest_heath,TreasureChest_meadows,TreasureChest_meadows_01,TreasureChest_meadows_02,TreasureChest_meadows_buried,TreasureChest_memorial_buried,TreasureChest_morkhalla,TreasureChest_mountaincave,TreasureChest_mountains,TreasureChest_plains_stone,TreasureChest_sunkencrypt,TreasureChest_swamp,TreasureChest_trollcave,Morkhalla_ChestAncient,loot_deepNorth_Granary,loot_deepNorth_TimberHall,shipwreck_vikingship_chest
+  type: poke, enigma•preview•readback
+  condition: '''str•<load_enigma•preview•op•<par1>•<par2>•state>'' = ''str•issued-unconfirmed'' AND ''str•<par7>'' = ''str•<zdo>'' AND ''str•<par1>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND NOT ((''str•<par6>'' = ''str•monster'' AND <int_level> = 3 AND (''sea•<biome>'' = ''sea•Ocean'' OR ''sea•<prefab>'' = ''sea•Serpent'')))'
+  objects:
+  - prefab: Chest
+    filters:
+    - int, enigma•preview•schema, 1
+    - int, enigma•preview•entry, <par8>
+    - int, enigma•preview•variant, <par8>
+    - string, enigma•preview•world, <par1>
+    - string, enigma•preview•ticket, <par2>
+    - string, enigma•preview•actor, <par3>
+    - string, enigma•preview•cid, <par4>
+    - string, enigma•preview•pid, <par5>
+    - string, enigma•preview•kind, <par6>
+    - string, enigma•preview•source, <par7>
+    maxDistance: 3
+    maxHeight: 3
+  objectsLimit: 1;1
+  spawn:
+  - prefab: fx_ShieldCharge_5
+    triggerRules: false
+    removeDelay: 12
+    condition: '''str•<par6>'' = ''str•monster'''
+  - prefab: fx_BonusYield
+    triggerRules: false
+    removeDelay: 12
+    condition: '''str•<par6>'' = ''str•build'''
+  exec: <save_enigma•preview•op•<par1>•<par2>•state_acknowledged> <save_enigma•preview•<par1>•<par5>•nextAt_<addlong_<realtime>_1800>> <save_enigma•preview•<par1>•<par5>•issueHoldUntil_0>
+- prefab: MonsterAI
+  type: poke, enigma•preview•readback
+  condition: '''str•<load_enigma•preview•op•<par1>•<par2>•state>'' = ''str•issued-unconfirmed'' AND ''str•<par7>'' = ''str•<zdo>'' AND ''str•<par1>'' = ''str•<globalkey_enigma•world•id=unbound>'' AND (''str•<par6>'' = ''str•monster'' AND <int_level> = 3 AND (''sea•<biome>'' = ''sea•Ocean'' OR ''sea•<prefab>'' = ''sea•Serpent'')) AND ''pos•<load_enigma•preview•op•<par1>•<par2>•deliveryY>'' != ''pos•'''
+  objects:
+  - prefab: CargoCrate
+    position: <load_enigma•preview•op•<par1>•<par2>•deliveryX>,<load_enigma•preview•op•<par1>•<par2>•deliveryZ>,<load_enigma•preview•op•<par1>•<par2>•deliveryY>
+    filters:
+    - int, enigma•preview•schema, 1
+    - int, enigma•preview•entry, <par8>
+    - int, enigma•preview•variant, <par8>
+    - string, enigma•preview•world, <par1>
+    - string, enigma•preview•ticket, <par2>
+    - string, enigma•preview•actor, <par3>
+    - string, enigma•preview•cid, <par4>
+    - string, enigma•preview•pid, <par5>
+    - string, enigma•preview•kind, <par6>
+    - string, enigma•preview•source, <par7>
+    maxDistance: 3
+    maxHeight: 3
+  objectsLimit: 1;1
+  data: enigma•preview•marineDelivery
+  injectData: true
+  triggerRules: false
+  spawn:
+  - prefab: fx_ShieldCharge_5
+    data: enigma•preview•marineDelivery
+    triggerRules: false
+    removeDelay: 12
+  exec: <save_enigma•preview•op•<par1>•<par2>•state_acknowledged> <save_enigma•preview•<par1>•<par5>•nextAt_<addlong_<realtime>_1800>> <save_enigma•preview•<par1>•<par5>•issueHoldUntil_0>
+  poke:
+  - self: true
+    pars: enigma•preview•clearMarineDelivery, <par1>, <par2>, <par7>
+- prefab: MonsterAI
+  type: poke, enigma•preview•clearMarineDelivery
+  condition: >-
+    'world•<par1>' = 'world•<globalkey_enigma•world•id=unbound>' AND
+    'zdo•<par3>' = 'zdo•<zdo>' AND 'ticket•<par2>' = 'ticket•monster•<zdo>' AND
+    'state•<load_enigma•preview•op•<par1>•<par2>•state>' = 'state•acknowledged'
+  exec: <clear_enigma•preview•op•<par1>•<par2>•deliveryX> <clear_enigma•preview•op•<par1>•<par2>•deliveryZ> <clear_enigma•preview•op•<par1>•<par2>•deliveryY>
+- name: enigma•preview•marineDelivery
+  position: <load_enigma•preview•op•<par1>•<par2>•deliveryX>,<load_enigma•preview•op•<par1>•<par2>•deliveryZ>,<load_enigma•preview•op•<par1>•<par2>•deliveryY>
+  rotation: <a>,0,0
+
+# Modest cross-biome building previews, separate from all existing loot pools.
+# Operational admission chooses one entry 1..6 once, with equal weights, without
+# checking the player's biome or boss progress. A same-biome draw is possible.
+# Each theme draws two different building supplies plus 2-5 Surtling Cores.
+# Three explicit slots keep the preview small and always leave room for the cores.
+# No Meadows/Ocean/Deep North entry is a catalogue choice, not an eligibility gate.
+# This data does not grant recipes or stations: three visits do not imply the
+# existing builder XP >= 30 Ultrabench route has been earned or installed.
+# Birth contract for a Chest spawned with triggerRules: false:
+# par1 world, par2 ticket, par3 actor ZDO, par4 CID, par5 PID, par6 source kind,
+# par7 source identity, par8 chosen entry. Static variant identifies real contents.
+# Receipt must match schema, variant, entry and all seven strings. Data alone is
+# not an authenticated receipt. No create hook, retry, timer or polling lives here.
+# The ordinary 5-30-core crateSurtlingCore definition remains untouched.
+
+
+# Black Forest: 1/6 of successful preview selections; quantity ranges are inclusive.
+- name: enigma•preview•box•1
+  ints:
+  - enigma•preview•schema, 1
+  - enigma•preview•variant, 1
+  - enigma•preview•entry, <par8>
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 1
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - health, 100000
+  strings:
+  - Container.m_name, <enigmaText.Display281.SmallBlackForestChest.2412b0e44f21>
+  - enigma•preview•world, <par1>
+  - enigma•preview•ticket, <par2>
+  - enigma•preview•actor, <par3>
+  - enigma•preview•cid, <par4>
+  - enigma•preview•pid, <par5>
+  - enigma•preview•kind, <par6>
+  - enigma•preview•source, <par7>
+  items:
+  - pos: 0, 0
+    prefab: RoundLog, Wood, Stone, PineCone, BirchSeeds, BronzeNails
+    stack: 10;20
+    pickedUp: true
+  - pos: 1, 0
+    prefab: FineWood, DeerHide, LeatherScraps, BoneFragments, Flint, Resin
+    stack: 8;16
+    pickedUp: true
+  - pos: 2, 0
+    prefab: SurtlingCore
+    stack: 2;5
+    pickedUp: true
+
+# Swamp: 1/6 of successful preview selections; quantity ranges are inclusive.
+- name: enigma•preview•box•2
+  ints:
+  - enigma•preview•schema, 1
+  - enigma•preview•variant, 2
+  - enigma•preview•entry, <par8>
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 1
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - health, 100000
+  strings:
+  - Container.m_name, <enigmaText.Display281.SmallSwampChest.540dec273e9a>
+  - enigma•preview•world, <par1>
+  - enigma•preview•ticket, <par2>
+  - enigma•preview•actor, <par3>
+  - enigma•preview•cid, <par4>
+  - enigma•preview•pid, <par5>
+  - enigma•preview•kind, <par6>
+  - enigma•preview•source, <par7>
+  items:
+  - pos: 0, 0
+    prefab: Iron, IronScrap, Bronze, Copper, Tin, CopperOre
+    stack: 2;4
+    pickedUp: true
+  - pos: 1, 0
+    prefab: Chain, Guck, BoneFragments, WitheredBone, ElderBark, LeatherScraps
+    stack: 1;2
+    pickedUp: true
+  - pos: 2, 0
+    prefab: SurtlingCore
+    stack: 2;5
+    pickedUp: true
+
+# Mountain: 1/6 of successful preview selections; quantity ranges are inclusive.
+- name: enigma•preview•box•3
+  ints:
+  - enigma•preview•schema, 1
+  - enigma•preview•variant, 3
+  - enigma•preview•entry, <par8>
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 1
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - health, 100000
+  strings:
+  - Container.m_name, <enigmaText.Display281.SmallMountainChest.cc9562ee4330>
+  - enigma•preview•world, <par1>
+  - enigma•preview•ticket, <par2>
+  - enigma•preview•actor, <par3>
+  - enigma•preview•cid, <par4>
+  - enigma•preview•pid, <par5>
+  - enigma•preview•kind, <par6>
+  - enigma•preview•source, <par7>
+  items:
+  - pos: 0, 0
+    prefab: Stone, Wood, FineWood, RoundLog, BronzeNails, IronNails
+    stack: 12;24
+    pickedUp: true
+  - pos: 1, 0
+    prefab: Crystal, FreezeGland, Obsidian, WolfPelt, WolfFang, WolfHairBundle
+    stack: 8;16
+    pickedUp: true
+  - pos: 2, 0
+    prefab: SurtlingCore
+    stack: 2;5
+    pickedUp: true
+
+# Plains: 1/6 of successful preview selections; quantity ranges are inclusive.
+- name: enigma•preview•box•4
+  ints:
+  - enigma•preview•schema, 1
+  - enigma•preview•variant, 4
+  - enigma•preview•entry, <par8>
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 1
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - health, 100000
+  strings:
+  - Container.m_name, <enigmaText.Display281.SmallPlainsChest.5be35237297e>
+  - enigma•preview•world, <par1>
+  - enigma•preview•ticket, <par2>
+  - enigma•preview•actor, <par3>
+  - enigma•preview•cid, <par4>
+  - enigma•preview•pid, <par5>
+  - enigma•preview•kind, <par6>
+  - enigma•preview•source, <par7>
+  items:
+  - pos: 0, 0
+    prefab: FineWood, Wood, RoundLog, Stone, LoxPelt, Needle
+    stack: 8;16
+    pickedUp: true
+  - pos: 1, 0
+    prefab: Tar, BlackMetalScrap, BlackMetal, BarleyFlour, LinenThread, Barley
+    stack: 4;8
+    pickedUp: true
+  - pos: 2, 0
+    prefab: SurtlingCore
+    stack: 2;5
+    pickedUp: true
+
+# Mistlands: 1/6 of successful preview selections; quantity ranges are inclusive.
+- name: enigma•preview•box•5
+  ints:
+  - enigma•preview•schema, 1
+  - enigma•preview•variant, 5
+  - enigma•preview•entry, <par8>
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 1
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - health, 100000
+  strings:
+  - Container.m_name, <enigmaText.Display281.SmallMistlandsChest.7de627c8d118>
+  - enigma•preview•world, <par1>
+  - enigma•preview•ticket, <par2>
+  - enigma•preview•actor, <par3>
+  - enigma•preview•cid, <par4>
+  - enigma•preview•pid, <par5>
+  - enigma•preview•kind, <par6>
+  - enigma•preview•source, <par7>
+  items:
+  - pos: 0, 0
+    prefab: BlackMarble, Stone, FineWood, Wood, JuteBlue, RoundLog
+    stack: 10;20
+    pickedUp: true
+  - pos: 1, 0
+    prefab: YggdrasilWood, CopperScrap, ElderBark, BronzeNails, Sap, RoyalJelly
+    stack: 6;12
+    pickedUp: true
+  - pos: 2, 0
+    prefab: SurtlingCore
+    stack: 2;5
+    pickedUp: true
+
+# Ashlands: 1/6 of successful preview selections; quantity ranges are inclusive.
+- name: enigma•preview•box•6
+  ints:
+  - enigma•preview•schema, 1
+  - enigma•preview•variant, 6
+  - enigma•preview•entry, <par8>
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 1
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - health, 100000
+  strings:
+  - Container.m_name, <enigmaText.Display281.SmallAshlandsChest.4398f955a715>
+  - enigma•preview•world, <par1>
+  - enigma•preview•ticket, <par2>
+  - enigma•preview•actor, <par3>
+  - enigma•preview•cid, <par4>
+  - enigma•preview•pid, <par5>
+  - enigma•preview•kind, <par6>
+  - enigma•preview•source, <par7>
+  items:
+  - pos: 0, 0
+    prefab: Grausten, Stone, FineWood, YggdrasilWood, RoundLog, Wood
+    stack: 12;24
+    pickedUp: true
+  - pos: 1, 0
+    prefab: Blackwood, CharredBone, MorgenSinew, SulfurStone, CeramicPlate, AskHide
+    stack: 8;16
+    pickedUp: true
+  - pos: 2, 0
+    prefab: SurtlingCore
+    stack: 2;5
+    pickedUp: true
+
+- name: enigma•preview•marineBox•1
+  ints:
+  - enigma•preview•schema, 1
+  - enigma•preview•variant, 1
+  - enigma•preview•entry, <par8>
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 1
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - health, 100000
+  strings:
+  - Container.m_name, <enigmaText.Display281.SmallBlackForestChest.2412b0e44f21>
+  - enigma•preview•world, <par1>
+  - enigma•preview•ticket, <par2>
+  - enigma•preview•actor, <par3>
+  - enigma•preview•cid, <par4>
+  - enigma•preview•pid, <par5>
+  - enigma•preview•kind, <par6>
+  - enigma•preview•source, <par7>
+  items:
+  - pos: 0, 0
+    prefab: RoundLog, Wood, Stone, PineCone, BirchSeeds, BronzeNails
+    stack: 10;20
+    pickedUp: true
+  - pos: 1, 0
+    prefab: FineWood, DeerHide, LeatherScraps, BoneFragments, Flint, Resin
+    stack: 8;16
+    pickedUp: true
+  - pos: 2, 0
+    prefab: SurtlingCore
+    stack: 2;5
+    pickedUp: true
+  position: <load_enigma•preview•op•<par1>•<par2>•deliveryX>,<load_enigma•preview•op•<par1>•<par2>•deliveryZ>,<load_enigma•preview•op•<par1>•<par2>•deliveryY>
+  rotation: <a>,0,0
+- name: enigma•preview•marineBox•2
+  ints:
+  - enigma•preview•schema, 1
+  - enigma•preview•variant, 2
+  - enigma•preview•entry, <par8>
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 1
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - health, 100000
+  strings:
+  - Container.m_name, <enigmaText.Display281.SmallSwampChest.540dec273e9a>
+  - enigma•preview•world, <par1>
+  - enigma•preview•ticket, <par2>
+  - enigma•preview•actor, <par3>
+  - enigma•preview•cid, <par4>
+  - enigma•preview•pid, <par5>
+  - enigma•preview•kind, <par6>
+  - enigma•preview•source, <par7>
+  items:
+  - pos: 0, 0
+    prefab: Iron, IronScrap, Bronze, Copper, Tin, CopperOre
+    stack: 2;4
+    pickedUp: true
+  - pos: 1, 0
+    prefab: Chain, Guck, BoneFragments, WitheredBone, ElderBark, LeatherScraps
+    stack: 1;2
+    pickedUp: true
+  - pos: 2, 0
+    prefab: SurtlingCore
+    stack: 2;5
+    pickedUp: true
+  position: <load_enigma•preview•op•<par1>•<par2>•deliveryX>,<load_enigma•preview•op•<par1>•<par2>•deliveryZ>,<load_enigma•preview•op•<par1>•<par2>•deliveryY>
+  rotation: <a>,0,0
+- name: enigma•preview•marineBox•3
+  ints:
+  - enigma•preview•schema, 1
+  - enigma•preview•variant, 3
+  - enigma•preview•entry, <par8>
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 1
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - health, 100000
+  strings:
+  - Container.m_name, <enigmaText.Display281.SmallMountainChest.cc9562ee4330>
+  - enigma•preview•world, <par1>
+  - enigma•preview•ticket, <par2>
+  - enigma•preview•actor, <par3>
+  - enigma•preview•cid, <par4>
+  - enigma•preview•pid, <par5>
+  - enigma•preview•kind, <par6>
+  - enigma•preview•source, <par7>
+  items:
+  - pos: 0, 0
+    prefab: Stone, Wood, FineWood, RoundLog, BronzeNails, IronNails
+    stack: 12;24
+    pickedUp: true
+  - pos: 1, 0
+    prefab: Crystal, FreezeGland, Obsidian, WolfPelt, WolfFang, WolfHairBundle
+    stack: 8;16
+    pickedUp: true
+  - pos: 2, 0
+    prefab: SurtlingCore
+    stack: 2;5
+    pickedUp: true
+  position: <load_enigma•preview•op•<par1>•<par2>•deliveryX>,<load_enigma•preview•op•<par1>•<par2>•deliveryZ>,<load_enigma•preview•op•<par1>•<par2>•deliveryY>
+  rotation: <a>,0,0
+- name: enigma•preview•marineBox•4
+  ints:
+  - enigma•preview•schema, 1
+  - enigma•preview•variant, 4
+  - enigma•preview•entry, <par8>
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 1
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - health, 100000
+  strings:
+  - Container.m_name, <enigmaText.Display281.SmallPlainsChest.5be35237297e>
+  - enigma•preview•world, <par1>
+  - enigma•preview•ticket, <par2>
+  - enigma•preview•actor, <par3>
+  - enigma•preview•cid, <par4>
+  - enigma•preview•pid, <par5>
+  - enigma•preview•kind, <par6>
+  - enigma•preview•source, <par7>
+  items:
+  - pos: 0, 0
+    prefab: FineWood, Wood, RoundLog, Stone, LoxPelt, Needle
+    stack: 8;16
+    pickedUp: true
+  - pos: 1, 0
+    prefab: Tar, BlackMetalScrap, BlackMetal, BarleyFlour, LinenThread, Barley
+    stack: 4;8
+    pickedUp: true
+  - pos: 2, 0
+    prefab: SurtlingCore
+    stack: 2;5
+    pickedUp: true
+  position: <load_enigma•preview•op•<par1>•<par2>•deliveryX>,<load_enigma•preview•op•<par1>•<par2>•deliveryZ>,<load_enigma•preview•op•<par1>•<par2>•deliveryY>
+  rotation: <a>,0,0
+- name: enigma•preview•marineBox•5
+  ints:
+  - enigma•preview•schema, 1
+  - enigma•preview•variant, 5
+  - enigma•preview•entry, <par8>
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 1
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - health, 100000
+  strings:
+  - Container.m_name, <enigmaText.Display281.SmallMistlandsChest.7de627c8d118>
+  - enigma•preview•world, <par1>
+  - enigma•preview•ticket, <par2>
+  - enigma•preview•actor, <par3>
+  - enigma•preview•cid, <par4>
+  - enigma•preview•pid, <par5>
+  - enigma•preview•kind, <par6>
+  - enigma•preview•source, <par7>
+  items:
+  - pos: 0, 0
+    prefab: BlackMarble, Stone, FineWood, Wood, JuteBlue, RoundLog
+    stack: 10;20
+    pickedUp: true
+  - pos: 1, 0
+    prefab: YggdrasilWood, CopperScrap, ElderBark, BronzeNails, Sap, RoyalJelly
+    stack: 6;12
+    pickedUp: true
+  - pos: 2, 0
+    prefab: SurtlingCore
+    stack: 2;5
+    pickedUp: true
+  position: <load_enigma•preview•op•<par1>•<par2>•deliveryX>,<load_enigma•preview•op•<par1>•<par2>•deliveryZ>,<load_enigma•preview•op•<par1>•<par2>•deliveryY>
+  rotation: <a>,0,0
+- name: enigma•preview•marineBox•6
+  ints:
+  - enigma•preview•schema, 1
+  - enigma•preview•variant, 6
+  - enigma•preview•entry, <par8>
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 1
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - health, 100000
+  strings:
+  - Container.m_name, <enigmaText.Display281.SmallAshlandsChest.4398f955a715>
+  - enigma•preview•world, <par1>
+  - enigma•preview•ticket, <par2>
+  - enigma•preview•actor, <par3>
+  - enigma•preview•cid, <par4>
+  - enigma•preview•pid, <par5>
+  - enigma•preview•kind, <par6>
+  - enigma•preview•source, <par7>
+  items:
+  - pos: 0, 0
+    prefab: Grausten, Stone, FineWood, YggdrasilWood, RoundLog, Wood
+    stack: 12;24
+    pickedUp: true
+  - pos: 1, 0
+    prefab: Blackwood, CharredBone, MorgenSinew, SulfurStone, CeramicPlate, AskHide
+    stack: 8;16
+    pickedUp: true
+  - pos: 2, 0
+    prefab: SurtlingCore
+    stack: 2;5
+    pickedUp: true
+  position: <load_enigma•preview•op•<par1>•<par2>•deliveryX>,<load_enigma•preview•op•<par1>•<par2>•deliveryZ>,<load_enigma•preview•op•<par1>•<par2>•deliveryY>
+  rotation: <a>,0,0

@@ -1,0 +1,583 @@
+# Seekers, Soldiers and Dvergr fight across five floors in the Queen’s old chamber.
+# ╭─ Footsteps wake the chamber. Save the wake cooldown before looking for the generator.
+- prefab: Player
+  type: state, step
+  separate: true
+  minY: 4000
+  locations: Mistlands_DvergrBossEntrance1
+  locationDistance: 100
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <int_dead> = 0 AND <time> >= <float_ewp_br332ChamberWakeDue>"
+  poke:
+  - self: true
+    parameter: br332ChamberReserveWake
+  - self: true
+    parameter: br332ChamberProbeWake
+# ├─ A player arriving through session recovery can wake the chamber too.
+- prefab: Player
+  type: poke, enigma•session3•adoptNearby
+  separate: true
+  minY: 4000
+  locations: Mistlands_DvergrBossEntrance1
+  locationDistance: 100
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <int_dead> = 0"
+  poke:
+  - self: true
+    parameter: br332ChamberReserveWake
+  - self: true
+    parameter: br332ChamberProbeWake
+- prefab: Player
+  type: poke, br332ChamberReserveWake
+  separate: true
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <int_dead> = 0"
+  data: float, ewp_br332ChamberWakeDue, <add_<time>_12>
+  injectData: true
+  triggerRules: false
+- prefab: Player
+  type: poke, br332ChamberProbeWake
+  separate: true
+  minY: 4000
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <int_dead> = 0"
+  poke:
+  - prefab: DG_DvergrBoss
+    maxDistance: 75
+    maxHeight: 60
+    limit: 2
+    pars: br332ChamberWakeChecked3602, <pokecount_1=0>
+- prefab: DG_DvergrBoss
+  type: create
+  separate: true
+  minY: 4000
+  poke:
+  - self: true
+    parameter: br332ChamberWake
+    delay: 2
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberWake
+  separate: true
+  minY: 4000
+  condition: <int_br332ChamberActive> = 0
+  objects:
+  - prefab: Player
+    maxDistance: 75
+    maxHeight: 60
+    filters:
+    - int, dead, 0
+  poke:
+  - self: true
+    parameter: br332ChamberInit
+  - self: true
+    parameter: br332ChamberStart
+  - self: true
+    parameter: br332ChamberArm
+    delay: 0.01
+- prefab: DG_DvergrBoss
+  separate: true
+  minY: 4000
+  condition: <int_br332ChamberActive> = 0
+  poke:
+  - self: true
+    parameter: br332ChamberInit
+  - self: true
+    parameter: br332ChamberStart
+  - self: true
+    parameter: br332ChamberArm
+    delay: 0.01
+  type: poke, br332ChamberWakeChecked3602 1
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberInit
+  separate: true
+  condition: '''<string_br332ChamberSite>'' = '''''
+  data: br332ChamberInit
+  injectData: true
+  triggerRules: false
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberStart
+  separate: true
+  condition: <int_br332ChamberActive> = 0
+  data: br332ChamberStart
+  injectData: true
+  triggerRules: false
+# ├─ Arm one continuing population check for this chamber.
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberArm
+  separate: true
+  condition: <int_br332ChamberActive> = 1 AND <int_br332ChamberArmed> != <int_br332ChamberEpoch>
+  data: int, br332ChamberArmed, <int_br332ChamberEpoch>
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    parameter: br332ChamberTick <int_br332ChamberEpoch>
+    delay: 0.01
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberTick
+  separate: true
+  condition: <int_br332ChamberActive> = 1 AND <par_1> = <int_br332ChamberEpoch>
+  objects:
+  - prefab: Player
+    maxDistance: 75
+    maxHeight: 60
+    filters:
+    - int, dead, 0
+  poke:
+  - self: <eq_<int_br332ChamberReceiptSchema5227>_0>
+    parameter: br332ChamberLegacyScan5227
+  - self: true
+    parameter: br332ChamberConsume
+  - self: true
+    parameter: br332ChamberPass
+  - self: true
+    parameter: br332ChamberContinue
+# ╰─ Put the check to sleep when no living player is nearby.
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberTick
+  separate: true
+  condition: <int_br332ChamberActive> = 1 AND <par_1> = <int_br332ChamberEpoch>
+  fallback: true
+  data: br332ChamberSleep
+  injectData: true
+  triggerRules: false
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberConsume
+  separate: true
+  data: int, br332ChamberEpoch, <add_<int_br332ChamberEpoch>_1>
+  injectData: true
+  triggerRules: false
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberContinue
+  separate: true
+  condition: <int_br332ChamberActive> = 1
+  data: int, br332ChamberArmed, <int_br332ChamberEpoch>
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    parameter: br332ChamberTick <int_br332ChamberEpoch>
+    delay: 30
+# ╭─ Check the 28 authored slots at their fixed floor positions.
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberPass
+  separate: true
+  condition: <int_br332ChamberActive> = 1
+  poke:
+  - self: true
+    pars: br332ChamberBatch5230, 1, <int_br332ChamberEpoch>
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberBatch5230 1 *
+  separate: true
+  condition: <int_br332ChamberActive> = 1 AND <par_2> = <int_br332ChamberEpoch>
+  poke:
+  - self: <eq_<int_br332ChamberSlot01>_0>
+    parameter: br332ChamberIssue 01 Seeker 4,20,-1.75
+  - self: <eq_<int_br332ChamberSlot02>_0>
+    parameter: br332ChamberIssue 02 Seeker 4,12,-1.75
+  - self: <eq_<int_br332ChamberSlot03>_0>
+    parameter: br332ChamberIssue 03 Seeker -12,12,-1.75
+  - self: <eq_<int_br332ChamberSlot04>_0>
+    parameter: br332ChamberIssue 04 Seeker -12,20,-1.75
+  - self: true
+    pars: br332ChamberBatch5230, 2, <par_2>
+    delay: 0.1
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberBatch5230 2 *
+  separate: true
+  condition: <int_br332ChamberActive> = 1 AND <par_2> = <int_br332ChamberEpoch>
+  poke:
+  - self: <eq_<int_br332ChamberSlot05>_0>
+    parameter: br332ChamberIssue 05 SeekerBrute 12,12,-1.75
+  - self: <eq_<int_br332ChamberSlot06>_0>
+    parameter: br332ChamberIssue 06 SeekerBrute 20,20,-1.75
+  - self: <eq_<int_br332ChamberSlot07>_0>
+    parameter: br332ChamberIssue 07 Dverger -4,20,-1.75
+  - self: <eq_<int_br332ChamberSlot08>_0>
+    parameter: br332ChamberIssue 08 Dverger -4,12,-1.75
+  - self: true
+    pars: br332ChamberBatch5230, 3, <par_2>
+    delay: 0.1
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberBatch5230 3 *
+  separate: true
+  condition: <int_br332ChamberActive> = 1 AND <par_2> = <int_br332ChamberEpoch>
+  poke:
+  - self: <eq_<int_br332ChamberSlot09>_0>
+    parameter: br332ChamberIssue 09 DvergerMageFire 4,28,-1.75
+  - self: <eq_<int_br332ChamberSlot10>_0>
+    parameter: br332ChamberIssue 10 DvergerMageSupport -4,28,-1.75
+  - self: <eq_<int_br332ChamberSlot11>_0>
+    parameter: br332ChamberIssue 11 Seeker -12,44,3.25
+  - self: <eq_<int_br332ChamberSlot12>_0>
+    parameter: br332ChamberIssue 12 SeekerBrute -20,44,3.25
+  - self: true
+    pars: br332ChamberBatch5230, 4, <par_2>
+    delay: 0.1
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberBatch5230 4 *
+  separate: true
+  condition: <int_br332ChamberActive> = 1 AND <par_2> = <int_br332ChamberEpoch>
+  poke:
+  - self: <eq_<int_br332ChamberSlot13>_0>
+    parameter: br332ChamberIssue 13 Seeker 12,44,3.25
+  - self: <eq_<int_br332ChamberSlot14>_0>
+    parameter: br332ChamberIssue 14 Dverger 20,44,3.25
+  - self: <eq_<int_br332ChamberSlot15>_0>
+    parameter: br332ChamberIssue 15 Seeker 12,12,15.25
+  - self: <eq_<int_br332ChamberSlot16>_0>
+    parameter: br332ChamberIssue 16 Seeker 21,3,15.25
+  - self: true
+    pars: br332ChamberBatch5230, 5, <par_2>
+    delay: 0.1
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberBatch5230 5 *
+  separate: true
+  condition: <int_br332ChamberActive> = 1 AND <par_2> = <int_br332ChamberEpoch>
+  poke:
+  - self: <eq_<int_br332ChamberSlot17>_0>
+    parameter: br332ChamberIssue 17 Seeker 18,6,15.25
+  - self: <eq_<int_br332ChamberSlot18>_0>
+    parameter: br332ChamberIssue 18 SeekerBrute 21,12,15.25
+  - self: <eq_<int_br332ChamberSlot19>_0>
+    parameter: br332ChamberIssue 19 Dverger 12,3,15.25
+  - self: <eq_<int_br332ChamberSlot20>_0>
+    parameter: br332ChamberIssue 20 DvergerMageIce 21,6,15.25
+  - self: true
+    pars: br332ChamberBatch5230, 6, <par_2>
+    delay: 0.1
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberBatch5230 6 *
+  separate: true
+  condition: <int_br332ChamberActive> = 1 AND <par_2> = <int_br332ChamberEpoch>
+  poke:
+  - self: <eq_<int_br332ChamberSlot21>_0>
+    parameter: br332ChamberIssue 21 Seeker 12,42,22.25
+  - self: <eq_<int_br332ChamberSlot22>_0>
+    parameter: br332ChamberIssue 22 SeekerBrute 18,42,22.25
+  - self: <eq_<int_br332ChamberSlot23>_0>
+    parameter: br332ChamberIssue 23 DvergerMageFire 12,36,22.25
+  - self: <eq_<int_br332ChamberSlot24>_0>
+    parameter: br332ChamberIssue 24 DvergerMageSupport 18,36,22.25
+  - self: true
+    pars: br332ChamberBatch5230, 7, <par_2>
+    delay: 0.1
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberBatch5230 7 *
+  separate: true
+  condition: <int_br332ChamberActive> = 1 AND <par_2> = <int_br332ChamberEpoch>
+  poke:
+  - self: <eq_<int_br332ChamberSlot25>_0>
+    parameter: br332ChamberIssue 25 Seeker -12,36,27.25
+  - self: <eq_<int_br332ChamberSlot26>_0>
+    parameter: br332ChamberIssue 26 Seeker -12,12,27.25
+  - self: <eq_<int_br332ChamberSlot27>_0>
+    parameter: br332ChamberIssue 27 SeekerBrute -18,30,27.25
+  - self: <eq_<int_br332ChamberSlot28>_0>
+    parameter: br332ChamberIssue 28 Dverger -18,18,27.25
+  - self: true
+    parameter: br332ChamberRecover
+  - self: <eq_<int_br332ChamberSlot01>_0>
+    pars: br332ChamberKeepFight5590, <par_2>
+
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberKeepFight5590 *
+  separate: true
+  minY: 4000
+  condition: <int_br332ChamberActive> = 1 AND <par1> = <int_br332ChamberEpoch> AND <int_br332ChamberSlot01> = 0 AND <int_br332ChamberSerial01> > 0 AND <int_br332ChamberPending>
+    = 0 AND '<string_br332ChamberSite>' != '' AND <time> < <float_br332ChamberDue01> AND <time> >= <sub_<float_br332ChamberDue01>_120>
+  objects:
+  - prefab: Player
+    maxDistance: 75
+    maxHeight: 60
+    filters:
+    - int, dead, 0
+  - prefab: Dverger,DvergerMageFire,DvergerMageIce,DvergerMageSupport
+    maxDistance: 75
+    maxHeight: 60
+    filters:
+    - int, dead, 0
+    - int, tamed, 0
+    - int, br332ChamberActor, 1
+    - string, br332ChamberSite, <string_br332ChamberSite>
+  bannedObjects:
+  - prefab: Seeker,SeekerBrute
+    maxDistance: 75
+    maxHeight: 60
+    filters:
+    - int, dead, 0
+    - int, tamed, 0
+    weight: 48
+  - prefab: Player
+    offset: 4,20,-1.75
+    maxDistance: 10
+    maxHeight: 6
+    filters:
+    - int, dead, 0
+    weight: 48
+  - prefab: Seeker,SeekerBrute,Dverger,DvergerMageFire,DvergerMageIce,DvergerMageSupport,SeekerBrood
+    maxDistance: 75
+    maxHeight: 60
+  bannedObjectsLimit: 48
+  poke:
+  - self: true
+    pars: br332ChamberReserveEarly5590, <par1>
+  - self: true
+    parameter: br332ChamberPublish 01 Seeker 4,20,-1.75
+  - self: true
+    parameter: br332ChamberAudit 01
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberReserveEarly5590 *
+  separate: true
+  condition: <int_br332ChamberActive> = 1 AND <par1> = <int_br332ChamberEpoch> AND <int_br332ChamberSlot01> = 0
+  data: br332ChamberReserve01
+  injectData: true
+  triggerRules: false
+
+# ├─ Pause new slot spawns when 48 nearby creatures already fill the chamber.
+# │ Eggs and native Brood still follow their own rules.
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberIssue
+  separate: true
+  condition: <int_br332ChamberSlot<par_1>> = 0 AND <time> >= <float_br332ChamberDue<par_1>>
+  bannedObjects:
+  - prefab: Seeker,SeekerBrute,Dverger,DvergerMageFire,DvergerMageIce,DvergerMageSupport,SeekerBrood
+    maxDistance: 75
+    maxHeight: 60
+  bannedObjectsLimit: 48
+  poke:
+  - self: true
+    parameter: br332ChamberReserve <par_1>
+  - self: true
+    parameter: br332ChamberPublish <par_1> <par_2> <par_3>
+  - self: true
+    parameter: br332ChamberAudit <par_1>
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberReserve
+  separate: true
+  condition: <int_br332ChamberSlot<par_1>> = 0 AND <time> >= <float_br332ChamberDue<par_1>>
+  data: br332ChamberReserve<par_1>
+  injectData: true
+  triggerRules: false
+# ├─ Spawn from a reserved slot and look for the matching new actor at the floor point.
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberPublish
+  separate: true
+  condition: <int_br332ChamberSlot<par_1>> = 1
+  spawn:
+  - prefab: <par_2>
+    pos: <par_3>
+    data: br332ChamberBirth<par_1>
+    triggerRules: false
+  poke:
+  - prefab: <par_2>
+    offset: <par_3>
+    maxDistance: 0.5
+    maxHeight: 0.5
+    filters:
+    - string, br332ChamberSite, "<string_br332ChamberSite>"
+    - string, br332ChamberSlot, <par_1>
+    - int, br332ChamberSerial, <int_br332ChamberSerial<par_1>>
+    - int, br332ChamberActor, 1
+    limit: 1
+    parameter: br332ChamberReceipt
+- prefab: Seeker,SeekerBrute,Dverger,DvergerMageFire,DvergerMageIce,DvergerMageSupport
+  type: poke, br332ChamberReceipt
+  separate: true
+  filters:
+  - int, br332ChamberActor, 1
+  poke:
+  - prefab: DG_DvergrBoss
+    position: <vec_br332ChamberHome>
+    maxDistance: 0.1
+    maxHeight: 0.1
+    filters:
+    - string, br332ChamberSite, "<string_br332ChamberSite>"
+    limit: 1
+    parameter: br332ChamberConfirm <string_br332ChamberSlot> <int_br332ChamberSerial>
+# ├─ Only the current slot serial can confirm that its actor spawned.
+- prefab: DG_DvergrBoss
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugQUEENCHAMBER332 S019 event=poke, br332ChamberConfirm actor=<zdo> epoch=<int_br332ChamberEpoch> slot=<par_1>♡─╯
+  type: poke, br332ChamberConfirm
+  separate: true
+  condition: <int_br332ChamberSlot<par_1>> = 1 AND <par_2> = <int_br332ChamberSerial<par_1>>
+  data: br332ChamberReady<par_1>
+  injectData: true
+  triggerRules: false
+  log: Queen chamber slot=<par_1> serial=<par_2> published site=<string_br332ChamberSite>
+- prefab: DG_DvergrBoss
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugQUEENCHAMBER332 S020 event=poke, br332ChamberAudit actor=<zdo> epoch=<int_br332ChamberEpoch> slot=<par_1>♡─╯
+  type: poke, br332ChamberAudit
+  separate: true
+  condition: <int_br332ChamberSlot<par_1>> = 1
+  log: 'Queen chamber slot=<par_1> HELD: no publication receipt; no automatic duplicate. site=<string_br332ChamberSite>'
+# ╰─ A destroyed actor frees its own slot after a cooldown. Walking out of range leaves it occupied.
+- prefab: Seeker,SeekerBrute,Dverger,DvergerMageFire,DvergerMageIce,DvergerMageSupport
+  type: destroy
+  separate: true
+  filters:
+  - int, br332ChamberActor, 1
+  poke:
+  - prefab: DG_DvergrBoss
+    position: <vec_br332ChamberHome>
+    maxDistance: 0.1
+    maxHeight: 0.1
+    filters:
+    - string, br332ChamberSite, "<string_br332ChamberSite>"
+    limit: 1
+    parameter: br332ChamberRelease <string_br332ChamberSlot> <int_br332ChamberSerial>
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberRelease
+  separate: true
+  condition: <int_br332ChamberSlot<par_1>> = 2 AND <par_2> = <int_br332ChamberSerial<par_1>>
+  data: br332ChamberReleased<par_1>
+  injectData: true
+  triggerRules: false
+# ╭─ Spend one recovery scan per active visit on births that never reported back.
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberRecover
+  separate: true
+  condition: <int_br332ChamberPending> > 0 AND <int_br332ChamberRecoveryUsed> = 0
+  poke:
+  - self: true
+    parameter: br332ChamberRecoverMark
+  - self: true
+    parameter: br332ChamberRecoverScan
+  - self: true
+    parameter: br332ChamberRecoverMissing 01
+  - self: true
+    parameter: br332ChamberRecoverMissing 02
+  - self: true
+    parameter: br332ChamberRecoverMissing 03
+  - self: true
+    parameter: br332ChamberRecoverMissing 04
+  - self: true
+    parameter: br332ChamberRecoverMissing 05
+  - self: true
+    parameter: br332ChamberRecoverMissing 06
+  - self: true
+    parameter: br332ChamberRecoverMissing 07
+  - self: true
+    parameter: br332ChamberRecoverMissing 08
+  - self: true
+    parameter: br332ChamberRecoverMissing 09
+  - self: true
+    parameter: br332ChamberRecoverMissing 10
+  - self: true
+    parameter: br332ChamberRecoverMissing 11
+  - self: true
+    parameter: br332ChamberRecoverMissing 12
+  - self: true
+    parameter: br332ChamberRecoverMissing 13
+  - self: true
+    parameter: br332ChamberRecoverMissing 14
+  - self: true
+    parameter: br332ChamberRecoverMissing 15
+  - self: true
+    parameter: br332ChamberRecoverMissing 16
+  - self: true
+    parameter: br332ChamberRecoverMissing 17
+  - self: true
+    parameter: br332ChamberRecoverMissing 18
+  - self: true
+    parameter: br332ChamberRecoverMissing 19
+  - self: true
+    parameter: br332ChamberRecoverMissing 20
+  - self: true
+    parameter: br332ChamberRecoverMissing 21
+  - self: true
+    parameter: br332ChamberRecoverMissing 22
+  - self: true
+    parameter: br332ChamberRecoverMissing 23
+  - self: true
+    parameter: br332ChamberRecoverMissing 24
+  - self: true
+    parameter: br332ChamberRecoverMissing 25
+  - self: true
+    parameter: br332ChamberRecoverMissing 26
+  - self: true
+    parameter: br332ChamberRecoverMissing 27
+  - self: true
+    parameter: br332ChamberRecoverMissing 28
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberRecoverMark
+  separate: true
+  data: int, br332ChamberRecoveryUsed, 1
+  injectData: true
+  triggerRules: false
+- prefab: DG_DvergrBoss
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugQUEENCHAMBER332 S025 event=poke, br332ChamberRecoverScan actor=<zdo> epoch=<int_br332ChamberEpoch> slot=<par_1>♡─╯
+  type: poke, br332ChamberRecoverScan
+  separate: true
+  poke:
+  - prefab: Seeker,SeekerBrute,Dverger,DvergerMageFire,DvergerMageIce,DvergerMageSupport
+    maxDistance: 100000
+    filters:
+    - int, br332ChamberActor, 1
+    - string, br332ChamberSite, "<string_br332ChamberSite>"
+    pars: br332ChamberRecoverReceipt, <zdo>, <string_br332ChamberSite>
+  log: Queen chamber exceptional receipt reconciliation site=<string_br332ChamberSite> pending=<int_br332ChamberPending>
+- prefab: Seeker,SeekerBrute,Dverger,DvergerMageFire,DvergerMageIce,DvergerMageSupport
+  type: poke, br332ChamberRecoverReceipt
+  separate: true
+  filter: int, br332ChamberActor, 1
+  condition: '''<par1>'' != '''' AND ''<par1>'' != ''0:0'' AND ''site•<par2>'' != ''site•'' AND ''site•<par2>'' = ''site•<string_br332ChamberSite>'''
+  poke:
+  - target: <par1>
+    pars: br332ChamberConfirm, <string_br332ChamberSlot>, <int_br332ChamberSerial>
+# ╰─ Reopen a pending slot only after checking for its exact actor across the world.
+- prefab: DG_DvergrBoss
+  # Diagnostic enable: append the following text to the existing log value.
+  # Keep the operational log; do not add a second log key.
+  # ╭─♡debugQUEENCHAMBER332 S026 event=poke, br332ChamberRecoverMissing actor=<zdo> epoch=<int_br332ChamberEpoch> slot=<par_1>♡─╯
+  type: poke, br332ChamberRecoverMissing
+  separate: true
+  condition: <int_br332ChamberSlot<par_1>> = 1
+  data: br332ChamberMissing<par_1>
+  injectData: true
+  triggerRules: false
+  log: Queen chamber slot=<par_1> had no surviving authored ZDO after whole-world receipt pass; retry after cooldown.
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberRelease
+  separate: true
+  condition: <int_br332ChamberSlot<par_1>> = 1 AND <par_2> = <int_br332ChamberSerial<par_1>>
+  data: br332ChamberMissing<par_1>
+  injectData: true
+  triggerRules: false
+
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberLegacyScan5227
+  separate: true
+  condition: "<int_br332ChamberReceiptSchema5227> = 0 AND <int_br332ChamberActive> = 1 AND 'q•<string_br332ChamberSite>' != 'q•'"
+  poke:
+  - self: true
+    parameter: br332ChamberLegacyMark5227
+  - prefab: Seeker,SeekerBrute,Dverger,DvergerMageFire,DvergerMageIce,DvergerMageSupport
+    maxDistance: 100000
+    filters:
+    - int, br332ChamberActor, 1
+    - string, br332ChamberSite, "<string_br332ChamberSite>"
+    pars: br332ChamberLegacyActor5227, <zdo>, <string_br332ChamberSite>
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberLegacyMark5227
+  separate: true
+  data: int, br332ChamberReceiptSchema5227, 1
+  injectData: true
+  triggerRules: false
+- prefab: Seeker,SeekerBrute,Dverger,DvergerMageFire,DvergerMageIce,DvergerMageSupport
+  type: poke, br332ChamberLegacyActor5227
+  separate: true
+  filter: int, br332ChamberActor, 1
+  condition: "<int_dead> = 0 AND <int_tamed> = 0 AND <float_health=<float_max_health=0>> > 0 AND <int_br332ChamberSerial> > 0 AND 'q•<par2>' != 'q•' AND 'q•<par2>' = 'q•<string_br332ChamberSite>'"
+  poke:
+  - target: <par1>
+    pars: br332ChamberLegacyAdopt5227, <string_br332ChamberSlot>, <int_br332ChamberSerial>, <string_br332ChamberSite>
+- prefab: DG_DvergrBoss
+  type: poke, br332ChamberLegacyAdopt5227
+  separate: true
+  condition: "<int_br332ChamberReceiptSchema5227> = 1 AND <int_br332ChamberActive> = 1 AND 'q•<par3>' != 'q•' AND 'q•<par3>' = 'q•<string_br332ChamberSite>' AND <len_<par_1>> = 2 AND <par_1> >= 1 AND <par_1> <= 28 AND <int_br332ChamberSlot<par_1>> = 0 AND <par_2> > 0 AND <par_2> = <int_br332ChamberSerial<par_1>>"
+  data: int, br332ChamberSlot<par_1>, 2
+  injectData: true
+  triggerRules: false

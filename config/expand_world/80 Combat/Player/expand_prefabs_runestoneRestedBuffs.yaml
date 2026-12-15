@@ -1,0 +1,40 @@
+# Passing close offers rest; each character can receive it once every two minutes.
+- prefab: Player
+  type: state, step
+  maxY: 1000
+  locationDistance: 8
+  locations: Runestone_Greydwarfs,Runestone_Draugr,DrakeLorestone,Runestone_Boars,Runestone_BlackForest,Runestone_Mistlands,Runestone_Ashlands,Runestone_Meadows,Runestone_Swamps,Runestone_Mountains,Runestone_Plains,Runestone_DeepNorth
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND <load_<cid>enigma•runestoneRested•readyAt=0> <= <realtime> AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0"
+  exec: <save_<cid>enigma•runestoneRested•readyAt_<addlong_<realtime>_120>>
+  objectRpc:
+  - name: RPC_AddStatusEffect
+    target: owner
+    1: hash, Rested
+    2: bool, true
+    3: int, 0
+    4: float, 0
+    5: int, -1
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, <enigmaText.RunestoneRested.Offer>
+    3: int, 0
+
+- prefab: Player
+  type: change, $attach_chair 1
+  separate: true
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_$attach_chair=0> = 1'
+  objects:
+  - prefab: piece_chair
+    filter: isSuperBench
+    maxDistance: 1.25
+    maxHeight: 1.6
+  objectRpc:
+  - name: RPC_AddStatusEffect
+    target: owner
+    1: hash, Rested
+    2: bool, true
+    3: int, 0
+    4: float, 0
+    5: int, -1
+  triggerRules: false

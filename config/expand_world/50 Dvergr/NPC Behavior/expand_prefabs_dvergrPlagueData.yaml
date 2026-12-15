@@ -1,0 +1,697 @@
+- value: enigma•plague•bankX, 22000
+- value: enigma•plague•bankZ, 22000
+- value: enigma•plague•bankY, 5300
+
+# The controller is created once at the fixed bank and keeps the same ZDO through
+# every phase. Only custom state is changed after creation.
+- name: plagueController
+  position: <enigma•plague•bankX>,<enigma•plague•bankZ>,<enigma•plague•bankY>
+  persistent: true
+  ints:
+  - plagueController, 1
+  - enigma•plague•schema, 2
+  - enigma•plague•ready, 1
+  - enigma•plague•phase, 1
+  - plagueActiveHours, 0
+  - plagueWinterHours, 0
+  - plagueRecoveryHours, 0
+  - plagueCooldownHours, 0
+  - plagueInfectedPlayers, 0
+  - plagueInfectedDvergr, 0
+  - plagueDeaths, 0
+  strings:
+  - enigma•plague•phaseName, active
+  longs:
+  - enigma•plague•activeUntil, <addlong_0_<globalkey_enigma•plague•activeUntil>>
+- name: plagueRecoveryController
+  position: <enigma•plague•bankX>,<enigma•plague•bankZ>,<enigma•plague•bankY>
+  persistent: true
+  ints:
+  - plagueController, 1
+  - enigma•plague•schema, 2
+  - enigma•plague•ready, 1
+  - enigma•plague•phase, 4
+  - plagueActiveHours, 0
+  - plagueWinterHours, 0
+  - plagueRecoveryHours, 0
+  - plagueCooldownHours, 0
+  - plagueInfectedPlayers, 0
+  - plagueInfectedDvergr, 0
+  - plagueDeaths, 0
+  strings:
+  - enigma•plague•phaseName, recovery
+
+- name: plagueCooldownController
+  position: <enigma•plague•bankX>,<enigma•plague•bankZ>,<enigma•plague•bankY>
+  persistent: true
+  ints:
+  - plagueController, 1
+  - enigma•plague•schema, 2
+  - enigma•plague•ready, 1
+  - enigma•plague•phase, 5
+  - plagueActiveHours, 0
+  - plagueWinterHours, 0
+  - plagueRecoveryHours, 0
+  - plagueCooldownHours, 0
+  - plagueInfectedPlayers, 0
+  - plagueInfectedDvergr, 0
+  - plagueDeaths, 0
+  strings:
+  - enigma•plague•phaseName, cooldown
+  longs:
+  - enigma•plague•cooldownUntil, <addlong_0_<globalkey_enigma•plague•cooldownUntil>>
+- name: enigma•plague•controllerWinterRecovered
+  position: <enigma•plague•bankX>,<enigma•plague•bankZ>,<enigma•plague•bankY>
+  persistent: true
+  ints:
+  - plagueController, 1
+  - enigma•plague•schema, 2
+  - enigma•plague•ready, 1
+  - enigma•plague•phase, 2
+  - plagueActiveHours, 0
+  - plagueWinterHours, 0
+  - plagueRecoveryHours, 0
+  - plagueCooldownHours, 0
+  - plagueInfectedPlayers, 0
+  - plagueInfectedDvergr, 20
+  - plagueDeaths, 0
+  strings:
+  - enigma•plague•phaseName, winter
+  longs:
+  - enigma•plague•activeUntil, <addlong_0_<globalkey_enigma•plague•activeUntil>>
+- name: enigma•plague•controllerCullRecovered
+  position: <enigma•plague•bankX>,<enigma•plague•bankZ>,<enigma•plague•bankY>
+  persistent: true
+  ints:
+  - plagueController, 1
+  - enigma•plague•schema, 2
+  - enigma•plague•ready, 1
+  - enigma•plague•phase, 3
+  - plagueActiveHours, 0
+  - plagueWinterHours, 6
+  - plagueRecoveryHours, 0
+  - plagueCooldownHours, 0
+  - plagueInfectedPlayers, 0
+  - plagueInfectedDvergr, 20
+  - plagueDeaths, 0
+  strings:
+  - enigma•plague•phaseName, cull
+  longs:
+  - enigma•plague•activeUntil, <addlong_0_<globalkey_enigma•plague•activeUntil>>
+- name: enigma•plague•controllerInactiveRecovered
+  position: <enigma•plague•bankX>,<enigma•plague•bankZ>,<enigma•plague•bankY>
+  persistent: true
+  ints:
+  - plagueController, 1
+  - enigma•plague•schema, 2
+  - enigma•plague•ready, 1
+  - enigma•plague•phase, 0
+  - plagueActiveHours, 0
+  - plagueWinterHours, 0
+  - plagueRecoveryHours, 0
+  - plagueCooldownHours, 0
+  - plagueInfectedPlayers, 0
+  - plagueInfectedDvergr, 0
+  - plagueDeaths, 0
+  strings:
+  - enigma•plague•phaseName, inactive
+
+# Phase mutations contain only Enigma custom ZDO state. injectData: false on
+# every consumer keeps the controller prefab and persistent ZDO identity intact.
+- name: enigma•plague•controllerActive
+  ints:
+  - enigma•plague•phase, 1
+  - enigma•plague•startLock, 0
+  - plagueActiveHours, 0
+  - plagueWinterHours, 0
+  - plagueRecoveryHours, 0
+  - plagueCooldownHours, 0
+  - plagueInfectedPlayers, 0
+  - plagueInfectedDvergr, 0
+  - plagueDeaths, 0
+  longs:
+  - enigma•plague•activeUntil, <addlong_<realtime>_604800>
+  strings:
+  - enigma•plague•phaseName, active
+  - enigma•plague•pendingSource,
+
+- name: enigma•plague•controllerStarting
+  ints:
+  - enigma•plague•startLock, 1
+  - plagueActiveHours, 0
+  - plagueWinterHours, 0
+  - plagueRecoveryHours, 0
+  - plagueCooldownHours, 0
+  - plagueInfectedPlayers, 0
+  - plagueInfectedDvergr, 0
+  - plagueDeaths, 0
+  strings:
+  - enigma•plague•pendingSource, <par1>
+
+- name: enigma•plague•controllerStartAborted
+  ints:
+  - enigma•plague•startLock, 0
+  strings:
+  - enigma•plague•pendingSource,
+
+- name: enigma•plague•controllerWinter
+  ints:
+  - enigma•plague•phase, 2
+  - plagueWinterHours, 0
+  strings:
+  - enigma•plague•phaseName, winter
+
+- name: enigma•plague•controllerCull
+  ints:
+  - enigma•plague•phase, 3
+  strings:
+  - enigma•plague•phaseName, cull
+
+- name: enigma•plague•controllerRecovery
+  ints:
+  - enigma•plague•phase, 4
+  - plagueRecoveryHours, 0
+  strings:
+  - enigma•plague•phaseName, recovery
+
+- name: enigma•plague•controllerCooldown
+  ints:
+  - enigma•plague•phase, 5
+  - plagueCooldownHours, 0
+  longs:
+  - enigma•plague•cooldownUntil, <addlong_<realtime>_1209600>
+  strings:
+  - enigma•plague•phaseName, cooldown
+
+- name: enigma•plague•controllerInactive
+  ints:
+  - enigma•plague•phase, 0
+  - enigma•plague•startLock, 0
+  strings:
+  - enigma•plague•phaseName, inactive
+  - enigma•plague•pendingHelper,
+  - enigma•plague•pendingSource,
+
+# Phase-only reconciliation preserves valid counters during join/repair.
+- name: enigma•plague•phaseActive
+  ints:
+  - enigma•plague•phase, 1
+  strings:
+  - enigma•plague•phaseName, active
+
+- name: enigma•plague•phaseWinter
+  ints:
+  - enigma•plague•phase, 2
+  strings:
+  - enigma•plague•phaseName, winter
+
+- name: enigma•plague•phaseCull
+  ints:
+  - enigma•plague•phase, 3
+  strings:
+  - enigma•plague•phaseName, cull
+
+- name: enigma•plague•phaseRecovery
+  ints:
+  - enigma•plague•phase, 4
+  strings:
+  - enigma•plague•phaseName, recovery
+
+- name: enigma•plague•phaseCooldown
+  ints:
+  - enigma•plague•phase, 5
+  strings:
+  - enigma•plague•phaseName, cooldown
+
+# Short-lived registry requests. Action codes:
+# 1 Patient Zero, 2 Player milestone, 3 Dvergr milestone, 4 local death marker,
+# 5 cure, 6 active hour, 7 retired (reserved), 8 recovery hour, 9 cooldown hour,
+# 10 join recovery, 11 status, 12 repair, 13 clear.
+- name: enigma•plague•requestPatientZero
+  position: <enigma•plague•bankX>,<enigma•plague•bankZ>,<enigma•plague•bankY>
+  persistent: false
+  ints:
+  - enigma•plague•request, 1
+  - enigma•plague•schema, 2
+  - enigma•plague•action, 1
+  - enigma•plague•requestPhase, 0
+  - enigma•plague•retry, 0
+  strings:
+  - enigma•plague•source, <zdo>
+  longs:
+  - cw336•epoch, <addlong_0_<globalkey_enigma•plague•cancelEpoch>>
+- name: enigma•plague•requestPlayerCount
+  position: <enigma•plague•bankX>,<enigma•plague•bankZ>,<enigma•plague•bankY>
+  persistent: false
+  ints:
+  - enigma•plague•request, 1
+  - enigma•plague•schema, 2
+  - enigma•plague•action, 2
+  - enigma•plague•requestPhase, 0
+  - enigma•plague•retry, 0
+  strings:
+  - enigma•plague•source, <zdo>
+  - cw336•character, <cid>
+  longs:
+  - cw336•epoch, <addlong_0_<globalkey_enigma•plague•cancelEpoch>>
+- name: enigma•plague•requestDvergrCount
+  position: <enigma•plague•bankX>,<enigma•plague•bankZ>,<enigma•plague•bankY>
+  persistent: false
+  ints:
+  - enigma•plague•request, 1
+  - enigma•plague•schema, 2
+  - enigma•plague•action, 3
+  - enigma•plague•requestPhase, 0
+  - enigma•plague•retry, 0
+  strings:
+  - enigma•plague•source, <zdo>
+  longs:
+  - cw336•epoch, <addlong_0_<globalkey_enigma•plague•cancelEpoch>>
+- name: enigma•plague•requestDeathCount
+  position: <enigma•plague•bankX>,<enigma•plague•bankZ>,<enigma•plague•bankY>
+  persistent: false
+  ints:
+  - enigma•plague•request, 1
+  - enigma•plague•schema, 2
+  - enigma•plague•action, 4
+  - enigma•plague•requestPhase, 0
+  - enigma•plague•retry, 0
+  longs:
+  - cw336•epoch, <addlong_0_<globalkey_enigma•plague•cancelEpoch>>
+- name: enigma•plague•requestCure
+  position: <enigma•plague•bankX>,<enigma•plague•bankZ>,<enigma•plague•bankY>
+  persistent: false
+  ints:
+  - enigma•plague•request, 1
+  - enigma•plague•schema, 2
+  - enigma•plague•action, 5
+  - enigma•plague•requestPhase, 0
+  - enigma•plague•retry, 0
+  strings:
+  - enigma•plague•source, <zdo>
+  longs:
+  - cw336•epoch, <addlong_0_<globalkey_enigma•plague•cancelEpoch>>
+- name: enigma•plague•requestActiveHour
+  position: <enigma•plague•bankX>,<enigma•plague•bankZ>,<enigma•plague•bankY>
+  persistent: false
+  ints:
+  - enigma•plague•request, 1
+  - enigma•plague•schema, 2
+  - enigma•plague•action, 6
+  - enigma•plague•requestPhase, 0
+  - enigma•plague•retry, 0
+  longs:
+  - cw336•epoch, <addlong_0_<globalkey_enigma•plague•cancelEpoch>>
+- name: enigma•plague•requestRecoveryHour
+  position: <enigma•plague•bankX>,<enigma•plague•bankZ>,<enigma•plague•bankY>
+  persistent: false
+  ints:
+  - enigma•plague•request, 1
+  - enigma•plague•schema, 2
+  - enigma•plague•action, 8
+  - enigma•plague•requestPhase, 0
+  - enigma•plague•retry, 0
+  longs:
+  - cw336•epoch, <addlong_0_<globalkey_enigma•plague•cancelEpoch>>
+- name: enigma•plague•requestCooldownHour
+  position: <enigma•plague•bankX>,<enigma•plague•bankZ>,<enigma•plague•bankY>
+  persistent: false
+  ints:
+  - enigma•plague•request, 1
+  - enigma•plague•schema, 2
+  - enigma•plague•action, 9
+  - enigma•plague•requestPhase, 0
+  - enigma•plague•retry, 0
+  longs:
+  - cw336•epoch, <addlong_0_<globalkey_enigma•plague•cancelEpoch>>
+- name: enigma•plague•requestJoin
+  position: <enigma•plague•bankX>,<enigma•plague•bankZ>,<enigma•plague•bankY>
+  persistent: false
+  ints:
+  - enigma•plague•request, 1
+  - enigma•plague•schema, 2
+  - enigma•plague•action, 10
+  - enigma•plague•requestPhase, 0
+  - enigma•plague•retry, 0
+  strings:
+  - enigma•plague•source, <zdo>
+  longs:
+  - cw336•epoch, <addlong_0_<globalkey_enigma•plague•cancelEpoch>>
+- name: enigma•plague•requestResolved
+  ints:
+  - enigma•plague•requestPhase, 1
+  strings:
+  - enigma•plague•controller, <par1>
+
+- name: enigma•plague•requestRetry
+  ints:
+  - enigma•plague•retry, 1
+  - enigma•plague•requestPhase, 2
+
+- name: enigma•plague•requestHandled
+  ints:
+  - enigma•plague•requestPhase, 3
+
+- name: enigma•plague•dvergrCountCommitted
+  ints:
+  - plagueCounted, 1
+  - enigma•plague•countRequesting, 0
+
+- name: enigma•plague•dvergrCountRetryable
+  ints:
+  - enigma•plague•countRequesting, 0
+
+# Dvergr State Groups
+
+- name: plagueDvergrNaturalRecovery
+  ints:
+  - plagueStage, 0
+  - plagueImmune, 1
+  - plagueExposureLock, 0
+  - plagueTransitionLock, 0
+
+- name: plagueDvergrRecovered
+  ints:
+  - plagueStage, 0
+  - plagueImmune, 1
+  - plagueExposureLock, 0
+  - plagueTransitionLock, 0
+  - plagueCounted, 0
+
+# Coughing Winter fate is committed once at infection. randi_1_101 yields
+# 1..100: 1..90 die, 91..100 survive.
+- name: enigma•plague•dvergrInfection
+  ints:
+  - plagueStage, 1
+  - enigma•plague•fate, <randi_1_101>
+  - enigma•plague•visibleStage, 0
+  longs:
+  - enigma•plague•dyingAt, <addlong_<realtime>_300>
+  - enigma•plague•resolveAt, <addlong_<realtime>_600>
+  strings:
+  - enigma•plague•baseName, <string_Humanoid.m_name>
+
+- name: enigma•plague•dvergrCoughing
+  ints:
+  - plagueStage, 1
+  - enigma•plague•visibleStage, 1
+  strings:
+  - "Humanoid.m_name, <enigmaText.Display281.Coughing.1c77fdf4659c>"
+  - "enigma•identity•displayBase, <enigmaText.Display281.Coughing.1c77fdf4659c>"
+
+- name: enigma•plague•dvergrDying
+  ints:
+  - plagueStage, 2
+  - enigma•plague•visibleStage, 2
+  strings:
+  - "Humanoid.m_name, <enigmaText.Display281.Dying.4cf62f38dc98>"
+  - "enigma•identity•displayBase, <enigmaText.Display281.Dying.4cf62f38dc98>"
+
+- name: enigma•plague•dvergrSurvivor
+  ints:
+  - plagueStage, 0
+  - plagueImmune, 1
+  - plagueExposureLock, 0
+  - plagueTransitionLock, 0
+  - enigma•plague•visibleStage, 3
+  - level, <max_2_<int_level>>
+  strings:
+  - "Humanoid.m_name, <enigmaText.Display281.Survivor.23143400d7af>"
+  - "enigma•identity•displayBase, <enigmaText.Display281.Survivor.23143400d7af>"
+
+- name: enigma•plague•dvergrRecoveredVisible
+  ints:
+  - plagueStage, 0
+  - plagueImmune, 1
+  - plagueExposureLock, 0
+  - plagueTransitionLock, 0
+  - plagueCounted, 0
+  - enigma•plague•visibleStage, 0
+  strings:
+  - Humanoid.m_name, <string_enigma•plague•baseName>
+  - enigma•identity•displayBase, <string_enigma•plague•baseName>
+
+# Add this marker to irreplaceable or progression-critical Dvergr data.
+- name: plagueProtectedDvergr
+  ints:
+  - plagueProtectedDvergr, 1
+
+- name: plagueHealer
+  ints:
+  - plagueHealer, 1
+  - plagueProtectedDvergr, 1
+
+- name: plagueHealerRetired
+  ints:
+  - plagueHealer, 0
+  - plagueProtectedDvergr, 0
+
+# Controlled Plague Death
+
+- name: plagueDeathMarker
+  ints:
+  - plagueDeathMarker, 1
+
+# Community Cure Chest
+
+- name: plagueCureChest
+  ints:
+  - plagueCureChest, 1
+  - Container.m_height, 2
+  - Container.m_width, 2
+  strings:
+  - Container.m_name, <enigmaText.Display281.TheHealerSMortarOldRemediesCall.038373213ae4>
+  items: []
+  persistent: true
+  longs:
+  - enigma•plague•epoch, <addlong_0_<globalkey_enigma•plague•cancelEpoch>>
+- name: plagueCureChestFull
+  ints:
+  - plagueCureChest, 1
+  items:
+  - prefab: Thistle
+    stack: 20
+  - prefab: RoyalJelly
+    stack: 20
+  - prefab: Sap
+    stack: 20
+  - prefab: Softtissue
+    stack: 10
+
+
+# Player Symptoms
+
+- value: plaguePlayerStage1, *sniff*
+- value: plaguePlayerStage2, *cough*
+# Player wording for these keys lives in data_enigma_player_text.yaml.
+- value: plagueDvergrStage1, *sniff*
+- name: enigma•plague21•infectionSeed
+  ints:
+  - plagueStage, 1
+  - enigma•plague21•schema, 1
+  - enigma•plague21•nativeStage, 0
+  - enigma•plague•visibleStage, 1
+  - plagueCounted, 0
+  - enigma•plague•strain, <randi_1_3>
+  longs:
+  - enigma•plague•epoch, <addlong_0_<globalkey_enigma•plague•cancelEpoch>>
+  - enigma•plague21•nextAt, <addlong_<realtime>_120>
+  strings:
+  - enigma•plague•baseName, <string_Humanoid.m_name=Dvergr>
+  - enigma•plague21•birth, <zdo>
+  - e8•wander•identity, <string_e8•wander•identity=<zdo>>
+  bools:
+  - enigma•plague21•wasAggravatable, <bool_MonsterAI.m_aggravatable=true>
+  - enigma•plague21•wasAttackObjects, <bool_MonsterAI.m_attackPlayerObjects=true>
+  - enigma•plague21•wasEnableHunt, <bool_MonsterAI.m_enableHuntPlayer=false>
+  - enigma•plague21•wasHunt, <bool_huntplayer>
+  - enigma•plague21•wasAggravated, <bool_aggravated>
+- name: enigma•plague21•infectionTransfer
+  ints:
+  - plagueStage, 1
+  - enigma•plague21•schema, 1
+  - enigma•plague21•nativeStage, 0
+  - enigma•plague•visibleStage, 1
+  - plagueCounted, 0
+  - enigma•plague•strain, <min_2_<max_1_<add_0_<par1>>>>
+  longs:
+  - enigma•plague•epoch, <addlong_0_<globalkey_enigma•plague•cancelEpoch>>
+  - enigma•plague21•nextAt, <addlong_<realtime>_120>
+  strings:
+  - enigma•plague•baseName, <string_Humanoid.m_name=Dvergr>
+  - enigma•plague21•birth, <zdo>
+  - e8•wander•identity, <string_e8•wander•identity=<zdo>>
+  bools:
+  - enigma•plague21•wasAggravatable, <bool_MonsterAI.m_aggravatable=true>
+  - enigma•plague21•wasAttackObjects, <bool_MonsterAI.m_attackPlayerObjects=true>
+  - enigma•plague21•wasEnableHunt, <bool_MonsterAI.m_enableHuntPlayer=false>
+  - enigma•plague21•wasHunt, <bool_huntplayer>
+  - enigma•plague21•wasAggravated, <bool_aggravated>
+- name: enigma•plague21•incubation1
+  ints:
+  - plagueStage, 1
+  - enigma•plague21•nativeStage, 1
+  - enigma•plague•visibleStage, 1
+  strings:
+  - Humanoid.m_name, <enigmaText.Display281.Coughing.1c77fdf4659c>
+  - enigma•identity•displayBase, <enigmaText.Display281.Coughing.1c77fdf4659c>
+  longs:
+  - enigma•plague21•nextAt, <addlong_<realtime>_180>
+- name: enigma•plague21•middle1
+  ints:
+  - plagueStage, 1
+  - enigma•plague21•nativeStage, 2
+  - enigma•plague•visibleStage, 2
+  strings:
+  - Humanoid.m_name, Irritable coughing Dvergr
+  - enigma•identity•displayBase, Irritable coughing Dvergr
+  longs:
+  - enigma•plague21•nextAt, <addlong_<realtime>_300>
+- name: enigma•plague21•incubation2
+  ints:
+  - plagueStage, 1
+  - enigma•plague21•nativeStage, 1
+  - enigma•plague•visibleStage, 1
+  strings:
+  - Humanoid.m_name, <enigmaText.Display281.Feverish.c4e67e84ff37>
+  - enigma•identity•displayBase, <enigmaText.Display281.Feverish.c4e67e84ff37>
+  bools:
+  - MonsterAI.m_aggravatable, false
+  - MonsterAI.m_attackPlayerObjects, true
+  - MonsterAI.m_enableHuntPlayer, false
+  - huntplayer, false
+  - aggravated, false
+  - tamed, false
+  longs:
+  - enigma•plague21•nextAt, <addlong_<realtime>_180>
+- name: enigma•plague21•middle2
+  ints:
+  - plagueStage, 1
+  - enigma•plague21•nativeStage, 2
+  - enigma•plague•visibleStage, 2
+  strings:
+  - Humanoid.m_name, Irritable coughing Dvergr
+  - enigma•identity•displayBase, Irritable coughing Dvergr
+  longs:
+  - enigma•plague21•nextAt, <addlong_<realtime>_300>
+  bools:
+  - MonsterAI.m_aggravatable, false
+  - MonsterAI.m_attackPlayerObjects, true
+  - MonsterAI.m_enableHuntPlayer, false
+  - huntplayer, false
+  - aggravated, false
+  - tamed, false
+- name: enigma•plague21•crazed
+  ints:
+  - plagueStage, 6
+  - enigma•plague21•nativeStage, 6
+  - enigma•plague•visibleStage, 3
+  strings:
+  - "Humanoid.m_name, <enigmaText.Display281.Crazed.5ee35ac514bc>"
+  - "enigma•identity•displayBase, <enigmaText.Display281.Crazed.5ee35ac514bc>"
+  bools:
+  - MonsterAI.m_aggravatable, true
+  - MonsterAI.m_attackPlayerObjects, true
+  - MonsterAI.m_enableHuntPlayer, true
+  - aggravated, true
+  - huntplayer, true
+  - tamed, false
+- name: enigma•plague21•recovered
+  ints:
+  - plagueStage, 0
+  - enigma•plague21•nativeStage, 0
+  - enigma•plague•visibleStage, 0
+  - plagueImmune, 1
+  - plagueCounted, 0
+  - plagueExposureLock, 0
+  - plagueTransitionLock, 0
+  strings:
+  - Humanoid.m_name, <string_enigma•plague•baseName=Dvergr>
+  - enigma•identity•displayBase, <string_enigma•plague•baseName=Dvergr>
+  bools:
+  - MonsterAI.m_aggravatable, <bool_enigma•plague21•wasAggravatable=true>
+  - MonsterAI.m_attackPlayerObjects, <bool_enigma•plague21•wasAttackObjects=true>
+  - MonsterAI.m_enableHuntPlayer, <bool_enigma•plague21•wasEnableHunt=false>
+  - huntplayer, <bool_enigma•plague21•wasHunt>
+  - aggravated, <bool_enigma•plague21•wasAggravated>
+- name: enigma•plague21•recoveredLegacy
+  ints:
+  - plagueStage, 0
+  - enigma•plague21•nativeStage, 0
+  - enigma•plague•visibleStage, 0
+  - plagueImmune, 1
+  - plagueCounted, 0
+  - plagueExposureLock, 0
+  - plagueTransitionLock, 0
+  strings:
+  - Humanoid.m_name, <string_enigma•plague•baseName=Dvergr>
+  - enigma•identity•displayBase, <string_enigma•plague•baseName=Dvergr>
+- name: enigma•plague21•cueData
+  persistent: true
+  ints:
+  - enigma•plague21•cue, 1
+  - enigma•plague21•cueStage, <int_plagueStage>
+  strings:
+  - enigma•plague21•cueHost, <zdo>
+  longs:
+  - enigma•plague21•cueUntil, <addlong_<realtime>_12>
+  vecs:
+  - relPos, 0,0,0.8
+- name: enigma•plague21•retiredMortar
+  ints:
+  - plagueCureChest, 0
+  - enigma•plague21•retiredMortar, 1
+  strings:
+  - "Container.m_name, <enigmaText.Display281.AbandonedMortar.463d27cc06e9>"
+
+# Deadly strain owns presentation only; preserve current AI and anger state.
+- name: enigma•plague21•recoveredPassive
+  ints:
+  - plagueStage, 0
+  - enigma•plague21•nativeStage, 0
+  - enigma•plague•visibleStage, 0
+  - plagueImmune, 1
+  - plagueCounted, 0
+  - plagueExposureLock, 0
+  - plagueTransitionLock, 0
+  strings:
+  - Humanoid.m_name, <string_enigma•plague•baseName=Dvergr>
+  - enigma•identity•displayBase, <string_enigma•plague•baseName=Dvergr>
+- name: cw336•severe1
+  ints:
+  - plagueStage, 2
+  - enigma•plague21•nativeStage, 3
+  - enigma•plague•visibleStage, 2
+  strings:
+  - Humanoid.m_name, <enigmaText.Display281.Deathly.7b5d03e1b498>
+  - enigma•identity•displayBase, <enigmaText.Display281.Deathly.7b5d03e1b498>
+  longs:
+  - enigma•plague21•nextAt, <addlong_<realtime>_600>
+- name: cw336•severe2
+  ints:
+  - plagueStage, 2
+  - enigma•plague21•nativeStage, 3
+  - enigma•plague•visibleStage, 2
+  strings:
+  - Humanoid.m_name, <enigmaText.Display281.Frenzied.3114b1ffe082>
+  - enigma•identity•displayBase, <enigmaText.Display281.Frenzied.3114b1ffe082>
+  longs:
+  - enigma•plague21•nextAt, <addlong_<realtime>_600>
+  bools:
+  - MonsterAI.m_aggravatable, true
+  - MonsterAI.m_attackPlayerObjects, true
+  - MonsterAI.m_enableHuntPlayer, true
+  - huntplayer, true
+  - aggravated, true
+  - tamed, false
+- name: enigma•plague336•accepted
+  ints:
+  - enigma•plague21•cureAccepted, 1
+  longs:
+  - enigma•plague336•acceptedAt, <realtime>
+- name: enigma•plague336•remedySite
+  persistent: true
+  ints:
+  - enigma•plague336•remedySite, 1
+  longs:
+  - enigma•plague•epoch, <addlong_0_<globalkey_enigma•plague•cancelEpoch>>

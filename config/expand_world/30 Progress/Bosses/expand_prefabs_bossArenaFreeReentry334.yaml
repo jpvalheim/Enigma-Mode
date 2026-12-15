@@ -1,0 +1,508 @@
+# Free voluntary re-entry for an existing, already-arrived participant.
+# A verified live controller grants one ten-second send lease; repeats cannot extend it.
+# No payment, source actor, replacement attempt, deadline write or loot publication.
+# Owner: CID + immutable attempt + current Player body + monotonic generation.
+# Scope: at most one accepted command per CID per lease; failed member lookup
+# is throttled to three seconds. Failed controller verification reports immediately.
+# The command makes one capped membership scan; bind and travel keep their separate checks.
+# Post-send work: nine bounded arrival observations plus one honest timeout notice.
+# The cheap join/step wake only observes arrival. It never resends a teleport.
+# After twenty seconds an explicit command may renew intent from a fresh pose.
+# Late same-attempt packets share the same target; dispatch rechecks position and
+# native TeleportTo rejects overlap. A different attempt is never held by old sends.
+# Legacy paid intentions are not overwritten, refunded or replayed by this route.
+# Native transport and server-only Player field acceptance still require playtests.
+- prefab: Player
+  types:
+  - say, rejoinfight
+  - say, rejoinraid
+  - say, rejoin raid
+  cancel: true
+  condition: ('<trim_<par>>' = 'rejoinfight' OR '<trim_<par>>' = 'rejoinraid' OR '<trim_<par>>' = 'rejoin raid') AND '<cid>' != ''
+    AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'parent•<connected>' = 'parent•0:0'
+    AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND <distance_<x>,<z>,0_0,0,0>
+    <= 10000 AND '<load_<cid>enigma•bossRaid•activeAttempt=none>' != 'none' AND '<load_<cid>enigma•bossRaid•activeAttempt>' != ''
+    AND ('<load_<cid>br329PaidReentrySource=none>' = 'none' OR '<load_<cid>br329PaidReentrySource=none>' = '') AND (<load_<cid>br334FreeUntil=0>
+    <= <realtime>) AND (<load_<cid>br334FreeSent=0> = 0 OR <load_<cid>br334FreeSent=0> = <load_<cid>br334FreeObserved=0> OR 'actor•<load_<cid>br334FreeActor=none>'
+    != 'actor•<zdo>' OR 'attempt•<load_<cid>br334FreeAttempt=none>' != 'attempt•<load_<cid>enigma•bossRaid•activeAttempt>' OR <load_<cid>br334FreeRetryAfter=0>
+    <= <realtime>) AND <load_<cid>br334FreeCheckAfter=0> <= <realtime>
+  poke:
+  - self: true
+    pars: br334FreeOneLookup, <cid>, <zdo>, <load_<cid>enigma•bossRaid•activeAttempt>
+- prefab: Player
+  types:
+  - say, rejoinfight
+  - say, rejoinraid
+  - say, rejoin raid
+  cancel: true
+  condition: ('<trim_<par>>' = 'rejoinfight' OR '<trim_<par>>' = 'rejoinraid' OR '<trim_<par>>' = 'rejoin raid') AND '<cid>' != ''
+    AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'parent•<connected>' = 'parent•0:0'
+    AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND <distance_<x>,<z>,0_0,0,0>
+    <= 10000 AND '<load_<cid>enigma•bossRaid•activeAttempt=none>' != 'none' AND '<load_<cid>enigma•bossRaid•activeAttempt>' != ''
+    AND (NOT (('<load_<cid>br329PaidReentrySource=none>' = 'none' OR '<load_<cid>br329PaidReentrySource=none>' = '')) OR NOT ((<load_<cid>br334FreeUntil=0>
+    <= <realtime>) AND (<load_<cid>br334FreeSent=0> = 0 OR <load_<cid>br334FreeSent=0> = <load_<cid>br334FreeObserved=0> OR 'actor•<load_<cid>br334FreeActor=none>'
+    != 'actor•<zdo>' OR 'attempt•<load_<cid>br334FreeAttempt=none>' != 'attempt•<load_<cid>enigma•bossRaid•activeAttempt>' OR <load_<cid>br334FreeRetryAfter=0>
+    <= <realtime>)))
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Your return is still pending.
+    3: int, 0
+- prefab: Player
+  types:
+  - say, rejoinfight
+  - say, rejoinraid
+  - say, rejoin raid
+  cancel: true
+  condition: ('<trim_<par>>' = 'rejoinfight' OR '<trim_<par>>' = 'rejoinraid' OR '<trim_<par>>' = 'rejoin raid') AND '<cid>' != ''
+    AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'parent•<connected>' = 'parent•0:0'
+    AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND (<distance_<x>,<z>,0_0,0,0>
+    <= 10000) AND (NOT ('<load_<cid>enigma•bossRaid•activeAttempt=none>' != 'none' AND '<load_<cid>enigma•bossRaid•activeAttempt>'
+    != ''))
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, No previous fight to rejoin.
+    3: int, 0
+- prefab: Player
+  types:
+  - say, rejoinfight
+  - say, rejoinraid
+  - say, rejoin raid
+  condition: ('<trim_<par>>' = 'rejoinfight' OR '<trim_<par>>' = 'rejoinraid' OR '<trim_<par>>' = 'rejoin raid') AND '<cid>' != ''
+    AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'parent•<connected>' = 'parent•0:0'
+    AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND <distance_<x>,<z>,0_0,0,0>
+    <= 10000 AND '<load_<cid>enigma•bossRaid•activeAttempt=none>' != 'none' AND '<load_<cid>enigma•bossRaid•activeAttempt>' != ''
+    AND ('<load_<cid>br329PaidReentrySource=none>' = 'none' OR '<load_<cid>br329PaidReentrySource=none>' = '') AND (<load_<cid>br334FreeUntil=0>
+    <= <realtime>) AND (<load_<cid>br334FreeSent=0> = 0 OR <load_<cid>br334FreeSent=0> = <load_<cid>br334FreeObserved=0> OR 'actor•<load_<cid>br334FreeActor=none>'
+    != 'actor•<zdo>' OR 'attempt•<load_<cid>br334FreeAttempt=none>' != 'attempt•<load_<cid>enigma•bossRaid•activeAttempt>' OR <load_<cid>br334FreeRetryAfter=0>
+    <= <realtime>) AND <load_<cid>br334FreeCheckAfter=0> > <realtime>
+  cancel: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Try again in <sublong_<load_<cid>br334FreeCheckAfter=0>_<realtime>> s.
+    3: int, 0
+- prefab: Player
+  types:
+  - say, rejoinfight
+  - say, rejoinraid
+  - say, rejoin raid
+  cancel: true
+  condition: ('<trim_<par>>' = 'rejoinfight' OR '<trim_<par>>' = 'rejoinraid' OR '<trim_<par>>' = 'rejoin raid') AND '<cid>' != ''
+    AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'parent•<connected>' != 'parent•0:0'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Dismount before rejoining.
+    3: int, 0
+- prefab: Skull1
+  type: poke, br334FreeBind
+  filters:
+  - int, bossRaidParticipant, 1
+  - int, bossRaidParticipantState, 1;2
+  - int, br318Arrived, <enigmaPublic282Bool•<ne_attempt•<load_<par1>br329ArrivedAttempt=none>_attempt•<par4>>>;1
+  - string, bossRaidParticipantCid, <par1>
+  - string, bossRaidAttemptZdo, <par4>
+  condition: '''<par1>'' != '''' AND ''<par1>'' != ''0'' AND ''<par4>'' != '''' AND ''<par4>'' != ''none'' AND ''attempt•<load_<par1>enigma•bossRaid•activeAttempt>'' = ''attempt•<par4>''
+    AND ''actor•<load_<par1>br334FreeActor>'' = ''actor•<par2>'' AND <load_<par1>br334FreeGeneration=0> = <par5> AND <load_<par1>br334FreeUntil=0> <= <realtime> AND <load_<par1>br334FreeCheckAfter=0>
+    > <realtime>'
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 2
+    - string, bossRaidAttemptZdo, <par4>
+    - int, bossRaidBossId, 1;7
+    - int, br317FloorReady, 1
+    - long, br329FightUntil, <addlong_<realtime>_1>;9223372036854775807
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 1
+    - string, bossRaidAttemptZdo, <par4>
+    - int, bossRaidBossId, <enigmaPublic282Bool•<gt_<load_br4360•<globalkey_enigma•world•id=unbound>•<par1>•until=0>_<realtime>>>
+    - int, br317FloorReady, 1
+    - int, br329PreparationOpen, 1
+    - string, bossRaidAttemptZdo, <load_br4360•<globalkey_enigma•world•id=unbound>•<par1>•permit=none>
+    - long, br329PreparationUntil, <addlong_<realtime>_1>;9223372036854775807
+    - int, br329PreparationDone, 0
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 2
+    - string, bossRaidAttemptZdo, <par4>
+    - int, bossRaidBossId, 8
+    - long, br329FightUntil, <addlong_<realtime>_1>;9223372036854775807
+    maxDistance: 8
+    maxHeight: 20
+  data: bossRaidResumeParticipant183
+  injectData: true
+  poke:
+  - target: <par2>
+    parameter: br334FreePrepare <float_bossRaidArenaX> <float_bossRaidArenaZ> <float_bossRaidArenaY> <par1> <par4> <zdo> <par5> <par6> <par7> <par8>
+    delay: 0.05
+  - target: <par2>
+    parameter: br334FreeNoSend <par4> <par5>
+    delay: 10
+  exec: <save_<par1>br334FreeUntil_<addlong_<realtime>_10>>
+- prefab: Player
+  type: poke, br334FreePrepare
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'parent•<connected>' = 'parent•0:0' AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND <load_<cid>br334FreePrepared=0> != <par7> AND 'cid•<cid>' = 'cid•<par4>' AND '<par5>' != '' AND '<par5>' != 'none' AND '<par6>' != '' AND '<par6>' != 'none' AND '<par6>' != '0:0' AND <par7> > 0 AND 'attempt•<load_<cid>enigma•bossRaid•activeAttempt>' = 'attempt•<par5>' AND 'attempt•<load_<cid>br334FreeAttempt>' = 'attempt•<par5>' AND 'actor•<load_<cid>br334FreeActor>' = 'actor•<zdo>' AND <load_<cid>br334FreeGeneration=0> = <par7> AND <load_<cid>br334FreeUntil=0> > <realtime> AND <load_<cid>br334FreeSent=0> != <par7> AND ('<load_<cid>br329PaidReentrySource=none>' = 'none' OR '<load_<cid>br329PaidReentrySource=none>' = '') AND <distance_<x>,<z>,0_<par8>,<par9>,0> <= 2 AND <abs_<sub_<y>_<par_10>>> <= 3"
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, bossRaidParticipantState, 1;2
+    - int, br318Arrived, <enigmaPublic282Bool•<ne_attempt•<load_<cid>br329ArrivedAttempt=none>_attempt•<par5>>>;1
+    - string, bossRaidParticipantCid, <cid>
+    - string, bossRaidAttemptZdo, <par5>
+    - string, bossRaidParticipantPlayerZdo, <zdo>
+    position: <par1>,<par2>,<par3>
+    maxDistance: 8
+    maxHeight: 20
+  exec: <save_<cid>br334FreePrepared_<par7>> <save_<cid>bossraidactive_1> <save_<cid>br334FreeX_<par1>> <save_<cid>br334FreeZ_<par2>> <save_<cid>br334FreeY_<par3>> <save_<cid>br334FreeParticipant_<par6>>
+  data: p293•bossRaidResumePlayer183
+  injectData: true
+  poke:
+  - self: true
+    parameter: br334FreeDispatch <par1> <par2> <par3> <par4> <par5> <par6> <par7> <par8> <par9> <par_10>
+    delay: 2.1
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.BossReentry.Teleporting></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+  spawn:
+  - prefab: fx_guardstone_permitted_add
+    triggerRules: false
+  - prefab: sfx_chest_open
+    triggerRules: false
+- prefab: Player
+  type: poke, br334FreePrepare
+  fallback: true
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'parent•<connected>' = 'parent•0:0' AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND <load_<cid>br334FreePrepared=0> != <par7> AND 'cid•<cid>' = 'cid•<par4>' AND '<par5>' != '' AND '<par5>' != 'none' AND '<par6>' != '' AND '<par6>' != 'none' AND '<par6>' != '0:0' AND <par7> > 0 AND 'attempt•<load_<cid>enigma•bossRaid•activeAttempt>' = 'attempt•<par5>' AND 'attempt•<load_<cid>br334FreeAttempt>' = 'attempt•<par5>' AND 'actor•<load_<cid>br334FreeActor>' = 'actor•<zdo>' AND <load_<cid>br334FreeGeneration=0> = <par7> AND <load_<cid>br334FreeUntil=0> > <realtime> AND <load_<cid>br334FreeSent=0> != <par7> AND ('<load_<cid>br329PaidReentrySource=none>' = 'none' OR '<load_<cid>br329PaidReentrySource=none>' = '') AND <distance_<x>,<z>,0_<par8>,<par9>,0> <= 2 AND <abs_<sub_<y>_<par_10>>> <= 3"
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, bossRaidParticipantState, 1;2
+    - int, br318Arrived, <enigmaPublic282Bool•<ne_attempt•<load_<cid>br329ArrivedAttempt=none>_attempt•<par5>>>;1
+    - string, bossRaidParticipantCid, <cid>
+    - string, bossRaidAttemptZdo, <par5>
+    - string, bossRaidParticipantPlayerZdo, <zdo>
+    maxDistance: 30000
+    maxHeight: 30000
+  exec: <save_<cid>br334FreePrepared_<par7>> <save_<cid>bossraidactive_1> <save_<cid>br334FreeX_<par1>> <save_<cid>br334FreeZ_<par2>> <save_<cid>br334FreeY_<par3>> <save_<cid>br334FreeParticipant_<par6>>
+  data: p293•bossRaidResumePlayer183
+  injectData: true
+  poke:
+  - self: true
+    parameter: br334FreeDispatch <par1> <par2> <par3> <par4> <par5> <par6> <par7> <par8> <par9> <par_10>
+    delay: 2.1
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.BossReentry.Teleporting></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+  spawn:
+  - prefab: fx_guardstone_permitted_add
+    triggerRules: false
+  - prefab: sfx_chest_open
+    triggerRules: false
+- prefab: Player
+  type: poke, br334FreeDispatch
+  keys: <cid>bossraidactive 1
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'parent•<connected>' = 'parent•0:0' AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND 'cid•<cid>' = 'cid•<par4>' AND '<par5>' != '' AND '<par5>' != 'none' AND '<par6>' != '' AND '<par6>' != 'none' AND '<par6>' != '0:0' AND <par7> > 0 AND 'attempt•<load_<cid>enigma•bossRaid•activeAttempt>' = 'attempt•<par5>' AND 'attempt•<load_<cid>br334FreeAttempt>' = 'attempt•<par5>' AND 'actor•<load_<cid>br334FreeActor>' = 'actor•<zdo>' AND <load_<cid>br334FreeGeneration=0> = <par7> AND <load_<cid>br334FreeUntil=0> > <realtime> AND <load_<cid>br334FreeSent=0> != <par7> AND ('<load_<cid>br329PaidReentrySource=none>' = 'none' OR '<load_<cid>br329PaidReentrySource=none>' = '') AND <distance_<x>,<z>,0_<par8>,<par9>,0> <= 2 AND <abs_<sub_<y>_<par_10>>> <= 3 AND 'participant•<string_ewp_bossRaidParticipantZdo=<string_bossRaidParticipantZdo=none>>' = 'participant•<par6>'"
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 2
+    - string, bossRaidAttemptZdo, <par5>
+    - int, bossRaidBossId, 1;7
+    - int, br317FloorReady, 1
+    - long, br329FightUntil, <addlong_<realtime>_1>;9223372036854775807
+    position: <par1>,<par2>,<par3>
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 1
+    - string, bossRaidAttemptZdo, <par5>
+    - int, bossRaidBossId, <enigmaPublic282Bool•<gt_<load_br4360•<globalkey_enigma•world•id=unbound>•<cid>•until=0>_<realtime>>>
+    - int, br317FloorReady, 1
+    - int, br329PreparationOpen, 1
+    - string, bossRaidAttemptZdo, <load_br4360•<globalkey_enigma•world•id=unbound>•<cid>•permit=none>
+    - long, br329PreparationUntil, <addlong_<realtime>_1>;9223372036854775807
+    - int, br329PreparationDone, 0
+    position: <par1>,<par2>,<par3>
+    maxDistance: 8
+    maxHeight: 20
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 2
+    - string, bossRaidAttemptZdo, <par5>
+    - int, bossRaidBossId, 8
+    - long, br329FightUntil, <addlong_<realtime>_1>;9223372036854775807
+    position: <par1>,<par2>,<par3>
+    maxDistance: 8
+    maxHeight: 20
+  exec: <save_<cid>br334FreeSent_<par7>> <save_<cid>br334FreeRetryAfter_<addlong_<realtime>_20>>
+  clientRpc:
+  - name: RPC_TeleportPlayer
+    '1': vec, <par1>,<par2>,<par3>
+    '2': quat, 1
+    '3': bool, true
+  poke:
+  - self: true
+    parameter: br334FreeObserved <par1> <par2> <par3> <par4> <par5> <par6> <par7>
+    delay: 0.5
+    repeat: 8
+    repeatInterval: 2
+  - self: true
+    parameter: br334FreeUnobserved <par5> <par7>
+    delay: 20
+- prefab: Player
+  type: poke, br334FreeDispatch
+  fallback: true
+  keys: <cid>bossraidactive 1
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'parent•<connected>' = 'parent•0:0' AND ('char•<pchar>' = 'char•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND 'cid•<cid>' = 'cid•<par4>' AND '<par5>' != '' AND '<par5>' != 'none' AND '<par6>' != '' AND '<par6>' != 'none' AND '<par6>' != '0:0' AND <par7> > 0 AND 'attempt•<load_<cid>enigma•bossRaid•activeAttempt>' = 'attempt•<par5>' AND 'attempt•<load_<cid>br334FreeAttempt>' = 'attempt•<par5>' AND 'actor•<load_<cid>br334FreeActor>' = 'actor•<zdo>' AND <load_<cid>br334FreeGeneration=0> = <par7> AND <load_<cid>br334FreeUntil=0> > <realtime> AND <load_<cid>br334FreeSent=0> != <par7> AND ('<load_<cid>br329PaidReentrySource=none>' = 'none' OR '<load_<cid>br329PaidReentrySource=none>' = '') AND <distance_<x>,<z>,0_<par8>,<par9>,0> <= 2 AND <abs_<sub_<y>_<par_10>>> <= 3 AND 'participant•<string_ewp_bossRaidParticipantZdo=<string_bossRaidParticipantZdo=none>>' = 'participant•<par6>'"
+  objectsLimit: 1;1
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 2
+    - string, bossRaidAttemptZdo, <par5>
+    - int, bossRaidBossId, 1;7
+    - int, br317FloorReady, 1
+    - long, br329FightUntil, <addlong_<realtime>_1>;9223372036854775807
+    maxDistance: 30000
+    maxHeight: 30000
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 1
+    - string, bossRaidAttemptZdo, <par5>
+    - int, bossRaidBossId, <enigmaPublic282Bool•<gt_<load_br4360•<globalkey_enigma•world•id=unbound>•<cid>•until=0>_<realtime>>>
+    - int, br317FloorReady, 1
+    - int, br329PreparationOpen, 1
+    - string, bossRaidAttemptZdo, <load_br4360•<globalkey_enigma•world•id=unbound>•<cid>•permit=none>
+    - long, br329PreparationUntil, <addlong_<realtime>_1>;9223372036854775807
+    - int, br329PreparationDone, 0
+    maxDistance: 30000
+    maxHeight: 30000
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 2
+    - string, bossRaidAttemptZdo, <par5>
+    - int, bossRaidBossId, 8
+    - long, br329FightUntil, <addlong_<realtime>_1>;9223372036854775807
+    maxDistance: 30000
+    maxHeight: 30000
+  exec: <save_<cid>br334FreeSent_<par7>> <save_<cid>br334FreeRetryAfter_<addlong_<realtime>_20>>
+  clientRpc:
+  - name: RPC_TeleportPlayer
+    '1': vec, <par1>,<par2>,<par3>
+    '2': quat, 1
+    '3': bool, true
+  poke:
+  - self: true
+    parameter: br334FreeObserved <par1> <par2> <par3> <par4> <par5> <par6> <par7>
+    delay: 0.5
+    repeat: 8
+    repeatInterval: 2
+  - self: true
+    parameter: br334FreeUnobserved <par5> <par7>
+    delay: 20
+- prefab: Player
+  type: poke, br334FreeObserved
+  keys: <cid>bossraidactive 1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead>
+    = 0 AND ''parent•<connected>'' = ''parent•0:0'' AND (''char•<pchar>'' = ''char•<zdo>'' OR (''pid•<pid>'' = ''pid•Server'' AND
+    ''cid•<pchar>'' = ''cid•<cid>'')) AND ''cid•<cid>'' = ''cid•<par4>'' AND ''<par5>'' != '''' AND ''<par5>'' != ''none'' AND ''<par6>''
+    != '''' AND ''<par6>'' != ''none'' AND ''<par6>'' != ''0:0'' AND <par7> > 0 AND ''attempt•<load_<cid>enigma•bossRaid•activeAttempt>''
+    = ''attempt•<par5>'' AND ''attempt•<load_<cid>br334FreeAttempt>'' = ''attempt•<par5>'' AND ''actor•<load_<cid>br334FreeActor>''
+    = ''actor•<zdo>'' AND <load_<cid>br334FreeGeneration=0> = <par7> AND <load_<cid>br334FreeSent=0> = <par7> AND <load_<cid>br334FreeObserved=0>
+    != <par7> AND ''participant•<string_ewp_bossRaidParticipantZdo=<string_bossRaidParticipantZdo=none>>'' = ''participant•<par6>''
+    AND <distance_<x>,<z>,0_<par1>,<par2>,0> <= 8 AND <abs_<sub_<y>_<par3>>> <= 12'
+  exec: <save_<cid>br334FreeObserved_<par7>> <save_<cid>br334FreeUntil_0> <save_<cid>br329ArrivedAttempt_<par5>>
+  data: int, ewp_bossRaidReentryWaiting183, 0
+  injectData: true
+  poke:
+  - target: <par6>
+    parameter: br334FreeMemberArrived <cid> <par5> <zdo> <par7>
+    delay: 0.01
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>You rejoined the fight.</color><enigma•commandHud•upper>
+    3: int, 0
+- prefab: Skull1
+  type: poke, br334FreeMemberArrived
+  filters:
+  - int, bossRaidParticipant, 1
+  - int, bossRaidParticipantState, 1
+  - string, bossRaidParticipantCid, <par1>
+  - string, bossRaidAttemptZdo, <par2>
+  - string, bossRaidParticipantPlayerZdo, <par3>
+  condition: <load_<par1>br334FreeObserved=0> = <par4> AND <load_<par1>br334FreeSent=0> = <par4> AND 'attempt•<load_<par1>br334FreeAttempt>' = 'attempt•<par2>'
+    AND 'actor•<load_<par1>br334FreeActor>' = 'actor•<par3>'
+  data: br332PaidReentryArrived
+  injectData: true
+- prefab: Player
+  types:
+  - state, join
+  - state, step
+  keys: <cid>bossraidactive 1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <load_<cid>br334FreeSent=0> > 0 AND <owner> != 0 AND <int_dead> = 0 AND ''parent•<connected>'' = ''parent•0:0'' AND (''char•<pchar>'' = ''char•<zdo>'' OR (''pid•<pid>'' = ''pid•Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND <load_<cid>br334FreeObserved=0> != <load_<cid>br334FreeSent=0> AND ''actor•<load_<cid>br334FreeActor>'' = ''actor•<zdo>'' AND ''attempt•<load_<cid>br334FreeAttempt>'' = ''attempt•<load_<cid>enigma•bossRaid•activeAttempt>'' AND <distance_<x>,<z>,0_<load_<cid>br334FreeX>,<load_<cid>br334FreeZ>,0> <= 8 AND <abs_<sub_<y>_<load_<cid>br334FreeY>>> <= 12'
+  poke:
+  - self: true
+    parameter: br334FreeObserved <load_<cid>br334FreeX> <load_<cid>br334FreeZ> <load_<cid>br334FreeY> <cid> <load_<cid>br334FreeAttempt> <load_<cid>br334FreeParticipant>
+      <load_<cid>br334FreeSent>
+- prefab: Player
+  type: poke, br334FreeUnobserved
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead>
+    = 0 AND ''parent•<connected>'' = ''parent•0:0'' AND (''char•<pchar>'' = ''char•<zdo>'' OR (''pid•<pid>'' = ''pid•Server'' AND
+    ''cid•<pchar>'' = ''cid•<cid>'')) AND ''attempt•<load_<cid>br334FreeAttempt>'' = ''attempt•<par1>'' AND ''attempt•<load_<cid>enigma•bossRaid•activeAttempt>''
+    = ''attempt•<par1>'' AND <load_<cid>br334FreeSent=0> = <par2> AND <load_<cid>br334FreeObserved=0> != <par2> AND ''actor•<load_<cid>br334FreeActor>''
+    = ''actor•<zdo>'''
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Arrival wasn’t confirmed; try /say rejoinfight if you’re still outside.
+    3: int, 0
+- prefab: Player
+  type: poke, br334FreeNoSend
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead>
+    = 0 AND ''parent•<connected>'' = ''parent•0:0'' AND (''char•<pchar>'' = ''char•<zdo>'' OR (''pid•<pid>'' = ''pid•Server'' AND
+    ''cid•<pchar>'' = ''cid•<cid>'')) AND ''attempt•<load_<cid>br334FreeAttempt>'' = ''attempt•<par1>'' AND ''attempt•<load_<cid>enigma•bossRaid•activeAttempt>''
+    = ''attempt•<par1>'' AND <load_<cid>br334FreeGeneration=0> = <par2> AND <load_<cid>br334FreeSent=0> != <par2> AND ''actor•<load_<cid>br334FreeActor>''
+    = ''actor•<zdo>'' AND <load_<cid>br334FreeUntil=0> <= <realtime>'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, The return didn’t start; try /say rejoinfight if the fight is active.
+    3: int, 0
+- prefab: Skull1
+  type: poke, br334FreeBind
+  filters:
+  - int, bossRaidParticipant, 1
+  - int, bossRaidParticipantState, 1;2
+  - int, br318Arrived, <enigmaPublic282Bool•<ne_attempt•<load_<par1>br329ArrivedAttempt=none>_attempt•<par4>>>;1
+  - string, bossRaidParticipantCid, <par1>
+  - string, bossRaidAttemptZdo, <par4>
+  condition: '''<par1>'' != '''' AND ''<par1>'' != ''0'' AND ''<par4>'' != '''' AND ''<par4>'' != ''none'' AND ''attempt•<load_<par1>enigma•bossRaid•activeAttempt>'' = ''attempt•<par4>'' AND ''actor•<load_<par1>br334FreeActor>''
+    = ''actor•<par2>'' AND <load_<par1>br334FreeGeneration=0> = <par5> AND <load_<par1>br334FreeUntil=0> <= <realtime> AND <load_<par1>br334FreeCheckAfter=0> > <realtime>'
+  poke:
+  - target: <par2>
+    parameter: br334FreeNoSend <par4> <par5>
+  fallback: true
+- prefab: Player
+  type: poke, br334FreeOneLookup * * *
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead>
+    = 0 AND ''parent•<connected>'' = ''parent•0:0'' AND (''char•<pchar>'' = ''char•<zdo>'' OR (''pid•<pid>'' = ''pid•Server'' AND
+    ''cid•<pchar>'' = ''cid•<cid>'')) AND <distance_<x>,<z>,0_0,0,0> <= 10000 AND ''<load_<cid>enigma•bossRaid•activeAttempt=none>''
+    != ''none'' AND ''<load_<cid>enigma•bossRaid•activeAttempt>'' != '''' AND (''<load_<cid>br329PaidReentrySource=none>'' = ''none''
+    OR ''<load_<cid>br329PaidReentrySource=none>'' = '''') AND (<load_<cid>br334FreeUntil=0> <= <realtime>) AND (<load_<cid>br334FreeSent=0>
+    = 0 OR <load_<cid>br334FreeSent=0> = <load_<cid>br334FreeObserved=0> OR ''actor•<load_<cid>br334FreeActor=none>'' != ''actor•<zdo>''
+    OR ''attempt•<load_<cid>br334FreeAttempt=none>'' != ''attempt•<load_<cid>enigma•bossRaid•activeAttempt>'' OR <load_<cid>br334FreeRetryAfter=0>
+    <= <realtime>) AND <load_<cid>br334FreeCheckAfter=0> <= <realtime> AND ''a•<par2>'' = ''a•<zdo>'' AND ''c•<par1>'' = ''c•<cid>''
+    AND ''t•<par3>'' = ''t•<load_<cid>enigma•bossRaid•activeAttempt>'''
+  triggerRules: false
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidParticipant, 1
+    - int, bossRaidParticipantState, 1;2
+    - int, br318Arrived, <enigmaPublic282Bool•<ne_attempt•<load_<cid>br329ArrivedAttempt=none>_attempt•<load_<cid>enigma•bossRaid•activeAttempt>>>;1
+    - string, bossRaidParticipantCid, <cid>
+    - string, bossRaidAttemptZdo, <load_<cid>enigma•bossRaid•activeAttempt>
+    maxDistance: 30000
+    maxHeight: 30000
+    limit: 2
+    pars: br334FreeMemberFound, <par1>, <par2>, <par3>, <pokecount_1=0>
+  - self: <ne_<pokecount_1=0>_1>
+    pars: br334FreeMemberMissing, <par1>, <par2>, <par3>, <pokecount_1=0>
+- prefab: Skull1
+  type: poke, br334FreeMemberFound * * * *
+  condition: <par4> = 1 AND 'c•<par1>' != 'c•' AND 'p•<par2>' != 'p•0:0' AND 't•<par3>' != 't•none'
+  filters:
+  - int, bossRaidParticipant, 1
+  - int, bossRaidParticipantState, 1;2
+  - int, br318Arrived, <enigmaPublic282Bool•<ne_attempt•<load_<par1>br329ArrivedAttempt=none>_attempt•<par3>>>;1
+  - string, bossRaidParticipantCid, <par1>
+  - string, bossRaidAttemptZdo, <par3>
+  triggerRules: false
+  poke:
+  - target: <par2>
+    pars: br334FreeMemberConfirmed, <par1>, <par2>, <par3>, <zdo>
+- prefab: Player
+  type: poke, br334FreeMemberConfirmed * * * *
+  condition: '''m•<par4>'' != ''m•0'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND ''parent•<connected>'' = ''parent•0:0'' AND (''char•<pchar>'' = ''char•<zdo>'' OR (''pid•<pid>'' = ''pid•Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND <distance_<x>,<z>,0_0,0,0> <= 10000 AND ''<load_<cid>enigma•bossRaid•activeAttempt=none>'' != ''none'' AND ''<load_<cid>enigma•bossRaid•activeAttempt>'' != '''' AND (''<load_<cid>br329PaidReentrySource=none>'' = ''none'' OR ''<load_<cid>br329PaidReentrySource=none>'' = '''') AND (<load_<cid>br334FreeUntil=0> <= <realtime>) AND (<load_<cid>br334FreeSent=0> = 0 OR <load_<cid>br334FreeSent=0> = <load_<cid>br334FreeObserved=0> OR ''actor•<load_<cid>br334FreeActor=none>'' != ''actor•<zdo>'' OR ''attempt•<load_<cid>br334FreeAttempt=none>'' != ''attempt•<load_<cid>enigma•bossRaid•activeAttempt>'' OR <load_<cid>br334FreeRetryAfter=0> <= <realtime>) AND <load_<cid>br334FreeCheckAfter=0> <= <realtime> AND ''a•<par2>'' = ''a•<zdo>'' AND ''c•<par1>'' = ''c•<cid>'' AND ''t•<par3>'' = ''t•<load_<cid>enigma•bossRaid•activeAttempt>'' AND ''m•<par4>'' != ''m•'' AND ''m•<par4>'' != ''m•0:0'')'
+  triggerRules: false
+  exec: <save_<cid>br334FreeCheckAfter_<addlong_<realtime>_3>> <save++_<cid>br334FreeGeneration> <save_<cid>br334FreeActor_<zdo>>
+    <save_<cid>br334FreeAttempt_<load_<cid>enigma•bossRaid•activeAttempt>>
+  poke:
+  - target: <par4>
+    parameter: br334FreeBind <cid> <zdo> <pid> <load_<cid>enigma•bossRaid•activeAttempt> <load_<cid>br334FreeGeneration> <x> <z>
+      <y>
+- prefab: Player
+  type: poke, br334FreeMemberMissing * * * *
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead>
+    = 0 AND ''parent•<connected>'' = ''parent•0:0'' AND (''char•<pchar>'' = ''char•<zdo>'' OR (''pid•<pid>'' = ''pid•Server'' AND
+    ''cid•<pchar>'' = ''cid•<cid>'')) AND <distance_<x>,<z>,0_0,0,0> <= 10000 AND ''<load_<cid>enigma•bossRaid•activeAttempt=none>''
+    != ''none'' AND ''<load_<cid>enigma•bossRaid•activeAttempt>'' != '''' AND (''<load_<cid>br329PaidReentrySource=none>'' = ''none''
+    OR ''<load_<cid>br329PaidReentrySource=none>'' = '''') AND (<load_<cid>br334FreeUntil=0> <= <realtime>) AND (<load_<cid>br334FreeSent=0>
+    = 0 OR <load_<cid>br334FreeSent=0> = <load_<cid>br334FreeObserved=0> OR ''actor•<load_<cid>br334FreeActor=none>'' != ''actor•<zdo>''
+    OR ''attempt•<load_<cid>br334FreeAttempt=none>'' != ''attempt•<load_<cid>enigma•bossRaid•activeAttempt>'' OR <load_<cid>br334FreeRetryAfter=0>
+    <= <realtime>) AND <load_<cid>br334FreeCheckAfter=0> <= <realtime> AND ''a•<par2>'' = ''a•<zdo>'' AND ''c•<par1>'' = ''c•<cid>''
+    AND ''t•<par3>'' = ''t•<load_<cid>enigma•bossRaid•activeAttempt>'' AND <par4> = 0'
+  triggerRules: false
+  exec: <save_<cid>br334FreeCheckAfter_<addlong_<realtime>_3>>
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, No return point is available for this fight.
+    3: int, 0
+- prefab: Player
+  type: poke, br334FreeMemberMissing * * * *
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead>
+    = 0 AND ''parent•<connected>'' = ''parent•0:0'' AND (''char•<pchar>'' = ''char•<zdo>'' OR (''pid•<pid>'' = ''pid•Server'' AND
+    ''cid•<pchar>'' = ''cid•<cid>'')) AND <distance_<x>,<z>,0_0,0,0> <= 10000 AND ''<load_<cid>enigma•bossRaid•activeAttempt=none>''
+    != ''none'' AND ''<load_<cid>enigma•bossRaid•activeAttempt>'' != '''' AND (''<load_<cid>br329PaidReentrySource=none>'' = ''none''
+    OR ''<load_<cid>br329PaidReentrySource=none>'' = '''') AND (<load_<cid>br334FreeUntil=0> <= <realtime>) AND (<load_<cid>br334FreeSent=0>
+    = 0 OR <load_<cid>br334FreeSent=0> = <load_<cid>br334FreeObserved=0> OR ''actor•<load_<cid>br334FreeActor=none>'' != ''actor•<zdo>''
+    OR ''attempt•<load_<cid>br334FreeAttempt=none>'' != ''attempt•<load_<cid>enigma•bossRaid•activeAttempt>'' OR <load_<cid>br334FreeRetryAfter=0>
+    <= <realtime>) AND <load_<cid>br334FreeCheckAfter=0> <= <realtime> AND ''a•<par2>'' = ''a•<zdo>'' AND ''c•<par1>'' = ''c•<cid>''
+    AND ''t•<par3>'' = ''t•<load_<cid>enigma•bossRaid•activeAttempt>'' AND <par4> = 2'
+  triggerRules: false
+  exec: <save_<cid>br334FreeCheckAfter_<addlong_<realtime>_3>>
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, More than one return point matched this fight.
+    3: int, 0

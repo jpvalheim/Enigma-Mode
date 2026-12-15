@@ -1,0 +1,2149 @@
+- prefab: LocationProxy
+  type: create
+  filter: hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  data: graveboundCartQuestControllerInitial
+  injectData: true
+  exec:
+  - function: <save_enigma•gravebound•sitePos•<globalkey_enigma•world•id=unbound>_<pos>>
+    condition: >-
+      'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•'
+  spawn:
+  - prefab: piece_groundtorch_blue
+    data: graveboundCartQuestArenaFire
+    pos: 24,0,0
+    triggerRules: false
+  - prefab: piece_groundtorch_blue
+    data: graveboundCartQuestArenaFire
+    pos: -24,0,0
+    triggerRules: false
+  - prefab: piece_groundtorch_blue
+    data: graveboundCartQuestArenaFire
+    pos: 0,24,0
+    triggerRules: false
+  - prefab: piece_groundtorch_blue
+    data: graveboundCartQuestArenaFire
+    pos: 0,-24,0
+    triggerRules: false
+  - prefab: blackmarble_column_2
+    data: graveboundCartQuestArenaStone
+    pos: 22,22,0
+    triggerRules: false
+  - prefab: blackmarble_column_2
+    data: graveboundCartQuestArenaStone
+    pos: -22,-22,0
+    triggerRules: false
+  poke:
+  - prefab: Skull1
+    filter: int, crashedCrystalSkull, 1
+    limit: 1
+    maxDistance: 12
+    maxHeight: 12
+    parameter: graveboundCartQuestRetireCrashedMarker
+    delay: 2
+- prefab: Skull1
+  type: poke, graveboundCartQuestRetireCrashedMarker
+  filter: int, crashedCrystalSkull, 1
+  data: graveboundCartQuestRetiredCrashedMarker
+  injectData: true
+- prefab: Player
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '')
+  type: poke, enigma•death•counted
+  keys: <cid>deathcounter 100;2147483647
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestEligible 1
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestEligible_1>
+  spawn:
+  - prefab: fx_ShieldCharge_5
+  - prefab: vfx_FireWork_ThunderStone
+    pos: 0,0,2
+  poke:
+  - self: true
+    pars: graveboundCartQuestAwakenNear2881, 4
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.GraveboundCartQuest.YourMemorialCallsFindItWithSay>
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>''
+    != '''''
+  type: state, join
+  weight: 1e+30
+  keys: <cid>deathcounter 100;2147483647,<enigmaWorldId>•<cid>claimedCentralGrave 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestEligible 1
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestEligible_1>
+  spawn:
+  - prefab: fx_ShieldCharge_5
+  poke:
+  - self: true
+    pars: graveboundCartQuestAwakenNear2881, 2
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.GraveboundCartQuest.YourMemorialCallsFindItWithSay>
+- prefab: ashwood_pole_1m
+  type: poke, graveboundCartQuestAwakenMemorial
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: piece_groundtorch_blue
+    filterLimit: 2
+    filters:
+    - int, graveboundCartQuestMemorialMarker, 1
+    - string, graveboundCartQuestOwner, <string_longpid>
+    maxDistance: 4
+    maxHeight: 6
+  spawn:
+  - prefab: piece_groundtorch_blue
+    data: graveboundCartQuestMemorialMarker
+    pos: 0,0,2
+    triggerRules: false
+- prefab: Player
+  types:
+  - state, join
+  - poke, enigma•online361•hostJoined
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestActive 1
+  poke:
+  - prefab: LocationProxy
+    filterLimit: 5
+    filters:
+    - int, graveboundCartQuestController, 1
+    - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+    - int, graveboundCartQuestActive, 1
+    - string, graveboundCartQuestOwner, <cid>
+    - int, graveboundCartQuestRun, <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>
+    limit: 1
+    maxDistance: 48
+    maxHeight: 120
+    parameter: graveboundCartQuestReconnectPlayer <zdo> <cid>
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != '''''
+- prefab: LocationProxy
+  type: poke, graveboundCartQuestReconnectPlayer
+  filterLimit: 5
+  filters:
+  - int, graveboundCartQuestController, 1
+  - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  - int, graveboundCartQuestActive, 1
+  - string, graveboundCartQuestOwner, <par2>
+  - int, graveboundCartQuestRun, <load_<globalkey_enigma•world•id=unbound>•<par2>graveboundCartQuestRun=0>
+  data: graveboundCartQuestReconnectPlayer
+  injectData: true
+  poke:
+  - target: <par1>
+    parameter: graveboundCartQuestCachePlayerControllerRoute <zdo> <int_graveboundCartQuestAttempt>
+  - self: true
+    pars: graveboundCartQuestCheckRestartWave, <par2>, <int_graveboundCartQuestAttempt>
+    delay: 1
+- prefab: Player
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '')
+  types:
+  - state, join
+  - poke, enigma•online361•hostJoined
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestActive 1
+  poke:
+  - self: true
+    parameter: enigma•graveboundCart4504•joinResolution
+- prefab: Player
+  type: poke, enigma•graveboundCart4504•joinResolution
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '')
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestActive 1
+  objectsLimit: 1
+  objects:
+  - prefab: Cart
+    filterLimit: 3
+    filters:
+    - int, graveboundCartQuestDeliverable, 1
+    - string, graveboundCartQuestOwner, <cid>
+    - int, graveboundCartQuestRun, <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>
+    maxDistance: 30000
+    maxHeight: 30000
+  poke:
+  - self: true
+    pars: graveboundCartQuestCartEarned, <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>
+- prefab: Player
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '')
+  type: poke, enigma•graveboundCart4504•joinResolution
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestActive 1
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: LocationProxy
+    filterLimit: 4
+    filters:
+    - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+    - int, graveboundCartQuestActive, 1
+    - string, graveboundCartQuestOwner, <cid>
+    - int, graveboundCartQuestRun, <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>
+    maxDistance: 48
+    maxHeight: 120
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestActive_0> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestFailed_1>
+  poke:
+  - self: true
+    pars: graveboundCartQuestAwakenNear2881, 0
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.GraveboundCartQuest.TrialInterruptedRetryAtYourMemorial>
+  fallback: true
+- prefab: Player
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '')
+  type: state, resetcloth
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestEligible 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestOffered 1,<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestActive 1,<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned 1
+  objectsLimit: 1
+  objects:
+  - prefab: ashwood_pole_1m
+    filter: string, longpid, <cid>
+    maxDistance: 7
+    maxHeight: 8
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestOffered_1>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.GraveboundCartQuest.GraveWardenTrialSayGraveboundAcceptAt>
+- prefab: Player
+  condition: (('<trim_<par>>' = 'gravebound decline')) AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '')
+  type: say, gravebound decline
+  weight: 1e+30
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestEligible 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestActive 1,<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned 1
+  objectsLimit: 1
+  objects:
+  - prefab: ashwood_pole_1m
+    filter: string, longpid, <cid>
+    maxDistance: 7
+    maxHeight: 8
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>The trial will wait until you return.</color><enigma•commandHud•upper>
+    3: int, 0
+- prefab: Player
+  condition: ((('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND (('<trim_<par>>' = 'gravebound accept'))) AND (<int_ewp_graveboundCartQuestAwaitingSite=<int_graveboundCartQuestAwaitingSite>>
+    = 0)) AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '')) AND <int_ewp_graveboundCartQuestArrivalPending=<int_graveboundCartQuestArrivalPending>>
+    = 0 AND <owner> != 0 AND 'parent•<connected>' = 'parent•0:0' AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0
+  type: say, gravebound accept
+  weight: 1e+30
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestEligible 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestActive 1,<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned 1
+  objectsLimit: 1
+  objects:
+  - prefab: ashwood_pole_1m
+    filter: string, longpid, <cid>
+    maxDistance: 7
+    maxHeight: 8
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestAccepted_1> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestFailed_0>
+    <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun_<add_<load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>_1>>
+  poke:
+  - self: true
+    pars: graveboundCartQuestMarkAwaitingSite, <cid>
+  - prefab: LocationProxy
+    filter: hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+    limit: 1
+    maxDistance: 2
+    maxHeight: 2
+    pars: graveboundCartQuestRequestTrial, <zdo>, <cid>, <pname>, <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>, geo, <x>, <z>, <y>
+    position: <load_enigma•gravebound•sitePos•<globalkey_enigma•world•id=unbound>>
+  - self: <eq_<pokecount_2=0>_0>
+    pars: graveboundCartQuestFindTrial2782
+  - self: true
+    delay: 8
+    pars: graveboundCartQuestNoSiteFallback, <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>
+  - prefab: ashwood_pole_1m
+    filter: string, longpid, <cid>
+    limit: 1
+    maxDistance: 7
+    maxHeight: 8
+    parameter: graveboundCartQuestRemoveMemorialMarker
+- prefab: ashwood_pole_1m
+  type: poke, graveboundCartQuestRemoveMemorialMarker
+  poke:
+  - prefab: piece_groundtorch_blue
+    filterLimit: 2
+    filters:
+    - int, graveboundCartQuestMemorialMarker, 1
+    - string, graveboundCartQuestOwner, <string_longpid>
+    limit: 1
+    maxDistance: 5
+    maxHeight: 7
+    parameter: graveboundCartQuestRemoveMarker
+- prefab: piece_groundtorch_blue
+  type: poke, graveboundCartQuestRemoveMarker
+  filter: int, graveboundCartQuestMemorialMarker, 1
+  remove: true
+  removeDelay: 0.1
+- prefab: LocationProxy
+  type: poke, graveboundCartQuestRequestTrial
+  filterLimit: 2
+  filters:
+  - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  - int, graveboundCartQuestActive, 1
+  poke:
+  - target: <par1>
+    pars: graveboundCartQuestArenaBusy, <par4>
+- prefab: LocationProxy
+  condition: <int_graveboundCartQuestActive> != 1 AND '<par5=old>' != 'geo'
+  type: poke, graveboundCartQuestRequestTrial
+  filter: hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  bannedFilter: int, graveboundCartQuestActive, 1
+  data: graveboundCartQuestClaimTrial
+  injectData: true
+  exec:
+  - function: <save_enigma•gravebound•sitePos•<globalkey_enigma•world•id=unbound>_<pos>>
+    condition: '''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•'''
+  poke:
+  - target: <par1>
+    parameter: graveboundCartQuestTeleportToTrial <x> <z> <add_2_<y>> <zdo> <add_<int_graveboundCartQuestAttempt>_1> <par4>
+  objectsLimit: 1
+  objects:
+  - prefab: Player
+    filters:
+    - long, playerID, <par2>
+    - int, ewp_graveboundCartQuestAwaitingSite, 1
+    - int, ewp_graveboundCartQuestRun, <par4>
+    filterLimit: 3
+    maxDistance: 30000
+    maxHeight: 30000
+- prefab: LocationProxy
+  condition: <int_graveboundCartQuestActive> != 1
+  type: poke, graveboundCartQuestRequestTrial * * * * geo * * *
+  filter: hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  bannedFilter: int, graveboundCartQuestActive, 1
+  data: graveboundCartQuestClaimTrial
+  injectData: true
+  exec:
+  - function: <save_enigma•gravebound•sitePos•<globalkey_enigma•world•id=unbound>_<pos>>
+    condition: '''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•'''
+  poke:
+  - target: <par1>
+    parameter: graveboundCartQuestTeleportToTrial <x> <z> <add_2_<y>> <zdo> <add_<int_graveboundCartQuestAttempt>_1> <par4>
+  objectsLimit: 1
+  objects:
+  - prefab: Player
+    filters:
+    - long, playerID, <par2>
+    - int, ewp_graveboundCartQuestAwaitingSite, 1
+    - int, ewp_graveboundCartQuestRun, <par4>
+    filterLimit: 3
+    maxDistance: 2
+    maxHeight: 2
+    position: <par6>,<par7>,<par8>
+- prefab: Player
+  type: poke, graveboundCartQuestArenaBusy
+  data: int, ewp_graveboundCartQuestAwaitingSite, 0
+  injectData: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Another player is using the trial arena.
+    3: int, 0
+  poke:
+  - self: true
+    pars: graveboundCartQuestAwakenNear2881, 0
+  condition: <int_ewp_graveboundCartQuestAwaitingSite=<int_graveboundCartQuestAwaitingSite>> = 1 AND <par1> = <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>
+- prefab: Player
+  type: poke, graveboundCartQuestTeleportToTrial
+  data: p293•graveboundCartQuestPlayerControllerRoute
+  injectData: true
+  spawn:
+  - prefab: sfx_charred_mage_spawn_staff
+  - prefab: fx_lightningweapon_hit
+    pos: 0,0,1
+  poke:
+  - self: true
+    pars: graveboundCartQuestDispatchTrial, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>
+    delay: 0.5
+  - self: true
+    pars: graveboundCartQuestArrivalMissing, <par6>, <par4>, <par5>
+    delay: 120
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <int_ewp_graveboundCartQuestAwaitingSite=<int_graveboundCartQuestAwaitingSite>>
+    = 1 AND <par6> = <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>'
+- prefab: Player
+  type: poke, graveboundCartQuestNoSiteFallback
+  filter: int, ewp_graveboundCartQuestAwaitingSite, 1
+  data: int, ewp_graveboundCartQuestAwaitingSite, 0
+  injectData: true
+  poke:
+  - self: true
+    pars: graveboundCartQuestAwakenNear2881, 0
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, No trial site answered; retry at your memorial.
+    3: int, 0
+  condition: <par1> = <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>
+- prefab: Player
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <int_ewp_graveboundCartQuestArrivalPending=<int_graveboundCartQuestArrivalPending>> = 1 AND <int_ewp_graveboundCartQuestArrived=<int_graveboundCartQuestArrived>>
+    = 0 AND <int_ewp_graveboundCartQuestRun=<int_graveboundCartQuestRun>> = <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0> AND 'actor•<zdo>' = 'actor•<string_<enigma•deathRoutes3883•field•cartBody•<eq_m•zidMissing3883_m•<string_ewp_graveboundCartQuestArrivalActor=zidMissing3883>>>>'
+    AND 'peer•<owner>' = 'peer•<long_ewp_graveboundCartQuestArrivalPeer=<long_graveboundCartQuestArrivalPeer>>' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND <long_ewp_graveboundCartQuestArrivalUntil=<long_graveboundCartQuestArrivalUntil>>
+    >= <realtime> AND <distance_<x>,<z>,0_<float_ewp_graveboundCartQuestArrivalX=<float_graveboundCartQuestArrivalX>>,<float_ewp_graveboundCartQuestArrivalZ=<float_graveboundCartQuestArrivalZ>>,0> <= 8 AND <abs_<sub_<y>_<float_ewp_graveboundCartQuestArrivalY=<float_graveboundCartQuestArrivalY>>>>
+    <= 32) AND <par1> = <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>
+  type: poke, graveboundCartQuestConfirmArrival
+  objectsLimit: 1
+  objects:
+  - prefab: LocationProxy
+    filterLimit: 4
+    filters:
+    - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+    - int, graveboundCartQuestActive, 1
+    - string, graveboundCartQuestOwner, <cid>
+    - int, graveboundCartQuestRun, <par1>
+    maxDistance: 48
+    maxHeight: 120
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestActive_1>
+  poke:
+  - prefab: LocationProxy
+    filterLimit: 6
+    filters:
+    - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+    - int, graveboundCartQuestActive, 1
+    - string, graveboundCartQuestOwner, <cid>
+    - int, graveboundCartQuestRun, <par1>
+    - int, graveboundCartQuestStage, 0
+    - int, graveboundCartQuestAttempt, <int_ewp_graveboundCartQuestRouteAttempt=<int_graveboundCartQuestRouteAttempt>>
+    limit: 1
+    maxDistance: 48
+    maxHeight: 120
+    pars: graveboundCartQuestBeginTrial, <cid>, <int_ewp_graveboundCartQuestRouteAttempt=<int_graveboundCartQuestRouteAttempt>>, <par1>
+  data: p293•graveboundCartQuestArrivalConfirmed
+  injectData: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>You’ve reached the Grave Warden’s trial.</color><enigma•commandHud•upper>
+    3: int, 0
+- prefab: Player
+  type: poke, graveboundCartQuestConfirmArrivalProbe
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <int_ewp_graveboundCartQuestArrivalPending=<int_graveboundCartQuestArrivalPending>> = 1 AND <int_ewp_graveboundCartQuestArrived=<int_graveboundCartQuestArrived>>
+    = 0 AND <int_ewp_graveboundCartQuestRun=<int_graveboundCartQuestRun>> = <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0> AND 'actor•<zdo>' = 'actor•<string_<enigma•deathRoutes3883•field•cartBody•<eq_m•zidMissing3883_m•<string_ewp_graveboundCartQuestArrivalActor=zidMissing3883>>>>'
+    AND 'peer•<owner>' = 'peer•<long_ewp_graveboundCartQuestArrivalPeer=<long_graveboundCartQuestArrivalPeer>>' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND <long_ewp_graveboundCartQuestArrivalUntil=<long_graveboundCartQuestArrivalUntil>>
+    >= <realtime>) AND <par1> = <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>
+  poke:
+  - self: true
+    pars: graveboundCartQuestConfirmArrival, <par1>
+  - self: <gt_<par2>_0>
+    pars: graveboundCartQuestConfirmArrivalProbe, <par1>, <sublong_<par2>_1>
+    delay: 2
+- prefab: LocationProxy
+  type: poke, graveboundCartQuestBeginTrial
+  filterLimit: 6
+  filters:
+  - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  - int, graveboundCartQuestActive, 1
+  - int, graveboundCartQuestStage, 0
+  - string, graveboundCartQuestOwner, <par1>
+  - int, graveboundCartQuestAttempt, <par2>
+  - int, graveboundCartQuestRun, <par3>
+  data: graveboundCartQuestStartPlainsWave
+  injectData: true
+  poke:
+  - target: <string_graveboundCartQuestPlayerZdo>
+    parameter: graveboundCartQuestWaveStarted 1 5
+  - self: true
+    delay: 2
+    pars: graveboundCartQuestSpawnPlainsWave, <string_graveboundCartQuestOwner>, <int_graveboundCartQuestAttempt>
+- prefab: LocationProxy
+  type: poke, graveboundCartQuestSpawnPlainsWave
+  filterLimit: 5
+  filters:
+  - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  - int, graveboundCartQuestActive, 1
+  - int, graveboundCartQuestStage, 1
+  - string, graveboundCartQuestOwner, <par1>
+  - int, graveboundCartQuestAttempt, <par2>
+  spawn:
+  - prefab: GoblinBrute
+    data: graveboundCartQuestEnemyWave1
+    pos: 0,17,0
+  - prefab: GoblinShaman
+    data: graveboundCartQuestEnemyWave1
+    pos: 13,10,0
+  - prefab: GoblinShaman
+    data: graveboundCartQuestEnemyWave1
+    pos: -13,10,0
+  - prefab: Goblin
+    data: graveboundCartQuestEnemyWave1
+    pos: 16,-8,0
+  - prefab: Goblin
+    data: graveboundCartQuestEnemyWave1
+    pos: -16,-8,0
+  bannedFilter: int, graveboundCartQuestSpawnedWave, 1
+  data: int, graveboundCartQuestSpawnedWave, 1
+  injectData: true
+- prefab: LocationProxy
+  type: poke, graveboundCartQuestEvaluateWave
+  filterLimit: 6
+  filters:
+  - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  - int, graveboundCartQuestActive, 1
+  - int, graveboundCartQuestStage, 1
+  - int, graveboundCartQuestRemaining, 0
+  - string, graveboundCartQuestOwner, <par1>
+  - int, graveboundCartQuestAttempt, <par2>
+  data: graveboundCartQuestStartMistlandsWave
+  injectData: true
+  spawn:
+  - prefab: vfx_FireWork_BlackCore
+    pos: 0,0,3
+  poke:
+  - self: true
+    delay: 4
+    pars: graveboundCartQuestSpawnMistlandsWave, <string_graveboundCartQuestOwner>, <int_graveboundCartQuestAttempt>
+- prefab: LocationProxy
+  type: poke, graveboundCartQuestSpawnMistlandsWave
+  filterLimit: 5
+  filters:
+  - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  - int, graveboundCartQuestActive, 1
+  - int, graveboundCartQuestStage, 2
+  - string, graveboundCartQuestOwner, <par1>
+  - int, graveboundCartQuestAttempt, <par2>
+  spawn:
+  - prefab: SeekerBrute
+    data: graveboundCartQuestEnemyWave2
+    pos: 0,18,0
+  - prefab: Seeker
+    data: graveboundCartQuestEnemyWave2
+    pos: 14,8,0
+  - prefab: Seeker
+    data: graveboundCartQuestEnemyWave2
+    pos: -14,8,0
+  - prefab: Seeker
+    data: graveboundCartQuestEnemyWave2
+    pos: 12,-12,0
+  - prefab: Gjall
+    data: graveboundCartQuestEnemyWave2
+    pos: -12,-12,8
+  poke:
+  - target: <string_graveboundCartQuestPlayerZdo>
+    parameter: graveboundCartQuestWaveStarted 2 5
+  bannedFilter: int, graveboundCartQuestSpawnedWave, 2
+  data: int, graveboundCartQuestSpawnedWave, 2
+  injectData: true
+- prefab: LocationProxy
+  type: poke, graveboundCartQuestEvaluateWave
+  filterLimit: 6
+  filters:
+  - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  - int, graveboundCartQuestActive, 1
+  - int, graveboundCartQuestStage, 2
+  - int, graveboundCartQuestRemaining, 0
+  - string, graveboundCartQuestOwner, <par1>
+  - int, graveboundCartQuestAttempt, <par2>
+  data: graveboundCartQuestStartAshlandsWave
+  injectData: true
+  spawn:
+  - prefab: vfx_FireWork_SurtlingCore
+    pos: 0,0,3
+  poke:
+  - self: true
+    delay: 4
+    pars: graveboundCartQuestSpawnAshlandsWave, <string_graveboundCartQuestOwner>, <int_graveboundCartQuestAttempt>
+- prefab: LocationProxy
+  type: poke, graveboundCartQuestSpawnAshlandsWave
+  filterLimit: 5
+  filters:
+  - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  - int, graveboundCartQuestActive, 1
+  - int, graveboundCartQuestStage, 3
+  - string, graveboundCartQuestOwner, <par1>
+  - int, graveboundCartQuestAttempt, <par2>
+  spawn:
+  - prefab: Charred_Melee
+    data: graveboundCartQuestEnemyWave3
+    pos: 0,19,0
+  - prefab: Charred_Melee
+    data: graveboundCartQuestEnemyWave3
+    pos: 0,-19,0
+  - prefab: Charred_Archer
+    data: graveboundCartQuestEnemyWave3
+    pos: 15,10,0
+  - prefab: Charred_Archer
+    data: graveboundCartQuestEnemyWave3
+    pos: -15,10,0
+  - prefab: Charred_Mage
+    data: graveboundCartQuestEnemyWave3
+    pos: 15,-10,0
+  - prefab: Morgen_NonSleeping
+    data: graveboundCartQuestEnemyWave3
+    pos: -15,-10,0
+  poke:
+  - target: <string_graveboundCartQuestPlayerZdo>
+    parameter: graveboundCartQuestWaveStarted 3 6
+  bannedFilter: int, graveboundCartQuestSpawnedWave, 3
+  data: int, graveboundCartQuestSpawnedWave, 3
+  injectData: true
+- prefab: Player
+  type: poke, graveboundCartQuestWaveStarted
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.GraveboundCartQuest.WaveDefeatMarkedEnemies>
+- prefab: MonsterAI
+  type: destroy
+  bannedGlobalKeys: enigma•maintenance•creatureCull
+  filterLimit: 1
+  filters:
+  - int, graveboundCartQuestEnemy, 1
+  spawn:
+  - prefab: fx_ShieldCharge_4
+    pos: 0,0,1
+  poke:
+  - prefab: LocationProxy
+    limit: 1
+    maxDistance: 90
+    maxHeight: 150
+    parameter: graveboundCartQuestEnemyDefeated <string_graveboundCartQuestOwner> <int_graveboundCartQuestAttempt> <int_graveboundCartQuestWave>
+    filters:
+    - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+    - string, graveboundCartQuestOwner, <string_graveboundCartQuestOwner>
+    - int, graveboundCartQuestAttempt, <int_graveboundCartQuestAttempt>
+    - int, graveboundCartQuestActive, 1
+    - int, graveboundCartQuestStage, <int_graveboundCartQuestWave>
+    filterLimit: 5
+  condition: "(<int_bf132•owned> != 1)"
+- prefab: LocationProxy
+  type: poke, graveboundCartQuestEnemyDefeated
+  filterLimit: 5
+  filters:
+  - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  - int, graveboundCartQuestActive, 1
+  - string, graveboundCartQuestOwner, <par1>
+  - int, graveboundCartQuestAttempt, <par2>
+  - int, graveboundCartQuestStage, <par3>
+  data: graveboundCartQuestDecrementRemaining
+  injectData: true
+  poke:
+  - self: true
+    delay: 0.1
+    pars: graveboundCartQuestEvaluateWave, <string_graveboundCartQuestOwner>, <int_graveboundCartQuestAttempt>
+- prefab: LocationProxy
+  type: poke, graveboundCartQuestEvaluateWave
+  filterLimit: 6
+  filters:
+  - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  - int, graveboundCartQuestActive, 1
+  - int, graveboundCartQuestStage, 3
+  - int, graveboundCartQuestRemaining, 0
+  - string, graveboundCartQuestOwner, <par1>
+  - int, graveboundCartQuestAttempt, <par2>
+  data: graveboundCartQuestTrialWon
+  injectData: true
+  spawn:
+  - prefab: vfx_FireWork_ThunderStone
+    pos: 0,0,3
+  - prefab: vfx_FireWork_BlackCore
+    pos: 3,0,3
+    delay: 0.3
+  - prefab: vfx_FireWork_SurtlingCore
+    pos: -3,0,3
+    delay: 0.6
+  - prefab: Cart
+    data: graveboundCartQuestRewardCart
+    pos: 0,-8,0
+    rot: 180,0,0
+  poke:
+  - prefab: Cart
+    filterLimit: 4
+    filters:
+    - int, graveboundCartQuestCart, 1
+    - string, graveboundCartQuestOwner, <string_graveboundCartQuestOwner>
+    - int, graveboundCartQuestRun, <int_graveboundCartQuestRun>
+    - int, graveboundCartQuestDeliverable, 1
+    maxDistance: 15
+    maxHeight: 15
+    limit: 1
+    parameter: graveboundCartQuestReportEarned
+  - self: true
+    delay: 3
+    pars: graveboundCartQuestReleaseWonTrial, <string_graveboundCartQuestOwner>, <int_graveboundCartQuestAttempt>
+- prefab: LocationProxy
+  type: poke, graveboundCartQuestReleaseWonTrial
+  filterLimit: 5
+  filters:
+  - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  - int, graveboundCartQuestActive, 1
+  - int, graveboundCartQuestStage, 4
+  - string, graveboundCartQuestOwner, <par1>
+  - int, graveboundCartQuestAttempt, <par2>
+  data: graveboundCartQuestReleaseTrial
+  injectData: true
+- prefab: Player
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND (<par1> = <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>)) AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '')
+  type: poke, graveboundCartQuestCartEarned
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestActive_0> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned_1> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestOffered_0>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.GraveboundCartQuest.HaulOrSailYourMarkedCartHome>
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestActive 1
+- prefab: MonsterAI
+  type: state, step
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: LocationProxy
+    filter: hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+    maxDistance: 60
+    maxHeight: 150
+  poke:
+  - target: <string_graveboundCartQuestControllerZdo>
+    parameter: graveboundCartQuestReplaceEscapedEnemy <string_graveboundCartQuestOwner> <int_graveboundCartQuestAttempt> <int_graveboundCartQuestWave> <zdo>
+  - self: true
+    parameter: graveboundCartQuestRecoverEscapedEnemy
+    delay: 2
+  data: int, graveboundCartQuestRoutePending, 1
+  injectData: true
+  condition: "(<int_graveboundCartQuestEnemy=0> = 1 AND <int_graveboundCartQuestControllerRoute=0> = 1 AND <int_graveboundCartQuestRoutePending=0> = 0) AND (NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != ''))"
+- prefab: MonsterAI
+  type: state, step
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: LocationProxy
+    filter: hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+    maxDistance: 60
+    maxHeight: 150
+  poke:
+  - self: true
+    parameter: graveboundCartQuestMarkRoutePending
+  - self: true
+    parameter: graveboundCartQuestRecoverEscapedEnemy
+  condition: "(<int_graveboundCartQuestEnemy=0> = 1 AND <int_graveboundCartQuestControllerRoute=0> != 1 AND <int_graveboundCartQuestRoutePending=0> = 0) AND (NOT ('<prefab>' = 'TentaRoot' AND <int_enigma•bell•part> = 1 AND '<string_enigma•bell•identity>' != ''))"
+- prefab: MonsterAI
+  type: poke, graveboundCartQuestMarkRoutePending
+  filters:
+  - int, graveboundCartQuestEnemy, 1
+  - int, graveboundCartQuestRoutePending, 0
+  data: int, graveboundCartQuestRoutePending, 1
+  injectData: true
+- prefab: MonsterAI
+  type: poke, graveboundCartQuestRecoverEscapedEnemy
+  filterLimit: 2
+  filters:
+  - int, graveboundCartQuestEnemy, 1
+  - int, graveboundCartQuestRoutePending, 1
+  poke:
+  - prefab: LocationProxy
+    filterLimit: 5
+    filters:
+    - int, graveboundCartQuestController, 1
+    - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+    - int, graveboundCartQuestActive, 1
+    - string, graveboundCartQuestOwner, <string_graveboundCartQuestOwner>
+    - int, graveboundCartQuestAttempt, <int_graveboundCartQuestAttempt>
+    limit: 1
+    maxDistance: 30000
+    maxHeight: 12000
+    parameter: graveboundCartQuestRecoverEscapedEnemy <string_graveboundCartQuestOwner> <int_graveboundCartQuestAttempt> <int_graveboundCartQuestWave> <zdo>
+- prefab: LocationProxy
+  type: poke, graveboundCartQuestRecoverEscapedEnemy
+  filterLimit: 5
+  filters:
+  - int, graveboundCartQuestController, 1
+  - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  - int, graveboundCartQuestActive, 1
+  - string, graveboundCartQuestOwner, <par1>
+  - int, graveboundCartQuestAttempt, <par2>
+  data: graveboundCartQuestControllerRouteIdentity
+  injectData: true
+  poke:
+  - target: <par4>
+    parameter: graveboundCartQuestCacheControllerRoute <zdo> <par2>
+  - self: true
+    parameter: graveboundCartQuestReplaceEscapedEnemy <par1> <par2> <par3> <par4>
+- prefab: MonsterAI
+  type: poke, graveboundCartQuestCacheControllerRoute
+  filterLimit: 2
+  filters:
+  - int, graveboundCartQuestEnemy, 1
+  - int, graveboundCartQuestAttempt, <par2>
+  data: graveboundCartQuestEnemyControllerRoute
+  injectData: true
+- prefab: LocationProxy
+  type: poke, graveboundCartQuestReplaceEscapedEnemy
+  filterLimit: 7
+  filters:
+  - int, graveboundCartQuestController, 1
+  - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  - int, graveboundCartQuestActive, 1
+  - string, graveboundCartQuestOwner, <par1>
+  - int, graveboundCartQuestAttempt, <par2>
+  - int, graveboundCartQuestStage, 1;3
+  - int, graveboundCartQuestStage, <par3>
+  poke:
+  - target: <par4>
+    parameter: graveboundCartQuestCleanupEnemy
+  - self: true
+    parameter: graveboundCartQuestSpawnReplacement <par1> <par2> <par3>
+    delay: 1
+- prefab: Player
+  type: state, death
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestActive 1
+  poke:
+  - self: true
+    parameter: graveboundCartQuestFailDeathDispatch
+  - self: true
+    parameter: graveboundCartQuestFailDeathOutcome
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != '''''
+- prefab: Player
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '')
+  type: poke, graveboundCartQuestFailDeathOutcome
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestActive_0> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestFailed_1> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestOffered_0>
+  poke:
+  - self: true
+    pars: graveboundCartQuestAwakenNear2881, 2
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.GraveboundCartQuest.TrialLostReturnToYourMemorialTo>
+- prefab: Player
+  filter: int, ewp_graveboundCartQuestControllerRoute, 1
+  poke:
+  - self: true
+    parameter: enigma•gravebound•markFailurePending
+  - target: <string_<enigma•deathRoutes3883•field•cartController•<eq_m•zidMissing3883_m•<string_ewp_graveboundCartQuestControllerZdo=zidMissing3883>>>>
+    parameter: graveboundCartQuestFailTrialExact <cid> <int_ewp_graveboundCartQuestRouteAttempt=<int_graveboundCartQuestRouteAttempt>> <zdo>
+  - self: true
+    parameter: graveboundCartQuestRecoverFailTrial
+    delay: 2
+  types:
+  - poke, graveboundCartQuestFailDeathDispatch
+  - poke, graveboundCartQuestFailLeaveDispatch
+  - poke, graveboundCartQuestFailBoundaryDispatch
+- prefab: Player
+  bannedFilter: int, ewp_graveboundCartQuestControllerRoute, 1
+  poke:
+  - self: true
+    parameter: enigma•gravebound•markFailurePending
+  - self: true
+    parameter: graveboundCartQuestRecoverFailTrial
+  types:
+  - poke, graveboundCartQuestFailDeathDispatch
+  - poke, graveboundCartQuestFailLeaveDispatch
+  - poke, graveboundCartQuestFailBoundaryDispatch
+- prefab: Player
+  type: state, leave
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestActive 1
+  poke:
+  - self: true
+    parameter: graveboundCartQuestFailLeaveDispatch
+  - self: true
+    parameter: graveboundCartQuestFailLeaveOutcome
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != '''''
+- prefab: Player
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '')
+  type: poke, graveboundCartQuestFailLeaveOutcome
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestActive_0> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestFailed_1> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestOffered_0>
+- prefab: Player
+  type: state, step
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestActive 1
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: LocationProxy
+    filter: hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+    maxDistance: 48
+    maxHeight: 120
+  poke:
+  - self: true
+    parameter: graveboundCartQuestFailBoundaryDispatch
+  - self: true
+    parameter: graveboundCartQuestFailBoundaryOutcome
+  condition: '''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<globalkey_enigma•world•id=unbound>'' != '''''
+- prefab: Player
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '')
+  type: poke, graveboundCartQuestFailBoundaryOutcome
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestActive_0> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestFailed_1> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestOffered_0>
+  poke:
+  - self: true
+    pars: graveboundCartQuestAwakenNear2881, 0
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.GraveboundCartQuest.YouLeftTheArenaRetryAtYour>
+- prefab: Player
+  type: poke, graveboundCartQuestRecoverFailTrial
+  filter: int, ewp_graveboundCartQuestFailurePending, 1
+  poke:
+  - prefab: LocationProxy
+    filterLimit: 5
+    filters:
+    - int, graveboundCartQuestController, 1
+    - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+    - int, graveboundCartQuestActive, 1
+    - string, graveboundCartQuestOwner, <cid>
+    - int, graveboundCartQuestRun, <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>
+    limit: 1
+    maxDistance: 2
+    maxHeight: 2
+    parameter: graveboundCartQuestRecoverFailTrial <cid> <zdo>
+    position: <load_enigma•gravebound•sitePos•<globalkey_enigma•world•id=unbound>>
+  - self: <eq_<pokecount_1=0>_0>
+    pars: graveboundCartQuestRecoverFailLegacy2796
+- prefab: LocationProxy
+  type: poke, graveboundCartQuestRecoverFailTrial
+  filterLimit: 4
+  filters:
+  - int, graveboundCartQuestController, 1
+  - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  - int, graveboundCartQuestActive, 1
+  - string, graveboundCartQuestOwner, <par1>
+  data: graveboundCartQuestControllerRouteIdentity
+  injectData: true
+  poke:
+  - target: <par2>
+    parameter: graveboundCartQuestCachePlayerControllerRoute <zdo> <int_graveboundCartQuestAttempt>
+  - self: true
+    parameter: graveboundCartQuestFailTrialExact <par1> <int_graveboundCartQuestAttempt> <par2>
+- prefab: Player
+  type: poke, graveboundCartQuestCachePlayerControllerRoute
+  data: p293•graveboundCartQuestPlayerControllerRouteFromRecovery
+  injectData: true
+- prefab: Player
+  type: poke, graveboundCartQuestFailureAccepted
+  data: p293•graveboundCartQuestFailureAccepted
+  injectData: true
+- prefab: LocationProxy
+  type: poke, graveboundCartQuestFailTrialExact
+  filterLimit: 5
+  filters:
+  - int, graveboundCartQuestController, 1
+  - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  - int, graveboundCartQuestActive, 1
+  - string, graveboundCartQuestOwner, <par1>
+  - int, graveboundCartQuestAttempt, <par2>
+  data: graveboundCartQuestReleaseTrial
+  injectData: true
+  poke:
+  - target: <par3>
+    parameter: graveboundCartQuestFailureAccepted
+  - prefab: MonsterAI
+    filterLimit: 3
+    filters:
+    - int, graveboundCartQuestEnemy, 1
+    - string, graveboundCartQuestOwner, <string_graveboundCartQuestOwner>
+    - int, graveboundCartQuestAttempt, <int_graveboundCartQuestAttempt>
+    limit: 30
+    maxDistance: 100
+    maxHeight: 160
+    parameter: graveboundCartQuestCleanupEnemy
+    delay: 0.2
+  - prefab: Cart
+    filterLimit: 3
+    filters:
+    - int, graveboundCartQuestCart, 1
+    - string, graveboundCartQuestOwner, <string_graveboundCartQuestOwner>
+    - int, graveboundCartQuestAttempt, <int_graveboundCartQuestAttempt>
+    limit: 2
+    maxDistance: 100
+    maxHeight: 160
+    parameter: graveboundCartQuestCleanupCart
+    delay: 0.2
+  condition: <int_graveboundCartQuestStage> < 4
+- type: time, hour
+  condition: >-
+    'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'p•<load_enigma•gravebound•sitePos•<globalkey_enigma•world•id=unbound>>' != 'p•'
+  poke:
+  - prefab: LocationProxy
+    filterLimit: 2
+    filters:
+    - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+    - int, graveboundCartQuestActive, 1
+    position: <load_enigma•gravebound•sitePos•<globalkey_enigma•world•id=unbound>>
+    limit: 1
+    maxDistance: 2
+    maxHeight: 2
+    parameter: graveboundCartQuestCheckStaleLock
+- type: time, hour
+  condition: >-
+    'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'p•<load_enigma•gravebound•sitePos•<globalkey_enigma•world•id=unbound>>' = 'p•'
+  bannedGlobalKeys: enigma•gravebound•legacySiteChecked
+  command: setkey enigma•gravebound•legacySiteChecked
+  poke:
+  - prefab: LocationProxy
+    filter: hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+    limit: 1
+    maxDistance: 30000
+    maxHeight: 12000
+    parameter: enigma•gravebound•registerStaleCheckSite
+- prefab: LocationProxy
+  type: poke, enigma•gravebound•registerStaleCheckSite
+  filter: hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  condition: >-
+    'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•'
+  exec: <save_enigma•gravebound•sitePos•<globalkey_enigma•world•id=unbound>_<pos>>
+  poke:
+  - self: <eq_<int_graveboundCartQuestActive>_1>
+    parameter: graveboundCartQuestCheckStaleLock
+- prefab: LocationProxy
+  type: poke, graveboundCartQuestCheckStaleLock
+  filterLimit: 2
+  filters:
+  - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  - int, graveboundCartQuestActive, 1
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Player
+    maxDistance: 50
+    maxHeight: 130
+    filter: long, playerID, <string_graveboundCartQuestOwner>
+  data: graveboundCartQuestReleaseTrial
+  injectData: true
+  poke:
+  - prefab: MonsterAI
+    filterLimit: 3
+    filters:
+    - int, graveboundCartQuestEnemy, 1
+    - string, graveboundCartQuestOwner, <string_graveboundCartQuestOwner>
+    - int, graveboundCartQuestAttempt, <int_graveboundCartQuestAttempt>
+    limit: 30
+    maxDistance: 100
+    maxHeight: 160
+    parameter: graveboundCartQuestCleanupEnemy
+    delay: 0.2
+  - prefab: Cart
+    filterLimit: 3
+    filters:
+    - int, graveboundCartQuestCart, 1
+    - string, graveboundCartQuestOwner, <string_graveboundCartQuestOwner>
+    - int, graveboundCartQuestAttempt, <int_graveboundCartQuestAttempt>
+    limit: 2
+    maxDistance: 100
+    maxHeight: 160
+    parameter: graveboundCartQuestCleanupCart
+    delay: 0.2
+  condition: <int_graveboundCartQuestStage> < 4 AND (<int_graveboundCartQuestStage> != 0 OR <long_graveboundCartQuestAdmissionUntil> < <realtime>)
+- prefab: MonsterAI
+  type: poke, graveboundCartQuestCleanupEnemy
+  filter: int, graveboundCartQuestEnemy, 1
+  remove: true
+  removeDelay: 0.1
+  poke:
+  - self: true
+    pars: enigma•terminal•commit•2ed3b93e9a27, <par1>
+- prefab: Cart
+  type: poke, graveboundCartQuestCleanupCart
+  filter: int, graveboundCartQuestCart, 1
+  remove: true
+  removeDelay: 0.1
+  poke:
+  - self: true
+    pars: enigma•terminal•commit•cf8cdb74bc91, <par1>
+- prefab: Player
+  type: state, step
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '')
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned 1
+  objectsLimit: 1
+  objects:
+  - prefab: ashwood_pole_1m
+    filter: string, longpid, <cid>
+    maxDistance: 8
+    maxHeight: 10
+  poke:
+  - prefab: Cart
+    filterLimit: 3
+    filters:
+    - int, graveboundCartQuestCart, 1
+    - string, graveboundCartQuestOwner, <cid>
+    - int, graveboundCartQuestRun, <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>
+    maxDistance: 8
+    maxHeight: 10
+    limit: 1
+    pars: graveboundCartQuestMarkCartDelivered, <zdo>, <cid>, <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>
+- prefab: Cart
+  type: poke, graveboundCartQuestMarkCartDelivered
+  filterLimit: 4
+  filters:
+  - int, graveboundCartQuestCart, 1
+  - int, graveboundCartQuestDeliverable, 1
+  - string, graveboundCartQuestOwner, <par2>
+  - int, graveboundCartQuestRun, <par3>
+  objectsLimit: 1;1
+  objects:
+  - prefab: ashwood_pole_1m
+    filter: string, longpid, <par2>
+    maxDistance: 8
+    maxHeight: 10
+  poke:
+  - self: true
+    parameter: graveboundCartQuestCommitDelivered
+  - self: true
+    pars: graveboundCartQuestReceipt, <par1>, <par2>, <par3>
+- prefab: Player
+  condition: (('<trim_<par>>' = 'gravebound familiar')) AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '')
+  type: say, gravebound familiar
+  weight: 1e+30
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestFamiliarUnlocked 1
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Return a Gravebound Cart to unlock your Guardian.
+    3: int, 0
+- prefab: Player
+  condition: (('<trim_<par>>' = 'gravebound familiar')) AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '') AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'
+    AND <owner> != 0
+  type: say, gravebound familiar
+  weight: 1e+30
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestFamiliarUnlocked 1
+  poke:
+  - prefab: Charred_Melee_Dyrnwyn
+    filterLimit: 2
+    filters:
+    - int, graveboundCartQuestGuardian, 1
+    - string, graveboundCartQuestOwner, <cid>
+    limit: 1
+    maxDistance: 30000
+    maxHeight: 12000
+    pars: graveboundCartQuestRecallGuardian, <add_<x>_<mul_0.5_<sin_<rad>>>>, <add_<z>_<mul_0.5_<cos_<rad>>>>, <add_2_<y>>, <cid>, <load_<globalkey_enigma•world•id=unbound>•<cid>•enigma•gravebound•familiarRequest>, <globalkey_enigma•world•id=unbound>
+  - self: true
+    pars: gcart•familiarResult, <load_<globalkey_enigma•world•id=unbound>•<cid>•enigma•gravebound•familiarRequest>
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>•enigma•gravebound•familiarRequest_<ticks>•<randi_1_2147483647>> <clear_<globalkey_enigma•world•id=unbound>•<cid>•enigma•gravebound•familiarAccepted>
+- prefab: Player
+  type: poke, gcart•familiarResult
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestFamiliarUnlocked 1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<par1>'' != '''' AND ''<par1>'' = ''<load_<globalkey_enigma•world•id=unbound>•<cid>•enigma•gravebound•familiarRequest>''
+    AND ''<load_<globalkey_enigma•world•id=unbound>•<cid>•enigma•gravebound•familiarAccepted>'' = ''<par1>'''
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>•enigma•gravebound•familiarRequest> <clear_<globalkey_enigma•world•id=unbound>•<cid>•enigma•gravebound•familiarAccepted>
+  spawn:
+  - prefab: vfx_Place_bed
+  - prefab: sfx_haldor_yea
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Calling your Gravebound Guardian.</color><enigma•commandHud•upper>
+    3: int, 0
+- prefab: Player
+  type: poke, gcart•familiarResult
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestFamiliarUnlocked 1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''<par1>'' != '''' AND ''<par1>'' = ''<load_<globalkey_enigma•world•id=unbound>•<cid>•enigma•gravebound•familiarRequest>''
+    AND ''<load_<globalkey_enigma•world•id=unbound>•<cid>•enigma•gravebound•familiarAccepted>'' != ''<par1>'''
+  exec: <clear_<globalkey_enigma•world•id=unbound>•<cid>•enigma•gravebound•familiarRequest> <clear_<globalkey_enigma•world•id=unbound>•<cid>•enigma•gravebound•familiarAccepted>
+  spawn:
+  - prefab: sfx_charred_mage_spawn_staff
+  - prefab: fx_lightningweapon_hit
+    pos: 0,0,1
+  - prefab: Charred_Melee_Dyrnwyn
+    data: graveboundCartQuestGuardian
+    pos: 0,0.5,2
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Calling your Gravebound Guardian.</color><enigma•commandHud•upper>
+    3: int, 0
+- prefab: Charred_Melee_Dyrnwyn
+  type: poke, graveboundCartQuestRecallGuardian
+  filter: int, graveboundCartQuestGuardian, 1
+  spawn:
+  - prefab: sfx_charred_mage_spawn_staff
+  - prefab: fx_lightningweapon_hit
+    pos: 0,0,1
+  data: graveboundCartQuestRecallGuardian
+  injectData: false
+  condition: '''cid•<par4>'' = ''cid•<string_graveboundCartQuestOwner>'' AND ''<par4>'' != '''' AND ''<par4>'' != ''0'' AND ''<par5>'' != '''' AND ''<par5>'' = ''<load_<globalkey_enigma•world•id=unbound>•<par4>•enigma•gravebound•familiarRequest>''
+    AND ''world•<par6>'' = ''world•<globalkey_enigma•world•id=unbound>'''
+  exec: <save_<globalkey_enigma•world•id=unbound>•<par4>•enigma•gravebound•familiarAccepted_<par5>>
+- name: graveboundCartQuestControllerInitial
+  ints:
+  - graveboundCartQuestController, 1
+  - graveboundCartQuestActive, 0
+  - graveboundCartQuestStage, 0
+  - graveboundCartQuestRemaining, 0
+  - graveboundCartQuestAttempt, 0
+  strings:
+  - graveboundCartQuestControllerZdo, <zdo>
+  - graveboundCartQuestOwner, <none>
+  - graveboundCartQuestPlayerZdo, <none>
+  - graveboundCartQuestPlayerName, <none>
+- name: graveboundCartQuestRetiredCrashedMarker
+  ints:
+  - crashedCrystalSkull, 0
+  - graveboundCartQuestRetiredCrashedMarker, 1
+- name: graveboundCartQuestArenaFire
+  ints:
+  - graveboundCartQuestArenaAsset, 1
+  - HasFields, 1
+  - HasFieldsWearNTear, 1
+  - Fireplace.m_infiniteFuel, 1
+  - Fireplace.m_disableCoverCheck, 1
+  - Fireplace.m_canTurnOff, 0
+  - Piece.m_canBeRemoved, 0
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+- name: graveboundCartQuestArenaStone
+  ints:
+  - graveboundCartQuestArenaAsset, 1
+  - HasFields, 1
+  - HasFieldsWearNTear, 1
+  - Piece.m_canBeRemoved, 0
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+- name: graveboundCartQuestMemorialMarker
+  ints:
+  - graveboundCartQuestMemorialMarker, 1
+  - HasFields, 1
+  - HasFieldsWearNTear, 1
+  - Fireplace.m_infiniteFuel, 1
+  - Fireplace.m_disableCoverCheck, 1
+  - Fireplace.m_canTurnOff, 0
+  - Piece.m_canBeRemoved, 0
+  strings:
+  - graveboundCartQuestOwner, <string_longpid>
+  - Piece.m_name, <enigmaText.Display281.GraveboundCallFor.d1cf20daa15b>
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+- name: graveboundCartQuestClaimTrial
+  ints:
+  - graveboundCartQuestActive, 1
+  - graveboundCartQuestStage, 0
+  - graveboundCartQuestRemaining, 0
+  - graveboundCartQuestAttempt, <add_<int_graveboundCartQuestAttempt>_1>
+  - graveboundCartQuestRun, <par4>
+  - graveboundCartQuestSpawnedWave, 0
+  strings:
+  - graveboundCartQuestPlayerZdo, <par1>
+  - graveboundCartQuestOwner, <par2>
+  - graveboundCartQuestPlayerName, <par3>
+  longs:
+  - graveboundCartQuestAdmissionUntil, <addlong_<realtime>_120>
+- name: graveboundCartQuestReconnectPlayer
+  strings:
+  - graveboundCartQuestPlayerZdo, <par1>
+  - graveboundCartQuestControllerZdo, <zdo>
+- name: graveboundCartQuestControllerRouteIdentity
+  strings:
+  - graveboundCartQuestControllerZdo, <zdo>
+- name: graveboundCartQuestPlayerControllerRoute
+  ints:
+  - graveboundCartQuestAwaitingSite, 0
+  - graveboundCartQuestControllerRoute, 1
+  - graveboundCartQuestRouteAttempt, <par5>
+  - graveboundCartQuestFailurePending, 0
+  - graveboundCartQuestArrivalPending, 1
+  strings:
+  - graveboundCartQuestControllerZdo, <par4>
+  - graveboundCartQuestArrivalActor, <zdo>
+  longs:
+  - graveboundCartQuestArrivalPeer, <owner>
+  - graveboundCartQuestArrivalUntil, <addlong_<realtime>_120>
+  floats:
+  - graveboundCartQuestArrivalX, <par1>
+  - graveboundCartQuestArrivalZ, <par2>
+  - graveboundCartQuestArrivalY, <par3>
+- name: graveboundCartQuestPlayerControllerRouteFromRecovery
+  ints:
+  - graveboundCartQuestControllerRoute, 1
+  - graveboundCartQuestRouteAttempt, <par2>
+  strings:
+  - graveboundCartQuestControllerZdo, <par1>
+- name: graveboundCartQuestFailurePending
+  ints:
+  - graveboundCartQuestFailurePending, 1
+- name: graveboundCartQuestFailureAccepted
+  ints:
+  - graveboundCartQuestFailurePending, 0
+- name: graveboundCartQuestStartPlainsWave
+  ints:
+  - graveboundCartQuestStage, 1
+  - graveboundCartQuestRemaining, 5
+- name: graveboundCartQuestStartMistlandsWave
+  ints:
+  - graveboundCartQuestStage, 2
+  - graveboundCartQuestRemaining, 5
+- name: graveboundCartQuestStartAshlandsWave
+  ints:
+  - graveboundCartQuestStage, 3
+  - graveboundCartQuestRemaining, 6
+- name: graveboundCartQuestDecrementRemaining
+  ints:
+  - graveboundCartQuestRemaining, <max_0_<sub_<int_graveboundCartQuestRemaining>_1>>
+- name: graveboundCartQuestTrialWon
+  ints:
+  - graveboundCartQuestActive, 1
+  - graveboundCartQuestStage, 4
+  - graveboundCartQuestRemaining, 0
+- name: graveboundCartQuestReleaseTrial
+  ints:
+  - graveboundCartQuestActive, 0
+  - graveboundCartQuestStage, 0
+  - graveboundCartQuestRemaining, 0
+  strings:
+  - graveboundCartQuestControllerZdo, <zdo>
+- name: graveboundCartQuestEnemyWave1
+  ints:
+  - graveboundCartQuestEnemy, 1
+  - graveboundCartQuestWave, 1
+  - graveboundCartQuestAttempt, <int_graveboundCartQuestAttempt>
+  - graveboundCartQuestControllerRoute, 1
+  - graveboundCartQuestRoutePending, 0
+  - level, 2
+  - thisBlocksEmpowerSystem, 1
+  strings:
+  - graveboundCartQuestOwner, <string_graveboundCartQuestOwner>
+  - graveboundCartQuestControllerZdo, <string_graveboundCartQuestControllerZdo>
+- name: graveboundCartQuestEnemyWave2
+  ints:
+  - graveboundCartQuestEnemy, 1
+  - graveboundCartQuestWave, 2
+  - graveboundCartQuestAttempt, <int_graveboundCartQuestAttempt>
+  - graveboundCartQuestControllerRoute, 1
+  - graveboundCartQuestRoutePending, 0
+  - level, 2
+  - thisBlocksEmpowerSystem, 1
+  strings:
+  - graveboundCartQuestOwner, <string_graveboundCartQuestOwner>
+  - graveboundCartQuestControllerZdo, <string_graveboundCartQuestControllerZdo>
+- name: graveboundCartQuestEnemyWave3
+  ints:
+  - graveboundCartQuestEnemy, 1
+  - graveboundCartQuestWave, 3
+  - graveboundCartQuestAttempt, <int_graveboundCartQuestAttempt>
+  - graveboundCartQuestControllerRoute, 1
+  - graveboundCartQuestRoutePending, 0
+  - level, 3
+  - thisBlocksEmpowerSystem, 1
+  strings:
+  - graveboundCartQuestOwner, <string_graveboundCartQuestOwner>
+  - graveboundCartQuestControllerZdo, <string_graveboundCartQuestControllerZdo>
+- name: graveboundCartQuestEnemyControllerRoute
+  ints:
+  - graveboundCartQuestControllerRoute, 1
+  strings:
+  - graveboundCartQuestControllerZdo, <par1>
+- name: graveboundCartQuestRewardCart
+  ints:
+  - graveboundCartQuestCart, 1
+  - graveboundCartQuestDeliverable, 1
+  - graveboundCartQuestAttempt, <int_graveboundCartQuestAttempt>
+  - dataAdjusted, 1
+  - HasFields, 1
+  - HasFieldsWearNTear, 1
+  - Container.m_height, 4
+  - Container.m_width, 8
+  - graveboundCartQuestRun, <int_graveboundCartQuestRun>
+  strings:
+  - graveboundCartQuestOwner, <string_graveboundCartQuestOwner>
+  - Vagon.m_name, <enigmaText.Display281.sGraveboundCart.7f08e4de2f46>
+  - Container.m_name, <enigmaText.Display281.sGraveboundCart.7f08e4de2f46>
+  - graveboundCartQuestControllerZdo, <zdo>
+  floats:
+  - WearNTear.m_health, 4000
+  - health, 4000
+  - Vagon.m_itemWeightMassFactor, 0.03
+- name: graveboundCartQuestDeliveredCart
+  ints:
+  - graveboundCartQuestDeliverable, 0
+  - graveboundCartQuestDelivered, 1
+- name: graveboundCartQuestGuardian
+  ints:
+  - graveboundCartQuestGuardian, 1
+  - tamed, 1
+  - level, 3
+  - hasName, 1
+  - thisBlocksEmpowerSystem, 1
+  strings:
+  - graveboundCartQuestOwner, <cid>
+  - Humanoid.m_name, <enigmaText.Display281.SGraveboundGuardian.def7116831d6>
+  floats:
+  - max_health, 20000
+  - Humanoid.m_health, 19999
+  - MonsterAI.m_maxChaseDistance, 80
+  - MonsterAI.m_viewRange, 40
+  - MonsterAI.m_viewAngle, 359
+- name: graveboundCartQuestRecallGuardian
+  position: <par1>,<par2>,<par3>
+  vecs:
+  - spawnpoint, <par1>,<par2>,<par3>
+  ints:
+  - graveboundCartQuestGuardian, 1
+  - tamed, 1
+  strings:
+  - graveboundCartQuestOwner, <string_graveboundCartQuestOwner>
+  - Humanoid.m_name, <string_Humanoid.m_name>
+- prefab: Player
+  type: poke, enigma•gravebound•markFailurePending
+  data: p293•graveboundCartQuestFailurePending
+  injectData: true
+- prefab: MonsterAI
+  type: poke, enigma•terminal•commit•2ed3b93e9a27
+  data: int, graveboundCartQuestEnemy, 0
+  injectData: true
+- prefab: Cart
+  type: poke, enigma•terminal•commit•cf8cdb74bc91
+  data: int, graveboundCartQuestCart, 0
+  injectData: true
+- prefab: Player
+  type: poke, graveboundCartQuestMarkAwaitingSite
+  condition: (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<par1>' = 'cid•<cid>') AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>'
+    != '')) AND <int_ewp_graveboundCartQuestArrivalPending=<int_graveboundCartQuestArrivalPending>> = 0
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestEligible 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestActive 1,<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned 1
+  data: p293•graveboundCartQuestAwaitingRun
+  injectData: true
+- prefab: LocationProxy
+  type: poke, graveboundCartQuestSpawnReplacement
+  filterLimit: 7
+  filters:
+  - int, graveboundCartQuestController, 1
+  - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  - int, graveboundCartQuestActive, 1
+  - string, graveboundCartQuestOwner, <par1>
+  - int, graveboundCartQuestAttempt, <par2>
+  - int, graveboundCartQuestStage, 1
+  - int, graveboundCartQuestStage, <par3>
+  spawn:
+  - prefab: GoblinBrute
+    data: graveboundCartQuestEnemyWave1
+    pos: 0,16,0
+- prefab: LocationProxy
+  type: poke, graveboundCartQuestSpawnReplacement
+  filterLimit: 7
+  filters:
+  - int, graveboundCartQuestController, 1
+  - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  - int, graveboundCartQuestActive, 1
+  - string, graveboundCartQuestOwner, <par1>
+  - int, graveboundCartQuestAttempt, <par2>
+  - int, graveboundCartQuestStage, 2
+  - int, graveboundCartQuestStage, <par3>
+  spawn:
+  - prefab: SeekerBrute
+    data: graveboundCartQuestEnemyWave2
+    pos: 0,16,0
+- prefab: LocationProxy
+  type: poke, graveboundCartQuestSpawnReplacement
+  filterLimit: 7
+  filters:
+  - int, graveboundCartQuestController, 1
+  - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  - int, graveboundCartQuestActive, 1
+  - string, graveboundCartQuestOwner, <par1>
+  - int, graveboundCartQuestAttempt, <par2>
+  - int, graveboundCartQuestStage, 3
+  - int, graveboundCartQuestStage, <par3>
+  spawn:
+  - prefab: Charred_Melee
+    data: graveboundCartQuestEnemyWave3
+    pos: 0,16,0
+- name: graveboundCartQuestAwaitingRun
+  ints:
+  - graveboundCartQuestAwaitingSite, 1
+  - graveboundCartQuestRun, <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>
+  - graveboundCartQuestArrived, 0
+- prefab: Player
+  type: poke, graveboundCartQuestArrivalMissing
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <par1> = <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>) AND ('<globalkey_enigma•world•id=unbound>'
+    != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '') AND <int_ewp_graveboundCartQuestArrivalPending=<int_graveboundCartQuestArrivalPending>> = 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestActive 1,<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned 1
+  poke:
+  - target: <par2>
+    pars: graveboundCartQuestFailTrialExact, <cid>, <par3>, <zdo>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.GraveboundCartQuest.TrialArrivalFailedRetryAtYourMemorial>
+  filter: int, ewp_graveboundCartQuestArrived, 0
+  data: int, ewp_graveboundCartQuestArrivalPending, 0
+  injectData: true
+- prefab: Cart
+  type: poke, graveboundCartQuestReportEarned
+  filter: int, graveboundCartQuestDeliverable, 1
+  poke:
+  - prefab: Player
+    filter: long, playerID, <string_graveboundCartQuestOwner>
+    maxDistance: 30000
+    maxHeight: 30000
+    limit: 1
+    pars: graveboundCartQuestCartEarned, <int_graveboundCartQuestRun>
+- prefab: Cart
+  type: poke, graveboundCartQuestCommitDelivered
+  filter: int, graveboundCartQuestDeliverable, 1
+  data: graveboundCartQuestDeliveredCart
+  injectData: true
+- prefab: Cart
+  types:
+  - poke, graveboundCartQuestReceipt
+  - poke, graveboundCartQuestMarkCartDelivered
+  filterLimit: 3
+  filters:
+  - int, graveboundCartQuestDelivered, 1
+  - string, graveboundCartQuestOwner, <par2>
+  - int, graveboundCartQuestRun, <par3>
+  poke:
+  - target: <par1>
+    pars: graveboundCartQuestAcceptDelivery, <zdo>, <par2>, <par3>
+  bannedFilter: int, graveboundCartQuestRewarded, 1
+- prefab: Player
+  type: poke, graveboundCartQuestAcceptDelivery
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<par2>' = 'cid•<cid>' AND <par3> = <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>) AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '')
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned 1
+  objectsLimit: 2;2
+  objects:
+  - prefab: ashwood_pole_1m
+    filter: string, longpid, <cid>
+    maxDistance: 8
+    maxHeight: 10
+  - prefab: Cart
+    filterLimit: 3
+    filters:
+    - int, graveboundCartQuestDelivered, 1
+    - string, graveboundCartQuestOwner, <cid>
+    - int, graveboundCartQuestRun, <par3>
+    maxDistance: 8
+    maxHeight: 10
+    bannedFilter: int, graveboundCartQuestRewarded, 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestFamiliarUnlocked 1
+  poke:
+  - target: <par1>
+    pars: graveboundCartQuestClaimReward, <zdo>, <cid>, <par3>
+- prefab: Player
+  type: poke, graveboundCartQuestAcceptDelivery
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<par2>' = 'cid•<cid>' AND <par3> = <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>) AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '')
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned 1,<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestFamiliarUnlocked 1
+  objects:
+  - prefab: ashwood_pole_1m
+    filter: string, longpid, <cid>
+    maxDistance: 8
+    maxHeight: 10
+  - prefab: Cart
+    filterLimit: 3
+    filters:
+    - int, graveboundCartQuestDelivered, 1
+    - string, graveboundCartQuestOwner, <cid>
+    - int, graveboundCartQuestRun, <par3>
+    maxDistance: 8
+    maxHeight: 10
+    bannedFilter: int, graveboundCartQuestRewarded, 1
+  poke:
+  - target: <par1>
+    pars: gcartCCLXXXVI•begin, <zdo>, <cid>, <par3>, <globalkey_enigma•world•id=unbound>
+- prefab: Cart
+  type: destroy
+  filter: int, graveboundCartQuestDeliverable, 1
+  poke:
+  - prefab: Player
+    filter: long, playerID, <string_graveboundCartQuestOwner>
+    maxDistance: 30000
+    maxHeight: 30000
+    limit: 1
+    pars: graveboundCartQuestCartLost, <int_graveboundCartQuestRun>
+- prefab: Player
+  type: poke, graveboundCartQuestCartLost
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <par1> = <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>) AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '')
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned 1
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned_0> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestOffered_0>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.GraveboundCartQuest.YourCartWasLostRetryAtYour>
+- prefab: Player
+  type: say, gravebound accept
+  weight: 1.0e+30
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<trim_<par>>' = 'gravebound accept') AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>'
+    != '') AND <load_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<cid>•<load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>•phase=0> = 0
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned 1
+  objectsLimit: 1
+  objects:
+  - prefab: ashwood_pole_1m
+    filter: string, longpid, <cid>
+    maxDistance: 7
+    maxHeight: 8
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Cart
+    filterLimit: 3
+    filters:
+    - int, graveboundCartQuestCart, 1
+    - string, graveboundCartQuestOwner, <cid>
+    - int, graveboundCartQuestRun, <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>
+    maxDistance: 30000
+    maxHeight: 30000
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned_0> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestOffered_0>
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Your cart is gone; retry the trial at your memorial.
+    3: int, 0
+- prefab: LocationProxy
+  type: poke, graveboundCartQuestCheckStaleLock
+  filterLimit: 3
+  filters:
+  - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  - int, graveboundCartQuestActive, 1
+  - int, graveboundCartQuestStage, 4
+  data: graveboundCartQuestReleaseTrial
+  injectData: true
+- prefab: LocationProxy
+  condition: <int_graveboundCartQuestActive> = 1 AND <int_graveboundCartQuestStage> = 1 AND <int_graveboundCartQuestRemaining> = 5
+  type: poke, graveboundCartQuestCheckRestartWave
+  filters:
+  - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  - string, graveboundCartQuestOwner, <par1>
+  - int, graveboundCartQuestAttempt, <par2>
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: MonsterAI
+    filterLimit: 4
+    filters:
+    - int, graveboundCartQuestEnemy, 1
+    - string, graveboundCartQuestOwner, <par1>
+    - int, graveboundCartQuestAttempt, <par2>
+    - int, graveboundCartQuestWave, 1
+    maxDistance: 30000
+    maxHeight: 30000
+  poke:
+  - self: true
+    parameter: graveboundCartQuestRearmMissingWave
+  - self: true
+    pars: graveboundCartQuestSpawnPlainsWave, <par1>, <par2>
+- prefab: LocationProxy
+  condition: <int_graveboundCartQuestActive> = 1 AND <int_graveboundCartQuestStage> = 2 AND <int_graveboundCartQuestRemaining> = 5
+  type: poke, graveboundCartQuestCheckRestartWave
+  filters:
+  - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  - string, graveboundCartQuestOwner, <par1>
+  - int, graveboundCartQuestAttempt, <par2>
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: MonsterAI
+    filterLimit: 4
+    filters:
+    - int, graveboundCartQuestEnemy, 1
+    - string, graveboundCartQuestOwner, <par1>
+    - int, graveboundCartQuestAttempt, <par2>
+    - int, graveboundCartQuestWave, 2
+    maxDistance: 30000
+    maxHeight: 30000
+  poke:
+  - self: true
+    parameter: graveboundCartQuestRearmMissingWave
+  - self: true
+    pars: graveboundCartQuestSpawnMistlandsWave, <par1>, <par2>
+- prefab: LocationProxy
+  condition: <int_graveboundCartQuestActive> = 1 AND <int_graveboundCartQuestStage> = 3 AND <int_graveboundCartQuestRemaining> = 6
+  type: poke, graveboundCartQuestCheckRestartWave
+  filters:
+  - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+  - string, graveboundCartQuestOwner, <par1>
+  - int, graveboundCartQuestAttempt, <par2>
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: MonsterAI
+    filterLimit: 4
+    filters:
+    - int, graveboundCartQuestEnemy, 1
+    - string, graveboundCartQuestOwner, <par1>
+    - int, graveboundCartQuestAttempt, <par2>
+    - int, graveboundCartQuestWave, 3
+    maxDistance: 30000
+    maxHeight: 30000
+  poke:
+  - self: true
+    parameter: graveboundCartQuestRearmMissingWave
+  - self: true
+    pars: graveboundCartQuestSpawnAshlandsWave, <par1>, <par2>
+- prefab: LocationProxy
+  type: poke, graveboundCartQuestRearmMissingWave
+  data: int, graveboundCartQuestSpawnedWave, 0
+  injectData: true
+- prefab: Player
+  type: poke, graveboundCartQuestCompleteDelivery
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<par2>' = 'cid•<cid>' AND <par3> = <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>) AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '')
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned 1
+  objectsLimit: 2;2
+  objects:
+  - prefab: ashwood_pole_1m
+    filter: string, longpid, <cid>
+    maxDistance: 8
+    maxHeight: 10
+  - prefab: Cart
+    filterLimit: 4
+    filters:
+    - int, graveboundCartQuestDelivered, 1
+    - string, graveboundCartQuestOwner, <cid>
+    - int, graveboundCartQuestRun, <par3>
+    - int, graveboundCartQuestRewarded, 1
+    maxDistance: 8
+    maxHeight: 10
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned_0> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestActive_0> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCompleted_1> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestOffered_1> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestFamiliarUnlocked_1>
+  spawn:
+  - prefab: fx_ShieldCharge_5
+  - prefab: vfx_FireWork_ThunderStone
+    pos: 0,0,3
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestFamiliarUnlocked 1
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.GraveboundCartQuest.GuardianSayGraveboundFamiliarRepeatHereFor>
+- prefab: Cart
+  type: poke, gcartCCLXXXVI•begin
+  condition: ('v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•' AND 'v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•<none>') AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'v•world•<par4>' = 'v•world•<globalkey_enigma•world•id=unbound>' AND ('v•actor•<par1>' != 'v•actor•' AND 'v•actor•<par1>' != 'v•actor•<none>') AND '<par1>' != '0:0' AND ('v•cid•<par2>' != 'v•cid•' AND 'v•cid•<par2>' != 'v•cid•<none>') AND <par2> != 0 AND <par3> > 0 AND 'v•run•<par3>' = 'v•run•<load_<globalkey_enigma•world•id=unbound>•<par2>graveboundCartQuestRun=0>' AND 'v•cid•<par2>' = 'v•cid•<string_graveboundCartQuestOwner>' AND 'v•run•<par3>' = 'v•run•<int_graveboundCartQuestRun>' AND <int_graveboundCartQuestDelivered> = 1 AND <int_graveboundCartQuestRewarded> = 0 AND <int_gcartCCLXXXVI•attempted> = 0 AND <load_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<par2>•<par3>•phase=0> = 0
+  keys: <globalkey_enigma•world•id=unbound>•<par2>graveboundCartQuestCartEarned 1,<globalkey_enigma•world•id=unbound>•<par2>graveboundCartQuestFamiliarUnlocked 1
+  objectsLimit: 1;1
+  objects:
+  - prefab: ashwood_pole_1m
+    filter: string, longpid, <par2>
+    maxDistance: 8
+    maxHeight: 10
+  poke:
+  - target: <par1>
+    pars: gcartCCLXXXVI•admit, <zdo>, <par2>, <par3>, <globalkey_enigma•world•id=unbound>, <x>, <z>, <y>
+- prefab: Cart
+  type: poke, gcartCCLXXXVI•begin
+  condition: ('v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•' AND 'v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•<none>') AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'v•world•<par4>' = 'v•world•<globalkey_enigma•world•id=unbound>' AND ('v•actor•<par1>' != 'v•actor•' AND 'v•actor•<par1>' != 'v•actor•<none>') AND '<par1>' != '0:0' AND ('v•cid•<par2>' != 'v•cid•' AND 'v•cid•<par2>' != 'v•cid•<none>') AND <par2> != 0 AND <par3> > 0 AND 'v•run•<par3>' = 'v•run•<load_<globalkey_enigma•world•id=unbound>•<par2>graveboundCartQuestRun=0>' AND 'v•cid•<par2>' = 'v•cid•<string_graveboundCartQuestOwner>' AND 'v•run•<par3>' = 'v•run•<int_graveboundCartQuestRun>' AND <int_graveboundCartQuestDelivered> = 1 AND <int_graveboundCartQuestRewarded> = 0 AND <int_gcartCCLXXXVI•attempted> = 1 AND 'v•world•<string_gcartCCLXXXVI•world>' = 'v•world•<globalkey_enigma•world•id=unbound>' AND <float_gcartCCLXXXVI•originX=-999999> != -999999 AND <float_gcartCCLXXXVI•originZ=-999999> != -999999 AND <float_gcartCCLXXXVI•originY=-999999> != -999999 AND (<load_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<par2>•<par3>•phase=0> = 0 OR <load_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<par2>•<par3>•phase=0> = 1) AND <realtime> >= <load_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<par2>•<par3>•probe=0>
+  keys: <globalkey_enigma•world•id=unbound>•<par2>graveboundCartQuestCartEarned 1,<globalkey_enigma•world•id=unbound>•<par2>graveboundCartQuestFamiliarUnlocked 1
+  objectsLimit: 1;1
+  objects:
+  - prefab: ashwood_pole_1m
+    filter: string, longpid, <par2>
+    maxDistance: 8
+    maxHeight: 10
+  poke:
+  - target: <par1>
+    pars: gcartCCLXXXVI•observe, <zdo>, <par2>, <par3>, <globalkey_enigma•world•id=unbound>, <float_gcartCCLXXXVI•originX=-999999>, <float_gcartCCLXXXVI•originZ=-999999>, <float_gcartCCLXXXVI•originY=-999999>, 1
+  - target: <par1>
+    pars: gcartCCLXXXVI•held, <par2>, <par3>, <par4>
+    delay: 0.05
+  exec: <save_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<par2>•<par3>•probe_<addlong_<realtime>_10>>
+- prefab: Player
+  type: poke, gcartCCLXXXVI•admit
+  condition: ('v•cid•<cid>' != 'v•cid•' AND 'v•cid•<cid>' != 'v•cid•<none>') AND <cid> != 0 AND 'v•cid•<cid>' = 'v•cid•<long_playerID>' AND <owner> != 0 AND ('v•pid•<pid>' != 'v•pid•' AND 'v•pid•<pid>' != 'v•pid•<none>') AND ('v•actor•<pchar>' = 'v•actor•<zdo>' OR ('v•pid•<pid>' = 'v•pid•Server' AND 'v•cid•<pchar>' = 'v•cid•<cid>')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ('v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•' AND 'v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•<none>') AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'v•world•<par4>' = 'v•world•<globalkey_enigma•world•id=unbound>' AND 'v•cid•<par2>' = 'v•cid•<cid>' AND <par3> > 0 AND 'v•run•<par3>' = 'v•run•<load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>' AND <load_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<cid>•<par3>•phase=0> = 0 AND <distance_<x> <z> 0_<par5> <par6> 0> <= 8 AND <abs_<sub_<y>_<par7>>> <= 10 AND ('v•cart•<par1>' != 'v•cart•' AND 'v•cart•<par1>' != 'v•cart•<none>') AND '<par1>' != '0:0'
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned 1,<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestFamiliarUnlocked 1
+  objectsLimit: 1;1
+  objects:
+  - prefab: ashwood_pole_1m
+    filter: string, longpid, <cid>
+    maxDistance: 8
+    maxHeight: 10
+  poke:
+  - target: <par1>
+    pars: gcartCCLXXXVI•arm, <zdo>, <cid>, <par3>, <globalkey_enigma•world•id=unbound>, <x>, <z>, <y>
+- prefab: Cart
+  type: poke, gcartCCLXXXVI•mark
+  condition: ('v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•' AND 'v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•<none>') AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'v•world•<par4>' = 'v•world•<globalkey_enigma•world•id=unbound>' AND ('v•actor•<par1>' != 'v•actor•' AND 'v•actor•<par1>' != 'v•actor•<none>') AND '<par1>' != '0:0' AND ('v•cid•<par2>' != 'v•cid•' AND 'v•cid•<par2>' != 'v•cid•<none>') AND <par2> != 0 AND <par3> > 0 AND 'v•run•<par3>' = 'v•run•<load_<globalkey_enigma•world•id=unbound>•<par2>graveboundCartQuestRun=0>' AND 'v•cid•<par2>' = 'v•cid•<string_graveboundCartQuestOwner>' AND 'v•run•<par3>' = 'v•run•<int_graveboundCartQuestRun>' AND <int_graveboundCartQuestDelivered> = 1 AND <int_graveboundCartQuestRewarded> = 0 AND <int_gcartCCLXXXVI•attempted> = 0 AND <load_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<par2>•<par3>•phase=0> = 0 AND <par5> != -999999 AND <par6> != -999999 AND <par7> != -999999
+  keys: <globalkey_enigma•world•id=unbound>•<par2>graveboundCartQuestCartEarned 1,<globalkey_enigma•world•id=unbound>•<par2>graveboundCartQuestFamiliarUnlocked 1
+  data: gcartCCLXXXVI•attemptData
+  injectData: true
+  triggerRules: false
+- prefab: Cart
+  type: poke, gcartCCLXXXVI•arm
+  condition: ('v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•' AND 'v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•<none>') AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'v•world•<par4>' = 'v•world•<globalkey_enigma•world•id=unbound>' AND ('v•actor•<par1>' != 'v•actor•' AND 'v•actor•<par1>' != 'v•actor•<none>') AND '<par1>' != '0:0' AND ('v•cid•<par2>' != 'v•cid•' AND 'v•cid•<par2>' != 'v•cid•<none>') AND <par2> != 0 AND <par3> > 0 AND 'v•run•<par3>' = 'v•run•<load_<globalkey_enigma•world•id=unbound>•<par2>graveboundCartQuestRun=0>' AND 'v•cid•<par2>' = 'v•cid•<string_graveboundCartQuestOwner>' AND 'v•run•<par3>' = 'v•run•<int_graveboundCartQuestRun>' AND <int_graveboundCartQuestDelivered> = 1 AND <int_graveboundCartQuestRewarded> = 0 AND <int_gcartCCLXXXVI•attempted> = 0 AND <load_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<par2>•<par3>•phase=0> = 0 AND <par5> != -999999 AND <par6> != -999999 AND <par7> != -999999 AND <distance_<x> <z> 0_<par5> <par6> 0> <= 8 AND <abs_<sub_<y>_<par7>>> <= 10
+  keys: <globalkey_enigma•world•id=unbound>•<par2>graveboundCartQuestCartEarned 1,<globalkey_enigma•world•id=unbound>•<par2>graveboundCartQuestFamiliarUnlocked 1
+  objectsLimit: 1;1
+  objects:
+  - prefab: ashwood_pole_1m
+    filter: string, longpid, <par2>
+    maxDistance: 8
+    maxHeight: 10
+  poke:
+  - self: true
+    pars: gcartCCLXXXVI•mark, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>
+  - target: <par1>
+    pars: gcartCCLXXXVI•publish, <zdo>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>
+- prefab: Player
+  type: poke, gcartCCLXXXVI•publish
+  condition: ('v•cid•<cid>' != 'v•cid•' AND 'v•cid•<cid>' != 'v•cid•<none>') AND <cid> != 0 AND 'v•cid•<cid>' = 'v•cid•<long_playerID>' AND <owner> != 0 AND ('v•pid•<pid>' != 'v•pid•' AND 'v•pid•<pid>' != 'v•pid•<none>') AND ('v•actor•<pchar>' = 'v•actor•<zdo>' OR ('v•pid•<pid>' = 'v•pid•Server' AND 'v•cid•<pchar>' = 'v•cid•<cid>')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ('v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•' AND 'v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•<none>') AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'v•world•<par4>' = 'v•world•<globalkey_enigma•world•id=unbound>' AND 'v•cid•<par2>' = 'v•cid•<cid>' AND <par3> > 0 AND 'v•run•<par3>' = 'v•run•<load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>' AND <load_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<cid>•<par3>•phase=0> = 0 AND <distance_<x> <z> 0_<par5> <par6> 0> <= 0.12 AND <abs_<sub_<y>_<par7>>> <= 0.12 AND <par5> != -999999 AND <par6> != -999999 AND <par7> != -999999
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned 1,<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestFamiliarUnlocked 1
+  objects:
+  - prefab: ashwood_pole_1m
+    filter: string, longpid, <cid>
+    maxDistance: 8
+    maxHeight: 10
+  - prefab: Cart
+    maxDistance: 8
+    maxHeight: 10
+    filters:
+    - int, graveboundCartQuestDelivered, 1
+    - string, graveboundCartQuestOwner, <par2>
+    - int, graveboundCartQuestRun, <par3>
+    - int, gcartCCLXXXVI•attempted, 1
+    - string, gcartCCLXXXVI•world, <par4>
+    - string, gcartCCLXXXVI•sourceCart, <par1>
+  exec: <save_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<cid>•<par3>•phase_1> <save_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<cid>•<par3>•x_<par5>> <save_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<cid>•<par3>•z_<par6>> <save_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<cid>•<par3>•y_<par7>> <save_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<cid>•<par3>•cart_<par1>>
+  spawn:
+  - prefab: CargoCrate
+    data: gcartCCLXXXVI•crateData
+    pos: 2,0,1
+    triggerRules: false
+  poke:
+  - self: true
+    pars: gcartCCLXXXVI•observe, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, 0
+  - self: true
+    pars: gcartCCLXXXVI•held, <par2>, <par3>, <par4>
+    delay: 0.05
+- prefab: Player
+  type: poke, gcartCCLXXXVI•observe
+  condition: ('v•cid•<cid>' != 'v•cid•' AND 'v•cid•<cid>' != 'v•cid•<none>') AND <cid> != 0 AND 'v•cid•<cid>' = 'v•cid•<long_playerID>' AND <owner> != 0 AND ('v•pid•<pid>' != 'v•pid•' AND 'v•pid•<pid>' != 'v•pid•<none>') AND ('v•actor•<pchar>' = 'v•actor•<zdo>' OR ('v•pid•<pid>' = 'v•pid•Server' AND 'v•cid•<pchar>' = 'v•cid•<cid>')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ('v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•' AND 'v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•<none>') AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'v•world•<par4>' = 'v•world•<globalkey_enigma•world•id=unbound>' AND 'v•cid•<par2>' = 'v•cid•<cid>' AND <par3> > 0 AND 'v•run•<par3>' = 'v•run•<load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>' AND <par5> != -999999 AND <par6> != -999999 AND <par7> != -999999 AND (<load_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<cid>•<par3>•phase=0> = 1 OR (<load_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<cid>•<par3>•phase=0> = 0 AND <par8> = 1))
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned 1,<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestFamiliarUnlocked 1
+  objectsLimit: 1;1
+  objects:
+  - prefab: CargoCrate
+    position: <par5>,<par6>,<par7>
+    maxDistance: 3
+    maxHeight: 3
+    filters:
+    - int, gcartCCLXXXVI•crate, 1
+    - string, gcartCCLXXXVI•world, <par4>
+    - string, gcartCCLXXXVI•cid, <par2>
+    - int, gcartCCLXXXVI•run, <par3>
+  poke:
+  - prefab: CargoCrate
+    position: <par5>,<par6>,<par7>
+    maxDistance: 3
+    maxHeight: 3
+    filters:
+    - int, gcartCCLXXXVI•crate, 1
+    - string, gcartCCLXXXVI•world, <par4>
+    - string, gcartCCLXXXVI•cid, <par2>
+    - int, gcartCCLXXXVI•run, <par3>
+    limit: 1
+    pars: gcartCCLXXXVI•crateReceipt, <zdo>, <cid>, <par3>, <globalkey_enigma•world•id=unbound>, <par1>, <par8>
+- prefab: CargoCrate
+  type: poke, gcartCCLXXXVI•crateReceipt
+  condition: ('v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•' AND 'v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•<none>') AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'v•world•<par4>' = 'v•world•<globalkey_enigma•world•id=unbound>' AND 'v•world•<string_gcartCCLXXXVI•world>' = 'v•world•<globalkey_enigma•world•id=unbound>' AND ('v•cid•<par2>' != 'v•cid•' AND 'v•cid•<par2>' != 'v•cid•<none>') AND <par2> != 0 AND 'v•cid•<par2>' = 'v•cid•<string_gcartCCLXXXVI•cid>' AND <par3> > 0 AND 'v•run•<par3>' = 'v•run•<int_gcartCCLXXXVI•run>' AND <item_HildirKey_mountaincave> = 3
+  filters:
+  - int, gcartCCLXXXVI•crate, 1
+  - string, gcartCCLXXXVI•world, <par4>
+  - string, gcartCCLXXXVI•cid, <par2>
+  - int, gcartCCLXXXVI•run, <par3>
+  poke:
+  - target: <par1>
+    pars: gcartCCLXXXVI•settle, <par5>, <par2>, <par3>, <par4>, <par6>
+- prefab: Player
+  type: poke, gcartCCLXXXVI•settle
+  condition: "<par5> = 0 AND ('v•cid•<cid>' != 'v•cid•' AND 'v•cid•<cid>' != 'v•cid•<none>') AND <cid> != 0 AND 'v•cid•<cid>' = 'v•cid•<long_playerID>' AND <owner> != 0 AND ('v•pid•<pid>' != 'v•pid•' AND 'v•pid•<pid>' != 'v•pid•<none>') AND ('v•actor•<pchar>' = 'v•actor•<zdo>' OR ('v•pid•<pid>' = 'v•pid•Server' AND 'v•cid•<pchar>' = 'v•cid•<cid>')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ('v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•' AND 'v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•<none>') AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'v•world•<par4>' = 'v•world•<globalkey_enigma•world•id=unbound>' AND 'v•cid•<par2>' = 'v•cid•<cid>' AND <par3> > 0 AND 'v•run•<par3>' = 'v•run•<load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>' AND <load_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<cid>•<par3>•phase=0> = 1"
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned 1,<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestFamiliarUnlocked 1
+  exec: <save_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<cid>•<par3>•phase_2> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned_0> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestActive_0> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCompleted_1> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestOffered_1>
+  spawn:
+  - prefab: fx_ShieldCharge_5
+  - prefab: vfx_FireWork_ThunderStone
+    pos: 0,0,3
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.GraveboundCartQuest.CartReturnedThreeSlayerKeysAwaitBeside>
+  poke:
+  - target: <par1>
+    pars: gcartCCLXXXVI•finishCart, <zdo>, <cid>, <par3>, <globalkey_enigma•world•id=unbound>
+- prefab: Player
+  type: poke, gcartCCLXXXVI•settle
+  condition: "<par5> = 1 AND ('v•cid•<cid>' != 'v•cid•' AND 'v•cid•<cid>' != 'v•cid•<none>') AND <cid> != 0 AND 'v•cid•<cid>' = 'v•cid•<long_playerID>' AND <owner> != 0 AND ('v•pid•<pid>' != 'v•pid•' AND 'v•pid•<pid>' != 'v•pid•<none>') AND ('v•actor•<pchar>' = 'v•actor•<zdo>' OR ('v•pid•<pid>' = 'v•pid•Server' AND 'v•cid•<pchar>' = 'v•cid•<cid>')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ('v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•' AND 'v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•<none>') AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'v•world•<par4>' = 'v•world•<globalkey_enigma•world•id=unbound>' AND 'v•cid•<par2>' = 'v•cid•<cid>' AND <par3> > 0 AND 'v•run•<par3>' = 'v•run•<load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>' AND (<load_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<cid>•<par3>•phase=0> = 1 OR <load_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<cid>•<par3>•phase=0> = 0)"
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned 1,<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestFamiliarUnlocked 1
+  exec: <save_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<cid>•<par3>•phase_2> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned_0> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestActive_0> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCompleted_1> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestOffered_1>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, Your cart reward was issued at your memorial.
+  poke:
+  - target: <par1>
+    pars: gcartCCLXXXVI•finishCart, <zdo>, <cid>, <par3>, <globalkey_enigma•world•id=unbound>
+- prefab: Cart
+  type: poke, gcartCCLXXXVI•finishCart
+  bannedFilter: int, graveboundCartQuestRewarded, 1
+  condition: ('v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•' AND 'v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•<none>') AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND 'v•world•<par4>' = 'v•world•<globalkey_enigma•world•id=unbound>' AND ('v•actor•<par1>' != 'v•actor•' AND 'v•actor•<par1>' != 'v•actor•<none>') AND '<par1>' != '0:0' AND ('v•cid•<par2>' != 'v•cid•' AND 'v•cid•<par2>' != 'v•cid•<none>') AND <par2> != 0 AND <par3> > 0 AND 'v•run•<par3>' = 'v•run•<load_<globalkey_enigma•world•id=unbound>•<par2>graveboundCartQuestRun=0>' AND 'v•cid•<par2>' = 'v•cid•<string_graveboundCartQuestOwner>' AND 'v•run•<par3>' = 'v•run•<int_graveboundCartQuestRun>' AND <int_graveboundCartQuestDelivered> = 1 AND <int_gcartCCLXXXVI•attempted> = 1 AND 'v•world•<string_gcartCCLXXXVI•world>' = 'v•world•<globalkey_enigma•world•id=unbound>' AND <load_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<par2>•<par3>•phase=0> = 2
+  data: int, graveboundCartQuestRewarded, 1
+  injectData: true
+  triggerRules: false
+- prefab: Player
+  types:
+  - state, join
+  - state, respawn
+  - poke, enigma•online361•hostJoined
+  condition: ('v•cid•<cid>' != 'v•cid•' AND 'v•cid•<cid>' != 'v•cid•<none>') AND <cid> != 0 AND 'v•cid•<cid>' = 'v•cid•<long_playerID>' AND <owner> != 0 AND ('v•pid•<pid>' != 'v•pid•' AND 'v•pid•<pid>' != 'v•pid•<none>') AND ('v•actor•<pchar>' = 'v•actor•<zdo>' OR ('v•pid•<pid>' = 'v•pid•Server' AND 'v•cid•<pchar>' = 'v•cid•<cid>')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND ('v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•' AND 'v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•<none>') AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0> > 0 AND <load_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<cid>•<load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>•phase=0> = 1
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned 1,<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestFamiliarUnlocked 1
+  poke:
+  - self: true
+    pars: gcartCCLXXXVI•observe, <load_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<cid>•<load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>•cart=0>, <cid>, <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>, <globalkey_enigma•world•id=unbound>, <load_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<cid>•<load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>•x=-999999>, <load_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<cid>•<load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>•z=-999999>, <load_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<cid>•<load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>•y=-999999>, 1
+  - self: true
+    pars: gcartCCLXXXVI•held, <cid>, <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>, <globalkey_enigma•world•id=unbound>
+    delay: 0.05
+- name: gcartCCLXXXVI•attemptData
+  ints:
+  - gcartCCLXXXVI•attempted, 1
+  strings:
+  - gcartCCLXXXVI•world, <par4>
+  - gcartCCLXXXVI•sourceCart, <zdo>
+  floats:
+  - gcartCCLXXXVI•originX, <par5>
+  - gcartCCLXXXVI•originZ, <par6>
+  - gcartCCLXXXVI•originY, <par7>
+- name: gcartCCLXXXVI•crateData
+  ints:
+  - Container.m_height, 1
+  - Container.m_width, 3
+  - InUse, 0
+  - Container.m_autoDestroyEmpty, 1
+  - addedDefaultItems, 1
+  - gcartCCLXXXVI•crate, 1
+  - gcartCCLXXXVI•run, <par3>
+  floats:
+  - health, -1
+  strings:
+  - items, agAAAAMAAAAWSGlsZGlyS2V5X21vdW50YWluY2F2ZQEAAAAAAMhCAAAAAAAAAAAAAQAAAAAAAACztVYHAAAAAMQCS29uYXI8YnI+PHNpemU9Mzg+PGNvbG9yPXdoaXRlPuKYoO+4jzwvY29sb3I+PGNvbG9yPXJlZD5TbGF5ZXIgS2V5PC9jb2xvcj48Y29sb3I9d2hpdGU+4pig77iPPC9jb2xvcj48L3NpemU+PGJyPjwjRkZGRkZGPkZpbmQgPGNvbG9yPXllbGxvdz5Lb25hciB0aGUgU2xheWVyIE1hc3RlcjwvY29sb3I+Ljxicj5QbGFjZSB0aGlzIGtleSBpbiBoaXMgPGNvbG9yPWdyZWVuPlNsYXllciBDaGVzdDwvY29sb3I+Ljxicj48c2l6ZT0xMj48YnI+PC9zaXplPjxjb2xvcj15ZWxsb3c+4pyoICDinKggIOKcqCAg4pyoICDinKggIOKcqCAg4pyoICDinKg8L2NvbG9yPjwvY29sb3I+AAAAAAAAAAABFkhpbGRpcktleV9tb3VudGFpbmNhdmUBAAAAAADIQgEAAAAAAAAAAAEAAAAAAAAAs7VWBwAAAADEAktvbmFyPGJyPjxzaXplPTM4Pjxjb2xvcj13aGl0ZT7imKDvuI88L2NvbG9yPjxjb2xvcj1yZWQ+U2xheWVyIEtleTwvY29sb3I+PGNvbG9yPXdoaXRlPuKYoO+4jzwvY29sb3I+PC9zaXplPjxicj48I0ZGRkZGRj5GaW5kIDxjb2xvcj15ZWxsb3c+S29uYXIgdGhlIFNsYXllciBNYXN0ZXI8L2NvbG9yPi48YnI+UGxhY2UgdGhpcyBrZXkgaW4gaGlzIDxjb2xvcj1ncmVlbj5TbGF5ZXIgQ2hlc3Q8L2NvbG9yPi48YnI+PHNpemU9MTI+PGJyPjwvc2l6ZT48Y29sb3I9eWVsbG93PuKcqCAg4pyoICDinKggIOKcqCAg4pyoICDinKggIOKcqCAg4pyoPC9jb2xvcj48L2NvbG9yPgAAAAAAAAAAARZIaWxkaXJLZXlfbW91bnRhaW5jYXZlAQAAAAAAyEICAAAAAAAAAAABAAAAAAAAALO1VgcAAAAAxAJLb25hcjxicj48c2l6ZT0zOD48Y29sb3I9d2hpdGU+4pig77iPPC9jb2xvcj48Y29sb3I9cmVkPlNsYXllciBLZXk8L2NvbG9yPjxjb2xvcj13aGl0ZT7imKDvuI88L2NvbG9yPjwvc2l6ZT48YnI+PCNGRkZGRkY+RmluZCA8Y29sb3I9eWVsbG93PktvbmFyIHRoZSBTbGF5ZXIgTWFzdGVyPC9jb2xvcj4uPGJyPlBsYWNlIHRoaXMga2V5IGluIGhpcyA8Y29sb3I9Z3JlZW4+U2xheWVyIENoZXN0PC9jb2xvcj4uPGJyPjxzaXplPTEyPjxicj48L3NpemU+PGNvbG9yPXllbGxvdz7inKggIOKcqCAg4pyoICDinKggIOKcqCAg4pyoICDinKggIOKcqDwvY29sb3I+PC9jb2xvcj4AAAAAAAAAAAE=
+  - Container.m_name, <enigmaText.Display281.3SlayerKeysReturnthesetoSlayer.fdd09b1c2f92>
+  - gcartCCLXXXVI•world, <par4>
+  - gcartCCLXXXVI•cid, <par2>
+- prefab: Cart
+  type: poke, graveboundCartQuestClaimReward
+  filterLimit: 3
+  filters:
+  - int, graveboundCartQuestDelivered, 1
+  - string, graveboundCartQuestOwner, <par2>
+  - int, graveboundCartQuestRun, <par3>
+  bannedFilter: int, graveboundCartQuestRewarded, 1
+  objectsLimit: 1;1
+  objects:
+  - prefab: ashwood_pole_1m
+    filter: string, longpid, <par2>
+    maxDistance: 8
+    maxHeight: 10
+  poke:
+  - self: true
+    parameter: graveboundCartQuestCommitReward
+  - target: <par1>
+    pars: graveboundCartQuestCompleteDelivery, <zdo>, <par2>, <par3>
+- prefab: Cart
+  type: poke, graveboundCartQuestCommitReward
+  filter: int, graveboundCartQuestDelivered, 1
+  data: int, graveboundCartQuestRewarded, 1
+  injectData: true
+- prefab: Cart
+  type: poke, graveboundCartQuestMarkCartDelivered
+  filterLimit: 4
+  filters:
+  - int, graveboundCartQuestDelivered, 1
+  - int, graveboundCartQuestRewarded, 1
+  - string, graveboundCartQuestOwner, <par2>
+  - int, graveboundCartQuestRun, <par3>
+  poke:
+  - target: <par1>
+    pars: graveboundCartQuestRecoverRewardReceipt, <par2>, <par3>
+- prefab: Player
+  type: poke, graveboundCartQuestRecoverRewardReceipt
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<par1>'' = ''cid•<cid>'' AND <par2> = <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0> AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'''
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned 1
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned_0> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestActive_0> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCompleted_1> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestFamiliarUnlocked_1> <save_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestOffered_1>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.GraveboundCartQuest.ThisCartHasAlreadyBeenReturnedYour>
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestFamiliarUnlocked 1
+# A finished repeat cart can survive a save that missed the quest journal update.
+- prefab: Cart
+  type: poke, graveboundCartQuestMarkCartDelivered
+  condition: >-
+    <int_graveboundCartQuestRewarded> = 1 AND <int_gcartCCLXXXVI•attempted> = 1
+    AND ('v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•' AND 'v•world•<globalkey_enigma•world•id=unbound>' != 'v•world•<none>')
+    AND '<globalkey_enigma•world•id=unbound>' != 'unbound'
+    AND <par3> > 0 AND 'v•run•<par3>' = 'v•run•<load_<globalkey_enigma•world•id=unbound>•<par2>graveboundCartQuestRun=0>'
+    AND ('v•cart•<string_gcartCCLXXXVI•sourceCart>' != 'v•cart•' AND 'v•cart•<string_gcartCCLXXXVI•sourceCart>' != 'v•cart•<none>')
+    AND '<string_gcartCCLXXXVI•sourceCart>' != '0:0'
+    AND (<load_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<par2>•<par3>•phase=0> = 0 OR <load_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<par2>•<par3>•phase=0> = 1)
+  keys: <globalkey_enigma•world•id=unbound>•<par2>graveboundCartQuestCartEarned 1,<globalkey_enigma•world•id=unbound>•<par2>graveboundCartQuestFamiliarUnlocked 1
+  filterLimit: 5
+  filters:
+  - int, graveboundCartQuestCart, 1
+  - int, graveboundCartQuestDelivered, 1
+  - string, graveboundCartQuestOwner, <par2>
+  - int, graveboundCartQuestRun, <par3>
+  - string, gcartCCLXXXVI•world, <globalkey_enigma•world•id=unbound>
+  objectsLimit: 1;1
+  objects:
+  - prefab: ashwood_pole_1m
+    filter: string, longpid, <par2>
+    maxDistance: 8
+    maxHeight: 10
+  poke:
+  - target: <par1>
+    pars: gcartCCLXXXVI•settle, <zdo>, <par2>, <par3>, <globalkey_enigma•world•id=unbound>, 1
+- name: graveboundCartQuestArrivalConfirmed
+  ints:
+  - graveboundCartQuestArrived, 1
+  - graveboundCartQuestArrivalPending, 0
+- prefab: Player
+  type: poke, graveboundCartQuestDispatchTrial
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '' AND <int_ewp_graveboundCartQuestArrivalPending=<int_graveboundCartQuestArrivalPending>>
+    = 1 AND <int_ewp_graveboundCartQuestArrived=<int_graveboundCartQuestArrived>> = 0 AND <par6> = <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0> AND <int_ewp_graveboundCartQuestRun=<int_graveboundCartQuestRun>>
+    = <par6> AND 'actor•<zdo>' = 'actor•<string_<enigma•deathRoutes3883•field•cartBody•<eq_m•zidMissing3883_m•<string_ewp_graveboundCartQuestArrivalActor=zidMissing3883>>>>' AND 'peer•<owner>' = 'peer•<long_ewp_graveboundCartQuestArrivalPeer=<long_graveboundCartQuestArrivalPeer>>' AND
+    <owner> != 0 AND 'controller•<par4>' = 'controller•<string_<enigma•deathRoutes3883•field•cartController•<eq_m•zidMissing3883_m•<string_ewp_graveboundCartQuestControllerZdo=zidMissing3883>>>>' AND <par5> = <int_ewp_graveboundCartQuestRouteAttempt=<int_graveboundCartQuestRouteAttempt>>
+    AND <long_ewp_graveboundCartQuestArrivalUntil=<long_graveboundCartQuestArrivalUntil>> >= <realtime>) AND ('parent•<connected>' = 'parent•0:0' AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0)
+  clientRpc:
+  - name: RPC_TeleportPlayer
+    1: vec, <par1>, <par2>, <par3>
+    2: quat, 1
+    3: bool, true
+  poke:
+  - self: true
+    pars: graveboundCartQuestConfirmArrivalPollAt, <par6>, <addlong_<ticks>_600000000>
+    delay: 2
+- prefab: Player
+  type: poke, graveboundCartQuestDispatchTrial
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>'
+    != '' AND <int_ewp_graveboundCartQuestArrivalPending=<int_graveboundCartQuestArrivalPending>> = 1 AND <int_ewp_graveboundCartQuestArrived=<int_graveboundCartQuestArrived>> = 0 AND
+    <par6> = <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0> AND <int_ewp_graveboundCartQuestRun=<int_graveboundCartQuestRun>> = <par6> AND 'actor•<zdo>' = 'actor•<string_<enigma•deathRoutes3883•field•cartBody•<eq_m•zidMissing3883_m•<string_ewp_graveboundCartQuestArrivalActor=zidMissing3883>>>>'
+    AND 'peer•<owner>' = 'peer•<long_ewp_graveboundCartQuestArrivalPeer=<long_graveboundCartQuestArrivalPeer>>' AND <owner> != 0 AND 'controller•<par4>' = 'controller•<string_<enigma•deathRoutes3883•field•cartController•<eq_m•zidMissing3883_m•<string_ewp_graveboundCartQuestControllerZdo=zidMissing3883>>>>'
+    AND <par5> = <int_ewp_graveboundCartQuestRouteAttempt=<int_graveboundCartQuestRouteAttempt>> AND <long_ewp_graveboundCartQuestArrivalUntil=<long_graveboundCartQuestArrivalUntil>>
+    >= <realtime>) AND NOT ('parent•<connected>' = 'parent•0:0' AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0)
+  poke:
+  - self: true
+    pars: graveboundCartQuestArrivalMissing, <par6>, <par4>, <par5>
+- prefab: Player
+  type: say, gravebound accept
+  weight: 1e+30
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestEligible 1
+  bannedKeys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestActive 1,<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned 1
+  objectsLimit: 1
+  objects:
+  - prefab: ashwood_pole_1m
+    filter: string, longpid, <cid>
+    maxDistance: 7
+    maxHeight: 8
+  condition: (((('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND (('<trim_<par>>' = 'gravebound accept'))) AND (<int_ewp_graveboundCartQuestAwaitingSite=<int_graveboundCartQuestAwaitingSite>>
+    = 0)) AND ('<globalkey_enigma•world•id=unbound>' != 'unbound' AND '<globalkey_enigma•world•id=unbound>' != '')) AND <int_ewp_graveboundCartQuestArrivalPending=<int_graveboundCartQuestArrivalPending>> = 0) AND <owner>
+    != 0 AND 'parent•<connected>' != 'parent•0:0'
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Leave your seat or mount before accepting.
+    3: int, 0
+- prefab: Player
+  type: poke, gcartCCLXXXVI•held
+  condition: '(''v•cid•<cid>'' != ''v•cid•'' AND ''v•cid•<cid>'' != ''v•cid•<none>'') AND <cid> != 0 AND ''v•cid•<cid>'' = ''v•cid•<long_playerID>'' AND <owner> != 0 AND (''v•pid•<pid>'' != ''v•pid•'' AND ''v•pid•<pid>'' != ''v•pid•<none>'') AND (''v•actor•<pchar>'' = ''v•actor•<zdo>'' OR (''v•pid•<pid>'' = ''v•pid•Server'' AND ''v•cid•<pchar>'' = ''v•cid•<cid>'')) AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND (''v•world•<globalkey_enigma•world•id=unbound>'' != ''v•world•'' AND ''v•world•<globalkey_enigma•world•id=unbound>'' != ''v•world•<none>'') AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''v•world•<par3>'' = ''v•world•<globalkey_enigma•world•id=unbound>'' AND ''v•cid•<par1>'' = ''v•cid•<cid>'' AND <par2> > 0 AND ''v•run•<par2>'' = ''v•run•<load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>'' AND <load_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<cid>•<par2>•phase=0> != 2 AND <load_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<cid>•<par2>•nextHeld=0> <= <realtime>'
+  keys: <globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestCartEarned 1,<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestFamiliarUnlocked 1
+  exec: <save_gcartCCLXXXVI•<globalkey_enigma•world•id=unbound>•<cid>•<par2>•nextHeld_<addlong_<realtime>_30>>
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, Your cart reward is pending. Check your memorial for the key crate.
+- prefab: Player
+  type: poke, graveboundCartQuestConfirmArrivalPollAt
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <int_ewp_graveboundCartQuestArrivalPending=<int_graveboundCartQuestArrivalPending>> = 1 AND <int_ewp_graveboundCartQuestArrived=<int_graveboundCartQuestArrived>>
+    = 0 AND <int_ewp_graveboundCartQuestRun=<int_graveboundCartQuestRun>> = <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0> AND 'actor•<zdo>' = 'actor•<string_<enigma•deathRoutes3883•field•cartBody•<eq_m•zidMissing3883_m•<string_ewp_graveboundCartQuestArrivalActor=zidMissing3883>>>>'
+    AND 'peer•<owner>' = 'peer•<long_ewp_graveboundCartQuestArrivalPeer=<long_graveboundCartQuestArrivalPeer>>' AND <owner> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND <long_ewp_graveboundCartQuestArrivalUntil=<long_graveboundCartQuestArrivalUntil>>
+    >= <realtime>) AND <par1> = <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>
+  poke:
+  - self: true
+    pars: graveboundCartQuestConfirmArrival, <par1>
+  - self: <gt_<sublong_<par2>_<ticks>>_0>
+    delay: <div_<addlong_1_<modlong_<sublong_<sublong_<par2>_<ticks>>_1>_20000000>>_10000000>
+    pars: graveboundCartQuestConfirmArrivalPollAt, <par1>, <par2>
+
+- prefab: Player
+  type: poke, graveboundCartQuestFindTrial2782
+  triggerRules: false
+  poke:
+  - prefab: LocationProxy
+    filter: hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+    limit: 1
+    maxDistance: 30000
+    maxHeight: 12000
+    pars: graveboundCartQuestRequestTrial, <zdo>, <cid>, <pname>, <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>, geo, <x>, <z>, <y>
+
+- prefab: Player
+  type: poke, graveboundCartQuestAwakenMemorialLegacy2784 *
+  triggerRules: false
+  poke:
+  - prefab: ashwood_pole_1m
+    filter: string, longpid, <cid>
+    limit: 1
+    maxDistance: 30000
+    maxHeight: 12000
+    parameter: graveboundCartQuestAwakenMemorial
+    delay: <par1>
+
+- prefab: Player
+  type: poke, graveboundCartQuestRecoverFailLegacy2796
+  triggerRules: false
+  filter: int, ewp_graveboundCartQuestFailurePending, 1
+  poke:
+  - prefab: LocationProxy
+    filterLimit: 5
+    filters:
+    - int, graveboundCartQuestController, 1
+    - hash, locationreference, CrashedCrystalHolder:GraveboundTrial
+    - int, graveboundCartQuestActive, 1
+    - string, graveboundCartQuestOwner, <cid>
+    - int, graveboundCartQuestRun, <load_<globalkey_enigma•world•id=unbound>•<cid>graveboundCartQuestRun=0>
+    limit: 1
+    maxDistance: 30000
+    maxHeight: 12000
+    parameter: graveboundCartQuestRecoverFailTrial <cid> <zdo>
+
+- prefab: Player
+  type: poke, graveboundCartQuestAwakenNear2881 *
+  triggerRules: false
+  poke:
+  - prefab: ashwood_pole_1m
+    filter: string, longpid, <cid>
+    limit: 1
+    maxDistance: 115
+    maxHeight: 20
+    parameter: graveboundCartQuestAwakenMemorial
+    position: <load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•x=9496>,<load_<globalkey_enigma•world•id=unbound>•enigma•graveyard•z=-3929>,100
+    delay: <par1>
+  - self: <eq_<pokecount_1=0>_0>
+    pars: graveboundCartQuestAwakenMemorialLegacy2784, <par1>

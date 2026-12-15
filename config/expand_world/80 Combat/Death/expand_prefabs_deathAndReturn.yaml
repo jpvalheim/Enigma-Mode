@@ -1,0 +1,876 @@
+- prefab: vfx_player_death
+  type: create
+  maxY: 4000
+  bannedGlobalKeys: enigma•deathMemory•disabled
+  commands:
+  - setkey enigma•deathMemory•used
+  spawn:
+  - prefab: Flies
+    pos: 0,0,-20
+    data: enigmaDeathRootSeed
+    delay: 0.1
+    triggerRules: true
+  - prefab: vfx_dragon_death
+    pos: 0,0,-4
+    data: visualfx
+    delay: 0.2
+    triggerRules: false
+  - prefab: fx_himminafl_hit
+    triggerRules: false
+  clientRpc:
+  - name: RPC_DamageText
+    packaged: true
+    1: enum_damagetext, 0
+    2: vec, <x>,<z>,<add_0.5_<y>>
+    3: string, <enigmaText.EnigmaChunk7DeathAndReturn.RIP>
+    4: bool, false
+    delay: 4.4
+- prefab: Skull1,Flies
+  type: create
+  filter: int, enigma•death•root, 1
+  data: enigmaDeathRootFinalize
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•death•initialize
+    delay: 0.05
+- prefab: Skull1,Flies
+  type: poke, enigma•death•initialize
+  filters:
+  - int, enigma•death•root, 1
+  - int, enigma•death•state, 1
+  poke:
+  - prefab: MonsterAI
+    limit: 3
+    position: <float_enigma•death•x=<x>>,<float_enigma•death•z=<z>>,<float_enigma•death•y=<y>>
+    maxDistance: 20
+    maxHeight: 20
+    bannedFilters:
+    - int, tamed, 1
+    - int, isWelcomeTrader, 1
+    pars: enigma•death•monsterCandidateRequest, <zdo>
+  - prefab: Skull1
+    position: <enigmaSessionBankX>,<enigmaSessionBankZ>,<enigmaSessionBankY>
+    maxDistance: 4
+    maxHeight: 4
+    limit: 1
+    filters:
+    - int, enigma•session•schema, 1
+    - string, enigma•session•kind, character
+    - string, enigma•session•owner, <string_enigma•death•owner>
+    pars: enigma•death•queueOrdinal2719, <zdo>, <string_enigma•death•owner>
+  - self: true
+    parameter: enigma•death•monsterFinalize
+    delay: 0.5
+  - self: true
+    parameter: enigma•death•buildSigns
+    delay: 9.7
+  - self: true
+    parameter: enigma•death•hauntingRoll
+    delay: 600
+- prefab: Skull1,Flies
+  type: poke, enigma•death•buildSigns
+  filter: int, enigma•death•root, 1
+  bannedFilters:
+  - int, enigma•death•state, 3
+  - int, enigma•death•memorialCleared, 1
+  spawn:
+  - prefab: sign
+    pos: 0,0,-18.90
+    data: GraveSign
+    triggerRules: false
+  - prefab: sign
+    pos: 0,0,-18.91
+    rot: 90,0,0
+    data: GraveSign2
+    triggerRules: false
+  - prefab: sign
+    pos: 0,0,-18.92
+    rot: 180,0,0
+    data: GraveSign3
+    triggerRules: false
+  - prefab: sign
+    pos: 0,0,-18.93
+    rot: 180,0,0
+    data: GraveSign4
+    triggerRules: false
+  - prefab: sign
+    pos: 0,0,-18.94
+    rot: 180,0,0
+    data: GraveSign5
+    triggerRules: false
+  - prefab: sign
+    pos: 0,0,-18.95
+    rot: 180,0,0
+    data: GraveSign6
+    triggerRules: false
+- prefab: Skull1
+  type: poke, enigma•death•ordinalRequest
+  filters:
+  - int, enigma•session•schema, 1
+  - string, enigma•session•kind, character
+  - string, enigma•session•owner, <par_2>
+  poke:
+  - target: <par_1>
+    pars: enigma•death•ordinalReceipt, <int_enigma•session•deaths>, <int_enigma•session•generation>
+- prefab: Skull1,Flies
+  type: poke, enigma•death•ordinalReceipt
+  filters:
+  - int, enigma•death•root, 1
+  - int, enigma•death•ordinalReady, 0
+  data: enigmaDeathOrdinalReceipt
+  injectData: true
+- prefab: MonsterAI
+  type: poke, enigma•death•monsterCandidateRequest
+  bannedFilters:
+  - int, tamed, 1
+  - int, isWelcomeTrader, 1
+  poke:
+  - target: <par_1>
+    pars: enigma•death•monsterCandidateReceipt, <zdo>, <prefab>
+- prefab: Skull1,Flies
+  type: poke, enigma•death•monsterCandidateReceipt
+  filters:
+  - int, enigma•death•root, 1
+  - int, enigma•death•monsterCollecting, 1
+  - int, enigma•death•monsterCount, 0
+  data: enigmaDeathMonsterCapture1
+  injectData: true
+- prefab: Skull1,Flies
+  type: poke, enigma•death•monsterCandidateReceipt
+  filters:
+  - int, enigma•death•root, 1
+  - int, enigma•death•monsterCollecting, 1
+  - int, enigma•death•monsterCount, 1
+  condition: <par_1> != <string_enigma•death•monster1Zdo>
+  data: enigmaDeathMonsterCapture2
+  injectData: true
+- prefab: Skull1,Flies
+  type: poke, enigma•death•monsterCandidateReceipt
+  filters:
+  - int, enigma•death•root, 1
+  - int, enigma•death•monsterCollecting, 1
+  - int, enigma•death•monsterCount, 2
+  condition: <par_1> != <string_enigma•death•monster1Zdo> AND <par_1> != <string_enigma•death•monster2Zdo>
+  data: enigmaDeathMonsterCapture3
+  injectData: true
+- prefab: Skull1,Flies
+  type: poke, enigma•death•monsterFinalize
+  filters:
+  - int, enigma•death•root, 1
+  - int, enigma•death•monsterCollecting, 1
+  - int, enigma•death•monsterCount, 1;3
+  data: enigmaDeathMonsterComplete
+  injectData: true
+- prefab: Skull1,Flies
+  type: poke, enigma•death•monsterFinalize
+  filters:
+  - int, enigma•death•root, 1
+  - int, enigma•death•monsterCollecting, 1
+  - int, enigma•death•monsterCount, 0
+  data: enigmaDeathMonsterNone
+  injectData: true
+- prefab: Player
+  type: state, resetcloth
+  globalKeys: enigma•deathMemory•used
+  condition: >-
+    'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND <long_playerID> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND ('actor•<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•deathVisit•actor=none>' != 'actor•<zdo>' OR <load_<globalkey_enigma•world•id=unbound>•<long_playerID>•deathVisit•state=0> = 0 OR (<load_<globalkey_enigma•world•id=unbound>•<long_playerID>•deathVisit•state=0> < 3 AND <load_<globalkey_enigma•world•id=unbound>•<long_playerID>•deathVisit•recoverAt=0> > 0 AND <realtime> >= <load_<globalkey_enigma•world•id=unbound>•<long_playerID>•deathVisit•recoverAt=0>))
+  poke:
+  - prefab: Skull1,Flies
+    limit: 1
+    maxDistance: 2
+    offset: 0,0,-20
+    maxHeight: 2
+    filters:
+    - int, enigma•death•root, 1
+    - int, enigma•death•state, 1
+    pars: enigma•death•inspectApproach, <zdo>, <long_playerID>
+- prefab: Skull1,Flies
+  type: poke, enigma•death•inspectApproach
+  filters:
+  - int, enigma•death•root, 1
+  - int, enigma•death•state, 1
+  poke:
+  - target: <par1>
+    pars: enigma•death•inspectArm, <zdo>, <par2>
+- prefab: Player
+  type: poke, enigma•death•inspectArm * *
+  condition: >-
+    'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND ('actor•<load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•actor=none>' != 'actor•<zdo>' OR <load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•state=0> = 0 OR (<load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•state=0> < 3 AND <load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•recoverAt=0> > 0 AND <realtime> >= <load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•recoverAt=0>)) AND 'cid•<par2>' = 'cid•<cid>' AND 'anchor•<par1>' != 'anchor•' AND 'anchor•<par1>' != 'anchor•0:0'
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•actor_<zdo>> <save_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•root_<par1>> <save_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•serial_<addlong_<load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•serial=0>_1>> <save_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•state_1> <save_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•recoverAt_<addlong_<realtime>_5>>
+  poke:
+  - self: true
+    pars: enigma•death•inspectQuiet, <load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•serial=0>
+    delay: 3
+- prefab: Player
+  type: poke, enigma•death•inspectQuiet *
+  condition: >-
+    'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'actor•<load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•actor=none>' = 'actor•<zdo>' AND <load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•state=0> = 1 AND <par_1=0> > 0 AND <sublong_<par_1=0>_<load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•serial=0>> = 0
+  objects:
+  - prefab: Skull1,Flies
+    offset: 0,0,-20
+    maxDistance: 2
+    maxHeight: 2
+    filters:
+    - int, enigma•death•root, 1
+    - int, enigma•death•state, 1
+    - string, enigma•death•id, <load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•root=none>
+  objectsLimit: 1;1
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•state_2> <save_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•recoverAt_<addlong_<realtime>_6>>
+  poke:
+  - target: <load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•root=none>
+    pars: enigma•death•inspectEulogy3055, <zdo>, <load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•root=none>
+  - self: true
+    pars: enigma•death•inspectLinger, <load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•serial=0>
+    delay: 4
+# Use the just-verified grave, not the visitor's own character name.
+- prefab: Skull1,Flies
+  type: poke, enigma•death•inspectEulogy3055 * *
+  filters:
+  - int, enigma•death•root, 1
+  - int, enigma•death•state, 1
+  condition: >-
+    '<par1>' != '' AND '<par1>' != '0:0' AND 'root•<par2>' = 'root•<zdo>'
+    AND 'root•<par2>' = 'root•<string_enigma•death•id>'
+  poke:
+  - target: <par1>
+    pars: enigma•positionedChat•deliver, <x>,<z>,<add_<y>_21.5>, private, 🕊️ Rest in peace <string_enigma•death•name=traveler> 🕊️
+- prefab: Player
+  type: poke, enigma•death•inspectLinger *
+  condition: >-
+    'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'actor•<load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•actor=none>' = 'actor•<zdo>' AND <load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•state=0> = 2 AND <par_1=0> > 0 AND <sublong_<par_1=0>_<load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•serial=0>> = 0
+  objects:
+  - prefab: Skull1,Flies
+    offset: 0,0,-20
+    maxDistance: 2
+    maxHeight: 2
+    filters:
+    - int, enigma•death•root, 1
+    - int, enigma•death•state, 1
+    - string, enigma•death•id, <load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•root=none>
+  objectsLimit: 1;1
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•recoverAt_0>
+  poke:
+  - target: <load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•root=none>
+    pars: enigma•death•inspectDetailsRequest, <zdo>, <par1>
+- prefab: Player
+  types:
+  - poke, enigma•death•inspectQuiet *
+  - poke, enigma•death•inspectLinger *
+  fallback: true
+  condition: >-
+    'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'actor•<load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•actor=none>' = 'actor•<zdo>' AND <par1=0> > 0 AND <sublong_<par1=0>_<load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•serial=0>> = 0 AND (('<par0>' = 'enigma•death•inspectQuiet' AND <load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•state=0> = 1) OR ('<par0>' = 'enigma•death•inspectLinger' AND <load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•state=0> = 2))
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•state_0>
+- prefab: Skull1,Flies
+  type: poke, enigma•death•inspectDetailsRequest * *
+  filters:
+  - int, enigma•death•root, 1
+  - int, enigma•death•state, 1
+  - int, enigma•death•ordinalReady, 1
+  - int, enigma•death•ordinal, 1;2147483647
+  - int, enigma•death•monsterState, 1
+  poke:
+  - target: <par_1>
+    pars: enigma•death•inspectDetailsFull, <string_enigma•death•name>, <string_enigma•death•day>, <string_enigma•death•year>, <int_enigma•death•ordinal>, <string_enigma•death•monster1>, <string_enigma•death•monster2>, <string_enigma•death•monster3>, <string_enigma•death•id>, <int_enigma•death•monsterCount>, <par2>
+- prefab: Skull1,Flies
+  type: poke, enigma•death•inspectDetailsRequest * *
+  filters:
+  - int, enigma•death•root, 1
+  - int, enigma•death•state, 1
+  - int, enigma•death•ordinalReady, 1
+  - int, enigma•death•ordinal, 1;2147483647
+  - int, enigma•death•monsterState, 2
+  poke:
+  - target: <par_1>
+    pars: enigma•death•inspectDetailsNone, <string_enigma•death•name>, <string_enigma•death•day>, <string_enigma•death•year>, <int_enigma•death•ordinal>, <string_enigma•death•id>, <par2>
+- prefab: Skull1,Flies
+  type: poke, enigma•death•inspectDetailsRequest * *
+  fallback: true
+  filters:
+  - int, enigma•death•root, 1
+  - int, enigma•death•state, 1
+  poke:
+  - target: <par_1>
+    pars: enigma•death•inspectDetailsBasic, <string_enigma•death•name>, <string_enigma•death•day>, <string_enigma•death•year>, 0, <string_enigma•death•id>, <par2>
+- prefab: Player
+  type: poke, enigma•death•inspectDetailsFull
+  condition: >-
+    'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'actor•<load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•actor=none>' = 'actor•<zdo>' AND <load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•state=0> = 2 AND <par_10=0> > 0 AND <sublong_<par_10=0>_<load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•serial=0>> = 0 AND 'anchor•<par_8>' = 'anchor•<load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•root=none>' AND <par9> = 1
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•state_3>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.EnigmaChunk7DeathAndReturn.DiedOnDayInYearItWas>
+- prefab: Player
+  type: poke, enigma•death•inspectDetailsFull
+  condition: >-
+    'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'actor•<load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•actor=none>' = 'actor•<zdo>' AND <load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•state=0> = 2 AND <par_10=0> > 0 AND <sublong_<par_10=0>_<load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•serial=0>> = 0 AND 'anchor•<par_8>' = 'anchor•<load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•root=none>' AND <par9> = 2
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•state_3>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.EnigmaChunk7DeathAndReturn.DiedOnDayInYearItWas.2>
+- prefab: Player
+  type: poke, enigma•death•inspectDetailsFull
+  condition: >-
+    'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'actor•<load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•actor=none>' = 'actor•<zdo>' AND <load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•state=0> = 2 AND <par_10=0> > 0 AND <sublong_<par_10=0>_<load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•serial=0>> = 0 AND 'anchor•<par_8>' = 'anchor•<load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•root=none>' AND <par9> = 3
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•state_3>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.EnigmaChunk7DeathAndReturn.DiedOnDayInYearItWas.3>
+- prefab: Player
+  type: poke, enigma•death•inspectDetailsNone
+  condition: >-
+    'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'actor•<load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•actor=none>' = 'actor•<zdo>' AND <load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•state=0> = 2 AND <par_6=0> > 0 AND <sublong_<par_6=0>_<load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•serial=0>> = 0 AND 'anchor•<par_5>' = 'anchor•<load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•root=none>'
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•state_3>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.EnigmaChunk7DeathAndReturn.DiedOnDayInYearItWas.4>
+- prefab: Player
+  type: poke, enigma•death•inspectDetailsBasic
+  condition: >-
+    'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'actor•<load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•actor=none>' = 'actor•<zdo>' AND <load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•state=0> = 2 AND <par_6=0> > 0 AND <sublong_<par_6=0>_<load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•serial=0>> = 0 AND 'anchor•<par_5>' = 'anchor•<load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•root=none>'
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•state_3>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.EnigmaChunk7DeathAndReturn.DiedOnDayInYear>
+- prefab: Player
+  type: state, step
+  condition: >-
+    'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead> = 0 AND 'actor•<load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•actor=none>' = 'actor•<zdo>' AND <load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•state=0> >= 1 AND <load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•state=0> <= 3
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Skull1,Flies
+    offset: 0,0,-20
+    maxDistance: 2
+    maxHeight: 2
+    filters:
+    - int, enigma•death•root, 1
+    - int, enigma•death•state, 1
+    - string, enigma•death•id, <load_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•root=none>
+  exec: <save_<globalkey_enigma•world•id=unbound>•<cid>•deathVisit•state_0>
+- prefab: Skull1,Flies
+  type: poke, enigma•death•removeToggle
+  filters:
+  - int, enigma•death•root, 1
+  - int, enigma•death•state, 1
+  - string, enigma•death•owner, <par_2>
+  data: enigmaDeathRootRemovalPending
+  injectData: true
+  poke:
+  - target: <par_1>
+    pars: enigma•death•removeArmed, <zdo>
+  - self: true
+    parameter: enigma•death•removeExpire
+    delay: 10
+- prefab: Player
+  type: poke, enigma•death•removeArmed
+  data: p293•enigmaDeathRemovalPlayerArm
+  injectData: true
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.EnigmaChunk7DeathAndReturn.RemoveThisGraveAndItsLinkedHaunting>
+- prefab: Skull1,Flies
+  type: poke, enigma•death•removeConfirm
+  filters:
+  - int, enigma•death•root, 1
+  - int, enigma•death•state, 2
+  - string, enigma•death•owner, <par_2>
+  - string, enigma•death•pendingOwner, <par_2>
+  - string, enigma•death•pendingPlayer, <par_1>
+  poke:
+  - self: true
+    pars: enigma•terminal•commit•952d6fbe385f, <par1>
+  - prefab: sign
+    offset: 0,0,-18.9
+    limit: 6
+    maxDistance: 8
+    maxHeight: 10
+    filterLimit: 2
+    filters:
+    - int, enigma•death•sign, 1
+    - string, enigma•death•root, <string_enigma•death•id>
+    parameter: enigma•death•removeLinkedSign
+  - prefab: Ghost,Wraith
+    limit: 1
+    maxDistance: 40
+    maxHeight: 50
+    filterLimit: 2
+    filters:
+    - int, enigma•death•hauntingActor, 1
+    - string, enigma•death•root, <string_enigma•death•id>
+    parameter: enigma•death•removeLinkedHaunting
+  - target: <par_1>
+    pars: enigma•death•removeComplete, <zdo>
+  remove: true
+  removeDelay: 0.75
+  triggerRules: false
+- prefab: sign
+  type: poke, enigma•death•removeLinkedSign
+  filter: int, enigma•death•sign, 1
+  remove: true
+  removeDelay: 0.1
+  triggerRules: false
+- prefab: Ghost,Wraith
+  type: poke, enigma•death•removeLinkedHaunting
+  filter: int, enigma•death•hauntingActor, 1
+  remove: true
+  removeDelay: 0.1
+  triggerRules: false
+- prefab: Player
+  type: poke, enigma•death•removeComplete
+  filters:
+  - int, ewp_enigma•death•removePending, 1
+  - string, ewp_enigma•death•removeRoot, <par_1>
+  data: p293•enigmaDeathRemovalPlayerClear
+  injectData: true
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.EnigmaChunk7DeathAndReturn.YourGraveHasBeenRemoved></color>"
+    3: int, 0
+    overwrite: true
+    repeat: 12
+    repeatInterval: 0.3
+- prefab: Skull1,Flies
+  type: poke, enigma•death•removeExpire
+  filters:
+  - int, enigma•death•root, 1
+  - int, enigma•death•state, 2
+  poke:
+  - target: <string_enigma•death•pendingPlayer>
+    pars: enigma•death•removeExpired, <zdo>
+  data: enigmaDeathRootRemovalActive
+  injectData: true
+- prefab: Player
+  type: poke, enigma•death•removeExpired
+  filters:
+  - int, ewp_enigma•death•removePending, 1
+  - string, ewp_enigma•death•removeRoot, <par_1>
+  data: p293•enigmaDeathRemovalPlayerClear
+  injectData: true
+- prefab: Skull1,Flies
+  fallback: true
+  type: poke, enigma•death•hauntingRoll
+  filters:
+  - int, enigma•death•root, 1
+  - int, enigma•death•state, 1
+  - int, enigma•death•hauntingResolved, 0
+  data: enigmaDeathHauntingQueued
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•death•hauntingEvaluate
+    delay: 0.1
+- prefab: Skull1,Flies
+  type: poke, enigma•death•hauntingRoll
+  filters:
+  - int, enigma•death•root, 1
+  - int, enigma•death•state, 1
+  - int, enigma•death•hauntingResolved, 0
+  objectsLimit: 1
+  objects:
+  - prefab: Player
+    maxDistance: 8
+    maxHeight: 30
+  data: enigmaDeathHauntingResolved
+  injectData: true
+- prefab: Skull1,Flies
+  type: poke, enigma•death•hauntingEvaluate
+  filters:
+  - int, enigma•death•root, 1
+  - int, enigma•death•state, 1
+  - int, enigma•death•hauntingStage, 1
+  biomes: BlackForest,Swamp,Mountain
+  data: enigmaDeathHauntingResolved
+  injectData: true
+  spawn:
+  - prefab: Ghost
+    pos: 12,0,24
+    data: enigmaDeathHauntingActorGhost1
+    triggerRules: false
+    chance: 0.2
+- prefab: Skull1,Flies
+  type: poke, enigma•death•hauntingEvaluate
+  filters:
+  - int, enigma•death•root, 1
+  - int, enigma•death•state, 1
+  - int, enigma•death•hauntingStage, 1
+  biomes: Plains
+  data: enigmaDeathHauntingResolved
+  injectData: true
+  spawn:
+  - prefab: Ghost
+    pos: 12,0,24
+    data: enigmaDeathHauntingActorGhost2
+    triggerRules: false
+    chance: 0.2
+- prefab: Skull1,Flies
+  type: poke, enigma•death•hauntingEvaluate
+  filters:
+  - int, enigma•death•root, 1
+  - int, enigma•death•state, 1
+  - int, enigma•death•hauntingStage, 1
+  biomes: Mistlands
+  data: enigmaDeathHauntingResolved
+  injectData: true
+  spawn:
+  - prefab: Wraith
+    pos: 12,0,24
+    data: enigmaDeathHauntingActorWraith1
+    triggerRules: false
+    chance: 0.2
+- prefab: Skull1,Flies
+  type: poke, enigma•death•hauntingEvaluate
+  filters:
+  - int, enigma•death•root, 1
+  - int, enigma•death•state, 1
+  - int, enigma•death•hauntingStage, 1
+  biomes: AshLands,DeepNorth
+  data: enigmaDeathHauntingResolved
+  injectData: true
+  spawn:
+  - prefab: Wraith
+    pos: 12,0,24
+    data: enigmaDeathHauntingActorWraith2
+    triggerRules: false
+- prefab: Skull1,Flies
+  type: poke, enigma•death•hauntingEvaluate
+  filters:
+  - int, enigma•death•root, 1
+  - int, enigma•death•state, 1
+  - int, enigma•death•hauntingStage, 1
+  fallback: true
+  data: enigmaDeathHauntingResolved
+  injectData: true
+- prefab: Player_tombstone
+  type: poke, enigma•graveWarden•recallCompleted
+  bannedGlobalKeys: enigma•deathMemory•disabled
+  exec: <save_<long_owner>enigma•death•lastRelocationDay_<day>> <save_<long_owner>enigma•death•relocationCount_<add_<load_<long_owner>enigma•death•relocationCount>_1>>
+- prefab: Player
+  type: state, join
+  keys: <cid>enigma•return•schema 2
+  # Saved lastActiveAt is UTC Unix seconds; missing/future stamps make no absence claim.
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <addlong_0_<load_<cid>enigma•return•lastActiveAt>> > 0 AND <addlong_0_<load_<cid>enigma•return•lastActiveAt>> <= <realtime> AND <sublong_<realtime>_<addlong_0_<load_<cid>enigma•return•lastActiveAt>>> >= 2592000"
+  bannedGlobalKeys: enigma•returnRecognition•disabled
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.EnigmaChunk7DeathAndReturn.TheWorldRemembersWelcomeBackAfterAt>
+  poke:
+  - self: true
+    parameter: enigma•return•homecomingEligible
+    delay: 0.1
+- prefab: Player
+  type: state, join
+  keys: <cid>enigma•return•schema 2
+  # Saved lastActiveAt is UTC Unix seconds; missing/future stamps make no absence claim.
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <addlong_0_<load_<cid>enigma•return•lastActiveAt>> > 0 AND <addlong_0_<load_<cid>enigma•return•lastActiveAt>> <= <realtime> AND <sublong_<realtime>_<addlong_0_<load_<cid>enigma•return•lastActiveAt>>> >= 604800 AND <sublong_<realtime>_<addlong_0_<load_<cid>enigma•return•lastActiveAt>>> < 2592000"
+  bannedGlobalKeys: enigma•returnRecognition•disabled
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.EnigmaChunk7DeathAndReturn.WelcomeBackAfterAtLeast7Game>
+  poke:
+  - self: true
+    parameter: enigma•return•homecomingEligible
+    delay: 0.1
+- prefab: Player
+  type: state, join
+  poke:
+  - self: true
+    parameter: enigma•return•saveLastSeen
+    delay: 0.5
+- prefab: Player
+  types:
+  - poke, enigma•return•saveLastSeen
+  - state, leave
+  # UTC presence is valid even while the narrative calendar is not initialized.
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'"
+  exec: <save_<cid>enigma•return•schema_2> <save_<cid>enigma•return•lastActiveDay_<enigma•return•absoluteDay>> <save_<cid>enigma•return•lastActiveAt_<realtime>>
+- prefab: Player
+  type: state, step
+  condition: "<long_playerID> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND (<addlong_0_<load_<long_playerID>enigma•return•lastActiveAt>> <= 0 OR <rank_<sublong_<realtime>_<addlong_0_<load_<long_playerID>enigma•return•lastActiveAt>>>_0_60> != 1)"
+  exec: <save_<long_playerID>enigma•return•schema_2> <save_<long_playerID>enigma•return•lastActiveDay_<enigma•return•absoluteDay>> <save_<long_playerID>enigma•return•lastActiveAt_<realtime>>
+- value: enigma•return•absoluteDay, <day>
+- name: enigmaDeathRootSeed
+  persistent: true
+  ints:
+  - enigma•death•root, 1
+  - enigma•death•schema, 2
+  - enigma•death•state, 1
+  - enigma•death•ordinalReady, 0
+  - enigma•death•ordinal, 0
+  - enigma•death•generation, 0
+  - enigma•death•monsterCollecting, 1
+  - enigma•death•monsterCount, 0
+  - enigma•death•monsterState, 0
+  - enigma•death•hauntingResolved, 0
+  - enigma•death•hauntingStage, 0
+  strings:
+  - enigma•death•id, pending
+  - enigma•death•owner, <long_creator>
+  - enigma•death•name, <pname>
+  - enigma•death•biome, <biome>
+  - enigma•death•day, <enigma•calendar•day>
+  - enigma•death•year, <enigma•calendar•year>
+  - enigma•death•monster1, none
+  - enigma•death•monster2, none
+  - enigma•death•monster3, none
+  - enigma•death•monster1Zdo, none
+  - enigma•death•monster2Zdo, none
+  - enigma•death•monster3Zdo, none
+  - enigma•death•pendingPlayer, none
+  - enigma•death•pendingOwner, none
+  floats:
+  - enigma•death•x, <x>
+  - enigma•death•z, <z>
+  - enigma•death•y, <y>
+- name: enigmaDeathRootFinalize
+  strings:
+  - enigma•death•id, <zdo>
+- name: enigmaDeathOrdinalReceipt
+  ints:
+  - enigma•death•ordinal, <par_1>
+  - enigma•death•generation, <par_2>
+  - enigma•death•ordinalReady, 1
+- name: enigmaDeathMonsterCapture1
+  ints:
+  - enigma•death•monsterCount, 1
+  strings:
+  - enigma•death•monster1Zdo, <par_1>
+  - enigma•death•monster1, <par_2>
+- name: enigmaDeathMonsterCapture2
+  ints:
+  - enigma•death•monsterCount, 2
+  strings:
+  - enigma•death•monster2Zdo, <par_1>
+  - enigma•death•monster2, <par_2>
+- name: enigmaDeathMonsterCapture3
+  ints:
+  - enigma•death•monsterCount, 3
+  strings:
+  - enigma•death•monster3Zdo, <par_1>
+  - enigma•death•monster3, <par_2>
+- name: enigmaDeathMonsterComplete
+  ints:
+  - enigma•death•monsterCollecting, 0
+  - enigma•death•monsterState, 1
+- name: enigmaDeathMonsterNone
+  ints:
+  - enigma•death•monsterCollecting, 0
+  - enigma•death•monsterState, 2
+  - enigma•death•monsterCount, 0
+  strings:
+  - enigma•death•monster1, none
+  - enigma•death•monster2, none
+  - enigma•death•monster3, none
+  - enigma•death•monster1Zdo, none
+  - enigma•death•monster2Zdo, none
+  - enigma•death•monster3Zdo, none
+- name: enigmaDeathInspectArm
+  ints:
+  - enigma•death•inspectState, 1
+  strings:
+  - enigma•death•inspectRoot, <par_1>
+- name: enigmaDeathInspectDetailShown
+  ints:
+  - enigma•death•inspectState, 2
+- name: enigmaDeathInspectClear
+  ints:
+  - enigma•death•inspectState, 0
+  strings:
+  - enigma•death•inspectRoot, none
+- name: enigmaDeathRemovalPlayerArm
+  ints:
+  - enigma•death•removePending, 1
+  strings:
+  - enigma•death•removeRoot, <par_1>
+- name: enigmaDeathRemovalPlayerClear
+  ints:
+  - enigma•death•removePending, 0
+  strings:
+  - enigma•death•removeRoot, none
+- name: enigmaDeathRootRemovalPending
+  ints:
+  - enigma•death•state, 2
+  strings:
+  - enigma•death•pendingPlayer, <par_1>
+  - enigma•death•pendingOwner, <par_2>
+- name: enigmaDeathRootRemovalActive
+  ints:
+  - enigma•death•state, 1
+- name: enigmaDeathRootRemoving
+  ints:
+  - enigma•death•state, 3
+- name: enigmaDeathHauntingResolved
+  ints:
+  - enigma•death•hauntingResolved, 1
+  - enigma•death•hauntingStage, 2
+- name: enigmaDeathHauntingQueued
+  ints:
+  - enigma•death•hauntingResolved, 1
+  - enigma•death•hauntingStage, 1
+- name: enigmaDeathHauntingActorGhost1
+  persistent: true
+  ints:
+  - enigma•death•hauntingActor, 1
+  - thisBlocksEmpowerSystem, 1
+  - level, 2
+  strings:
+  - enigma•death•root, <string_enigma•death•id>
+  - enigma•death•owner, <string_enigma•death•owner>
+  - Humanoid.m_name, <enigmaText.Display281.sRemains.3c2d7497a571>
+- name: enigmaDeathHauntingActorGhost2
+  persistent: true
+  ints:
+  - enigma•death•hauntingActor, 1
+  - thisBlocksEmpowerSystem, 1
+  - level, 3
+  strings:
+  - enigma•death•root, <string_enigma•death•id>
+  - enigma•death•owner, <string_enigma•death•owner>
+  - Humanoid.m_name, <enigmaText.Display281.sRemains.3c2d7497a571>
+- name: enigmaDeathHauntingActorWraith1
+  persistent: true
+  ints:
+  - enigma•death•hauntingActor, 1
+  - thisBlocksEmpowerSystem, 1
+  - level, 2
+  strings:
+  - enigma•death•root, <string_enigma•death•id>
+  - enigma•death•owner, <string_enigma•death•owner>
+  - Humanoid.m_name, <enigmaText.Display281.sRemains.3c2d7497a571>
+- name: enigmaDeathHauntingActorWraith2
+  persistent: true
+  ints:
+  - enigma•death•hauntingActor, 1
+  - thisBlocksEmpowerSystem, 1
+  - level, 3
+  strings:
+  - enigma•death•root, <string_enigma•death•id>
+  - enigma•death•owner, <string_enigma•death•owner>
+  - Humanoid.m_name, <enigmaText.Display281.sRemains.3c2d7497a571>
+- prefab: Skull1,Flies
+  type: poke, enigma•terminal•commit•952d6fbe385f
+  data: enigmaDeathRootRemoving
+  injectData: true
+- prefab: Player
+  type: say, cleargrave
+  cancel: true
+  condition: '''<trim_<par>>'' = ''cleargrave'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  poke:
+  - prefab: Skull1,Flies
+    offset: 0,0,-20
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, enigma•death•root, 1
+    - string, enigma•death•owner, <cid>
+    bannedFilter: int, enigma•death•memorialCleared, 1
+    pars: enigma•death•clearMemorialRoot247, <cid>, <x>, <z>, <y>
+  - self: <gt_<pokecount_1=0>_0>
+    parameter: enigma•death•clearMemorialNotice2971
+  - self: <eq_<pokecount_1=0>_0>
+    parameter: enigma•death•noMemorialNotice2971
+- prefab: Skull1,Flies
+  type: poke, enigma•death•clearMemorialRoot247
+  filters:
+  - int, enigma•death•root, 1
+  - string, enigma•death•owner, <par1>
+  condition: <distance_<x>,<z>,0_<par2>,<par3>,0> <= 10 AND <abs_<sub_<add_<y>_20>_<par4>>> <= 10 AND 'cid•<par1>' != 'cid•' AND 'cid•<par1>' != 'cid•0'
+  data: int, enigma•death•memorialCleared, 1
+  injectData: true
+  poke:
+  - prefab: sign
+    offset: 0,0,-18.9
+    maxDistance: 1
+    maxHeight: 1
+    filters:
+    - int, enigma•death•sign, 1
+    - string, enigma•death•root, <string_enigma•death•id>
+    - string, enigma•death•owner, <par1>
+    pars: enigma•death•clearMemorial, <par1>, <string_enigma•death•id>
+- prefab: sign
+  type: poke, enigma•death•clearMemorial
+  filters:
+  - int, enigma•death•sign, 1
+  - string, enigma•death•owner, <par1>
+  - string, enigma•death•root, <par2>
+  remove: true
+  triggerRules: false
+- prefab: Player
+  type: say, remove tomb
+  cancel: true
+  condition: '''<trim_<par>>'' = ''remove tomb'''
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, Use /say cleargrave within 10 m.
+    '3': int, 0
+- prefab: Player
+  type: poke, enigma•death•noMemorialNotice2971
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, No memorial markers of yours within 10 m.
+    '3': int, 0
+- prefab: Player
+  type: poke, enigma•death•clearMemorialNotice2971
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 2
+    '2': string, <color=white>Clearing your nearby memorial markers.</color><enigma•commandHud•upper>
+    '3': int, 0
+- prefab: Skull1
+  type: poke, enigma•death•queueOrdinal2719 * *
+  triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•death•ordinalRequest, <par1>, <par2>
+    delay: 0.25
+  - self: true
+    pars: enigma•death•ordinalRequest, <par1>, <par2>
+    delay: 0.75
+  - self: true
+    pars: enigma•death•ordinalRequest, <par1>, <par2>
+    delay: 1.5

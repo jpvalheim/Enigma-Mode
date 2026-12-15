@@ -1,0 +1,247 @@
+- prefab: bed,piece_bed02,ashwood_bed
+  type: create
+  keys: enigma•worldProgress•<enigmaWorldId>•<long_creator>•hasperk▬eikthyrs 1
+  poke:
+  - self: true
+    pars: enigma•mc10•eikthyrBed
+    delay: 0.25
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'''
+- prefab: bed,piece_bed02,ashwood_bed
+  type: poke, enigma•mc10•eikthyrBed
+  keys: enigma•worldProgress•<enigmaWorldId>•<long_creator>•hasperk▬eikthyrs 1
+  data: invincibleBedding
+  injectData: true
+  spawn:
+  - prefab: fx_BonusYield
+    pos: 0,0,0.3
+  bannedFilters:
+  - int, mastercraftedUnit, 1
+  - int, invincibleBedding, 1
+  poke:
+  - prefab: Player
+    position: <x>,<z>,<add_<y>_0.4>
+    maxDistance: 96
+    maxHeight: 96
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_<y>_0.4>, nearby, <enigmaText.BosschestPerkManager.YourBedsAreInvincible>'
+    delay: 5.8
+- prefab: Player
+  type: create
+  keys: enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬bonemass 1
+  poke:
+  - self: true
+    parameter: grantRestedBuff
+    delay: 6
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'''
+- prefab: Player
+  type: poke, grantRestedBuff
+  objectRpc:
+  - name: RPC_AddStatusEffect
+    target: owner
+    '1': hash, Rested
+    '2': bool, true
+    '3': int, 0
+    '4': float, 0
+    '5': int, -1
+  poke:
+  - self: true
+    pars: "enigma•floating23•all, 0, 0, 0.4, 0, false, <owner>, <enigmaWorldId>, <add_<time>_5>, <enigmaText.BosschestPerkManager.Rested>"
+    delay: "2"
+- prefab: Player
+  type: say, freebuild
+  chance: -1
+  keys: enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬fader 1
+  condition: ('<trim_<par>>' = 'freebuild') AND (<ge_<sublong_<realtime>_<load_<pid>enigma•freebuild•readyAt>>_0>)
+  exec: <save_<pid>enigma•freebuild•readyAt_<addlong_<realtime>_600>>
+  spawn:
+  - prefab: piece_workbench
+    pos: 0,0,-50
+    data: freebuildBench
+  - prefab: piece_stonecutter
+    pos: 0,0,-50
+    data: freebuildBench
+    delay: 0.1
+  - prefab: piece_magetable
+    pos: 0,0,-50
+    data: freebuildBench
+    delay: 0.2
+  - prefab: forge
+    pos: 0,0,-50
+    data: freebuildBench
+    delay: 0.3
+  - prefab: blackforge
+    pos: 0,0,-50
+    data: freebuildBench
+    delay: 0.4
+  - prefab: piece_artisanstation
+    pos: 0,0,-50
+    data: freebuildBench
+    delay: 0.5
+  poke:
+  - self: true
+    pars: "enigma•hud•enqueue, <color=white><enigmaHudIII.enigma•hud•text0010></color>, <max_4_<add_<mul_0_0.3>_3>>, 0, 0.3"
+    delay: 0.05
+- prefab: Player
+  type: say, freebuild
+  chance: -1
+  keys: enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬fader 1
+  condition: ('<trim_<par>>' = 'freebuild') AND (<lt_<sublong_<realtime>_<load_<pid>enigma•freebuild•readyAt>>_0>)
+  poke:
+  - self: true
+    pars: "enigma•hud•enqueue, <color=white><enigmaHudIII.enigma•hud•text0011></color>, <max_4_<add_<mul_0_0.3>_3>>, 0, 0.3"
+    delay: 0.05
+- prefab: Piece
+  type: destroy
+  filter: int, ultraBench, 1
+  poke:
+  - prefab: Piece
+    self: true
+    limit: 10
+    maxDistance: 1.5
+    maxHeight: 4
+    filters:
+    - int, ultraBench, 1
+    - long, enigma•ultra•owner, <long_enigma•ultra•owner>
+    - string, enigma•ultra•cluster, <string_enigma•ultra•cluster>
+    pars: removeUltrabench, <long_enigma•ultra•owner>, <string_enigma•ultra•cluster>
+  condition: '''owner•<long_enigma•ultra•owner>'' != ''owner•0'' AND ''<string_enigma•ultra•cluster>'' != '''' AND <int_tfAFK•fixture> != 1'
+- prefab: Piece
+  type: poke, removeUltrabench
+  remove: true
+  filters:
+  - int, ultraBench, 1
+  - long, enigma•ultra•owner, <par1>
+  - string, enigma•ultra•cluster, <par2>
+  condition: '''owner•<par1>'' != ''owner•0'' AND ''<par2>'' != '''''
+- prefab: Player
+  condition: (('<trim_<par>>' = 'normal')) AND ('cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<long_playerID>' != 'cid•0')
+  type: say, normal
+  poke:
+  - prefab: forge,piece_stonecutter,blackforge,piece_magetable,piece_artisanstation
+    self: true
+    limit: 10
+    maxDistance: 10
+    maxHeight: 10
+    filters:
+    - int, ultraBench, 1
+    - long, enigma•ultra•owner, <long_playerID>
+    pars: enigma•ultra•removeOwned, <long_playerID>
+- prefab: Player
+  type: change, $blocking 1
+  keys: enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬yagluth 1
+  condition: "'hash•<int_LeftItem=0>' = 'hash•<hashof_StaffSkeleton>'"
+  filter: hash, LeftItem, StaffSkeleton
+  weight: 1
+  spawn:
+  - prefab: fx_DvergerMage_MistileSpawn
+    pos: 0,0.7,1
+    delay: 0.2
+  - prefab: Mistile
+    pos: 0,0.7,1
+    delay: 0
+    data: playerMistile
+  bannedObjects:
+  - prefab: Mistile
+    filter: isMyMistile
+    maxDistance: 20
+    maxHeight: 20
+  objectRpc:
+  - name: RPC_Damage
+    1: hit, damage=30
+- prefab: Player
+  type: change, $blocking 0
+  keys: enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬yagluth 1
+  filter: hash, LeftItem, StaffSkeleton
+  poke:
+  - prefab: Mistile
+    filter: isMyMistile
+    limit: 1
+    maxDistance: 30
+    maxHeight: 30
+    parameter: destroyMistile
+    delay: 0.15
+- prefab: Mistile
+  type: poke, destroyMistile
+  swap:
+  - prefab: fx_DvergerMage_Mistile_attack
+    delay: 0.1
+  spawn:
+  - prefab: fx_DvergerMage_Mistile_die
+  - prefab: troll_groundslam_aoe
+- prefab: Player
+  type: change, $blocking 1
+  keys: enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬yagluth 1
+  filter: deadRaiserLowHealth30
+  weight: 1e+30
+  poke:
+  - self: true
+    pars: "enigma•floating23•all, 0, 0, 1, 0, false, <owner>, <enigmaWorldId>, <add_<time>_5.2>, <enigmaText.BosschestPerkManager.NotEnoughHealth>"
+    delay: "2.2"
+- prefab: SeekerQueen
+  condition: >-
+    <int_bf132•owned> != 1 AND <int_townfall•hostile> != 1
+    AND NOT (<int_br359Visitor> = 1 AND <int_bossRaidCameo> = 1
+    AND <int_bossRaidEntity> = 1 AND <int_bossRaidBossId> = 6 AND <int_enigma•nonKillDeparture> != 1
+    AND 'role•<string_enigmaBossRole>' = 'role•visiting-forsaken'
+    AND 'world•<string_br359World>' = 'world•<globalkey_enigma•world•id=unbound>'
+    AND '<string_br359World>' != '' AND '<string_br359World>' != 'unbound'
+    AND <int_br359Site> >= 1 AND <int_br359Site> <= 8
+    AND '<string_bossRaidAttemptZdo>' != '' AND '<string_br359Token>' != ''
+    AND <load_br359•<string_br359World>•<string_bossRaidAttemptZdo>•visit•<string_br359Token>•state=0> = 2
+    AND 'attempt•<string_bossRaidAttemptZdo>' = 'attempt•<load_br359•<string_br359World>•site•<int_br359Site>•attempt=none>'
+    AND 'roll•<string_br359Token>' = 'roll•<load_br359•<string_br359World>•site•<int_br359Site>•token=none>'
+    AND <long_br359Until> > <realtime>
+    AND ('<load_br359•<string_br359World>•<string_bossRaidAttemptZdo>•visit•<string_br359Token>•born=none>' = 'none'
+    OR 'actor•<load_br359•<string_br359World>•<string_bossRaidAttemptZdo>•visit•<string_br359Token>•born=none>' = 'actor•<zdo>'))
+  type: create
+  remove: true
+  bannedObjects:
+  - prefab: Player
+    maxHeight: 200
+    maxDistance: 200
+- prefab: Piece
+  type: poke, enigma•ultra•removeOwned
+  filters:
+  - int, ultraBench, 1
+  - long, enigma•ultra•owner, <par1>
+  condition: '''owner•<par1>'' != ''owner•0'' AND ''<string_enigma•ultra•cluster>'' != '''''
+  poke:
+  - self: true
+    pars: removeUltrabench, <par1>, <string_enigma•ultra•cluster>
+
+# Initial world identity readiness; no shared unbound progression bucket.
+- prefab: bed,piece_bed02,ashwood_bed
+  type: poke, enigma•worldProgress•startup2
+  keys: enigma•worldProgress•<enigmaWorldId>•<long_creator>•hasperk▬eikthyrs 1
+  poke:
+  - self: true
+    pars: enigma•mc10•eikthyrBed
+    delay: 0.25
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'''
+- prefab: bed,piece_bed02,ashwood_bed
+  types:
+  - create
+  - poke, enigma•worldProgress•startup2
+  separate: true
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' = ''world•unbound'' OR ''world•<globalkey_enigma•world•id=unbound>'' = ''world•'''
+  poke:
+  - self: true
+    parameter: enigma•worldProgress•startup2
+    delay: 0.25
+- prefab: Player
+  type: poke, enigma•worldProgress•startup3
+  keys: enigma•worldProgress•<enigmaWorldId>•<cid>•hasperk▬bonemass 1
+  poke:
+  - self: true
+    parameter: grantRestedBuff
+    delay: 6
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'''
+- prefab: Player
+  types:
+  - create
+  - poke, enigma•worldProgress•startup3
+  separate: true
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' = ''world•unbound'' OR ''world•<globalkey_enigma•world•id=unbound>'' = ''world•'''
+  poke:
+  - self: true
+    parameter: enigma•worldProgress•startup3
+    delay: 0.25

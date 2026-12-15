@@ -1,0 +1,521 @@
+- prefab: TrophyDeer
+  types:
+  - create
+  - change, itemData
+  condition: <int_tfAFK•fixture=0> != 1 AND <int_pickedUp=0> = 1 AND <int_stack=0> = 2
+  poke:
+  - self: true
+    parameter: bossAltarOffer326
+    delay: 0.75
+- prefab: TrophyDeer
+  type: poke, bossAltarOffer326
+  condition: <int_tfAFK•fixture=0> != 1 AND <int_pickedUp=0> = 1 AND <int_stack=0> = 2 AND <distance_<x>,<z>,0_0,0,0> <= 10000
+  objects:
+  - prefab: StatueDeer
+    maxDistance: 4
+    maxHeight: 4
+  poke:
+  - prefab: Player
+    filters:
+    - int, dead, 0
+    maxDistance: 8
+    maxHeight: 6
+    limit: 12
+    pars: bossAltarPlayer326, <zdo>, <x>, <z>, <y>
+- prefab: Player
+  type: poke, bossAltarPlayer326
+  bannedKeys: <cid>bossraidactive 1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''char•<pchar>'' = ''char•<zdo>''
+    OR (''pid•<pid>'' = ''pid•Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND <distance_<x>,<z>,<y>_<par2>,<par3>,<par4>> <= 8'
+  poke:
+  - prefab: StatueDeer
+    position: <par2>,<par3>,<par4>
+    maxDistance: 4
+    maxHeight: 4
+    limit: 1
+    pars: bossAltarReserve326, <par1>, <zdo>, <cid>
+- prefab: StatueDeer
+  type: poke, bossAltarReserve326
+  locations: Eikthyrnir,Eikthyrnir:TempleBlue,Eikthyrnir:TempleRed,Eikthyrnir:TempleGreen,Eikthyrnir:CentralMeadows
+  locationDistance: 80
+  condition: '''<par1>'' != '''' AND ''<par2>'' != '''' AND ''<par3>'' != '''' AND ''<par3>'' != ''0'' AND <realtime> >= <long_ewp_bossAltarOfferUntil326=0>'
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Eikthyr,vfx_prespawn
+    maxDistance: 50
+    maxHeight: 30
+  - prefab: Skull1
+    position: 12000,0,82
+    maxDistance: 8
+    maxHeight: 20
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 0;2
+    filterLimit: 2
+  data: bossAltarReservation326
+  injectData: true
+  poke:
+  - self: true
+    pars: bossAltarDispatch326, <par1>, <par2>, <par3>
+    delay: 0.1
+- name: bossAltarReservation326
+  strings:
+  - ewp_bossAltarOfferItem326, <par1>
+  - ewp_bossAltarOfferPlayer326, <par2>
+  - ewp_bossAltarOfferCid326, <par3>
+  - ewp_bossAltarSelf326, <zdo>
+  longs:
+  - ewp_bossAltarOfferUntil326, <addlong_<realtime>_15>
+- prefab: StatueDeer
+  type: poke, bossAltarDispatch326
+  condition: '''item•<string_ewp_bossAltarOfferItem326>'' = ''item•<par1>'' AND ''actor•<string_ewp_bossAltarOfferPlayer326>'' = ''actor•<par2>'' AND ''cid•<string_ewp_bossAltarOfferCid326>''
+    = ''cid•<par3>'' AND <realtime> < <long_ewp_bossAltarOfferUntil326=0>'
+  poke:
+  - target: <par1>
+    pars: bossAltarBindItem326, <zdo>, <par2>, <par3>, <x>, <z>, <y>, <long_ewp_bossAltarOfferUntil326>
+- prefab: Player
+  type: poke, bossAltarPlayer326
+  keys: <cid>bossraidactive 1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND <realtime> >= <long_ewp_bossRaidEntryRepairUntil326=0>'
+  data: long, ewp_bossRaidEntryRepairUntil326, <addlong_<realtime>_10>
+  injectData: true
+  poke:
+  - self: true
+    parameter: bossRaidConfirmWorldReturn326
+  - self: true
+    pars: bossAltarPlayer326, <par1>, <par2>, <par3>, <par4>
+    delay: 0.5
+- prefab: Eikthyr
+  type: create
+  maxDistance: 10000
+  locations: Eikthyrnir,Eikthyrnir:TempleBlue,Eikthyrnir:TempleRed,Eikthyrnir:TempleGreen,Eikthyrnir:CentralMeadows
+  locationDistance: 100
+  condition: <int_bf132•owned=0> != 1 AND <int_bossRaidEntity=0> != 1 AND <int_bossRaidSourceAccepted=0> != 1 AND <int_enigma•wildShape•role=0> != 1 AND <int_tfAFK•fixture=0>
+    != 1
+  poke:
+  - prefab: StatueDeer
+    maxDistance: 80
+    maxHeight: 60
+    limit: 1
+    parameter: bossRaidEikthyrAltarEntry326 <zdo>
+- prefab: StatueDeer
+  type: poke, bossRaidEikthyrAltarEntry326
+  locations: Eikthyrnir,Eikthyrnir:TempleBlue,Eikthyrnir:TempleRed,Eikthyrnir:TempleGreen,Eikthyrnir:CentralMeadows
+  locationDistance: 80
+  poke:
+  - prefab: Player
+    maxDistance: 20
+    maxHeight: 20
+    parameter: bossRaidScreenEikthyr <par1> <x> <z> <y>
+- prefab: TrophyDeer
+  type: poke, bossAltarBindItem326
+  condition: '''<par3>'' != '''' AND ''<par3>'' != ''0'' AND <int_tfAFK•fixture=0> != 1 AND <int_pickedUp=0> = 1 AND <int_stack=0> = 2 AND <realtime> < <par7>'
+  objects:
+  - prefab: StatueDeer
+    filters:
+    - string, ewp_bossAltarSelf326, <par1>
+    - string, ewp_bossAltarOfferItem326, <zdo>
+    - string, ewp_bossAltarOfferPlayer326, <par2>
+    - string, ewp_bossAltarOfferCid326, <par3>
+    - long, ewp_bossAltarOfferUntil326, <par7>
+    maxDistance: 4
+    maxHeight: 4
+  data: bossAltarItemReservation326
+  injectData: true
+  poke:
+  - self: true
+    pars: bossAltarItemReady326, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>
+    delay: 0.1
+- name: bossAltarItemReservation326
+  strings:
+  - ewp_bossAltarItemSelf326, <zdo>
+  - ewp_bossAltarItemAltar326, <par1>
+  - ewp_bossAltarItemPlayer326, <par2>
+  - ewp_bossAltarItemCid326, <par3>
+  longs:
+  - ewp_bossAltarItemUntil326, <par7>
+- prefab: TrophyDeer
+  type: poke, bossAltarItemReady326
+  condition: '''altar•<string_ewp_bossAltarItemAltar326>'' = ''altar•<par1>'' AND ''actor•<string_ewp_bossAltarItemPlayer326>'' = ''actor•<par2>'' AND ''cid•<string_ewp_bossAltarItemCid326>''
+    = ''cid•<par3>'' AND <long_ewp_bossAltarItemUntil326=0> = <par7> AND <realtime> < <par7> AND <int_stack=0> = 2 AND <int_pickedUp=0> = 1'
+  poke:
+  - target: <par2>
+    pars: bossAltarAdmit326, <zdo>, <par4>, <par5>, <par6>, <par1>, <par7>, <par3>
+- prefab: Player
+  type: poke, bossAltarAdmit326
+  bannedKeys: <cid>bossraidactive 1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<cid>'' = ''cid•<par7>'' AND <owner> != 0 AND <int_dead>
+    = 0 AND ''parent•<connected>'' = ''parent•0:0'' AND (''char•<pchar>'' = ''char•<zdo>'' OR (''pid•<pid>'' = ''pid•Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))
+    AND <realtime> < <par6>'
+  objects:
+  - prefab: TrophyDeer
+    filters:
+    - string, ewp_bossAltarItemSelf326, <par1>
+    - string, ewp_bossAltarItemPlayer326, <zdo>
+    - string, ewp_bossAltarItemCid326, <cid>
+    - string, ewp_bossAltarItemAltar326, <par5>
+    - long, ewp_bossAltarItemUntil326, <par6>
+    - int, stack, 2
+    - int, pickedUp, 1
+    maxDistance: 8
+    maxHeight: 6
+  - prefab: StatueDeer
+    filters:
+    - string, ewp_bossAltarSelf326, <par5>
+    - string, ewp_bossAltarOfferItem326, <par1>
+    - string, ewp_bossAltarOfferPlayer326, <zdo>
+    - string, ewp_bossAltarOfferCid326, <cid>
+    - long, ewp_bossAltarOfferUntil326, <par6>
+    position: <par2>,<par3>,<par4>
+    maxDistance: 0.1
+    maxHeight: 0.1
+  bannedObjects:
+  - prefab: Skull1
+    position: 12000,0,82
+    maxDistance: 8
+    maxHeight: 20
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 3;4
+    - int, br365NormalCompletion, 1
+    bannedFilters:
+    - int, br329TechnicalEnd, 1
+  - prefab: Player
+    self: true
+    position: 12000,0,82
+    maxDistance: 220
+    maxHeight: 160
+    filters:
+    - int, dead, 0
+  poke:
+  - self: true
+    pars: brR2OccupiedAdmissionbossAltarOffer32613, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>
+- prefab: TrophyDeer
+  type: poke, bossAltarDebit326
+  condition: '''<par1>'' != '''' AND ''<par1>'' != ''0'' AND <int_tfAFK•fixture=0> != 1 AND <int_stack=0> = 2 AND <int_pickedUp=0> = 1 AND <realtime> < <par4> AND
+    <long_ewp_bossAltarItemUntil326=0> = <par4> AND ''item•<string_ewp_bossAltarItemSelf326>'' = ''item•<zdo>'' AND ''altar•<string_ewp_bossAltarItemAltar326>'' =
+    ''altar•<par3>'' AND ''actor•<string_ewp_bossAltarItemPlayer326>'' = ''actor•<par2>'' AND ''cid•<string_ewp_bossAltarItemCid326>'' = ''cid•<par1>'''
+  objects:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidBossId, 1
+    - int, bossRaidState, 0
+    - string, bossRaidSourceZdo, <zdo>
+    - string, bossRaidOwnerCid, <par1>
+    - int, br326OfferingController, 1
+    - int, br326OfferingPaid, 0
+    - string, br326OfferingPlayer, <par2>
+    - string, br326OfferingAltar, <par3>
+    - long, br326OfferingUntil, <par4>
+    position: 12000,0,82
+    maxDistance: 8
+    maxHeight: 20
+  spawn:
+  - prefab: vfx_Place_bed
+    triggerRules: false
+  remove: true
+  triggerRules: false
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidBossId, 1
+    - int, bossRaidState, 0
+    - string, bossRaidSourceZdo, <zdo>
+    - string, bossRaidOwnerCid, <par1>
+    - int, br326OfferingController, 1
+    - int, br326OfferingPaid, 0
+    - string, br326OfferingPlayer, <par2>
+    - string, br326OfferingAltar, <par3>
+    - long, br326OfferingUntil, <par4>
+    position: 12000,0,82
+    maxDistance: 8
+    maxHeight: 20
+    limit: 1
+    pars: bossAltarDebitAccepted326, <zdo>, <par1>, <par2>, <par3>, <par4>
+- name: bossAltarHeldController326
+  position: 12000,0,82
+  ints:
+  - bossRaidController, 1
+  - enigma•bossRaid•rewardSchema248, 1
+  - bossRaidBossId, 1
+  - bossRaidState, 0
+  - bossRaidScore, 0
+  - bossRaidRewarded, 0
+  - bossRaidVictory, 0
+  - bossRaidGroupSize, 1
+  - enigma•bossRaid•newAttempt, 1
+  - br326OfferingController, 1
+  - br326OfferingPaid, 0
+  - br326OfferingDebitPending, 0
+  strings:
+  - bossRaidBossName, <enigmaText.Display281.Eikthyr.a8dc2a05596f>
+  - bossRaidBossSlug, eikthyr
+  - bossRaidSourceZdo, <par1>
+  - bossRaidOwnerCid, <cid>
+  - bossRaidOwnerPid, <pid>
+  - bossRaidOwnerPlayerZdo, <zdo>
+  - br326OfferingPlayer, <zdo>
+  - br326OfferingAltar, <par5>
+  floats:
+  - bossRaidOriginX, <par2>
+  - bossRaidOriginZ, <par3>
+  - bossRaidOriginY, <par4>
+  - bossRaidArenaX, 12000
+  - bossRaidArenaZ, 0
+  - bossRaidArenaY, 82
+  persistent: false
+  longs:
+  - br326OfferingUntil, <par6>
+- prefab: Skull1
+  type: poke, bossAltarVerifyDebit326
+  filters:
+  - string, bossRaidSourceZdo, <par1>
+  - string, bossRaidOwnerCid, <par2>
+  - string, br326OfferingPlayer, <par3>
+  - string, br326OfferingAltar, <par4>
+  - long, br326OfferingUntil, <par5>
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: TrophyDeer
+    filter: string, ewp_bossAltarItemSelf326, <par1>
+    maxDistance: 30000
+    maxHeight: 30000
+  data: bossAltarPaymentObserved326
+  injectData: true
+  poke:
+  - self: true
+    parameter: bossRaidPaidAltarStart326
+    delay: 0.01
+  condition: <int_br326OfferingController=0> = 1 AND <int_br326OfferingPaid=0> = 0 AND <int_bossRaidState=0> = 0 AND <int_enigma•bossRaid•newAttempt=0> = 1 AND <int_br326OfferingDebitPending=0> = 1
+
+- name: bossAltarPaymentObserved326
+  persistent: true
+  ints:
+  - br326OfferingPaid, 1
+- prefab: Skull1
+  type: poke, bossAltarHoldTimeout326
+  filters:
+  - int, br326OfferingController, 1
+  - int, br326OfferingPaid, 0
+  - int, bossRaidState, 0
+  - int, enigma•bossRaid•newAttempt, 1
+  - int, br326OfferingDebitPending, 0
+  condition: <realtime> >= <long_br326OfferingUntil=0>
+  remove: true
+  triggerRules: false
+- prefab: Skull1
+  type: poke, bossRaidPaidAltarStart326
+  filters:
+  - int, bossRaidController, 1
+  - int, enigma•bossRaid•rewardSchema248, 1
+  - int, br326OfferingController, 1
+  - int, br326OfferingPaid, 1
+  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <load_br248•<globalkey_enigma•world•id=unbound>•<zdo>•schema=0>
+    = 0'
+  exec: <save_br248•<globalkey_enigma•world•id=unbound>•<zdo>•schema_1>
+- prefab: Skull1
+  type: poke, bossAltarDebitAccepted326
+  filters:
+  - string, bossRaidSourceZdo, <par1>
+  - string, bossRaidOwnerCid, <par2>
+  - string, br326OfferingPlayer, <par3>
+  - string, br326OfferingAltar, <par4>
+  - long, br326OfferingUntil, <par5>
+  data: int, br326OfferingDebitPending, 1
+  injectData: true
+  poke:
+  - self: true
+    pars: bossAltarVerifyDebit326, <par1>, <par2>, <par3>, <par4>, <par5>
+    delay: 0.1
+  objects:
+  - prefab: TrophyDeer
+    filters:
+    - string, ewp_bossAltarItemSelf326, <par1>
+    - string, ewp_bossAltarItemCid326, <par2>
+    - string, ewp_bossAltarItemPlayer326, <par3>
+    - string, ewp_bossAltarItemAltar326, <par4>
+    - long, ewp_bossAltarItemUntil326, <par5>
+    - int, stack, 2
+    - int, pickedUp, 1
+    maxDistance: 30000
+    maxHeight: 30000
+  condition: <int_br326OfferingController=0> = 1 AND <int_br326OfferingPaid=0> = 0 AND <int_bossRaidState=0> = 0 AND <int_enigma•bossRaid•newAttempt=0> = 1 AND <int_br326OfferingDebitPending=0> = 0
+
+- prefab: Skull1
+  type: poke, bossAltarHoldTimeout326
+  condition: (<realtime> >= <long_br326OfferingUntil=0>) AND <int_br326OfferingController=0> = 1 AND <int_br326OfferingPaid=0> = 0 AND <int_bossRaidState=0> = 0 AND <int_enigma•bossRaid•newAttempt=0>
+    = 1 AND <int_br326OfferingDebitPending=0> = 1
+  fallback: true
+  poke:
+  - self: true
+    pars: bossAltarVerifyDebit326, <string_bossRaidSourceZdo>, <string_bossRaidOwnerCid>, <string_br326OfferingPlayer>, <string_br326OfferingAltar>, <long_br326OfferingUntil>
+- prefab: Skull1
+  type: poke, bossAltarHoldTimeout326
+  condition: (<realtime> >= <long_br326OfferingUntil=0>) AND <int_br326OfferingController=0> = 1 AND <int_br326OfferingPaid=0> = 0 AND <int_bossRaidState=0> = 0 AND <int_enigma•bossRaid•newAttempt=0>
+    = 1 AND <int_br326OfferingDebitPending=0> = 1
+  remove: true
+  triggerRules: false
+  objects:
+  - prefab: TrophyDeer
+    filter: string, ewp_bossAltarItemSelf326, <string_bossRaidSourceZdo>
+    maxDistance: 30000
+    maxHeight: 30000
+- prefab: Player
+  type: poke, brR2OccupiedAdmissionbossAltarOffer32613
+  bannedKeys: <cid>bossraidactive 1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<cid>'' = ''cid•<par7>'' AND <owner> != 0 AND <int_dead>
+    = 0 AND ''parent•<connected>'' = ''parent•0:0'' AND (''char•<pchar>'' = ''char•<zdo>'' OR (''pid•<pid>'' = ''pid•Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))
+    AND <realtime> < <par6>'
+  objects:
+  - prefab: TrophyDeer
+    filters:
+    - string, ewp_bossAltarItemSelf326, <par1>
+    - string, ewp_bossAltarItemPlayer326, <zdo>
+    - string, ewp_bossAltarItemCid326, <cid>
+    - string, ewp_bossAltarItemAltar326, <par5>
+    - long, ewp_bossAltarItemUntil326, <par6>
+    - int, stack, 2
+    - int, pickedUp, 1
+    maxDistance: 8
+    maxHeight: 6
+  - prefab: StatueDeer
+    filters:
+    - string, ewp_bossAltarSelf326, <par5>
+    - string, ewp_bossAltarOfferItem326, <par1>
+    - string, ewp_bossAltarOfferPlayer326, <zdo>
+    - string, ewp_bossAltarOfferCid326, <cid>
+    - long, ewp_bossAltarOfferUntil326, <par6>
+    position: <par2>,<par3>,<par4>
+    maxDistance: 0.1
+    maxHeight: 0.1
+  spawn:
+  - prefab: Skull1
+    data: bossAltarHeldController326
+    triggerRules: false
+  poke:
+  - target: <par1>
+    pars: bossAltarDebit326, <cid>, <zdo>, <par5>, <par6>
+  - prefab: Skull1
+    filters:
+    - int, br326OfferingController, 1
+    - int, bossRaidState, 0
+    - string, bossRaidSourceZdo, <par1>
+    - string, bossRaidOwnerCid, <cid>
+    position: 12000,0,82
+    maxDistance: 8
+    maxHeight: 20
+    limit: 1
+    parameter: bossAltarHoldTimeout326
+    delay: 16
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Skull1
+    position: 12000,0,82
+    maxDistance: 8
+    maxHeight: 20
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 0;2
+    filterLimit: 2
+- prefab: Player
+  type: poke, bossAltarAdmit326
+  bannedKeys: <cid>bossraidactive 1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<cid>'' = ''cid•<par7>'' AND <owner> != 0 AND <int_dead>
+    = 0 AND ''parent•<connected>'' = ''parent•0:0'' AND (''char•<pchar>'' = ''char•<zdo>'' OR (''pid•<pid>'' = ''pid•Server'' AND ''cid•<pchar>'' = ''cid•<cid>''))
+    AND <realtime> < <par6>'
+  objects:
+  - prefab: TrophyDeer
+    filters:
+    - string, ewp_bossAltarItemSelf326, <par1>
+    - string, ewp_bossAltarItemPlayer326, <zdo>
+    - string, ewp_bossAltarItemCid326, <cid>
+    - string, ewp_bossAltarItemAltar326, <par5>
+    - long, ewp_bossAltarItemUntil326, <par6>
+    - int, stack, 2
+    - int, pickedUp, 1
+    maxDistance: 8
+    maxHeight: 6
+  - prefab: StatueDeer
+    filters:
+    - string, ewp_bossAltarSelf326, <par5>
+    - string, ewp_bossAltarOfferItem326, <par1>
+    - string, ewp_bossAltarOfferPlayer326, <zdo>
+    - string, ewp_bossAltarOfferCid326, <cid>
+    - long, ewp_bossAltarOfferUntil326, <par6>
+    position: <par2>,<par3>,<par4>
+    maxDistance: 0.1
+    maxHeight: 0.1
+  - prefab: Skull1
+    position: 12000,0,82
+    maxDistance: 8
+    maxHeight: 20
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 3;4
+    - int, br365NormalCompletion, 1
+    bannedFilters:
+    - int, br329TechnicalEnd, 1
+  - prefab: Player
+    self: true
+    position: 12000,0,82
+    maxDistance: 220
+    maxHeight: 160
+    filters:
+    - int, dead, 0
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: Skull1
+    position: 12000,0,82
+    maxDistance: 8
+    maxHeight: 20
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 0;2
+    filterLimit: 2
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    1: vec, 0,0,-30000
+    2: int, 1
+    3: userinfo,
+    4: string, Wait until everyone leaves the arena to start another fight.
+
+# A state 0–2 controller rejects the trophy throw before the admission notice.
+# One short notice per altar; no item debit, reservation or progress change.
+- prefab: StatueDeer
+  type: poke, bossAltarReserve326
+  locations: Eikthyrnir,Eikthyrnir:TempleBlue,Eikthyrnir:TempleRed,Eikthyrnir:TempleGreen,Eikthyrnir:CentralMeadows
+  locationDistance: 80
+  condition: '''<par1>'' != '''' AND ''<par2>'' != '''' AND ''<par3>'' != '''' AND ''<par3>'' != ''0'' AND <realtime> >= <long_ewp_bossAltarOfferUntil326=0> AND <realtime> >= <long_ewp_bossAltarBusyNoticeUntilCCLI=0>'
+  objects:
+  - prefab: Skull1
+    position: 12000,0,82
+    maxDistance: 8
+    maxHeight: 20
+    filters:
+    - int, bossRaidController, 1
+    - int, bossRaidState, 0;2
+    filterLimit: 2
+  data: long, ewp_bossAltarBusyNoticeUntilCCLI, <addlong_<realtime>_5>
+  injectData: true
+  poke:
+  - target: <par1>
+    pars: bossAltarBusyItemCheckCCLI, <par2>, <par3>, <x>, <z>, <y>
+- prefab: TrophyDeer
+  type: poke, bossAltarBusyItemCheckCCLI
+  condition: '''<par1>'' != '''' AND ''<par1>'' != ''0:0'' AND ''<par2>'' != '''' AND ''<par2>'' != ''0'' AND <int_tfAFK•fixture=0> != 1 AND <int_pickedUp=0> = 1 AND <int_stack=0> = 2 AND <distance_<x>,<z>,0_<par3>,<par4>,0> <= 4 AND <abs_<sub_<y>_<par5>>> <= 4'
+  poke:
+  - target: <par1>
+    pars: bossAltarBusyNoticeCCLI, <par2>
+- prefab: Player
+  type: poke, bossAltarBusyNoticeCCLI
+  condition: '''<par1>'' != '''' AND ''<par1>'' != ''0'' AND ''cid•<long_playerID>'' = ''cid•<par1>'' AND <owner> != 0 AND <int_dead> = 0'
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, The Eikthyr arena is busy. The altar did not take the trophies.

@@ -1,0 +1,228 @@
+# 347: Fresh grave fallback records first observed UTC, never UTC minus world age.
+# Existing native UTC is authoritative; grave metadata cannot overwrite it. Late native
+# evidence upgrades the same record once. No recount, fresh lifetime on load, or widened birth gate.
+- prefab: Player
+  type: state, respawn
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  exec: <save_<cid>enigma•death•liveId_<zdo>|<ticks>> <save_<cid>enigma•death•liveActor_<zdo>> <save_<cid>enigma•death•respawnEpoch_<addlong_1_<load_<cid>enigma•death•respawnEpoch>>>
+  data: long, ewp_enigma•death•life, <ticks>
+  injectData: true
+- prefab: Player
+  types:
+  - create
+  - state, join
+  - state, resetcloth
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <int_dead> = 0 AND (<long_ewp_enigma•death•life=<long_enigma•death•life>> = 0 OR '<load_<cid>enigma•death•liveActor>' != '<zdo>') AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0"
+  exec: <save_<cid>enigma•death•liveId_<zdo>|<ticks>> <save_<cid>enigma•death•liveActor_<zdo>>
+  data: long, ewp_enigma•death•life, <ticks>
+  injectData: true
+- prefab: Player
+  type: poke, enigma•death•recordNative
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  exec: <save_<cid>enigma•death•nativeTicks_<ticks>> <save_<cid>enigma•death•nativeBase_<zdo>|<long_ewp_enigma•death•life=<long_enigma•death•life>>> <save_<cid>enigma•death•nativeEpoch_<addlong_0_<load_<cid>enigma•death•respawnEpoch>>> <save_<cid>enigma•death•nativeAt347_<realtime>>
+  poke:
+  - self: true
+    pars: enigma•death•candidate, <cid>, <load_<cid>enigma•death•nativeBase>, <load_<cid>enigma•death•nativeTicks>, <x>, <z>, <y>, <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•recall•exteriorX=0>, <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•recall•exteriorZ=0>, <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•recall•exteriorY=0>, <load_<globalkey_enigma•world•id=unbound>•<cid>enigma•recall•exteriorReady=0>,
+      <zdo>, native, 0, <load_<cid>enigma•death•nativeAt347>, <biome>, <pname>, <load_<cid>enigma•journey•session>, <load_<cid>enigma•journey•connection>
+  - self: true
+    parameter: enigma•death•notifyNative
+    delay: 0.1
+- prefab: Player
+  type: poke, enigma•death•notifyNative
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<load_<cid>enigma•death•latestId>'' = ''<zdo>|<long_ewp_enigma•death•life=<long_enigma•death•life>>''
+    AND <addlong_0_<load_<cid>enigma•death•fallbackPending>> = 1'
+  exec: <clear_<cid>enigma•death•fallbackPending>
+  poke:
+  - self: true
+    parameter: enigma•death•counted
+- prefab: Player_tombstone
+  type: create
+  condition: "<long_owner> != 0 AND <long_timeOfDeath> > 0 AND <divlong_<addlong_<sublong_<ticks>_<long_timeOfDeath>>_300000001>_300000001> = 1"
+  bannedFilter: int, enigma•death•snapshot, 1
+  data: enigma•death•graveSnapshot
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•death•normalizeGrave
+    delay: 0.05
+  - self: true
+    parameter: enigma•death•normalizeGrave
+    delay: 3
+  - self: true
+    parameter: enigma•death•normalizeGrave
+    delay: 6
+- name: enigma•death•graveSnapshot
+  ints:
+  - enigma•death•snapshot, 1
+  - enigma•death•clockSchema347, 1
+  strings:
+  - enigma•death•base, <load_<long_owner>enigma•death•liveId>
+  - enigma•death•actor, <load_<long_owner>enigma•death•liveActor>
+  - enigma•death•x, <x>
+  - enigma•death•z, <z>
+  - enigma•death•y, <y>
+  - enigma•death•extX, <load_<globalkey_enigma•world•id=unbound>•<long_owner>enigma•recall•exteriorX>
+  - enigma•death•extZ, <load_<globalkey_enigma•world•id=unbound>•<long_owner>enigma•recall•exteriorZ>
+  - enigma•death•extY, <load_<globalkey_enigma•world•id=unbound>•<long_owner>enigma•recall•exteriorY>
+  - enigma•death•extReady, <load_<globalkey_enigma•world•id=unbound>•<long_owner>enigma•recall•exteriorReady>
+  - enigma•death•biome, <biome>
+  - enigma•death•name, <string_ownerName>
+  - enigma•death•session, <load_<long_owner>enigma•journey•session>
+  - enigma•death•connection, <load_<long_owner>enigma•journey•connection>
+  - enigma•death•clockSource347, grave-first-observed-utc
+  longs:
+  - enigma•death•at, <realtime>
+  - enigma•death•respawnEpoch, <addlong_0_<load_<long_owner>enigma•death•respawnEpoch>>
+  bools:
+  - ewp_enigma•revive•emptyAtBirth110, <eq_<byte_items=unknown>_bgAAAAAA>
+- prefab: Player
+  type: state, resetcloth
+  condition: >-
+    <rank_<sublong_<long_ewp_enigma•death•nearbyGraveScanAfter4701=0>_<ticks>>_1_5000001> != 1 AND <long_playerID> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>'
+  data: enigma•death•nearbyGraveScanDeadline4701
+  injectData: true
+  triggerRules: false
+  poke:
+  - prefab: Player_tombstone
+    maxDistance: 40
+    maxHeight: 30
+    limit: 4
+    filters:
+    - int, enigma•death•snapshot, 1
+    - long, owner, <cid>
+    - long, timeOfDeath, 1;9223372036854775807
+    bannedFilters:
+    - enigma•death•staleModern3489
+    - enigma•death•staleLegacy4254
+    - long, timeOfDeath, <enigma•death•completedScanTick4981•<eq_<addlong_0_<load_enigma•death•graveReceipt•<cid>•<load_<cid>enigma•death•latestTicks=0>=0>>_1>>
+    parameter: enigma•death•normalizeGrave
+- prefab: Player_tombstone
+  type: poke, enigma•death•normalizeGrave
+  filter: int, enigma•death•snapshot, 1
+  condition: "<long_owner> != 0 AND <long_timeOfDeath> > 0 AND <addlong_0_<load_enigma•death•graveReceipt•<long_owner>•<long_timeOfDeath>>> != 1 AND ((<int_enigma•death•clockSchema347> = 1 AND <long_enigma•death•at> > 0 AND <realtime> >= <long_enigma•death•at> AND <sublong_<realtime>_<long_enigma•death•at>> <= 30) OR (<int_enigma•death•clockSchema347> != 1 AND <divlong_<addlong_<sublong_<ticks>_<long_timeOfDeath>>_300000001>_300000001> = 1)) AND ('<string_enigma•death•base>' != '' AND '<string_enigma•death•base>' != '0' AND (<addlong_0_<load_enigma•death•record•<long_owner>•<string_enigma•death•base>•graveTicks>> = 0 OR <sublong_<addlong_0_<load_enigma•death•record•<long_owner>•<string_enigma•death•base>•graveTicks>>_<long_timeOfDeath>> = 0)) AND NOT ('<load_<long_owner>enigma•death•nativeBase>' != '' AND <addlong_0_<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•death•nativeBase>•counted>> = 1 AND '<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•death•nativeBase>•actor>' = '<string_enigma•death•actor>' AND <addlong_0_<load_<long_owner>enigma•death•nativeEpoch>> = <long_enigma•death•respawnEpoch> AND '<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•death•nativeBase>•connection>' = '<string_enigma•death•connection>' AND (<addlong_0_<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•death•nativeBase>•graveTicks>> = 0 OR <sublong_<addlong_0_<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•death•nativeBase>•graveTicks>>_<long_timeOfDeath>> = 0) AND <divlong_<addlong_<sublong_<long_timeOfDeath>_<addlong_0_<load_<long_owner>enigma•death•nativeTicks>>>_210000001>_180000001> = 1) AND NOT ('<load_<long_owner>enigma•death•nativeBase>' = '' AND <addlong_0_<load_<long_owner>deathcounter>> > 0 AND <addlong_0_<load_<long_owner>enigma•death•nativeTicks>> > 0 AND <divlong_<addlong_<sublong_<long_timeOfDeath>_<addlong_0_<load_<long_owner>enigma•death•nativeTicks>>>_210000001>_180000001> = 1)"
+  poke:
+  - self: true
+    pars: enigma•death•candidate, <long_owner>, <string_enigma•death•base>, <long_timeOfDeath>, <string_enigma•death•x>, <string_enigma•death•z>, <string_enigma•death•y>,
+      <string_enigma•death•extX>, <string_enigma•death•extZ>, <string_enigma•death•extY>, <string_enigma•death•extReady>, <string_enigma•death•actor>, grave,
+      <zdo>, <long_enigma•death•at>, <string_enigma•death•biome>, <string_enigma•death•name>, <string_enigma•death•session>, <string_enigma•death•connection>
+
+- prefab: Player_tombstone
+  type: poke, enigma•death•normalizeGrave
+  filter: int, enigma•death•snapshot, 1
+  condition: "<long_owner> != 0 AND <long_timeOfDeath> > 0 AND <addlong_0_<load_enigma•death•graveReceipt•<long_owner>•<long_timeOfDeath>>> != 1 AND ((<int_enigma•death•clockSchema347> = 1 AND <long_enigma•death•at> > 0 AND <realtime> >= <long_enigma•death•at> AND <sublong_<realtime>_<long_enigma•death•at>> <= 30) OR (<int_enigma•death•clockSchema347> != 1 AND <divlong_<addlong_<sublong_<ticks>_<long_timeOfDeath>>_300000001>_300000001> = 1)) AND ('<load_<long_owner>enigma•death•nativeBase>' != '' AND <addlong_0_<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•death•nativeBase>•counted>> = 1 AND '<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•death•nativeBase>•actor>' = '<string_enigma•death•actor>' AND <addlong_0_<load_<long_owner>enigma•death•nativeEpoch>> = <long_enigma•death•respawnEpoch> AND '<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•death•nativeBase>•connection>' = '<string_enigma•death•connection>' AND (<addlong_0_<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•death•nativeBase>•graveTicks>> = 0 OR <sublong_<addlong_0_<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•death•nativeBase>•graveTicks>>_<long_timeOfDeath>> = 0) AND <divlong_<addlong_<sublong_<long_timeOfDeath>_<addlong_0_<load_<long_owner>enigma•death•nativeTicks>>>_210000001>_180000001> = 1) AND NOT ('<load_<long_owner>enigma•death•nativeBase>' = '' AND <addlong_0_<load_<long_owner>deathcounter>> > 0 AND <addlong_0_<load_<long_owner>enigma•death•nativeTicks>> > 0 AND <divlong_<addlong_<sublong_<long_timeOfDeath>_<addlong_0_<load_<long_owner>enigma•death•nativeTicks>>>_210000001>_180000001> = 1)"
+  poke:
+  - self: true
+    pars: enigma•death•candidate, <long_owner>, <load_<long_owner>enigma•death•nativeBase>, <long_timeOfDeath>, <string_enigma•death•x>, <string_enigma•death•z>,
+      <string_enigma•death•y>, <string_enigma•death•extX>, <string_enigma•death•extZ>, <string_enigma•death•extY>, <string_enigma•death•extReady>, <string_enigma•death•actor>,
+      grave, <zdo>, <load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•death•nativeBase>•at>, <string_enigma•death•biome>, <string_enigma•death•name>,
+      <string_enigma•death•session>, <string_enigma•death•connection>
+
+- prefab: Player_tombstone
+  type: poke, enigma•death•normalizeGrave
+  filter: int, enigma•death•snapshot, 1
+  condition: "<long_owner> != 0 AND <long_timeOfDeath> > 0 AND <addlong_0_<load_enigma•death•graveReceipt•<long_owner>•<long_timeOfDeath>>> != 1 AND ((<int_enigma•death•clockSchema347> = 1 AND <long_enigma•death•at> > 0 AND <realtime> >= <long_enigma•death•at> AND <sublong_<realtime>_<long_enigma•death•at>> <= 30) OR (<int_enigma•death•clockSchema347> != 1 AND <divlong_<addlong_<sublong_<ticks>_<long_timeOfDeath>>_300000001>_300000001> = 1)) AND NOT ('<string_enigma•death•base>' != '' AND '<string_enigma•death•base>' != '0' AND (<addlong_0_<load_enigma•death•record•<long_owner>•<string_enigma•death•base>•graveTicks>> = 0 OR <sublong_<addlong_0_<load_enigma•death•record•<long_owner>•<string_enigma•death•base>•graveTicks>>_<long_timeOfDeath>> = 0)) AND NOT ('<load_<long_owner>enigma•death•nativeBase>' != '' AND <addlong_0_<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•death•nativeBase>•counted>> = 1 AND '<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•death•nativeBase>•actor>' = '<string_enigma•death•actor>' AND <addlong_0_<load_<long_owner>enigma•death•nativeEpoch>> = <long_enigma•death•respawnEpoch> AND '<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•death•nativeBase>•connection>' = '<string_enigma•death•connection>' AND (<addlong_0_<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•death•nativeBase>•graveTicks>> = 0 OR <sublong_<addlong_0_<load_enigma•death•record•<long_owner>•<load_<long_owner>enigma•death•nativeBase>•graveTicks>>_<long_timeOfDeath>> = 0) AND <divlong_<addlong_<sublong_<long_timeOfDeath>_<addlong_0_<load_<long_owner>enigma•death•nativeTicks>>>_210000001>_180000001> = 1) AND NOT ('<load_<long_owner>enigma•death•nativeBase>' = '' AND <addlong_0_<load_<long_owner>deathcounter>> > 0 AND <addlong_0_<load_<long_owner>enigma•death•nativeTicks>> > 0 AND <divlong_<addlong_<sublong_<long_timeOfDeath>_<addlong_0_<load_<long_owner>enigma•death•nativeTicks>>>_210000001>_180000001> = 1)"
+  poke:
+  - self: true
+    pars: enigma•death•candidate, <long_owner>, g•<long_owner>•<long_timeOfDeath>, <long_timeOfDeath>, <string_enigma•death•x>, <string_enigma•death•z>, <string_enigma•death•y>,
+      <string_enigma•death•extX>, <string_enigma•death•extZ>, <string_enigma•death•extY>, <string_enigma•death•extReady>, <string_enigma•death•actor>, grave,
+      <zdo>, <long_enigma•death•at>, <string_enigma•death•biome>, <string_enigma•death•name>, <string_enigma•death•session>, <string_enigma•death•connection>
+
+- prefab: Player,Player_tombstone
+  type: poke, enigma•death•candidate
+  condition: (('cid•<long_playerID>' = 'cid•<par_1>' AND <long_playerID> != 0) OR ('cid•<long_owner>' = 'cid•<par_1>' AND <long_owner> != 0)) AND '<par_2>' != '' AND '<par_2>' != '0' AND <par_3> > 0 AND <addlong_0_<load_enigma•death•record•<par_1>•<par_2>•counted>>
+    != 1
+  exec: <save_enigma•death•record•<par_1>•<par_2>•counted_1> <save_enigma•death•record•<par_1>•<par_2>•ticks_<par_3>> <save_enigma•death•record•<par_1>•<par_2>•x_<par_4>> <save_enigma•death•record•<par_1>•<par_2>•z_<par_5>> <save_enigma•death•record•<par_1>•<par_2>•y_<par_6>>
+    <save_enigma•death•record•<par_1>•<par_2>•extX_<par_7>> <save_enigma•death•record•<par_1>•<par_2>•extZ_<par_8>> <save_enigma•death•record•<par_1>•<par_2>•extY_<par_9>> <save_enigma•death•record•<par_1>•<par_2>•extReady_<par_10>> <save_enigma•death•record•<par_1>•<par_2>•actor_<par_11>>
+    <save_enigma•death•record•<par_1>•<par_2>•source_<par_12>> <save_enigma•death•record•<par_1>•<par_2>•grave_<par_13>> <save_enigma•death•record•<par_1>•<par_2>•at_<par_14>> <save_enigma•death•record•<par_1>•<par_2>•biome_<par_15>> <save_enigma•death•record•<par_1>•<par_2>•name_<par_16>>
+    <save_enigma•death•record•<par_1>•<par_2>•session_<par_17>> <save_enigma•death•record•<par_1>•<par_2>•connection_<par_18>> <save_<par_1>diedonce_1> <save++_<par_1>deathcounter> <save_<par_1>enigma•death•fallbackPending_1> <save_enigma•death•record•<par_1>•<par_2>•clockSource347_<par_12>>
+  poke:
+  - self: true
+    pars: enigma•death•publishLatest, <par_1>, <par_2>
+  - self: true
+    pars: enigma•death•recordAccepted, <par_1>, <par_2>
+  - self: <eq_<safeprefab>_Player-tombstone>
+    pars: enigma•death•graveMetadata, <par_1>, <par_2>, <par_3>, <par_12>, <par_13>, <par_14>
+- prefab: Player_tombstone
+  type: poke, enigma•death•candidate
+  condition: (('cid•<long_playerID>' = 'cid•<par_1>' AND <long_playerID> != 0) OR ('cid•<long_owner>' = 'cid•<par_1>' AND <long_owner> != 0)) AND '<par_12>' = 'grave' AND <addlong_0_<load_enigma•death•record•<par_1>•<par_2>•counted>> = 1 AND <addlong_0_<load_enigma•death•graveReceipt•<par_1>•<par_3>>> != 1
+  poke:
+  - self: true
+    pars: enigma•death•graveMetadata, <par_1>, <par_2>, <par_3>, <par_12>, <par_13>, <par_14>
+- prefab: Player,Player_tombstone
+  type: poke, enigma•death•publishLatest
+  condition: "('cid•<long_playerID>' = 'cid•<par_1>' AND <long_playerID> != 0 OR 'cid•<long_owner>' = 'cid•<par_1>' AND <long_owner> != 0) AND <addlong_0_<load_enigma•death•record•<par_1>•<par_2>•counted>> = 1 AND (<sublong_<load_enigma•death•record•<par_1>•<par_2>•ticks>_<addlong_0_<load_<par_1>enigma•death•latestTicks>>> >= 0 OR '<load_<par_1>enigma•death•latestId>' = '<par_2>')"
+  exec: <save_<par_1>enigma•death•latestId_<par_2>> <save_<par_1>enigma•death•latestTicks_<load_enigma•death•record•<par_1>•<par_2>•ticks>>
+- prefab: Player_tombstone
+  type: poke, enigma•death•graveMetadata
+  condition: (('cid•<long_playerID>' = 'cid•<par_1>' AND <long_playerID> != 0) OR ('cid•<long_owner>' = 'cid•<par_1>' AND <long_owner> != 0)) AND '<par_4>'
+    = 'grave' AND '<par_5>' = '<zdo>' AND <sublong_<par_3>_<long_timeOfDeath>> = 0 AND <addlong_0_<load_enigma•death•record•<par_1>•<par_2>•counted>>
+    = 1 AND <addlong_0_<load_enigma•death•graveReceipt•<par_1>•<par_3>>> != 1
+  exec: <save_enigma•death•graveReceipt•<par_1>•<par_3>_1> <save_enigma•death•record•<par_1>•<par_2>•graveTicks_<par_3>> <save_enigma•death•record•<par_1>•<par_2>•ticks_<par_3>>
+    <save_enigma•death•record•<par_1>•<par_2>•grave_<zdo>> <save_enigma•death•record•<par_1>•<par_2>•emptyAtBirth110_<int_ewp_enigma•revive•emptyAtBirth110>>
+  poke:
+  - self: true
+    pars: enigma•death•publishLatest, <par_1>, <par_2>
+  - self: true
+    pars: enigma•death•recordMetadata, <par_1>, <par_2>
+  - self: true
+    parameter: enigma•revive•bind
+    delay: 0.02
+  - self: true
+    pars: enigma•recall•captureRecordedDeath, <par_1>, <par_2>, <par_3>, <globalkey_enigma•world•id=unbound>
+    delay: 0.02
+  - self: true
+    parameter: enigma•revive365•graveContents
+    delay: 0.01
+- prefab: Player_tombstone
+  type: poke, enigma•death•normalizeGrave
+  filter: int, enigma•death•snapshot, 1
+  condition: "<long_owner> != 0 AND <long_timeOfDeath> > 0 AND <addlong_0_<load_enigma•death•graveReceipt•<long_owner>•<long_timeOfDeath>>> != 1 AND ((<int_enigma•death•clockSchema347> = 1 AND <long_enigma•death•at> > 0 AND <realtime> >= <long_enigma•death•at> AND <sublong_<realtime>_<long_enigma•death•at>> <= 30) OR (<int_enigma•death•clockSchema347> != 1 AND <divlong_<addlong_<sublong_<ticks>_<long_timeOfDeath>>_300000001>_300000001> = 1)) AND ('<load_<long_owner>enigma•death•nativeBase>' = '' AND <addlong_0_<load_<long_owner>deathcounter>> > 0 AND <addlong_0_<load_<long_owner>enigma•death•nativeTicks>> > 0 AND <divlong_<addlong_<sublong_<long_timeOfDeath>_<addlong_0_<load_<long_owner>enigma•death•nativeTicks>>>_210000001>_180000001> = 1)"
+  poke:
+  - self: true
+    pars: enigma•death•adoptLegacyNative, <long_owner>, legacy•<long_owner>•<long_timeOfDeath>, <long_timeOfDeath>, <string_enigma•death•x>, <string_enigma•death•z>, <string_enigma•death•y>, <string_enigma•death•extX>, <string_enigma•death•extZ>,
+      <string_enigma•death•extY>, <string_enigma•death•extReady>, <string_enigma•death•actor>, grave, <zdo>, <long_enigma•death•at>, <string_enigma•death•biome>, <string_enigma•death•name>, <string_enigma•death•session>, <string_enigma•death•connection>
+- prefab: Player_tombstone
+  type: poke, enigma•death•adoptLegacyNative
+  condition: (('cid•<long_playerID>' = 'cid•<par_1>' AND <long_playerID> != 0) OR ('cid•<long_owner>' = 'cid•<par_1>' AND <long_owner> != 0)) AND '<par_2>' != '' AND '<par_2>' != '0' AND <par_3> > 0 AND <addlong_0_<load_enigma•death•record•<par_1>•<par_2>•counted>>
+    != 1
+  exec: <save_enigma•death•record•<par_1>•<par_2>•counted_1> <save_enigma•death•record•<par_1>•<par_2>•ticks_<par_3>> <save_enigma•death•record•<par_1>•<par_2>•x_<par_4>> <save_enigma•death•record•<par_1>•<par_2>•z_<par_5>> <save_enigma•death•record•<par_1>•<par_2>•y_<par_6>>
+    <save_enigma•death•record•<par_1>•<par_2>•extX_<par_7>> <save_enigma•death•record•<par_1>•<par_2>•extZ_<par_8>> <save_enigma•death•record•<par_1>•<par_2>•extY_<par_9>> <save_enigma•death•record•<par_1>•<par_2>•extReady_<par_10>> <save_enigma•death•record•<par_1>•<par_2>•actor_<par_11>>
+    <save_enigma•death•record•<par_1>•<par_2>•source_<par_12>> <save_enigma•death•record•<par_1>•<par_2>•grave_<par_13>> <save_enigma•death•record•<par_1>•<par_2>•at_<par_14>> <save_enigma•death•record•<par_1>•<par_2>•biome_<par_15>> <save_enigma•death•record•<par_1>•<par_2>•name_<par_16>>
+    <save_enigma•death•record•<par_1>•<par_2>•session_<par_17>> <save_enigma•death•record•<par_1>•<par_2>•connection_<par_18>> <save_<par_1>diedonce_1>  <save_<par_1>enigma•death•fallbackPending_1> <save_enigma•death•record•<par_1>•<par_2>•heatmapApplied_1>
+    <save_enigma•death•record•<par_1>•<par_2>•clockSource347_<par_12>>
+  poke:
+  - self: true
+    pars: enigma•death•publishLatest, <par_1>, <par_2>
+  - self: true
+    pars: enigma•death•recordAccepted, <par_1>, <par_2>
+  - self: true
+    pars: enigma•death•graveMetadata, <par_1>, <par_2>, <par_3>, <par_12>, <par_13>, <par_14>
+
+- prefab: Player
+  type: poke, enigma•death•candidate
+  condition: "('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND 'cid•<cid>' = 'cid•<par_1>' AND '<par_12>' = 'native' AND '<par_2>' = '<zdo>|<long_ewp_enigma•death•life=<long_enigma•death•life>>' AND <load_enigma•death•record•<par_1>•<par_2>•counted=0> = 1 AND '<load_enigma•death•record•<par_1>•<par_2>•source>' = 'grave' AND '<load_enigma•death•record•<par_1>•<par_2>•actor>' = '<zdo>' AND '<load_enigma•death•record•<par_1>•<par_2>•connection>' = '<par_18>' AND <par_14> > 0 AND <par_14> <= <realtime> AND <divlong_<addlong_<sublong_<par_3>_<load_enigma•death•record•<par_1>•<par_2>•ticks>>_330000001>_180000001> = 1"
+  exec: <save_enigma•death•record•<par_1>•<par_2>•at_<par_14>> <save_enigma•death•record•<par_1>•<par_2>•source_native> <save_enigma•death•record•<par_1>•<par_2>•clockSource347_native>
+  poke:
+  - self: true
+    pars: enigma•death•recordMetadata, <par_1>, <par_2>
+
+# A modern grave is only eligible through its 30th real second; do not let older ones use one of the four recovery slots.
+- name: enigma•death•staleModern3489
+  ints:
+  - enigma•death•clockSchema347, 1
+  longs:
+  - enigma•death•at, 0;<sublong_<realtime>_31>
+
+# Old-format graves beyond the existing 30-second game clock cannot use a recovery slot.
+- name: enigma•death•staleLegacy4254
+  ints:
+  - enigma•death•clockSchema347, 0
+  longs:
+  - timeOfDeath, 0;<sublong_<ticks>_300000001>
+
+- name: enigma•death•nearbyGraveScanDeadline4701
+  longs:
+  - ewp_enigma•death•nearbyGraveScanAfter4701, <addlong_<ticks>_5000000>
+
+- value: enigma•death•completedScanTick4981•true, <load_<cid>enigma•death•latestTicks=0>
+- value: enigma•death•completedScanTick4981•false, 0

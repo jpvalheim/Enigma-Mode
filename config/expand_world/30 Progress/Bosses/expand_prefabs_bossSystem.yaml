@@ -1,0 +1,53 @@
+
+#  Expand World Prefabs is developed by Jere Kuusela
+
+# Preserves the impossible beginner Eikthyr lesson and the useful boss noise behavior
+# Retires world scale cleanup player count replacement and unscoped Queen helper spawns
+- prefab: Dragon,GoblinKing,SeekerQueen,Fader,Bonemass,Eikthyr,gd_king
+  type: state, freezeframe
+  condition: "<int_bf132•owned> != 1"
+  fallback: true
+  weight: 0.3
+  objectRpc:
+  - name: RPC_AddNoise
+    1: float, 200
+- prefab: fx_eikthyr_stomp
+  type: create
+  spawn:
+  - prefab: troll_groundslam_aoe
+    data: hurtProps
+    pos: 0,0,-1
+    triggerRules: false
+# The native death RPC names the deceased Player. Death FX proximity can select
+# a living ally and consume their one-time lesson; it is not actor provenance.
+- prefab: Player
+  type: state, death
+  objectsLimit: 1
+  objects:
+  - prefab: Eikthyr
+    filter: int, bossRaidBeginnerEikthyr, 1
+    maxDistance: 80
+    maxHeight: 100
+  poke:
+  - self: true
+    parameter: bossRaidBeginnerDeathEducator
+- prefab: Player
+  type: poke, bossRaidBeginnerDeathEducator
+
+  bannedKeys: <cid>bossraidbeginnereducator 1
+  exec: <save_<cid>bossraidbeginnereducator_1>
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.BossSystem.TheForsakenAreNotYourPathYet>
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND ((<addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬eikthyr>> >= 0 AND <addlong_0_<load_enigma•worldProgress•<globalkey_enigma•world•id=unbound>•<cid>•bosschest▬eikthyr>> <= 1))"
+- prefab: Player
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'"
+  type: state, join
+  keys: <cid>bossraidbeginnereducator 1
+  chance: 0.02
+  exec: <save_<cid>bossraidbeginnereducator_0>

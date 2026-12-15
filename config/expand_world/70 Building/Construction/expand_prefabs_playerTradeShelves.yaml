@@ -1,0 +1,3091 @@
+- prefab: Player
+  # Put requested feedback in the centre message. Ambient hints keep their usual channel.
+  condition: ('<trim_<par>>' = '!displaystand')
+  type: say, !displaystand
+  cancel: true
+  objects:
+  - ItemStand, 5, creatorChecker
+  weight: 1e+30
+  poke:
+  - prefab: ItemStand
+    limit: 1
+    maxDistance: 5
+    parameter: makeUnPickable <cid>
+    filter: creatorChecker
+- prefab: ItemStand
+  type: poke, makeUnPickable
+  filter: creatorCheck
+  data: unpickableItemstand
+  injectData: false
+  spawns:
+  - vfx_perfectblock
+  - sfx_gui_craftitem_forge_end
+- prefab: Player
+  condition: ('<trim_<par>>' = '!displaystand')
+  type: say, !displaystand
+  cancel: true
+  bannedObjects:
+  - ItemStand, 5, creatorChecker
+  bannedObjectsLimit: 1
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 1
+    '2': string, No owned item stand nearby.
+    '3': int, 0
+- prefab: Player
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<trim_<par>>'' = ''shelf'''
+  type: say, shelf
+  poke:
+  - prefab: piece_chest_private
+    maxDistance: 5
+    filters:
+    - creatorChecker
+    - noStockRemaining
+    - int, InUse, 0
+    - enigma•itemService•paymentFree
+    - enigma•shelf•rawEmpty
+    bannedFilters:
+    - tradeShelfPiece
+    - nonsenseChestChecker
+    - int, enigma•box•v20•chestBootstrap, 1
+    - int, enigma•box•chestMarker, 1
+    - int, enigma•shelf•busy, 1
+    maxHeight: 2
+    limit: 1
+    pars: testshelfpoke, <cid>, <pokecount_1=0>, <zdo>
+  - self: <eq_<pokecount_1=0>_0>
+    pars: enigma•shelf•noBaseChest, <cid>, <zdo>
+  cancel: true
+- prefab: Player
+  type: poke, enigma•shelf•noBaseChest
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<par1>'' = ''cid•<cid>'' AND ''<zdo>'' = ''<par2>'''
+  clientRpc: []
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, Use an empty Personal Chest you own.
+    3: int, 0
+- prefab: piece_chest_private
+  type: poke, testshelfpoke
+  objects:
+  - prefab: dvergrprops_shelf
+    maxDistance: 4
+    filter: tradeShelfPiece
+    maxHeight: 3
+  poke:
+  - target: <par3>
+    pars: enigma•shelf•moveChest4630, <par1>, <par3>
+  filters:
+  - int, InUse, 0
+  - enigma•itemService•paymentFree
+  - creatorCheck
+  - enigma•shelf•rawEmpty
+  bannedFilters:
+  - tradeShelfPiece
+  - nonsenseChestChecker
+  - int, enigma•box•v20•chestBootstrap, 1
+  - int, enigma•box•chestMarker, 1
+- prefab: Player
+  type: poke, enigma•shelf•moveChest4630 * *
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<par1>'' = ''cid•<cid>'' AND ''<zdo>'' = ''<par2>'' AND <owner> != 0 AND
+    <int_dead=0> = 0'
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: Move the chest farther from the other shelf.
+    3: int, 0
+    target: owner
+- prefab: piece_chest_private
+  type: poke, testshelfpoke
+  commands:
+  - setkey enigma•shelf•used
+  remove: true
+  bannedObjects:
+  - prefab: dvergrprops_shelf
+    maxDistance: 4
+    filter: tradeShelfPiece
+    maxHeight: 3
+  spawns:
+  - fx_guardstone_activate
+  - fx_guardstone_permitted_add
+  - sfx_spawn
+  - vfx_spawn
+  - vfx_spawn_small
+  - sfx_coins_pile_placed
+  - dvergrprops_shelf,-0.012,0.25,-0.124,180,0,0, tradeShelfPieceNoLoot, 0.2
+  - dvergrprops_shelf,-0.004,0.294,0.398,0,0,0, tradeShelfPieceNoLoot, 0.2
+  - dvergrprops_shelf,-0.01,0.178,-0.118,0,0,0, tradeShelfPieceNoLoot, 0.2
+  - piece_chest_private,-0.545,0.214,0.268,-90,0,0, tradeProfitChestName, 0.2
+  - piece_chest_private,0.502,0.214,0.268,90,0,0, tradeInputChestName, 0.2
+  - piece_chest_private,-0.02,0.214,0.268,-90,0,0, tradeOutputChestName, 0.2
+  - piece_chest_wood,-0.016,0.176,0.587,0,0,0, tradeTradingChestName, 0.2
+  - piece_dvergr_lantern,0.02,0.319,1.444,180,0,0, tradeShelfPieceNoLoot, 0.2
+  - piece_dvergr_lantern,-0.02,0.319,1.448,0,0,0, tradeShelfPieceNoLoot, 0.2
+  - piece_Lavalantern,-0.022,0.293,0.394,180,0,0, tradeShelfPieceNoLoot, 0.2
+  - sign,0,0.30,0.90,0,0,0, enigma•shelf•signData, 0.2
+  filters:
+  - int, InUse, 0
+  - enigma•itemService•paymentFree
+  - creatorCheck
+  - noStockRemaining
+  - enigma•shelf•rawEmpty
+  bannedFilters:
+  - tradeShelfPiece
+  - int, enigma•box•v20•chestBootstrap, 1
+  - int, enigma•box•chestMarker, 1
+  - nonsenseChestChecker
+- prefab: Player
+  type: poke, enigma•shelf•noOwnedShelf
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<par1>'' = ''cid•<cid>'' AND ''<zdo>'' = ''<par2>'''
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, No owned Trade Shelf nearby.
+    3: int, 0
+- prefab: Player
+  condition: (('<trim_<par>>' = 'removeshelf')) AND ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>')
+  type: say, removeshelf
+  poke:
+  - prefab: piece_chest_private
+    limit: 1
+    maxDistance: 5
+    maxHeight: 3
+    filters:
+    - tradeProfitChest
+    - creatorChecker
+    pars: removeShelfPoke1, <cid>, <zdo>, <pokecount_1=0>
+  - self: <eq_<pokecount_1=0>_0>
+    pars: enigma•shelf•noOwnedShelf, <cid>, <zdo>
+- prefab: piece_chest_private
+  type: poke, removeShelfPoke1
+  spawns:
+  - sfx_spawn
+  - fx_guardstone_permitted_removed
+  - sfx_coins_destroyed
+  - vfx_spawn
+  - vfx_spawn_small
+  poke:
+  - prefab: dvergrprops_shelf,piece_chest_private,piece_chest_wood,piece_dvergr_lantern,piece_Lavalantern,sign
+    limit: 100
+    maxDistance: 2.5
+    delay: 0
+    filter: string, enigma•shelf•id, <string_enigma•shelf•id>
+    self: true
+    pars: removeShelfPoke2, <string_enigma•shelf•id>, <par1>
+    maxHeight: 3
+  filters:
+  - creatorCheck
+  - tradeShelfPiece
+  - noStockRemaining
+  - int, InUse, 0
+  - tradeProfitChest
+  - enigma•shelf•rawEmpty
+  - enigma•shelf•removalFree
+  condition: ('<string_enigma•shelf•id>' != '') AND ('<string_enigma•shelf•reservation>' = '')
+  bannedObjects:
+  - prefab: Container
+    maxDistance: 3
+    maxHeight: 3
+    filter: string, enigma•shelf•id, <string_enigma•shelf•id>
+    bannedFilter: enigma•shelf•rawEmpty
+  - prefab: Container
+    maxDistance: 3
+    maxHeight: 3
+    filters:
+    - string, enigma•shelf•id, <string_enigma•shelf•id>
+    - int, enigma•shelf•busy, 1
+  - prefab: Container
+    maxDistance: 3
+    maxHeight: 3
+    self: true
+    filters:
+    - string, enigma•shelf•id, <string_enigma•shelf•id>
+    - int, InUse, 1
+  - prefab: Skull1
+    maxDistance: 3
+    maxHeight: 55
+    filters:
+    - int, enigma•shelfTx•worker, 1
+    - string, enigma•shelfTx•shelf, <string_enigma•shelf•id>
+  - prefab: Container
+    maxDistance: 3
+    maxHeight: 3
+    self: true
+    filters:
+    - string, enigma•shelf•id, <string_enigma•shelf•id>
+    bannedFilter: enigma•shelf•noReservation
+  - prefab: Container
+    maxDistance: 3
+    maxHeight: 3
+    self: true
+    filter: string, enigma•shelf•id, <string_enigma•shelf•id>
+    bannedFilter: enigma•shelf•removalFree
+  bannedObjectsLimit: 1
+- prefab: dvergrprops_shelf,piece_chest_private,piece_chest_wood,piece_dvergr_lantern,piece_Lavalantern,sign
+  type: poke, removeShelfPoke2
+  remove: true
+  filters:
+  - tradeShelfPiece
+  - string, enigma•shelf•id, <par1>
+  - enigma•shelf•removalFree
+  condition: ('<string_enigma•shelf•reservation>' = '' AND <int_InUse> = 0 AND ('raw•<string_items>' = 'raw•' OR 'raw•<string_items>' = 'raw•bgAAAAAA' OR 'raw•<string_items>' =
+    'raw•bQAAAAAA')) AND ('cid•<long_creator>' = 'cid•<par2>' OR (<long_creator> = 0 AND '<prefab>' != 'piece_chest_private' AND '<prefab>' != 'piece_chest_wood'))
+- name: enigma•shelf•removalFree
+  ints:
+  - enigma•itemOperation•accepted, 0
+  - enigma•itemOperation•restoredHold68, 0
+  - enigma•itemOperation•uncertain, 0
+  - enigma•smith•paymentPhase, 0
+- prefab: Container
+  type: poke, checkTrade
+  condition: '''<string_enigma•shelf•id>'' = '''''
+  objects:
+  - prefab: piece_chest_private
+    maxDistance: 1.25
+    maxHeight: 1.25
+    filters:
+    - enigma•shelf•unbound
+    - tradeInputChest
+    - int, InUse, 0
+    - enigma•itemService•paymentFree
+    - long, creator, <long_creator>
+  - prefab: piece_chest_private
+    maxDistance: 1.25
+    maxHeight: 1.25
+    filters:
+    - enigma•shelf•unbound
+    - tradeOutputChest
+    - int, InUse, 0
+    - enigma•itemService•paymentFree
+    - long, creator, <long_creator>
+  - prefab: piece_chest_private
+    maxDistance: 1.25
+    maxHeight: 1.25
+    filters:
+    - enigma•shelf•unbound
+    - tradeProfitChest
+    - int, InUse, 0
+    - enigma•itemService•paymentFree
+    - long, creator, <long_creator>
+  bannedObjects:
+  - prefab: piece_chest_private
+    maxDistance: 1.25
+    maxHeight: 1.25
+    filters:
+    - enigma•shelf•unbound
+    - tradeInputChest
+    - int, InUse, 0
+    - enigma•itemService•paymentFree
+    - long, creator, <long_creator>
+  - prefab: piece_chest_private
+    maxDistance: 1.25
+    maxHeight: 1.25
+    filters:
+    - enigma•shelf•unbound
+    - tradeOutputChest
+    - int, InUse, 0
+    - enigma•itemService•paymentFree
+    - long, creator, <long_creator>
+  - prefab: piece_chest_private
+    maxDistance: 1.25
+    maxHeight: 1.25
+    filters:
+    - enigma•shelf•unbound
+    - tradeProfitChest
+    - int, InUse, 0
+    - enigma•itemService•paymentFree
+    - long, creator, <long_creator>
+  bannedObjectsLimit: 4
+  data: string, enigma•shelf•id, <zdo>
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•shelf•bindLegacy
+    delay: 0.05
+  filters:
+  - tradeTradingChest
+  - int, InUse, 0
+  - enigma•itemService•paymentFree
+- prefab: Container
+  type: poke, enigma•shelf•bindLegacy
+  filter: tradeTradingChest
+  condition: '''<string_enigma•shelf•id>'' != '''''
+  poke:
+  - prefab: piece_chest_private
+    maxDistance: 1.25
+    maxHeight: 1.25
+    filters:
+    - enigma•shelf•unbound
+    - tradeInputChest
+    - int, InUse, 0
+    - enigma•itemService•paymentFree
+    - long, creator, <long_creator>
+    pars: enigma•shelf•bindPart, <string_enigma•shelf•id>, <long_creator>
+  - prefab: piece_chest_private
+    maxDistance: 1.25
+    maxHeight: 1.25
+    filters:
+    - enigma•shelf•unbound
+    - tradeOutputChest
+    - int, InUse, 0
+    - enigma•itemService•paymentFree
+    - long, creator, <long_creator>
+    pars: enigma•shelf•bindPart, <string_enigma•shelf•id>, <long_creator>
+  - prefab: piece_chest_private
+    maxDistance: 1.25
+    maxHeight: 1.25
+    filters:
+    - enigma•shelf•unbound
+    - tradeProfitChest
+    - int, InUse, 0
+    - enigma•itemService•paymentFree
+    - long, creator, <long_creator>
+    pars: enigma•shelf•bindPart, <string_enigma•shelf•id>, <long_creator>
+  - self: true
+    parameter: checkTrade
+    delay: 0.1
+- prefab: piece_chest_private
+  type: poke, enigma•shelf•bindPart
+  data: string, enigma•shelf•id, <par1>
+  injectData: true
+  filters:
+  - enigma•shelf•unbound
+  - int, InUse, 0
+  - enigma•itemService•paymentFree
+  - long, creator, <par2>
+- prefab: Container
+  type: poke, checkTrade
+  filters:
+  - tradeTradingChest
+  - int, InUse, 0
+  - int, enigma•shelf•busy, 0
+  condition: (('<string_enigma•shelf•id>' != '' AND <int_costAmount> > 0 AND <item_<string_costItem>> >= <int_costAmount>) AND ('<string_stockItem>' != '' AND '<string_costItem>' != '<string_stockItem>')) AND (<item_<string_stockItem>> = 0)
+  poke:
+  - prefab: piece_chest_private
+    filters:
+    - tradeInputChest
+    - string, enigma•shelf•id, <string_enigma•shelf•id>
+    - int, InUse, 0
+    maxDistance: 3
+    maxHeight: 3
+    limit: 1
+    pars: enigma•shelf•liveQuote, <zdo>, <string_stockItem>
+  bannedFilters:
+  - int, enigma•shelf•deliveryPending, 1
+- prefab: piece_chest_private
+  type: poke, enigma•shelf•liveQuote
+  filters:
+  - tradeInputChest
+  - int, InUse, 0
+  - enigma•itemService•paymentFree
+  poke:
+  - target: <par1>
+    pars: enigma•shelf•begin, <zdo>, <item_<par2>>, <byte_items>, <item_*>
+- prefab: Container
+  type: poke, enigma•shelf•begin
+  filters:
+  - tradeTradingChest
+  - int, InUse, 0
+  - int, enigma•shelf•busy, 0
+  condition: ((<int_costAmount> > 0 AND <item_<string_costItem>> >= <int_costAmount> AND <par2> > 0) AND ('<string_stockItem>' != '' AND '<string_costItem>' != '<string_stockItem>')) AND (<item_<string_stockItem>> = 0)
+  data: enigma•shelf•beginBusy
+  injectData: true
+  spawn:
+  - prefab: Skull1
+    pos: 0,0,-50
+    data: enigma•shelfTx•init
+    triggerRules: false
+  poke:
+  - prefab: Skull1
+    maxDistance: 1
+    maxHeight: 55
+    filters:
+    - int, enigma•shelfTx•worker, 1
+    - int, enigma•shelfTx•phase, 0
+    - string, enigma•shelfTx•buyer, <zdo>
+    limit: 1
+    parameter: enigma•shelfTx•collectProfit
+    delay: 0.05
+  bannedFilters:
+  - int, enigma•shelf•deliveryPending, 1
+- prefab: Skull1
+  type: poke, enigma•shelfTx•collectProfit
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 0
+  poke:
+  - target: <string_enigma•shelfTx•buyer>
+    parameter: enigma•shelf•claim <string_enigma•shelfTx•token>
+  - prefab: piece_chest_private
+    filters:
+    - tradeProfitChest
+    - string, enigma•shelf•id, <string_enigma•shelfTx•shelf>
+    - int, InUse, 0
+    maxDistance: 3
+    maxHeight: 55
+    limit: 1
+    pars: enigma•shelfTx•profitQuote, <zdo>, <string_enigma•shelfTx•currency>
+  - self: true
+    parameter: enigma•shelfTx•abortNoQuote
+- prefab: piece_chest_private
+  type: poke, enigma•shelfTx•profitQuote
+  filters:
+  - tradeProfitChest
+  - int, InUse, 0
+  - enigma•itemService•paymentFree
+  poke:
+  - target: <par1>
+    pars: enigma•shelfTx•profitSnapshot, <zdo>, <byte_items>, <item_<par2>>, <item_*>, <long_creator>
+- prefab: Skull1
+  type: poke, enigma•shelfTx•profitSnapshot
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 0
+  data: enigma•shelfTx•profitSnapshot
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•shelfTx•stageUntouchedProfit
+    delay: 0.01
+  - self: true
+    parameter: enigma•shelfTx•prepare
+    delay: 0.05
+- prefab: Skull1
+  type: poke, enigma•shelfTx•prepare
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  poke:
+  - self: true
+    parameter: e138•shelf•resetPlainBuyer
+  - self: true
+    parameter: e138•shelf•resetBuiltBuyer
+  - self: true
+    parameter: e138•shelf•resetFrozenBuyer
+  - self: true
+    parameter: e138•shelf•resetCanonicalBuyer
+  - self: true
+    parameter: e138•shelf•resetOriginalBuyer
+  - self: true
+    parameter: e138•shelf•loadBuyer
+  - self: true
+    parameter: e138•shelf•normalizeBuyer
+  - self: true
+    parameter: e138•shelf•freezeBuyer
+  - self: true
+    parameter: e138•shelf•clearBuyer
+  - self: true
+    parameter: e138•shelf•buildBuyer
+  - self: true
+    parameter: e138•shelf•checkBuyer
+  - self: true
+    parameter: e138•shelf•resetPlainProfit
+  - self: true
+    parameter: e138•shelf•resetBuiltProfit
+  - self: true
+    parameter: e138•shelf•resetFrozenProfit
+  - self: true
+    parameter: e138•shelf•resetCanonicalProfit
+  - self: true
+    parameter: e138•shelf•resetOriginalProfit
+  - self: true
+    parameter: e138•shelf•loadProfit
+  - self: true
+    parameter: e138•shelf•normalizeProfit
+  - self: true
+    parameter: e138•shelf•freezeProfit
+  - self: true
+    parameter: e138•shelf•clearProfit
+  - self: true
+    parameter: e138•shelf•buildProfit
+  - self: true
+    parameter: e138•shelf•checkProfit
+  - self: true
+    parameter: e138•shelf•resetPlainStock
+  - self: true
+    parameter: e138•shelf•resetBuiltStock
+  - self: true
+    parameter: e138•shelf•resetFrozenStock
+  - self: true
+    parameter: e138•shelf•resetCanonicalStock
+  - self: true
+    parameter: e138•shelf•resetOriginalStock
+  - self: true
+    parameter: e138•shelf•loadStock
+  - self: true
+    parameter: e138•shelf•normalizeStock
+  - self: true
+    parameter: e138•shelf•freezeStock
+  - self: true
+    parameter: e138•shelf•clearStock
+  - self: true
+    parameter: e138•shelf•buildStock
+  - self: true
+    parameter: e138•shelf•checkStock
+  - self: true
+    parameter: enigma•shelfTx•chooseMode
+  - self: true
+    parameter: enigma•shelfTx•loadExactStock
+  - self: true
+    parameter: enigma•shelfTx•exactCandidate
+  - self: true
+    parameter: enigma•shelfTx•chooseExact
+  - self: true
+    parameter: e138•shelf•restoreBuyer
+  - self: true
+    parameter: e138•shelf•reject
+  - self: true
+    parameter: enigma•shelfTx•prepareBuyer
+  - self: true
+    parameter: enigma•shelfTx•verifyBuyer
+  - self: true
+    parameter: enigma•shelfTx•loadProfit
+  - self: true
+    parameter: enigma•shelfTx•prepareProfit
+  - self: true
+    parameter: enigma•shelfTx•verifyProfit
+  - self: true
+    parameter: enigma•shelfTx•loadStock
+  - self: true
+    parameter: enigma•shelfTx•prepareStock
+  - self: true
+    parameter: enigma•shelfTx•verifyStock
+  - self: true
+    parameter: enigma•shelfTx•validateAll
+  - self: true
+    parameter: enigma•shelfTx•armCommit
+  - self: true
+    parameter: enigma•shelfTx•commitStock
+  - self: true
+    parameter: enigma•shelfTx•commitProfit
+  - self: true
+    parameter: enigma•shelfTx•commitBuyer
+  - self: true
+    parameter: enigma•shelfTx•finish
+  - self: true
+    parameter: enigma•shelfTx•preflightNotice
+  - self: true
+    parameter: enigma•shelfTx•abortPreparation
+- prefab: Skull1
+  type: poke, enigma•shelfTx•prepareBuyer
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - bytes, items, <string_enigma•shelfTx•buyerBefore>
+  - int, enigma•shelfTx•phase, 1
+  - int, enigma•shelfTx•mode, 1
+  condition: <int_e138•shelf•buyerPlain> = 1 AND <int_e138•shelf•profitPlain> = 1 AND <int_e138•shelf•stockPlain> = 1
+  data: enigma•shelfTx•buyerPrepared
+  injectData: true
+  removeItems: enigma•shelfTx•buyerRemove
+  addItems: enigma•shelfTx•buyerAdd
+- prefab: Skull1
+  type: poke, enigma•shelfTx•verifyBuyer
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 2
+  condition: <item_<string_enigma•shelfTx•currency>> = <sub_<int_enigma•shelfTx•buyerCurrency>_<int_enigma•shelfTx•cost>> AND <item_<string_enigma•shelfTx•product>> = <int_enigma•shelfTx•quantity> AND <item_*> = <add_<sub_<int_enigma•shelfTx•buyerTotal>_<int_enigma•shelfTx•cost>>_<int_enigma•shelfTx•quantity>>
+  data: enigma•shelfTx•buyerVerified
+  injectData: true
+- prefab: Skull1
+  type: poke, enigma•shelfTx•loadProfit
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 3
+  data: enigma•shelfTx•profitLoaded
+  injectData: true
+- prefab: Skull1
+  type: poke, enigma•shelfTx•prepareProfit
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - bytes, items, <string_enigma•shelfTx•profitStage>
+  - int, enigma•shelfTx•phase, 4
+  data: enigma•shelfTx•profitPrepared
+  injectData: true
+  addItems: enigma•shelfTx•profitAdd
+- prefab: Skull1
+  type: poke, enigma•shelfTx•verifyProfit
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 5
+  condition: <item_<string_enigma•shelfTx•currency>> = <add_<int_enigma•shelfTx•profitCurrency>_<int_enigma•shelfTx•cost>> AND <item_*> = <add_<int_enigma•shelfTx•profitTotal>_<int_enigma•shelfTx•cost>>
+  data: enigma•shelfTx•profitVerified
+  injectData: true
+- prefab: Skull1
+  type: poke, enigma•shelfTx•loadStock
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 6
+  data: enigma•shelfTx•stockLoaded
+  injectData: true
+- prefab: Skull1
+  type: poke, enigma•shelfTx•prepareStock
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - bytes, items, <string_enigma•shelfTx•stockBefore>
+  - int, enigma•shelfTx•phase, 7
+  - int, enigma•shelfTx•mode, 1
+  data: enigma•shelfTx•stockPrepared
+  injectData: true
+  removeItems: enigma•shelfTx•stockRemove
+- prefab: Skull1
+  type: poke, enigma•shelfTx•verifyStock
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 8
+  condition: <item_<string_enigma•shelfTx•product>> = <sub_<int_enigma•shelfTx•stockCount>_<int_enigma•shelfTx•quantity>> AND <item_*> = <sub_<int_enigma•shelfTx•stockTotal>_<int_enigma•shelfTx•quantity>>
+  data: enigma•shelfTx•stockVerified
+  injectData: true
+- prefab: Skull1
+  type: poke, enigma•shelfTx•validateAll
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 9
+  poke:
+  - target: <string_enigma•shelfTx•buyer>
+    pars: enigma•shelfTx•reserveBuyer, <zdo>, <string_enigma•shelfTx•buyerBefore>, <string_enigma•shelfTx•shelf>, <string_enigma•shelfTx•token>, <string_enigma•shelfTx•buyer>
+  - target: <string_enigma•shelfTx•buyer>
+    pars: enigma•shelfTx•validateBuyer, <zdo>, <string_enigma•shelfTx•buyerBefore>, <string_enigma•shelfTx•shelf>, <string_enigma•shelfTx•token>, <string_enigma•shelfTx•buyer>
+  - target: <string_enigma•shelfTx•stock>
+    pars: enigma•shelfTx•reserveStock, <zdo>, <string_enigma•shelfTx•stockBefore>, <string_enigma•shelfTx•shelf>, <string_enigma•shelfTx•token>, <string_enigma•shelfTx•stock>
+  - target: <string_enigma•shelfTx•stock>
+    pars: enigma•shelfTx•validateStock, <zdo>, <string_enigma•shelfTx•stockBefore>, <string_enigma•shelfTx•shelf>, <string_enigma•shelfTx•token>, <string_enigma•shelfTx•stock>
+  - target: <string_enigma•shelfTx•profit>
+    pars: enigma•shelfTx•reserveProfit, <zdo>, <string_enigma•shelfTx•profitBefore>, <string_enigma•shelfTx•shelf>, <string_enigma•shelfTx•token>, <string_enigma•shelfTx•profit>
+  - target: <string_enigma•shelfTx•profit>
+    pars: enigma•shelfTx•validateProfit, <zdo>, <string_enigma•shelfTx•profitBefore>, <string_enigma•shelfTx•shelf>, <string_enigma•shelfTx•token>, <string_enigma•shelfTx•profit>
+- prefab: Skull1
+  type: poke, enigma•shelfTx•validated buyer
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 9
+  data: int, enigma•shelfTx•buyerValidated, 1
+  injectData: true
+  condition: '''<par2>'' = ''<string_enigma•shelfTx•token>'''
+- prefab: Skull1
+  type: poke, enigma•shelfTx•validated stock
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 9
+  data: int, enigma•shelfTx•stockValidated, 1
+  injectData: true
+  condition: '''<par2>'' = ''<string_enigma•shelfTx•token>'''
+- prefab: Skull1
+  type: poke, enigma•shelfTx•validated profit
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 9
+  data: int, enigma•shelfTx•profitValidated, 1
+  injectData: true
+  condition: '''<par2>'' = ''<string_enigma•shelfTx•token>'''
+- prefab: Skull1
+  type: poke, enigma•shelfTx•armCommit
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, e138•shelf•buyerPlain, 1
+  - int, e138•shelf•profitPlain, 1
+  - int, enigma•shelfTx•phase, 9
+  - int, enigma•shelfTx•schema, 2
+  condition: ((<int_enigma•shelfTx•buyerValidated> = 1 AND <int_enigma•shelfTx•stockValidated> = 1 AND <int_enigma•shelfTx•profitValidated> = 1) AND "‖phase•<int_enigma•shelfTx•mode>‖"
+    IN "‖phase•1‖,‖phase•2‖")
+  data: enigma•shelfTx•armed
+  injectData: true
+- prefab: Skull1
+  type: poke, enigma•shelfTx•commitStock
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, e138•shelf•buyerPlain, 1
+  - int, e138•shelf•profitPlain, 1
+  - int, enigma•shelfTx•phase, 10
+  - int, enigma•shelfTx•schema, 2
+  - int, enigma•shelfTx•stockDone, 0
+  poke:
+  - self: true
+    parameter: enigma•shelfTx•issueStock
+  - self: true
+    parameter: enigma•shelfTx•writeStock
+  - self: true
+    parameter: enigma•shelfTx•readStock
+  condition: '"‖phase•<int_enigma•shelfTx•mode>‖" IN "‖phase•1‖,‖phase•2‖"'
+- prefab: Skull1
+  type: poke, enigma•shelfTx•committed stock
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 10
+  data: int, enigma•shelfTx•stockDone, 1
+  injectData: true
+  condition: '''<par2>'' = ''<string_enigma•shelfTx•token>'''
+- prefab: Skull1
+  type: poke, enigma•shelfTx•commitProfit
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, e138•shelf•buyerPlain, 1
+  - int, e138•shelf•profitPlain, 1
+  - int, enigma•shelfTx•phase, 10
+  - int, enigma•shelfTx•schema, 2
+  - int, enigma•shelfTx•profitDone, 0
+  condition: (<int_enigma•shelfTx•stockDone> = 1 AND "‖phase•<int_enigma•shelfTx•mode>‖" IN "‖phase•1‖,‖phase•2‖")
+  poke:
+  - self: true
+    parameter: enigma•shelfTx•issueProfit
+  - self: true
+    parameter: enigma•shelfTx•writeProfit
+  - self: true
+    parameter: enigma•shelfTx•readProfit
+- prefab: Skull1
+  type: poke, enigma•shelfTx•committed profit
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 10
+  data: int, enigma•shelfTx•profitDone, 1
+  injectData: true
+  condition: '''<par2>'' = ''<string_enigma•shelfTx•token>'''
+- prefab: Skull1
+  type: poke, enigma•shelfTx•commitBuyer
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, e138•shelf•buyerPlain, 1
+  - int, e138•shelf•profitPlain, 1
+  - int, enigma•shelfTx•phase, 10
+  - int, enigma•shelfTx•schema, 2
+  - int, enigma•shelfTx•buyerDone, 0
+  condition: (<int_enigma•shelfTx•profitDone> = 1 AND "‖phase•<int_enigma•shelfTx•mode>‖" IN "‖phase•1‖,‖phase•2‖")
+  poke:
+  - self: true
+    parameter: enigma•shelfTx•issueBuyer
+  - self: true
+    parameter: enigma•shelfTx•writeBuyer
+  - self: true
+    parameter: enigma•shelfTx•readBuyer
+- prefab: Skull1
+  type: poke, enigma•shelfTx•committed buyer
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 10
+  data: int, enigma•shelfTx•buyerDone, 1
+  injectData: true
+  condition: '''<par2>'' = ''<string_enigma•shelfTx•token>'''
+- prefab: Skull1
+  type: poke, enigma•shelfTx•finish
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, e138•shelf•buyerPlain, 1
+  - int, e138•shelf•profitPlain, 1
+  - int, enigma•shelfTx•phase, 10
+  - int, enigma•shelfTx•schema, 2
+  condition: <int_enigma•shelfTx•buyerDone> = 1 AND <int_enigma•shelfTx•stockDone> = 1 AND <int_enigma•shelfTx•profitDone> = 1
+  poke:
+  - target: <string_enigma•shelfTx•buyer>
+    pars: enigma•shelf•finish, <string_enigma•shelfTx•token>, <sub_<int_enigma•shelfTx•stockCount>_<int_enigma•shelfTx•quantity>>, <long_enigma•shelfTx•creator>, <zdo>
+  - target: <string_enigma•shelfTx•buyer>
+    pars: enigma•shelf•finishReceipt, <string_enigma•shelfTx•token>, <zdo>
+  - self: true
+    parameter: enigma•shelfTx•releaseAll
+  - self: true
+    parameter: enigma•shelfTx•retire
+  - target: <string_enigma•shelfTx•buyer>
+    parameter: e31•shelf•purchasePrompt
+- prefab: Container
+  type: poke, enigma•shelf•finish
+  filters:
+  - tradeTradingChest
+  - string, enigma•shelf•lastToken, <par1>
+  - int, enigma•shelf•busy, 1
+  - string, enigma•shelf•reservation, <par1>
+  data: enigma•shelf•finished
+  injectData: true
+  exec: <save_<par3>enigma•tradeShelf•sales_<add_<load_<par3>enigma•tradeShelf•sales>_1>> <save_<par3>enigma•chronicle•tradeShelfLast_<ticks>>
+  bannedFilters:
+  - string, enigma•shelf•completedToken, <par1>
+- prefab: Skull1
+  type: poke, enigma•shelfTx•abortPreparation
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 0;9
+  poke:
+  - target: <string_enigma•shelfTx•buyer>
+    pars: enigma•shelf•abort, <string_enigma•shelfTx•token>
+  - target: <string_enigma•shelfTx•stock>
+    pars: enigma•shelf•abort, <string_enigma•shelfTx•token>
+  - target: <string_enigma•shelfTx•profit>
+    pars: enigma•shelf•abort, <string_enigma•shelfTx•token>
+  remove: true
+  triggerRules: false
+- prefab: Container
+  type: poke, enigma•shelf•abort
+  data: enigma•shelf•release
+  injectData: true
+  filters:
+  - tradeShelfPiece
+  - string, enigma•shelf•reservation, <par1>
+- prefab: Skull1
+  type: poke, enigma•shelfTx•recover
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 10
+  poke:
+  - self: true
+    pars: enigma•shelfTx•probeLiveA55
+  - self: true
+    parameter: enigma•shelfTx•readStock
+  - self: true
+    parameter: enigma•shelfTx•readProfit
+  - self: true
+    parameter: enigma•shelfTx•readBuyer
+  - self: true
+    parameter: enigma•shelfTx•commitStock
+  - self: <eq_<int_enigma•shelfTx•stockDone>_1>
+    parameter: enigma•shelfTx•commitProfit
+  - self: <eq_<int_enigma•shelfTx•profitDone>_1>
+    parameter: enigma•shelfTx•commitBuyer
+  - self: <eq_<int_enigma•shelfTx•buyerDone>_1>
+    parameter: enigma•shelfTx•finish
+  - self: true
+    parameter: enigma•shelfTx•hold
+- name: enigma•shelfTx•releasedProofA55
+  strings:
+  - enigma•shelf•lastToken, <string_enigma•shelfTx•token>
+  - 'enigma•shelf•reservation, '
+- prefab: Skull1
+  type: poke, enigma•shelfTx•probeLiveA55
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 10
+  - int, enigma•shelfTx•schema, 2
+  condition: '''v•<string_enigma•shelfTx•token>'' != ''v•'' AND ''v•<string_enigma•shelfTx•shelf>'' != ''v•'' AND <long_enigma•shelfTx•creator> != 0'
+  poke:
+  - prefab: piece_chest_wood
+    maxDistance: 3
+    maxHeight: 55
+    limit: 2
+    filters:
+    - tradeTradingChest
+    - string, enigma•shelf•id, <string_enigma•shelfTx•shelf>
+    - long, creator, <long_enigma•shelfTx•creator>
+    - string, enigma•shelf•reservation, <string_enigma•shelfTx•token>
+    - enigma•shelfTx•releasedProofA55
+    filterLimit: 4
+    pars: enigma•shelfTx•candidateA55Buyer, <zdo>, <string_enigma•shelfTx•token>, <pokecount_1=0>, <string_enigma•shelfTx•shelf>, <long_enigma•shelfTx•creator>
+  - prefab: piece_chest_private
+    maxDistance: 3
+    maxHeight: 55
+    limit: 2
+    filters:
+    - tradeInputChest
+    - string, enigma•shelf•id, <string_enigma•shelfTx•shelf>
+    - long, creator, <long_enigma•shelfTx•creator>
+    - string, enigma•shelf•reservation, <string_enigma•shelfTx•token>
+    - enigma•shelfTx•releasedProofA55
+    filterLimit: 4
+    pars: enigma•shelfTx•candidateA55Stock, <zdo>, <string_enigma•shelfTx•token>, <pokecount_2=0>, <string_enigma•shelfTx•shelf>, <long_enigma•shelfTx•creator>
+  - prefab: piece_chest_private
+    maxDistance: 3
+    maxHeight: 55
+    limit: 2
+    filters:
+    - tradeProfitChest
+    - string, enigma•shelf•id, <string_enigma•shelfTx•shelf>
+    - long, creator, <long_enigma•shelfTx•creator>
+    - string, enigma•shelf•reservation, <string_enigma•shelfTx•token>
+    - enigma•shelfTx•releasedProofA55
+    filterLimit: 4
+    pars: enigma•shelfTx•candidateA55Profit, <zdo>, <string_enigma•shelfTx•token>, <pokecount_3=0>, <string_enigma•shelfTx•shelf>, <long_enigma•shelfTx•creator>
+- prefab: Skull1
+  type: poke, enigma•shelfTx•abortReboundA55
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 0;9
+  condition: <realtime> >= <long_enigma•shelfTx•expires> AND 'v•<string_enigma•shelfTx•token>' != 'v•' AND 'v•<string_enigma•shelfTx•shelf>' != 'v•' AND <long_enigma•shelfTx•creator>
+    != 0
+  poke:
+  - prefab: Container
+    maxDistance: 3
+    maxHeight: 55
+    filters:
+    - tradeShelfPiece
+    - string, enigma•shelf•id, <string_enigma•shelfTx•shelf>
+    - long, creator, <long_enigma•shelfTx•creator>
+    - string, enigma•shelf•reservation, <string_enigma•shelfTx•token>
+    pars: enigma•shelf•abort, <string_enigma•shelfTx•token>
+- prefab: piece_chest_wood
+  type: poke, enigma•shelfTx•candidateA55Buyer
+  filters:
+  - tradeTradingChest
+  - string, enigma•shelf•id, <par4>
+  - long, creator, <par5>
+  condition: <par3> = 1 AND 'v•<par2>' != 'v•' AND ('v•<string_enigma•shelf•reservation>' = 'v•<par2>' OR ('v•<string_enigma•shelf•reservation>' = 'v•' AND 'v•<string_enigma•shelf•lastToken>'
+    = 'v•<par2>'))
+  poke:
+  - target: <par1>
+    pars: enigma•shelfTx•rebindLive, buyer, <zdo>, <par2>, <par4>, <par5>
+- prefab: Skull1
+  type: poke, enigma•shelfTx•rebindLive buyer
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 10
+  - int, enigma•shelfTx•schema, 2
+  condition: '''v•<par3>'' = ''v•<string_enigma•shelfTx•token>'' AND ''v•<par4>'' = ''v•<string_enigma•shelfTx•shelf>'' AND <long_enigma•shelfTx•creator> = <par5> AND ''v•<par2>''
+    != ''v•'' AND ''v•<par2>'' != ''v•0:0'' AND ''v•<par2>'' != ''v•<string_enigma•shelfTx•buyer>'''
+  data: string, enigma•shelfTx•buyer, <par2>
+  injectData: true
+  triggerRules: false
+- prefab: piece_chest_private
+  type: poke, enigma•shelfTx•candidateA55Stock
+  filters:
+  - tradeInputChest
+  - string, enigma•shelf•id, <par4>
+  - long, creator, <par5>
+  condition: <par3> = 1 AND 'v•<par2>' != 'v•' AND ('v•<string_enigma•shelf•reservation>' = 'v•<par2>' OR ('v•<string_enigma•shelf•reservation>' = 'v•' AND 'v•<string_enigma•shelf•lastToken>'
+    = 'v•<par2>'))
+  poke:
+  - target: <par1>
+    pars: enigma•shelfTx•rebindLive, stock, <zdo>, <par2>, <par4>, <par5>
+- prefab: Skull1
+  type: poke, enigma•shelfTx•rebindLive stock
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 10
+  - int, enigma•shelfTx•schema, 2
+  condition: '''v•<par3>'' = ''v•<string_enigma•shelfTx•token>'' AND ''v•<par4>'' = ''v•<string_enigma•shelfTx•shelf>'' AND <long_enigma•shelfTx•creator> = <par5> AND ''v•<par2>''
+    != ''v•'' AND ''v•<par2>'' != ''v•0:0'' AND ''v•<par2>'' != ''v•<string_enigma•shelfTx•stock>'''
+  data: string, enigma•shelfTx•stock, <par2>
+  injectData: true
+  triggerRules: false
+- prefab: piece_chest_private
+  type: poke, enigma•shelfTx•candidateA55Profit
+  filters:
+  - tradeProfitChest
+  - string, enigma•shelf•id, <par4>
+  - long, creator, <par5>
+  condition: <par3> = 1 AND 'v•<par2>' != 'v•' AND ('v•<string_enigma•shelf•reservation>' = 'v•<par2>' OR ('v•<string_enigma•shelf•reservation>' = 'v•' AND 'v•<string_enigma•shelf•lastToken>'
+    = 'v•<par2>'))
+  poke:
+  - target: <par1>
+    pars: enigma•shelfTx•rebindLive, profit, <zdo>, <par2>, <par4>, <par5>
+- prefab: Skull1
+  type: poke, enigma•shelfTx•rebindLive profit
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 10
+  - int, enigma•shelfTx•schema, 2
+  condition: '''v•<par3>'' = ''v•<string_enigma•shelfTx•token>'' AND ''v•<par4>'' = ''v•<string_enigma•shelfTx•shelf>'' AND <long_enigma•shelfTx•creator> = <par5> AND ''v•<par2>''
+    != ''v•'' AND ''v•<par2>'' != ''v•0:0'' AND ''v•<par2>'' != ''v•<string_enigma•shelfTx•profit>'''
+  data: string, enigma•shelfTx•profit, <par2>
+  injectData: true
+  triggerRules: false
+- prefab: Skull1
+  type: poke, enigma•shelfTx•recover
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 0;9
+  condition: <realtime> >= <long_enigma•shelfTx•expires>
+  poke:
+  - self: true
+    pars: enigma•shelfTx•abortReboundA55
+  - self: true
+    parameter: enigma•shelfTx•abortPreparation
+- prefab: Player
+  globalKeys: enigma•shelf•used
+  type: poke, enigma•shelfTx•adoptNearby
+  poke:
+  - prefab: Skull1
+    filters:
+    - int, enigma•shelfTx•worker, 1
+    - int, enigma•shelfTx•phase, 0;10
+    maxDistance: 30
+    maxHeight: 100
+    parameter: enigma•shelfTx•recover
+- prefab: Player
+  types:
+  - state, join
+  - state, respawn
+  - poke, enigma•online361•hostJoined
+  poke:
+  - self: true
+    parameter: enigma•shelfTx•adoptNearby
+    delay: 1
+- prefab: Container
+  type: poke, enigma•shelf•claim
+  filters:
+  - tradeTradingChest
+  - int, enigma•shelf•busy, 1
+  - enigma•shelf•noReservation
+  data: string, enigma•shelf•reservation, <par1>
+  injectData: true
+- prefab: Skull1
+  type: poke, enigma•shelfTx•abortNoQuote
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 0
+  poke:
+  - self: true
+    parameter: enigma•shelfTx•abortPreparation
+- name: enigma•shelfTx•init
+  persistent: true
+  ints:
+  - enigma•shelfTx•worker, 1
+  - enigma•shelfTx•phase, 0
+  - enigma•shelfTx•quantity, <min_<par2>_<floor_<div_<item_<string_costItem>>_<int_costAmount>>>>
+  - enigma•shelfTx•cost, <mul_<int_costAmount>_<min_<par2>_<floor_<div_<item_<string_costItem>>_<int_costAmount>>>>>
+  - enigma•shelfTx•buyerCurrency, <item_<string_costItem>>
+  - enigma•shelfTx•buyerTotal, <item_*>
+  - enigma•shelfTx•stockCount, <par2>
+  - enigma•shelfTx•stockTotal, <par4>
+  - enigma•shelfTx•schema, 2
+  - enigma•shelfTx•mode, 0
+  - enigma•shelfTx•stockIssued, 0
+  - enigma•shelfTx•stockDone, 0
+  - enigma•shelfTx•stockReleased, 0
+  - enigma•shelfTx•profitIssued, 0
+  - enigma•shelfTx•profitDone, 0
+  - enigma•shelfTx•profitReleased, 0
+  - enigma•shelfTx•buyerIssued, 0
+  - enigma•shelfTx•buyerDone, 0
+  - enigma•shelfTx•buyerReleased, 0
+  longs:
+  - enigma•shelfTx•expires, <addlong_<realtime>_60>
+  - enigma•shelfTx•creator, <long_creator>
+  strings:
+  - enigma•shelfTx•token, <zdo>•<ticks>
+  - enigma•shelfTx•shelf, <string_enigma•shelf•id>
+  - enigma•shelfTx•buyer, <zdo>
+  - enigma•shelfTx•stock, <par1>
+  - enigma•shelfTx•currency, <string_costItem>
+  - enigma•shelfTx•product, <string_stockItem>
+  - enigma•shelfTx•buyerBefore, <byte_items>
+  - enigma•shelfTx•stockBefore, <par3>
+  - items, <byte_items>
+- name: enigma•shelfTx•profitSnapshot
+  ints:
+  - enigma•shelfTx•phase, 1
+  - enigma•shelfTx•profitCurrency, <par3>
+  - enigma•shelfTx•profitTotal, <par4>
+  strings:
+  - enigma•shelfTx•profit, <par1>
+  - enigma•shelfTx•profitBefore, <par2>
+  - enigma•shelfTx•profitStage, <par2>
+- name: enigma•shelfTx•buyerPrepared
+  ints:
+  - enigma•shelfTx•phase, 2
+- name: enigma•shelfTx•buyerVerified
+  ints:
+  - enigma•shelfTx•phase, 3
+  strings:
+  - enigma•shelfTx•buyerAfter, <byte_items>
+- name: enigma•shelfTx•profitLoaded
+  ints:
+  - enigma•shelfTx•phase, 4
+  strings:
+  - items, <string_enigma•shelfTx•profitStage>
+- name: enigma•shelfTx•profitPrepared
+  ints:
+  - enigma•shelfTx•phase, 5
+- name: enigma•shelfTx•profitVerified
+  ints:
+  - enigma•shelfTx•phase, 6
+  strings:
+  - enigma•shelfTx•profitAfter, <byte_items>
+- name: enigma•shelfTx•stockLoaded
+  ints:
+  - enigma•shelfTx•phase, 7
+  strings:
+  - items, <string_enigma•shelfTx•stockBefore>
+- name: enigma•shelfTx•stockPrepared
+  ints:
+  - enigma•shelfTx•phase, 8
+- name: enigma•shelfTx•stockVerified
+  ints:
+  - enigma•shelfTx•phase, 9
+  strings:
+  - enigma•shelfTx•stockAfter, <byte_items>
+- name: enigma•shelfTx•buyerRemove
+  containerSize: 3,1
+  items:
+  - prefab: <string_enigma•shelfTx•currency>
+    stack: <int_enigma•shelfTx•cost>
+- name: enigma•shelfTx•buyerAdd
+  containerSize: 3,1
+  items:
+  - prefab: <string_enigma•shelfTx•product>
+    stack: <int_enigma•shelfTx•quantity>
+    pickedUp: true
+- name: enigma•shelfTx•profitAdd
+  containerSize: 3,2
+  items:
+  - prefab: <string_enigma•shelfTx•currency>
+    stack: <int_enigma•shelfTx•cost>
+    pickedUp: true
+- name: enigma•shelfTx•stockRemove
+  containerSize: 3,2
+  items:
+  - prefab: <string_enigma•shelfTx•product>
+    stack: <int_enigma•shelfTx•quantity>
+- name: enigma•shelfTx•armed
+  ints:
+  - enigma•shelfTx•phase, 10
+- name: enigma•shelfTx•applySnapshot
+  strings:
+  - items, <par3>
+  - enigma•shelf•lastToken, <par4>
+- name: enigma•shelfTx•complete
+  ints:
+  - enigma•shelfTx•phase, 11
+- name: enigma•shelf•finished
+  ints:
+  - enigma•shelf•deliveryPending, 1
+  - enigma•shelf•stockPending, 1
+  - stockAmount, <par2>
+  strings:
+  - enigma•shelf•completedToken, <par1>
+- name: enigma•shelf•unbound
+  strings:
+  - 'enigma•shelf•id, '
+- name: enigma•shelfTx•snapshotPar1
+  bytes:
+  - items, <par1>
+- name: enigma•shelfTx•snapshotPar2
+  bytes:
+  - items, <par2>
+- name: enigma•shelf•noReservation
+  strings:
+  - 'enigma•shelf•reservation, '
+- name: enigma•shelf•release
+  ints:
+  - enigma•shelf•busy, 0
+  strings:
+  - 'enigma•shelf•reservation, '
+- prefab: Container
+  type: poke, e31•shelf•purchasePrompt
+  condition: <realtime> >= <long_e31shelfSpeechAfter>
+  data: long, e31shelfSpeechAfter, <addlong_<realtime>_6>
+  injectData: true
+  filters:
+  - tradeTradingChest
+  - int, enigma•shelf•deliveryPending, 1
+  poke:
+  - prefab: Player
+    position: <x>,<z>,<add_0.6_<y>>
+    maxDistance: 96
+    maxHeight: 96
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_0.6_<y>>, nearby, <enigmaText.PlayerTradeShelves.TakeYourPurchase>'
+    delay: 1.4
+- name: enigma•shelf•stockPending
+  ints:
+  - enigma•shelf•stockPending, 1
+- name: enigma•shelf•stockApply
+  ints:
+  - stockAmount, <par2>
+  - enigma•shelf•stockPending, 0
+  strings:
+  - stockItem, <par1>
+- name: enigma•shelf•presentName
+  ints:
+  - enigma•shelf•namePending, 0
+  strings:
+  - Container.m_name, <enigmaText.Display281.forSaleeachremaining.0524a418b54f>
+- prefab: Skull1
+  type: poke, e138•shelf•resetPlainBuyer
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  data: int, e138•shelf•buyerPlain, 0
+  injectData: true
+- prefab: Skull1
+  type: poke, e138•shelf•resetBuiltBuyer
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  data: int, e138•shelf•buyerBuilt, 0
+  injectData: true
+- prefab: Skull1
+  type: poke, e138•shelf•resetFrozenBuyer
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  data: int, e138•shelf•buyerFrozen, 0
+  injectData: true
+- prefab: Skull1
+  type: poke, e138•shelf•resetCanonicalBuyer
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  data: bytes, e138•shelf•buyerCanonical, AA==
+  injectData: true
+- prefab: Skull1
+  type: poke, e138•shelf•resetOriginalBuyer
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  data: bytes, e138•shelf•buyerOriginal, AA==
+  injectData: true
+- prefab: Skull1
+  type: poke, e138•shelf•loadBuyer
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  data: e138•shelf•loadBuyer
+  injectData: true
+- name: e138•shelf•loadBuyer
+  bytes:
+  - items, <string_enigma•shelfTx•buyerBefore>
+  - e138•shelf•buyerOriginal, <string_enigma•shelfTx•buyerBefore>
+- prefab: Skull1
+  type: poke, e138•shelf•normalizeBuyer
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  addItems: e138•shelf•normalize
+  injectData: true
+- prefab: Skull1
+  type: poke, e138•shelf•freezeBuyer
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  - bytes, e138•shelf•buyerOriginal, <string_enigma•shelfTx•buyerBefore>
+  - e138•shelf•normalizedBuyer
+  condition: <len_<string_enigma•shelfTx•buyerBefore>> >= 8 AND <len_<byte_items>> >= 8
+  data: e138•shelf•freezeBuyer
+  injectData: true
+- name: e138•shelf•normalizedBuyer
+  bytes:
+  - e138•shelf•buyerOriginal, <byte_items>,bg<right_<sub_<len_<byte_items>>_2>_<byte_items>>
+- name: e138•shelf•freezeBuyer
+  ints:
+  - e138•shelf•buyerFrozen, 1
+  - e138•shelf•buyerAmount00, <amount_0_0>
+  - e138•shelf•buyerAmount10, <amount_1_0>
+  - e138•shelf•buyerAmount20, <amount_2_0>
+  strings:
+  - e138•shelf•buyerPrefab00, <item_0_0>
+  - e138•shelf•buyerPrefab10, <item_1_0>
+  - e138•shelf•buyerPrefab20, <item_2_0>
+  bytes:
+  - e138•shelf•buyerCanonical, <byte_items>
+- prefab: Skull1
+  type: poke, e138•shelf•clearBuyer
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  data: bytes, items, AA==
+  injectData: true
+- prefab: Skull1
+  type: poke, e138•shelf•buildBuyer
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  - int, e138•shelf•buyerFrozen, 1
+  - bytes, items, AA==
+  data: e138•shelf•plainBuyer
+  injectData: true
+- prefab: Skull1
+  type: poke, e138•shelf•checkBuyer
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  - int, e138•shelf•buyerFrozen, 1
+  - int, e138•shelf•buyerBuilt, 1
+  - bytes, items, <byte_e138•shelf•buyerCanonical>
+  condition: <len_<byte_e138•shelf•buyerCanonical>> >= 8
+  data: int, e138•shelf•buyerPlain, 1
+  injectData: true
+- name: e138•shelf•plainBuyer
+  ints:
+  - e138•shelf•buyerBuilt, 1
+  containerSize: 3,1
+  items:
+  - prefab: <string_e138•shelf•buyerPrefab00>
+    stack: <int_e138•shelf•buyerAmount00>
+    pos: 0,0
+    pickedUp: true
+  - prefab: <string_e138•shelf•buyerPrefab10>
+    stack: <int_e138•shelf•buyerAmount10>
+    pos: 1,0
+    pickedUp: true
+  - prefab: <string_e138•shelf•buyerPrefab20>
+    stack: <int_e138•shelf•buyerAmount20>
+    pos: 2,0
+    pickedUp: true
+- prefab: Skull1
+  type: poke, e138•shelf•resetPlainProfit
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  data: int, e138•shelf•profitPlain, 0
+  injectData: true
+- prefab: Skull1
+  type: poke, e138•shelf•resetBuiltProfit
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  data: int, e138•shelf•profitBuilt, 0
+  injectData: true
+- prefab: Skull1
+  type: poke, e138•shelf•resetFrozenProfit
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  data: int, e138•shelf•profitFrozen, 0
+  injectData: true
+- prefab: Skull1
+  type: poke, e138•shelf•resetCanonicalProfit
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  data: bytes, e138•shelf•profitCanonical, AA==
+  injectData: true
+- prefab: Skull1
+  type: poke, e138•shelf•resetOriginalProfit
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  data: bytes, e138•shelf•profitOriginal, AA==
+  injectData: true
+- prefab: Skull1
+  type: poke, e138•shelf•loadProfit
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  data: e138•shelf•loadProfit
+  injectData: true
+- name: e138•shelf•loadProfit
+  bytes:
+  - items, <string_enigma•shelfTx•profitStage>
+  - e138•shelf•profitOriginal, <string_enigma•shelfTx•profitStage>
+- prefab: Skull1
+  type: poke, e138•shelf•normalizeProfit
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  addItems: e138•shelf•normalize
+  injectData: true
+- prefab: Skull1
+  type: poke, e138•shelf•freezeProfit
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  - bytes, e138•shelf•profitOriginal, <string_enigma•shelfTx•profitStage>
+  - e138•shelf•normalizedProfit
+  condition: <len_<string_enigma•shelfTx•profitStage>> >= 8 AND <len_<byte_items>> >= 8
+  data: e138•shelf•freezeProfit
+  injectData: true
+- name: e138•shelf•normalizedProfit
+  bytes:
+  - e138•shelf•profitOriginal, <byte_items>,bg<right_<sub_<len_<byte_items>>_2>_<byte_items>>
+- name: e138•shelf•freezeProfit
+  ints:
+  - e138•shelf•profitFrozen, 1
+  - e138•shelf•profitAmount00, <amount_0_0>
+  - e138•shelf•profitAmount10, <amount_1_0>
+  - e138•shelf•profitAmount20, <amount_2_0>
+  - e138•shelf•profitAmount01, <amount_0_1>
+  - e138•shelf•profitAmount11, <amount_1_1>
+  - e138•shelf•profitAmount21, <amount_2_1>
+  strings:
+  - e138•shelf•profitPrefab00, <item_0_0>
+  - e138•shelf•profitPrefab10, <item_1_0>
+  - e138•shelf•profitPrefab20, <item_2_0>
+  - e138•shelf•profitPrefab01, <item_0_1>
+  - e138•shelf•profitPrefab11, <item_1_1>
+  - e138•shelf•profitPrefab21, <item_2_1>
+  bytes:
+  - e138•shelf•profitCanonical, <byte_items>
+- prefab: Skull1
+  type: poke, e138•shelf•clearProfit
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  data: bytes, items, AA==
+  injectData: true
+- prefab: Skull1
+  type: poke, e138•shelf•buildProfit
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  - int, e138•shelf•profitFrozen, 1
+  - bytes, items, AA==
+  data: e138•shelf•plainProfit
+  injectData: true
+- prefab: Skull1
+  type: poke, e138•shelf•checkProfit
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  - int, e138•shelf•profitFrozen, 1
+  - int, e138•shelf•profitBuilt, 1
+  - bytes, items, <byte_e138•shelf•profitCanonical>
+  condition: <len_<byte_e138•shelf•profitCanonical>> >= 8
+  data: int, e138•shelf•profitPlain, 1
+  injectData: true
+- name: e138•shelf•plainProfit
+  ints:
+  - e138•shelf•profitBuilt, 1
+  containerSize: 3,2
+  items:
+  - prefab: <string_e138•shelf•profitPrefab00>
+    stack: <int_e138•shelf•profitAmount00>
+    pos: 0,0
+    pickedUp: true
+  - prefab: <string_e138•shelf•profitPrefab10>
+    stack: <int_e138•shelf•profitAmount10>
+    pos: 1,0
+    pickedUp: true
+  - prefab: <string_e138•shelf•profitPrefab20>
+    stack: <int_e138•shelf•profitAmount20>
+    pos: 2,0
+    pickedUp: true
+  - prefab: <string_e138•shelf•profitPrefab01>
+    stack: <int_e138•shelf•profitAmount01>
+    pos: 0,1
+    pickedUp: true
+  - prefab: <string_e138•shelf•profitPrefab11>
+    stack: <int_e138•shelf•profitAmount11>
+    pos: 1,1
+    pickedUp: true
+  - prefab: <string_e138•shelf•profitPrefab21>
+    stack: <int_e138•shelf•profitAmount21>
+    pos: 2,1
+    pickedUp: true
+- prefab: Skull1
+  type: poke, e138•shelf•resetPlainStock
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  data: int, e138•shelf•stockPlain, 0
+  injectData: true
+- prefab: Skull1
+  type: poke, e138•shelf•resetBuiltStock
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  data: int, e138•shelf•stockBuilt, 0
+  injectData: true
+- prefab: Skull1
+  type: poke, e138•shelf•resetFrozenStock
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  data: int, e138•shelf•stockFrozen, 0
+  injectData: true
+- prefab: Skull1
+  type: poke, e138•shelf•resetCanonicalStock
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  data: bytes, e138•shelf•stockCanonical, AA==
+  injectData: true
+- prefab: Skull1
+  type: poke, e138•shelf•resetOriginalStock
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  data: bytes, e138•shelf•stockOriginal, AA==
+  injectData: true
+- prefab: Skull1
+  type: poke, e138•shelf•loadStock
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  data: e138•shelf•loadStock
+  injectData: true
+- name: e138•shelf•loadStock
+  bytes:
+  - items, <string_enigma•shelfTx•stockBefore>
+  - e138•shelf•stockOriginal, <string_enigma•shelfTx•stockBefore>
+- prefab: Skull1
+  type: poke, e138•shelf•normalizeStock
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  addItems: e138•shelf•normalize
+  injectData: true
+- prefab: Skull1
+  type: poke, e138•shelf•freezeStock
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  - bytes, e138•shelf•stockOriginal, <string_enigma•shelfTx•stockBefore>
+  - e138•shelf•normalizedStock
+  condition: <len_<string_enigma•shelfTx•stockBefore>> >= 8 AND <len_<byte_items>> >= 8
+  data: e138•shelf•freezeStock
+  injectData: true
+- name: e138•shelf•normalizedStock
+  bytes:
+  - e138•shelf•stockOriginal, <byte_items>,bg<right_<sub_<len_<byte_items>>_2>_<byte_items>>
+- name: e138•shelf•freezeStock
+  ints:
+  - e138•shelf•stockFrozen, 1
+  - e138•shelf•stockAmount00, <amount_0_0>
+  - e138•shelf•stockAmount10, <amount_1_0>
+  - e138•shelf•stockAmount20, <amount_2_0>
+  - e138•shelf•stockAmount01, <amount_0_1>
+  - e138•shelf•stockAmount11, <amount_1_1>
+  - e138•shelf•stockAmount21, <amount_2_1>
+  strings:
+  - e138•shelf•stockPrefab00, <item_0_0>
+  - e138•shelf•stockPrefab10, <item_1_0>
+  - e138•shelf•stockPrefab20, <item_2_0>
+  - e138•shelf•stockPrefab01, <item_0_1>
+  - e138•shelf•stockPrefab11, <item_1_1>
+  - e138•shelf•stockPrefab21, <item_2_1>
+  bytes:
+  - e138•shelf•stockCanonical, <byte_items>
+- prefab: Skull1
+  type: poke, e138•shelf•clearStock
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  data: bytes, items, AA==
+  injectData: true
+- prefab: Skull1
+  type: poke, e138•shelf•buildStock
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  - int, e138•shelf•stockFrozen, 1
+  - bytes, items, AA==
+  data: e138•shelf•plainStock
+  injectData: true
+- prefab: Skull1
+  type: poke, e138•shelf•checkStock
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  - int, e138•shelf•stockFrozen, 1
+  - int, e138•shelf•stockBuilt, 1
+  - bytes, items, <byte_e138•shelf•stockCanonical>
+  condition: <len_<byte_e138•shelf•stockCanonical>> >= 8
+  data: int, e138•shelf•stockPlain, 1
+  injectData: true
+- name: e138•shelf•plainStock
+  ints:
+  - e138•shelf•stockBuilt, 1
+  containerSize: 3,2
+  items:
+  - prefab: <string_e138•shelf•stockPrefab00>
+    stack: <int_e138•shelf•stockAmount00>
+    pos: 0,0
+    pickedUp: true
+  - prefab: <string_e138•shelf•stockPrefab10>
+    stack: <int_e138•shelf•stockAmount10>
+    pos: 1,0
+    pickedUp: true
+  - prefab: <string_e138•shelf•stockPrefab20>
+    stack: <int_e138•shelf•stockAmount20>
+    pos: 2,0
+    pickedUp: true
+  - prefab: <string_e138•shelf•stockPrefab01>
+    stack: <int_e138•shelf•stockAmount01>
+    pos: 0,1
+    pickedUp: true
+  - prefab: <string_e138•shelf•stockPrefab11>
+    stack: <int_e138•shelf•stockAmount11>
+    pos: 1,1
+    pickedUp: true
+  - prefab: <string_e138•shelf•stockPrefab21>
+    stack: <int_e138•shelf•stockAmount21>
+    pos: 2,1
+    pickedUp: true
+- name: e138•shelf•normalize
+  containerSize: 3,2
+  items:
+  - prefab: Coins
+    stack: 0
+- prefab: Skull1
+  type: poke, e138•shelf•restoreBuyer
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  data: bytes, items, <string_enigma•shelfTx•buyerBefore>
+  injectData: true
+- prefab: Skull1
+  type: poke, e138•shelf•reject
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  condition: (<int_enigma•shelfTx•mode> = 0) AND (<int_enigma•shelfTx•exactCandidate> != 1)
+  poke:
+  - target: <string_enigma•shelfTx•buyer>
+    pars: e138•shelf•unsupported, <string_enigma•shelfTx•token>
+- prefab: Container
+  type: poke, e138•shelf•unsupported
+  filters:
+  - tradeTradingChest
+  - string, enigma•shelf•reservation, <par1>
+  condition: <realtime> >= <long_e138•shelf•noticeUntil>
+  data: long, e138•shelf•noticeUntil, <addlong_<realtime>_30>
+  injectData: true
+  poke:
+  - prefab: Player
+    position: <x>,<z>,<add_0.6_<y>>
+    maxDistance: 30
+    maxHeight: 30
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_0.6_<y>>, nearby, <enigmaText.PlayerTradeShelves.TradeHeldUnsupportedItemOrLayoutNothing>'
+- prefab: Skull1
+  type: poke, enigma•shelfTx•stageUntouchedProfit
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  condition: '''raw•<string_enigma•shelfTx•profitBefore>'' = ''raw•'''
+  data: string, enigma•shelfTx•profitStage, bgAAAAAA
+  injectData: true
+- prefab: Skull1
+  type: poke, enigma•shelfTx•chooseMode
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  - int, e138•shelf•buyerPlain, 1
+  - int, e138•shelf•profitPlain, 1
+  - int, e138•shelf•stockPlain, 1
+  data: int, enigma•shelfTx•mode, 1
+  injectData: true
+- prefab: Skull1
+  type: poke, enigma•shelfTx•loadExactStock
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  - int, enigma•shelfTx•mode, 0
+  data: bytes, items, <string_enigma•shelfTx•stockBefore>
+  injectData: true
+- name: enigma•shelfTx•exactWeapon
+  items:
+  - prefab: itemtype_OneHandedWeapon,itemtype_TwoHandedWeapon,itemtype_TwoHandedWeaponLeft,itemtype_Bow
+    stack: 1
+- name: enigma•shelfTx•singleRecord
+  itemAmount: 1
+- name: enigma•shelfTx•singletonHeader
+  strings:
+  - enigma•shelfTx•stockBefore, bgAAAAEA*
+- prefab: Skull1
+  type: poke, enigma•shelfTx•chooseExact
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  - int, enigma•shelfTx•mode, 0
+  - int, e138•shelf•buyerPlain, 1
+  - int, e138•shelf•profitPlain, 1
+  - enigma•shelfTx•exactWeapon
+  - enigma•shelfTx•singleRecord
+  - enigma•shelfTx•singletonHeader
+  condition: <int_enigma•shelfTx•quantity> = 1 AND <int_enigma•shelfTx•stockCount> = 1 AND <int_enigma•shelfTx•stockTotal> = 1 AND <int_enigma•shelfTx•buyerCurrency> = <int_enigma•shelfTx•cost> AND <int_enigma•shelfTx•buyerTotal> = <int_enigma•shelfTx•cost> AND ('<item_0_0>' = '<string_enigma•shelfTx•product>' OR '<item_1_0>' = '<string_enigma•shelfTx•product>' OR '<item_2_0>' = '<string_enigma•shelfTx•product>')
+  data: int, enigma•shelfTx•mode, 2
+  injectData: true
+- prefab: Skull1
+  type: poke, enigma•shelfTx•prepareBuyer
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  - int, enigma•shelfTx•mode, 2
+  data: enigma•shelfTx•exactBuyerPrepared
+  injectData: true
+- name: enigma•shelfTx•exactBuyerPrepared
+  ints:
+  - enigma•shelfTx•phase, 3
+  strings:
+  - enigma•shelfTx•buyerAfter, <string_enigma•shelfTx•stockBefore>
+- prefab: Skull1
+  type: poke, enigma•shelfTx•prepareStock
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 7
+  - int, enigma•shelfTx•mode, 2
+  data: enigma•shelfTx•exactStockPrepared
+  injectData: true
+- name: enigma•shelfTx•exactStockPrepared
+  ints:
+  - enigma•shelfTx•phase, 9
+  strings:
+  - enigma•shelfTx•stockAfter, bgAAAAAA
+- prefab: Container
+  type: poke, enigma•shelfTx•reserveStock
+  filters:
+  - tradeInputChest
+  - int, InUse, 0
+  - string, enigma•shelf•id, <par3>
+  - enigma•itemService•paymentFree
+  condition: '''<zdo>'' = ''<par5>'' AND (''raw•<string_items>'' = ''raw•<par2>'') AND (''<string_enigma•shelf•reservation>'' = '''' OR ''<string_enigma•shelf•reservation>'' = ''<par4>'')'
+  data: string, enigma•shelf•reservation, <par4>
+  injectData: true
+- prefab: Container
+  type: poke, enigma•shelfTx•validateStock
+  filters:
+  - tradeInputChest
+  - int, InUse, 0
+  - string, enigma•shelf•id, <par3>
+  - enigma•itemService•paymentFree
+  - string, enigma•shelf•reservation, <par4>
+  condition: '''<zdo>'' = ''<par5>'' AND ''raw•<string_items>'' = ''raw•<par2>'''
+  poke:
+  - target: <par1>
+    pars: enigma•shelfTx•validated, stock, <par4>
+- prefab: Container
+  type: poke, enigma•shelfTx•reserveProfit
+  filters:
+  - tradeProfitChest
+  - int, InUse, 0
+  - string, enigma•shelf•id, <par3>
+  - enigma•itemService•paymentFree
+  condition: '''<zdo>'' = ''<par5>'' AND (''raw•<string_items>'' = ''raw•<par2>'') AND (''<string_enigma•shelf•reservation>'' = '''' OR ''<string_enigma•shelf•reservation>'' = ''<par4>'')'
+  data: string, enigma•shelf•reservation, <par4>
+  injectData: true
+- prefab: Container
+  type: poke, enigma•shelfTx•validateProfit
+  filters:
+  - tradeProfitChest
+  - int, InUse, 0
+  - string, enigma•shelf•id, <par3>
+  - enigma•itemService•paymentFree
+  - string, enigma•shelf•reservation, <par4>
+  condition: '''<zdo>'' = ''<par5>'' AND ''raw•<string_items>'' = ''raw•<par2>'''
+  poke:
+  - target: <par1>
+    pars: enigma•shelfTx•validated, profit, <par4>
+- prefab: Container
+  type: poke, enigma•shelfTx•reserveBuyer
+  filters:
+  - tradeTradingChest
+  - int, InUse, 0
+  - string, enigma•shelf•id, <par3>
+  condition: '''<zdo>'' = ''<par5>'' AND (''raw•<string_items>'' = ''raw•<par2>'') AND ''<string_enigma•shelf•reservation>'' = ''<par4>'' AND <int_enigma•shelf•busy> = 1'
+  data: string, enigma•shelf•reservation, <par4>
+  injectData: true
+- prefab: Container
+  type: poke, enigma•shelfTx•validateBuyer
+  filters:
+  - tradeTradingChest
+  - int, InUse, 0
+  - string, enigma•shelf•id, <par3>
+  - string, enigma•shelf•reservation, <par4>
+  condition: '''<zdo>'' = ''<par5>'' AND ''raw•<string_items>'' = ''raw•<par2>'''
+  poke:
+  - target: <par1>
+    pars: enigma•shelfTx•validated, buyer, <par4>
+- prefab: Skull1
+  type: poke, enigma•shelfTx•issueStock
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 10
+  - int, enigma•shelfTx•stockIssued, 0
+  data: int, enigma•shelfTx•stockIssued, 1
+  injectData: true
+- prefab: Skull1
+  type: poke, enigma•shelfTx•writeStock
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•schema, 2
+  - int, enigma•shelfTx•phase, 10
+  - int, enigma•shelfTx•stockIssued, 1
+  - int, enigma•shelfTx•stockDone, 0
+  poke:
+  - target: <string_enigma•shelfTx•stock>
+    pars: enigma•shelfTx•applyStock, <zdo>, <string_enigma•shelfTx•stockBefore>, <string_enigma•shelfTx•stockAfter>, <string_enigma•shelfTx•token>, <string_enigma•shelfTx•shelf>, <string_enigma•shelfTx•stock>
+- prefab: Skull1
+  type: poke, enigma•shelfTx•readStock
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 10
+  - int, enigma•shelfTx•stockIssued, 1
+  poke:
+  - target: <string_enigma•shelfTx•stock>
+    pars: enigma•shelfTx•verifyStock, <zdo>, <string_enigma•shelfTx•stockAfter>, <string_enigma•shelfTx•token>, <string_enigma•shelfTx•shelf>, <string_enigma•shelfTx•stock>
+  condition: <int_enigma•shelfTx•stockDone> != 1
+- prefab: Container
+  type: poke, enigma•shelfTx•applyStock
+  filters:
+  - tradeInputChest
+  - int, InUse, 0
+  - string, enigma•shelf•id, <par5>
+  - string, enigma•shelf•reservation, <par4>
+  - enigma•itemService•paymentFree
+  condition: '''<zdo>'' = ''<par6>'' AND ''raw•<string_items>'' = ''raw•<par2>'' AND ''<string_enigma•shelf•lastToken>'' != ''<par4>'''
+  data: enigma•shelfTx•applySnapshot
+  injectData: true
+- prefab: Container
+  type: poke, enigma•shelfTx•verifyStock
+  filters:
+  - tradeInputChest
+  - string, enigma•shelf•id, <par4>
+  - string, enigma•shelf•lastToken, <par3>
+  - string, enigma•shelf•reservation, <par3>
+  condition: '''<zdo>'' = ''<par5>'' AND ''raw•<string_items>'' = ''raw•<par2>'''
+  poke:
+  - target: <par1>
+    pars: enigma•shelfTx•committed, stock, <par3>
+- prefab: Skull1
+  type: poke, enigma•shelfTx•issueProfit
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 10
+  - int, enigma•shelfTx•profitIssued, 0
+  data: int, enigma•shelfTx•profitIssued, 1
+  injectData: true
+- prefab: Skull1
+  type: poke, enigma•shelfTx•writeProfit
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•schema, 2
+  - int, enigma•shelfTx•phase, 10
+  - int, enigma•shelfTx•profitIssued, 1
+  - int, enigma•shelfTx•profitDone, 0
+  poke:
+  - target: <string_enigma•shelfTx•profit>
+    pars: enigma•shelfTx•applyProfit, <zdo>, <string_enigma•shelfTx•profitBefore>, <string_enigma•shelfTx•profitAfter>, <string_enigma•shelfTx•token>, <string_enigma•shelfTx•shelf>, <string_enigma•shelfTx•profit>
+- prefab: Skull1
+  type: poke, enigma•shelfTx•readProfit
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 10
+  - int, enigma•shelfTx•profitIssued, 1
+  poke:
+  - target: <string_enigma•shelfTx•profit>
+    pars: enigma•shelfTx•verifyProfit, <zdo>, <string_enigma•shelfTx•profitAfter>, <string_enigma•shelfTx•token>, <string_enigma•shelfTx•shelf>, <string_enigma•shelfTx•profit>
+  condition: <int_enigma•shelfTx•profitDone> != 1
+- prefab: Container
+  type: poke, enigma•shelfTx•applyProfit
+  filters:
+  - tradeProfitChest
+  - int, InUse, 0
+  - string, enigma•shelf•id, <par5>
+  - string, enigma•shelf•reservation, <par4>
+  - enigma•itemService•paymentFree
+  condition: '''<zdo>'' = ''<par6>'' AND ''raw•<string_items>'' = ''raw•<par2>'' AND ''<string_enigma•shelf•lastToken>'' != ''<par4>'''
+  data: enigma•shelfTx•applySnapshot
+  injectData: true
+- prefab: Container
+  type: poke, enigma•shelfTx•verifyProfit
+  filters:
+  - tradeProfitChest
+  - string, enigma•shelf•id, <par4>
+  - string, enigma•shelf•lastToken, <par3>
+  - string, enigma•shelf•reservation, <par3>
+  condition: '''<zdo>'' = ''<par5>'' AND ''raw•<string_items>'' = ''raw•<par2>'''
+  poke:
+  - target: <par1>
+    pars: enigma•shelfTx•committed, profit, <par3>
+- prefab: Skull1
+  type: poke, enigma•shelfTx•issueBuyer
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 10
+  - int, enigma•shelfTx•buyerIssued, 0
+  data: int, enigma•shelfTx•buyerIssued, 1
+  injectData: true
+- prefab: Skull1
+  type: poke, enigma•shelfTx•writeBuyer
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•schema, 2
+  - int, enigma•shelfTx•phase, 10
+  - int, enigma•shelfTx•buyerIssued, 1
+  - int, enigma•shelfTx•buyerDone, 0
+  poke:
+  - target: <string_enigma•shelfTx•buyer>
+    pars: enigma•shelfTx•applyBuyer, <zdo>, <string_enigma•shelfTx•buyerBefore>, <string_enigma•shelfTx•buyerAfter>, <string_enigma•shelfTx•token>, <string_enigma•shelfTx•shelf>, <string_enigma•shelfTx•buyer>
+- prefab: Skull1
+  type: poke, enigma•shelfTx•readBuyer
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 10
+  - int, enigma•shelfTx•buyerIssued, 1
+  poke:
+  - target: <string_enigma•shelfTx•buyer>
+    pars: enigma•shelfTx•verifyBuyer, <zdo>, <string_enigma•shelfTx•buyerAfter>, <string_enigma•shelfTx•token>, <string_enigma•shelfTx•shelf>, <string_enigma•shelfTx•buyer>
+  condition: <int_enigma•shelfTx•buyerDone> != 1
+- prefab: Container
+  type: poke, enigma•shelfTx•applyBuyer
+  filters:
+  - tradeTradingChest
+  - int, InUse, 0
+  - string, enigma•shelf•id, <par5>
+  - string, enigma•shelf•reservation, <par4>
+  condition: '''<zdo>'' = ''<par6>'' AND ''raw•<string_items>'' = ''raw•<par2>'' AND ''<string_enigma•shelf•lastToken>'' != ''<par4>'''
+  data: enigma•shelfTx•applySnapshot
+  injectData: true
+- prefab: Container
+  type: poke, enigma•shelfTx•verifyBuyer
+  filters:
+  - tradeTradingChest
+  - string, enigma•shelf•id, <par4>
+  - string, enigma•shelf•lastToken, <par3>
+  - string, enigma•shelf•reservation, <par3>
+  condition: '''<zdo>'' = ''<par5>'' AND ''raw•<string_items>'' = ''raw•<par2>'''
+  poke:
+  - target: <par1>
+    pars: enigma•shelfTx•committed, buyer, <par3>
+- prefab: Container
+  type: poke, enigma•shelf•finishReceipt
+  filters:
+  - tradeTradingChest
+  - string, enigma•shelf•completedToken, <par1>
+  - int, enigma•shelf•deliveryPending, 1
+  poke:
+  - target: <par2>
+    pars: enigma•shelfTx•finalReceipt, <par1>
+- prefab: Skull1
+  type: poke, enigma•shelfTx•finalReceipt
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 10
+  condition: '''<par1>'' = ''<string_enigma•shelfTx•token>'''
+  data: int, enigma•shelfTx•finalized, 1
+  injectData: true
+- prefab: Container
+  type: poke, enigma•shelfTx•releaseStock
+  filters:
+  - tradeInputChest
+  - string, enigma•shelf•id, <par3>
+  - string, enigma•shelf•reservation, <par1>
+  condition: '''<zdo>'' = ''<par4>'''
+  data: enigma•shelf•release
+  injectData: true
+- prefab: Container
+  type: poke, enigma•shelfTx•releaseReceiptStock
+  filters:
+  - tradeInputChest
+  - string, enigma•shelf•id, <par3>
+  - enigma•shelf•noReservation
+  - string, enigma•shelf•lastToken, <par1>
+  condition: '''<zdo>'' = ''<par4>'''
+  poke:
+  - target: <par2>
+    pars: enigma•shelfTx•releasedStock, <par1>
+- prefab: Skull1
+  type: poke, enigma•shelfTx•releasedStock
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 10
+  - int, enigma•shelfTx•finalized, 1
+  condition: '''<par1>'' = ''<string_enigma•shelfTx•token>'''
+  data: int, enigma•shelfTx•stockReleased, 1
+  injectData: true
+- prefab: Container
+  type: poke, enigma•shelfTx•releaseProfit
+  filters:
+  - tradeProfitChest
+  - string, enigma•shelf•id, <par3>
+  - string, enigma•shelf•reservation, <par1>
+  condition: '''<zdo>'' = ''<par4>'''
+  data: enigma•shelf•release
+  injectData: true
+- prefab: Container
+  type: poke, enigma•shelfTx•releaseReceiptProfit
+  filters:
+  - tradeProfitChest
+  - string, enigma•shelf•id, <par3>
+  - enigma•shelf•noReservation
+  - string, enigma•shelf•lastToken, <par1>
+  condition: '''<zdo>'' = ''<par4>'''
+  poke:
+  - target: <par2>
+    pars: enigma•shelfTx•releasedProfit, <par1>
+- prefab: Skull1
+  type: poke, enigma•shelfTx•releasedProfit
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 10
+  - int, enigma•shelfTx•finalized, 1
+  condition: '''<par1>'' = ''<string_enigma•shelfTx•token>'''
+  data: int, enigma•shelfTx•profitReleased, 1
+  injectData: true
+- prefab: Container
+  type: poke, enigma•shelfTx•releaseBuyer
+  filters:
+  - tradeTradingChest
+  - string, enigma•shelf•id, <par3>
+  - string, enigma•shelf•reservation, <par1>
+  condition: '''<zdo>'' = ''<par4>'''
+  data: enigma•shelf•release
+  injectData: true
+- prefab: Container
+  type: poke, enigma•shelfTx•releaseReceiptBuyer
+  filters:
+  - tradeTradingChest
+  - string, enigma•shelf•id, <par3>
+  - enigma•shelf•noReservation
+  - string, enigma•shelf•lastToken, <par1>
+  condition: '''<zdo>'' = ''<par4>'''
+  poke:
+  - target: <par2>
+    pars: enigma•shelfTx•releasedBuyer, <par1>
+- prefab: Skull1
+  type: poke, enigma•shelfTx•releasedBuyer
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 10
+  - int, enigma•shelfTx•finalized, 1
+  condition: '''<par1>'' = ''<string_enigma•shelfTx•token>'''
+  data: int, enigma•shelfTx•buyerReleased, 1
+  injectData: true
+- prefab: Skull1
+  type: poke, enigma•shelfTx•releaseAll
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 10
+  - int, enigma•shelfTx•finalized, 1
+  poke:
+  - target: <string_enigma•shelfTx•stock>
+    pars: enigma•shelfTx•releaseStock, <string_enigma•shelfTx•token>, <zdo>, <string_enigma•shelfTx•shelf>, <string_enigma•shelfTx•stock>
+  - target: <string_enigma•shelfTx•stock>
+    pars: enigma•shelfTx•releaseReceiptStock, <string_enigma•shelfTx•token>, <zdo>, <string_enigma•shelfTx•shelf>, <string_enigma•shelfTx•stock>
+  - target: <string_enigma•shelfTx•profit>
+    pars: enigma•shelfTx•releaseProfit, <string_enigma•shelfTx•token>, <zdo>, <string_enigma•shelfTx•shelf>, <string_enigma•shelfTx•profit>
+  - target: <string_enigma•shelfTx•profit>
+    pars: enigma•shelfTx•releaseReceiptProfit, <string_enigma•shelfTx•token>, <zdo>, <string_enigma•shelfTx•shelf>, <string_enigma•shelfTx•profit>
+  - target: <string_enigma•shelfTx•buyer>
+    pars: enigma•shelfTx•releaseBuyer, <string_enigma•shelfTx•token>, <zdo>, <string_enigma•shelfTx•shelf>, <string_enigma•shelfTx•buyer>
+  - target: <string_enigma•shelfTx•buyer>
+    pars: enigma•shelfTx•releaseReceiptBuyer, <string_enigma•shelfTx•token>, <zdo>, <string_enigma•shelfTx•shelf>, <string_enigma•shelfTx•buyer>
+- prefab: Skull1
+  type: poke, enigma•shelfTx•retire
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 10
+  - int, enigma•shelfTx•finalized, 1
+  - int, enigma•shelfTx•stockReleased, 1
+  - int, enigma•shelfTx•profitReleased, 1
+  - int, enigma•shelfTx•buyerReleased, 1
+  remove: true
+  triggerRules: false
+- prefab: Skull1
+  type: poke, enigma•shelfTx•hold
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 10
+  condition: <int_enigma•shelfTx•finalized> != 1 AND <int_enigma•shelfTx•heldNotice> != 1
+  poke:
+  - self: true
+    parameter: enigma•shelfTx•reserveHeldNotice
+  - self: true
+    parameter: enigma•shelfTx•sendHeldNotice
+- prefab: Container
+  type: poke, enigma•shelf•held
+  filters:
+  - tradeTradingChest
+  - string, enigma•shelf•reservation, <par1>
+  poke:
+  - prefab: Player
+    position: <x>,<z>,<add_<y>_0.6>
+    maxDistance: 30
+    maxHeight: 30
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_<y>_0.6>, nearby, <enigmaText.PlayerTradeShelves.SaleHeld>'
+- prefab: Player
+  globalKeys: enigma•shelf•used
+  type: state, action unarmed_attack0
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  poke:
+  - self: true
+    parameter: enigma•shelf•ownerStockSelect1995
+- prefab: Player
+  type: poke, enigma•shelf•ownerStockSelect1995
+  triggerRules: false
+  poke:
+  - prefab: piece_chest_private
+    maxDistance: 4
+    maxHeight: 2
+    filters:
+    - tradeInputChest
+    - creatorChecker
+    limit: 2
+    pars: enigma•shelf•ownerStock, <cid>, <zdo>, <pokecount_1=0>
+  - self: <gt_<pokecount_1=0>_1>
+    pars: enigma•shelf•ownerChooseNotice, <cid>, <zdo>
+- prefab: Player
+  globalKeys: enigma•shelf•used
+  type: state, action unarmed_attack1
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'''
+  poke:
+  - self: true
+    parameter: enigma•shelf•ownerPriceSelect1995
+- prefab: Player
+  type: poke, enigma•shelf•ownerPriceSelect1995
+  triggerRules: false
+  poke:
+  - prefab: piece_chest_private
+    maxDistance: 4
+    maxHeight: 2
+    filters:
+    - tradeOutputChest
+    - creatorChecker
+    limit: 2
+    pars: enigma•shelf•ownerPrice, <cid>, <zdo>, <pokecount_1=0>
+  - self: <gt_<pokecount_1=0>_1>
+    pars: enigma•shelf•ownerChooseNotice, <cid>, <zdo>
+- prefab: piece_chest_private
+  type: poke, enigma•shelf•ownerStock
+  filters:
+  - tradeInputChest
+  - creatorCheck
+  - enigma•itemService•paymentFree
+  - int, InUse, 0
+  condition: (<par3=1> = 1) AND ('<string_enigma•shelf•id>' != '')
+  poke:
+  - prefab: piece_chest_wood
+    maxDistance: 3
+    maxHeight: 3
+    limit: 1
+    filters:
+    - tradeTradingChest
+    - string, enigma•shelf•id, <string_enigma•shelf•id>
+    - long, creator, <par1>
+    pars: enigma•shelf•ownerReadStock, <par1>, <par2>
+- prefab: piece_chest_wood
+  type: poke, enigma•shelf•ownerReadStock
+  filters:
+  - tradeTradingChest
+  - creatorCheck
+  poke:
+  - prefab: piece_chest_private
+    maxDistance: 3
+    maxHeight: 3
+    limit: 1
+    filters:
+    - tradeInputChest
+    - string, enigma•shelf•id, <string_enigma•shelf•id>
+    - long, creator, <par1>
+    pars: enigma•shelf•readOffer, <zdo>, <string_enigma•shelf•id>, <par1>, <par2>, <string_costItem>, <int_costAmount>, owner
+- prefab: piece_chest_private
+  type: poke, enigma•shelf•ownerPrice
+  filters:
+  - tradeOutputChest
+  - creatorCheck
+  - enigma•itemService•paymentFree
+  - int, InUse, 0
+  condition: (<par3=1> = 1) AND ('<item_0_0>' != '' AND <amount_0_0> > 0 AND '<string_enigma•shelf•id>' != '')
+  poke:
+  - prefab: piece_chest_private
+    maxDistance: 3
+    maxHeight: 3
+    limit: 1
+    filters:
+    - tradeInputChest
+    - string, enigma•shelf•id, <string_enigma•shelf•id>
+    - long, creator, <par1>
+    pars: enigma•shelf•readPriceOffer, <string_enigma•shelf•id>, <par1>, <par2>, <item_0_0>, <amount_0_0>
+- prefab: piece_chest_private
+  type: poke, enigma•shelf•readPriceOffer
+  filters:
+  - tradeInputChest
+  - enigma•itemService•paymentFree
+  - int, InUse, 0
+  - string, enigma•shelf•id, <par1>
+  - long, creator, <par2>
+  poke:
+  - prefab: piece_chest_wood
+    maxDistance: 3
+    maxHeight: 3
+    limit: 1
+    filters:
+    - tradeTradingChest
+    - string, enigma•shelf•id, <par1>
+    - long, creator, <par2>
+    pars: enigma•shelf•priceOfferTarget, <zdo>, <par1>, <par2>, <par3>, <par4>, <par5>
+- prefab: piece_chest_wood
+  type: poke, enigma•shelf•priceOfferTarget
+  filters:
+  - tradeTradingChest
+  - string, enigma•shelf•id, <par2>
+  - long, creator, <par3>
+  poke:
+  - target: <par1>
+    pars: enigma•shelf•readOffer, <zdo>, <par2>, <par3>, <par4>, <par5>, <par6>, price
+- prefab: piece_chest_private
+  type: poke, enigma•shelf•readOffer
+  filters:
+  - tradeInputChest
+  - enigma•itemService•paymentFree
+  - int, InUse, 0
+  - string, enigma•shelf•id, <par2>
+  - long, creator, <par3>
+  condition: '''<item_0_0>'' != '''' AND (''<par7>'' != ''refresh'' OR ''<par8>'' = '''' OR <item_<par8>> = 0)'
+  poke:
+  - target: <par1>
+    pars: enigma•shelf•publishOffer, <par2>, <par3>, <par4>, <item_0_0>, <item_<item_0_0>>, <par5>, <par6>, <par7>
+- prefab: piece_chest_private
+  type: poke, enigma•shelf•readOffer
+  filters:
+  - tradeInputChest
+  - enigma•itemService•paymentFree
+  - int, InUse, 0
+  - string, enigma•shelf•id, <par2>
+  - long, creator, <par3>
+  condition: '''<item_1_0>'' != '''' AND ''<item_0_0>'' = '''' AND (''<par7>'' != ''refresh'' OR ''<par8>'' = '''' OR <item_<par8>> = 0)'
+  poke:
+  - target: <par1>
+    pars: enigma•shelf•publishOffer, <par2>, <par3>, <par4>, <item_1_0>, <item_<item_1_0>>, <par5>, <par6>, <par7>
+- prefab: piece_chest_private
+  type: poke, enigma•shelf•readOffer
+  filters:
+  - tradeInputChest
+  - enigma•itemService•paymentFree
+  - int, InUse, 0
+  - string, enigma•shelf•id, <par2>
+  - long, creator, <par3>
+  condition: '''<item_2_0>'' != '''' AND ''<item_0_0>'' = '''' AND ''<item_1_0>'' = '''' AND (''<par7>'' != ''refresh'' OR ''<par8>'' = '''' OR <item_<par8>> = 0)'
+  poke:
+  - target: <par1>
+    pars: enigma•shelf•publishOffer, <par2>, <par3>, <par4>, <item_2_0>, <item_<item_2_0>>, <par5>, <par6>, <par7>
+- prefab: piece_chest_private
+  type: poke, enigma•shelf•readOffer
+  filters:
+  - tradeInputChest
+  - enigma•itemService•paymentFree
+  - int, InUse, 0
+  - string, enigma•shelf•id, <par2>
+  - long, creator, <par3>
+  condition: '''<item_0_1>'' != '''' AND ''<item_0_0>'' = '''' AND ''<item_1_0>'' = '''' AND ''<item_2_0>'' = '''' AND (''<par7>'' != ''refresh'' OR ''<par8>'' = '''' OR <item_<par8>> = 0)'
+  poke:
+  - target: <par1>
+    pars: enigma•shelf•publishOffer, <par2>, <par3>, <par4>, <item_0_1>, <item_<item_0_1>>, <par5>, <par6>, <par7>
+- prefab: piece_chest_private
+  type: poke, enigma•shelf•readOffer
+  filters:
+  - tradeInputChest
+  - enigma•itemService•paymentFree
+  - int, InUse, 0
+  - string, enigma•shelf•id, <par2>
+  - long, creator, <par3>
+  condition: '''<item_1_1>'' != '''' AND ''<item_0_0>'' = '''' AND ''<item_1_0>'' = '''' AND ''<item_2_0>'' = '''' AND ''<item_0_1>'' = '''' AND (''<par7>'' != ''refresh'' OR ''<par8>'' = '''' OR <item_<par8>> = 0)'
+  poke:
+  - target: <par1>
+    pars: enigma•shelf•publishOffer, <par2>, <par3>, <par4>, <item_1_1>, <item_<item_1_1>>, <par5>, <par6>, <par7>
+- prefab: piece_chest_private
+  type: poke, enigma•shelf•readOffer
+  filters:
+  - tradeInputChest
+  - enigma•itemService•paymentFree
+  - int, InUse, 0
+  - string, enigma•shelf•id, <par2>
+  - long, creator, <par3>
+  condition: '''<item_2_1>'' != '''' AND ''<item_0_0>'' = '''' AND ''<item_1_0>'' = '''' AND ''<item_2_0>'' = '''' AND ''<item_0_1>'' = '''' AND ''<item_1_1>'' = '''' AND (''<par7>'' != ''refresh'' OR ''<par8>'' = '''' OR <item_<par8>> = 0)'
+  poke:
+  - target: <par1>
+    pars: enigma•shelf•publishOffer, <par2>, <par3>, <par4>, <item_2_1>, <item_<item_2_1>>, <par5>, <par6>, <par7>
+- prefab: piece_chest_private
+  type: poke, enigma•shelf•readOffer
+  filters:
+  - tradeInputChest
+  - enigma•itemService•paymentFree
+  - int, InUse, 0
+  - string, enigma•shelf•id, <par2>
+  - long, creator, <par3>
+  condition: '''<par7>'' = ''refresh'' AND ''<par8>'' != '''' AND <item_<par8>> > 0'
+  poke:
+  - target: <par1>
+    pars: enigma•shelf•publishOffer, <par2>, <par3>, <par4>, <par8>, <item_<par8>>, <par5>, <par6>, refresh
+- prefab: piece_chest_private
+  type: poke, enigma•shelf•readOffer
+  filters:
+  - tradeInputChest
+  - enigma•itemService•paymentFree
+  - int, InUse, 0
+  - string, enigma•shelf•id, <par2>
+  - long, creator, <par3>
+  condition: (('raw•<string_items>' = 'raw•' OR 'raw•<string_items>' = 'raw•bgAAAAAA' OR 'raw•<string_items>' = 'raw•bQAAAAAA')) AND ('<par7>' = 'refresh')
+  poke:
+  - target: <par1>
+    pars: enigma•shelf•publishOffer, <par2>, <par3>, <par4>, <string_enigma•shelf•empty>, 0, <par5>, <par6>, <par7>
+- prefab: piece_chest_wood
+  type: poke, enigma•shelf•publishOffer
+  filters:
+  - tradeTradingChest
+  - int, InUse, 0
+  - int, enigma•shelf•busy, 0
+  - int, enigma•shelf•deliveryPending, 0
+  - string, enigma•shelf•id, <par1>
+  - long, creator, <par2>
+  condition: ('raw•<string_items>' = 'raw•' OR 'raw•<string_items>' = 'raw•bgAAAAAA' OR 'raw•<string_items>' = 'raw•bQAAAAAA') AND ('<par8>' != 'price' OR ('<par4>' != '' AND '<par6>' != '' AND '<par4>' != '<par6>' AND <par7> > 0))
+  data: enigma•shelf•offerPublished
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•shelf•publishReceipt, <par2>, <par3>, <par8>
+    delay: 0.01
+- name: enigma•shelf•offerPublished
+  ints:
+  - stockAmount, <par5>
+  - costAmount, <par7>
+  - enigma•shelf•stockPending, 0
+  strings:
+  - stockItem, <par4>
+  - costItem, <par6>
+  - enigma•shelf•setupActor, <par3>
+  - enigma•shelf•setupMode, <par8>
+- prefab: piece_chest_wood
+  type: poke, enigma•shelf•publishReceipt
+  filters:
+  - tradeTradingChest
+  poke:
+  - self: true
+    parameter: correctChestNameA
+  - self: true
+    pars: enigma•shelf•setupFeedback, <par1>, <par2>, <par3>
+- prefab: piece_chest_wood
+  type: poke, enigma•shelf•setupFeedback
+  filters:
+  - tradeTradingChest
+  condition: '''<par3>'' = ''owner'''
+  spawns:
+  - sfx_hit
+  - vfx_Place_beehive
+  poke:
+  - target: <par2>
+    pars: enigma•shelf•setupAccepted, <par1>, <par2>, <par3>
+- prefab: piece_chest_wood
+  type: poke, enigma•shelf•setupFeedback
+  filters:
+  - tradeTradingChest
+  condition: '''<par3>'' = ''price'''
+  spawns:
+  - sfx_arbalest_fire
+  - fx_Fader_Roar
+  poke:
+  - target: <par2>
+    pars: enigma•shelf•setupAccepted, <par1>, <par2>, <par3>
+- prefab: Player
+  type: poke, enigma•shelf•setupAccepted
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<par1>' = 'cid•<cid>' AND '<par2>' = '<zdo>') AND ('<par3>' = 'price')
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.PlayerTradeShelves.OfferUpdated></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+- prefab: piece_chest_wood
+  type: poke, enigma•shelf•publishOffer
+  filters:
+  - tradeTradingChest
+  - string, enigma•shelf•id, <par1>
+  - long, creator, <par2>
+  condition: '''<par8>'' != ''refresh'' AND ''<par8>'' != ''price'' AND (NOT (''raw•<string_items>'' = ''raw•'' OR ''raw•<string_items>'' = ''raw•bgAAAAAA'' OR ''raw•<string_items>'' = ''raw•bQAAAAAA'') OR <int_InUse> != 0 OR <int_enigma•shelf•busy> != 0 OR <int_enigma•shelf•deliveryPending> != 0)'
+  poke:
+  - target: <par3>
+    pars: enigma•shelf•setupBusy, <par2>, <par3>
+- prefab: Player
+  type: poke, enigma•shelf•setupBusy
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<par1>'' = ''cid•<cid>'' AND ''<par2>'' = ''<zdo>'''
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, Close and empty the buyers’ tray.
+    3: int, 0
+- prefab: piece_chest_wood
+  type: change, InUse 0 1
+  filter: tradeTradingChest
+  poke:
+  - self: true
+    parameter: enigma•shelf•trayClosed
+    delay: 0.25
+- prefab: piece_chest_wood
+  type: poke, enigma•shelf•trayClosed
+  filters:
+  - tradeTradingChest
+  - int, InUse, 0
+  poke:
+  - self: true
+    parameter: enigma•shelf•orphanCheck
+  - self: true
+    parameter: enigma•shelf•adoptDelivery
+  - self: true
+    parameter: enigma•shelf•clearDelivery
+  - self: true
+    parameter: enigma•shelfXVII•applyPrice
+  - self: true
+    parameter: enigma•shelf•refresh
+  - self: true
+    parameter: checkTrade
+  - self: true
+    parameter: e31•shelf•purchasePrompt
+  - self: true
+    pars: enigma•shelf•wakeWorkerA55
+- prefab: piece_chest_wood
+  type: poke, enigma•shelf•wakeWorkerA55
+  filters:
+  - tradeTradingChest
+  - int, InUse, 0
+  condition: >-
+    'v•<string_enigma•shelf•id>' != 'v•' AND 'v•<string_enigma•shelf•reservation>' != 'v•'
+  poke:
+  - prefab: Skull1
+    maxDistance: 1
+    maxHeight: 55
+    limit: 1
+    filters:
+    - int, enigma•shelfTx•worker, 1
+    - string, enigma•shelfTx•shelf, <string_enigma•shelf•id>
+    - string, enigma•shelfTx•token, <string_enigma•shelf•reservation>
+    parameter: enigma•shelfTx•recover
+- prefab: piece_chest_wood
+  type: poke, enigma•shelf•wakeWorkerA55
+  filters:
+  - tradeTradingChest
+  - int, InUse, 0
+  condition: '''v•<string_enigma•shelf•id>'' != ''v•'' AND ''v•<string_enigma•shelf•reservation>'' = ''v•'' AND ''v•<string_enigma•shelf•lastToken>'' != ''v•'''
+  poke:
+  - prefab: Skull1
+    maxDistance: 1
+    maxHeight: 55
+    limit: 1
+    filters:
+    - int, enigma•shelfTx•worker, 1
+    - string, enigma•shelfTx•shelf, <string_enigma•shelf•id>
+    - string, enigma•shelfTx•token, <string_enigma•shelf•lastToken>
+    parameter: enigma•shelfTx•recover
+- prefab: piece_chest_wood
+  type: poke, enigma•shelf•clearDelivery
+  filters:
+  - tradeTradingChest
+  - int, InUse, 0
+  - int, enigma•shelf•busy, 0
+  - int, enigma•shelf•deliveryPending, 1
+  condition: ('raw•<string_items>' = 'raw•' OR 'raw•<string_items>' = 'raw•bgAAAAAA' OR 'raw•<string_items>' = 'raw•bQAAAAAA')
+  data: int, enigma•shelf•deliveryPending, 0
+  injectData: true
+- prefab: piece_chest_wood
+  type: poke, enigma•shelf•refresh
+  filters:
+  - tradeTradingChest
+  - int, InUse, 0
+  - int, enigma•shelf•busy, 0
+  - int, enigma•shelf•deliveryPending, 0
+  condition: ('raw•<string_items>' = 'raw•' OR 'raw•<string_items>' = 'raw•bgAAAAAA' OR 'raw•<string_items>' = 'raw•bQAAAAAA')
+  poke:
+  - prefab: piece_chest_private
+    maxDistance: 3
+    maxHeight: 3
+    limit: 1
+    filters:
+    - tradeInputChest
+    - string, enigma•shelf•id, <string_enigma•shelf•id>
+    - long, creator, <long_creator>
+    pars: enigma•shelf•readOffer, <zdo>, <string_enigma•shelf•id>, <long_creator>, <string_enigma•shelf•empty>, <string_costItem>, <int_costAmount>, refresh, <string_stockItem>
+- prefab: piece_chest_private
+  type: change, InUse 0 1
+  filter: tradeInputChest
+  poke:
+  - prefab: piece_chest_wood
+    maxDistance: 3
+    maxHeight: 3
+    limit: 1
+    filters:
+    - tradeTradingChest
+    - string, enigma•shelf•id, <string_enigma•shelf•id>
+    parameter: enigma•shelf•refresh
+    delay: 0.25
+- prefab: piece_chest_private
+  type: poke, enigma•shelf•liveQuote
+  filters:
+  - tradeInputChest
+  - int, InUse, 0
+  - enigma•itemService•paymentFree
+  condition: <item_<par2>> = 0
+  poke:
+  - target: <par1>
+    pars: enigma•shelf•soldOut, <string_enigma•shelf•id>
+- prefab: piece_chest_wood
+  type: poke, enigma•shelf•soldOut
+  filters:
+  - tradeTradingChest
+  - string, enigma•shelf•id, <par1>
+  - int, enigma•shelf•deliveryPending, 0
+  poke:
+  - prefab: Player
+    position: <x>,<z>,<add_<y>_0.6>
+    maxDistance: 30
+    maxHeight: 30
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_<y>_0.6>, nearby, <enigmaText.PlayerTradeShelves.OutOfStock>'
+- prefab: piece_chest_wood
+  types:
+  - poke, correctChestNameA
+  - poke, correctChestNameB
+  filters:
+  - tradeTradingChest
+  poke:
+  - prefab: sign
+    maxDistance: 3
+    maxHeight: 3
+    limit: 1
+    filters:
+    - int, enigma•shelf•sign, 1
+    - string, enigma•shelf•id, <string_enigma•shelf•id>
+    pars: enigma•shelf•signState, <string_enigma•shelf•id>, <string_stockItem>, <string_costItem>, <int_costAmount>, <int_stockAmount>
+  - self: <eq_<pokecount_1=0>_0>
+    pars: enigma•shelf•rebuildMissingSign2658
+- prefab: sign
+  type: poke, enigma•shelf•signText
+  filters:
+  - int, enigma•shelf•sign, 1
+  - string, enigma•shelf•id, <par1>
+  data: string, text, <par2>
+  injectData: true
+- name: enigma•shelf•rawEmpty
+  strings:
+  - items, ,bgAAAAAA,bQAAAAAA
+- name: enigma•shelf•signData
+  ints:
+  - isTradeShelf, 1
+  - enigma•shelf•sign, 1
+  bools:
+  - Piece.m_canBeRemoved, false
+  strings:
+  - enigma•shelf•id, <zdo>
+  - text, <enigmaText.Display281.SetUptheVendingShelfLoadSupply.811fce91a09b>
+  longs:
+  - creator, <par1>
+  floats:
+  - health, -1
+  - WearNTear.m_health, -1
+  - Piece.m_returnResourceHeightOffset, 20000
+- name: enigma•shelf•signFromTray
+  ints:
+  - isTradeShelf, 1
+  - enigma•shelf•sign, 1
+  bools:
+  - Piece.m_canBeRemoved, false
+  strings:
+  - enigma•shelf•id, <string_enigma•shelf•id>
+  - text, <enigmaText.Display281.SetUptheVendingShelfLoadSupply.811fce91a09b>
+  longs:
+  - creator, <long_creator>
+  floats:
+  - health, -1
+  - WearNTear.m_health, -1
+  - Piece.m_returnResourceHeightOffset, 20000
+- prefab: piece_chest_wood
+  type: poke, enigma•shelf•rebuildMissingSign2658
+  filters:
+  - tradeTradingChest
+  poke:
+  - prefab: sign
+    maxDistance: 3
+    maxHeight: 3
+    limit: 1
+    filters:
+    - int, enigma•shelf•sign, 1
+    - string, enigma•shelf•id, <string_enigma•shelf•id>
+    pars: enigma•shelf•signState, <string_enigma•shelf•id>, <string_stockItem>, <string_costItem>, <int_costAmount>, <int_stockAmount>
+  spawn:
+  - prefab: sign
+    pos: 0,0.30,0.90
+    data: enigma•shelf•signFromTray
+    triggerRules: false
+- prefab: Player
+  type: poke, enigma•shelf•setupAccepted
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<par1>'' = ''cid•<cid>'' AND ''<par2>'' = ''<zdo>'' AND ''<par3>'' = ''owner'''
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><enigmaHudIII.enigmaText.PlayerTradeShelves.SupplyUpdated></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
+    3: int, 0
+- prefab: piece_chest_private
+  type: poke, enigma•shelf•readOffer
+  filters:
+  - tradeInputChest
+  - enigma•itemService•paymentFree
+  - int, InUse, 0
+  - string, enigma•shelf•id, <par2>
+  - long, creator, <par3>
+  condition: ('raw•<string_items>' = 'raw•' OR 'raw•<string_items>' = 'raw•bgAAAAAA' OR 'raw•<string_items>' = 'raw•bQAAAAAA') AND '<par7>' != 'refresh'
+  poke:
+  - target: <par4>
+    pars: enigma•shelf•missingSupply, <par3>, <par4>
+- prefab: Player
+  type: poke, enigma•shelf•missingSupply
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<par1>'' = ''cid•<cid>'' AND ''<par2>'' = ''<zdo>'''
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, Supply chest is empty.
+    3: int, 0
+- prefab: piece_chest_private
+  type: poke, enigma•shelf•ownerPrice
+  filters:
+  - tradeOutputChest
+  - creatorCheck
+  - enigma•itemService•paymentFree
+  - int, InUse, 0
+  condition: (<par3=1> = 1) AND ('<item_0_0>' = '' OR <amount_0_0> <= 0)
+  poke:
+  - target: <par2>
+    pars: enigma•shelf•missingPrice, <par1>, <par2>
+- prefab: Player
+  type: poke, enigma•shelf•missingPrice
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<par1>'' = ''cid•<cid>'' AND ''<par2>'' = ''<zdo>'''
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, Put one payment in Price, then punch again.
+    3: int, 0
+- prefab: sign
+  type: poke, enigma•shelf•signState
+  filters:
+  - int, enigma•shelf•sign, 1
+  - string, enigma•shelf•id, <par1>
+  condition: '''<par2>'' != '''' AND ''<par3>'' != '''' AND ''<par2>'' != ''<par3>'' AND <par4> > 0 AND <par5> > 0'
+  bannedFilter: string, text, <enigmaText.PlayerTradeShelves.OfferSign>
+  data: string, text, <enigmaText.PlayerTradeShelves.OfferSign>
+  injectData: true
+- prefab: sign
+  type: poke, enigma•shelf•signState
+  filters:
+  - int, enigma•shelf•sign, 1
+  - string, enigma•shelf•id, <par1>
+  condition: <par4> > 0 AND (<par5> <= 0 OR '<par2>' = '')
+  bannedFilter: string, text, <enigmaText.PlayerTradeShelves.OutOfStock>
+  data: string, text, <enigmaText.PlayerTradeShelves.OutOfStock>
+  injectData: true
+- prefab: sign
+  type: poke, enigma•shelf•signState
+  filters:
+  - int, enigma•shelf•sign, 1
+  - string, enigma•shelf•id, <par1>
+  condition: <par4> <= 0 OR ('<par2>' != '' AND '<par2>' = '<par3>')
+  bannedFilter: string, text, <enigmaText.Display281.SetUptheVendingShelfLoadSupply.811fce91a09b>
+  data: string, text, <enigmaText.Display281.SetUptheVendingShelfLoadSupply.811fce91a09b>
+  injectData: true
+- name: enigma•shelf•beginBusy
+  ints:
+  - enigma•shelf•busy, 1
+  longs:
+  - enigma•shelf•began, <realtime>
+  strings:
+  - enigma•shelf•reservation, <zdo>•<ticks>
+- prefab: piece_chest_wood
+  type: poke, enigma•shelf•orphanCheck
+  filters:
+  - tradeTradingChest
+  - int, enigma•shelf•busy, 1
+  condition: '''<string_enigma•shelf•reservation>'' != '''' AND <realtime> >= <addlong_<long_enigma•shelf•began>_60>'
+  bannedObjects:
+  - prefab: Skull1
+    maxDistance: 3
+    maxHeight: 55
+    filters:
+    - int, enigma•shelfTx•worker, 1
+    - string, enigma•shelfTx•token, <string_enigma•shelf•reservation>
+  - prefab: Container
+    maxDistance: 3
+    maxHeight: 3
+    self: true
+    filters:
+    - tradeShelfPiece
+    - string, enigma•shelf•id, <string_enigma•shelf•id>
+    - string, enigma•shelf•lastToken, <string_enigma•shelf•reservation>
+  bannedObjectsLimit: 1
+  poke:
+  - prefab: Container
+    maxDistance: 3
+    maxHeight: 3
+    self: true
+    filters:
+    - tradeShelfPiece
+    - string, enigma•shelf•id, <string_enigma•shelf•id>
+    - string, enigma•shelf•reservation, <string_enigma•shelf•reservation>
+    pars: enigma•shelf•abort, <string_enigma•shelf•reservation>
+- prefab: Skull1
+  type: poke, enigma•shelfTx•preflightNotice
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 2
+  poke:
+  - target: <string_enigma•shelfTx•buyer>
+    pars: enigma•shelf•preflightNotice, <string_enigma•shelfTx•token>, <enigmaText.PlayerTradeShelves.TrayFull>
+- prefab: Skull1
+  type: poke, enigma•shelfTx•preflightNotice
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 5
+  poke:
+  - target: <string_enigma•shelfTx•buyer>
+    pars: enigma•shelf•preflightNotice, <string_enigma•shelfTx•token>, <enigmaText.PlayerTradeShelves.ProfitFull>
+- prefab: Skull1
+  type: poke, enigma•shelfTx•preflightNotice
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 8
+  poke:
+  - target: <string_enigma•shelfTx•buyer>
+    pars: enigma•shelf•preflightNotice, <string_enigma•shelfTx•token>, <enigmaText.PlayerTradeShelves.TradeHeldUnsupportedItemOrLayoutNothing>
+- prefab: piece_chest_wood
+  type: poke, enigma•shelf•preflightNotice
+  filters:
+  - tradeTradingChest
+  - string, enigma•shelf•reservation, <par1>
+  poke:
+  - prefab: Player
+    position: <x>,<z>,<add_<y>_0.6>
+    maxDistance: 30
+    maxHeight: 30
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_<y>_0.6>, nearby, <par2>'
+- prefab: Skull1
+  type: poke, enigma•shelfTx•exactCandidate
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  - int, enigma•shelfTx•mode, 0
+  - enigma•shelfTx•exactWeapon
+  - enigma•shelfTx•singleRecord
+  - enigma•shelfTx•singletonHeader
+  condition: <int_enigma•shelfTx•stockCount> = 1 AND <int_enigma•shelfTx•stockTotal> = 1 AND ('<item_0_0>' = '<string_enigma•shelfTx•product>' OR '<item_1_0>' = '<string_enigma•shelfTx•product>' OR '<item_2_0>' = '<string_enigma•shelfTx•product>')
+  data: int, enigma•shelfTx•exactCandidate, 1
+  injectData: true
+- prefab: Skull1
+  type: poke, enigma•shelfTx•preflightNotice
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 1
+  - int, enigma•shelfTx•mode, 0
+  - int, enigma•shelfTx•exactCandidate, 1
+  poke:
+  - target: <string_enigma•shelfTx•buyer>
+    pars: enigma•shelf•preflightNotice, <string_enigma•shelfTx•token>, <enigmaText.PlayerTradeShelves.ExactTender>
+- prefab: piece_chest_wood
+  type: poke, checkTrade
+  filters:
+  - tradeTradingChest
+  - int, InUse, 0
+  - int, enigma•shelf•busy, 0
+  - int, enigma•shelf•deliveryPending, 0
+  condition: (NOT ('raw•<string_items>' = 'raw•' OR 'raw•<string_items>' = 'raw•bgAAAAAA' OR 'raw•<string_items>' = 'raw•bQAAAAAA') AND <int_costAmount> > 0 AND <item_<string_costItem>> < <int_costAmount>) AND (<item_<string_stockItem>> = 0)
+  poke:
+  - prefab: Player
+    position: <x>,<z>,<add_<y>_0.6>
+    maxDistance: 30
+    maxHeight: 30
+    pars: 'enigma•positionedChat•deliver, <x>, <z>, <add_<y>_0.6>, nearby, <enigmaText.PlayerTradeShelves.PaymentShort>'
+- prefab: piece_chest_private
+  type: poke, removeShelfPoke1
+  filters:
+  - tradeProfitChest
+  - creatorCheck
+  objects:
+  - prefab: Container
+    maxDistance: 3
+    maxHeight: 3
+    self: true
+    filters:
+    - tradeInputChest
+    - string, enigma•shelf•id, <string_enigma•shelf•id>
+    bannedFilter: enigma•shelf•rawEmpty
+  - prefab: Container
+    maxDistance: 3
+    maxHeight: 3
+    self: true
+    filters:
+    - tradeInputChest
+    - string, enigma•shelf•id, <string_enigma•shelf•id>
+    - int, InUse, 1
+  objectsLimit: 1
+  poke:
+  - target: <par2>
+    pars: enigma•shelf•removeBlocked, <par1>, <par2>, <enigmaText.PlayerTradeShelves.ClearSupply>
+- prefab: piece_chest_private
+  type: poke, removeShelfPoke1
+  filters:
+  - tradeProfitChest
+  - creatorCheck
+  objects:
+  - prefab: Container
+    maxDistance: 3
+    maxHeight: 3
+    self: true
+    filters:
+    - tradeOutputChest
+    - string, enigma•shelf•id, <string_enigma•shelf•id>
+    bannedFilter: enigma•shelf•rawEmpty
+  - prefab: Container
+    maxDistance: 3
+    maxHeight: 3
+    self: true
+    filters:
+    - tradeOutputChest
+    - string, enigma•shelf•id, <string_enigma•shelf•id>
+    - int, InUse, 1
+  objectsLimit: 1
+  poke:
+  - target: <par2>
+    pars: enigma•shelf•removeBlocked, <par1>, <par2>, <enigmaText.PlayerTradeShelves.ClearPrice>
+  bannedObjects:
+  - prefab: Container
+    maxDistance: 3
+    maxHeight: 3
+    self: true
+    filters:
+    - tradeInputChest
+    - string, enigma•shelf•id, <string_enigma•shelf•id>
+    bannedFilter: enigma•shelf•rawEmpty
+  - prefab: Container
+    maxDistance: 3
+    maxHeight: 3
+    self: true
+    filters:
+    - tradeInputChest
+    - string, enigma•shelf•id, <string_enigma•shelf•id>
+    - int, InUse, 1
+  bannedObjectsLimit: 1
+- prefab: piece_chest_private
+  type: poke, removeShelfPoke1
+  filters:
+  - tradeProfitChest
+  - creatorCheck
+  objects:
+  - prefab: Container
+    maxDistance: 3
+    maxHeight: 3
+    self: true
+    filters:
+    - tradeProfitChest
+    - string, enigma•shelf•id, <string_enigma•shelf•id>
+    bannedFilter: enigma•shelf•rawEmpty
+  - prefab: Container
+    maxDistance: 3
+    maxHeight: 3
+    self: true
+    filters:
+    - tradeProfitChest
+    - string, enigma•shelf•id, <string_enigma•shelf•id>
+    - int, InUse, 1
+  objectsLimit: 1
+  poke:
+  - target: <par2>
+    pars: enigma•shelf•removeBlocked, <par1>, <par2>, <enigmaText.PlayerTradeShelves.ClearProfit>
+  bannedObjects:
+  - prefab: Container
+    maxDistance: 3
+    maxHeight: 3
+    self: true
+    filters:
+    - string, enigma•shelf•id, <string_enigma•shelf•id>, 2
+    - tradeInputChest
+    - tradeOutputChest
+    bannedFilter: enigma•shelf•rawEmpty
+    filterLimit: 3
+  - prefab: Container
+    maxDistance: 3
+    maxHeight: 3
+    self: true
+    filters:
+    - string, enigma•shelf•id, <string_enigma•shelf•id>, 2
+    - int, InUse, 1, 2
+    - tradeInputChest
+    - tradeOutputChest
+    filterLimit: 5
+  bannedObjectsLimit: 1
+- prefab: piece_chest_private
+  type: poke, removeShelfPoke1
+  filters:
+  - tradeProfitChest
+  - creatorCheck
+  objects:
+  - prefab: Container
+    maxDistance: 3
+    maxHeight: 3
+    self: true
+    filters:
+    - tradeTradingChest
+    - string, enigma•shelf•id, <string_enigma•shelf•id>
+    bannedFilter: enigma•shelf•rawEmpty
+  - prefab: Container
+    maxDistance: 3
+    maxHeight: 3
+    self: true
+    filters:
+    - tradeTradingChest
+    - string, enigma•shelf•id, <string_enigma•shelf•id>
+    - int, InUse, 1
+  objectsLimit: 1
+  poke:
+  - target: <par2>
+    pars: enigma•shelf•removeBlocked, <par1>, <par2>, <enigmaText.PlayerTradeShelves.ClearTray>
+  bannedObjects:
+  - prefab: Container
+    maxDistance: 3
+    maxHeight: 3
+    self: true
+    filters:
+    - string, enigma•shelf•id, <string_enigma•shelf•id>, 3
+    - tradeInputChest
+    - tradeOutputChest
+    - tradeProfitChest
+    bannedFilter: enigma•shelf•rawEmpty
+    filterLimit: 4
+  - prefab: Container
+    maxDistance: 3
+    maxHeight: 3
+    self: true
+    filters:
+    - string, enigma•shelf•id, <string_enigma•shelf•id>, 3
+    - int, InUse, 1, 3
+    - tradeInputChest
+    - tradeOutputChest
+    - tradeProfitChest
+    filterLimit: 7
+  bannedObjectsLimit: 1
+- prefab: piece_chest_private
+  type: poke, removeShelfPoke1
+  fallback: true
+  filters:
+  - tradeProfitChest
+  - creatorCheck
+  poke:
+  - target: <par2>
+    pars: enigma•shelf•removeBlocked, <par1>, <par2>, <enigma•shelf•removeFallback4631•<eq_id•<string_enigma•shelf•id>_id•>>
+- prefab: Player
+  type: poke, enigma•shelf•removeBlocked
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<par1>'' = ''cid•<cid>'' AND ''<par2>'' = ''<zdo>'''
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, <par3>
+    3: int, 0
+- prefab: piece_chest_wood
+  type: poke, enigma•shelf•adoptDelivery
+  filters:
+  - tradeTradingChest
+  - int, InUse, 0
+  - int, enigma•shelf•busy, 0
+  - int, enigma•shelf•deliveryPending, 0
+  condition: '''<string_enigma•shelf•lastToken>'' != '''' AND ''<string_stockItem>'' != '''' AND <item_<string_stockItem>> > 0'
+  data: int, enigma•shelf•deliveryPending, 1
+  injectData: true
+- prefab: piece_chest_wood
+  type: poke, enigma•shelf•publishOffer
+  filters:
+  - tradeTradingChest
+  - int, InUse, 0
+  - int, enigma•shelf•busy, 0
+  - int, enigma•shelf•deliveryPending, 0
+  - string, enigma•shelf•id, <par1>
+  - long, creator, <par2>
+  condition: ('raw•<string_items>' = 'raw•' OR 'raw•<string_items>' = 'raw•bgAAAAAA' OR 'raw•<string_items>' = 'raw•bQAAAAAA') AND '<par8>' = 'price' AND ('<par4>' = '<par6>' OR <par7> <= 0)
+  poke:
+  - target: <par3>
+    pars: enigma•shelf•invalidPrice, <par2>, <par3>
+- prefab: Player
+  type: poke, enigma•shelf•invalidPrice
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<par1>'' = ''cid•<cid>'' AND ''<par2>'' = ''<zdo>'''
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, Price and sale items must differ.
+    3: int, 0
+- prefab: Skull1
+  type: poke, enigma•shelfTx•reserveHeldNotice
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 10
+  - int, enigma•shelfTx•heldNotice, 0
+  data: int, enigma•shelfTx•heldNotice, 1
+  injectData: true
+- prefab: Skull1
+  type: poke, enigma•shelfTx•sendHeldNotice
+  filters:
+  - int, enigma•shelfTx•worker, 1
+  - int, enigma•shelfTx•phase, 10
+  - int, enigma•shelfTx•heldNotice, 1
+  poke:
+  - target: <string_enigma•shelfTx•buyer>
+    pars: enigma•shelf•held, <string_enigma•shelfTx•token>
+
+# Remember the latest price punch until this shelf can safely publish it.
+- prefab: piece_chest_wood
+  type: poke, enigma•shelf•publishOffer
+  separate: true
+  filters:
+  - tradeTradingChest
+  - string, enigma•shelf•id, <par1>
+  - long, creator, <par2>
+  condition: '''<par8>'' = ''price'' AND (''<par8>'' != ''refresh'' AND (NOT (''raw•<string_items>'' = ''raw•'' OR ''raw•<string_items>'' = ''raw•bgAAAAAA'' OR ''raw•<string_items>'' = ''raw•bQAAAAAA'') OR <int_InUse> != 0 OR <int_enigma•shelf•busy>
+    != 0 OR <int_enigma•shelf•deliveryPending> != 0))'
+  data: enigma•shelfXVII•pendingPrice
+  injectData: true
+  poke:
+  - target: <par3>
+    pars: enigma•shelfXVII•queuedNotice, <par2>, <par3>
+- name: enigma•shelfXVII•pendingPrice
+  ints:
+  - enigma•shelfXVII•pricePending, 1
+  longs:
+  - enigma•shelfXVII•priceCreator, <par2>
+  strings:
+  - enigma•shelfXVII•priceActor, <par3>
+- prefab: piece_chest_wood
+  type: poke, enigma•shelfXVII•applyPrice
+  filters:
+  - tradeTradingChest
+  - int, InUse, 0
+  - int, enigma•shelf•busy, 0
+  - int, enigma•shelf•deliveryPending, 0
+  - int, enigma•shelfXVII•pricePending, 1
+  condition: ('raw•<string_items>' = 'raw•' OR 'raw•<string_items>' = 'raw•bgAAAAAA' OR 'raw•<string_items>' = 'raw•bQAAAAAA') AND '<string_enigma•shelf•id>' != '' AND <long_creator> = <long_enigma•shelfXVII•priceCreator>
+  poke:
+  - prefab: piece_chest_private
+    maxDistance: 3
+    maxHeight: 3
+    limit: 1
+    filters:
+    - tradeOutputChest
+    - string, enigma•shelf•id, <string_enigma•shelf•id>
+    - long, creator, <long_creator>
+    - int, InUse, 0
+    - enigma•itemService•paymentFree
+    pars: enigma•shelf•ownerPrice, <long_enigma•shelfXVII•priceCreator>, <string_enigma•shelfXVII•priceActor>
+- prefab: piece_chest_wood
+  type: poke, enigma•shelf•publishOffer
+  separate: true
+  filters:
+  - tradeTradingChest
+  - int, InUse, 0
+  - int, enigma•shelf•busy, 0
+  - int, enigma•shelf•deliveryPending, 0
+  - string, enigma•shelf•id, <par1>
+  - long, creator, <par2>
+  - int, enigma•shelfXVII•pricePending, 1
+  condition: "'<par8>' = 'price' AND (('raw•<string_items>' = 'raw•' OR 'raw•<string_items>' = 'raw•bgAAAAAA' OR 'raw•<string_items>' = 'raw•bQAAAAAA') AND (('<par4>' != '' AND '<par6>' != '' AND '<par4>' != '<par6>' AND <par7> > 0)))"
+  data: int, enigma•shelfXVII•pricePending, 0
+  injectData: true
+- prefab: Player
+  type: poke, enigma•shelfXVII•queuedNotice
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<par1>'' = ''cid•<cid>'' AND ''<par2>'' = ''<zdo>'''
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: string, <color=white><enigmaText.ShelfXVII.PriceQueued></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>
+    3: int, 0
+- valueGroup: enigmaText.ShelfXVII.PriceQueued
+  values:
+  - Price change is waiting. Close and empty the buyers’ tray.
+- prefab: piece_chest_private
+  type: change, InUse 0 1
+  separate: true
+  filters:
+  - tradeInputChest
+  - tradeOutputChest
+  filterLimit: 1
+  condition: '''<string_enigma•shelf•id>'' != '''''
+  poke:
+  - prefab: piece_chest_wood
+    maxDistance: 3
+    maxHeight: 3
+    limit: 1
+    filters:
+    - tradeTradingChest
+    - string, enigma•shelf•id, <string_enigma•shelf•id>
+    - long, creator, <long_creator>
+    - int, enigma•shelfXVII•pricePending, 1
+    pars: enigma•shelfXVII•applyPrice
+    delay: 0.01
+
+
+
+- prefab: Player
+  type: poke, enigma•shelf•ownerChooseNotice
+  condition: ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>') AND 'cid•<par1>' = 'cid•<cid>' AND 'id•<par2>' = 'id•<zdo>' AND <owner> != 0 AND <int_dead=0>
+    = 0
+  objectRpc:
+  - name: Message
+    1: enum_message, 1
+    2: string, Stand closer to just one shelf.
+    3: int, 0
+    target: owner
+
+- value: enigma•shelf•removeFallback4631•false, <enigmaText.PlayerTradeShelves.BusyRemove>
+- value: enigma•shelf•removeFallback4631•true, This shelf hasn’t finished setup.

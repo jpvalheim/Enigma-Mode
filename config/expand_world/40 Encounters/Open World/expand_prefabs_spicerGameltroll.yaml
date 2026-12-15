@@ -1,0 +1,318 @@
+- prefab: TrollFrost
+  type: create
+  bannedLocations: NorthVillage,NorthVillage:Mountain,NorthVillage:Swamp,MorkBorg,MorkBorg:MountainHeights,TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 150
+  bannedLocationDistance: 150
+  condition: <int_enigma•fort29•boss=0> != 1
+  poke:
+  - self: true
+    parameter: enigma•deepnorth•gameltroll•beginRemoval
+- prefab: TrollFrost
+  type: create
+  locations: NorthVillage,NorthVillage:Mountain,NorthVillage:Swamp,MorkBorg,MorkBorg:MountainHeights,TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 150
+  data: enigma•deepnorth•gameltroll•lifecycleData
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•birthReceipt24•register, 600, 0, enigma•deepnorth•gameltroll•evaluateExpiry
+  condition: <int_enigma•deepnorth•gameltroll•lifecycleInitialized=0> != 1 AND <int_enigma•fort29•boss=0> != 1
+- prefab: TrollFrost
+  globalKeys: allowspicers
+  type: create
+  biomes: DeepNorth
+  maxY: 3000
+  locations: NorthVillage,NorthVillage:Mountain,NorthVillage:Swamp,MorkBorg,MorkBorg:MountainHeights,TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 150
+  poke:
+  - self: true
+    pars: enigma•birthReceipt24•register, 0.6, 0, enigma•deepnorth•gameltroll•rollBehavior
+  - prefab: Player
+    limit: 10
+    maxDistance: 160
+    maxHeight: 90
+    pars: enigma•deepnorth•gameltroll•presenceProbe, <zdo>
+    delay: 0.01
+  condition: <int_enigma•deepnorth•gameltroll•variantApplied=0> != 1 AND <int_enigma•fort29•boss=0> != 1
+- prefab: Player
+  types:
+  - poke, enigma•deepnorth•gameltroll•presenceProbe
+  - poke, enigma•deepnorth•gameltroll•resumePresence214
+  condition: <int_ewp_enigma•deepnorth•gameltroll•private214> = 1 AND <realtime> >= <long_ewp_enigma•deepnorth•gameltroll•audioReadyAt>
+  data: enigma•deepnorth•gameltroll•playerAudioThrottle
+  injectData: true
+  poke:
+  - target: <par_1>
+    parameter: enigma•deepnorth•gameltroll•playPresenceAudio
+- prefab: TrollFrost
+  type: poke, enigma•deepnorth•gameltroll•playPresenceAudio
+  filter: int, enigma•deepnorth•gameltroll•lifecycleInitialized, 1
+  data: enigma•deepnorth•gameltroll•presenceAudioPlayedData
+  injectData: true
+  spawn:
+  - prefab: sfx_troll_idle
+    triggerRules: false
+  bannedFilters:
+  - int, enigma•deepnorth•gameltroll•presenceAudioPlayed, 1
+  - int, enigma•fort29•boss, 1
+- prefab: TrollFrost
+  type: poke, enigma•deepnorth•gameltroll•evaluateExpiry
+  bannedLocations: NorthVillage,NorthVillage:Mountain,NorthVillage:Swamp,MorkBorg,MorkBorg:MountainHeights,TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 150
+  bannedLocationDistance: 150
+  condition: <int_enigma•deepnorth•gameltroll•removing=0> != 1 AND (<int_enigma•deepnorth•gameltroll•lifecycleInitialized=0> != 1 AND <int_enigma•fort29•boss=0> != 1)
+  poke:
+  - self: true
+    parameter: enigma•deepnorth•gameltroll•beginRemoval
+- prefab: TrollFrost
+  type: poke, enigma•deepnorth•gameltroll•evaluateExpiry
+  locations: NorthVillage,NorthVillage:Mountain,NorthVillage:Swamp,MorkBorg,MorkBorg:MountainHeights,TheHole01,TheHole01:Small,TheHole01:Medium,TheHole01:Mountains,TheHole01:MountainsSmall,TheHole01:MountainsMedium
+  locationDistance: 150
+  data: enigma•deepnorth•gameltroll•lifecycleData
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•birthReceipt24•register, 600, 0, enigma•deepnorth•gameltroll•evaluateExpiry
+  - self: true
+    parameter: enigma•deepnorth•gameltroll•rollBehavior
+    delay: 0.6
+  condition: <int_enigma•deepnorth•gameltroll•removing=0> != 1 AND (<int_enigma•deepnorth•gameltroll•lifecycleInitialized=0> != 1 AND <int_enigma•fort29•boss=0> != 1)
+- prefab: TrollFrost
+  type: poke, enigma•deepnorth•gameltroll•evaluateExpiry
+  filter: int, enigma•deepnorth•gameltroll•lifecycleInitialized, 1
+  condition: <int_enigma•deepnorth•gameltroll•removing=0> != 1 AND ((<int_enigma•deepnorth•gameltroll•schema> = 2 AND <realtime> >= <long_enigma•deepnorth•gameltroll•expiresAt>) OR (<int_enigma•deepnorth•gameltroll•schema> = 1 AND <addlong_<realtime>_300> >= <long_enigma•deepnorth•gameltroll•expiresAt>))
+  bannedFilter: int, enigma•fort29•boss, 1
+  poke:
+  - self: true
+    parameter: enigma•deepnorth•gameltroll•beginRemoval
+- prefab: TrollFrost
+  type: poke, enigma•deepnorth•gameltroll•evaluateExpiry
+  filter: int, enigma•deepnorth•gameltroll•removing, 1
+  condition: <ticks> >= <long_enigma•deepnorth•gameltroll•removeAfter>
+  bannedFilter: int, enigma•fort29•boss, 1
+  poke:
+  - self: true
+    parameter: enigma•deepnorth•gameltroll•finishRemoval
+- prefab: TrollFrost
+  type: poke, enigma•deepnorth•gameltroll•beginRemoval
+  data: enigma•deepnorth•gameltroll•removalData
+  injectData: true
+  spawn:
+  - prefab: lightningAOE
+    condition: <int_enigma•deepnorth•gameltroll•lifecycleInitialized=0> = 1
+    data: visualfx
+    snap: false
+    triggerRules: false
+  - prefab: vfx_dragon_death
+    condition: <int_enigma•deepnorth•gameltroll•lifecycleInitialized=0> = 1
+    snap: false
+    triggerRules: false
+    delay: 0.5
+  poke:
+  - self: true
+    parameter: enigma•deepnorth•gameltroll•finishRemoval
+    delay: 0.8
+  bannedFilters:
+  - int, enigma•deepnorth•gameltroll•removing, 1
+  - int, enigma•fort29•boss, 1
+- prefab: TrollFrost
+  type: poke, enigma•deepnorth•gameltroll•finishRemoval
+  filter: int, enigma•deepnorth•gameltroll•removing, 1
+  bannedFilter: int, enigma•fort29•boss, 1
+  remove: true
+  drops: false
+  triggerRules: false
+- prefab: TrollFrost
+  globalKeys: allowspicers
+  type: poke, initiateBehaviorAdjustmentProcess
+  biomes: DeepNorth
+  maxY: 3000
+  weight: 1e+30
+  bannedFilters:
+  - int, enigma•fort29•boss, 1
+- prefab: TrollFrost
+  globalKeys: allowspicers
+  type: state, freezeframe
+  biomes: DeepNorth
+  maxY: 3000
+  data: enigma•deepnorth•gameltroll•awakenedData
+  injectData: true
+  spawn:
+  - prefab: vfx_troll_summoned_prespawn
+  - prefab: fx_guardstone_permitted_removed
+    delay: 0.4
+  objectRpc:
+  - name: RPC_Stagger
+    1: vec, 0,0,1
+  poke:
+  - prefab: Player
+    limit: 10
+    maxDistance: 120
+    maxHeight: 90
+    pars: enigma•deepnorth•gameltroll•alertProbe, <zdo>
+    delay: 0.01
+  - self: true
+    parameter: enigma•deepnorth•gameltroll•rollBehavior
+    delay: 0.6
+  bannedFilters:
+  - int, enigma•deepnorth•gameltroll•awakened, 1
+  - int, enigma•fort29•boss, 1
+- prefab: Player
+  types:
+  - poke, enigma•deepnorth•gameltroll•alertProbe
+  - poke, enigma•deepnorth•gameltroll•resumeAlert214
+  condition: <int_ewp_enigma•deepnorth•gameltroll•private214> = 1 AND <realtime> >= <long_ewp_enigma•deepnorth•gameltroll•audioReadyAt>
+  data: enigma•deepnorth•gameltroll•playerAudioThrottle
+  injectData: true
+  poke:
+  - target: <par_1>
+    parameter: enigma•deepnorth•gameltroll•playAlertAudio
+- prefab: TrollFrost
+  type: poke, enigma•deepnorth•gameltroll•playAlertAudio
+  filters:
+  - int, enigma•deepnorth•gameltroll•lifecycleInitialized, 1
+  - int, enigma•deepnorth•gameltroll•awakened, 1
+  data: enigma•deepnorth•gameltroll•alertAudioPlayedData
+  injectData: true
+  spawn:
+  - prefab: sfx_troll_alerted
+    triggerRules: false
+  bannedFilters:
+  - int, enigma•deepnorth•gameltroll•alertAudioPlayed, 1
+  - int, enigma•fort29•boss, 1
+- prefab: TrollFrost
+  globalKeys: allowspicers
+  type: state, action *
+  biomes: DeepNorth
+  maxY: 3000
+  filter: int, enigma•deepnorth•gameltroll•lifecycleInitialized, 1
+  poke:
+  - self: true
+    parameter: enigma•deepnorth•gameltroll•rollBehavior
+  bannedFilters:
+  - int, enigma•deepnorth•gameltroll•variantApplied, 1
+  - int, enigma•fort29•boss, 1
+- prefab: TrollFrost
+  globalKeys: allowspicers
+  type: poke, enigma•deepnorth•gameltroll•rollBehavior
+  biomes: DeepNorth
+  maxY: 3000
+  filter: int, enigma•deepnorth•gameltroll•lifecycleInitialized, 1
+  weight: 20
+  data: enigma•deepnorth•gameltroll•conductorData
+  injectData: false
+  bannedFilters:
+  - int, enigma•deepnorth•gameltroll•removing, 1
+  - int, enigma•deepnorth•gameltroll•variantApplied, 1
+  - int, enigma•fort29•boss, 1
+- prefab: Player
+  type: state, death
+  poke:
+  - prefab: TrollFrost
+    limit: 20
+    maxDistance: 60
+    maxHeight: 60
+    filters:
+    - int, enigma•deepnorth•gameltroll•variantApplied, 1
+    - int, conductor, 0
+    bannedFilters:
+    - int, enigma•deepnorth•gameltroll•removing, 1
+    - int, enigma•fort29•boss, 1
+    parameter: enigma•deepnorth•gameltroll•addDeathBehavior
+- prefab: TrollFrost
+  type: poke, enigma•deepnorth•gameltroll•addDeathBehavior
+  filters:
+  - int, enigma•deepnorth•gameltroll•variantApplied, 1
+  - int, conductor, 0
+  condition: <int_hasVariants> < 3
+  weight: 20
+  data: conductorDataSecond
+  injectData: false
+  bannedFilters:
+  - int, enigma•deepnorth•gameltroll•removing, 1
+  - int, enigma•fort29•boss, 1
+- name: enigma•deepnorth•gameltroll•lifecycleData
+  persistent: true
+  ints:
+  - enigma•deepnorth•gameltroll•schema, 2
+  - enigma•deepnorth•gameltroll•lifecycleInitialized, 1
+  longs:
+  - enigma•deepnorth•gameltroll•expiresAt, <addlong_<realtime>_600>
+- name: enigma•deepnorth•gameltroll•removalData
+  persistent: true
+  ints:
+  - enigma•deepnorth•gameltroll•removing, 1
+  - enigma•nonKillDeparture, 1
+  longs:
+  - enigma•deepnorth•gameltroll•removeAfter, <addlong_<ticks>_8000000>
+- name: enigma•deepnorth•gameltroll•playerAudioThrottle
+  longs:
+  - ewp_enigma•deepnorth•gameltroll•audioReadyAt, <addlong_<realtime>_15>
+- name: enigma•deepnorth•gameltroll•presenceAudioPlayedData
+  persistent: true
+  ints:
+  - enigma•deepnorth•gameltroll•presenceAudioPlayed, 1
+- name: enigma•deepnorth•gameltroll•alertAudioPlayedData
+  persistent: true
+  ints:
+  - enigma•deepnorth•gameltroll•alertAudioPlayed, 1
+- name: enigma•deepnorth•gameltroll•awakenedData
+  persistent: true
+  ints:
+  - enigma•deepnorth•gameltroll•awakened, 1
+- name: enigma•deepnorth•gameltroll•conductorData
+  persistent: true
+  ints:
+  - level, 3
+  - enigma•deepnorth•gameltroll•awakened, 1
+  - enigma•deepnorth•gameltroll•variantApplied, 1
+  - conductor, 1
+  - hasMonsterVariantName, 1
+  - hasVariants, 1
+  - thisBlocksEmpowerSystem, 1
+  - enigma•identity•baseSchema, 1
+  strings:
+  - enigma•identity•displayBase, <enigmaText.Display281.Gammeltroll.e3a26b909f35>
+  - Humanoid.m_name, <enigmaText.Display281.GammeltrollConductor.a591ef0d784b>
+- prefab: Player
+  type: poke, enigma•deepnorth•gameltroll•presenceProbe
+  condition: <int_ewp_enigma•deepnorth•gameltroll•private214> != 1
+  data: enigma•deepnorth•gameltroll•privateImport214
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•deepnorth•gameltroll•resumePresence214, <par_1>
+    delay: 0.1
+- prefab: Player
+  type: poke, enigma•deepnorth•gameltroll•alertProbe
+  condition: <int_ewp_enigma•deepnorth•gameltroll•private214> != 1
+  data: enigma•deepnorth•gameltroll•privateImport214
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•deepnorth•gameltroll•resumeAlert214, <par_1>
+    delay: 0.1
+- name: enigma•deepnorth•gameltroll•privateImport214
+  ints:
+  - ewp_enigma•deepnorth•gameltroll•private214, 1
+  longs:
+  - ewp_enigma•deepnorth•gameltroll•audioReadyAt, <long_enigma•deepnorth•gameltroll•audioReadyAt>
+- prefab: TrollFrost
+  globalKeys: allowspicers
+  type: poke, enigma•deepnorth•gameltroll•rollBehavior
+  biomes: DeepNorth
+  maxY: 3000
+  filter: int, enigma•deepnorth•gameltroll•lifecycleInitialized, 1
+  weight: 44
+  data: enigma•ordinary97•troll
+  injectData: false
+  bannedFilters:
+  - int, enigma•deepnorth•gameltroll•removing, 1
+  - int, enigma•deepnorth•gameltroll•variantApplied, 1
+  - int, enigma•fort29•boss, 1
+- name: enigma•ordinary97•troll
+  persistent: true
+  ints:
+  - enigma•deepnorth•gameltroll•variantApplied, 1
+  - level, 3
+  - enigma•deepnorth•gameltroll•awakened, 1

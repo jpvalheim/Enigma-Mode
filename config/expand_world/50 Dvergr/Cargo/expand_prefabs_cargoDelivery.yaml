@@ -1,0 +1,2519 @@
+# ╭─ A harbour proxy audits its own cart stock when it appears.
+- prefab: LocationProxy
+  type: create
+  filter: hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  poke:
+  - parameter: enigma•cargo•auditLoaded
+    delay: 3
+    self: true
+- prefab: Player
+  type: poke, enigma•observation•pulse
+  minY: 24
+  maxY: 46
+  biomes: BlackForest,Swamp,Plains,Mistlands,AshLands,DeepNorth,Ocean
+  bannedGlobalKeys: enigma•cargo•disabled
+  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND <int_dead> = 0 AND (''body•<pchar>'' = ''body•<zdo>'' OR (''<pid>''
+    = ''Server'' AND ''body•<pchar>'' = ''body•<cid>'')) AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <sublong_<realtime>_<load_enigma•cargo•harbourVisit•<globalkey_enigma•world•id=unbound>•<cid>=0>>
+    >= 0'
+  exec: <save_enigma•cargo•harbourVisit•<globalkey_enigma•world•id=unbound>•<cid>_<addlong_<realtime>_45>>
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 80
+    maxHeight: 16
+    limit: 2
+    random: false
+    filters:
+    - hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+    - int, enigma•cargo•harbourStocked, 0
+    - long, enigma•cargo•nextAuditUtc, -9223372036854775808;<realtime>
+    pars: enigma•cargo•auditLoaded
+- prefab: LocationProxy
+  type: poke, enigma•cargo•auditLoaded
+  bannedGlobalKeys: enigma•cargo•disabled
+  condition: <sublong_<realtime>_<long_enigma•cargo•nextAuditUtc=0>> >= 0
+  data: long, enigma•cargo•nextAuditUtc, <addlong_<realtime>_120>
+  injectData: true
+  poke:
+  - parameter: enigma•cargo•stockIfMissing
+    delay: 0.1
+    self: true
+  filters:
+  - hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+- prefab: Cart
+  type: create
+  filter: int, enigma•cargo•pending, 1
+  poke:
+  - self: true
+    pars: enigma•cargo•initializeHarbourCart, <string_enigma•cargo•originZdo>, <string_enigma•cargo•originX>, <string_enigma•cargo•originZ>
+    delay: 0.1
+# ├─ Bind the new cart to its origin. A cart in use or in transfer keeps its existing state.
+- prefab: Cart
+  commands:
+  - setkey enigma•cargo•used
+  type: poke, enigma•cargo•initializeHarbourCart
+  filter: int, enigma•cargo•pending, 1
+  condition: <int_InUse> = 0 AND <int_attachJoint> = 0 AND <int_enigma•cargo•state> = 0 AND <int_isAutoCart> = 0 AND <int_enigma•cart•transferPhase> = 0 AND <int_enigma•cart•transferUncertain> = 0
+  bannedFilter: int, enigma•cargo•cart, 1
+  data: enigma•cargo•harbourCartData
+  injectData: true
+  poke:
+  - parameter: enigma•cargo•migrateStock
+    delay: 0.1
+    self: true
+- prefab: Cart
+  type: poke, enigma•cargo•migrateStock
+  condition: <int_InUse> = 0 AND <int_attachJoint> = 0 AND <int_enigma•cargo•state> = 1 AND <int_isAutoCart> = 0 AND <int_enigma•cart•transferPhase> = 0 AND <int_enigma•cart•transferUncertain> = 0
+  filter: int, enigma•cargo•cart, 1
+  bannedFilter: int, enigma•cargo•stockSchema, 1
+  # Legacy stock is authoritative. A schema migration never replenishes cargo.
+  data: int, enigma•cargo•stockSchema, 1
+  injectData: true
+  poke:
+  - parameter: enigma•cargo•refreshHarbourCart
+    delay: 0.2
+    self: true
+- prefab: Cart
+  bannedGlobalKeys: enigma•cargo•disabled
+  condition: <time> >= <float_enigma•cargo•nextPoll> AND <time> >= <float_ewp_enigma•cargo•nextPoll>
+  data: enigma•cargo4793•nextPoll
+  injectData: true
+  poke:
+  - parameter: enigma•cargo•migrateStock
+    delay: 0.1
+    self: <ne_<int_enigma•cargo•stockSchema=0>_1>
+  - parameter: enigma•cargo•checkDestination
+    delay: 0.8
+    self: true
+  - parameter: enigma•cargo•recoverReward
+    delay: 0.1
+    self: <lt_<abs_<sub_<int_enigma•cargo•state>_2.5>>_1>
+  - self: <ne_<int_enigma•cargo•clientDisplaySchema=0>_3>
+    parameter: enigma•cargo•ensureDisplay
+    delay: 0.1
+  filters:
+  - int, enigma•cargo•cart, 1
+  types:
+  - poke, enigma•cargo•poll
+  - poke, enigma•cargo•pollIsolated2671 1
+- prefab: Cart
+  type: poke, enigma•cargo•checkDestination
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 1
+  - int, enigma•cargo•clientDisplaySchema, 3
+  - int, enigma•cargo•stockSchema, 1
+  bannedGlobalKeys: enigma•cargo•disabled
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 32
+    maxHeight: 40
+    limit: 1
+    delay: 0.1
+    filters:
+    - hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+    pars: enigma•cargo•inspect, <zdo>, <string_enigma•cargo•originZdo=0:0>
+- prefab: LocationProxy
+  type: poke, enigma•cargo•inspect
+  filter: hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  biomes: BlackForest
+  poke:
+  - parameter: enigma•cargo•destination <zdo> <x> <z> BlackForest
+    delay: 0.1
+    target: <par1>
+  condition: '''dock•<zdo>'' != ''dock•<par2=0:0>'''
+- prefab: LocationProxy
+  type: poke, enigma•cargo•inspect
+  filter: hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  biomes: Swamp
+  poke:
+  - parameter: enigma•cargo•destination <zdo> <x> <z> Swamp
+    delay: 0.1
+    target: <par1>
+  condition: '''dock•<zdo>'' != ''dock•<par2=0:0>'''
+- prefab: LocationProxy
+  type: poke, enigma•cargo•inspect
+  filter: hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  biomes: Plains
+  poke:
+  - parameter: enigma•cargo•destination <zdo> <x> <z> Plains
+    delay: 0.1
+    target: <par1>
+  condition: '''dock•<zdo>'' != ''dock•<par2=0:0>'''
+- prefab: LocationProxy
+  type: poke, enigma•cargo•inspect
+  filter: hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  biomes: Mistlands
+  poke:
+  - parameter: enigma•cargo•destination <zdo> <x> <z> Mistlands
+    delay: 0.1
+    target: <par1>
+  condition: '''dock•<zdo>'' != ''dock•<par2=0:0>'''
+- prefab: LocationProxy
+  type: poke, enigma•cargo•inspect
+  filter: hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  biomes: AshLands
+  poke:
+  - parameter: enigma•cargo•destination <zdo> <x> <z> AshLands
+    delay: 0.1
+    target: <par1>
+  condition: '''dock•<zdo>'' != ''dock•<par2=0:0>'''
+- prefab: LocationProxy
+  type: poke, enigma•cargo•inspect
+  filter: hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  biomes: DeepNorth
+  poke:
+  - parameter: enigma•cargo•destination <zdo> <x> <z> DeepNorth
+    delay: 0.1
+    target: <par1>
+  condition: '''dock•<zdo>'' != ''dock•<par2=0:0>'''
+# ├─ Check the destination against this cart’s origin before asking the nearby player to authorize delivery.
+- prefab: Cart
+  type: poke, enigma•cargo•destination
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 1
+  - string, enigma•cargo•destinationBiome, <par4>
+  bannedGlobalKeys: enigma•cargo•disabled
+  poke:
+  - prefab: Player
+    maxDistance: 16
+    maxHeight: 16
+    limit: 1
+    random: false
+    pars: enigma•cargo•authorize, <zdo>, <par1>, <par2>, <par3>, <par4>
+    delay: 0.1
+    filters:
+    - int, dead, 0
+    bannedFilters:
+    - long, playerID, 0
+  bannedFilters:
+  - string, enigma•cargo•originZdo, <par1>
+# ├─ Mark the reward as being issued before requesting the crate.
+- prefab: Cart
+  type: poke, enigma•cargo•spawnReward
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 2
+  - int, enigma•cargo•rewardSchema, 3
+  bannedGlobalKeys: enigma•cargo•disabled
+  data: enigma•cargo•rewardSpawning
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•cargo•issueReward
+    delay: 0.1
+- prefab: CargoCrate
+  type: create
+  filter: int, enigma•cargo•rewardCrate, 1
+  poke:
+  - parameter: enigma•cargo•receipt
+    delay: 0.3
+    self: true
+- prefab: CargoCrate
+  type: poke, enigma•cargo•receipt
+  poke:
+  - parameter: enigma•cargo•confirmReward <zdo> <string_enigma•cargo•sourceCart>
+    delay: 0.1
+    target: <string_enigma•cargo•sourceCart>
+  filters:
+  - int, enigma•cargo•rewardCrate, 1
+  condition: '''token•<string_enigma•cargo•deliveryToken>'' = ''token•'' AND ''cart•<string_enigma•cargo•sourceCart>'' != ''cart•'' AND ''cart•<string_enigma•cargo•sourceCart>''
+    != ''cart•0:0'''
+- prefab: Cart
+  type: poke, enigma•cargo•confirmReward
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 3
+  data: int, enigma•cargo•state, 4
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•cargo•finishDelivery
+    delay: 0.1
+  - target: <string_enigma•cargo•sellerZdo>
+    pars: enigma•cargo•deliveryNotice, <string_enigma•cargo•rewardKeys=0>, <int_enigma•cargo•rewardIdols>, <string_enigma•cargo•sellerCid>
+  triggerRules: false
+  condition: '''<par2>'' = ''<string_enigma•cargo•deliveryToken=<zdo>>'''
+- prefab: Cart
+  type: poke, enigma•cargo•recoverReward
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 2
+  poke:
+  - parameter: enigma•cargo•spawnReward
+    delay: 0.1
+    self: true
+- prefab: Cart
+  type: poke, enigma•cargo•recoverReward
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 3
+  condition: "NOT (<int_enigma•cargo•rewardSchema> = 3 AND 'token•<string_enigma•cargo•deliveryToken>' != 'token•')"
+  poke:
+  - prefab: CargoCrate
+    filters:
+    - int, enigma•cargo•rewardCrate, 1
+    - string, enigma•cargo•sourceCart, <zdo>
+    maxDistance: 8
+    maxHeight: 8
+    limit: 1
+    parameter: enigma•cargo•receipt
+    delay: 0.1
+- prefab: Cart
+  type: poke, enigma•cargo•recoverReward
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 3
+  condition: "(<int_enigma•cargo•rewardSchema> = 3 AND 'token•<string_enigma•cargo•deliveryToken>' != 'token•')"
+  poke:
+  - self: true
+    pars: enigma•cargo•recoverRewardNear, <string_enigma•cargo•deliveryToken>
+- prefab: Cart
+  type: poke, enigma•cargo•recoverRewardNear
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 3
+  condition: "(<int_enigma•cargo•rewardSchema> = 3 AND 'token•<string_enigma•cargo•deliveryToken>' != 'token•') AND 'token•<par1>' = 'token•<string_enigma•cargo•deliveryToken>'"
+  poke:
+  - prefab: CargoCrate
+    filters:
+    - int, enigma•cargo•rewardCrate, 1
+    - string, enigma•cargo•deliveryToken, <string_enigma•cargo•deliveryToken>
+    maxDistance: 8
+    maxHeight: 8
+    limit: 1
+    pars: enigma•cargo•receiptTo, <zdo>, <string_enigma•cargo•deliveryToken>
+    delay: 0.1
+  - self: <eq_<pokecount_1=0>_0>
+    pars: enigma•cargo•recoverRewardRemote, <string_enigma•cargo•deliveryToken>
+- prefab: CargoCrate
+  type: poke, enigma•cargo•receiptTo
+  condition: '''v•<par1>'' != ''v•'' AND ''v•<par1>'' != ''v•0:0'' AND ''token•<par2>'' != ''token•'' AND ''token•<par2>'' = ''token•<string_enigma•cargo•deliveryToken>'''
+  filter: int, enigma•cargo•rewardCrate, 1
+  poke:
+  - target: <par1>
+    pars: enigma•cargo•confirmReward, <zdo>, <string_enigma•cargo•deliveryToken>
+- prefab: Cart
+  type: poke, enigma•cargo•recoverReward
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 3
+  condition: "<realtime> > <addlong_<long_enigma•cargo•spawnTime>_120> AND NOT (<int_enigma•cargo•rewardSchema> = 3 AND 'token•<string_enigma•cargo•deliveryToken>' != 'token•')"
+  data: long, enigma•cargo•spawnTime, <realtime>
+  injectData: true
+  poke:
+  - prefab: CargoCrate
+    maxDistance: 30000
+    maxHeight: 15000
+    limit: 1
+    parameter: enigma•cargo•receipt
+    delay: 0.1
+    filters:
+    - int, enigma•cargo•rewardCrate, 1
+    - string, enigma•cargo•sourceCart, <zdo>
+- prefab: Cart
+  type: poke, enigma•cargo•recoverLegacyCrate
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 3
+  condition: <realtime> > <addlong_<long_enigma•cargo•spawnTime>_120> AND (<int_enigma•cargo•rewardSchema> = 3 AND 'token•<string_enigma•cargo•deliveryToken>' != 'token•') AND 'token•<par1>'
+    = 'token•<string_enigma•cargo•deliveryToken>'
+  data: long, enigma•cargo•spawnTime, <realtime>
+  injectData: true
+  poke:
+  - prefab: CargoCrate
+    maxDistance: 30000
+    maxHeight: 15000
+    limit: 1
+    parameter: enigma•cargo•receipt
+    delay: 0.1
+    filters:
+    - int, enigma•cargo•rewardCrate, 1
+    - string, enigma•cargo•sourceCart, <zdo>
+- prefab: LocationProxy
+  type: poke, enigma•cargo•replenish
+  filter: hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  data: int, enigma•cargo•harbourStocked, 0
+  injectData: true
+  poke:
+  - parameter: enigma•cargo•stockIfMissing
+    delay: 10
+    self: true
+- prefab: Cart
+  type: poke, enigma•cargo•refreshHarbourCart
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 1
+  - string, enigma•cargo•destinationBiome, <enigmaText.Display281.BlackForest.75ba17da506f>
+  data: enigma•cargo•displayBlackForest
+  injectData: false
+  condition: <int_InUse> = 0 AND <int_attachJoint> = 0 AND <int_isAutoCart> = 0 AND <int_enigma•cart•transferPhase> = 0 AND <int_enigma•cart•transferUncertain> = 0 AND <int_enigma•cart•retiring> = 0 AND <int_enigma•box•schema> = 0 AND <int_enigma•box•chestMarker> = 0 AND <int_enigma•box•parking> = 0 AND (<int_dungeonLootingCrate> != 1 OR <int_enigma•crate•state> != 2)
+  bannedFilters:
+  - int, enigma•cargo•clientDisplaySchema, 3
+- prefab: Cart
+  type: poke, enigma•cargo•refreshHarbourCart
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 1
+  - string, enigma•cargo•destinationBiome, <enigmaText.Display281.Swamp.0410aab66e3f>
+  data: enigma•cargo•displaySwamp
+  injectData: false
+  condition: <int_InUse> = 0 AND <int_attachJoint> = 0 AND <int_isAutoCart> = 0 AND <int_enigma•cart•transferPhase> = 0 AND <int_enigma•cart•transferUncertain> = 0 AND <int_enigma•cart•retiring> = 0 AND <int_enigma•box•schema> = 0 AND <int_enigma•box•chestMarker> = 0 AND <int_enigma•box•parking> = 0 AND (<int_dungeonLootingCrate> != 1 OR <int_enigma•crate•state> != 2)
+  bannedFilters:
+  - int, enigma•cargo•clientDisplaySchema, 3
+- prefab: Cart
+  type: poke, enigma•cargo•refreshHarbourCart
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 1
+  - string, enigma•cargo•destinationBiome, <enigmaText.Display281.Mountain.156193387bc7>
+  data: enigma•cargo•displayMountain
+  injectData: false
+  condition: <int_InUse> = 0 AND <int_attachJoint> = 0 AND <int_isAutoCart> = 0 AND <int_enigma•cart•transferPhase> = 0 AND <int_enigma•cart•transferUncertain> = 0 AND <int_enigma•cart•retiring> = 0 AND <int_enigma•box•schema> = 0 AND <int_enigma•box•chestMarker> = 0 AND <int_enigma•box•parking> = 0 AND (<int_dungeonLootingCrate> != 1 OR <int_enigma•crate•state> != 2)
+  bannedFilters:
+  - int, enigma•cargo•clientDisplaySchema, 3
+- prefab: Cart
+  type: poke, enigma•cargo•refreshHarbourCart
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 1
+  - string, enigma•cargo•destinationBiome, <enigmaText.Display281.Plains.2f14fd616ff9>
+  data: enigma•cargo•displayPlains
+  injectData: false
+  condition: <int_InUse> = 0 AND <int_attachJoint> = 0 AND <int_isAutoCart> = 0 AND <int_enigma•cart•transferPhase> = 0 AND <int_enigma•cart•transferUncertain> = 0 AND <int_enigma•cart•retiring> = 0 AND <int_enigma•box•schema> = 0 AND <int_enigma•box•chestMarker> = 0 AND <int_enigma•box•parking> = 0 AND (<int_dungeonLootingCrate> != 1 OR <int_enigma•crate•state> != 2)
+  bannedFilters:
+  - int, enigma•cargo•clientDisplaySchema, 3
+- prefab: Cart
+  type: poke, enigma•cargo•refreshHarbourCart
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 1
+  - string, enigma•cargo•destinationBiome, <enigmaText.Display281.Mistlands.803ba5ee8e70>
+  data: enigma•cargo•displayMistlands
+  injectData: false
+  condition: <int_InUse> = 0 AND <int_attachJoint> = 0 AND <int_isAutoCart> = 0 AND <int_enigma•cart•transferPhase> = 0 AND <int_enigma•cart•transferUncertain> = 0 AND <int_enigma•cart•retiring> = 0 AND <int_enigma•box•schema> = 0 AND <int_enigma•box•chestMarker> = 0 AND <int_enigma•box•parking> = 0 AND (<int_dungeonLootingCrate> != 1 OR <int_enigma•crate•state> != 2)
+  bannedFilters:
+  - int, enigma•cargo•clientDisplaySchema, 3
+- prefab: Cart
+  type: poke, enigma•cargo•refreshHarbourCart
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 1
+  - string, enigma•cargo•destinationBiome, <enigmaText.Display281.AshLands.9fb270aec2ad>
+  data: enigma•cargo•displayAshlands
+  injectData: false
+  condition: <int_InUse> = 0 AND <int_attachJoint> = 0 AND <int_isAutoCart> = 0 AND <int_enigma•cart•transferPhase> = 0 AND <int_enigma•cart•transferUncertain> = 0 AND <int_enigma•cart•retiring> = 0 AND <int_enigma•box•schema> = 0 AND <int_enigma•box•chestMarker> = 0 AND <int_enigma•box•parking> = 0 AND (<int_dungeonLootingCrate> != 1 OR <int_enigma•crate•state> != 2)
+  bannedFilters:
+  - int, enigma•cargo•clientDisplaySchema, 3
+- prefab: Cart
+  type: poke, enigma•cargo•refreshHarbourCart
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 1
+  - string, enigma•cargo•destinationBiome, <enigmaText.Display281.DeepNorth.9df9f6da77c5>
+  data: enigma•cargo•displayDeepNorth
+  injectData: false
+  condition: <int_InUse> = 0 AND <int_attachJoint> = 0 AND <int_isAutoCart> = 0 AND <int_enigma•cart•transferPhase> = 0 AND <int_enigma•cart•transferUncertain> = 0 AND <int_enigma•cart•retiring> = 0 AND <int_enigma•box•schema> = 0 AND <int_enigma•box•chestMarker> = 0 AND <int_enigma•box•parking> = 0 AND (<int_dungeonLootingCrate> != 1 OR <int_enigma•crate•state> != 2)
+  bannedFilters:
+  - int, enigma•cargo•clientDisplaySchema, 3
+- prefab: Cart
+  type: poke, enigma•cargo•checkDestination
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 1
+  - string, enigma•cargo•destinationBiome, <enigmaText.Display281.Mountain.156193387bc7>
+  data: enigma•cargo•remapMountain
+  injectData: true
+  poke:
+  - parameter: enigma•cargo•refreshHarbourCart
+    delay: 0.1
+    self: true
+  weight: 1.0e+30
+- valueGroup: enigma•cargo•destinationBiome
+  values:
+  - BlackForest
+  - Swamp
+  - Plains
+  - Mistlands
+  - AshLands
+  - DeepNorth
+- name: enigma•cargo•harbourCartData
+  persistent: true
+  ints:
+  - enigma•cargo•cart, 1
+  - enigma•cargo•state, 1
+  - enigma•cargo•pending, 0
+  - Piece.m_canBeRemoved, 0
+  strings:
+  - enigma•cargo•originZdo, <par1>
+  - enigma•cargo•originX, <par2>
+  - enigma•cargo•originZ, <par3>
+  - enigma•cargo•destinationBiome, <enigma•cargo•destinationBiome>
+  - Container.m_name, <enigmaText.Display281.DvergrHarbourCargo.a10d83e96e19>
+- name: enigma•cargo•harbourCartPending
+  persistent: true
+  ints:
+  - enigma•cargo•pending, 1
+  - Piece.m_canBeRemoved, 0
+  strings:
+  - Container.m_name, <enigmaText.Display281.DvergrHarbourCargo.a10d83e96e19>
+  - enigma•cargo•originZdo, <zdo>
+  - enigma•cargo•originX, <x>
+  - enigma•cargo•originZ, <z>
+- name: enigma•cargo•visualCrate
+  persistent: false
+  ints:
+  - Container.m_width, 0
+  - Container.m_height, 0
+  strings:
+  - Container.m_name, <enigmaText.Display281.DvergrCargo.f1a565fcbc10>
+  vecs:
+  - scale, 0.38,0.38,0.38
+- name: enigma•cargo•harbourAuditV4
+  persistent: true
+  ints:
+  - enigma•cargo•harbourAuditSchema, 4
+- name: enigma•cargo•displayBlackForest
+  ints:
+  - q130•owned, <int_q130•owned>
+  - q130•generation, <int_q130•generation>
+  - q130•card, <int_q130•card>
+  - enigma•cargo•clientDisplaySchema, 3
+  strings:
+  - q130•run, <string_q130•run>
+  - q130•world, <string_q130•world>
+  - q130•controller, <string_q130•controller>
+  - q130•role, <string_q130•role>
+  - q190•replacementSource, <zdo>
+  - Container.m_name, <enigmaText.Display281.DvergrCargoDelivertoaBlackForest.34d07dc2d65f>
+- name: enigma•cargo•displaySwamp
+  ints:
+  - q130•owned, <int_q130•owned>
+  - q130•generation, <int_q130•generation>
+  - q130•card, <int_q130•card>
+  - enigma•cargo•clientDisplaySchema, 3
+  strings:
+  - q130•run, <string_q130•run>
+  - q130•world, <string_q130•world>
+  - q130•controller, <string_q130•controller>
+  - q130•role, <string_q130•role>
+  - q190•replacementSource, <zdo>
+  - Container.m_name, <enigmaText.Display281.DvergrCargoDelivertoaSwampHarbour.79e8809a74f4>
+- name: enigma•cargo•displayMountain
+  ints:
+  - q130•owned, <int_q130•owned>
+  - q130•generation, <int_q130•generation>
+  - q130•card, <int_q130•card>
+  - enigma•cargo•clientDisplaySchema, 3
+  strings:
+  - q130•run, <string_q130•run>
+  - q130•world, <string_q130•world>
+  - q130•controller, <string_q130•controller>
+  - q130•role, <string_q130•role>
+  - q190•replacementSource, <zdo>
+  - enigma•cargo•destinationBiome, AshLands
+  - Container.m_name, <enigmaText.Display281.DvergrCargoDelivertoanAshlandsHarbour.25bad3e72ef7>
+- name: enigma•cargo•displayPlains
+  ints:
+  - q130•owned, <int_q130•owned>
+  - q130•generation, <int_q130•generation>
+  - q130•card, <int_q130•card>
+  - enigma•cargo•clientDisplaySchema, 3
+  strings:
+  - q130•run, <string_q130•run>
+  - q130•world, <string_q130•world>
+  - q130•controller, <string_q130•controller>
+  - q130•role, <string_q130•role>
+  - q190•replacementSource, <zdo>
+  - Container.m_name, <enigmaText.Display281.DvergrCargoDelivertoaPlainsHarbour.fe55b31e3a56>
+- name: enigma•cargo•displayMistlands
+  ints:
+  - q130•owned, <int_q130•owned>
+  - q130•generation, <int_q130•generation>
+  - q130•card, <int_q130•card>
+  - enigma•cargo•clientDisplaySchema, 3
+  strings:
+  - q130•run, <string_q130•run>
+  - q130•world, <string_q130•world>
+  - q130•controller, <string_q130•controller>
+  - q130•role, <string_q130•role>
+  - q190•replacementSource, <zdo>
+  - Container.m_name, <enigmaText.Display281.DvergrCargoDelivertoaMistlandsHarbour.166644ef1631>
+- name: enigma•cargo•displayAshlands
+  ints:
+  - q130•owned, <int_q130•owned>
+  - q130•generation, <int_q130•generation>
+  - q130•card, <int_q130•card>
+  - enigma•cargo•clientDisplaySchema, 3
+  strings:
+  - q130•run, <string_q130•run>
+  - q130•world, <string_q130•world>
+  - q130•controller, <string_q130•controller>
+  - q130•role, <string_q130•role>
+  - q190•replacementSource, <zdo>
+  - Container.m_name, <enigmaText.Display281.DvergrCargoDelivertoanAshlandsHarbour.25bad3e72ef7>
+- name: enigma•cargo•displayDeepNorth
+  ints:
+  - q130•owned, <int_q130•owned>
+  - q130•generation, <int_q130•generation>
+  - q130•card, <int_q130•card>
+  - enigma•cargo•clientDisplaySchema, 3
+  strings:
+  - q130•run, <string_q130•run>
+  - q130•world, <string_q130•world>
+  - q130•controller, <string_q130•controller>
+  - q130•role, <string_q130•role>
+  - q190•replacementSource, <zdo>
+  - Container.m_name, <enigmaText.Display281.DvergrCargoDelivertoaDeepNorth.ded546207769>
+- name: enigma•cargo•harbourStocked
+  persistent: true
+  ints:
+  - enigma•cargo•harbourStocked, 1
+- name: enigma•cargo•woodStoneStock
+  ints:
+  - enigma•cargo•stockSchema, 1
+  - Container.m_width, 6
+  - Container.m_height, 2
+  - addedDefaultItems, 1
+  items:
+  - prefab: Wood
+    pickedUp: true
+    stack: 50
+    pos: 0,0
+  - prefab: Wood
+    pickedUp: true
+    stack: 50
+    pos: 1,0
+  - prefab: Wood
+    pickedUp: true
+    stack: 50
+    pos: 2,0
+  - prefab: Wood
+    pickedUp: true
+    stack: 50
+    pos: 3,0
+  - prefab: Wood
+    pickedUp: true
+    stack: 50
+    pos: 4,0
+  - prefab: Wood
+    pickedUp: true
+    stack: 50
+    pos: 5,0
+  - prefab: Stone
+    pickedUp: true
+    stack: 50
+    pos: 0,1
+  - prefab: Stone
+    pickedUp: true
+    stack: 50
+    pos: 1,1
+  - prefab: Stone
+    pickedUp: true
+    stack: 50
+    pos: 2,1
+  - prefab: Stone
+    pickedUp: true
+    stack: 50
+    pos: 3,1
+  - prefab: Stone
+    pickedUp: true
+    stack: 50
+    pos: 4,1
+  - prefab: Stone
+    pickedUp: true
+    stack: 50
+    pos: 5,1
+- name: enigma•cargo•rewardSpawning
+  ints:
+  - enigma•cargo•state, 3
+  longs:
+  - enigma•cargo•spawnTime, <realtime>
+- name: enigma•cargo•rewardLink
+  persistent: true
+  ints:
+  - enigma•cargo•rewardCrate, 1
+  - Container.m_autoDestroyEmpty, 0
+  strings:
+  - enigma•cargo•sourceCart, <zdo>
+  - enigma•cargo•deliveryToken, <string_enigma•cargo•deliveryToken>
+- prefab: Cart
+  types:
+  - poke, enigma•cargo•finishDelivery
+  - poke, enigma•cargo•recoverReward
+  - change, InUse 0
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 4
+  poke:
+  - self: true
+    pars: enigma•cargo•retireDeliveredCart, <string_enigma•cargo•deliveryToken=legacy-no-token>
+    delay: 0.3
+  condition: <int_InUse> = 0
+- prefab: Cart
+  type: poke, enigma•cargo•retireDeliveredCart
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 4
+  condition: '''token•<par1>'' = ''token•<string_enigma•cargo•deliveryToken=legacy-no-token>'' AND <int_InUse> = 0'
+  poke:
+  - target: <string_enigma•paws345•transport•passenger=0:0>
+    pars: enigma•paws345•transport•vehicleBroken, <zdo>, <long_enigma•paws345•transport•generation>
+  - target: <string_enigma•cargo•originZdo>
+    parameter: enigma•cargo•replenish
+    delay: 0.1
+  spawn:
+  - prefab: vfx_GodExplosion
+    pos: 0,0,0.7
+    triggerRules: false
+  remove: true
+  triggerRules: false
+- prefab: LocationProxy
+  type: poke, enigma•cargo•censusHarbourCart
+  bannedGlobalKeys: enigma•cargo•disabled
+  poke:
+  - prefab: Cart
+    maxDistance: 30000
+    maxHeight: 20000
+    filters:
+    - string, enigma•cargo•originZdo, <zdo>
+    limit: 2
+    random: false
+    pars: enigma•cargo•recoverPending, <pokecount_1=0>, <zdo>
+    delay: 0.1
+  - self: true
+    pars: enigma•cargo•applyStockCensus, <pokecount_1=0>
+  filters:
+  - hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+- prefab: LocationProxy
+  type: poke, enigma•cargo•applyStockCensus *
+  filters:
+  - hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  bannedGlobalKeys: enigma•cargo•disabled
+  condition: <par1> > 0
+  data: enigma•cargo•harbourStocked
+  injectData: true
+- prefab: LocationProxy
+  type: poke, enigma•cargo•applyStockCensus *
+  bannedGlobalKeys: enigma•cargo•disabled
+  data: int, enigma•cargo•harbourStocked, 0
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•cargo•resolveDock
+    delay: 0.1
+  filters:
+  - hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  condition: <par1> = 0
+- prefab: LocationProxy
+  type: poke, enigma•cargo•stockIfMissing
+  bannedGlobalKeys: enigma•cargo•disabled
+  poke:
+  - self: true
+    parameter: enigma•cargo•auditHarbourCart
+    delay: 0.1
+  filters:
+  - hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+- prefab: LocationProxy
+  type: poke, enigma•cargo•resolveDock
+  filters:
+  - hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  - int, enigma•cargo•manualDock, 1
+  - int, enigma•cargo•dockReady, 1
+  weight: 1
+  poke:
+  - self: true
+    parameter: enigma•cargo•stockAtDock
+    delay: 0.1
+- prefab: LocationProxy
+  type: poke, enigma•cargo•resolveDock
+  fallback: true
+  data: enigma•cargo•dockSearch
+  injectData: true
+  poke:
+  - prefab: dvergrprops_wood_floor
+    maxDistance: 40
+    maxHeight: 16
+    limit: 32
+    random: false
+    pars: enigma•cargo•readDock, <zdo>, <x>, <z>
+    delay: 0.1
+    filters:
+    - long, creator, 0
+    bannedFilters:
+    - int, enigma•style•converted, 1
+  - self: true
+    parameter: enigma•cargo•readNativePier
+    delay: 0.35
+  - self: true
+    parameter: enigma•cargo•stockAtDock
+    delay: 0.8
+  filters:
+  - hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+- prefab: LocationProxy
+  type: poke, enigma•cargo•readNativePier
+  bannedGlobalKeys: enigma•cargo•disabled
+  filters:
+  - hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  - int, enigma•cargo•dockReady, 0
+  - int, enigma•cargo•manualDock, 0
+  poke:
+  - prefab: dvergrprops_wood_beam
+    offset: 0,3.24,1.49
+    maxDistance: 0.28
+    maxHeight: 0.28
+    limit: 1
+    random: false
+    filters:
+    - long, creator, 0
+    bannedFilters:
+    - int, enigma•style•converted, 1
+    pars: enigma•cargo•pierBeamWitness, <zdo>, <x>, <z>, <a>
+- prefab: dvergrprops_wood_beam
+  type: poke, enigma•cargo•pierBeamWitness * * * *
+  minY: 30.25
+  filters:
+  - long, creator, 0
+  bannedFilters:
+  - int, enigma•style•converted, 1
+  poke:
+  - target: <par1>
+    parameter: enigma•cargo•dockFound <x> <z> <add_<y>_0.8> <par4> <distance_<x>,<z>,0_<par2>,<par3>,0>
+- prefab: dvergrprops_wood_floor
+  type: poke, enigma•cargo•readDock
+  minY: 30.25
+  condition: <abs_<vecz_<rot>>> <= 1 and <abs_<vecy_<rot>>> <= 1
+  poke:
+  - target: <par1>
+    parameter: enigma•cargo•dockFound <x> <z> <add_<y>_0.8> <a> <distance_<x>,<z>,0_<par2>,<par3>,0>
+    delay: 0
+  filters:
+  - long, creator, 0
+  bannedFilters:
+  - int, enigma•style•converted, 1
+- prefab: LocationProxy
+  type: poke, enigma•cargo•dockFound
+  condition: <par5> < <float_enigma•cargo•bestFloor=1000000>
+  data: enigma•cargo•dockAutomaticComplete
+  injectData: true
+  filters:
+  - hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  bannedFilters:
+  - int, enigma•cargo•manualDock, 1
+- prefab: LocationProxy
+  type: poke, enigma•cargo•stockAtDock
+  bannedGlobalKeys: enigma•cargo•disabled
+  weight: 1
+  objects:
+  - prefab: Cart
+    maxDistance: 30000
+    maxHeight: 20000
+    filters:
+    - string, enigma•cargo•originZdo, <zdo>
+  data: enigma•cargo•harbourStocked
+  injectData: true
+  filters:
+  - hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+- prefab: LocationProxy
+  type: poke, enigma•cargo•stockAtDock
+  bannedGlobalKeys: enigma•cargo•disabled
+  fallback: true
+  filters:
+  - hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  - int, enigma•cargo•dockReady, 1
+  poke:
+  - self: true
+    delay: 0.1
+    pars: enigma•cargo•tryAdopt, <enigma•cargo•destinationBiome>
+- prefab: LocationProxy
+  type: poke, enigma•cargo•spawnDockCart *
+  bannedGlobalKeys: enigma•cargo•disabled
+  weight: 1
+  objects:
+  - prefab: Cart
+    maxDistance: 30000
+    maxHeight: 20000
+    filters:
+    - string, enigma•cargo•originZdo, <zdo>
+  data: enigma•cargo•harbourStocked
+  injectData: true
+  filters:
+  - hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  condition: ('<par1>' = 'BlackForest' OR '<par1>' = 'Swamp' OR '<par1>' = 'Plains' OR '<par1>' = 'Mistlands' OR '<par1>' = 'AshLands' OR '<par1>' = 'DeepNorth')
+- prefab: LocationProxy
+  commands:
+  - setkey enigma•cargo•used
+  type: poke, enigma•cargo•spawnDockCart *
+  bannedGlobalKeys: enigma•cargo•disabled
+  fallback: true
+  filters:
+  - hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  - int, enigma•cargo•dockReady, 1
+  spawn:
+  - prefab: Cart
+    data: enigma•cargo•newDockCart
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: enigma•cargo•verifyStock
+    delay: 1
+  condition: ('<par1>' = 'BlackForest' OR '<par1>' = 'Swamp' OR '<par1>' = 'Plains' OR '<par1>' = 'Mistlands' OR '<par1>' = 'AshLands' OR '<par1>' = 'DeepNorth')
+- prefab: LocationProxy
+  type: poke, enigma•cargo•verifyStock
+  bannedGlobalKeys: enigma•cargo•disabled
+  filters:
+  - hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  - int, enigma•cargo•dockReady, 1
+  condition: '''coord•<string_enigma•cargo•dockX>'' != ''coord•'' AND ''coord•<string_enigma•cargo•dockZ>'' != ''coord•''
+    AND ''coord•<string_enigma•cargo•dockY>'' != ''coord•'''
+  poke:
+  - prefab: Cart
+    position: <string_enigma•cargo•dockX>,<string_enigma•cargo•dockZ>,<string_enigma•cargo•dockY>
+    maxDistance: 16
+    maxHeight: 16
+    filters:
+    - string, enigma•cargo•originZdo, <zdo>
+    - int, enigma•cargo•cart, 1
+    limit: 2
+    random: false
+    pars: enigma•cargo•rememberVerifiedStock3409, <pokecount_1=0>, <zdo>
+    delay: 0.001
+  - self: <gt_<pokecount_1=0>_0>
+    pars: enigma•cargo•setStockVerified3588
+  - self: <eq_<pokecount_1=0>_0>
+    pars: enigma•cargo•verifyStockFar3588
+- prefab: LocationProxy
+  type: poke, enigma•cargo•verifyStock
+  fallback: true
+  bannedGlobalKeys: enigma•cargo•disabled
+  filters:
+  - hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  poke:
+  - self: true
+    pars: enigma•cargo•verifyStockFar3588
+- prefab: LocationProxy
+  type: poke, enigma•cargo•setStockVerified3588
+  bannedGlobalKeys: enigma•cargo•disabled
+  filters:
+  - hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  - int, enigma•cargo•dockReady, 1
+  data: enigma•cargo•harbourStocked
+  injectData: true
+- prefab: LocationProxy
+  type: poke, enigma•cargo•verifyStockFar3588
+  bannedGlobalKeys: enigma•cargo•disabled
+  objects:
+  - prefab: Cart
+    maxDistance: 30000
+    maxHeight: 20000
+    filters:
+    - string, enigma•cargo•originZdo, <zdo>
+  data: enigma•cargo•harbourStocked
+  injectData: true
+  filters:
+  - hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+- name: enigma•cargo•adoptIdle
+  ints:
+  - InUse, 0
+  - attachJoint, 0
+  - isAutoCart, 0
+  - enigma•cart•transferPhase, 0
+  - enigma•cart•transferUncertain, 0
+  - enigma•cart•retiring, 0
+  - enigma•box•schema, 0
+  - enigma•box•chestMarker, 0
+  - enigma•box•parking, 0
+  - enigma•itemOperation•accepted, 0
+  - enigma•itemOperation•restoredHold68, 0
+  - enigma•itemOperation•uncertain, 0
+- name: enigma•cargo•activeLift•small•passenger
+  ints:
+  - liftPrototype•cargo•schema, 2
+  - liftPrototype•cargo•passenger, 1
+  longs:
+  - liftPrototype•cargo•until, <addlong_<realtime>_1>;9223372036854775807
+- name: enigma•cargo•activeLift•small•pending
+  ints:
+  - liftPrototype•cargo•schema, 2
+  - liftPrototype•cargo•pending, 1
+  longs:
+  - liftPrototype•cargo•until, <addlong_<realtime>_1>;9223372036854775807
+- name: enigma•cargo•activeLift•large•passenger
+  ints:
+  - liftBigPrototype•cargo•schema, 2
+  - liftBigPrototype•cargo•passenger, 1
+  longs:
+  - liftBigPrototype•cargo•until, <addlong_<realtime>_1>;9223372036854775807
+- name: enigma•cargo•activeLift•large•pending
+  ints:
+  - liftBigPrototype•cargo•schema, 2
+  - liftBigPrototype•cargo•pending, 1
+  longs:
+  - liftBigPrototype•cargo•until, <addlong_<realtime>_1>;9223372036854775807
+- name: enigma•cargo•adoptBusyCrate
+  ints:
+  - dungeonLootingCrate, 1
+  - enigma•crate•state, 2
+- prefab: LocationProxy
+  type: poke, enigma•cargo•tryAdopt *
+  bannedGlobalKeys: enigma•cargo•disabled
+  poke:
+  - prefab: Cart
+    maxDistance: 24
+    maxHeight: 12
+    filters:
+    - long, creator, 0
+    - isEmptyChest
+    - int, enigma•paws345•transport•phase, 0
+    - enigma•cargo•adoptIdle
+    bannedFilters:
+    - int, enigma•cargo•cart, 1
+    - int, enigma•cargo•pending, 1
+    - int, graveboundCartQuestCart, 1
+    - fancyCart
+    - enigma•cargo•adoptBusyCrate
+    - enigma•cargo•activeLift•small•passenger
+    - enigma•cargo•activeLift•small•pending
+    - enigma•cargo•activeLift•large•passenger
+    - enigma•cargo•activeLift•large•pending
+    - int, enigma•transaction•state, 1;3
+    limit: 1
+    random: false
+    pars: enigma•cargo•adoptDockCart, <zdo>, <x>, <z>, <string_enigma•cargo•dockX>, <string_enigma•cargo•dockZ>, <string_enigma•cargo•dockY>, <string_enigma•cargo•dockA>, <par1>, <pokecount_1=0>
+  - self: <eq_<pokecount_1=0>_0>
+    delay: 0.1
+    pars: enigma•cargo•spawnDockCart, <par1>
+  filters:
+  - hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  condition: ('<par1>' = 'BlackForest' OR '<par1>' = 'Swamp' OR '<par1>' = 'Plains' OR '<par1>' = 'Mistlands' OR '<par1>' = 'AshLands' OR '<par1>' = 'DeepNorth')
+- prefab: Cart
+  commands:
+  - setkey enigma•cargo•used
+  type: poke, enigma•cargo•adoptDockCart
+  bannedGlobalKeys: enigma•cargo•disabled
+  filters:
+  - long, creator, 0
+  - isEmptyChest
+  - int, enigma•paws345•transport•phase, 0
+  - enigma•cargo•adoptIdle
+  bannedFilters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•pending, 1
+  - int, graveboundCartQuestCart, 1
+  - fancyCart
+  - enigma•cargo•adoptBusyCrate
+  - enigma•cargo•activeLift•small•passenger
+  - enigma•cargo•activeLift•small•pending
+  - enigma•cargo•activeLift•large•passenger
+  - enigma•cargo•activeLift•large•pending
+  - int, enigma•transaction•state, 1;3
+  data: enigma•cargo•adoptedDockCartComplete
+  injectData: false
+  condition: (<int_InUse> = 0 AND <int_attachJoint> = 0 AND <int_isAutoCart> = 0 AND <int_enigma•cart•transferPhase> = 0 AND <int_enigma•cart•transferUncertain> = 0 AND <int_enigma•cart•retiring>
+    = 0 AND <int_enigma•box•schema> = 0 AND <int_enigma•box•chestMarker> = 0 AND <int_enigma•box•parking> = 0 AND (<int_dungeonLootingCrate> != 1 OR <int_enigma•crate•state> != 2)) AND ('<par8>'
+    = 'BlackForest' OR '<par8>' = 'Swamp' OR '<par8>' = 'Plains' OR '<par8>' = 'Mistlands' OR '<par8>' = 'AshLands' OR '<par8>' = 'DeepNorth')
+  poke:
+  - target: <par1>
+    parameter: enigma•cargo•verifyStock
+    delay: 1
+- prefab: Cart
+  type: poke, enigma•cargo•recoverPending * *
+  poke:
+  - self: true
+    pars: enigma•cargo•initializeHarbourCart, <string_enigma•cargo•originZdo>, <string_enigma•cargo•originX>, <string_enigma•cargo•originZ>
+    delay: 0.1
+  filters:
+  - int, enigma•cargo•pending, 1
+  bannedFilters:
+  - int, enigma•cargo•cart, 1
+  condition: <par1> = 1 AND 'harbour•<par2>' = 'harbour•<string_enigma•cargo•originZdo>'
+- prefab: Player
+  condition: ('<trim_<par>>' = 'enigma cargo dock')
+  type: say, enigma cargo dock
+  admin: true
+  cancel: true
+  minY: 30.25
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 80
+    maxHeight: 80
+    limit: 1
+    random: false
+    pars: enigma•cargo•setManualDock, <x>, <z>, <add_<y>_0.8>, <a>
+    delay: 0.1
+    filters:
+    - hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  - self: true
+    pars: enigma•cargo•manualDockReply, <pokecount_1=0>
+- prefab: Player
+  type: say, enigma cargo dock
+  condition: ('<trim_<par>>' = 'enigma cargo dock')
+  admin: true
+  cancel: true
+  maxY: 30.25
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, Stand on the dock above the water.
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•cargo•manualDockReply *
+  condition: <par1> = 0
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 1
+    2: string, No harbour within 80 m.
+    3: int, 0
+- prefab: Player
+  type: poke, enigma•cargo•manualDockReply *
+  condition: <par1> = 1
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, 2
+    2: string, <color=white>Cargo dock request sent.</color><enigma•commandHud•upper>
+    3: int, 0
+- prefab: LocationProxy
+  type: poke, enigma•cargo•setManualDock
+  data: enigma•cargo•dockManualComplete
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•cargo•auditHarbourCart
+    delay: 0.1
+  filters:
+  - hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+- prefab: Player
+  condition: ('<trim_<par>>' = 'enigma cargo recover')
+  type: say, enigma cargo recover
+  admin: true
+  cancel: true
+  poke:
+  - prefab: LocationProxy
+    maxDistance: 80
+    maxHeight: 80
+    limit: 1
+    random: false
+    parameter: enigma•cargo•recoverDockCart
+    delay: 0.1
+    filters:
+    - hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+    - int, enigma•cargo•dockReady, 1
+- prefab: LocationProxy
+  type: poke, enigma•cargo•recoverDockCart
+  filters:
+  - hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  - int, enigma•cargo•dockReady, 1
+  poke:
+  - prefab: Cart
+    maxDistance: 48
+    maxHeight: 40
+    limit: 1
+    random: false
+    filters:
+    - int, enigma•cargo•cart, 1
+    - int, enigma•cargo•state, 1
+    - string, enigma•cargo•originZdo, <zdo>
+    - enigma•cargo•adoptIdle
+    pars: enigma•cargo•returnToDock, <string_enigma•cargo•dockX>, <string_enigma•cargo•dockZ>, <string_enigma•cargo•dockY>, <string_enigma•cargo•dockA>
+    delay: 0.1
+    bannedFilters:
+    - enigma•cargo•adoptBusyCrate
+    - enigma•cargo•activeLift•small•passenger
+    - enigma•cargo•activeLift•small•pending
+    - enigma•cargo•activeLift•large•passenger
+    - enigma•cargo•activeLift•large•pending
+    - int, enigma•transaction•state, 1;3
+- prefab: Cart
+  type: poke, enigma•cargo•returnToDock
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 1
+  - enigma•cargo•adoptIdle
+  data: enigma•cargo•returnPosition
+  injectData: false
+  condition: <int_InUse> = 0 AND <int_attachJoint> = 0 AND <int_isAutoCart> = 0 AND <int_enigma•cart•transferPhase> = 0 AND <int_enigma•cart•transferUncertain> = 0 AND <int_enigma•cart•retiring>
+    = 0 AND <int_enigma•box•schema> = 0 AND <int_enigma•box•chestMarker> = 0 AND <int_enigma•box•parking> = 0 AND (<int_dungeonLootingCrate> != 1 OR <int_enigma•crate•state> !=
+    2)
+  bannedFilters:
+  - enigma•cargo•adoptBusyCrate
+  - enigma•cargo•activeLift•small•passenger
+  - enigma•cargo•activeLift•small•pending
+  - enigma•cargo•activeLift•large•passenger
+  - enigma•cargo•activeLift•large•pending
+  - int, enigma•transaction•state, 1;3
+- prefab: Player
+  type: poke, enigma•cargo•authorize
+  condition: <long_playerID> != 0 and 'cid:<long_playerID>' = 'cid:<cid>' and <int_dead=0> = 0
+  poke:
+  - target: <par1>
+    pars: enigma•cargo•authorized, <zdo>, <cid>, <load_<cid>•enigma•freight•until60=<addlong_<load_<cid>•enigma•freight•until>_1800>>, <par2>, <par3>, <par4>, <par5>
+    delay: 0.1
+- prefab: Cart
+  type: poke, enigma•cargo•authorizedAt25
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 1
+  - string, enigma•cargo•destinationBiome, <par7>
+  bannedGlobalKeys: enigma•cargo•disabled
+  condition: (<par8> >= <load_<par2>•enigma•freight•until60=<addlong_<load_<par2>•enigma•freight•until>_1800>> and <par8> >= <long_enigma•freight•until60=<addlong_<long_enigma•freight•until>_1800>>) and <distance_<string_enigma•cargo•originX>,<string_enigma•cargo•originZ>,0_<par5>,<par6>,0> >= 0 and <distance_<string_enigma•cargo•originX>,<string_enigma•cargo•originZ>,0_<par5>,<par6>,0> <= 30000 and <distance_<x>,<z>,0_<par5>,<par6>,0> <= 32 AND NOT ('<string_enigma•cargo•originX>' != '' AND '<string_enigma•cargo•originZ>' != '' AND <distance_<string_enigma•cargo•originX>,<string_enigma•cargo•originZ>,0_<par5>,<par6>,0> < 1) AND '<par9>' = 'dockProof4350'
+  objects:
+  - prefab: Player
+    maxDistance: 16
+    maxHeight: 16
+    filters:
+    - long, playerID, <par2>
+    - int, dead, 0
+  data: enigma•cargo•deliveredNormal
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•cargo•spawnReward
+    delay: 0.1
+  bannedFilters:
+  - string, enigma•cargo•originZdo, <par4>
+- prefab: Cart
+  type: poke, enigma•cargo•authorizedAt25
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 1
+  - string, enigma•cargo•destinationBiome, <par7>
+  bannedGlobalKeys: enigma•cargo•disabled
+  condition: (<par8> < <load_<par2>•enigma•freight•until60=<addlong_<load_<par2>•enigma•freight•until>_1800>> or <par8> < <long_enigma•freight•until60=<addlong_<long_enigma•freight•until>_1800>>) and <distance_<string_enigma•cargo•originX>,<string_enigma•cargo•originZ>,0_<par5>,<par6>,0> >= 0 and <distance_<string_enigma•cargo•originX>,<string_enigma•cargo•originZ>,0_<par5>,<par6>,0> <= 30000 and <distance_<x>,<z>,0_<par5>,<par6>,0> <= 32 AND NOT ('<string_enigma•cargo•originX>' != '' AND '<string_enigma•cargo•originZ>' != '' AND <distance_<string_enigma•cargo•originX>,<string_enigma•cargo•originZ>,0_<par5>,<par6>,0> < 1) AND '<par9>' = 'dockProof4350'
+  objects:
+  - prefab: Player
+    maxDistance: 16
+    maxHeight: 16
+    filters:
+    - long, playerID, <par2>
+    - int, dead, 0
+  data: enigma•cargo•deliveredRecent
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•cargo•spawnReward
+    delay: 0.1
+  bannedFilters:
+  - string, enigma•cargo•originZdo, <par4>
+- prefab: Cart
+  type: poke, enigma•cargo•issueRewardAt25
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 3
+  - int, enigma•cargo•rewardSchema, 3
+  bannedGlobalKeys: enigma•cargo•disabled
+  condition: '''<string_enigma•cargo•deliveryToken>'' != '''' and <addlong_0_<load_enigma•cargo•issued•<string_enigma•cargo•deliveryToken>>> = 0 and <string_enigma•cargo•distance=-1> >= 0 and <string_enigma•cargo•distance=-1> <= 30000 and ''<string_enigma•cargo•sellerCid>'' != '''' and (<par1> >= <load_<string_enigma•cargo•sellerCid>•enigma•freight•until60=<addlong_<load_<string_enigma•cargo•sellerCid>•enigma•freight•until>_1800>> and <par1> >= <long_enigma•freight•until60=<addlong_<long_enigma•freight•until>_1800>>)'
+  bannedObjects:
+  - prefab: CargoCrate
+    maxDistance: 30000
+    filters:
+    - int, enigma•cargo•rewardCrate, 1
+    - string, enigma•cargo•deliveryToken, <string_enigma•cargo•deliveryToken>
+  exec: <save_enigma•cargo•issued•<string_enigma•cargo•deliveryToken>_1>
+  spawn:
+  - prefab: CargoCrate
+    data: enigma•cargo•rewardScaledNormal
+    pos: 0,0,1
+    triggerRules: true
+  - prefab: vfx_Place_chest
+    triggerRules: false
+  - prefab: sfx_coins_placed
+    triggerRules: false
+  data: enigma•cargo•payoutNormal
+  injectData: true
+- prefab: Cart
+  type: poke, enigma•cargo•issueRewardAt25
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 3
+  - int, enigma•cargo•rewardSchema, 3
+  bannedGlobalKeys: enigma•cargo•disabled
+  condition: '''<string_enigma•cargo•deliveryToken>'' != '''' and <addlong_0_<load_enigma•cargo•issued•<string_enigma•cargo•deliveryToken>>> = 0 and <string_enigma•cargo•distance=-1> >= 0 and <string_enigma•cargo•distance=-1> <= 30000 and ''<string_enigma•cargo•sellerCid>'' != '''' and (<par1> < <load_<string_enigma•cargo•sellerCid>•enigma•freight•until60=<addlong_<load_<string_enigma•cargo•sellerCid>•enigma•freight•until>_1800>> or <par1> < <long_enigma•freight•until60=<addlong_<long_enigma•freight•until>_1800>>)'
+  bannedObjects:
+  - prefab: CargoCrate
+    maxDistance: 30000
+    filters:
+    - int, enigma•cargo•rewardCrate, 1
+    - string, enigma•cargo•deliveryToken, <string_enigma•cargo•deliveryToken>
+  exec: <save_enigma•cargo•issued•<string_enigma•cargo•deliveryToken>_1>
+  spawn:
+  - prefab: CargoCrate
+    data: enigma•cargo•rewardScaledRecent
+    pos: 0,0,1
+    triggerRules: true
+  - prefab: vfx_Place_chest
+    triggerRules: false
+  - prefab: sfx_coins_placed
+    triggerRules: false
+  data: enigma•cargo•payoutRecent
+  injectData: true
+- prefab: Player
+  type: poke, enigma•cargo•deliveryNotice
+  condition: "'<cid>' != '' AND <cid> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<cid>' = 'cid•<par3>' AND <owner> != 0 AND <int_dead> = 0 AND <par1> > 0 AND <par2> > 0 AND ('<pchar>' = '<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>'))"
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.EnigmaChunk6EconomyAndCargo.CargoDeliveredSlayerKeysAndRandomIdols>
+- prefab: Player
+  condition: ('<trim_<par>>' = 'enigma cargo resume')
+  type: say, enigma cargo resume
+  admin: true
+  cancel: true
+  poke:
+  - prefab: Cart
+    maxDistance: 12
+    maxHeight: 12
+    limit: 1
+    random: false
+    filters:
+    - int, enigma•cargo•cart, 1
+    - int, enigma•cargo•state, 3
+    - int, enigma•cargo•rewardSchema, 3
+    parameter: enigma•cargo•issueReward
+    delay: 0.1
+- name: enigma•cargo•dockData
+  ints:
+  - enigma•cargo•dockReady, 1
+  strings:
+  - enigma•cargo•dockX, <par1>
+  - enigma•cargo•dockZ, <par2>
+  - enigma•cargo•dockY, <par3>
+  - enigma•cargo•dockA, <par4>
+- name: enigma•cargo•dockSearch
+  ints:
+  - enigma•cargo•dockReady, 0
+  floats:
+  - enigma•cargo•bestFloor, 1000000
+- name: enigma•cargo•dockScore
+  floats:
+  - enigma•cargo•bestFloor, <par5>
+- name: enigma•cargo•manualDockData
+  ints:
+  - enigma•cargo•manualDock, 1
+- name: enigma•cargo•newDockCart
+  persistent: true
+  position: <string_enigma•cargo•dockX>,<string_enigma•cargo•dockZ>,<string_enigma•cargo•dockY>
+  rotation: <string_enigma•cargo•dockA>,0,0
+  ints:
+  - enigma•cargo•stockSchema, 1
+  - addedDefaultItems, 1
+  - enigma•cargo•cart, 1
+  - enigma•cargo•state, 1
+  - enigma•cargo•pending, 0
+  - Container.m_width, 6
+  - Container.m_height, 2
+  - Piece.m_canBeRemoved, 0
+  - enigma•cargo•clientDisplaySchema, 3
+  strings:
+  - enigma•cargo•originZdo, <zdo>
+  - enigma•cargo•originX, <x>
+  - enigma•cargo•originZ, <z>
+  - enigma•cargo•destinationBiome, <par1>
+  - Container.m_name, <enigma•cargo•dockLabel•<par1>>
+  items:
+  - prefab: Wood
+    pickedUp: true
+    stack: 50
+    pos: 0,0
+  - prefab: Wood
+    pickedUp: true
+    stack: 50
+    pos: 1,0
+  - prefab: Wood
+    pickedUp: true
+    stack: 50
+    pos: 2,0
+  - prefab: Wood
+    pickedUp: true
+    stack: 50
+    pos: 3,0
+  - prefab: Wood
+    pickedUp: true
+    stack: 50
+    pos: 4,0
+  - prefab: Wood
+    pickedUp: true
+    stack: 50
+    pos: 5,0
+  - prefab: Stone
+    pickedUp: true
+    stack: 50
+    pos: 0,1
+  - prefab: Stone
+    pickedUp: true
+    stack: 50
+    pos: 1,1
+  - prefab: Stone
+    pickedUp: true
+    stack: 50
+    pos: 2,1
+  - prefab: Stone
+    pickedUp: true
+    stack: 50
+    pos: 3,1
+  - prefab: Stone
+    pickedUp: true
+    stack: 50
+    pos: 4,1
+  - prefab: Stone
+    pickedUp: true
+    stack: 50
+    pos: 5,1
+- name: enigma•cargo•adoptPosition
+  position: <par4>,<par5>,<par6>
+  rotation: <par7>,0,0
+- name: enigma•cargo•returnPosition
+  position: <par1>,<par2>,<par3>
+  rotation: <par4>,0,0
+- name: enigma•freight•cartFastTravel
+  longs:
+  - enigma•freight•until60, <addlong_<realtime>_3600>
+- name: enigma•cargo•deliveredNormal
+  persistent: true
+  ints:
+  - enigma•cargo•state, 2
+  - enigma•cargo•rewardSchema, 3
+  - enigma•cargo•rewardIdols, <add_1_<floor_<div_<distance_<string_enigma•cargo•originX> <string_enigma•cargo•originZ> 0_<par5> <par6> 0>_1000>>>
+  - enigma•cargo•recentTravel, 0
+  strings:
+  - enigma•cargo•deliveryToken, <zdo>
+  - enigma•cargo•destinationZdo, <par4>
+  - enigma•cargo•distance, <distance_<string_enigma•cargo•originX> <string_enigma•cargo•originZ> 0_<par5> <par6> 0>
+  - enigma•cargo•rewardKeys, <mul_3_<add_1_<floor_<div_<distance_<string_enigma•cargo•originX> <string_enigma•cargo•originZ> 0_<par5> <par6> 0>_1000>>>>
+  - enigma•cargo•sellerZdo, <par1>
+  - enigma•cargo•sellerCid, <par2>
+- name: enigma•cargo•deliveredRecent
+  persistent: true
+  ints:
+  - enigma•cargo•state, 2
+  - enigma•cargo•rewardSchema, 3
+  - enigma•cargo•rewardIdols, <add_1_<min_1_<floor_<div_<distance_<string_enigma•cargo•originX> <string_enigma•cargo•originZ> 0_<par5> <par6> 0>_1000>>>>
+  - enigma•cargo•recentTravel, 1
+  strings:
+  - enigma•cargo•deliveryToken, <zdo>
+  - enigma•cargo•destinationZdo, <par4>
+  - enigma•cargo•distance, <distance_<string_enigma•cargo•originX> <string_enigma•cargo•originZ> 0_<par5> <par6> 0>
+  - enigma•cargo•rewardKeys, <mul_3_<add_1_<min_1_<floor_<div_<distance_<string_enigma•cargo•originX> <string_enigma•cargo•originZ> 0_<par5> <par6> 0>_1000>>>>>
+  - enigma•cargo•sellerZdo, <par1>
+  - enigma•cargo•sellerCid, <par2>
+- name: enigma•cargo•remapMountain
+  ints:
+  - enigma•cargo•clientDisplaySchema, 0
+  strings:
+  - enigma•cargo•destinationBiome, AshLands
+# A crate can find its cart by the saved delivery token after an object ID change.
+- prefab: CargoCrate
+  type: poke, enigma•cargo•receipt
+  condition: '''<string_enigma•cargo•deliveryToken>'' != '''''
+  poke:
+  - prefab: Cart
+    maxDistance: 8
+    maxHeight: 8
+    limit: 1
+    pars: enigma•cargo•confirmReward, <zdo>, <string_enigma•cargo•deliveryToken>
+    delay: 0.1
+    filters:
+    - int, enigma•cargo•cart, 1
+    - int, enigma•cargo•state, 3
+    - string, enigma•cargo•deliveryToken, <string_enigma•cargo•deliveryToken>
+  - self: <eq_<pokecount_1=0>_0>
+    pars: enigma•cargo•receiptRemote, <string_enigma•cargo•deliveryToken>
+  filters:
+  - int, enigma•cargo•rewardCrate, 1
+- prefab: CargoCrate
+  type: poke, enigma•cargo•receiptRemote
+  condition: '''<string_enigma•cargo•deliveryToken>'' != '''' AND ''token•<par1>'' = ''token•<string_enigma•cargo•deliveryToken>'''
+  poke:
+  - prefab: Cart
+    maxDistance: 30000
+    maxHeight: 20000
+    limit: 1
+    pars: enigma•cargo•confirmReward, <zdo>, <string_enigma•cargo•deliveryToken>
+    delay: 0.1
+    filters:
+    - int, enigma•cargo•cart, 1
+    - int, enigma•cargo•state, 3
+    - string, enigma•cargo•deliveryToken, <string_enigma•cargo•deliveryToken>
+  filters:
+  - int, enigma•cargo•rewardCrate, 1
+- prefab: Cart
+  type: poke, enigma•cargo•recoverRewardRemote
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 3
+  condition: <realtime> > <addlong_<long_enigma•cargo•tokenProbe>_120> AND (<int_enigma•cargo•rewardSchema> = 3 AND 'token•<string_enigma•cargo•deliveryToken>' != 'token•') AND 'token•<par1>'
+    = 'token•<string_enigma•cargo•deliveryToken>'
+  data: long, enigma•cargo•tokenProbe, <realtime>
+  injectData: true
+  poke:
+  - prefab: CargoCrate
+    maxDistance: 30000
+    maxHeight: 20000
+    limit: 1
+    delay: 0.1
+    filters:
+    - int, enigma•cargo•rewardCrate, 1
+    - string, enigma•cargo•deliveryToken, <string_enigma•cargo•deliveryToken>
+    pars: enigma•cargo•receiptTo, <zdo>, <string_enigma•cargo•deliveryToken>
+  - self: <eq_<pokecount_1=0>_0>
+    pars: enigma•cargo•recoverLegacyCrate, <par1>
+- prefab: Cart
+  type: poke, enigma•cargo•recoverReward
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 3
+  - int, enigma•cargo•rewardSchema, 3
+  bannedGlobalKeys: enigma•cargo•disabled
+  condition: "'<string_enigma•cargo•deliveryToken>' != '' AND <addlong_0_<load_enigma•cargo•issued•<string_enigma•cargo•deliveryToken>>> = 0 AND <string_enigma•cargo•distance=-1> >= 0 AND <string_enigma•cargo•distance=-1> <= 30000 AND '<string_enigma•cargo•sellerCid>' != ''"
+  poke:
+  - self: true
+    pars: enigma•cargo•issueReward
+- prefab: Cart
+  type: poke, enigma•cargo•ensureDisplay
+  filters:
+  - int, enigma•cargo•cart, 1
+  - int, enigma•cargo•state, 1
+  - int, enigma•cargo•stockSchema, 1
+  poke:
+  - self: true
+    parameter: enigma•cargo•refreshHarbourCart
+    delay: 0.1
+  bannedFilters:
+  - int, enigma•cargo•clientDisplaySchema, 3
+- prefab: Player
+  condition: ('<trim_<par>>' = 'cargo')
+  type: say, cargo
+  cancel: true
+  poke:
+  - self: true
+    pars: enigma•requestedHelp280•show, cargoHelpDvergrCargo, <enigmaText.EnigmaChunk6EconomyAndCargo.DeliverADvergrHarbourCartToAnother>, 20
+- prefab: Player
+  condition: ('<trim_<par>>' = 'egg')
+  type: say, egg
+  cancel: true
+  poke:
+  - self: true
+    pars: enigma•requestedHelp280•show, cargoHelpDragonEggFreight, <enigmaText.EnigmaChunk6EconomyAndCargo.DragonEggSaleFriendlyOrdinaryDvergrOnlyNo>, 24
+- name: enigma•cargo•payoutNormal
+  ints:
+  - enigma•cargo•rewardIdols, <add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>
+  - enigma•cargo•recentTravel, 0
+  strings:
+  - enigma•cargo•rewardKeys, <mul_3_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>>
+- name: enigma•cargo•rewardScaledNormal
+  persistent: true
+  ints:
+  - q130•owned, <int_q130•owned>
+  - q130•generation, <int_q130•generation>
+  - q130•card, <int_q130•card>
+  - enigma•cargo•rewardCrate, 1
+  - Container.m_width, 8
+  - Container.m_height, <ceil_<div_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_2>>
+  - InUse, 0
+  - addedDefaultItems, 1
+  - Container.m_autoDestroyEmpty, 0
+  strings:
+  - q130•run, <string_q130•run>
+  - q130•world, <string_q130•world>
+  - q130•controller, <string_q130•controller>
+  - q130•role, <string_q130•role>
+  - enigma•cargo•sourceCart, <zdo>
+  - enigma•cargo•deliveryToken, <string_enigma•cargo•deliveryToken>
+  - Container.m_name, <enigmaText.Display281.DvergrCargoDelivery1000SlayerKeys.9dbaeac528e5>
+  items:
+  - prefab: HildirKey_mountaincave
+    pos: 0,0
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_0>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 1,0
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_0>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 2,0
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_0>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 3,0
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_0>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 4,0
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_1>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 5,0
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_1>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 6,0
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_1>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 7,0
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_1>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 0,1
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_2>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 1,1
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_2>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 2,1
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_2>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 3,1
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_2>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 4,1
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_3>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 5,1
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_3>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 6,1
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_3>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 7,1
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_3>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 0,2
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_4>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 1,2
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_4>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 2,2
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_4>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 3,2
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_4>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 4,2
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_5>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 5,2
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_5>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 6,2
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_5>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 7,2
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_5>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 0,3
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_6>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 1,3
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_6>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 2,3
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_6>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 3,3
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_6>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 4,3
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_7>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 5,3
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_7>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 6,3
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_7>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 7,3
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_7>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 0,4
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_8>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 1,4
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_8>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 2,4
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_8>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 3,4
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_8>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 4,4
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_9>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 5,4
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_9>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 6,4
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_9>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 7,4
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_9>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 0,5
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_10>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 1,5
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_10>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 2,5
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_10>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 3,5
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_10>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 4,5
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_11>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 5,5
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_11>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 6,5
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_11>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 7,5
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_11>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 0,6
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_12>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 1,6
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_12>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 2,6
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_12>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 3,6
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_12>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 4,6
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_13>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 5,6
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_13>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 6,6
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_13>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 7,6
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_13>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 0,7
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_14>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 1,7
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_14>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 2,7
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_14>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 3,7
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_14>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 4,7
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_15>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 5,7
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_15>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 6,7
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_15>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 7,7
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_15>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 0,8
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_16>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 1,8
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_16>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 2,8
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_16>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 3,8
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_16>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 4,8
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_17>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 5,8
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_17>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 6,8
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_17>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 7,8
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_17>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 0,9
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_18>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 1,9
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_18>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 2,9
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_18>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 3,9
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_18>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 4,9
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_19>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 5,9
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_19>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 6,9
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_19>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 7,9
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_19>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 0,10
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_20>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 1,10
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_20>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 2,10
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_20>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 3,10
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_20>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 4,10
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_21>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 5,10
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_21>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 6,10
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_21>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 7,10
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_21>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 0,11
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_22>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 1,11
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_22>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 2,11
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_22>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 3,11
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_22>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 4,11
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_23>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 5,11
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_23>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 6,11
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_23>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 7,11
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_23>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 0,12
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_24>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 1,12
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_24>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 2,12
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_24>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 3,12
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_24>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 4,12
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_25>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 5,12
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_25>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 6,12
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_25>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 7,12
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_25>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 0,13
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_26>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 1,13
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_26>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 2,13
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_26>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 3,13
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_26>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 4,13
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_27>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 5,13
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_27>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 6,13
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_27>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 7,13
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_27>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 0,14
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_28>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 1,14
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_28>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 2,14
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_28>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 3,14
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_28>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 4,14
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_29>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 5,14
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_29>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 6,14
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_29>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 7,14
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_29>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 0,15
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_30>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 1,15
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_30>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 2,15
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_30>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 3,15
+    stack: <min_1_<max_0_<sub_<add_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>_30>>>
+    chance: 1
+  containerSize: 8,16
+- name: enigma•cargo•payoutRecent
+  ints:
+  - enigma•cargo•rewardIdols, <add_1_<min_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>>
+  - enigma•cargo•recentTravel, 1
+  strings:
+  - enigma•cargo•rewardKeys, <mul_3_<add_1_<min_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>>>
+- name: enigma•cargo•rewardScaledRecent
+  persistent: true
+  ints:
+  - q130•owned, <int_q130•owned>
+  - q130•generation, <int_q130•generation>
+  - q130•card, <int_q130•card>
+  - enigma•cargo•rewardCrate, 1
+  - Container.m_width, 8
+  - Container.m_height, <ceil_<div_<add_1_<min_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>>_2>>
+  - InUse, 0
+  - addedDefaultItems, 1
+  - Container.m_autoDestroyEmpty, 0
+  strings:
+  - q130•run, <string_q130•run>
+  - q130•world, <string_q130•world>
+  - q130•controller, <string_q130•controller>
+  - q130•role, <string_q130•role>
+  - enigma•cargo•sourceCart, <zdo>
+  - enigma•cargo•deliveryToken, <string_enigma•cargo•deliveryToken>
+  - Container.m_name, <enigmaText.Display281.DvergrCargoDelivery1000SlayerKeys.937ad76b6083>
+  items:
+  - prefab: HildirKey_mountaincave
+    pos: 0,0
+    stack: <min_1_<max_0_<sub_<add_1_<min_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>>_0>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 1,0
+    stack: <min_1_<max_0_<sub_<add_1_<min_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>>_0>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 2,0
+    stack: <min_1_<max_0_<sub_<add_1_<min_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>>_0>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 3,0
+    stack: <min_1_<max_0_<sub_<add_1_<min_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>>_0>>>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 4,0
+    stack: <min_1_<max_0_<sub_<add_1_<min_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>>_1>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 5,0
+    stack: <min_1_<max_0_<sub_<add_1_<min_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>>_1>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: HildirKey_mountaincave
+    pos: 6,0
+    stack: <min_1_<max_0_<sub_<add_1_<min_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>>_1>>>
+    crafterID: 123123123
+    crafterName: <enigmaText.ItemLore.KonarSlayerKeySearchForKonarTheSlayerMasterputThisInThe>✨</color></color>
+    chance: 1
+  - prefab: Upgrader0Weapon,Upgrader0Armor,Upgrader1Weapon,Upgrader1Armor,Upgrader2Weapon,Upgrader2Armor,Upgrader3Weapon,Upgrader3Armor,Upgrader4Weapon,Upgrader4Armor,Upgrader5Weapon,Upgrader5Armor,Upgrader6Weapon,Upgrader6Armor,Upgrader7Weapon,Upgrader7Armor
+    pos: 7,0
+    stack: <min_1_<max_0_<sub_<add_1_<min_1_<floor_<div_<string_enigma•cargo•distance=-1>_1000>>>>_1>>>
+    chance: 1
+  containerSize: 8,16
+- name: enigma•cargo•dockAutomaticComplete
+  ints:
+  - enigma•cargo•dockReady, 1
+  strings:
+  - enigma•cargo•dockX, <par1>
+  - enigma•cargo•dockZ, <par2>
+  - enigma•cargo•dockY, <par3>
+  - enigma•cargo•dockA, <par4>
+  floats:
+  - enigma•cargo•bestFloor, <par5>
+- name: enigma•cargo•adoptedDockCartComplete
+  persistent: true
+  ints:
+  - enigma•cargo•cart, 1
+  - enigma•cargo•state, 1
+  - enigma•cargo•pending, 0
+  - Container.m_width, 6
+  - Container.m_height, 2
+  - Piece.m_canBeRemoved, 0
+  - enigma•cargo•stockSchema, 1
+  - addedDefaultItems, 1
+  - enigma•cargo•clientDisplaySchema, 3
+  strings:
+  - enigma•cargo•originZdo, <par1>
+  - enigma•cargo•originX, <par2>
+  - enigma•cargo•originZ, <par3>
+  - enigma•cargo•destinationBiome, <par8>
+  - Container.m_name, <enigma•cargo•dockLabel•<par8>>
+  items:
+  - prefab: Wood
+    pickedUp: true
+    stack: 50
+    pos: 0,0
+  - prefab: Wood
+    pickedUp: true
+    stack: 50
+    pos: 1,0
+  - prefab: Wood
+    pickedUp: true
+    stack: 50
+    pos: 2,0
+  - prefab: Wood
+    pickedUp: true
+    stack: 50
+    pos: 3,0
+  - prefab: Wood
+    pickedUp: true
+    stack: 50
+    pos: 4,0
+  - prefab: Wood
+    pickedUp: true
+    stack: 50
+    pos: 5,0
+  - prefab: Stone
+    pickedUp: true
+    stack: 50
+    pos: 0,1
+  - prefab: Stone
+    pickedUp: true
+    stack: 50
+    pos: 1,1
+  - prefab: Stone
+    pickedUp: true
+    stack: 50
+    pos: 2,1
+  - prefab: Stone
+    pickedUp: true
+    stack: 50
+    pos: 3,1
+  - prefab: Stone
+    pickedUp: true
+    stack: 50
+    pos: 4,1
+  - prefab: Stone
+    pickedUp: true
+    stack: 50
+    pos: 5,1
+  position: <par4>,<par5>,<par6>
+  rotation: <par7>,0,0
+- name: enigma•cargo•dockManualComplete
+  ints:
+  - enigma•cargo•dockReady, 1
+  - enigma•cargo•manualDock, 1
+  strings:
+  - enigma•cargo•dockX, <par1>
+  - enigma•cargo•dockZ, <par2>
+  - enigma•cargo•dockY, <par3>
+  - enigma•cargo•dockA, <par4>
+- name: enigma•freight•moveCartComplete
+  position: <par1>,<par2>,<par3>
+  vecs:
+  - spawnpoint, <par1>,<par2>,<par3>
+  longs:
+  - enigma•freight•until60, <addlong_<realtime>_3600>
+- prefab: Player
+  type: poke, enigma•observation•pulse
+  separate: true
+  keys: enigma•privateTest•enabled•<globalkey_enigma•world•id=unbound>
+  condition: ('str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>'))) AND ('str•<globalkey_enigma•world•id=unbound>' != 'str•' AND 'str•<globalkey_enigma•world•id=unbound>' != 'str•unbound') AND 'str•<load_enigma•privateTest•world>' = 'str•<globalkey_enigma•world•id=unbound>' AND 'str•<load_enigma•privateTest•cid>' = 'str•<cid>' AND 'str•<load_enigma•privateTest•pid>' = 'str•<pid>' AND 'str•<load_enigma•privateTest•run=disarmed>' != 'str•' AND 'str•<load_enigma•privateTest•run=disarmed>' != 'str•disarmed' AND <load_enigma•privateTest•enabled•<globalkey_enigma•world•id=unbound>=0> = 1 AND 'str•<load_enigma•privateTest•status=ready>' = 'str•running' AND 'str•<load_enigma•privateTest•activeRun>' = 'str•<load_enigma•privateTest•run=disarmed>' AND <int_dead> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <realtime> < <addlong_0_<load_ewp•audit123•<globalkey_enigma•world•id=unbound>•<long_playerID>•cargo•next=0>> AND <addlong_0_<load_ewp•audit125•<globalkey_enigma•world•id=unbound>•<load_enigma•privateTest•run=disarmed>•<long_playerID>•cargo•rejected-cooldown=0>> < 6
+  poke:
+  - self: true
+    pars: pt125•auditDecision, cargo, ewp_enigma•cargo•visualAudit, rejected-cooldown, <enigmaPrivateBoot>, <enigmaWorldId>
+
+# Evaluate both sides of a freight-expiry decision at one captured UTC second.
+- prefab: Cart
+  type: poke, enigma•cargo•authorized
+  poke:
+  - target: <par4>
+    pars: enigma•cargo•proveReceivingDock4350, <zdo>, <par1>, <par2>, <par3>, <par5>, <par6>, <par7>, <realtime>, <x>, <z>, <y>
+
+# The exact receiving dock confirms its native prefab and pose before the cart accepts payment.
+- prefab: LocationProxy
+  type: poke, enigma•cargo•proveReceivingDock4350 * * * * * * * * * * *
+  filter: hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  triggerRules: false
+  condition: >-
+    '<par1>' != '' AND '<par1>' != '0:0' AND
+    '<par5>' != '' AND '<par6>' != '' AND
+    <distance_<x>,<z>,0_<par5>,<par6>,0> <= 0.05 AND
+    <distance_<x>,<z>,0_<par9>,<par_10>,0> <= 32 AND
+    <abs_<sub_<y>_<par_11>>> <= 40
+  poke:
+  - target: <par1>
+    pars: enigma•cargo•authorizedAt25, <par2>, <par3>, <par4>, <zdo>, <par5>, <par6>, <par7>, <par8>, dockProof4350
+- prefab: Cart
+  type: poke, enigma•cargo•issueReward
+  poke:
+  - self: true
+    pars: enigma•cargo•issueRewardAt25, <realtime>
+
+
+
+
+- value: enigma•cargo•dockLabel•BlackForest, <enigmaText.Display281.DvergrCargoDelivertoaBlackForest.34d07dc2d65f>
+- value: enigma•cargo•dockLabel•Swamp, <enigmaText.Display281.DvergrCargoDelivertoaSwampHarbour.79e8809a74f4>
+- value: enigma•cargo•dockLabel•Plains, <enigmaText.Display281.DvergrCargoDelivertoaPlainsHarbour.fe55b31e3a56>
+- value: enigma•cargo•dockLabel•Mistlands, <enigmaText.Display281.DvergrCargoDelivertoaMistlandsHarbour.166644ef1631>
+- value: enigma•cargo•dockLabel•AshLands, <enigmaText.Display281.DvergrCargoDelivertoanAshlandsHarbour.25bad3e72ef7>
+- value: enigma•cargo•dockLabel•DeepNorth, <enigmaText.Display281.DvergrCargoDelivertoaDeepNorth.ded546207769>
+# A confirmed single cart lets the normal audit resolve by native reference.
+# The previous census is still the sole authority for restocking after any miss.
+- prefab: LocationProxy
+  type: poke, enigma•cargo•auditHarbourCart
+  bannedGlobalKeys: enigma•cargo•disabled
+  triggerRules: false
+  filter: hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  condition: '"w•<globalkey_enigma•world•id=unbound>" != "w•" AND "w•<globalkey_enigma•world•id=unbound>" != "w•unbound" AND "ref•<load_enigma•cargo•auditRef2421•<globalkey_enigma•world•id=unbound>•<zdo>=0:0>"
+    != "ref•" AND "ref•<load_enigma•cargo•auditRef2421•<globalkey_enigma•world•id=unbound>•<zdo>=0:0>" != "ref•0:0"'
+  data: long, ewp_enigma•cargo•auditEpoch2421, <ticks>
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•cargo•auditDispatch2509
+    delay: 0.001
+- prefab: LocationProxy
+  bannedGlobalKeys: enigma•cargo•disabled
+  triggerRules: false
+  filter: hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  type: poke, enigma•cargo•auditDispatch2509
+  condition: '"w•<globalkey_enigma•world•id=unbound>" != "w•" AND "w•<globalkey_enigma•world•id=unbound>" != "w•unbound" AND <long_ewp_enigma•cargo•auditEpoch2421> > 0'
+  poke:
+  - target: <load_enigma•cargo•auditRef2421•<globalkey_enigma•world•id=unbound>•<zdo>=0:0>
+    pars: enigma•cargo•auditRegisteredCart, <zdo>, <globalkey_enigma•world•id=unbound>, <long_ewp_enigma•cargo•auditEpoch2421>
+    delay: 0
+  - self: <gt_<long_ewp_enigma•cargo•auditEpoch2421=0>_0>
+    pars: enigma•cargo•auditRegisteredTimeout, <globalkey_enigma•world•id=unbound>, <long_ewp_enigma•cargo•auditEpoch2421>
+    delay: 0.3
+- prefab: LocationProxy
+  type: poke, enigma•cargo•auditHarbourCart
+  bannedGlobalKeys: enigma•cargo•disabled
+  triggerRules: false
+  fallback: true
+  filter: hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  poke:
+  - self: true
+    pars: enigma•cargo•censusHarbourCart
+- prefab: Cart
+  type: poke, enigma•cargo•auditRegisteredCart * * *
+  bannedGlobalKeys: enigma•cargo•disabled
+  triggerRules: false
+  condition: '"w•<globalkey_enigma•world•id=unbound>" != "w•" AND "w•<globalkey_enigma•world•id=unbound>" != "w•unbound" AND "w•<par2>" = "w•<globalkey_enigma•world•id=unbound>"
+    AND "origin•<par1>" = "origin•<string_enigma•cargo•originZdo>" AND "origin•<par1>" != "origin•" AND "origin•<par1>" != "origin•0:0" AND <par3> > 0'
+  poke:
+  - target: <par1>
+    pars: enigma•cargo•auditRegisteredProof, <par2>, <par3>, <zdo>
+    delay: 0
+  - self: <eq_<eq_<int_enigma•cargo•pending>_1>•<ne_<int_enigma•cargo•cart>_1>_true•true>
+    pars: enigma•cargo•recoverPending, 1, <par1>
+    delay: 0.1
+- prefab: LocationProxy
+  type: poke, enigma•cargo•auditRegisteredProof * * *
+  bannedGlobalKeys: enigma•cargo•disabled
+  triggerRules: false
+  filter: hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  condition: '"w•<globalkey_enigma•world•id=unbound>" != "w•" AND "w•<globalkey_enigma•world•id=unbound>" != "w•unbound" AND "w•<par1>" = "w•<globalkey_enigma•world•id=unbound>"
+    AND <par2> > 0 AND <par2> = <long_ewp_enigma•cargo•auditEpoch2421> AND "ref•<par3>" != "ref•" AND "ref•<par3>" != "ref•0:0" AND "ref•<load_enigma•cargo•auditRef2421•<globalkey_enigma•world•id=unbound>•<zdo>=0:0>" = "ref•<par3>"'
+  data: long, ewp_enigma•cargo•auditEpoch2421, 0
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•cargo•applyStockCensus, 1
+- prefab: LocationProxy
+  type: poke, enigma•cargo•auditRegisteredTimeout * *
+  bannedGlobalKeys: enigma•cargo•disabled
+  triggerRules: false
+  filter: hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  condition: '"w•<globalkey_enigma•world•id=unbound>" != "w•" AND "w•<globalkey_enigma•world•id=unbound>" != "w•unbound" AND "w•<par1>" = "w•<globalkey_enigma•world•id=unbound>"
+    AND <par2> > 0 AND <par2> = <long_ewp_enigma•cargo•auditEpoch2421>'
+  data: long, ewp_enigma•cargo•auditEpoch2421, 0
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•cargo•censusHarbourCart
+- prefab: Cart
+  types:
+  - poke, enigma•cargo•recoverPending * *
+  - poke, enigma•cargo•rememberVerifiedStock3409 * *
+  bannedGlobalKeys: enigma•cargo•disabled
+  triggerRules: false
+  separate: true
+  condition: <par1> = 1 AND "w•<globalkey_enigma•world•id=unbound>" != "w•" AND "w•<globalkey_enigma•world•id=unbound>" != "w•unbound" AND "origin•<par2>"
+    = "origin•<string_enigma•cargo•originZdo>" AND "origin•<par2>" != "origin•" AND "origin•<par2>" != "origin•0:0"
+  exec: <save_enigma•cargo•auditRef2421•<globalkey_enigma•world•id=unbound>•<par2>_<zdo>>
+- prefab: LocationProxy
+  type: poke, enigma•cargo•applyStockCensus *
+  bannedGlobalKeys: enigma•cargo•disabled
+  triggerRules: false
+  separate: true
+  filter: hash, location, Mistlands_Harbour1,Mistlands_Harbour1:Extras,Mistlands_Harbour1:AshLands,Mistlands_Harbour1:DeepNorth
+  condition: '"w•<globalkey_enigma•world•id=unbound>" != "w•" AND "w•<globalkey_enigma•world•id=unbound>" != "w•unbound" AND (<par1> = 0 OR <par1> >= 2)'
+  exec: <clear_enigma•cargo•auditRef2421•<globalkey_enigma•world•id=unbound>•<zdo>>
+
+- name: enigma•cargo4793•nextPoll
+  floats:
+  - ewp_enigma•cargo•nextPoll, <add_<time>_4.9>

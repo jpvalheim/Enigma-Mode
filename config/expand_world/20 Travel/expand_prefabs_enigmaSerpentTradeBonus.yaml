@@ -1,0 +1,4688 @@
+# A physical paid-pile receipt owns its extra roll; completed offers use a separate receipt.
+- prefab: Player
+  type: poke, enigma•serpentTrade•paid * * * *
+  condition: '"w•<par4>" = "w•<globalkey_enigma•world•id=unbound>" AND "w•<par4>" != "w•" AND "w•<par4>" != "w•unbound" AND "id•<par2>" != "id•" AND "id•<par2>" != "id•0" AND "id•<par2>" = "id•<cid>" AND "id•<par2>" = "id•<long_playerID>" AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND "p•<par1>" != "p•" AND "c•<par3>" != "c•" AND "id•<load_enigma•serpentTrade•eligible•<par4>•<par3>=none>" = "id•<par2>" AND <addlong_0_<load_enigma•coinPay•<par1>•accepted>> = 1 AND <addlong_0_<load_enigma•serpentTrade•paidRolled•<par4>•<par1>>> = 0'
+  exec: <save_enigma•serpentTrade•paidRolled•<par4>•<par1>_1>
+  poke:
+  - self: true
+    parameter: enigma•serpentTrade•roll
+- prefab: Player
+  type: poke, enigma•serpentTrade•roll
+  chance: 0.1
+  spawn:
+  - prefab: Skull2
+    data: enigma•serpentTrade•prespawn
+    pos: 0,2,0.2
+    triggerRules: true
+
+- prefab: Player
+  type: poke, enigma•serpentTrade•recoverMagicOffer * * *
+  condition: '"w•<par3>" = "w•<globalkey_enigma•world•id=unbound>" AND "w•<par3>" != "w•" AND "w•<par3>" != "w•unbound" AND "id•<par2>" != "id•" AND "id•<par2>" != "id•0" AND "id•<par2>" = "id•<cid>" AND "id•<par2>" = "id•<long_playerID>" AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND "c•<par1>" != "c•" AND "id•<load_enigma•serpentTrade•eligible•<par3>•<par1>=none>" = "id•<par2>" AND <addlong_0_<load_enigma•coinRewardReceipt•<par1>>> = 1 AND <addlong_0_<load_enigma•coinContractDone•<par1>>> = 1 AND <addlong_0_<load_enigma•serpentTrade•completed•<par3>•<par1>>> = 0'
+  exec: <save_enigma•serpentTrade•completed•<par3>•<par1>_1>
+  spawn:
+  - prefab: Skull2
+    data: enigma•serpentTrade•prespawn
+    pos: 0,2.6,0.2
+    triggerRules: true
+
+# Keep the brief cue/publish boundary recoverable from the saved world actors.
+- name: enigma•serpentTrade•prespawn
+  persistent: true
+  ints:
+  - enigma•serpentTrade•prespawn, 1
+  - enigma•serpentTrade•phase, 1
+  longs:
+  - enigma•serpentTrade•bornAt, <realtime>
+  strings:
+  - enigma•serpentTrade•world, <globalkey_enigma•world•id=unbound>
+  - enigma•serpentTrade•stock, <enigma•serpentTrade•loot>
+
+- prefab: Skull2
+  type: create
+  filters:
+  - int, enigma•serpentTrade•prespawn, 1
+  - int, enigma•serpentTrade•phase, 1
+  - string, enigma•serpentTrade•world, <globalkey_enigma•world•id=unbound>
+  condition: '"w•<globalkey_enigma•world•id=unbound>" != "w•unbound" AND "w•<globalkey_enigma•world•id=unbound>" != "w•" AND "stock•<string_enigma•serpentTrade•stock>" != "stock•"'
+  spawn:
+  - prefab: fx_JotunWitch_LightningBolt_Trigger
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: enigma•serpentTrade•publish
+    delay: 0.65
+  - self: true
+    parameter: enigma•serpentTrade•resume
+    delay: 3.1
+
+- prefab: Skull2
+  type: poke, enigma•serpentTrade•publish
+  filters:
+  - int, enigma•serpentTrade•prespawn, 1
+  - int, enigma•serpentTrade•phase, 1
+  - string, enigma•serpentTrade•world, <globalkey_enigma•world•id=unbound>
+  condition: '"w•<globalkey_enigma•world•id=unbound>" != "w•unbound" AND "w•<globalkey_enigma•world•id=unbound>" != "w•" AND "stock•<string_enigma•serpentTrade•stock>" != "stock•"'
+  data: enigma•serpentTrade•issued
+  injectData: true
+  triggerRules: false
+  spawn:
+  - prefab: Chest
+    data: enigma•serpentTrade•stockAtDeck•<string_enigma•serpentTrade•stock>
+    owner: server
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: enigma•serpentTrade•verify
+    delay: 0.02
+  - self: true
+    parameter: enigma•serpentTrade•verify
+    delay: 0.25
+  - self: true
+    parameter: enigma•serpentTrade•verify
+    delay: 1.5
+  - self: true
+    parameter: enigma•serpentTrade•holdUncertain
+    delay: 1.5
+
+- name: enigma•serpentTrade•issued
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+  ints:
+  - enigma•serpentTrade•phase, 2
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+
+- prefab: Skull2
+  type: poke, enigma•serpentTrade•verify
+  filters:
+  - int, enigma•serpentTrade•prespawn, 1
+  - int, enigma•serpentTrade•phase, 2
+  - string, enigma•serpentTrade•world, <globalkey_enigma•world•id=unbound>
+  objects:
+  - prefab: Chest
+    position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+    maxDistance: 0.15
+    maxHeight: 0.15
+    filters:
+    - string, enigma•serpentTrade•issueActor, <string_enigma•serpentTrade•issueActor=NO_SERPENT_STAMP>
+    - string, enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+    - int, enigma•serpentTrade•phase, 2
+  remove: true
+  triggerRules: false
+
+# The physical helper is authoritative. The EWP-file counter can lag the world save.
+# Discover after the helper's grace period, not while enqueuing the delayed wake.
+- prefab: Player
+  type: state, join
+  condition: '"w•<globalkey_enigma•world•id=unbound>" != "w•unbound" AND "w•<globalkey_enigma•world•id=unbound>" != "w•"'
+  poke:
+  - self: true
+    pars: enigma•serpentTrade•recoverSigned, <globalkey_enigma•world•id=unbound>
+    delay: 3.1
+
+- prefab: Player
+  type: poke, enigma•serpentTrade•recoverLocal
+  condition: >-
+    '<pid>' = 'Server' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<pchar>' = 'cid•<cid>' AND <owner> != 0 AND <int_dead> = 0 AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound'
+  poke:
+  - self: true
+    pars: enigma•serpentTrade•recoverSigned, <globalkey_enigma•world•id=unbound>
+
+- prefab: Player
+  type: poke, enigma•serpentTrade•recoverSigned *
+  condition: '"w•<par1>" != "w•unbound" AND "w•<par1>" != "w•" AND "w•<par1>" = "w•<globalkey_enigma•world•id=unbound>" AND "id•<cid>" != "id•" AND "id•<cid>" != "id•0" AND <realtime> >= <load_enigma•serpentTrade•scanUntil•<par1>•<cid>=0>'
+  exec: <save_enigma•serpentTrade•scanUntil•<par1>•<cid>_<addlong_<realtime>_3>>
+  poke:
+  - prefab: Skull2
+    position: 0,0,0
+    maxDistance: 50000
+    maxHeight: 30000
+    limit: 24
+    filterLimit: 14
+    filters:
+    - int, enigma•serpentTrade•prespawn, 1, 4
+    - int, enigma•serpentTrade•phase, 1;2, 2
+    - int, enigma•serpentTrade•phase, 3;4
+    - string, enigma•serpentTrade•payer, <cid>
+    - string, enigma•serpentTrade•world, <globalkey_enigma•world•id=unbound>, 4
+    - long, enigma•serpentTrade•bornAt, 1;<sublong_<realtime>_3>, 4
+    pars: enigma•serpentTrade•resumeJoin, <cid>, <zdo>, <par1>
+
+- prefab: Skull2
+  type: poke, enigma•serpentTrade•resume
+  filters:
+  - int, enigma•serpentTrade•prespawn, 1
+  - int, enigma•serpentTrade•phase, 1
+  - string, enigma•serpentTrade•world, <globalkey_enigma•world•id=unbound>
+  poke:
+  - self: true
+    parameter: enigma•serpentTrade•publish
+
+- prefab: Skull2
+  type: poke, enigma•serpentTrade•resume
+  filters:
+  - int, enigma•serpentTrade•prespawn, 1
+  - int, enigma•serpentTrade•phase, 2
+  - string, enigma•serpentTrade•world, <globalkey_enigma•world•id=unbound>
+  poke:
+  - self: true
+    parameter: enigma•serpentTrade•verify
+  - self: true
+    parameter: enigma•serpentTrade•holdUncertain
+    delay: 0.1
+
+# Issued but absent can also mean already looted. Never pay this ticket a second time.
+- prefab: Skull2
+  type: poke, enigma•serpentTrade•holdUncertain
+  filters:
+  - int, enigma•serpentTrade•prespawn, 1
+  - int, enigma•serpentTrade•phase, 2
+  - string, enigma•serpentTrade•world, <globalkey_enigma•world•id=unbound>
+  bannedObjects:
+  - prefab: Chest
+    position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+    maxDistance: 0.15
+    maxHeight: 0.15
+    filters:
+    - string, enigma•serpentTrade•issueActor, <string_enigma•serpentTrade•issueActor=NO_SERPENT_STAMP>
+    - string, enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+    - int, enigma•serpentTrade•phase, 2
+  bannedObjectsLimit: 1
+  log: SERPENT_TRADE|stage=issued-output-not-present|issuer=<string_enigma•serpentTrade•issueActor=NO_SERPENT_STAMP>|world=<string_enigma•serpentTrade•world>
+  remove: true
+  triggerRules: false
+
+- valueGroup: enigma•serpentTrade•loot
+  values:
+  - <boxRoller•chest130>
+  - <boxRoller•chest130>
+  - enigma•lootBox•biomeBoxTreasure
+  - enigma•lootBox•biomeBoxEitr
+  - enigma•lootBox•biomeBoxMistlandsBuilder
+  - enigma•lootBox•biomeBoxAshLandsBuilder
+  - enigma•lootBox•crateIronBarsRoller•30
+  - enigma•lootBox•crateSilverBarsRoller•30
+  - enigma•lootBox•crateBlackMetalBarsRoller•30
+
+# Exact paid Empower result from a station on the raised Serpent deck.
+- prefab: Player
+  type: poke, enigma•serpentTrade•serviceComplete * * *
+  condition: '"w•<par3>" = "w•<globalkey_enigma•world•id=unbound>" AND "w•<par3>" != "w•" AND "w•<par3>" != "w•unbound" AND "id•<par2>" != "id•" AND "id•<par2>" != "id•0" AND "id•<par2>" = "id•<cid>" AND "id•<par2>" = "id•<long_playerID>" AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND "service•<par1>" != "service•" AND <addlong_0_<load_enigma•serpentTrade•completedService•<par3>•<par1>>> = 0'
+  exec: <save_enigma•serpentTrade•completedService•<par3>•<par1>_1>
+  spawn:
+  - prefab: Skull2
+    data: enigma•serpentTrade•prespawn
+    pos: 0,2,0.2
+    triggerRules: true
+
+- prefab: Player
+  type: poke, enigma•smith•successNotice * * * * * * * *
+  condition: '"id•<par1>" = "id•<cid>" AND "w•<par5>" = "w•<globalkey_enigma•world•id=unbound>" AND "w•<par5>" != "w•" AND "w•<par5>" != "w•unbound" AND "o•<par4>" != "o•" AND <par8> >= 95 AND <par8> <= 170 AND <distance_<par6>,<par7>,0_0,0,0> >= 9800'
+  objects:
+  - prefab: cliff_ashlands4
+    position: <par6>,<par7>,<par8>
+    filter: int, worldSerpent, 1
+    maxDistance: 65
+    maxHeight: 40
+  poke:
+  - self: true
+    pars: enigma•serpentTrade•serviceComplete, smith•<par4>, <par1>, <par5>
+
+- prefab: ItemDrop
+  type: poke, enigma•serpentTrade•smithPayment * * *
+  minDistance: 9800
+  minY: 95
+  maxY: 170
+  condition: '"kind•<string_enigma•itemOperation•kind>" = "kind•Temper" AND <int_enigma•itemOperation•accepted> = 1 AND <int_enigma•smith•phase> >= 5 AND "operation•<par1>" = "operation•<string_enigma•itemOperation•id>" AND "fee•<par2>" = "fee•<string_enigma•itemOperation•payment>" AND "fee•<par2>" != "fee•" AND "id•<par3>" = "id•<string_enigma•itemOperation•owner>" AND "w•<string_enigma•smith•world>" = "w•<globalkey_enigma•world•id=unbound>"'
+  objects:
+  - prefab: cliff_ashlands4
+    filter: int, worldSerpent, 1
+    maxDistance: 65
+    maxHeight: 40
+  poke:
+  - prefab: Player
+    maxDistance: 20
+    maxHeight: 20
+    limit: 1
+    filter: long, playerID, <par3>
+    pars: enigma•serpentTrade•servicePaid, smith•<par2>, <par3>, <string_enigma•smith•world>
+- prefab: Player
+  type: poke, enigma•serpentTrade•servicePaid * * *
+  condition: '"w•<par3>" = "w•<globalkey_enigma•world•id=unbound>" AND "w•<par3>" != "w•" AND "w•<par3>" != "w•unbound" AND "id•<par2>" != "id•" AND "id•<par2>" != "id•0" AND "id•<par2>" = "id•<cid>" AND "id•<par2>" = "id•<long_playerID>" AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND "fee•<par1>" != "fee•" AND <addlong_0_<load_enigma•serpentTrade•paidRolled•<par3>•<par1>>> = 0'
+  exec: <save_enigma•serpentTrade•paidRolled•<par3>•<par1>_1>
+  poke:
+  - self: true
+    parameter: enigma•serpentTrade•roll
+
+- prefab: NpcTalk
+  type: poke, enigma•serpentTrade•sourceRecovery * * * *
+  minDistance: 9800
+  minY: 95
+  maxY: 170
+  filter: isCoinTrader
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: '<int_enigma•worldSerpent•trader> != 1 AND "w•<par4>" = "w•<globalkey_enigma•world•id=unbound>" AND "w•<par4>" != "w•" AND "w•<par4>" != "w•unbound" AND "c•<par3>" != "c•" AND "c•<par3>" = "c•<string_enigma•coinDeal•id>" AND "m•<zdo>" = "m•<string_enigma•coinDeal•actor>" AND ("p•<par1>" = "p•<string_enigma•coinDeal•lastPile=unknowndealpile3887>" OR ("p•<string_enigma•coinDeal•lastPile=unknowndealpile3887>" = "p•unknowndealpile3887" AND "p•<par1>" = "p•<load_enigma•coinTraderLease•<zdo>•pile=0:0>")) AND "id•<par2>" = "id•<string_enigma•coinDeal•payerCid>" AND <addlong_0_<load_enigma•coinPay•<par1>•accepted>> = 1'
+  objects:
+  - prefab: cliff_ashlands4
+    filter: int, worldSerpent, 1
+    maxDistance: 65
+    maxHeight: 40
+  exec: <save_enigma•serpentTrade•eligible•<par4>•<par3>_<par2>>
+
+# Fish purchases take a shared table deposit, not a signed player payment.
+# Its physical coin payout already names the exact Fishmonger and input.
+- prefab: Coins
+  type: poke, enigma•serviceText129•fishObserved
+  condition: >-
+    'buyer•<par1>' != 'buyer•' AND 'buyer•<par1>' = 'buyer•<string_enigma•serviceText129•buyer>' AND 'input•<par2>' != 'input•' AND 'input•<par2>' = 'input•<string_enigma•serviceText129•input>' AND 'world•<par3>' != 'world•' AND 'world•<par3>' != 'world•unbound' AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<par3>' = 'world•<string_enigma•serviceText129•world>' AND <int_stack> > 0 AND <int_stack> = <int_enigma•serviceText129•expected>
+  poke:
+  - target: <par1>
+    pars: enigma•serpentTrade•fishComplete, <par2>, <par3>
+- prefab: NpcTalk
+  type: poke, enigma•serpentTrade•fishComplete * *
+  minDistance: 9800
+  minY: 95
+  maxY: 170
+  filter: int, fishmonger, 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, e21•reset•condemned, 1
+  condition: >-
+    'world•<par2>' != 'world•' AND 'world•<par2>' != 'world•unbound' AND 'world•<par2>' = 'world•<globalkey_enigma•world•id=unbound>' AND 'input•<par1>' != 'input•' AND <addlong_0_<load_enigma•serpentTrade•completedService•<par2>•fish•<par1>>> = 0
+  objects:
+  - prefab: cliff_ashlands4
+    filter: int, worldSerpent, 1
+    maxDistance: 65
+    maxHeight: 40
+  exec: <save_enigma•serpentTrade•completedService•<par2>•fish•<par1>_1>
+  spawn:
+  - prefab: Skull2
+    data: enigma•serpentTrade•prespawn
+    pos: 0,2.5,0.25
+    triggerRules: true
+
+# Magic and the recovery branch already proved the merchant's ordinary reward.
+# Resolve the active exact buyer, without relocating or reissuing that reward.
+- prefab: NpcTalk
+  type: poke, enigma•serpentTrade•recoverOffer
+  filters:
+  - isCoinTrader
+  - int, enigma•magic•schema, 1
+  condition: >-
+    'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'id•<string_enigma•coinDeal•payerCid>' != 'id•' AND 'id•<string_enigma•coinDeal•payerCid>' != 'id•0' AND 'id•<load_enigma•serpentTrade•eligible•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>' = 'id•<string_enigma•coinDeal•payerCid>' AND <addlong_0_<load_enigma•coinRewardReceipt•<string_enigma•coinDeal•id>>> = 1 AND <addlong_0_<load_enigma•coinContractDone•<string_enigma•coinDeal•id>>> = 1 AND <addlong_0_<load_enigma•serpentTrade•completed•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>>> = 0
+  poke:
+  - target: <load_<string_enigma•coinDeal•payerCid>enigma•online•actor=0:0>
+    pars: enigma•serpentTrade•recoverMagicOffer, <string_enigma•coinDeal•id>, <string_enigma•coinDeal•payerCid>, <globalkey_enigma•world•id=unbound>
+  - self: true
+    pars: enigma•serpentTrade•recoverOfferLookup3998
+- prefab: NpcTalk
+  type: poke, enigma•serpentTrade•recoverOfferLookup3998
+  filters:
+  - isCoinTrader
+  - int, enigma•magic•schema, 1
+  condition: '''w•<globalkey_enigma•world•id=unbound>'' != ''w•unbound'' AND ''w•<globalkey_enigma•world•id=unbound>'' != ''w•'' AND ''id•<string_enigma•coinDeal•payerCid>'' != ''id•'' AND ''id•<string_enigma•coinDeal•payerCid>''
+    != ''id•0'' AND ''id•<load_enigma•serpentTrade•eligible•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>=none>'' = ''id•<string_enigma•coinDeal•payerCid>'' AND <addlong_0_<load_enigma•coinRewardReceipt•<string_enigma•coinDeal•id>>>
+    = 1 AND <addlong_0_<load_enigma•coinContractDone•<string_enigma•coinDeal•id>>> = 1 AND <addlong_0_<load_enigma•serpentTrade•completed•<globalkey_enigma•world•id=unbound>•<string_enigma•coinDeal•id>>> = 0'
+  poke:
+  - prefab: Player
+    position: 0,0,0
+    maxDistance: 50000
+    maxHeight: 30000
+    limit: 1
+    filter: long, playerID, <string_enigma•coinDeal•payerCid>
+    pars: enigma•serpentTrade•recoverMagicOffer, <string_enigma•coinDeal•id>, <string_enigma•coinDeal•payerCid>, <globalkey_enigma•world•id=unbound>
+
+# Ordinary paid offers keep the signed receipt even if the buyer is offline.
+- name: enigma•serpentTrade•owed
+  position: <x>,<z>,-250
+  persistent: true
+  ints:
+  - enigma•serpentTrade•prespawn, 1
+  - enigma•serpentTrade•phase, 4
+  longs:
+  - enigma•serpentTrade•bornAt, <realtime>
+  strings:
+  - enigma•serpentTrade•world, <globalkey_enigma•world•id=unbound>
+  - enigma•serpentTrade•contract, <string_enigma•coinDeal•id>
+  - enigma•serpentTrade•payer, <string_enigma•coinDeal•payerCid>
+  - enigma•serpentTrade•stock, <enigma•serpentTrade•loot>
+- prefab: Skull2
+  type: poke, enigma•serpentTrade•activateOwed
+  filters:
+  - int, enigma•serpentTrade•prespawn, 1
+  - int, enigma•serpentTrade•phase, 4
+  - string, enigma•serpentTrade•world, <globalkey_enigma•world•id=unbound>
+  data: int, enigma•serpentTrade•phase, 3
+  injectData: true
+  triggerRules: false
+- prefab: Skull2
+  type: poke, enigma•serpentTrade•wakeOwed
+  filters:
+  - int, enigma•serpentTrade•prespawn, 1
+  - int, enigma•serpentTrade•phase, 3
+  - string, enigma•serpentTrade•world, <globalkey_enigma•world•id=unbound>
+  poke:
+  - target: <load_<string_enigma•serpentTrade•payer>enigma•online•actor=0:0>
+    pars: enigma•serpentTrade•claimOwed, <string_enigma•serpentTrade•payer>, <string_enigma•serpentTrade•contract>, <zdo>, <string_enigma•serpentTrade•world>
+  - self: true
+    parameter: enigma•serpentTrade•wakeOwedLookup
+    delay: 0.15
+- prefab: Skull2
+  type: poke, enigma•serpentTrade•wakeOwedLookup
+  filters:
+  - int, enigma•serpentTrade•prespawn, 1
+  - int, enigma•serpentTrade•phase, 3
+  - string, enigma•serpentTrade•world, <globalkey_enigma•world•id=unbound>
+  poke:
+  - prefab: Player
+    position: 0,0,0
+    maxDistance: 50000
+    maxHeight: 30000
+    limit: 1
+    filter: long, playerID, <string_enigma•serpentTrade•payer>
+    pars: enigma•serpentTrade•claimOwed, <string_enigma•serpentTrade•payer>, <string_enigma•serpentTrade•contract>, <zdo>, <string_enigma•serpentTrade•world>
+- prefab: Skull2
+  type: poke, enigma•serpentTrade•resumeJoin * * *
+  filters:
+  - int, enigma•serpentTrade•prespawn, 1
+  - int, enigma•serpentTrade•phase, 1;2
+  - string, enigma•serpentTrade•world, <globalkey_enigma•world•id=unbound>
+  condition: '"w•<par3>" != "w•" AND "w•<par3>" != "w•unbound" AND "w•<par3>" = "w•<globalkey_enigma•world•id=unbound>"'
+  poke:
+  - self: true
+    parameter: enigma•serpentTrade•resume
+- prefab: Skull2
+  type: poke, enigma•serpentTrade•resumeJoin * * *
+  filters:
+  - int, enigma•serpentTrade•prespawn, 1
+  - int, enigma•serpentTrade•phase, 3;4
+  - string, enigma•serpentTrade•world, <globalkey_enigma•world•id=unbound>
+  condition: '"w•<par3>" != "w•" AND "w•<par3>" != "w•unbound" AND "w•<par3>" = "w•<globalkey_enigma•world•id=unbound>" AND "id•<par1>" != "id•" AND "id•<par1>" != "id•0" AND "id•<par1>" = "id•<string_enigma•serpentTrade•payer>" AND "t•<par2>" != "t•"'
+  poke:
+  - prefab: NpcTalk
+    maxDistance: 16
+    maxHeight: 500
+    limit: 1
+    filters:
+    - isCoinTrader
+    - string, enigma•coinDeal•id, <string_enigma•serpentTrade•contract>
+    - string, enigma•coinDeal•payerCid, <string_enigma•serpentTrade•payer>
+    pars: enigma•serpentTrade•repairOwed, <string_enigma•serpentTrade•contract>, <string_enigma•serpentTrade•payer>, <par3>
+  - target: <par2>
+    delay: 0.12
+    pars: enigma•serpentTrade•claimOwed, <par1>, <string_enigma•serpentTrade•contract>, <zdo>, <par3>
+- prefab: Player
+  type: poke, enigma•serpentTrade•claimOwed * * * *
+  condition: '"w•<par4>" != "w•" AND "w•<par4>" != "w•unbound" AND "w•<par4>" = "w•<globalkey_enigma•world•id=unbound>" AND "id•<par1>" != "id•" AND "id•<par1>" != "id•0" AND "id•<par1>" = "id•<cid>" AND "id•<par1>" = "id•<long_playerID>" AND <owner> != 0 AND <int_dead=0> = 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND "c•<par2>" != "c•" AND "t•<par3>" != "t•"'
+  poke:
+  - target: <par3>
+    pars: enigma•serpentTrade•armOwed, <par1>, <par2>, <par4>, <x>, <add_<z>_2>, <add_<y>_0.2>
+- prefab: Skull2
+  type: poke, enigma•serpentTrade•armOwed * * * * * *
+  filters:
+  - int, enigma•serpentTrade•prespawn, 1
+  - int, enigma•serpentTrade•phase, 3
+  - string, enigma•serpentTrade•world, <globalkey_enigma•world•id=unbound>
+  condition: '"w•<par3>" != "w•" AND "w•<par3>" != "w•unbound" AND "w•<par3>" = "w•<globalkey_enigma•world•id=unbound>" AND "id•<par1>" != "id•" AND "id•<par1>" != "id•0" AND "id•<par1>" = "id•<string_enigma•serpentTrade•payer>" AND "c•<par2>" = "c•<string_enigma•serpentTrade•contract>" AND "c•<par2>" != "c•" AND "stock•<string_enigma•serpentTrade•stock>" != "stock•"'
+  bannedObjects:
+  - prefab: NpcTalk
+    maxDistance: 16
+    maxHeight: 500
+    filters:
+    - isCoinTrader
+    - string, enigma•coinDeal•id, <string_enigma•serpentTrade•contract>
+    - string, enigma•coinDeal•payerCid, <string_enigma•serpentTrade•payer>
+  bannedObjectsLimit: 1
+  data: enigma•serpentTrade•deliverAtBuyer
+  injectData: true
+  triggerRules: false
+  spawn:
+  - prefab: fx_JotunWitch_LightningBolt_Trigger
+    data: enigma•serpentTrade•buyerLightningPosition
+    triggerRules: false
+  poke:
+  - self: true
+    parameter: enigma•serpentTrade•publish
+    delay: 0.65
+  - self: true
+    parameter: enigma•serpentTrade•resume
+    delay: 3.1
+- name: enigma•serpentTrade•deliverAtBuyer
+  ints:
+  - enigma•serpentTrade•phase, 1
+  strings:
+  - enigma•serpentTrade•dest, <lerp_0_<par4> <par5> <par6>_1>
+
+- name: enigma•serpentTrade•buyerLightningPosition
+  position: <par4>,<par5>,<par6>
+
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxAshLandsBuilder
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 5
+  - Container.m_width, 6
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.AshlandsBuilderBox.285de7d733a8>
+  - tfAFK•run, <string_tfAFK•run>
+  - tfAFK•world, <string_tfAFK•world>
+  - tfAFK•ownerKey, afk•<string_tfAFK•run>•<int_tfAFK•case>•<int_tfAFK•generation>
+  longs:
+  - tfAFK•expires, <long_tfAFK•expires>
+  itemAmount: 5;9
+  items:
+  - prefab: Blackwood
+    chance: 0.75
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Blackwood
+    chance: 0.75
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Blackwood
+    chance: 0.75
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Blackwood
+    chance: 0.75
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Blackwood
+    chance: 0.75
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Blackwood
+    chance: 0.75
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Blackwood
+    chance: 0.75
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Blackwood
+    chance: 0.75
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Grausten
+    chance: 0.75
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Grausten
+    chance: 0.75
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Grausten
+    chance: 0.75
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Grausten
+    chance: 0.75
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Crystal
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Crystal
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Tar
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Tar
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Grausten
+    chance: 0.75
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Grausten
+    chance: 0.75
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Grausten
+    chance: 0.75
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Grausten
+    chance: 0.75
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Crystal
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Tar
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Crystal
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Tar
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Grausten, Blackwood, FineWood, Stone
+    stack: 20;45
+    pickedUp: true
+  - prefab: CharredBone, IronNails, FlametalOreNew, SulfurStone
+    stack: 8;18
+    pickedUp: true
+  - pos: 2, 0
+    prefab: Vineberry, ProustitePowder, Bilebag, AskHide
+    stack: 3;10
+    chance: 0.55
+    pickedUp: true
+  - pos: 3, 0
+    prefab: PickaxeIron
+    stack: 1
+    chance: 0.0005
+    quality: 256
+    durability: 51200
+    crafterID: 123123123
+    crafterName: <enigmaText.Label.CrafterName.EnigmaMetalMasherItSpeaksInSparksAndAnswers>❖ ────</size></color></color></size></color>
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxAshwood
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 3
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofAshwood.93a26f24e031>
+  - tfAFK•run, <string_tfAFK•run>
+  - tfAFK•world, <string_tfAFK•world>
+  - tfAFK•ownerKey, afk•<string_tfAFK•run>•<int_tfAFK•case>•<int_tfAFK•generation>
+  itemAmount: 2;4
+  items:
+  - prefab: Blackwood
+    stack: 50
+    pickedUp: true
+  - prefab: Blackwood
+    stack: 50
+    pickedUp: true
+  - prefab: Blackwood
+    stack: 50
+    pickedUp: true
+  - prefab: Blackwood
+    stack: 50
+    pickedUp: true
+  - prefab: Blackwood
+    stack: 50
+    pickedUp: true
+  - prefab: Blackwood
+    stack: 50
+    pickedUp: true
+  - prefab: Grausten, RoundLog, FineWood, Tar
+    stack: 12;30
+    pickedUp: true
+  - pos: 1, 2
+    prefab: IronNails, Crystal, CharredBone
+    stack: 6;15
+    chance: 0.4
+    pickedUp: true
+  longs:
+  - tfAFK•expires, <long_tfAFK•expires>
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxBlackForestBuilder
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 5
+  - Container.m_width, 5
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BlackForestBuilderBox.e41cd2721167>
+  - tfAFK•run, <string_tfAFK•run>
+  - tfAFK•world, <string_tfAFK•world>
+  - tfAFK•ownerKey, afk•<string_tfAFK•run>•<int_tfAFK•case>•<int_tfAFK•generation>
+  longs:
+  - tfAFK•expires, <long_tfAFK•expires>
+  itemAmount: 5;9
+  items:
+  - prefab: Stone
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: RoundLog
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Crystal
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Tar
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Tar
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Crystal
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: IronScrap
+    stack: 30
+    durability: 100.0
+    pickedUp: true
+  - prefab: RoundLog, FineWood, Wood, Resin
+    stack: 20;45
+    pickedUp: true
+  - prefab: CopperOre, TinOre, BronzeNails, Flint
+    stack: 8;18
+    pickedUp: true
+  - pos: 2, 0
+    prefab: SurtlingCore, Chain, PineCone, CarrotSeeds
+    stack: 1
+    chance: 0.55
+    pickedUp: true
+  - pos: 3, 0
+    prefab: Cultivator
+    stack: 1
+    chance: 0.0005
+    quality: 256
+    durability: 51200
+    crafterID: 123123123
+    crafterName: <enigmaText.Label.CrafterName.EnigmaGardenSGloryALongLastingCultivatorFor>❖ ────</size></color></color></size></color>
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxBlackMarble
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 3
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofBlackMarble.ad45b0697cb8>
+  - tfAFK•run, <string_tfAFK•run>
+  - tfAFK•world, <string_tfAFK•world>
+  - tfAFK•ownerKey, afk•<string_tfAFK•run>•<int_tfAFK•case>•<int_tfAFK•generation>
+  itemAmount: 2;4
+  items:
+  - prefab: BlackMarble
+    stack: 50
+    pickedUp: true
+  - prefab: BlackMarble
+    stack: 50
+    pickedUp: true
+  - prefab: BlackMarble
+    stack: 50
+    pickedUp: true
+  - prefab: BlackMarble
+    stack: 50
+    pickedUp: true
+  - prefab: BlackMarble
+    stack: 50
+    pickedUp: true
+  - prefab: BlackMarble
+    stack: 50
+    pickedUp: true
+  - prefab: YggdrasilWood, Crystal, JuteBlue, FineWood
+    stack: 8;20
+    pickedUp: true
+  - pos: 1, 2
+    prefab: CopperScrap, IronScrap, Coal
+    stack: 4;12
+    chance: 0.4
+    pickedUp: true
+  longs:
+  - tfAFK•expires, <long_tfAFK•expires>
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxCrystal
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 3
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofCrystal.fd3fedf8693b>
+  itemAmount: 2;4
+  items:
+  - prefab: Crystal
+    stack: 50
+    pickedUp: true
+  - prefab: Crystal
+    stack: 50
+    pickedUp: true
+  - prefab: Crystal
+    stack: 50
+    pickedUp: true
+  - prefab: Crystal
+    stack: 50
+    pickedUp: true
+  - prefab: Crystal
+    stack: 50
+    pickedUp: true
+  - prefab: Crystal
+    stack: 50
+    pickedUp: true
+  - prefab: Stone, Obsidian, SilverOre, Grausten
+    stack: 6;18
+    pickedUp: true
+  - pos: 1, 2
+    prefab: Coal, FineWood, Tar
+    stack: 8;20
+    chance: 0.4
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxEitr
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 3
+  - Container.m_width, 2
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofEitrSupplies.b3eb892b6cb8>
+  items:
+  - pos: 0, 1
+    prefab: Ruby
+    stack: 3
+    durability: 100.0
+    pickedUp: true
+  - pos: 1, 0
+    prefab: YggdrasilPorridge
+    stack: 10
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 0
+    prefab: YggdrasilPorridge
+    stack: 10
+    durability: 100.0
+    pickedUp: true
+  - pos: 1, 1
+    prefab: SilverNecklace
+    stack: 1
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 2
+    prefab: MushroomMagecap, SeekerAspic, MagicallyStuffedShroom, MeadEitrMinor
+    stack: 3;8
+    pickedUp: true
+  - pos: 1, 2
+    prefab: MushroomJotunPuffs, RoyalJelly, Sap
+    stack: 5;12
+    chance: 0.4
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxFireArrow•ammo0
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 4
+  - Container.m_width, 2
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofFireArrows.f49e7e506742>
+  items:
+  - pos: 0, 1
+    prefab: ArrowFire
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowFire.Tooltip>
+    crafterID: 123123123
+  - pos: 1, 1
+    prefab: ArrowFire
+    chance: 0.5
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowFire.Tooltip>
+    crafterID: 123123123
+  - pos: 1, 0
+    prefab: Tar
+    stack: 25
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 0
+    prefab: AmberPearl
+    stack: 1
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 2
+    prefab: ArrowBronze
+    stack: 20;40
+    pickedUp: true
+  - pos: 1, 2
+    prefab: Feathers, Resin, Coal
+    stack: 4;12
+    chance: 0.4
+    pickedUp: true
+  - pos: 0, 3
+    prefab: Grausten, Blackwood, CharredBone, Sulfur
+    stack: 1;3
+    pickedUp: true
+  - pos: 1, 3
+    prefab: MeadHealthMajor, MeadStaminaLingering, MeadEitrLingering, MashedMeat
+    stack: 1;2
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxFireArrow•ammo1
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 4
+  - Container.m_width, 2
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofFireArrows.f49e7e506742>
+  items:
+  - pos: 0, 1
+    prefab: ArrowFire
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowFire.Tooltip>
+    crafterID: 123123123
+  - pos: 1, 1
+    prefab: ArrowFire
+    chance: 0.5
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowFire.Tooltip>
+    crafterID: 123123123
+  - pos: 1, 0
+    prefab: Tar
+    stack: 25
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 0
+    prefab: AmberPearl
+    stack: 1
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 2
+    prefab: ArrowObsidian
+    stack: 20;40
+    pickedUp: true
+  - pos: 1, 2
+    prefab: Feathers, Resin, Coal
+    stack: 4;12
+    chance: 0.4
+    pickedUp: true
+  - pos: 0, 3
+    prefab: Grausten, Blackwood, CharredBone, Sulfur
+    stack: 1;3
+    pickedUp: true
+  - pos: 1, 3
+    prefab: MeadHealthMajor, MeadStaminaLingering, MeadEitrLingering, MashedMeat
+    stack: 1;2
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxFireArrow•ammo2
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 4
+  - Container.m_width, 2
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofFireArrows.f49e7e506742>
+  items:
+  - pos: 0, 1
+    prefab: ArrowFire
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowFire.Tooltip>
+    crafterID: 123123123
+  - pos: 1, 1
+    prefab: ArrowFire
+    chance: 0.5
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowFire.Tooltip>
+    crafterID: 123123123
+  - pos: 1, 0
+    prefab: Tar
+    stack: 25
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 0
+    prefab: AmberPearl
+    stack: 1
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 2
+    prefab: ArrowCarapace
+    stack: 20;40
+    pickedUp: true
+  - pos: 1, 2
+    prefab: Feathers, Resin, Coal
+    stack: 4;12
+    chance: 0.4
+    pickedUp: true
+  - pos: 0, 3
+    prefab: Grausten, Blackwood, CharredBone, Sulfur
+    stack: 1;3
+    pickedUp: true
+  - pos: 1, 3
+    prefab: MeadHealthMajor, MeadStaminaLingering, MeadEitrLingering, MashedMeat
+    stack: 1;2
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxFireArrow•ammo3
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 4
+  - Container.m_width, 2
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofFireArrows.f49e7e506742>
+  items:
+  - pos: 0, 1
+    prefab: ArrowFire
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowFire.Tooltip>
+    crafterID: 123123123
+  - pos: 1, 1
+    prefab: ArrowFire
+    chance: 0.5
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowFire.Tooltip>
+    crafterID: 123123123
+  - pos: 1, 0
+    prefab: Tar
+    stack: 25
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 0
+    prefab: AmberPearl
+    stack: 1
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 2
+    prefab: BoltIron
+    stack: 20;40
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.BoltIron.Tooltip>
+    crafterID: 123123123
+  - pos: 1, 2
+    prefab: Feathers, Resin, Coal
+    stack: 4;12
+    chance: 0.4
+    pickedUp: true
+  - pos: 0, 3
+    prefab: Grausten, Blackwood, CharredBone, Sulfur
+    stack: 1;3
+    pickedUp: true
+  - pos: 1, 3
+    prefab: MeadHealthMajor, MeadStaminaLingering, MeadEitrLingering, MashedMeat
+    stack: 1;2
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxFrostArrow•ammo0
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 4
+  - Container.m_width, 2
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofFrostArrows.dd10adc74adb>
+  items:
+  - pos: 1, 1
+    prefab: ArrowFrost
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowFrost.Tooltip>
+    crafterID: 123123123
+  - pos: 1, 0
+    prefab: AmberPearl
+    stack: 1
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 1
+    prefab: ArrowFrost
+    chance: 0.5
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowFrost.Tooltip>
+    crafterID: 123123123
+  - pos: 0, 0
+    prefab: Ruby
+    stack: 5
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 2
+    prefab: ArrowObsidian
+    stack: 20;40
+    pickedUp: true
+  - pos: 1, 2
+    prefab: FreezeGland, Obsidian, Feathers
+    stack: 4;12
+    chance: 0.4
+    pickedUp: true
+  - pos: 0, 3
+    prefab: WolfPelt, Crystal, SilverOre, IronNails
+    stack: 1;3
+    pickedUp: true
+  - pos: 1, 3
+    prefab: MeadFrostResist, WolfJerky, Eyescream, OnionSoup
+    stack: 1;2
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxFrostArrow•ammo1
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 4
+  - Container.m_width, 2
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofFrostArrows.dd10adc74adb>
+  items:
+  - pos: 1, 1
+    prefab: ArrowFrost
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowFrost.Tooltip>
+    crafterID: 123123123
+  - pos: 1, 0
+    prefab: AmberPearl
+    stack: 1
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 1
+    prefab: ArrowFrost
+    chance: 0.5
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowFrost.Tooltip>
+    crafterID: 123123123
+  - pos: 0, 0
+    prefab: Ruby
+    stack: 5
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 2
+    prefab: ArrowSilver
+    stack: 20;40
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowSilver.Tooltip>
+    crafterID: 123123123
+  - pos: 1, 2
+    prefab: FreezeGland, Obsidian, Feathers
+    stack: 4;12
+    chance: 0.4
+    pickedUp: true
+  - pos: 0, 3
+    prefab: WolfPelt, Crystal, SilverOre, IronNails
+    stack: 1;3
+    pickedUp: true
+  - pos: 1, 3
+    prefab: MeadFrostResist, WolfJerky, Eyescream, OnionSoup
+    stack: 1;2
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxFrostArrow•ammo2
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 4
+  - Container.m_width, 2
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofFrostArrows.dd10adc74adb>
+  items:
+  - pos: 1, 1
+    prefab: ArrowFrost
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowFrost.Tooltip>
+    crafterID: 123123123
+  - pos: 1, 0
+    prefab: AmberPearl
+    stack: 1
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 1
+    prefab: ArrowFrost
+    chance: 0.5
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowFrost.Tooltip>
+    crafterID: 123123123
+  - pos: 0, 0
+    prefab: Ruby
+    stack: 5
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 2
+    prefab: ArrowNeedle
+    stack: 20;40
+    pickedUp: true
+  - pos: 1, 2
+    prefab: FreezeGland, Obsidian, Feathers
+    stack: 4;12
+    chance: 0.4
+    pickedUp: true
+  - pos: 0, 3
+    prefab: WolfPelt, Crystal, SilverOre, IronNails
+    stack: 1;3
+    pickedUp: true
+  - pos: 1, 3
+    prefab: MeadFrostResist, WolfJerky, Eyescream, OnionSoup
+    stack: 1;2
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxFrostArrow•ammo3
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 4
+  - Container.m_width, 2
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofFrostArrows.dd10adc74adb>
+  items:
+  - pos: 1, 1
+    prefab: ArrowFrost
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowFrost.Tooltip>
+    crafterID: 123123123
+  - pos: 1, 0
+    prefab: AmberPearl
+    stack: 1
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 1
+    prefab: ArrowFrost
+    chance: 0.5
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowFrost.Tooltip>
+    crafterID: 123123123
+  - pos: 0, 0
+    prefab: Ruby
+    stack: 5
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 2
+    prefab: BoltBlackmetal
+    stack: 20;40
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.BoltBlackmetal.Tooltip>
+    crafterID: 123123123
+  - pos: 1, 2
+    prefab: FreezeGland, Obsidian, Feathers
+    stack: 4;12
+    chance: 0.4
+    pickedUp: true
+  - pos: 0, 3
+    prefab: WolfPelt, Crystal, SilverOre, IronNails
+    stack: 1;3
+    pickedUp: true
+  - pos: 1, 3
+    prefab: MeadFrostResist, WolfJerky, Eyescream, OnionSoup
+    stack: 1;2
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxGrausten
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 3
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofGrausten.22308c6d481a>
+  - tfAFK•run, <string_tfAFK•run>
+  - tfAFK•world, <string_tfAFK•world>
+  - tfAFK•ownerKey, afk•<string_tfAFK•run>•<int_tfAFK•case>•<int_tfAFK•generation>
+  itemAmount: 2;4
+  items:
+  - prefab: Grausten
+    stack: 50
+    pickedUp: true
+  - prefab: Grausten
+    stack: 50
+    pickedUp: true
+  - prefab: Grausten
+    stack: 50
+    pickedUp: true
+  - prefab: Grausten
+    stack: 50
+    pickedUp: true
+  - prefab: Grausten
+    stack: 50
+    pickedUp: true
+  - prefab: Grausten
+    stack: 50
+    pickedUp: true
+  - prefab: Blackwood, Stone, BlackMarble, Crystal
+    stack: 12;35
+    pickedUp: true
+  - pos: 1, 2
+    prefab: IronNails, FlametalOreNew, Tar
+    stack: 6;15
+    chance: 0.4
+    pickedUp: true
+  longs:
+  - tfAFK•expires, <long_tfAFK•expires>
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxHealth
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 3
+  - Container.m_width, 2
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofHealthSupplies.347dd095b9e1>
+  items:
+  - pos: 0, 1
+    prefab: Ruby
+    stack: 1
+    durability: 100.0
+    pickedUp: true
+  - pos: 1, 0
+    prefab: FishWraps
+    stack: 10
+    durability: 100.0
+    pickedUp: true
+  - pos: 1, 1
+    prefab: AmberPearl
+    stack: 1
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 0
+    prefab: FishWraps
+    stack: 10
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 2
+    prefab: DeerStew, Sausages, WolfJerky, CookedHareMeat
+    stack: 4;10
+    pickedUp: true
+  - pos: 1, 2
+    prefab: MeadHealthMinor, MeadHealthMedium
+    stack: 2;5
+    chance: 0.4
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxMeadowsBuilder
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 5
+  - Container.m_width, 5
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.MeadowsBuilderBox.e4e3f67f82fc>
+  - tfAFK•run, <string_tfAFK•run>
+  - tfAFK•world, <string_tfAFK•world>
+  - tfAFK•ownerKey, afk•<string_tfAFK•run>•<int_tfAFK•case>•<int_tfAFK•generation>
+  longs:
+  - tfAFK•expires, <long_tfAFK•expires>
+  itemAmount: 5;9
+  items:
+  - prefab: Wood
+    chance: 0.5454545
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    chance: 0.5454545
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    chance: 0.5454545
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    chance: 0.5454545
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    chance: 0.5454545
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: FineWood
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    chance: 0.5454545
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: FineWood
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    chance: 0.5454545
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    chance: 0.5454545
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    chance: 0.5454545
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    chance: 0.5454545
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: FineWood
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    chance: 0.5454545
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: FineWood
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood, FineWood, Flint, LeatherScraps
+    stack: 15;30
+    pickedUp: true
+  - prefab: Honey, Resin, Dandelion, DeerHide
+    stack: 6;15
+    pickedUp: true
+  - pos: 2, 0
+    prefab: BeechSeeds, BirchSeeds, Acorn, QueenBee
+    stack: 1
+    chance: 0.55
+    pickedUp: true
+  - pos: 3, 0
+    prefab: Hammer
+    stack: 1
+    chance: 0.0005
+    quality: 256
+    durability: 51200
+    crafterID: 123123123
+    crafterName: <enigmaText.Label.CrafterName.EnigmaCarpenterSHammerAHammerWithAStubborn>❖ ────</size></color></color></size></color>
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxMistlandsBuilder
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 5
+  - Container.m_width, 6
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.MistlandsBuilderBox.d92525266e1f>
+  - tfAFK•run, <string_tfAFK•run>
+  - tfAFK•world, <string_tfAFK•world>
+  - tfAFK•ownerKey, afk•<string_tfAFK•run>•<int_tfAFK•case>•<int_tfAFK•generation>
+  longs:
+  - tfAFK•expires, <long_tfAFK•expires>
+  itemAmount: 5;9
+  items:
+  - prefab: BlackMarble
+    chance: 0.75
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: BlackMarble
+    chance: 0.75
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: BlackMarble
+    chance: 0.75
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: YggdrasilWood
+    chance: 0.5
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: YggdrasilWood
+    chance: 0.5
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: YggdrasilWood
+    chance: 0.5
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: YggdrasilWood
+    chance: 0.5
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: YggdrasilWood
+    chance: 0.5
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: YggdrasilWood
+    chance: 0.5
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Tar
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: BlackMarble
+    chance: 0.75
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: BlackMarble
+    chance: 0.75
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: BlackMarble
+    chance: 0.75
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: BlackMarble
+    chance: 0.75
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: YggdrasilWood
+    chance: 0.5
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: YggdrasilWood
+    chance: 0.5
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: YggdrasilWood
+    chance: 0.5
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: YggdrasilWood
+    chance: 0.5
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: YggdrasilWood
+    chance: 0.5
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: YggdrasilWood
+    chance: 0.5
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: BlackMarble
+    chance: 0.75
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Tar
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Crystal
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Crystal
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: BlackMarble, YggdrasilWood, FineWood, Stone
+    stack: 20;45
+    pickedUp: true
+  - prefab: JuteBlue, CopperScrap, IronNails, Sap
+    stack: 8;18
+    pickedUp: true
+  - pos: 2, 0
+    prefab: MushroomJotunPuffs, MushroomMagecap, Softtissue, RoyalJelly
+    stack: 3;10
+    chance: 0.55
+    pickedUp: true
+  - pos: 3, 0
+    prefab: Hammer
+    stack: 1
+    chance: 0.0005
+    quality: 256
+    durability: 51200
+    crafterID: 123123123
+    crafterName: <enigmaText.Label.CrafterName.EnigmaCarpenterSHammerAHammerWithAStubborn>❖ ────</size></color></color></size></color>
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxMountainBuilder
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 5
+  - Container.m_width, 6
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.MountainBuilderBox.8ec6dca1623b>
+  - tfAFK•run, <string_tfAFK•run>
+  - tfAFK•world, <string_tfAFK•world>
+  - tfAFK•ownerKey, afk•<string_tfAFK•run>•<int_tfAFK•case>•<int_tfAFK•generation>
+  longs:
+  - tfAFK•expires, <long_tfAFK•expires>
+  itemAmount: 5;9
+  items:
+  - prefab: Stone
+    chance: 0.6
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.6
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.6
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.6
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.6
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.6
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.6
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.6
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.6
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.6
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    chance: 0.4285714
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone, Crystal, FineWood, Obsidian
+    stack: 16;38
+    pickedUp: true
+  - prefab: SilverOre, IronNails, WolfPelt, Coal
+    stack: 8;18
+    pickedUp: true
+  - pos: 2, 0
+    prefab: WolfHairBundle, OnionSeeds, FreezeGland, FrostCore
+    stack: 1
+    chance: 0.55
+    pickedUp: true
+  - pos: 3, 0
+    prefab: PickaxeIron
+    stack: 1
+    chance: 0.0005
+    quality: 256
+    durability: 51200
+    crafterID: 123123123
+    crafterName: <enigmaText.Label.CrafterName.EnigmaMetalMasherItSpeaksInSparksAndAnswers>❖ ────</size></color></color></size></color>
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxPlainsBuilder
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 5
+  - Container.m_width, 6
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.PlainsBuilderBox.534cab56e136>
+  - tfAFK•run, <string_tfAFK•run>
+  - tfAFK•world, <string_tfAFK•world>
+  - tfAFK•ownerKey, afk•<string_tfAFK•run>•<int_tfAFK•case>•<int_tfAFK•generation>
+  vecs:
+  - vel, 0.00487,-0.00149,-0.00538
+  - body_vel, 0.00487,-0.00149,-0.00538
+  - body_avel, -0.00831,-0.01309,-0.00005
+  longs:
+  - tfAFK•expires, <long_tfAFK•expires>
+  itemAmount: 5;9
+  items:
+  - prefab: FineWood
+    chance: 0.5
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: FineWood
+    chance: 0.5
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: FineWood
+    chance: 0.5
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: FineWood
+    chance: 0.5
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: FineWood
+    chance: 0.5
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: FineWood
+    chance: 0.5
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: FineWood
+    chance: 0.5
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: FineWood
+    chance: 0.5
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: FineWood
+    chance: 0.5
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: FineWood
+    chance: 0.5
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: FineWood
+    chance: 0.5
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: FineWood
+    chance: 0.5
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: BronzeScrap
+    stack: 30
+    durability: 100.0
+    pickedUp: true
+  - prefab: BronzeScrap
+    stack: 30
+    durability: 100.0
+    pickedUp: true
+  - prefab: IronScrap
+    stack: 30
+    durability: 100.0
+    pickedUp: true
+  - prefab: IronScrap
+    stack: 30
+    durability: 100.0
+    pickedUp: true
+  - prefab: CopperOre
+    stack: 30
+    durability: 100.0
+    pickedUp: true
+  - prefab: CopperOre
+    stack: 30
+    durability: 100.0
+    pickedUp: true
+  - prefab: Tar, FineWood, Stone, Wood
+    stack: 20;45
+    pickedUp: true
+  - prefab: BlackMetalScrap, IronNails, LoxPelt, LinenThread
+    stack: 8;18
+    pickedUp: true
+  - pos: 2, 0
+    prefab: Flax, Barley, Cloudberry, JuteRed
+    stack: 5;15
+    chance: 0.55
+    pickedUp: true
+  - pos: 3, 0
+    prefab: Cultivator
+    stack: 1
+    chance: 0.0005
+    quality: 256
+    durability: 51200
+    crafterID: 123123123
+    crafterName: <enigmaText.Label.CrafterName.EnigmaGardenSGloryALongLastingCultivatorFor>❖ ────</size></color></color></size></color>
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxPoisonArrow•ammo0
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 4
+  - Container.m_width, 2
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofPoisonArrows.58c8643d0238>
+  items:
+  - pos: 0, 0
+    prefab: ArrowPoison
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowPoison.Tooltip>
+    crafterID: 123123123
+  - pos: 1, 0
+    prefab: ArrowPoison
+    chance: 0.5
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowPoison.Tooltip>
+    crafterID: 123123123
+  - pos: 1, 1
+    prefab: AmberPearl
+    stack: 1
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 1
+    prefab: SilverNecklace
+    stack: 1
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 2
+    prefab: ArrowFlint
+    stack: 20;40
+    pickedUp: true
+  - pos: 1, 2
+    prefab: Feathers, Ooze, Resin
+    stack: 4;12
+    chance: 0.4
+    pickedUp: true
+  - pos: 0, 3
+    prefab: Guck, Chain, ElderBark, IronScrap
+    stack: 1;3
+    pickedUp: true
+  - pos: 1, 3
+    prefab: MeadPoisonResist, Sausages, BlackSoup, TurnipStew
+    stack: 1;2
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxPoisonArrow•ammo1
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 4
+  - Container.m_width, 2
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofPoisonArrows.58c8643d0238>
+  items:
+  - pos: 0, 0
+    prefab: ArrowPoison
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowPoison.Tooltip>
+    crafterID: 123123123
+  - pos: 1, 0
+    prefab: ArrowPoison
+    chance: 0.5
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowPoison.Tooltip>
+    crafterID: 123123123
+  - pos: 1, 1
+    prefab: AmberPearl
+    stack: 1
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 1
+    prefab: SilverNecklace
+    stack: 1
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 2
+    prefab: ArrowBronze
+    stack: 20;40
+    pickedUp: true
+  - pos: 1, 2
+    prefab: Feathers, Ooze, Resin
+    stack: 4;12
+    chance: 0.4
+    pickedUp: true
+  - pos: 0, 3
+    prefab: Guck, Chain, ElderBark, IronScrap
+    stack: 1;3
+    pickedUp: true
+  - pos: 1, 3
+    prefab: MeadPoisonResist, Sausages, BlackSoup, TurnipStew
+    stack: 1;2
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxPoisonArrow•ammo2
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 4
+  - Container.m_width, 2
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofPoisonArrows.58c8643d0238>
+  items:
+  - pos: 0, 0
+    prefab: ArrowPoison
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowPoison.Tooltip>
+    crafterID: 123123123
+  - pos: 1, 0
+    prefab: ArrowPoison
+    chance: 0.5
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowPoison.Tooltip>
+    crafterID: 123123123
+  - pos: 1, 1
+    prefab: AmberPearl
+    stack: 1
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 1
+    prefab: SilverNecklace
+    stack: 1
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 2
+    prefab: ArrowIron
+    stack: 20;40
+    pickedUp: true
+  - pos: 1, 2
+    prefab: Feathers, Ooze, Resin
+    stack: 4;12
+    chance: 0.4
+    pickedUp: true
+  - pos: 0, 3
+    prefab: Guck, Chain, ElderBark, IronScrap
+    stack: 1;3
+    pickedUp: true
+  - pos: 1, 3
+    prefab: MeadPoisonResist, Sausages, BlackSoup, TurnipStew
+    stack: 1;2
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxPoisonArrow•ammo3
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 4
+  - Container.m_width, 2
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofPoisonArrows.58c8643d0238>
+  items:
+  - pos: 0, 0
+    prefab: ArrowPoison
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowPoison.Tooltip>
+    crafterID: 123123123
+  - pos: 1, 0
+    prefab: ArrowPoison
+    chance: 0.5
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowPoison.Tooltip>
+    crafterID: 123123123
+  - pos: 1, 1
+    prefab: AmberPearl
+    stack: 1
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 1
+    prefab: SilverNecklace
+    stack: 1
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 2
+    prefab: BoltIron
+    stack: 20;40
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.BoltIron.Tooltip>
+    crafterID: 123123123
+  - pos: 1, 2
+    prefab: Feathers, Ooze, Resin
+    stack: 4;12
+    chance: 0.4
+    pickedUp: true
+  - pos: 0, 3
+    prefab: Guck, Chain, ElderBark, IronScrap
+    stack: 1;3
+    pickedUp: true
+  - pos: 1, 3
+    prefab: MeadPoisonResist, Sausages, BlackSoup, TurnipStew
+    stack: 1;2
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxSilverArrow•ammo0
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 4
+  - Container.m_width, 2
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofSilverArrows.797d5697a890>
+  items:
+  - pos: 1, 0
+    prefab: AmberPearl
+    stack: 1
+    durability: 100.0
+    pickedUp: true
+  - pos: 1, 1
+    prefab: ArrowSilver
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowSilver.Tooltip>
+    crafterID: 123123123
+  - pos: 0, 1
+    prefab: ArrowSilver
+    chance: 0.5
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowSilver.Tooltip>
+    crafterID: 123123123
+  - pos: 0, 0
+    prefab: Amber
+    stack: 12
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 2
+    prefab: ArrowIron
+    stack: 20;40
+    pickedUp: true
+  - pos: 1, 2
+    prefab: Feathers, Obsidian, SilverOre
+    stack: 4;12
+    chance: 0.4
+    pickedUp: true
+  - pos: 0, 3
+    prefab: WolfPelt, Crystal, BronzeNails, WolfFang
+    stack: 1;3
+    pickedUp: true
+  - pos: 1, 3
+    prefab: MeadFrostResist, WolfJerky, Eyescream, OnionSoup
+    stack: 1;2
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxSilverArrow•ammo1
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 4
+  - Container.m_width, 2
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofSilverArrows.797d5697a890>
+  items:
+  - pos: 1, 0
+    prefab: AmberPearl
+    stack: 1
+    durability: 100.0
+    pickedUp: true
+  - pos: 1, 1
+    prefab: ArrowSilver
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowSilver.Tooltip>
+    crafterID: 123123123
+  - pos: 0, 1
+    prefab: ArrowSilver
+    chance: 0.5
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowSilver.Tooltip>
+    crafterID: 123123123
+  - pos: 0, 0
+    prefab: Amber
+    stack: 12
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 2
+    prefab: ArrowObsidian
+    stack: 20;40
+    pickedUp: true
+  - pos: 1, 2
+    prefab: Feathers, Obsidian, SilverOre
+    stack: 4;12
+    chance: 0.4
+    pickedUp: true
+  - pos: 0, 3
+    prefab: WolfPelt, Crystal, BronzeNails, WolfFang
+    stack: 1;3
+    pickedUp: true
+  - pos: 1, 3
+    prefab: MeadFrostResist, WolfJerky, Eyescream, OnionSoup
+    stack: 1;2
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxSilverArrow•ammo2
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 4
+  - Container.m_width, 2
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofSilverArrows.797d5697a890>
+  items:
+  - pos: 1, 0
+    prefab: AmberPearl
+    stack: 1
+    durability: 100.0
+    pickedUp: true
+  - pos: 1, 1
+    prefab: ArrowSilver
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowSilver.Tooltip>
+    crafterID: 123123123
+  - pos: 0, 1
+    prefab: ArrowSilver
+    chance: 0.5
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowSilver.Tooltip>
+    crafterID: 123123123
+  - pos: 0, 0
+    prefab: Amber
+    stack: 12
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 2
+    prefab: ArrowNeedle
+    stack: 20;40
+    pickedUp: true
+  - pos: 1, 2
+    prefab: Feathers, Obsidian, SilverOre
+    stack: 4;12
+    chance: 0.4
+    pickedUp: true
+  - pos: 0, 3
+    prefab: WolfPelt, Crystal, BronzeNails, WolfFang
+    stack: 1;3
+    pickedUp: true
+  - pos: 1, 3
+    prefab: MeadFrostResist, WolfJerky, Eyescream, OnionSoup
+    stack: 1;2
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxSilverArrow•ammo3
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 4
+  - Container.m_width, 2
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofSilverArrows.797d5697a890>
+  items:
+  - pos: 1, 0
+    prefab: AmberPearl
+    stack: 1
+    durability: 100.0
+    pickedUp: true
+  - pos: 1, 1
+    prefab: ArrowSilver
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowSilver.Tooltip>
+    crafterID: 123123123
+  - pos: 0, 1
+    prefab: ArrowSilver
+    chance: 0.5
+    stack: 100
+    durability: 100.0
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.ArrowSilver.Tooltip>
+    crafterID: 123123123
+  - pos: 0, 0
+    prefab: Amber
+    stack: 12
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 2
+    prefab: BoltIron
+    stack: 20;40
+    pickedUp: true
+    crafterName: <enigmaText.AmmoStamp.BoltIron.Tooltip>
+    crafterID: 123123123
+  - pos: 1, 2
+    prefab: Feathers, Obsidian, SilverOre
+    stack: 4;12
+    chance: 0.4
+    pickedUp: true
+  - pos: 0, 3
+    prefab: WolfPelt, Crystal, BronzeNails, WolfFang
+    stack: 1;3
+    pickedUp: true
+  - pos: 1, 3
+    prefab: MeadFrostResist, WolfJerky, Eyescream, OnionSoup
+    stack: 1;2
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxStamina
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 3
+  - Container.m_width, 2
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofStaminaSupplies.8e12a02ff37c>
+  items:
+  - pos: 1, 0
+    prefab: BloodPudding
+    stack: 10
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 0
+    prefab: BloodPudding
+    stack: 10
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 1
+    prefab: Ruby
+    stack: 1
+    durability: 100.0
+    pickedUp: true
+  - pos: 1, 1
+    prefab: Amber
+    stack: 5
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 2
+    prefab: Bread, TurnipStew, OnionSoup, Salad
+    stack: 4;10
+    pickedUp: true
+  - pos: 1, 2
+    prefab: MeadStaminaMinor, MeadStaminaMedium
+    stack: 2;5
+    chance: 0.4
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxStone
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 4
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofStone.c9fac398ad61>
+  - tfAFK•run, <string_tfAFK•run>
+  - tfAFK•world, <string_tfAFK•world>
+  - tfAFK•ownerKey, afk•<string_tfAFK•run>•<int_tfAFK•case>•<int_tfAFK•generation>
+  longs:
+  - tfAFK•expires, <long_tfAFK•expires>
+  itemAmount: 3;5
+  items:
+  - prefab: Stone
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Flint, Crystal, Obsidian, BlackMarble
+    stack: 8;24
+    pickedUp: true
+  - pos: 1, 3
+    prefab: IronNails, Wood, FineWood
+    stack: 6;20
+    chance: 0.4
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxSwampBuilderBox
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 5
+  - Container.m_width, 5
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.SwampBuilderBox.80b5a574d818>
+  - tfAFK•run, <string_tfAFK•run>
+  - tfAFK•world, <string_tfAFK•world>
+  - tfAFK•ownerKey, afk•<string_tfAFK•run>•<int_tfAFK•case>•<int_tfAFK•generation>
+  longs:
+  - tfAFK•expires, <long_tfAFK•expires>
+  itemAmount: 5;9
+  items:
+  - prefab: Stone
+    chance: 0.4
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Stone
+    chance: 0.4
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: ElderBark, RoundLog, FineWood, Wood
+    stack: 20;40
+    pickedUp: true
+  - prefab: Guck, IronScrap, Coal, IronNails
+    stack: 8;20
+    pickedUp: true
+  - pos: 2, 0
+    prefab: Chain, TurnipSeeds, Root, SurtlingCore
+    stack: 1
+    chance: 0.55
+    pickedUp: true
+  - pos: 3, 0
+    prefab: Hoe
+    stack: 1
+    chance: 0.0005
+    quality: 256
+    durability: 51200
+    crafterID: 123123123
+    crafterName: <enigmaText.Label.CrafterName.EnigmaAHeftyHoeBuiltForTurningRoughGround>❖ ────</size></color></color></size></color>
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxTar
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 3
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofTar.dd9c5548aba5>
+  itemAmount: 2;4
+  items:
+  - prefab: Tar
+    stack: 50
+    pickedUp: true
+  - prefab: Tar
+    stack: 50
+    pickedUp: true
+  - prefab: Tar
+    stack: 50
+    pickedUp: true
+  - prefab: Tar
+    stack: 50
+    pickedUp: true
+  - prefab: Tar
+    stack: 50
+    pickedUp: true
+  - prefab: Tar
+    stack: 50
+    pickedUp: true
+  - prefab: FineWood, Blackwood, RoundLog, Wood
+    stack: 12;28
+    pickedUp: true
+  - pos: 1, 2
+    prefab: JuteRed, JuteBlue, Crystal
+    stack: 5;15
+    chance: 0.4
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxTreasure
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 3
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofTreasure.319d394de729>
+  - tfAFK•run, <string_tfAFK•run>
+  - tfAFK•world, <string_tfAFK•world>
+  - tfAFK•ownerKey, afk•<string_tfAFK•run>•<int_tfAFK•case>•<int_tfAFK•generation>
+  longs:
+  - tfAFK•expires, <long_tfAFK•expires>
+  items:
+  - pos: 0, 1
+    prefab: SilverNecklace
+    stack: 20
+    durability: 100.0
+    pickedUp: true
+  - pos: 1, 1
+    prefab: AmberPearl
+    stack: 25
+    durability: 100.0
+    pickedUp: true
+  - pos: 2, 1
+    prefab: Ruby
+    stack: 20
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 0
+    prefab: GemstoneRed
+    stack: 5
+    durability: 100.0
+    pickedUp: true
+  - pos: 1, 0
+    prefab: GemstoneGreen
+    stack: 5
+    durability: 100.0
+    pickedUp: true
+  - pos: 2, 0
+    prefab: GemstoneBlue
+    stack: 5
+    durability: 100.0
+    pickedUp: true
+  - pos: 0, 2
+    prefab: Amber, Coins, SilverNecklace, Ruby
+    stack: 6;12
+    pickedUp: true
+  - pos: 1, 2
+    prefab: GemstoneRed, GemstoneBlue, GemstoneGreen
+    stack: 1;3
+    chance: 0.4
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•biomeBoxWood
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 4
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+  - Floating.m_waterLevelOffset, 0.5
+  - Floating.m_forceDistance, 1
+  - Floating.m_force, 0.5
+  - Floating.m_balanceForceFraction, 0.02
+  - Floating.m_damping, 0.05
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BoxofWood.adbfc84c466c>
+  - tfAFK•run, <string_tfAFK•run>
+  - tfAFK•world, <string_tfAFK•world>
+  - tfAFK•ownerKey, afk•<string_tfAFK•run>•<int_tfAFK•case>•<int_tfAFK•generation>
+  longs:
+  - tfAFK•expires, <long_tfAFK•expires>
+  itemAmount: 3;5
+  items:
+  - prefab: Wood
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: Wood
+    stack: 50
+    durability: 100.0
+    pickedUp: true
+  - prefab: FineWood, RoundLog, Stone, Resin
+    stack: 12;30
+    pickedUp: true
+  - pos: 1, 3
+    prefab: Tar, Crystal, BronzeNails
+    stack: 6;16
+    chance: 0.4
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateBaker
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 4
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BakersDelights.e46c651ce9b4>
+  itemAmount: 3;5
+  items:
+  - prefab: BloodPudding
+    stack: 10
+    pickedUp: true
+  - prefab: PiquantPie
+    stack: 10
+    pickedUp: true
+  - prefab: LoxPie
+    stack: 10
+    chance: 0.5
+    pickedUp: true
+  - prefab: RoastedCrustPie
+    stack: 10
+    pickedUp: true
+  - prefab: FishAndBread
+    stack: 10
+    pickedUp: true
+  - pos: 0, 3
+    prefab: Bread, SerpentStew, LoxPie, FishAndBread
+    stack: 4;10
+    pickedUp: true
+  - pos: 1, 3
+    prefab: BarleyFlour, Honey, Barley
+    stack: 8;20
+    chance: 0.45
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateBlackMetalBarsRoller•10
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 2
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, Crate of Black Metal Scrap
+  items:
+  - prefab: BlackMetalScrap
+    stack: 10
+    pickedUp: true
+    pos: 0, 0
+  - pos: 0, 1
+    prefab: Coal, FineWood, Tar, LinenThread
+    stack: 6;14
+    pickedUp: true
+  - pos: 1, 1
+    prefab: IronNails, Chain, BlackMetalScrap
+    stack: 2;5
+    chance: 0.45
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateBlackMetalBarsRoller•30
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 2
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, Crate of Black Metal Scrap
+  items:
+  - prefab: BlackMetalScrap
+    stack: 30
+    pickedUp: true
+    pos: 0, 0
+  - pos: 0, 1
+    prefab: Coal, FineWood, Tar, LinenThread
+    stack: 6;14
+    pickedUp: true
+  - pos: 1, 1
+    prefab: IronNails, Chain, BlackMetalScrap
+    stack: 2;5
+    chance: 0.45
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateBlackMetalBarsRoller•90
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 2
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, Crate of Black Metal Scrap
+  items:
+  - prefab: BlackMetalScrap
+    stack: 30
+    pickedUp: true
+    pos: 0, 0
+  - prefab: BlackMetalScrap
+    stack: 30
+    pickedUp: true
+    pos: 1, 0
+  - prefab: BlackMetalScrap
+    stack: 30
+    pickedUp: true
+    pos: 2, 0
+  - pos: 0, 1
+    prefab: Coal, FineWood, Tar, LinenThread
+    stack: 6;14
+    pickedUp: true
+  - pos: 1, 1
+    prefab: IronNails, Chain, BlackMetalScrap
+    stack: 2;5
+    chance: 0.45
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateBlueberries
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 3
+  - Container.m_width, 2
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.BlueberryHarvest.45f067d40140>
+  - tfAFK•run, <string_tfAFK•run>
+  - tfAFK•world, <string_tfAFK•world>
+  - tfAFK•ownerKey, afk•<string_tfAFK•run>•<int_tfAFK•case>•<int_tfAFK•generation>
+  itemAmount: 2;3
+  items:
+  - prefab: Blueberries
+    stack: 50
+    pickedUp: true
+  - prefab: Blueberries
+    stack: 50
+    pickedUp: true
+  - prefab: Blueberries
+    stack: 50
+    pickedUp: true
+  - prefab: Blueberries
+    stack: 50
+    pickedUp: true
+  - prefab: Raspberry, Honey, Thistle, Mushroom
+    stack: 8;18
+    pickedUp: true
+  - pos: 1, 2
+    prefab: CarrotSeeds, Dandelion, DeerMeat
+    stack: 1
+    chance: 0.45
+    pickedUp: true
+  longs:
+  - tfAFK•expires, <long_tfAFK•expires>
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateBrewer
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 4
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.MeadBaseComboPack.e67709cf6111>
+  itemAmount: 2;5
+  items:
+  - pos: 0, 1
+    prefab: MeadBaseHasty
+    pickedUp: true
+  - prefab: MeadBaseBugRepellent
+    chance: 0.5
+    pickedUp: true
+  - prefab: MeadBaseBzerker
+    pickedUp: true
+  - prefab: MeadBaseLightFoot
+    chance: 0.5
+    pickedUp: true
+  - prefab: MeadBaseTamer
+    chance: 0.5
+    pickedUp: true
+  - prefab: MeadBaseStrength
+    chance: 0.5
+    pickedUp: true
+  - prefab: MeadBaseSwimmer
+    chance: 0.5
+    pickedUp: true
+  - pos: 0, 3
+    prefab: Honey, Raspberry, Blueberries, Thistle
+    stack: 6;18
+    pickedUp: true
+  - pos: 1, 3
+    prefab: MeadHealthMinor, MeadStaminaMinor, MeadPoisonResist
+    stack: 2;5
+    chance: 0.45
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateBronzeBarsRoller•chest130•10
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 2
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.ChestofBronze.e17fa55b0e27>
+  items:
+  - prefab: Bronze
+    stack: 10
+    pickedUp: true
+    pos: 0, 0
+  - pos: 0, 1
+    prefab: Coal, FineWood, LeatherScraps, RoundLog
+    stack: 6;14
+    pickedUp: true
+  - pos: 1, 1
+    prefab: BronzeNails, SurtlingCore, Chain
+    stack: 2;5
+    chance: 0.45
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateBronzeBarsRoller•chest130•30
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 2
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.ChestofBronze.e17fa55b0e27>
+  items:
+  - prefab: Bronze
+    stack: 30
+    pickedUp: true
+    pos: 0, 0
+  - pos: 0, 1
+    prefab: Coal, FineWood, LeatherScraps, RoundLog
+    stack: 6;14
+    pickedUp: true
+  - pos: 1, 1
+    prefab: BronzeNails, SurtlingCore, Chain
+    stack: 2;5
+    chance: 0.45
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateBronzeBarsRoller•chest130•90
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 2
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.ChestofBronze.e17fa55b0e27>
+  items:
+  - prefab: Bronze
+    stack: 30
+    pickedUp: true
+    pos: 0, 0
+  - prefab: Bronze
+    stack: 30
+    pickedUp: true
+    pos: 1, 0
+  - prefab: Bronze
+    stack: 30
+    pickedUp: true
+    pos: 2, 0
+  - pos: 0, 1
+    prefab: Coal, FineWood, LeatherScraps, RoundLog
+    stack: 6;14
+    pickedUp: true
+  - pos: 1, 1
+    prefab: BronzeNails, SurtlingCore, Chain
+    stack: 2;5
+    chance: 0.45
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateCarpenter
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 4
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.FurnitureCraftingPack.3698f0f8c65f>
+  - tfAFK•run, <string_tfAFK•run>
+  - tfAFK•world, <string_tfAFK•world>
+  - tfAFK•ownerKey, afk•<string_tfAFK•run>•<int_tfAFK•case>•<int_tfAFK•generation>
+  itemAmount: 3;5
+  items:
+  - prefab: FineWood
+    stack: 50
+    pickedUp: true
+  - prefab: FineWood
+    stack: 50
+    pickedUp: true
+  - prefab: FineWood
+    stack: 50
+    pickedUp: true
+  - prefab: FineWood
+    stack: 50
+    pickedUp: true
+  - prefab: FineWood
+    stack: 50
+    pickedUp: true
+  - prefab: FineWood
+    stack: 50
+    pickedUp: true
+  - prefab: FineWood
+    stack: 50
+    pickedUp: true
+  - prefab: FineWood
+    stack: 50
+    pickedUp: true
+  - prefab: FineWood
+    stack: 50
+    pickedUp: true
+  - prefab: RoundLog, Wood, Stone, Blackwood
+    stack: 16;38
+    pickedUp: true
+  - pos: 1, 3
+    prefab: BronzeNails, IronNails, Resin, Tar
+    stack: 6;18
+    chance: 0.55
+    pickedUp: true
+  - pos: 2, 3
+    prefab: Hammer
+    stack: 1
+    chance: 0.0005
+    quality: 256
+    durability: 51200
+    crafterID: 123123123
+    crafterName: <enigmaText.Label.CrafterName.EnigmaCarpenterSHammerAHammerWithAStubborn>❖ ────</size></color></color></size></color>
+    pickedUp: true
+  longs:
+  - tfAFK•expires, <long_tfAFK•expires>
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateCopperBarsRoller•10
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 2
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, Crate of Copper Ore
+  items:
+  - prefab: CopperOre
+    stack: 10
+    pickedUp: true
+    pos: 0, 0
+  - pos: 0, 1
+    prefab: Coal, TinOre, Resin, FineWood
+    stack: 6;14
+    pickedUp: true
+  - pos: 1, 1
+    prefab: BronzeNails, SurtlingCore, Chain
+    stack: 2;5
+    chance: 0.45
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateCopperBarsRoller•30
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 2
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, Crate of Copper Ore
+  items:
+  - prefab: CopperOre
+    stack: 30
+    pickedUp: true
+    pos: 0, 0
+  - pos: 0, 1
+    prefab: Coal, TinOre, Resin, FineWood
+    stack: 6;14
+    pickedUp: true
+  - pos: 1, 1
+    prefab: BronzeNails, SurtlingCore, Chain
+    stack: 2;5
+    chance: 0.45
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateCopperBarsRoller•90
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 2
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, Crate of Copper Ore
+  items:
+  - prefab: CopperOre
+    stack: 30
+    pickedUp: true
+    pos: 0, 0
+  - prefab: CopperOre
+    stack: 30
+    pickedUp: true
+    pos: 1, 0
+  - prefab: CopperOre
+    stack: 30
+    pickedUp: true
+    pos: 2, 0
+  - pos: 0, 1
+    prefab: Coal, TinOre, Resin, FineWood
+    stack: 6;14
+    pickedUp: true
+  - pos: 1, 1
+    prefab: BronzeNails, SurtlingCore, Chain
+    stack: 2;5
+    chance: 0.45
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateFlametalBarsRoller•10
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 2
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, Crate of Flametal Ore
+  items:
+  - prefab: FlametalOreNew
+    stack: 10
+    pickedUp: true
+    pos: 0, 0
+  - pos: 0, 1
+    prefab: Coal, Grausten, Blackwood, CharredBone
+    stack: 6;14
+    pickedUp: true
+  - pos: 1, 1
+    prefab: IronNails, Chain, FlametalOreNew
+    stack: 2;5
+    chance: 0.45
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateFlametalBarsRoller•30
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 2
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, Crate of Flametal Ore
+  items:
+  - prefab: FlametalOreNew
+    stack: 30
+    pickedUp: true
+    pos: 0, 0
+  - pos: 0, 1
+    prefab: Coal, Grausten, Blackwood, CharredBone
+    stack: 6;14
+    pickedUp: true
+  - pos: 1, 1
+    prefab: IronNails, Chain, FlametalOreNew
+    stack: 2;5
+    chance: 0.45
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateFlametalBarsRoller•90
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 2
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, Crate of Flametal Ore
+  items:
+  - prefab: FlametalOreNew
+    stack: 30
+    pickedUp: true
+    pos: 0, 0
+  - prefab: FlametalOreNew
+    stack: 30
+    pickedUp: true
+    pos: 1, 0
+  - prefab: FlametalOreNew
+    stack: 30
+    pickedUp: true
+    pos: 2, 0
+  - pos: 0, 1
+    prefab: Coal, Grausten, Blackwood, CharredBone
+    stack: 6;14
+    pickedUp: true
+  - pos: 1, 1
+    prefab: IronNails, Chain, FlametalOreNew
+    stack: 2;5
+    chance: 0.45
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateFramer
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 4
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.FramebuildingPack.f2fb02e28711>
+  - tfAFK•run, <string_tfAFK•run>
+  - tfAFK•world, <string_tfAFK•world>
+  - tfAFK•ownerKey, afk•<string_tfAFK•run>•<int_tfAFK•case>•<int_tfAFK•generation>
+  itemAmount: 3;5
+  items:
+  - prefab: RoundLog
+    stack: 50
+    pickedUp: true
+  - prefab: RoundLog
+    stack: 50
+    pickedUp: true
+  - prefab: RoundLog
+    stack: 50
+    pickedUp: true
+  - prefab: RoundLog
+    stack: 50
+    pickedUp: true
+  - prefab: RoundLog
+    stack: 50
+    pickedUp: true
+  - prefab: RoundLog
+    stack: 50
+    pickedUp: true
+  - prefab: RoundLog
+    stack: 50
+    pickedUp: true
+  - prefab: RoundLog
+    stack: 50
+    pickedUp: true
+  - prefab: RoundLog
+    stack: 50
+    pickedUp: true
+  - prefab: FineWood, Stone, Wood, ElderBark
+    stack: 16;38
+    pickedUp: true
+  - pos: 1, 3
+    prefab: BronzeNails, IronNails, Tar, Crystal
+    stack: 6;18
+    chance: 0.55
+    pickedUp: true
+  - pos: 2, 3
+    prefab: AxeEarly
+    stack: 1
+    chance: 0.0005
+    quality: 156
+    durability: 1000
+    crafterID: 123123123
+    crafterName: <enigmaText.Label.CrafterName.EnigmaTreefellersOldBladesFromAnotherAgeStillEager>❖ ────</size></color></color></size></color>
+    pickedUp: true
+  longs:
+  - tfAFK•expires, <long_tfAFK•expires>
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateIronBarsRoller•10
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 2
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, Crate of Scrap Iron
+  items:
+  - prefab: IronScrap
+    stack: 10
+    pickedUp: true
+    pos: 0, 0
+  - pos: 0, 1
+    prefab: Coal, ElderBark, FineWood, Stone
+    stack: 6;14
+    pickedUp: true
+  - pos: 1, 1
+    prefab: IronNails, Chain, SurtlingCore
+    stack: 2;5
+    chance: 0.45
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateIronBarsRoller•30
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 2
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, Crate of Scrap Iron
+  items:
+  - prefab: IronScrap
+    stack: 30
+    pickedUp: true
+    pos: 0, 0
+  - pos: 0, 1
+    prefab: Coal, ElderBark, FineWood, Stone
+    stack: 6;14
+    pickedUp: true
+  - pos: 1, 1
+    prefab: IronNails, Chain, SurtlingCore
+    stack: 2;5
+    chance: 0.45
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateIronBarsRoller•90
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 2
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, Crate of Scrap Iron
+  items:
+  - prefab: IronScrap
+    stack: 30
+    pickedUp: true
+    pos: 0, 0
+  - prefab: IronScrap
+    stack: 30
+    pickedUp: true
+    pos: 1, 0
+  - prefab: IronScrap
+    stack: 30
+    pickedUp: true
+    pos: 2, 0
+  - pos: 0, 1
+    prefab: Coal, ElderBark, FineWood, Stone
+    stack: 6;14
+    pickedUp: true
+  - pos: 1, 1
+    prefab: IronNails, Chain, SurtlingCore
+    stack: 2;5
+    chance: 0.45
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateLibrarian
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 3
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.AncientWisdom.9443009a65af>
+  - tfAFK•run, <string_tfAFK•run>
+  - tfAFK•world, <string_tfAFK•world>
+  - tfAFK•ownerKey, afk•<string_tfAFK•run>•<int_tfAFK•case>•<int_tfAFK•generation>
+  itemAmount: 2;4
+  items:
+  - prefab: Softtissue
+    stack: 40
+    pickedUp: true
+  - prefab: Softtissue
+    stack: 40
+    pickedUp: true
+  - prefab: Softtissue
+    stack: 40
+    pickedUp: true
+  - prefab: Softtissue
+    stack: 40
+    pickedUp: true
+  - prefab: Softtissue
+    stack: 40
+    pickedUp: true
+  - prefab: Softtissue
+    stack: 40
+    pickedUp: true
+  - prefab: YggdrasilWood, BlackMarble, Sap, Crystal
+    stack: 8;20
+    pickedUp: true
+  - pos: 1, 2
+    prefab: RoyalJelly, MushroomMagecap, JuteBlue
+    stack: 5;15
+    chance: 0.45
+    pickedUp: true
+  longs:
+  - tfAFK•expires, <long_tfAFK•expires>
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateRaspberry
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 3
+  - Container.m_width, 2
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.RaspberryHarvest.ddff409037a1>
+  - tfAFK•run, <string_tfAFK•run>
+  - tfAFK•world, <string_tfAFK•world>
+  - tfAFK•ownerKey, afk•<string_tfAFK•run>•<int_tfAFK•case>•<int_tfAFK•generation>
+  itemAmount: 2;3
+  items:
+  - prefab: Raspberry
+    stack: 50
+    pickedUp: true
+  - prefab: Raspberry
+    stack: 50
+    pickedUp: true
+  - prefab: Raspberry
+    stack: 50
+    pickedUp: true
+  - prefab: Raspberry
+    stack: 50
+    pickedUp: true
+  - prefab: Blueberries, Honey, Mushroom, Dandelion
+    stack: 8;18
+    pickedUp: true
+  - pos: 1, 2
+    prefab: CarrotSeeds, DeerMeat, RawMeat
+    stack: 1
+    chance: 0.45
+    pickedUp: true
+  longs:
+  - tfAFK•expires, <long_tfAFK•expires>
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateSapfinder
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 3
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.SapHarvest.21ebe9740ab3>
+  - tfAFK•run, <string_tfAFK•run>
+  - tfAFK•world, <string_tfAFK•world>
+  - tfAFK•ownerKey, afk•<string_tfAFK•run>•<int_tfAFK•case>•<int_tfAFK•generation>
+  itemAmount: 2;4
+  items:
+  - prefab: Sap
+    stack: 50
+    pickedUp: true
+  - prefab: Sap
+    stack: 50
+    pickedUp: true
+  - prefab: Sap
+    stack: 50
+    pickedUp: true
+  - prefab: Sap
+    stack: 50
+    pickedUp: true
+  - prefab: Sap
+    stack: 50
+    pickedUp: true
+  - prefab: Sap
+    stack: 50
+    pickedUp: true
+  - prefab: YggdrasilWood, Softtissue, Coal, BlackMarble
+    stack: 8;20
+    pickedUp: true
+  - pos: 1, 2
+    prefab: BlackCore
+    stack: 1;2
+    chance: 0.08
+    pickedUp: true
+  - pos: 0, 2
+    prefab: CopperScrap, IronScrap, BronzeNails, TinOre
+    stack: 2;4
+    pickedUp: true
+  - pos: 2, 2
+    prefab: Resin, Honey, RoyalJelly, MeadEitrMinor
+    stack: 1;3
+    pickedUp: true
+  longs:
+  - tfAFK•expires, <long_tfAFK•expires>
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateSerpentStew
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 2
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.SteakchefSerpentRation.1e38f0b8cf0e>
+  items:
+  - pos: 0, 0
+    prefab: SerpentStew
+    stack: 10
+    pickedUp: true
+  - pos: 1, 0
+    prefab: SerpentMeat
+    stack: <randi_5_10>
+    pickedUp: true
+  - pos: 2, 0
+    prefab: SerpentMeatCooked
+    stack: <randi_5_10>
+    pickedUp: true
+  - pos: 0, 1
+    prefab: FishWraps, FishAndBread, FishCooked
+    stack: 3;9
+    pickedUp: true
+  - pos: 1, 1
+    prefab: Chitin, SerpentScale, AmberPearl
+    stack: 2;6
+    chance: 0.4
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateSilverBarsRoller•10
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 2
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, Crate of Silver Ore
+  items:
+  - prefab: SilverOre
+    stack: 10
+    pickedUp: true
+    pos: 0, 0
+  - pos: 0, 1
+    prefab: Coal, Crystal, Obsidian, WolfPelt
+    stack: 6;14
+    pickedUp: true
+  - pos: 1, 1
+    prefab: IronNails, Chain, FreezeGland
+    stack: 2;5
+    chance: 0.45
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateSilverBarsRoller•30
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 2
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, Crate of Silver Ore
+  items:
+  - prefab: SilverOre
+    stack: 30
+    pickedUp: true
+    pos: 0, 0
+  - pos: 0, 1
+    prefab: Coal, Crystal, Obsidian, WolfPelt
+    stack: 6;14
+    pickedUp: true
+  - pos: 1, 1
+    prefab: IronNails, Chain, FreezeGland
+    stack: 2;5
+    chance: 0.45
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateSilverBarsRoller•90
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 2
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, Crate of Silver Ore
+  items:
+  - prefab: SilverOre
+    stack: 30
+    pickedUp: true
+    pos: 0, 0
+  - prefab: SilverOre
+    stack: 30
+    pickedUp: true
+    pos: 1, 0
+  - prefab: SilverOre
+    stack: 30
+    pickedUp: true
+    pos: 2, 0
+  - pos: 0, 1
+    prefab: Coal, Crystal, Obsidian, WolfPelt
+    stack: 6;14
+    pickedUp: true
+  - pos: 1, 1
+    prefab: IronNails, Chain, FreezeGland
+    stack: 2;5
+    chance: 0.45
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateSurtlingCore
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 2
+  - Container.m_width, 4
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.SurtlingFuelPack.609212d63b65>
+  items:
+  - pos: 0, 0
+    prefab: SurtlingCore
+    stack: 3;10
+    pickedUp: true
+  - pos: 1, 0
+    prefab: SurtlingCore
+    stack: 1;10
+    pickedUp: true
+  - pos: 2, 0
+    prefab: SurtlingCore
+    stack: 1;10
+    pickedUp: true
+  - pos: 0, 1
+    prefab: Coal
+    stack: 6;16
+    pickedUp: true
+  - pos: 1, 1
+    prefab: SurtlingCore
+    stack: 2;6
+    chance: 0.35
+    pickedUp: true
+  - pos: 3, 0
+    prefab: Wood, FineWood, RoundLog, Flint
+    stack: 3;8
+    pickedUp: true
+  - pos: 2, 1
+    prefab: Resin, LeatherScraps, BronzeNails, CopperOre
+    stack: 2;5
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateThistle
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 3
+  - Container.m_width, 2
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.ThistlePack.5336640bb708>
+  itemAmount: 2;3
+  items:
+  - prefab: Thistle
+    stack: 50
+    pickedUp: true
+  - prefab: Thistle
+    stack: 50
+    pickedUp: true
+  - prefab: Thistle
+    stack: 50
+    pickedUp: true
+  - prefab: Thistle
+    stack: 50
+    pickedUp: true
+  - prefab: Honey, Blueberries, Dandelion, Raspberry
+    stack: 8;18
+    pickedUp: true
+  - pos: 1, 2
+    prefab: TurnipSeeds, CarrotSeeds, OnionSeeds
+    stack: 1
+    chance: 0.45
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateTinBarsRoller•10
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 2
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, Crate of Tin Ore
+  items:
+  - prefab: TinOre
+    stack: 10
+    pickedUp: true
+    pos: 0, 0
+  - pos: 0, 1
+    prefab: Coal, CopperOre, Resin, FineWood
+    stack: 6;14
+    pickedUp: true
+  - pos: 1, 1
+    prefab: BronzeNails, SurtlingCore, Chain
+    stack: 2;5
+    chance: 0.45
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateTinBarsRoller•30
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 2
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, Crate of Tin Ore
+  items:
+  - prefab: TinOre
+    stack: 30
+    pickedUp: true
+    pos: 0, 0
+  - pos: 0, 1
+    prefab: Coal, CopperOre, Resin, FineWood
+    stack: 6;14
+    pickedUp: true
+  - pos: 1, 1
+    prefab: BronzeNails, SurtlingCore, Chain
+    stack: 2;5
+    chance: 0.45
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•crateTinBarsRoller•90
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 2
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  - tfAFK•fixture, <int_tfAFK•fixture>
+  - tfAFK•case, <int_tfAFK•case>
+  - tfAFK•generation, <int_tfAFK•generation>
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, Crate of Tin Ore
+  items:
+  - prefab: TinOre
+    stack: 30
+    pickedUp: true
+    pos: 0, 0
+  - prefab: TinOre
+    stack: 30
+    pickedUp: true
+    pos: 1, 0
+  - prefab: TinOre
+    stack: 30
+    pickedUp: true
+    pos: 2, 0
+  - pos: 0, 1
+    prefab: Coal, CopperOre, Resin, FineWood
+    stack: 6;14
+    pickedUp: true
+  - pos: 1, 1
+    prefab: BronzeNails, SurtlingCore, Chain
+    stack: 2;5
+    chance: 0.45
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•enigma•stew•threeStacks
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 2
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.SteakchefSerpentRation.1e38f0b8cf0e>
+  items:
+  - pos: 0, 0
+    prefab: SerpentStew
+    stack: 10
+    pickedUp: true
+  - pos: 1, 0
+    prefab: SerpentStew
+    stack: 10
+    pickedUp: true
+  - pos: 2, 0
+    prefab: SerpentStew
+    stack: 10
+    pickedUp: true
+  - pos: 0, 1
+    prefab: FishWraps, FishAndBread, FishCooked
+    stack: 3;9
+    pickedUp: true
+  - pos: 1, 1
+    prefab: Chitin, SerpentScale, AmberPearl
+    stack: 2;6
+    chance: 0.4
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>
+- name: enigma•serpentTrade•stockAtDeck•enigma•lootBox•enigma•stew•twoStacks
+  ints:
+  - enigma•serpentTrade•phase, 2
+  - Container.m_autoDestroyEmpty, 1
+  - Container.m_height, 2
+  - Container.m_width, 3
+  - HasFields, 1
+  - InUse, 0
+  - HasFieldsContainer, 1
+  - addedDefaultItems, 1
+  floats:
+  - health, 100000
+  strings:
+  - enigma•serpentTrade•issueActor, <zdo>
+  - enigma•serpentTrade•issueWorld, <string_enigma•serpentTrade•world>
+  - Container.m_name, <enigmaText.Display281.SteakchefSerpentRation.1e38f0b8cf0e>
+  items:
+  - pos: 0, 0
+    prefab: SerpentStew
+    stack: 10
+    pickedUp: true
+  - pos: 1, 0
+    prefab: SerpentStew
+    stack: 10
+    pickedUp: true
+  - pos: 2, 0
+    prefab: <enigma•stew•extraMeat>
+    stack: <randi_5_10>
+    pickedUp: true
+  - pos: 0, 1
+    prefab: FishWraps, FishAndBread, FishCooked
+    stack: 3;9
+    pickedUp: true
+  - pos: 1, 1
+    prefab: Chitin, SerpentScale, AmberPearl
+    stack: 2;6
+    chance: 0.4
+    pickedUp: true
+  position: <string_enigma•serpentTrade•dest=<x>,<z>,<y>>

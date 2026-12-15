@@ -1,0 +1,108 @@
+- prefab: CharredCogwheel
+  condition: <int_pickedUp=0> = 1
+  type: create
+  fallback: true
+  filter: playerPickedUp
+  objects:
+  - Player, 5
+  poke:
+  - prefab: Player
+    limit: 1
+    maxDistance: 10
+    parameter: CogWheelWrongQuantityMessage
+- prefab: Player
+  type: poke, CogWheelWrongQuantityMessage
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.SummonTamedSkugg.SummonASkuggWithAPileOf>
+- prefab: CharredCogwheel
+  type: create
+  filter: skuggCogWheel
+  objects:
+  - prefab: Player
+    maxHeight: 5
+    maxDistance: 5
+  poke:
+  - self: true
+    parameter: CogWheelStartsVibrating
+    delay: 1
+  - prefab: Player
+    limit: 1
+    maxDistance: 20
+    parameter: CogWheelStartsVibratingMessage
+    delay: 0.5
+  - self: true
+    parameter: CogWheelSpawnsSuccess
+    delay: 6
+- prefab: CharredCogwheel
+  type: poke, CogWheelStartsVibrating
+  spawn:
+  - prefab: vfx_Potion_eitr_minor
+    delay: 0
+  - prefab: sfx_charred_twitcher_idle
+    delay: 0
+  - prefab: sfx_charred_twitcher_idle
+    delay: 1.5
+  - prefab: sfx_charred_twitcher_idle
+    delay: 3
+- prefab: Player
+  type: poke, CogWheelStartsVibratingMessage
+  objectRpc: []
+  clientRpc:
+  - name: ChatMessage
+    target: owner
+    '1': vec, 0,0,-30000
+    '2': int, 1
+    '3': userinfo,
+    '4': string, <enigmaText.SummonTamedSkugg.TheCharredCogwheelsHumWithMagic>
+- prefab: CharredCogwheel
+  type: poke, CogWheelSpawnsSuccess
+  filter: skuggCogWheel
+  bannedObjectsLimit: 4
+  bannedObjects:
+  - prefab: piece_Charred_Balista
+    maxDistance: 50
+    filter: int, tamed, 1
+  spawn:
+  - prefab: piece_Charred_Balista
+    data: tamedSkugg
+    delay: 0
+    pos: 0,0,-1
+  - prefab: fx_blobLava_explosion
+    delay: 0
+  - prefab: sfx_unstablerock_explosion
+    delay: 0.1
+  - prefab: fx_lightningstaffprojectile_hit
+    delay: 0
+  - prefab: fx_Fader_Roar
+    delay: 0.1
+  - prefab: vfx_Potion_stamina_medium
+    delay: 0.1
+  remove: true
+  removeDelay: 0
+  commands:
+  - s            <enigmaText.SummonTamedSkugg.SummonedAFriendlySkuggFrom10Charred>
+- prefab: CharredCogwheel
+  type: poke, CogWheelSpawnsSuccess
+  filter: skuggCogWheel
+  spawn:
+  - prefab: vfx_ImpDeath
+    delay: 0.1
+  commands:
+  - s            <enigmaText.SummonTamedSkugg.ThereAreAlready4SkuggInThis>
+  fallback: true
+- prefab: piece_Charred_Balista
+  type: state, freezeframe
+  filter: isTamed
+  fallback: true
+  weight: 0.01
+  remove: true
+  removeDelay: 0.3
+  spawns:
+  - vfx_Place_charcoalkiln
+  - fx_fader_meteor_hit

@@ -1,0 +1,96 @@
+- prefab: Player
+  type: poke, enigma•requestedHelp129•show
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid\u2022<cid>' = 'cid\u2022<long_playerID>'"
+  data: enigma•requestedHelp129•reserve
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•requestedHelp129•lease, <addlong_<long_ewp_enigma•requestedHelp129•generation>_1>, <long_ewp_enigma•hud•session>, <addlong_<long_ewp_enigma•hud•manualRevision>_1>
+    delay: 0.01
+- name: enigma•requestedHelp129•reserve
+  strings:
+  - ewp_enigma•requestedHelp129•text, <par2>
+  - ewp_enigma•requestedHelp129•page, none
+  ints:
+  - ewp_enigma•help•active, 0
+  longs:
+  - ewp_enigma•help•generation, <addlong_<long_ewp_enigma•help•generation>_1>
+  - ewp_enigma•requestedHelp129•generation, <addlong_<long_ewp_enigma•requestedHelp129•generation>_1>
+  - ewp_enigma•requestedHelp129•session, <long_ewp_enigma•hud•session>
+  floats:
+  - ewp_enigma•requestedHelp129•until, <add_<time>_24>
+- prefab: Player
+  type: poke, enigma•requestedHelp129•arm
+  condition: ('session•<par2>' = 'session•<long_ewp_enigma•hud•session>') AND (('generation•<par1>' = 'generation•<long_ewp_enigma•requestedHelp129•generation>') AND ('manual•<par3>' = 'manual•<long_ewp_enigma•hud•manualRevision>') AND (<time> < <float_ewp_enigma•requestedHelp129•until>))
+  poke:
+  - self: true
+    pars: enigma•requestedHelp129•display, <par1>, <par2>, <par3>, loop
+- prefab: Player
+  type: poke, enigma•requestedHelp129•display
+  condition: ('session•<par2>' = 'session•<long_ewp_enigma•hud•session>') AND (('<cid>' != '') AND ('<cid>' != '0') AND ('cid•<cid>' = 'cid•<long_playerID>') AND ('generation•<par1>' = 'generation•<long_ewp_enigma•requestedHelp129•generation>') AND ('manual•<par3>' = 'manual•<long_ewp_enigma•hud•manualRevision>') AND (<time> < <float_ewp_enigma•requestedHelp129•until>))
+  objectRpc:
+  - name: Message
+    1: enum_message, 2
+    2: "string, <color=white><string_ewp_enigma•requestedHelp129•text></color><size=28><br><br><br><br><br><br><br></size>"
+    3: int, 0
+    overwrite: false
+  poke:
+  - self: <eq_<par4>_loop>
+    pars: enigma•requestedHelp129•display, <par1>, <par2>, <par3>, loop
+    delay: 0.3
+
+- prefab: Player
+  type: poke, enigma•requestedHelp129•lease
+  condition: ('session•<par2>' = 'session•<long_ewp_enigma•hud•session>') AND (('generation•<par1>' = 'generation•<long_ewp_enigma•requestedHelp129•generation>') AND ('manual•<par3>' = 'manual•<addlong_<long_ewp_enigma•hud•manualRevision>_1>') AND (<time> < <float_ewp_enigma•requestedHelp129•until>))
+  poke:
+  - self: true
+    pars: enigma•hud•activity, <max_0_<sub_<float_ewp_enigma•requestedHelp129•until>_<time>>>
+  - self: true
+    pars: enigma•requestedHelp129•arm, <par1>, <par2>, <par3>
+    delay: 0.01
+- prefab: Player
+  type: poke, enigma•requestedHelp280•show
+  condition: "'<cid>' != '' AND '<cid>' != '0' AND 'cid\u2022<cid>' = 'cid\u2022<long_playerID>'"
+  data: enigma•requestedHelp280•reserve
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•requestedHelp129•lease, <addlong_<long_ewp_enigma•requestedHelp129•generation>_1>, <long_ewp_enigma•hud•session>, <addlong_<long_ewp_enigma•hud•manualRevision>_1>
+    delay: 0.01
+- name: enigma•requestedHelp280•reserve
+  strings:
+  - ewp_enigma•requestedHelp129•text, <par2><enigmaHelpPageHint.<eq_<enigmaHelpPageKnown.<par1>>_1>>
+  - ewp_enigma•requestedHelp129•page, <par1=none>
+  ints:
+  - ewp_enigma•help•active, 0
+  longs:
+  - ewp_enigma•help•generation, <addlong_<long_ewp_enigma•help•generation>_1>
+  - ewp_enigma•requestedHelp129•generation, <addlong_<long_ewp_enigma•requestedHelp129•generation>_1>
+  - ewp_enigma•requestedHelp129•session, <long_ewp_enigma•hud•session>
+  - ewp_enigma•requestedHelp129•pageRevision, <addlong_<long_ewp_enigma•hud•manualRevision>_1>
+  floats:
+  - ewp_enigma•requestedHelp129•until, <add_<time>_<max_1_<min_45_<par3>>>>
+# Topic help uses a separate finite renderer, not help•active. Close/jump must
+# invalidate its generation even before lease/first draw. Stop future draws only:
+# the last issued text fades normally. A center-HUD blank could erase a newer
+# native/external message that does not participate in Enigma revision tracking.
+# Never shorten the shared manual lease or FIFO reservation; queued feedback and
+# newer manual responses retain their existing custody and schedule.
+- prefab: Player
+  type: state, action jump
+  condition: >-
+    <int_ewp_enigma•help•active> = 1 OR ((<int_ewp_enigma•help•active> = 0) AND ('session•<long_ewp_enigma•requestedHelp129•session>' =
+    'session•<long_ewp_enigma•hud•session>') AND (<time> < <float_ewp_enigma•requestedHelp129•until>))
+  poke:
+  - self: true
+    parameter: enigma•help•dismiss
+- prefab: Player
+  type: poke, enigma•help•dismiss
+  condition: (<int_ewp_enigma•help•active> = 0) AND ('session•<long_ewp_enigma•requestedHelp129•session>' = 'session•<long_ewp_enigma•hud•session>') AND (<time> < <float_ewp_enigma•requestedHelp129•until>)
+  data: enigma•requestedHelp129•closeData
+  injectData: true
+- name: enigma•requestedHelp129•closeData
+  longs:
+  - ewp_enigma•requestedHelp129•generation, <addlong_<long_ewp_enigma•requestedHelp129•generation>_1>
+  floats:
+  - ewp_enigma•requestedHelp129•until, 0

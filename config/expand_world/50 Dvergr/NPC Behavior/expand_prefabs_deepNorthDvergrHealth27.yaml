@@ -1,0 +1,79 @@
+# exposed friendly northern Dvergr receive one 30x durability conversion.
+# The actor retains its ZDO, role, AI, ownership and transactions. Birth/role
+# callbacks wait for native and role initialization; existing actors recover on
+# their own action events. There is no scene scan, repeating timer or healing loop.
+# A five-second actor lease coalesces overlapping entry events. Failed admission
+# can retry only on a later actual event. A completed actor never queues again.
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerDeepNorth,DvergerTest
+  types:
+  - create
+  - state, action *
+  - poke, enigma•pioneer•ensure
+  - poke, enigma•pioneer•ordinaryCreate
+  - poke, spawnDvergrData
+  - poke, enigma•dvergr•refreshVisibleName
+  biomes: DeepNorth
+  maxY: 1000
+  bannedFilters:
+  - int, enigma•northHealth27•schema, 1
+  - int, enigma•summer•ally, 1
+  - int, CoinTrader, 1
+  - int, isFloorTrader, 1
+  - int, isBankTeller, 1
+  - int, assassin, 1
+  - int, enigma•deepnorth•researcher, 1
+  - int, q130•owned, 1
+  - int, enigma•eikthyrGuardian, 1
+  - bool, Humanoid.m_boss, true
+  - int, aggravated, 1
+  - int, EventCreature, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, e21•reset•condemned, 1
+  condition: <long_enigma•northHealth27•queuedUntil=0> <= <realtime> AND <int_Humanoid.m_faction=<int_Humanoid.m_faction.value__=10>> = 10 AND <float_max_health=0> < 1e20 AND <float_Humanoid.m_health=0> > 0 AND <float_Humanoid.m_health=0> < 1e20
+  data: long, enigma•northHealth27•queuedUntil, <addlong_<realtime>_5>
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•northHealth27•apply
+    delay: 4
+
+# Native Character.GetHealth/GetMaxHealth read these ZDO values directly.
+# Resolve all values before writing: a wounded actor retains its health fraction.
+# The base-field override is retained for the next native initialization, where
+# ZNetView.LoadFields runs before Character's full-health SetupMaxHealth branch.
+# Do not regenerate an actor merely to refresh a component field: doing so would
+# change the actor identity and could invalidate an already accepted trade.
+- prefab: Dverger,DvergerMage,DvergerMageFire,DvergerMageIce,DvergerMageSupport,DvergerAshlands,DvergerDeepNorth,DvergerTest
+  type: poke, enigma•northHealth27•apply
+  biomes: DeepNorth
+  maxY: 1000
+  bannedFilters:
+  - int, enigma•northHealth27•schema, 1
+  - int, enigma•summer•ally, 1
+  - int, CoinTrader, 1
+  - int, isFloorTrader, 1
+  - int, isBankTeller, 1
+  - int, assassin, 1
+  - int, enigma•deepnorth•researcher, 1
+  - int, q130•owned, 1
+  - int, enigma•eikthyrGuardian, 1
+  - bool, Humanoid.m_boss, true
+  - int, aggravated, 1
+  - int, EventCreature, 1
+  - int, enigma•nonKillDeparture, 1
+  - int, enigma•creatureBirth24•retiring, 1
+  - int, e21•reset•condemned, 1
+  condition: <int_Humanoid.m_faction=<int_Humanoid.m_faction.value__=10>> = 10 AND <float_max_health=0> > 0 AND <float_max_health=0> < 1e20 AND <float_health=<float_max_health=0>> > 0 AND <float_health=<float_max_health=0>> <= <float_max_health=0> AND <float_Humanoid.m_health=0> > 0 AND <float_Humanoid.m_health=0> < 1e20
+  data: enigma•northHealth27•durability
+  injectData: true
+
+- name: enigma•northHealth27•durability
+  ints:
+  - enigma•northHealth27•schema, 1
+  floats:
+  - enigma•northHealth27•baseBefore, <float_Humanoid.m_health>
+  - enigma•northHealth27•maxBefore, <float_max_health>
+  - Humanoid.m_health, <mul_<float_Humanoid.m_health>_30>
+  - max_health, <mul_<float_max_health>_30>
+  - health, <mul_<float_health=<float_max_health>>_30>

@@ -1,0 +1,126 @@
+
+
+# Bounded pedestal cleanup and one regional Honey Hunter at an activated Start Temple.
+- prefab: blackmarble_column_2
+  type: create
+  filter: int, enigma•scrapper64•pedestal, 1
+  poke:
+  - self: true
+    parameter: enigma•scrapper64•pedestalExpire
+    delay: 19.8
+  - self: true
+    pars: enigma•scrapper64•pedestalTickXXVIII, 0
+    delay: 2.5
+
+- prefab: blackmarble_column_2
+  type: poke, enigma•scrapper64•pedestalTickXXVIII
+  bannedObjectsLimit: 1
+  bannedObjects:
+  - prefab: ItemDrop
+    maxDistance: 3
+    maxHeight: 3
+    filters:
+    - int, enigma•scrapper•output, 1
+    - string, enigma•scrapper•merchant, <string_enigma•scrapper•merchant>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+    - int, pickedUp, 0
+  - prefab: CargoCrate
+    maxDistance: 3
+    maxHeight: 3
+    filters:
+    - int, enigma•scrapper•output, 1
+    - string, enigma•scrapper•merchant, <string_enigma•scrapper•merchant>
+    - string, enigma•scrapper•lastInput, <string_enigma•scrapper•lastInput>
+  poke:
+  - self: true
+    parameter: enigma•scrapper64•pedestalExpire
+  condition: <int_enigma•scrapper64•pedestal> = 1 AND <par1> >= 0 AND <par1> < 17
+- prefab: blackmarble_column_2
+  type: poke, enigma•scrapper64•pedestalExpire
+  filter: int, enigma•scrapper64•pedestal, 1
+  remove: true
+  removeDelay: 0.2
+  triggerRules: false
+  spawn:
+  - prefab: vfx_Place_charcoalkiln
+    data: enigma•trade64•smallVanish
+    triggerRules: false
+
+- prefab: LocationProxy
+  filters:
+  - hash, locationreference, StartTemple:Main
+  - hash, locationreference, StartTemple
+  filterLimit: 1
+  type: create
+  poke:
+  - self: true
+    parameter: enigma•honey64•templeEnsure
+    delay: 0.1
+
+- prefab: LocationProxy
+  condition: <int_enigma•honey64•issued> != 1
+  filters:
+  - hash, locationreference, StartTemple:Main
+  - hash, locationreference, StartTemple
+  filterLimit: 1
+  type: poke, enigma•honey64•templeEnsure
+  bannedObjects:
+  - prefab: Dverger,Troll,Fenring_Cultist,GoblinBrute,GoblinShaman
+    filter: int, isHoneyHunter, 1
+    maxDistance: 500
+    maxHeight: 100
+  spawn:
+  - prefab: Dverger
+    owner: 0
+    data: enigma•honey64•templeHunter
+    pos: 12,8,0
+    snap: true
+    triggerRules: true
+  poke:
+  - self: true
+    parameter: enigma•honey64•templeConfirm
+    delay: 0.1
+- prefab: LocationProxy
+  filters:
+  - hash, locationreference, StartTemple:Main
+  - hash, locationreference, StartTemple
+  filterLimit: 1
+  type: poke, enigma•honey64•templeConfirm
+  objects:
+  - prefab: Dverger
+    maxDistance: 24
+    maxHeight: 12
+    filters:
+    - int, isHoneyHunter, 1
+    - string, enigma•honey64•temple, <zdo>
+  data: int, enigma•honey64•issued, 1
+  injectData: true
+
+
+# Finite continuation; mandatory original expiry remains independent.
+- prefab: blackmarble_column_2
+  type: poke, enigma•scrapper64•pedestalTickXXVIII
+  condition: <int_enigma•scrapper64•pedestal> = 1 AND <par1> >= 0 AND <par1> < 17
+  poke:
+  - self: true
+    pars: enigma•scrapper64•pedestalTickXXVIII, <add_1_<par1>>
+    delay: 1
+  fallback: true
+- prefab: Player
+  type: poke, enigma•pathRecovery424•templeHunter
+  locations: StartTemple:Main,StartTemple
+  locationDistance: 64
+  condition: >-
+    'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'cid•<cid>' != 'cid•' AND 'cid•<cid>' != 'cid•0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND <int_dead=0> = 0 AND 'w•<par1>' = 'w•<globalkey_enigma•world•id=unbound>' AND 'body•<par2>' = 'body•<zdo>' AND 'peer•<par3>' = 'peer•<owner>' AND <distance_<pos>_<par4>> <= 40
+  poke:
+  - prefab: LocationProxy
+    filters:
+    - hash, locationreference, StartTemple:Main
+    - hash, locationreference, StartTemple
+    filterLimit: 1
+    bannedFilter: int, enigma•honey64•issued, 1
+    maxDistance: 64
+    maxHeight: 100
+    limit: 2
+    parameter: enigma•honey64•templeEnsure
+

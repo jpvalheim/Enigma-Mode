@@ -1,3 +1,11 @@
+## Build 6192
+
+- Simplified Sky Path progress and repair messages.
+- Clarified Meet travel and return instructions.
+- Removed redundant object-limit checks from three boat commission rules.
+
+The GitHub download remains on the seven public dependencies used by the 4.0.0 launch.
+
 ## Build 6189
 
 Public launch snapshot from December 16, 2026. The GitHub build uses the build number. The matching Thunderstore package uses 4.0.0. Dependencies are pinned to the current public releases.

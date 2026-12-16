@@ -1,3 +1,7 @@
+## Build 6279
+
+Worked on separating development and administrative commands from normal play. Refreshed the 4.0.1 snapshot.
+
 ## Build 6277
 
 Public snapshot for Thunderstore 4.0.1.

@@ -1,3 +1,12 @@
+## Build 6198
+
+Public source snapshot for the Thunderstore 4.0.0 launch.
+
+- Clarified boss arena re-entry, magic casting and chest recovery instructions.
+- Simplified magic menu checks and Sky Path completion feedback.
+- Clarified island treasury restock messages.
+- Removed a redundant tutorial overlay lock.
+
 ## Build 6192
 
 - Simplified Sky Path progress and repair messages.

@@ -1344,18 +1344,13 @@
   poke:
   - target: <par2>
     pars: enigma•paws345•nurseryInfo, <int_enigma•paws345•phase>, <int_enigma•paws345•generation>, <float_enigma•paws345•gene>, <string_enigma•paws345•child>,
-      <long_enigma•paws345•broodAfter>
+      <max_0_<ceil_<div_<sublong_<long_enigma•paws345•broodAfter>_<realtime>>_60>>>
 - prefab: guard_stone
   type: poke, enigma•paws345•status
   separate: true
-  condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <int_enigma•paws344•ward>
-    = 1 AND ''<string_enigma•paws344•world>'' = ''<globalkey_enigma•world•id=unbound>'' AND <long_creator> = <par1> AND <par1> != 0 AND <int_enigma•paws345•phase>
-    = 2 AND <long_enigma•paws345•attemptAfter> <= <realtime>'
-  poke:
-  - self: true
-    pars: enigma•paws345•statusRecover2346, <par1>
-- prefab: guard_stone
-  type: poke, enigma•paws345•statusRecover2346
+  data: long, enigma•paws345•attemptAfter, <addlong_<realtime>_15>
+  injectData: true
+  triggerRules: false
   condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <int_enigma•paws344•ward>
     = 1 AND ''<string_enigma•paws344•world>'' = ''<globalkey_enigma•world•id=unbound>'' AND <long_creator> = <par1> AND <par1> != 0 AND <int_enigma•paws345•phase>
     = 2 AND <long_enigma•paws345•attemptAfter> <= <realtime>'
@@ -1393,18 +1388,12 @@
     limit: 2
     random: false
     pars: enigma•paws345•uniqueBirthReceipt, <pokecount_1=0>
-  - self: <eq_<pokecount_1=0>_1>
-    pars: enigma•paws345•stampUniqueReceipt
 - prefab: Wolf
   type: poke, enigma•paws345•uniqueBirthReceipt
   condition: <par1=0> = 1
   poke:
   - self: true
     pars: enigma•paws345•birthReceipt
-- prefab: guard_stone
-  type: poke, enigma•paws345•stampUniqueReceipt
-  data: long, enigma•paws345•attemptAfter, <addlong_<realtime>_15>
-  injectData: true
 - prefab: guard_stone
   type: poke, enigma•paws345•cancel
   condition: '''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND <int_enigma•paws344•ward>
@@ -1701,7 +1690,7 @@
     '1': vec, 0,0,-30000
     '2': int, 1
     '3': userinfo,
-    '4': "string, Brood cancelled. No animal was removed. The wait still applies."
+    '4': "string, Brood cancelled. No animal was removed. Check <color=yellow>/say paws nursery</color> for the cooldown."
 - prefab: Player
   type: poke, enigma•paws345•cannotCancel
   clientRpc:
@@ -1748,7 +1737,7 @@
     '1': vec, 0,0,-30000
     '2': int, 1
     '3': userinfo,
-    '4': string, No brood in progress. Nursery requests have a 30-minute cooldown. Ordinary wolf births are separate.
+    '4': string, No brood in progress. <enigma•paws345•nurseryCooldown•<enigmaPublic282Bool•<gt_<par5=0>_0>>> Ordinary wolf births are separate.
 - prefab: Player
   type: poke, enigma•paws345•nurseryInfo
   condition: >-
@@ -1781,7 +1770,7 @@
     '1': vec, 0,0,-30000
     '2': int, 1
     '3': userinfo,
-    '4': string, Pup confirmed. The pup inherits a size of <par3>×.
+    '4': string, Pup confirmed at <par3>× size. <enigma•paws345•nurseryCooldown•<enigmaPublic282Bool•<gt_<par5=0>_0>>>
 - prefab: Player
   type: poke, enigma•paws345•nurseryInfo
   condition: >-
@@ -2622,7 +2611,7 @@
     '1': vec, 0,0,-30000
     '2': int, 1
     '3': userinfo,
-    '4': 'string, <par4>: generation <par2>; inherited adult size <par3>x; young. Its inherited size stays the same.'
+    '4': 'string, <par4> · Young · Generation <par2> · Adult size <par3>×'
 - prefab: Player
   type: poke, enigma•paws345•familyInfo
   condition: <par1> = 2
@@ -2632,7 +2621,7 @@
     '1': vec, 0,0,-30000
     '2': int, 1
     '3': userinfo,
-    '4': 'string, <par4>: generation <par2>; inherited adult size <par3>x; mature. Its inherited size stays the same.'
+    '4': 'string, <par4> · Mature · Generation <par2> · Adult size <par3>×'
 - prefab: Player
   type: poke, enigma•paws345•familyInfo
   condition: <par1> = 3
@@ -2642,4 +2631,10 @@
     '1': vec, 0,0,-30000
     '2': int, 1
     '3': userinfo,
-    '4': 'string, <par4>: generation <par2>; inherited adult size <par3>x; still growing. Its inherited size stays the same.'
+    '4': 'string, <par4> · Still growing · Generation <par2> · Adult size <par3>×'
+- valueGroup: enigma•paws345•nurseryCooldown•0
+  values:
+  - The nursery cooldown is over.
+- valueGroup: enigma•paws345•nurseryCooldown•1
+  values:
+  - Nursery cooldown ends in <par5=0> min.

@@ -1,3 +1,13 @@
+## Build 6277
+
+Public snapshot for Thunderstore 4.0.1.
+
+- Worked on Enigma Paths, including forks, boss stones and the World Serpent.
+- Clearer instructions for Dvergr trading and boat upgrades. Build a Finewood Table beside your Fishmonger.
+- Townfall: `/say town?` now shows the current stage of your town's war.
+- Worked on travel and boss re-entry messages. If your cargo crate doesn't follow you out of a dungeon, try `/say recovercrate` outside.
+- Clearer in-game help. Rename a closed chest you built with `/say name My Chest` within 4 metres.
+
 ## Build 6198
 
 Public source snapshot for the Thunderstore 4.0.0 launch.

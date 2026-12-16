@@ -33,13 +33,12 @@
 - type: realtime, minute
   condition: ('<config_Enigma_dailyRestartEnabled>' = 'true') AND ((<modlong_<realtime>_86400> >= 42780 AND <modlong_<realtime>_86400> < 43200) AND ((<modlong_<divlong_<realtime>_86400>_7>
     != 1 OR '<config_Enigma_weeklyMaintenanceEnabled>' != 'true')))
-  exec: <save_enigma•restart•deadline_<addlong_<mullong_<divlong_<realtime>_86400>_86400>_43200>>
   poke:
   - prefab: Player
     limit: 200
     maxDistance: 30000
     maxHeight: 11000
-    parameter: enigma•restart•kickNotice
+    pars: enigma•restart•kickNotice, <addlong_<mullong_<divlong_<realtime>_86400>_86400>_43200>
 - prefab: Player
   types:
   - state, join
@@ -47,28 +46,26 @@
   condition: ('<config_Enigma_dailyRestartEnabled>' = 'true') AND (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<pid>' !=
     '' AND <owner> != 0 AND (<modlong_<realtime>_86400> >= 42780 AND <modlong_<realtime>_86400> < 43200)) AND ((<modlong_<divlong_<realtime>_86400>_7>
     != 1 OR '<config_Enigma_weeklyMaintenanceEnabled>' != 'true')))
-  exec: <save_enigma•restart•deadline_<addlong_<mullong_<divlong_<realtime>_86400>_86400>_43200>>
   poke:
   - self: true
-    parameter: enigma•restart•kickNotice
+    pars: enigma•restart•kickNotice, <addlong_<mullong_<divlong_<realtime>_86400>_86400>_43200>
     delay: 1
 - type: globalkey, blockplayersjoiningrestart
   remove: false
   condition: ('<config_Enigma_dailyRestartEnabled>' = 'true') AND ((<modlong_<realtime>_86400> >= 42780 AND <modlong_<realtime>_86400> < 43200) AND ((<modlong_<divlong_<realtime>_86400>_7>
     != 1 OR '<config_Enigma_weeklyMaintenanceEnabled>' != 'true')))
-  exec: <save_enigma•restart•deadline_<addlong_<mullong_<divlong_<realtime>_86400>_86400>_43200>>
   poke:
   - prefab: Player
     limit: 200
     maxDistance: 30000
     maxHeight: 11000
-    parameter: enigma•restart•kickNotice
+    pars: enigma•restart•kickNotice, <addlong_<mullong_<divlong_<realtime>_86400>_86400>_43200>
 - prefab: Player
   type: poke, enigma•restart•kickNotice
   bannedFilter: hasPointyHat
   condition: ('<config_Enigma_dailyRestartEnabled>' = 'true') AND (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<pid>' !=
-    '' AND <owner> != 0 AND '<load_<cid>enigma•online•actor>' = '<zdo>' AND (<load_enigma•restart•deadline> = <addlong_<mullong_<divlong_<realtime>_86400>_86400>_43200>
-    AND <realtime> < <load_enigma•restart•deadline>) AND (<modlong_<realtime>_86400> >= 42780 AND <modlong_<realtime>_86400> < 43200) AND <load_enigma•restartNext•<globalkey_enigma•world•id>•<cid>•kickAfter=0>
+    '' AND <owner> != 0 AND '<load_<cid>enigma•online•actor>' = '<zdo>' AND (<par1=<load_enigma•restart•deadline>> = <addlong_<mullong_<divlong_<realtime>_86400>_86400>_43200>
+    AND <realtime> < <par1=<load_enigma•restart•deadline>>) AND (<modlong_<realtime>_86400> >= 42780 AND <modlong_<realtime>_86400> < 43200) AND <load_enigma•restartNext•<globalkey_enigma•world•id>•<cid>•kickAfter=0>
     <= <realtime>) AND ((<modlong_<divlong_<realtime>_86400>_7> != 1 OR '<config_Enigma_weeklyMaintenanceEnabled>' != 'true')))
   objectRpc: []
   clientRpc:
@@ -84,18 +81,18 @@
     '2': "string, <color=white><enigmaHudIII.enigmaText.RestartCountdown.JoinBlocked></color><size=28><br><br><br><br><br><br><br><br><br><br><br></size>"
   poke:
   - self: true
-    pars: enigma•restart•kickCommit, <zdo>, <cid>, <load_enigma•restart•deadline>
+    pars: enigma•restart•kickCommit, <zdo>, <cid>, <par1=<load_enigma•restart•deadline>>
     delay: 4
   exec: <save_enigma•restartNext•<globalkey_enigma•world•id>•<cid>•kickAfter_<addlong_<realtime>_15>>
-  log: ENIGMA_KICK|event=scheduled|reason=daily-restart|utc=<realtime>|world=<globalkey_enigma•world•id>|name=<pname>|cid=<cid>|pid=<pid>|delay=4|restart=<load_enigma•restart•deadline>
+  log: ENIGMA_KICK|event=scheduled|reason=daily-restart|utc=<realtime>|world=<globalkey_enigma•world•id>|name=<pname>|cid=<cid>|pid=<pid>|delay=4|restart=<par1=<load_enigma•restart•deadline>>
   logFile: player_log
 - prefab: Player
   type: poke, enigma•restart•kickCommit
   bannedFilter: hasPointyHat
   condition: ('<config_Enigma_dailyRestartEnabled>' = 'true') AND (('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND '<pid>' !=
-    '' AND <owner> != 0 AND '<load_<cid>enigma•online•actor>' = '<zdo>' AND (<load_enigma•restart•deadline> = <addlong_<mullong_<divlong_<realtime>_86400>_86400>_43200>
-    AND <realtime> < <load_enigma•restart•deadline>) AND (<modlong_<realtime>_86400> >= 42780 AND <modlong_<realtime>_86400> < 43200) AND '<par1>' = '<zdo>' AND 'cid•<par2>'
-    = 'cid•<cid>' AND <par3> = <load_enigma•restart•deadline>) AND ((<modlong_<divlong_<realtime>_86400>_7> != 1 OR '<config_Enigma_weeklyMaintenanceEnabled>'
+    '' AND <owner> != 0 AND '<load_<cid>enigma•online•actor>' = '<zdo>' AND (<par3> = <addlong_<mullong_<divlong_<realtime>_86400>_86400>_43200>
+    AND <realtime> < <par3>) AND (<modlong_<realtime>_86400> >= 42780 AND <modlong_<realtime>_86400> < 43200) AND '<par1>' = '<zdo>' AND 'cid•<par2>'
+    = 'cid•<cid>') AND ((<modlong_<divlong_<realtime>_86400>_7> != 1 OR '<config_Enigma_weeklyMaintenanceEnabled>'
     != 'true')))
   commands:
   - kick <pid>

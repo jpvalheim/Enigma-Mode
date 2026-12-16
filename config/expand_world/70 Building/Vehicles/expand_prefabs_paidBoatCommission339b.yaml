@@ -1184,10 +1184,16 @@
   exec: <clear_boat339b•raftOfferSelection•<zdo>•chest> <clear_boat339b•raftOfferSelection•<zdo>•count>
 - prefab: Raft
   type: poke, boat339b•raftOfferMissing * *
-  condition: <par2> != 1
+  condition: <par2> <= 0
   poke:
   - target: <par1>
-    pars: boat339b•commandFail, Close one fishmonger’s offer chest with 80 Raw Fish beside the raft.
+    pars: boat339b•raftOfferRefusal, Close a Fishmonger offer chest with 80 Raw Fish near the raft, a calm Fishmonger, and a working trade table.
+- prefab: Raft
+  type: poke, boat339b•raftOfferMissing * *
+  condition: <par2> > 1
+  poke:
+  - target: <par1>
+    pars: boat339b•raftOfferRefusal, More than one Fishmonger offer is ready. Leave only one ready by the raft.
 - prefab: Container
   type: poke, boat339b•raftOffer * * * * * * * *
   filter: int, fishingRaftOfferChest, 1
@@ -1640,6 +1646,17 @@
     target: owner
     1: enum_message, 1
     2: string, <par1>
+    3: int, 0
+    overwrite: true
+- prefab: Player
+  type: poke, boat339b•raftOfferRefusal
+  condition: <owner> != 0 AND <long_playerID> != 0 AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'pid•<pid>' != 'pid•' AND ('body•<pchar>' =
+    'body•<zdo>' OR ('pid•<pid>' = 'pid•Server' AND 'body•<pchar>' = 'body•<cid>'))
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, Center
+    2: string, <color=white><par1></color><enigma•commandHud•upper>
     3: int, 0
     overwrite: true
 - prefab: Karve,VikingShip,VikingShip_Ashlands,Raft

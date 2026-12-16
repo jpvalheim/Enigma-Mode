@@ -921,7 +921,30 @@
     maxDistance: 100
     maxHeight: 100
     pars: townfall•moder•selected, <par1>, <par2>
+  - self: <eq_<pokecount_1=0>_0>
+    pars: tf336•bedOwnerUnavailable, <par1>
   condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+- prefab: Bed
+  type: poke, tf336•bedOwnerUnavailable
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+  poke:
+  - target: <par1>
+    parameter: tf336•bedOwnerUnavailableAtAltar
+- prefab: LocationProxy
+  type: poke, tf336•bedOwnerUnavailableAtAltar
+  filter: int, location, 1225607547
+  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+  poke:
+  - prefab: Player
+    maxDistance: 200
+    maxHeight: 80
+    parameter: tf336•foundingBlocked
+    filters:
+    - int, tfAFK•fixture, <int_tfAFK•fixture>
+    - int, tfAFK•case, <int_tfAFK•case>
+    - int, tfAFK•generation, <int_tfAFK•generation>
+    - string, tfAFK•run, <string_tfAFK•run>
+    - string, tfAFK•world, <string_tfAFK•world>
 - prefab: Dragon
   type: poke, tf336•foundingAccepted
   bannedFilters:
@@ -1050,7 +1073,7 @@
   - int, townfall•state, 80
   - int, townfall•queued, 0
   - int, townfall•launchRetries, 3
-  data: string, townfall•recovery, army assembly held; say nextwave beside the Heart to retry
+  data: string, townfall•recovery, Ready to retry
   injectData: true
   poke:
   - prefab: Player
@@ -1446,30 +1469,13 @@
   condition: "(('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')) AND (<par1> = <int_townfall•failedWaves> AND <par2> = 12)"
 - prefab: Player
   type: say, nextwave
-  bannedObjects:
-  - prefab: Skull1
-    filters:
-    - int, townfall•controller, 1
-    - int, townfall•terminal, 0
-    - int, tfAFK•fixture, <int_tfAFK•fixture>
-    - int, tfAFK•case, <int_tfAFK•case>
-    - int, tfAFK•generation, <int_tfAFK•generation>
-    - string, tfAFK•run, <string_tfAFK•run>
-    - string, tfAFK•world, <string_tfAFK•world>
-    maxDistance: 12
-    maxHeight: 15
-  bannedObjectsLimit: 1
-  poke:
-  - self: true
-    parameter: tf336•notReady
-  condition: '''<trim_<par>>'' = ''nextwave'' AND ((''k•<globalkey_enigma•townfall•enabled=1>'' != ''k•0''))'
-- prefab: Player
-  type: poke, tf336•notReady
-  clientRpc:
-  - name: ChatMessage
+  fallback: true
+  condition: '''<trim_<par>>'' = ''nextwave'' AND ((''k•<globalkey_enigma•townfall•enabled=1>''
+    != ''k•0''))'
+  objectRpc:
+  - name: Message
     target: owner
-    '1': vec, 0,0,-30000
-    '2': int, 1
-    '3': userinfo,
-    '4': string, <tf336Text.notReady>
-  condition: "('k•<globalkey_enigma•townfall•enabled=1>' != 'k•0')"
+    1: enum_message, Center
+    2: string, <color=white>Stand within 12 m of a ready Heart. Check <color=yellow>/say
+      town?</color>.</color><enigma•commandHud•upper>
+    3: int, 0

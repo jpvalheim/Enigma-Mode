@@ -1,4 +1,8 @@
-## 4.0.0
+## Build 6131
+
+GitHub previews now show the build number in game and on the download page.
+
+**For hosts** — The maintenance and restart settings are in `[Enigma]`. The remaining settings are in `[Enigma Development]`. If you previously set `Enable paths = false`, use `Disable paths = true`. Paths are on by default.
 
 **You know the biomes. Forget the order.**
 
@@ -7,4 +11,4 @@
 - Retreat to your Pocket Dimension from anywhere, or summon your Deposit Box for a second inventory.
 - Hosts can choose Winding, Classic, Straight or Combo paths and adjust tribute costs and cooldowns.
 
-**Returning from 3.x?** Use a fresh profile and a new world for this release. Keep a backup of your previous world and its `expand_world/ewp_data.yaml` together.
+**Playtesting** — Use a fresh profile and a new world for this build. Keep a backup of your previous world and its `expand_world/ewp_data.yaml` together.

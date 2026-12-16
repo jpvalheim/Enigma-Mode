@@ -48,10 +48,44 @@
   spawn:
   - prefab: fx_BonusYield
   - prefab: HildirKey_mountaincave
-    data: SlayerKey
+    data:
+      strings:
+      - "crafterName, <enigmaText.Label.Lore.SlayerKey>✨</color></color>"
+      - enigma•slayerOdd6102•source, <zdo>
+      longs:
+      - crafterID, 123123123
   poke:
   - self: true
     pars: 'enigma•positionedChat•relay, 0, 0, 0.5, <owner>, <enigmaWorldId>, <enigmaText.SlayerSystem.OddKeyDiscoveryXVII>'
+  - self: true
+    pars: enigma•slayerOdd6102•bind, <x>, <z>, <y>, <enigmaWorldId>
+    delay: 0.05
+- prefab: Player
+  type: poke, enigma•slayerOdd6102•bind * * * *
+  condition: "'world•<par4>' = 'world•<enigmaWorldId>' AND 'world•<par4>' != 'world•unbound' AND 'world•<par4>' != 'world•'"
+  poke:
+  - prefab: HildirKey_mountaincave
+    position: <par1>,<par2>,<par3>
+    maxDistance: 3
+    maxHeight: 3
+    limit: 1
+    filters:
+    - long, crafterID, 123123123
+    - string, enigma•slayerOdd6102•source, <zdo>
+    pars: enigma•slayerOdd6102•flash, <zdo>, <par4>
+    delay: 4.95
+    repeat: 1
+    repeatInterval: 15
+- prefab: HildirKey_mountaincave
+  type: poke, enigma•slayerOdd6102•flash * *
+  filters:
+  - long, crafterID, 123123123
+  - string, enigma•slayerOdd6102•source, <par1>
+  condition: "'world•<par2>' = 'world•<enigmaWorldId>' AND 'world•<par2>' != 'world•unbound' AND 'world•<par2>' != 'world•'"
+  spawn:
+  - prefab: lightningAOE
+    data: visualfx
+    triggerRules: false
 - prefab: NpcTalk
   type: state, action *
   filter: isKonar
@@ -1356,7 +1390,7 @@
   - name: RPC_DamageText
     target: owner
     packaged: true
-    1: enum_damagetext, 0
+    1: enum_damagetext, 4
     2: vec, <x>,<z>,<add_2.2_<y>>
     3: string, <enigmaText.SlayerSystem.Remaining>
     4: bool, false
@@ -1398,7 +1432,7 @@
   - name: RPC_DamageText
     target: owner
     packaged: true
-    1: enum_damagetext, 0
+    1: enum_damagetext, 4
     2: vec, <x>,<z>,<add_2.2_<y>>
     3: string, <enigmaText.SlayerSystem.Remaining>
     4: bool, false
@@ -1439,7 +1473,7 @@
   - name: RPC_DamageText
     target: owner
     packaged: true
-    1: enum_damagetext, 0
+    1: enum_damagetext, 4
     2: vec, <x>,<z>,<add_2.2_<y>>
     3: string, <enigmaText.SlayerSystem.Remaining>
     4: bool, false
@@ -4961,6 +4995,16 @@
     data: slayerChestData
     triggerRules: false
   condition: <int_tfAFK•fixture> != 1
+- prefab: Skull1
+  type: create
+  separate: true
+  filter: isSlayerChestPlaceholder
+  biomes: Meadows
+  maxDistance: 40
+  condition: <int_tfAFK•fixture> != 1
+  terrain:
+  - paint: Dirt
+    paintRadius: 4
 - prefab: Skull2
   type: create
   filter: int, isKonarBlueprintSpawner, 1
@@ -6114,6 +6158,14 @@
   keys: <cid>slayertaskcomplete 1
   condition: ('str•<cid>' != 'str•' AND 'str•<cid>' != 'str•0' AND 'str•cid•<cid>' = 'str•cid•<long_playerID>' AND <owner> != 0 AND 'str•<pid>' != 'str•' AND ('str•<pchar>' = 'str•<zdo>' OR ('str•<pid>' = 'str•Server' AND 'str•<pchar>' = 'str•<cid>'))) AND ('str•<cid>' = 'str•<par1>' AND 'str•<load_<cid>slayer•contract•activeId>' = 'str•<par2>' AND 'str•<load_<cid>enigma•slayer•completedAt>' = 'str•<par3>' AND <realtime> <= <addlong_<par3>_10> AND 'str•<load_<cid>enigma•slayer•celebratedContract>' != 'str•<par2>:<par3>') AND ('str•<load_<cid>enigma•slayerFee68•id>' != 'str•<load_<cid>slayer•contract•activeId>' OR 'str•<load_<cid>enigma•slayerFee68•id>' = 'str•' OR 'str•<load_<cid>enigma•slayerFee68•state>' = 'str•consumed' AND 'str•<load_<cid>enigma•slayerFee68•world>' = 'str•<globalkey_enigma•world•id=unbound>' AND 'str•<load_<cid>enigma•slayerFee68•pid>' = 'str•<pid>' AND 'str•<load_<cid>enigma•slayerFee68•proof>' = 'str•destroy-and-absence•<load_<cid>enigma•slayerFee68•id>•<globalkey_enigma•world•id=unbound>')
   exec: <save_<cid>enigma•slayer•celebratedContract_<par2>:<par3>>
+  clientRpc:
+  - name: RPC_DamageText
+    target: owner
+    packaged: true
+    1: enum_damagetext, 4
+    2: vec, <x>,<z>,<add_2.2_<y>>
+    3: string, <enigmaGreenSpace>DONE +
+    4: bool, false
   commands:
   - s            <enigmaText.SlayerSystem.CompletedSlayerContract>
   poke:
@@ -6669,6 +6721,23 @@
   - target: <string_enigma•slayerKeyBirthI30•actor>
     parameter: enigma•slayer•keyBornI30 <string_enigma•slayerKeyBirthI30•contract> <string_enigma•slayerKeyBirthI30•token> <string_enigma•slayerKeyBirthI30•world> <string_enigma•slayerKeyBirthI30•cid> <string_enigma•slayerKeyBirthI30•pid> <prefab>
     delay: 0.01
+  - self: <eq_<prefab>_HildirKey_mountaincave>
+    pars: enigma•slayerOdd6102•apprentice, <string_enigma•slayerKeyBirthI30•token>, <enigmaWorldId>
+    delay: 5
+    repeat: 1
+    repeatInterval: 15
+- prefab: HildirKey_mountaincave
+  type: poke, enigma•slayerOdd6102•apprentice * *
+  filters:
+  - int, enigma•slayerKeyBirthI30•marked, 1
+  - long, crafterID, 123123123
+  - string, enigma•slayerKeyBirthI30•kind, apprentice
+  - string, enigma•slayerKeyBirthI30•token, <par1>
+  condition: "'world•<par2>' = 'world•<enigmaWorldId>' AND 'world•<par2>' != 'world•unbound' AND 'world•<par2>' != 'world•'"
+  spawn:
+  - prefab: lightningAOE
+    data: visualfx
+    triggerRules: false
 - prefab: Player
   type: poke, enigma•slayer•keyBornI30
   condition: '''id•<par6>'' = ''id•HildirKey_mountaincave'' AND (''id•<cid>'' != ''id•'' AND ''id•<cid>'' != ''id•0'' AND ''id•<cid>'' = ''id•<long_playerID>'' AND <owner> != 0 AND ''id•<pid>'' != ''id•'' AND (''id•<pchar>'' = ''id•<zdo>'' OR (''id•<pid>'' = ''id•Server'' AND ''id•<pchar>'' = ''id•<cid>'')) AND ''id•<cid>'' = ''id•<par4>'' AND ''id•<pid>'' = ''id•<par5>'' AND ''id•<globalkey_enigma•world•id=unbound>'' = ''id•<par3>'' AND ''id•<load_<cid>enigma•slayerKeyEffect68•<par1>•token>'' = ''id•<par2>'' AND ''id•<load_<cid>enigma•slayerKeyEffect68•<par1>•actor>'' = ''id•<zdo>'' AND ''id•<load_<cid>enigma•slayerKeyEffect68•<par1>•state>'' = ''id•output-observed'' AND ''id•<load_<cid>enigma•slayerKeyEffect68•<par1>•notice>'' != ''id•1'')'

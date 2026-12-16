@@ -1,3 +1,7 @@
+## Build 6280
+
+Simplified the Sky Path inner clearance check. The cumulative 4.0.1 release notes are below.
+
 ## Build 6279
 
 Cumulative changes for the Thunderstore 4.0.1 update.

@@ -30,7 +30,7 @@ Follow its path or take a rift to <strong>Green</strong>&nbsp;or&nbsp;<strong>Re
 If your server runs Enigma, players can join with <strong>vanilla&nbsp;Valheim</strong>.<br>
 Enable crossplay for Xbox, PS5, and Nintendo&nbsp;Switch&nbsp;2.</p>
 
-<p align="center"><a href="https://github.com/jpvalheim/Enigma-Mode/raw/refs/heads/main/downloads/Enigma_Mode.zip"><strong>Download GitHub Build 6280</strong></a> · <a href="./downloads/README.md">Snapshot notes</a> · <a href="https://thunderstore.io/c/valheim/p/JPValheim/Enigma_Mode/changelog/">Thunderstore patch notes</a></p>
+<p align="center"><a href="https://github.com/jpvalheim/Enigma-Mode/raw/refs/heads/main/downloads/Enigma_Mode.zip"><strong>Download GitHub Build 6287</strong></a> · <a href="./downloads/README.md">Snapshot notes</a> · <a href="https://thunderstore.io/c/valheim/p/JPValheim/Enigma_Mode/changelog/">Thunderstore patch notes</a></p>
 
 <p align="center"><img src="./media/launch-v1/enigma-cover.webp" alt="Enigma Mode. Make Valheim feel unknown again. A traveler waves from behind the Deposit Box in the Ashlands." width="760"></p>
 

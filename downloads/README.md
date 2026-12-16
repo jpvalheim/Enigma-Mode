@@ -1,4 +1,4 @@
-# Enigma Mode · Build 6280
+# Enigma Mode · Build 6287
 
 [Download Enigma_Mode.zip](https://github.com/jpvalheim/Enigma-Mode/raw/refs/heads/main/downloads/Enigma_Mode.zip) · [What's changed](../CHANGELOG.md) · [Dependencies](../manifest.json)
 
@@ -10,4 +10,4 @@ The [config folder](../config/) contains the same scripts, blueprints and settin
 
 **ZIP SHA-256**
 
-`056553915bc52b37c16ffedfae67f49993d896caaa495d4d1b17f2366335f1fe`
+`8ef20249997c84e513885a2e1c2730bd8cd0efe6c7da36950d75247ea44ced85`

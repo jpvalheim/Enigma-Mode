@@ -1,17 +1,15 @@
-## Build 6280
+## Build 6287
 
-Simplified the Sky Path inner clearance check. The cumulative 4.0.1 release notes are below.
-
-## Build 6279
-
-Cumulative changes for the Thunderstore 4.0.1 update.
+Cumulative changes for Thunderstore 4.0.1.
 
 ### Exploration & travel
 
-- Worked on Sky Path forks and Boss Stone placement.
+- Worked on Sky Path forks, ravine clearance and Boss Stone placement.
 - Sky Path status messages explain when to visit a Start Temple or finish Eikthyr’s Bosschest.
 - Clearer World Serpent ride and floating island travel instructions.
+- Clearer fork and path repair instructions. Complete Moder’s Bosschest to unlock forks.
 - Worked on Rally and Hearth recall, with clearer messages when travelling with friends or returning home.
+- Dungeon recall messages tell you to use the entrance when there is no safe recall point.
 - If your cargo crate doesn't follow you out of a dungeon, try `/say recovercrate` outside.
 
 ### Bosses & perks
@@ -38,6 +36,7 @@ Cumulative changes for the Thunderstore 4.0.1 update.
 - Retiring a town now warns that wars will end there permanently before you confirm.
 - Worked on `/say builder lights` when several lights are nearby.
 - Builder's Barrel and Refuge messages are easier to understand.
+- Clearer Freebuild site instructions. Complete Fader’s Bosschest to unlock them.
 - Deposit Box messages give clearer instructions when your Box is still being prepared.
 - Rename a closed chest you built with `/say name My Chest` within 4 metres.
 
@@ -49,9 +48,15 @@ Cumulative changes for the Thunderstore 4.0.1 update.
 
 ### Quality of life
 
-- More important command messages now appear in the centre of the screen.
+- More important command messages now appear in the centre of the screen, including spellcasting, Grave Reclaim and Material Recovery.
 - Help pages tell you when to wave for the next page.
 - Worked on scheduled server restart and weekly maintenance handling.
+
+## Build 6280
+
+Simplified the Sky Path inner clearance check.
+
+## Build 6279
 
 Worked on separating development and administrative commands from normal play.
 

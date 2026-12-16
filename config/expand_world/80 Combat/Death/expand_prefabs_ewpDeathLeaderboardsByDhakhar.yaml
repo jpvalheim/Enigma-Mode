@@ -1383,7 +1383,9 @@
     delay: 5
 - prefab: Player
   type: poke, enigma•deathBoard•reconcile
-  condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <load_<cid>deathcounter> >= 10'
+  condition: >-
+    ('<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <load_<cid>deathcounter> >= 10) AND ('<par1=remote>' = 'remote' OR ('<par1=remote>' = 'host' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•unbound' AND 'world•<globalkey_enigma•world•id=unbound>' != 'world•' AND '<pid>' = 'Server' AND <owner> != 0 AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND 'cid•<cid>' = 'cid•<pchar>' AND 'actor•<load_<cid>enigma•online•actor=none>' = 'actor•<zdo>' AND 'cid•<par2>' = 'cid•<cid>' AND 'world•<par3>' = 'world•<globalkey_enigma•world•id=unbound>'))
+  
   poke:
   - self: true
     parameter: startDeathLeaderboardCalc <load_<cid>deathcounter> <cid>
@@ -1481,3 +1483,22 @@
   - self: true
     parameter: startDeathLeaderboardCalc <par_3> <par_4>
     delay: 0.25
+- prefab: Player
+  type: poke, enigma•online361•hostJoined
+  separate: true
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND ''<pid>'' = ''Server''
+    AND <owner> != 0 AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<cid>'' = ''cid•<pchar>'' AND ''actor•<load_<cid>enigma•online•actor=none>''
+    = ''actor•<zdo>'' AND ''name•<trim_<pname>>'' != ''name•'''
+  exec:
+  - condition: ('name•<load_<cid>name>' != 'name•<pname>')
+    function: <save_<cid>name_<pname>>
+- prefab: Player
+  type: poke, enigma•online361•hostJoined
+  separate: true
+  condition: '''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•'' AND ''<pid>'' = ''Server''
+    AND <owner> != 0 AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<cid>'' = ''cid•<pchar>'' AND ''actor•<load_<cid>enigma•online•actor=none>''
+    = ''actor•<zdo>'' AND <load_<cid>deathcounter=0> >= 10'
+  poke:
+  - self: true
+    pars: enigma•deathBoard•reconcile, host, <cid>, <globalkey_enigma•world•id=unbound>
+    delay: 5

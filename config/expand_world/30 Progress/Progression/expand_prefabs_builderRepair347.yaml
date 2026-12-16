@@ -20,9 +20,6 @@
   - self: true
     pars: care347•repairOutcome, <load_care347•repair•<globalkey_enigma•world•id=unbound>•<cid>•token=none>, first
     delay: 0.05
-  - self: true
-    pars: care347•repairOutcome, <load_care347•repair•<globalkey_enigma•world•id=unbound>•<cid>•token=none>, final
-    delay: 2.5
 - prefab: piece_workbench,forge,piece_stonecutter,blackforge,piece_magetable,piece_artisanstation,piece_preptable
   type: poke, care347•station
   condition: '''<par1>'' != '''' AND ''<par1>'' != ''0'' AND ''<load_<par1>enigma•online•actor>'' = ''<par2>'' AND ''<par3>'' = ''<load_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•token=none>''
@@ -45,20 +42,13 @@
     AND <load_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•state=0> = 4 AND <load_<par1>•builder•experience=0> >= 160 AND <sublong_<ticks>_<par3>> >= 0 AND <sublong_<ticks>_<par3>>
     <= 30000000 AND ''cid•<long_creator>'' = ''cid•<par1>'' AND <float_WearNTear.m_health=0> > 0 AND <float_health=<float_WearNTear.m_health=0>> > 0 AND <float_health=<float_WearNTear.m_health=0>>
     < <float_WearNTear.m_health=0>'
-  exec: <save_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•state_2> <save_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•target_<zdo>>
+  exec: <save_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•state_2>
   objectRpc:
   - name: RPC_Repair
     target: owner
   poke:
-  - self: true
-    pars: care347•repairReceipt, <par1>, <par2>, <par3>
-    delay: 0.2
-  - self: true
-    pars: care347•repairReceipt, <par1>, <par2>, <par3>
-    delay: 0.85
-  - self: true
-    pars: care347•repairReceipt, <par1>, <par2>, <par3>
-    delay: 1.5
+  - target: <par2>
+    pars: care347•repairRequested6168
 - prefab: Piece
   type: poke, care347•repair
   condition: '''<par1>'' != '''' AND ''<par1>'' != ''0'' AND ''<load_<par1>enigma•online•actor>'' = ''<par2>'' AND ''<par3>'' = ''<load_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•token=none>''
@@ -66,23 +56,14 @@
     >= 0 AND <sublong_<ticks>_<par3>> <= 30000000 AND ''cid•<long_creator>'' = ''cid•<par1>'' AND <float_WearNTear.m_health=0> > 0 AND <float_health=<float_WearNTear.m_health=0>>
     > 0 AND <float_health=<float_WearNTear.m_health=0>> >= <float_WearNTear.m_health=0>'
   exec: <save_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•state_5>
-- prefab: Piece
-  type: poke, care347•repairReceipt
-  condition: '''<par3>'' = ''<load_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•token=none>'' AND ''<load_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•target=none>''
-    = ''<zdo>'' AND <load_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•state=0> = 2 AND <float_WearNTear.m_health=0> > 0 AND <float_health=<float_WearNTear.m_health=0>>
-    >= <float_WearNTear.m_health=0>'
-  exec: <save_care347•repair•<globalkey_enigma•world•id=unbound>•<par1>•state_3>
-  poke:
-  - target: <par2>
-    pars: care347•repairDone
 - prefab: Player
-  type: poke, care347•repairDone
+  type: poke, care347•repairRequested6168
   condition: '''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>'' AND <owner> != 0 AND <int_dead> = 0'
   objectRpc:
   - name: Message
     target: owner
     1: enum_message, 2
-    2: string, <color=white>Piece repaired.</color><enigma•commandHud•upper>
+    2: string, <color=white>Trying to repair the nearest damaged piece.</color><enigma•commandHud•upper>
     3: int, 0
 - prefab: Player
   type: say, builder repair
@@ -126,13 +107,4 @@
     target: owner
     1: enum_message, 1
     2: string, The nearest piece isn’t damaged.
-    3: int, 0
-- prefab: Player
-  type: poke, care347•repairOutcome
-  condition: '''<par2>'' = ''final'' AND (''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>'' AND <owner> != 0 AND <int_dead> = 0 AND ''t•<par1>'' != ''t•'' AND ''t•<par1>'' != ''t•none'' AND ''t•<par1>'' = ''t•<load_care347•repair•<globalkey_enigma•world•id=unbound>•<cid>•token=none>'' AND <load_care347•repair•<globalkey_enigma•world•id=unbound>•<cid>•state=0> = 2)'
-  objectRpc:
-  - name: Message
-    target: owner
-    1: enum_message, 1
-    2: string, Repair wasn’t confirmed.
     3: int, 0

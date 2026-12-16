@@ -1,3 +1,18 @@
+## Build 6189
+
+Public launch snapshot from December 16, 2026. The GitHub build uses the build number. The matching Thunderstore package uses 4.0.0. Dependencies are pinned to the current public releases.
+
+**You know the biomes. Forget the order.**
+
+- Start in the Meadows at the Blue Temple. Stay on its path or take a rift to Green in the Black Forest or Red in the Mountains.
+- Follow Enigma Paths as they grow across the world. Each seed puts different biomes within reach.
+- Retreat to your Pocket Dimension from anywhere, or summon your Deposit Box for a second inventory.
+- Hosts can choose Winding, Classic, Straight or Combo paths and adjust tribute costs and cooldowns.
+
+**For hosts** — Maintenance and restart settings are in `[Enigma]`. Gameplay settings are in `[Enigma Development]`. Paths are enabled by default.
+
+**Returning from 3.x?** Use a fresh profile and a new world. Back up your previous world and its `expand_world/ewp_data.yaml` together.
+
 ## Build 6131
 
 GitHub previews now show the build number in game and on the download page.

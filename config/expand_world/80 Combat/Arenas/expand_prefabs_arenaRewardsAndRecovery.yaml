@@ -153,12 +153,12 @@
   - string, arena•ownerPid, <par3>
   poke:
   - target: <par1>
-    pars: arena•cashOffer, <zdo>, <long_arena•ownerCid>, <string_arena•ownerPid>, <int_arena•run>, <int_arena•cashQuote>, <int_arena•rewardVersion>, <int_arena•cashOrdinal>, <string_arena•transactionId>
+    pars: arena•cashOffer, <zdo>, <long_arena•ownerCid>, <string_arena•ownerPid>, <int_arena•run>, <int_arena•cashQuote>, <int_arena•rewardVersion>, <int_arena•cashOrdinal>, <string_arena•transactionId>, recover
 - prefab: Player
   type: poke, arena•cashOffer
   poke:
   - self: true
-    pars: arena•cashOfferAtXXV, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>, <realtime>
+    pars: arena•cashOfferAtXXV, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>, <realtime>, <par9=auto>
 - prefab: Player
   type: poke, arena•cashOfferAtXXV
   condition: >-
@@ -1046,7 +1046,7 @@
   - self: true
     pars: arena•cashProof, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>, <par9>
   - self: true
-    pars: arena•cashHeld, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>
+    pars: <arena•cashRecoveryFollowup6163•<par_10=auto>>, <par1>, <par2>, <par3>, <par4>, <par5>, <par6>, <par7>, <par8>
     delay: 0.1
 - prefab: Player
   type: poke, arena•cashOfferAtXXV
@@ -1087,3 +1087,17 @@
     '2': int, 1
     '3': userinfo,
     '4': string, Your arena coin payout is pending. An unverified payout will not be issued again.
+- prefab: Player
+  type: poke, arena•cashRecoverUnverified6163
+  condition: '''<cid>'' != '''' AND <cid> != 0 AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<cid>'' = ''cid•<par2>'' AND ''pid•<pid>'' = ''pid•<par3>'' AND <owner> != 0 AND <int_dead> = 0 AND (''<pchar>'' = ''<zdo>'' OR (''<pid>'' = ''Server'' AND ''cid•<pchar>'' = ''cid•<cid>'')) AND ''<globalkey_enigma•world•id=unbound>'' != '''' AND ''<globalkey_enigma•world•id=unbound>'' != ''unbound'' AND ''<par8>'' != '''' AND <par4> > 0 AND <par5> >= 10 AND <par5> <= 70 AND <addlong_0_<load_<cid>enigma•arena•cashReceipt•<par8>>> = 3'
+  poke:
+  - target: <par1>
+    pars: arena•cashReceipt, <par8>, <par4>, <par7>, <par6>, <par2>, <par3>, 2
+  objectRpc:
+  - name: Message
+    target: owner
+    '1': enum_message, 2
+    '2': string, I couldn’t verify the bonus. Check the ground for your arena coins.
+    '3': int, 0
+- value: arena•cashRecoveryFollowup6163•recover, arena•cashRecoverUnverified6163
+- value: arena•cashRecoveryFollowup6163•auto, arena•cashHeld

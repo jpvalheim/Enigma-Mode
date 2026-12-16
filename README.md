@@ -14,7 +14,7 @@ Follow its path or take a rift to <strong>Green</strong>&nbsp;or&nbsp;<strong>Re
 <img src="./media/launch-v1/enigma-black-forest-seeds.webp" alt="Green · Black Forest. Near the world’s edge. Four maps show the temple among forests, snowy peaks, mist and channels." width="760"></p>
 
 <p align="center"><img src="./media/launch-v1/enigma-mountains.webp" alt="Red Start Temple high in the Mountains. A drake flies over the snowy ramp. Nearby biomes can include Black Forest and Mistlands." width="760"><br>
-<img src="./media/launch-v1/enigma-mountains-seeds.webp" alt="Red · High Mountains. Among snowcapped peaks. Four maps show the temple on mountains near different coasts and forest edges." width="760"></p>
+<img src="./media/launch-v1/enigma-mountains-seeds.webp" alt="Red · High Mountains. A long way down. Four maps show the temple on mountains near different coasts and forest edges." width="760"></p>
 
 <p align="center"><strong>Far from home?</strong></p>
 
@@ -60,13 +60,15 @@ It holds a special place in all our hearts.</p>
 
 <p><strong>Baleog</strong> has played more Enigma than anyone else, with thousands of deaths to show for it! His enthusiasm kept me going when I was writing Enigma’s scripts by&nbsp;hand.</p>
 
-<p><strong>Krewe</strong> designed the Start&nbsp;Temple&nbsp;Gazebo in&#8209;game.</p>
+<p><strong>Krewe</strong> designed the Start&nbsp;Temple&nbsp;Gazebo in&#8209;game. I love that no matter how different each world turns out to be, every player’s first impression of Enigma is something he&nbsp;built.</p>
 
-<p><strong>Leftaf</strong> wrote the Fishmonger script and brought patience, thoughtful feedback, and fresh ideas to&nbsp;playtesting.</p>
+<p><strong>Ashenius</strong> created the procedurally generated islands that some of our players affectionately call “pirate islands.” Each one is a little different, making it hard to sail past one without stopping for a&nbsp;look!</p>
+
+<p><strong>Leftaf</strong> wrote the Fishmonger script and contributed plenty of creative ideas throughout development. His patience and thoughtful playtesting feedback helped shape many of Enigma’s&nbsp;mechanics.</p>
 
 <p><strong>Zeall</strong> pushed me to get the same results with fewer lines of code. That taught me to spot redundant scripts and make Enigma run more&nbsp;efficiently.</p>
 
-<p><strong>Fire</strong> put the original Zelda in Valheim, and I beat it on a virtual NES! His work changed how I saw GPT, and this led to huge breakthroughs in the quality of Enigma’s&nbsp;scripts.</p>
+<p><strong>Fire</strong> put the original Zelda in Valheim, and I beat it on a virtual NES! His work changed how I saw GPT and inspired me to use it to test Enigma, catch bugs and improve the reliability of Enigma’s&nbsp;scripts.</p>
 
 <p><strong>Maxime</strong> played a key role in testing Enigma’s mechanics during the final months of private development. His eye for bugs and his understanding of the process saved me loads&nbsp;of&nbsp;time.</p>
 
@@ -75,7 +77,7 @@ It holds a special place in all our hearts.</p>
 <p align="center">Haloa · Stjarna · Fancyocean<br>
 Frank&nbsp;from&nbsp;ZAP · Erik · Naoima<br>
 Kitstorm · ConSeannery · Rose<br>
-Indexx · Reapersix01 · Ashenius<br>
+Indexx · Reapersix01<br>
 Panand · Rayuzanda · AlexWho<br>
 Fischmaster · MDMchan · Cavalier<br>
 Nars · Anders · Shinuii · Ping<br>
@@ -96,4 +98,4 @@ Any contribution is welcome.</p>
 
 <p align="center"><a href="https://www.patreon.com/c/JPValheim">Support <strong>JPValheim</strong> on Patreon</a></p>
 
-<p align="center"><a href="https://buymeacoffee.com/jerekuusela?utm_source=chatgpt.com">Support <strong>Jere</strong> on Buy&nbsp;Me&nbsp;a&nbsp;Coffee</a></p>
+<p align="center"><a href="https://buymeacoffee.com/jerekuusela">Support <strong>Jere</strong> on Buy&nbsp;Me&nbsp;a&nbsp;Coffee</a></p>

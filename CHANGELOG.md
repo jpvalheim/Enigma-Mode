@@ -1,16 +1,59 @@
 ## Build 6279
 
-Worked on separating development and administrative commands from normal play. Refreshed the 4.0.1 snapshot.
+Cumulative changes for the Thunderstore 4.0.1 update.
+
+### Exploration & travel
+
+- Worked on Sky Path forks and Boss Stone placement.
+- Sky Path status messages explain when to visit a Start Temple or finish Eikthyr’s Bosschest.
+- Clearer World Serpent ride and floating island travel instructions.
+- Worked on Rally and Hearth recall, with clearer messages when travelling with friends or returning home.
+- If your cargo crate doesn't follow you out of a dungeon, try `/say recovercrate` outside.
+
+### Bosses & perks
+
+- Worked on boss arena preparation and free re-entry with `/say rejoinfight`.
+- Clearer Bosschest offering and reward messages. The first Yagluth Bosschest includes the Dead Raiser.
+- Bubble Strength help now explains how either trial strengthens your bubble and both max it out.
+- Fins of Destiny: Sea Hunt gives clearer guidance about boats, cooldowns and open water.
+
+### Dvergr, trading & boats
+
+- Dvergr summoning messages explain which coins, workstations or nearby space you need.
+- Worked on Hildir's assistant spawning to avoid duplicate assistants.
+- Added a reminder to build a Finewood Table beside your Fishmonger.
+- Clearer Fishing Raft offer requirements, including the 80 Raw Fish payment.
+- Coin Trader cooldown messages now appear in the centre of the screen.
+- Banking explains the cost of withdrawing remotely (two coin piles) versus at a teller (one).
+- Sold-out player shops remind buyers to take back any payment left in the tray.
+
+### Building & Townfall
+
+- `/say town?` now shows the current stage of your town's war.
+- Clearer instructions for waking a sleeping town. Use `/say resumetown` within 200 m of its Heart.
+- Retiring a town now warns that wars will end there permanently before you confirm.
+- Worked on `/say builder lights` when several lights are nearby.
+- Builder's Barrel and Refuge messages are easier to understand.
+- Deposit Box messages give clearer instructions when your Box is still being prepared.
+- Rename a closed chest you built with `/say name My Chest` within 4 metres.
+
+### Wolves & companions
+
+- Wolf status and transport messages show actual star counts.
+- Nursery messages show the remaining cooldown in minutes and the growth stage of your pups.
+- Clearer instructions for travelling with wolves and recruiting a Brave wolf.
+
+### Quality of life
+
+- More important command messages now appear in the centre of the screen.
+- Help pages tell you when to wave for the next page.
+- Worked on scheduled server restart and weekly maintenance handling.
+
+Worked on separating development and administrative commands from normal play.
 
 ## Build 6277
 
-Public snapshot for Thunderstore 4.0.1.
-
-- Worked on Enigma Paths, including forks, boss stones and the World Serpent.
-- Clearer instructions for Dvergr trading and boat upgrades. Build a Finewood Table beside your Fishmonger.
-- Townfall: `/say town?` now shows the current stage of your town's war.
-- Worked on travel and boss re-entry messages. If your cargo crate doesn't follow you out of a dungeon, try `/say recovercrate` outside.
-- Clearer in-game help. Rename a closed chest you built with `/say name My Chest` within 4 metres.
+Earlier 4.0.1 snapshot. See the cumulative notes above.
 
 ## Build 6198
 

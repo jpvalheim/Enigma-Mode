@@ -10,4 +10,4 @@ The [config folder](../config/) contains the same scripts, blueprints and settin
 
 **ZIP SHA-256**
 
-`dde3ae7e32a747771a584eefafc75f2af16aa296fc2eb33195146da229cbbdc4`
+`d389cc41d845154a5848dd3641c3f180823a862c54c56d009f3244c2b91fd012`

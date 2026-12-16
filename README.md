@@ -2,7 +2,7 @@
 
 <p align="center"><strong>You know the biomes. Forget&nbsp;the&nbsp;order.</strong></p>
 
-<p align="center"><img src="./media/launch-v1/enigma-atlas.webp" alt="Three Start Temples on one example map. Blue sits where the central Meadows meet the Plains. Green is in the Black Forest near the Mistlands at the eastern edge. Red is high in the Mountains to the southeast." width="760"></p>
+<p align="center"><img src="./media/launch-v1/enigma-atlas.webp" alt="Three Start Temples. Blue in the Meadows, Green in the Black Forest, and Red in the High Mountains. Their positions vary by seed." width="760"></p>
 
 <p align="center">You begin at <strong>Blue</strong> in the Meadows.<br>
 Follow its path or take a rift to <strong>Green</strong>&nbsp;or&nbsp;<strong>Red</strong>.</p>
@@ -36,8 +36,10 @@ Enable crossplay for Xbox, PS5, and Nintendo&nbsp;Switch&nbsp;2.</p>
 
 <h3 align="center"><img src="./media/heading-rule.svg" width="32" height="16" alt=""> Credits <img src="./media/heading-rule.svg" width="32" height="16" alt=""></h3>
 
-<p align="center">Enigma Mode is an open-source project led&nbsp;by&nbsp;<strong>JPValheim</strong>.<br>
-<a href="https://github.com/jpvalheim/Enigma-Mode">View the project on GitHub</a></p>
+<p align="center">Enigma Mode is an open-source project led&nbsp;by&nbsp;<strong>JPValheim</strong>.</p>
+
+<p align="center"><strong>What would your version of Enigma look like?</strong><br>
+You’re welcome to <a href="https://github.com/jpvalheim/Enigma-Mode">fork Enigma on GitHub</a> and make it your own. I’d love to see what you come up with!</p>
 
 <p align="center">None of this would be possible without <strong>Jere</strong>.<br>
 He created Expand&nbsp;World&nbsp;Prefabs and has maintained it for&nbsp;years.<br>
@@ -53,6 +55,8 @@ It holds a special place in all our hearts.</p>
 <h4 align="center">Special thanks</h4>
 
 <p><strong>Raaka</strong> got me started with Expand World Prefabs and patiently answered my questions in Enigma’s early&nbsp;days.</p>
+
+<p><strong>Haloa</strong> maintains <a href="https://valheimtools.stream/">Valheim Tools</a>, one of our favorite resources for working with Expand World Prefabs. We especially love being able to convert blueprints and look up component fields without having to launch&nbsp;Valheim.</p>
 
 <p><strong>DhakhaR</strong> wrote the first autopathing script, which grew into Enigma Paths. He also contributed conveyor belts, The Head of the World Serpent, the tombstone locators, and many other&nbsp;scripts.</p>
 
@@ -74,14 +78,14 @@ It holds a special place in all our hearts.</p>
 
 <h4 align="center">Other Contributors</h4>
 
-<p align="center">Haloa · Stjarna · Fancyocean<br>
-Frank&nbsp;from&nbsp;ZAP · Erik · Naoima<br>
-Kitstorm · ConSeannery · Rose<br>
-Indexx · Reapersix01<br>
-Panand · Rayuzanda · AlexWho<br>
-Fischmaster · MDMchan · Cavalier<br>
-Nars · Anders · Shinuii · Ping<br>
-GeriAtiric · Relic · DrDank · Loki<br>
+<p align="center">Panand · Toby · Simmm11 · Mike · Nars<br>
+Stjarna · Fancyocean · Frank&nbsp;from&nbsp;ZAP<br>
+Erik · Naoima · Kitstorm · ConSeannery<br>
+Rose · Indexx · Reapersix01<br>
+Rayuzanda · AlexWho · Fischmaster<br>
+MDMchan · Cavalier · Anders<br>
+Shinuii · Ping · GeriAtiric<br>
+Relic · DrDank · Loki<br>
 Bayside · Thorr · Quickhat<br>
 Rungarr · Vassago · Nausicaa</p>
 

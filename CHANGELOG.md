@@ -1,3 +1,17 @@
+## Build 6294
+
+### Update compatibility
+
+- Added compatibility files that overwrite retired Enigma scripts from every previously published version when installing over an older profile.
+- This prevents obsolete rules from remaining active when the old files are overwritten. It does not undo changes already made to a world.
+
+### Other changes since build 6287
+
+- Some biome loot boxes now include additional building materials.
+- Clearer Northern Trader messages about nearby traders and viewing wares.
+- Clearer feedback for `/say report`, including when rule logging is disabled.
+- Reorganized Metaphysical Bank and Sky Path data while retaining the existing definitions.
+
 ## Build 6287
 
 Cumulative changes for Thunderstore 4.0.1.

@@ -1,94 +1,10 @@
-# Fire arrows burst at a confirmed hit, never at a stale deletion position.
-# Monster hits keep their native instant burst; stuck arrows keep their fuse.
-# Same-owner, 20 m association covers stale projectile transforms, not blast range.
-# Correlation is heuristic: unrelated same-owner arrows in that window can overlap.
-# Receipts expire, no polling/global keys, no ownership changes or client mod.
 - prefab: bow_projectile_fire
   type: destroy
-  condition: not <eq_<load_enigmaFA376pos<zdo>=none>_none>
-  exec:
-  - function: <save_enigmaFA376done<zdo>_1>
   spawn:
   - prefab: LocationProxy
     data: enigma•fire376•blastFromArrow
     triggerRules: true
   bannedGlobalKeys: enigma•maintenance•creatureCull
-- prefab: bow_projectile_fire
-  type: destroy
-  condition: <owner> != 0 and <eq_<load_enigmaFA376pos<zdo>=none>_none>
-  exec:
-  - function: <save_enigmaFA376pendpos<owner>_<pos>>
-  - function: <save_enigmaFA376pendtick<owner>_<ticks>>
-  - function: <save_enigmaFA376pendreal<owner>_<realtime>>
-  - function: <save_enigmaFA376pendid<owner>_<zdo>>
-  spawn:
-  - prefab: LocationProxy
-    data: enigma•fire376•pendingCleanup
-    triggerRules: true
-  bannedGlobalKeys: enigma•maintenance•creatureCull
-- prefab: sfx_arrow_hit
-  type: create
-  condition: "<owner> != 0 and not <eq_<load_enigmaFA376pendid<owner>=none>_none> and <divlong_<addlong_<sublong_<ticks>_<load_enigmaFA376pendtick<owner>=0>>_10000001>_10000001> = 1 and <divlong_<addlong_<sublong_<realtime>_<load_enigmaFA376pendreal<owner>=0>>_2>_2> = 1 and <distance_<pos>_<load_enigmaFA376pendpos<owner>=0,0,0>> <= 20"
-  exec:
-  - function: <save_enigmaFA376last<owner>_<zdo>>
-  spawn:
-  - prefab: LocationProxy
-    data: enigma•fire376•blastFromHit
-    triggerRules: true
-  poke:
-  - self: true
-    pars: enigma•fire376•clearPending
-- prefab: sfx_arrow_hit
-  type: poke, enigma•fire376•clearPending
-  exec:
-  - function: <clear_enigmaFA376pendpos<owner>>
-  - function: <clear_enigmaFA376pendtick<owner>>
-  - function: <clear_enigmaFA376pendreal<owner>>
-  - function: <clear_enigmaFA376pendid<owner>>
-- prefab: sfx_arrow_hit
-  type: create
-  fallback: true
-  condition: <owner> != 0
-  poke:
-  - prefab: bow_projectile_fire
-    maxDistance: 20
-    maxHeight: 20
-    pars: enigma•fire376•candidate, <zdo>, <owner>, <pos>
-- prefab: bow_projectile_fire
-  type: poke, enigma•fire376•candidate
-  condition: ('peer•<owner>' = 'peer•<par2>') and not <eq_<load_enigmaFA376last<owner>=none>_<par1>> and <eq_<load_enigmaFA376pos<zdo>=none>_none> and <distance_<pos>_<par3>> <= 20
-  exec:
-  - function: <save_enigmaFA376pos<zdo>_<par3>>
-  - function: <save_enigmaFA376last<owner>_<par1>>
-  spawn:
-  - prefab: LocationProxy
-    data: enigma•fire376•fuse
-    triggerRules: true
-- prefab: LocationProxy
-  type: create
-  filter: int, enigma•fire376•fuse, 1
-  poke:
-  - self: true
-    pars: enigma•fire376•lightFuse
-    delay: 0.15
-  - self: true
-    pars: enigma•fire376•expire, <string_enigma•fire376•arrow>, <long_enigma•fire376•owner>, <string_enigma•fire376•hit>
-    delay: 30
-  triggerRules: true
-- prefab: LocationProxy
-  type: poke, enigma•fire376•lightFuse
-  filter: int, enigma•fire376•fuse, 1
-  condition: <load_enigmaFA376done<string_enigma•fire376•arrow>=0> != 1 and not <eq_<load_enigmaFA376pos<string_enigma•fire376•arrow>=none>_none>
-  spawn:
-  - prefab: vfx_Burning
-    data: enigma•fire376•burning
-    triggerRules: false
-    removeDelay: 30
-- prefab: vfx_Burning
-  type: poke, enigma•fire376•putOut
-  filter: int, enigma•fire376•burning, 1
-  condition: <eq_<string_enigma•fire376•arrow>_<par1>>
-  remove: true
 - prefab: LocationProxy
   condition: "<int_enigma•fire376•blast> = 1"
   type: create
@@ -102,12 +18,6 @@
     maxHeight: 10
   triggerRules: true
   poke:
-  - prefab: vfx_Burning
-    maxDistance: 2
-    maxHeight: 2
-    limit: 16
-    filter: int, enigma•fire376•burning, 1
-    pars: enigma•fire376•putOut, <string_enigma•fire376•arrow>
   - prefab: Morkhalla_Rubble1,Morkhalla_Rubble2,Morkhalla_Rubble3,Morkhalla_Rubble4
     position: <x>,<z>,<add_<y>_0.4>
     maxDistance: 6
@@ -164,13 +74,6 @@
   - prefab: StoneGolem
     maxDistance: 8
     maxHeight: 10
-  poke:
-  - prefab: vfx_Burning
-    maxDistance: 2
-    maxHeight: 2
-    limit: 16
-    filter: int, enigma•fire376•burning, 1
-    pars: enigma•fire376•putOut, <string_enigma•fire376•arrow>
 - prefab: LocationProxy
   condition: "<int_enigma•fire376•blast> = 1"
   type: create
@@ -180,12 +83,6 @@
     maxHeight: 10
   triggerRules: true
   poke:
-  - prefab: vfx_Burning
-    maxDistance: 2
-    maxHeight: 2
-    limit: 16
-    filter: int, enigma•fire376•burning, 1
-    pars: enigma•fire376•putOut, <string_enigma•fire376•arrow>
   - prefab: Morkhalla_Rubble1,Morkhalla_Rubble2,Morkhalla_Rubble3,Morkhalla_Rubble4
     position: <x>,<z>,<add_<y>_0.4>
     maxDistance: 6
@@ -214,49 +111,6 @@
   - prefab: sfx_bomblava_rocks
   remove: true
   removeDelay: 3
-- prefab: LocationProxy
-  type: poke, enigma•fire376•expire
-  filter: int, enigma•fire376•fuse, 1
-  exec:
-  - function: <clear_enigmaFA376pos<par1>>
-  - function: <clear_enigmaFA376done<par1>>
-  - function: <clear_enigmaFA376last<par2>>
-    condition: <eq_<load_enigmaFA376last<par2>=none>_<par3>>
-  remove: true
-  removeDelay: 1
-  triggerRules: true
-- prefab: LocationProxy
-  type: create
-  filter: int, enigma•fire376•pendingCleanup, 1
-  poke:
-  - self: true
-    pars: enigma•fire376•expirePending, <string_enigma•fire376•arrow>, <long_enigma•fire376•owner>
-    delay: 2
-  triggerRules: true
-- prefab: LocationProxy
-  type: poke, enigma•fire376•expirePending
-  filter: int, enigma•fire376•pendingCleanup, 1
-  exec:
-  - function: <clear_enigmaFA376pendpos<par2>> <clear_enigmaFA376pendtick<par2>> <clear_enigmaFA376pendreal<par2>> <clear_enigmaFA376pendid<par2>>
-    condition: <eq_<load_enigmaFA376pendid<par2>=none>_<par1>>
-  remove: true
-  removeDelay: 1
-  triggerRules: true
-- prefab: LocationProxy
-  type: create
-  filter: int, enigma•fire376•blast, 1
-  condition: '''<string_enigma•fire376•hit=none>'' != ''none'''
-  poke:
-  - self: true
-    pars: enigma•fire376•expireLast, <long_enigma•fire376•owner>, <string_enigma•fire376•hit>
-    delay: 2
-  separate: true
-- prefab: LocationProxy
-  type: poke, enigma•fire376•expireLast
-  filter: int, enigma•fire376•blast, 1
-  condition: <eq_<load_enigmaFA376last<par1>=none>_<par2>>
-  exec:
-  - function: <clear_enigmaFA376last<par1>>
 - prefab: vfx_Wet
   type: create
   filterLimit: 1
@@ -427,35 +281,3 @@
   objectRpc:
   - name: RPC_Damage
     1: hit, blunt=70 pickaxe=160 fire=30 tier=1
-
-- prefab: LocationProxy
-  type: destroy
-  filter: int, enigma•fire376•fuse, 1
-  condition: '''id•<string_enigma•fire376•arrow>'' != ''id•'' AND ''id•<string_enigma•fire376•arrow>'' != ''id•none'' AND (NOT <eq_<load_enigmaFA376pos<string_enigma•fire376•arrow>=none>_none>
-    OR <load_enigmaFA376done<string_enigma•fire376•arrow>=0> != 0 OR (''id•<string_enigma•fire376•hit>'' != ''id•'' AND ''id•<string_enigma•fire376•hit>'' != ''id•none''
-    AND <eq_<load_enigmaFA376last<long_enigma•fire376•owner>=none>_<string_enigma•fire376•hit>>))'
-  exec:
-  - function: <clear_enigmaFA376pos<string_enigma•fire376•arrow>>
-  - function: <clear_enigmaFA376done<string_enigma•fire376•arrow>>
-  - function: <clear_enigmaFA376last<long_enigma•fire376•owner>>
-    condition: '''id•<string_enigma•fire376•hit>'' != ''id•'' AND ''id•<string_enigma•fire376•hit>'' != ''id•none'' AND <eq_<load_enigmaFA376last<long_enigma•fire376•owner>=none>_<string_enigma•fire376•hit>>'
-  separate: true
-  triggerRules: false
-- prefab: LocationProxy
-  type: destroy
-  filter: int, enigma•fire376•pendingCleanup, 1
-  condition: '''id•<string_enigma•fire376•arrow>'' != ''id•'' AND ''id•<string_enigma•fire376•arrow>'' != ''id•none'' AND <eq_<load_enigmaFA376pendid<long_enigma•fire376•owner>=none>_<string_enigma•fire376•arrow>>'
-  exec:
-  - function: <clear_enigmaFA376pendpos<long_enigma•fire376•owner>>
-  - function: <clear_enigmaFA376pendtick<long_enigma•fire376•owner>>
-  - function: <clear_enigmaFA376pendreal<long_enigma•fire376•owner>>
-  - function: <clear_enigmaFA376pendid<long_enigma•fire376•owner>>
-  separate: true
-  triggerRules: false
-- prefab: LocationProxy
-  type: destroy
-  filter: int, enigma•fire376•blast, 1
-  condition: '''id•<string_enigma•fire376•hit>'' != ''id•'' AND ''id•<string_enigma•fire376•hit>'' != ''id•none'' AND <eq_<load_enigmaFA376last<long_enigma•fire376•owner>=none>_<string_enigma•fire376•hit>>'
-  exec: <clear_enigmaFA376last<long_enigma•fire376•owner>>
-  separate: true
-  triggerRules: false

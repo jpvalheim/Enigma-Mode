@@ -1,3 +1,13 @@
+## Build 6299
+
+Cumulative changes for Thunderstore 4.0.2.
+
+- Worked on monsters falling out of Morgen Caves.
+- Morgen Caves in new worlds are now placed at least 600 metres away from all Start Temples.
+- Worked on fire arrow explosions, simplifying how impacts trigger their blasts.
+- Bow, spear and lightning notifications now name the player and biome.
+- Upgrade World updated to 1.91.0.
+
 ## Build 6294
 
 ### Update compatibility

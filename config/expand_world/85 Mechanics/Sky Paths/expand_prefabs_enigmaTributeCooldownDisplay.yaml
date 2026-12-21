@@ -1,0 +1,45 @@
+# Show the world-wide Main Path cooldown on the signed unpaid altar before an offering.
+# Reuse the five-second player observation pulse; do not start a per-altar timer.
+- prefab: Player
+  type: poke, enigma•observation•accepted
+  separate: true
+  poke:
+  - prefab: stone_floor_2x2
+    filters:
+    - tributeReceiverChecker
+    - int, enigma•seq53•schema, 53
+    - int, enigma•seq53•main, 1
+    - int, enigma•privateTest•active, 0
+    - int, enigma•pathDesign•schema, 1
+    - int, wantsTribute, 2;2147483647
+    maxDistance: 20
+    maxHeight: 10
+    limit: 3
+    pars: ep214•observeTributeDisplay
+
+- prefab: stone_floor_2x2
+  type: poke, ep214•observeTributeDisplay
+  filters:
+  - tributeReceiverChecker
+  - int, enigma•seq53•schema, 53
+  - int, enigma•seq53•main, 1
+  - int, enigma•privateTest•active, 0
+  - int, enigma•pathDesign•schema, 1
+  - int, wantsTribute, 2;2147483647
+  condition: <int_enigma•seq53•attempt> > 0 AND <int_enigma•pathDesign•rowIndex> > 0 AND "route•<string_enigma•pathDesign•routeId>" != "route•" AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖")
+  poke:
+  - prefab: sign
+    filters:
+    - pomPathPieceCapperSignTributeDisplayChecker
+    - seq53•samePaidCap
+    - string, enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+    - int, enigma•seq53•main, 1
+    - int, enigma•privateTest•active, 0
+    - int, pomPath, 1
+    - int, enigmaCapper, 1
+    bannedFilter: ep214•displayCurrent
+    maxDistance: 10
+    maxHeight: 5
+    limit: 1
+    parameter: updateEnigmaCapperSignDisplay <int_wantsTribute>
+  triggerRules: false

@@ -1,3 +1,10 @@
+## Build 6325
+
+Changes prepared for Thunderstore 4.0.4.
+
+- Unpaid Main Path Tribute altars now show when payment reopens after the shared cooldown has been reached. The remaining tribute cost stays visible.
+- Player and enemy R.I.P messages now use yellow damage text at the normal size.
+
 ## Build 6324
 
 Cumulative changes prepared for Thunderstore 4.0.3.

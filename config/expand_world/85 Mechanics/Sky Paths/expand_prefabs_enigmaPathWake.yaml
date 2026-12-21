@@ -139,7 +139,6 @@
     - int, enigma•seq53•attempt, <int_enigma•seq53•attempt>
     maxDistance: 15
     maxHeight: 10
-  bannedObjectsLimit: 1
   poke:
   - self: true
     pars: enigma•pathWake292•buildMain, <globalkey_enigma•world•id=unbound>, <string_enigma•seq53•origin>, <int_enigma•seq53•order>, <int_enigma•seq53•generation>, <string_enigma•seq53•operation>,
@@ -162,3 +161,50 @@
   poke:
   - self: true
     parameter: seq53•originalCreate
+
+# 6320: park on an existing signed frontier; consume wake on the shared observation pulse.
+- prefab: ashwood_arch_big,ashwood_deco_floor,ashwood_decowall_tree,blackmarble_stair,iron_floor_2x2,piece_dvergr_metal_wall_2x2,stave_deco_wall_2x2,Flies
+  type: poke, p10wp6320•mark * * *
+  triggerRules: false
+  data: p10wp6320•parkedData
+  injectData: true
+- name: p10wp6320•parkedData
+  ints:
+  - p10wp6320•parked, 1
+  strings:
+  - p10wp6320•home, <par1>
+  - p10wp6320•event, <par2>
+  - p10wp6320•arg, <par3>
+- prefab: Player
+  type: poke, enigma•observation•accepted
+  separate: true
+  bannedGlobalKeys: blockenigmapathing
+  condition: '"<config_Enigma Development_disablePaths>" = "false"'
+  poke:
+  - prefab: ashwood_arch_big,ashwood_deco_floor,ashwood_decowall_tree,blackmarble_stair,iron_floor_2x2,piece_dvergr_metal_wall_2x2,stave_deco_wall_2x2,Flies
+    filter: int, p10wp6320•parked, 1
+    maxDistance: 120
+    maxHeight: 120
+    pars: p10wp6320•wake
+- prefab: ashwood_arch_big,ashwood_deco_floor,ashwood_decowall_tree,blackmarble_stair,iron_floor_2x2,piece_dvergr_metal_wall_2x2,stave_deco_wall_2x2,Flies
+  type: poke, p10wp6320•wake
+  filter: int, p10wp6320•parked, 1
+  condition: '"<string_p10wp6320•event>" = "p10fcr•plan"'
+  triggerRules: false
+  data: int, p10wp6320•parked, 0
+  injectData: true
+  poke:
+  - target: <string_p10wp6320•home>
+    pars: p10fcr•plan
+    delay: 0.01
+- prefab: ashwood_arch_big,ashwood_deco_floor,ashwood_decowall_tree,blackmarble_stair,iron_floor_2x2,piece_dvergr_metal_wall_2x2,stave_deco_wall_2x2,Flies
+  type: poke, p10wp6320•wake
+  filter: int, p10wp6320•parked, 1
+  condition: ("<string_p10wp6320•event>" = "p10gg•reserve" OR "<string_p10wp6320•event>" = "p10gg•initial")
+  triggerRules: false
+  data: int, p10wp6320•parked, 0
+  injectData: true
+  poke:
+  - target: <string_p10wp6320•home>
+    pars: <string_p10wp6320•event>, <string_p10wp6320•arg>
+    delay: 0.01

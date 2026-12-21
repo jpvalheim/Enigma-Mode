@@ -156,9 +156,7 @@
   type: poke, enigma•aura•watch
   filter: int, enigma•aura•owned, 1
   condition: <realtime> >= <long_ewp_enigma•aura•expiresAt=<long_enigma•aura•expiresAt>>
-  poke:
-  - self: true
-    pars: enigma•aura•expireCheckXXIII
+  remove: true
 - prefab: vfx_Poison
   type: create
   filter: int, enigma•aura•owned, 1
@@ -199,9 +197,7 @@
   type: poke, enigma•aura•watch
   filter: int, enigma•aura•owned, 1
   condition: <realtime> >= <long_ewp_enigma•aura•expiresAt=<long_enigma•aura•expiresAt>>
-  poke:
-  - self: true
-    pars: enigma•aura•expireCheckXXIII
+  remove: true
 - prefab: Player
   type: state, resetcloth
   condition: "(<realtime> >= <long_ewp_enigma•aura•scanAfter> AND <realtime> >= <long_enigma•aura•scanAfter>) AND NOT (<realtime> >= <long_ewp_enigma•phaseAura•scanAfter> AND <realtime> >= <long_enigma•phaseAura•scanAfter>)"
@@ -381,10 +377,9 @@
   exec: <save_<long_playerID>enigma•parasite•active_0> <save++_<long_playerID>enigma•parasite•generation> <clear_<long_playerID>enigma•parasite•lease>
   data: p293•enigma•parasite•cureReceipt116
   injectData: true
-  poke:
-  - self: true
-    pars: enigma•parasite•relief116, <ticks>, <cid>, <addlong_0_<load_<long_playerID>enigma•parasite•generation>>
-    delay: 0.01
+  spawn:
+  - prefab: sfx_dverger_heal_finish
+    triggerRules: false
 - prefab: Player
   type: state, death
   condition: <long_playerID> != 0 AND 'cid:<cid>' = 'cid:<long_playerID>'
@@ -730,9 +725,8 @@
   type: poke, enigma•phaseAura•watch
   filter: int, enigma•phaseAura•owned, 1
   condition: <realtime> >= <long_enigma•phaseAura•expiresAt>
-  poke:
-  - self: true
-    parameter: enigma•phaseAura•expireCheckXXIV
+  remove: true
+  triggerRules: false
 - prefab: vfx_GoblinShield,vfx_Smoked,vfx_Potion_health_medium
   types:
   - poke, enigma•phaseAura•remove
@@ -858,36 +852,10 @@
   - cantBeSick, 0
   longs:
   - enigma•parasite•curedAt116, <ticks>
-- prefab: Player
-  type: poke, enigma•parasite•relief116
-  bannedFilter: int, dead, 1
-  condition: '''cid•<cid>'' = ''cid•<par2>'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <long_playerID> != 0 AND ''<load_<cid>enigma•online•actor>'' = ''<zdo>''
-    AND <owner> != 0 AND <par3> > 0 AND <addlong_0_<load_<long_playerID>enigma•parasite•generation>> = <par3> AND <long_ewp_enigma•parasite•curedAt116=<long_enigma•parasite•curedAt116>>
-    = <par1> AND <ticks> <= <addlong_<par1>_300000000> AND <int_ewp_hasParasites=<int_hasParasites>> = 0 AND <addlong_0_<load_<long_playerID>enigma•parasite•active>>
-    = 0'
-  spawn:
-  - prefab: sfx_dverger_heal_finish
-    triggerRules: false
 - name: enigma•aura•watchClockXXI
   longs:
   - ewp_enigma•aura•watchAfter, <addlong_<realtime>_4>
   - ewp_enigma•aura•watchSequenceXXI, <addlong_<long_ewp_enigma•aura•watchSequenceXXI=<long_enigma•aura•watchSequenceXXI>>_1>
-- prefab: vfx_Burning
-  type: poke, enigma•aura•expireCheckXXIII
-  filter: int, enigma•aura•owned, 1
-  condition: <realtime> >= <long_ewp_enigma•aura•expiresAt=<long_enigma•aura•expiresAt>>
-  remove: true
-- prefab: vfx_Poison
-  type: poke, enigma•aura•expireCheckXXIII
-  filter: int, enigma•aura•owned, 1
-  condition: <realtime> >= <long_ewp_enigma•aura•expiresAt=<long_enigma•aura•expiresAt>>
-  remove: true
-- prefab: vfx_GoblinShield,vfx_Smoked,vfx_Potion_health_medium
-  type: poke, enigma•phaseAura•expireCheckXXIV
-  filter: int, enigma•phaseAura•owned, 1
-  condition: <realtime> >= <long_enigma•phaseAura•expiresAt>
-  remove: true
-  triggerRules: false
 - prefab: Player
   type: create
   condition: '''<pid>'' = ''Server'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND ''cid•<pchar>'' = ''cid•<cid>''

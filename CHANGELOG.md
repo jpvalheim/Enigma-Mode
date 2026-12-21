@@ -1,3 +1,59 @@
+## Build 6324
+
+Cumulative changes prepared for Thunderstore 4.0.3.
+
+### Sky Paths & exploration
+
+- Paths now build while a player is nearby. Walk back towards an unfinished path to see it come to life again.
+- Worked on path forks so they can pause and resume as you explore.
+- New elbows can form staircases down to the water, giving you access to the path from a boat.
+- Worked on gaps and rail alignment around sharp turns.
+- Worked on Tribute signs and their remaining payment displays, including existing unpaid Tributes.
+- Worked on the height of half-buried forest crypt entrances in newly generated areas.
+
+### Building & your Pocket Dimension
+
+- Place a wooden portal in a No Portals world to summon a Builder's Bunker automatically. No commands needed.
+- Workbenches, beds, Refuges, nearby structures and Sky Paths no longer prevent a Bunker from forming.
+- Bunkers still need to be above the waterline and at least 40 metres from another bunker.
+- Newly placed portals disappear in a burst of effects as Bunkers begin forming.
+- Worked on ground excavation and oversized rocks around Bunkers, especially in the Mountains.
+- Worked on Pocket Dimension travel while aboard a boat.
+- The Pocket's grove fills in much sooner, without reducing the number of trees.
+- Added more vegetation around the base of newly generated Floating Islands.
+- Worked on Deposit Box handling and recovery.
+- Worked on Builder's Refuge effects, conveyors, gemstone fuel and Dinner Bells.
+
+### Sailing & travel
+
+- Longship and Drakkar propulsion and steering force increased by 30%.
+- Worked on Havsvelg ocean rifts so nearby players, boats, carts and cargo can travel together.
+- Worked on World Serpent scenery and travel.
+- Worked on player memorial recovery.
+
+### Bosses, dungeons & combat
+
+- Worked on recovering companions in boss arenas.
+- Worked on Bosschest progression and reward handling.
+- Worked on the effects and encounters in red and blue crypts.
+- Worked on Morkhalla rubble and dungeon population.
+- Worked on Deep North dungeon resets and Draugr village encounters.
+- Worked on parasite cures and temporary combat effects.
+
+### Dvergr & trading
+
+- Removed the magic-themed offers from Coin Traders to bring their stock back to useful trades.
+- Worked on Coin Trader payments, recovery and ordinary offers.
+- Items empowered by Coin Traders and Scrappers show the player's name when available, along with clearer status and date information.
+- Worked on Dvergr services, fishing and Townfall.
+
+### Performance & quality of life
+
+- Reduced unnecessary object searches and repeated checks across many Enigma mechanics.
+- Simplified temporary visual effects and scenery generation.
+- Worked on keeping player messages readable, including biome names in activity announcements.
+- Previous update compatibility files are retained.
+
 ## Build 6299
 
 Cumulative changes for Thunderstore 4.0.2.

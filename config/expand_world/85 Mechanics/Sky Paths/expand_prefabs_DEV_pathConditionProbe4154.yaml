@@ -1,4 +1,604 @@
-# Enigma Mode - Public Release Compatibility
-# This temporary development fixture is intentionally disabled in the public build.
-
-[]
+# Temporary Development-only fourth-path benchmark. Remove this file and its startpaths hook.
+- prefab: Player
+  type: poke, pcb4154•arm
+  condition: '''<config_Enigma Development_mode>'' = ''Development'' AND ''<config_Enigma Development_disablePaths>'' = ''false'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0''
+    AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND ''world•<globalkey_enigma•world•id=unbound>'' != ''world•unbound'' AND ''world•<globalkey_enigma•world•id=unbound>''
+    != ''world•'' AND <realtime> >= <load_pcb4154•lock•<globalkey_enigma•world•id=unbound>=0>'
+  triggerRules: false
+  bannedGlobalKeys: blockenigmapathing
+  exec: <save_pcb4154•lock•<globalkey_enigma•world•id=unbound>_<addlong_<realtime>_80>>
+  spawn:
+  - prefab: Flies
+    data: pcb4154•actorData
+    triggerRules: false
+  poke:
+  - prefab: Flies
+    position: <x>,<z>,<add_<y>_70>
+    maxDistance: 1
+    maxHeight: 1
+    limit: 1
+    filters:
+    - int, pcb4154•actor, 1
+    - string, pcb4154•run, <ticks>
+    pars: pcb4154•start, <ticks>, 1
+    delay: 7
+- prefab: Flies
+  type: poke, pcb4154•start * *
+  condition: '''<config_Enigma Development_mode>'' = ''Development'' AND ''<config_Enigma Development_disablePaths>'' = ''false'' AND <int_pcb4154•actor> = 1 AND ''run•<par1>''
+    = ''run•<string_pcb4154•run>'' AND ''run•<string_pcb4154•run>'' != ''run•'' AND ''world•<string_pcb4154•world>'' = ''world•<globalkey_enigma•world•id=unbound>''
+    AND ''world•<string_pcb4154•world>'' != ''world•unbound'' AND <par2> >= 1 AND <par2> <= 20 AND <realtime> < <long_pcb4154•expiry>'
+  triggerRules: false
+  data: pcb4154•nextRow
+  injectData: true
+  bannedGlobalKeys: blockenigmapathing
+  exec: <save_pcb4154•grant•<string_pcb4154•world>•<string_pcb4154•route>•g<int_pcb4154•g>•a<int_pcb4154•a>_<string_pcb4154•run>@<zdo>>
+  poke:
+  - self: true
+    pars: pcb4154•step, <string_pcb4154•run>, <par2>
+    delay: 0.01
+  - self: <eq_<par2>_1>
+    pars: pcb4154•cleanup, <string_pcb4154•run>
+    delay: 50
+- prefab: Flies
+  type: poke, pcb4154•step * *
+  condition: '''<config_Enigma Development_mode>'' = ''Development'' AND ''<config_Enigma Development_disablePaths>'' = ''false'' AND <int_pcb4154•actor> = 1 AND ''run•<par1>''
+    = ''run•<string_pcb4154•run>'' AND ''run•<string_pcb4154•run>'' != ''run•'' AND ''world•<string_pcb4154•world>'' = ''world•<globalkey_enigma•world•id=unbound>''
+    AND ''world•<string_pcb4154•world>'' != ''world•unbound'' AND <par2> = <int_pcb4154•row> AND <par2> >= 1 AND <par2> <= 20 AND <realtime> < <long_pcb4154•expiry>'
+  triggerRules: false
+  bannedGlobalKeys: blockenigmapathing
+  log: ENIGMA_PATH_PROBE|event=begin|run=<string_pcb4154•run>|step=<par2>|arm=<pcb4154•arm<par2>>|pair=<pcb4154•pair<par2>>|ticks=<ticks>
+  poke:
+  - self: true
+    pars: pcb4154•<pcb4154•arm<par2>>1, <string_pcb4154•world>, bench, 1, 1, <par2>, <string_pcb4154•run>, 1
+    delay: 0.01
+- name: pcb4154•actorData
+  position: <x>,<z>,<add_<y>_70>
+  rotation: 0,0,0
+  persistent: false
+  ints:
+  - pcb4154•actor, 1
+  - pcb4154•rowActor, 1
+  - pcb4154•g, 1
+  - pcb4154•a, 1
+  - pcb4154•width, 1
+  - pcb4154•family, 1
+  - pcb4154•grade, 0
+  - pcb4154•venue, 0
+  longs:
+  - pcb4154•expiry, <addlong_<realtime>_60>
+  strings:
+  - pcb4154•run, <ticks>
+  - pcb4154•world, <globalkey_enigma•world•id=unbound>
+  - pcb4154•route, bench
+  - pcb4154•token, <ticks>
+- name: pcb4154•nextRow
+  ints:
+  - pcb4154•row, <par2>
+  - pcb4154•stage, 1
+- value: pcb4154•pair1, 1
+- value: pcb4154•arm1, full
+- value: pcb4154•lane1, 14
+- value: pcb4154•pair2, 1
+- value: pcb4154•arm2, slim
+- value: pcb4154•lane2, -14
+- value: pcb4154•pair3, 2
+- value: pcb4154•arm3, slim
+- value: pcb4154•lane3, -14
+- value: pcb4154•pair4, 2
+- value: pcb4154•arm4, full
+- value: pcb4154•lane4, 14
+- value: pcb4154•pair5, 3
+- value: pcb4154•arm5, full
+- value: pcb4154•lane5, 14
+- value: pcb4154•pair6, 3
+- value: pcb4154•arm6, slim
+- value: pcb4154•lane6, -14
+- value: pcb4154•pair7, 4
+- value: pcb4154•arm7, slim
+- value: pcb4154•lane7, -14
+- value: pcb4154•pair8, 4
+- value: pcb4154•arm8, full
+- value: pcb4154•lane8, 14
+- value: pcb4154•pair9, 5
+- value: pcb4154•arm9, full
+- value: pcb4154•lane9, 14
+- value: pcb4154•pair10, 5
+- value: pcb4154•arm10, slim
+- value: pcb4154•lane10, -14
+- value: pcb4154•pair11, 6
+- value: pcb4154•arm11, slim
+- value: pcb4154•lane11, 14
+- value: pcb4154•pair12, 6
+- value: pcb4154•arm12, full
+- value: pcb4154•lane12, -14
+- value: pcb4154•pair13, 7
+- value: pcb4154•arm13, full
+- value: pcb4154•lane13, -14
+- value: pcb4154•pair14, 7
+- value: pcb4154•arm14, slim
+- value: pcb4154•lane14, 14
+- value: pcb4154•pair15, 8
+- value: pcb4154•arm15, slim
+- value: pcb4154•lane15, 14
+- value: pcb4154•pair16, 8
+- value: pcb4154•arm16, full
+- value: pcb4154•lane16, -14
+- value: pcb4154•pair17, 9
+- value: pcb4154•arm17, full
+- value: pcb4154•lane17, -14
+- value: pcb4154•pair18, 9
+- value: pcb4154•arm18, slim
+- value: pcb4154•lane18, 14
+- value: pcb4154•pair19, 10
+- value: pcb4154•arm19, slim
+- value: pcb4154•lane19, 14
+- value: pcb4154•pair20, 10
+- value: pcb4154•arm20, full
+- value: pcb4154•lane20, -14
+- name: pcb4154•piece1
+  persistent: false
+  position: <add_<x>_<add_<pcb4154•lane<par5>>_-2>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0>
+  rotation: 0,0,0
+  ints:
+  - pcb4154•piece, 1
+  - pcb4154•row, <par5>
+  - pcb4154•slot, 1
+  - WearNTear.m_noSupportWear, 1
+  - WearNTear.m_burnable, 0
+  strings:
+  - pcb4154•run, <string_pcb4154•run>
+  - pcb4154•world, <string_pcb4154•world>
+  floats:
+  - WearNTear.m_health, -1
+- name: pcb4154•piece2
+  persistent: false
+  position: <add_<x>_<add_<pcb4154•lane<par5>>_0>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0>
+  rotation: 0,0,0
+  ints:
+  - pcb4154•piece, 1
+  - pcb4154•row, <par5>
+  - pcb4154•slot, 2
+  - WearNTear.m_noSupportWear, 1
+  - WearNTear.m_burnable, 0
+  strings:
+  - pcb4154•run, <string_pcb4154•run>
+  - pcb4154•world, <string_pcb4154•world>
+  floats:
+  - WearNTear.m_health, -1
+- name: pcb4154•piece3
+  persistent: false
+  position: <add_<x>_<add_<pcb4154•lane<par5>>_2>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0>
+  rotation: 0,0,0
+  ints:
+  - pcb4154•piece, 1
+  - pcb4154•row, <par5>
+  - pcb4154•slot, 3
+  - WearNTear.m_noSupportWear, 1
+  - WearNTear.m_burnable, 0
+  strings:
+  - pcb4154•run, <string_pcb4154•run>
+  - pcb4154•world, <string_pcb4154•world>
+  floats:
+  - WearNTear.m_health, -1
+- prefab: Flies
+  type: poke, pcb4154•full1 * * * * * * *
+  condition: '''<config_Enigma Development_mode>'' = ''Development'' AND ''<config_Enigma Development_disablePaths>'' = ''false'' AND <int_pcb4154•actor> = 1 AND ''world•<string_pcb4154•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''world•<string_pcb4154•world>'' != ''world•unbound'' AND ''run•<par6>'' = ''run•<string_pcb4154•run>'' AND ''run•<string_pcb4154•run>'' != ''run•'' AND <par5> = <int_pcb4154•row> AND <par5> >= 1 AND <par5> <= 20 AND <int_pcb4154•stage> = 1 AND <par7> = 1 AND <realtime> < <long_pcb4154•expiry> AND (<int_pcb4154•width> = 1 AND <int_pcb4154•family> = 1 AND <int_pcb4154•grade> = 0 AND <int_pcb4154•rowActor> = 1 AND <int_pcb4154•g> > 0 AND <int_pcb4154•a> > 0 AND <int_pcb4154•row> > 0 AND ''world•<par1>'' = ''world•<string_pcb4154•world>'' AND ''world•<string_pcb4154•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND ''route•<par2>'' = ''route•<string_pcb4154•route>'' AND ''route•<string_pcb4154•route>'' != ''route•'' AND <par3> = <int_pcb4154•g> AND <par4> = <int_pcb4154•a> AND <par5> = <int_pcb4154•row> AND ''token•<par6>'' = ''token•<string_pcb4154•token>'' AND ''token•<string_pcb4154•token>'' != ''token•'' AND "<config_Enigma Development_disablePaths>" = "false" AND ''grant•<load_pcb4154•grant•<string_pcb4154•world>•<string_pcb4154•route>•g<int_pcb4154•g>•a<int_pcb4154•a>>'' = ''grant•<string_pcb4154•token>@<zdo>'' AND <int_pcb4154•venue> >= 0 AND <int_pcb4154•venue> <= 1 AND <int_pcb4154•stage> = 1 AND <par7> = 1)'
+  triggerRules: false
+  spawn:
+  - prefab: iron_floor_2x2
+    data: pcb4154•piece1
+    triggerRules: false
+  - prefab: iron_floor_2x2
+    data: pcb4154•piece2
+    triggerRules: false
+  - prefab: iron_floor_2x2
+    data: pcb4154•piece3
+    triggerRules: false
+  bannedObjects:
+  - prefab: iron_floor_2x2
+    position: <add_<x>_<add_<pcb4154•lane<par5>>_-2>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0>
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filters:
+    - int, pcb4154•piece, 1
+    - string, pcb4154•run, <string_pcb4154•run>
+    - int, pcb4154•row, <par5>
+    - int, pcb4154•slot, 1
+  - prefab: iron_floor_2x2
+    position: <add_<x>_<add_<pcb4154•lane<par5>>_0>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0>
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filters:
+    - int, pcb4154•piece, 1
+    - string, pcb4154•run, <string_pcb4154•run>
+    - int, pcb4154•row, <par5>
+    - int, pcb4154•slot, 2
+  - prefab: iron_floor_2x2
+    position: <add_<x>_<add_<pcb4154•lane<par5>>_2>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0>
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filters:
+    - int, pcb4154•piece, 1
+    - string, pcb4154•run, <string_pcb4154•run>
+    - int, pcb4154•row, <par5>
+    - int, pcb4154•slot, 3
+  bannedObjectsLimit: 1
+  data: int, pcb4154•stage, 2
+  injectData: true
+  bannedGlobalKeys: blockenigmapathing
+  poke:
+  - self: true
+    pars: pcb4154•full2, <string_pcb4154•world>, bench, 1, 1, <par5>, <string_pcb4154•run>, 2
+    delay: 0.01
+- prefab: Flies
+  type: poke, pcb4154•slim1 * * * * * * *
+  condition: '''<config_Enigma Development_mode>'' = ''Development'' AND ''<config_Enigma Development_disablePaths>'' = ''false'' AND <int_pcb4154•actor> = 1 AND ''world•<string_pcb4154•world>''
+    = ''world•<globalkey_enigma•world•id=unbound>'' AND ''world•<string_pcb4154•world>'' != ''world•unbound'' AND ''run•<par6>'' = ''run•<string_pcb4154•run>''
+    AND ''run•<string_pcb4154•run>'' != ''run•'' AND <par5> = <int_pcb4154•row> AND <par5> >= 1 AND <par5> <= 20 AND <int_pcb4154•stage> = 1 AND <par7>
+    = 1 AND <realtime> < <long_pcb4154•expiry>'
+  triggerRules: false
+  spawn:
+  - prefab: iron_floor_2x2
+    data: pcb4154•piece1
+    triggerRules: false
+  - prefab: iron_floor_2x2
+    data: pcb4154•piece2
+    triggerRules: false
+  - prefab: iron_floor_2x2
+    data: pcb4154•piece3
+    triggerRules: false
+  bannedObjects:
+  - prefab: iron_floor_2x2
+    position: <add_<x>_<add_<pcb4154•lane<par5>>_-2>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0>
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filters:
+    - int, pcb4154•piece, 1
+    - string, pcb4154•run, <string_pcb4154•run>
+    - int, pcb4154•row, <par5>
+    - int, pcb4154•slot, 1
+  - prefab: iron_floor_2x2
+    position: <add_<x>_<add_<pcb4154•lane<par5>>_0>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0>
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filters:
+    - int, pcb4154•piece, 1
+    - string, pcb4154•run, <string_pcb4154•run>
+    - int, pcb4154•row, <par5>
+    - int, pcb4154•slot, 2
+  - prefab: iron_floor_2x2
+    position: <add_<x>_<add_<pcb4154•lane<par5>>_2>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0>
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filters:
+    - int, pcb4154•piece, 1
+    - string, pcb4154•run, <string_pcb4154•run>
+    - int, pcb4154•row, <par5>
+    - int, pcb4154•slot, 3
+  bannedObjectsLimit: 1
+  data: int, pcb4154•stage, 2
+  injectData: true
+  bannedGlobalKeys: blockenigmapathing
+  poke:
+  - self: true
+    pars: pcb4154•slim2, <string_pcb4154•world>, bench, 1, 1, <par5>, <string_pcb4154•run>, 2
+    delay: 0.01
+- name: pcb4154•piece4
+  persistent: false
+  position: <add_<x>_<add_<pcb4154•lane<par5>>_-4>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0>
+  rotation: 0,0,0
+  ints:
+  - pcb4154•piece, 1
+  - pcb4154•row, <par5>
+  - pcb4154•slot, 4
+  - WearNTear.m_noSupportWear, 1
+  - WearNTear.m_burnable, 0
+  strings:
+  - pcb4154•run, <string_pcb4154•run>
+  - pcb4154•world, <string_pcb4154•world>
+  floats:
+  - WearNTear.m_health, -1
+- name: pcb4154•piece5
+  persistent: false
+  position: <add_<x>_<add_<pcb4154•lane<par5>>_4>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0>
+  rotation: 0,0,0
+  ints:
+  - pcb4154•piece, 1
+  - pcb4154•row, <par5>
+  - pcb4154•slot, 5
+  - WearNTear.m_noSupportWear, 1
+  - WearNTear.m_burnable, 0
+  strings:
+  - pcb4154•run, <string_pcb4154•run>
+  - pcb4154•world, <string_pcb4154•world>
+  floats:
+  - WearNTear.m_health, -1
+- prefab: Flies
+  type: poke, pcb4154•full2 * * * * * * *
+  condition: '''<config_Enigma Development_mode>'' = ''Development'' AND ''<config_Enigma Development_disablePaths>'' = ''false'' AND <int_pcb4154•actor> = 1 AND ''world•<string_pcb4154•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''world•<string_pcb4154•world>'' != ''world•unbound'' AND ''run•<par6>'' = ''run•<string_pcb4154•run>'' AND ''run•<string_pcb4154•run>'' != ''run•'' AND <par5> = <int_pcb4154•row> AND <par5> >= 1 AND <par5> <= 20 AND <int_pcb4154•stage> = 2 AND <par7> = 2 AND <realtime> < <long_pcb4154•expiry> AND (<int_pcb4154•width> = 1 AND <int_pcb4154•family> = 1 AND <int_pcb4154•grade> = 0 AND <int_pcb4154•rowActor> = 1 AND <int_pcb4154•g> > 0 AND <int_pcb4154•a> > 0 AND <int_pcb4154•row> > 0 AND ''world•<par1>'' = ''world•<string_pcb4154•world>'' AND ''world•<string_pcb4154•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND ''route•<par2>'' = ''route•<string_pcb4154•route>'' AND ''route•<string_pcb4154•route>'' != ''route•'' AND <par3> = <int_pcb4154•g> AND <par4> = <int_pcb4154•a> AND <par5> = <int_pcb4154•row> AND ''token•<par6>'' = ''token•<string_pcb4154•token>'' AND ''token•<string_pcb4154•token>'' != ''token•'' AND ''grant•<load_pcb4154•grant•<string_pcb4154•world>•<string_pcb4154•route>•g<int_pcb4154•g>•a<int_pcb4154•a>>'' = ''grant•<string_pcb4154•token>@<zdo>'' AND <int_pcb4154•venue> >= 0 AND <int_pcb4154•venue> <= 1 AND <int_pcb4154•stage> = 2 AND <par7> = 2)'
+  triggerRules: false
+  spawn:
+  - prefab: iron_floor_2x2
+    data: pcb4154•piece4
+    triggerRules: false
+  - prefab: iron_floor_2x2
+    data: pcb4154•piece5
+    triggerRules: false
+  bannedObjects:
+  - prefab: iron_floor_2x2
+    position: <add_<x>_<add_<pcb4154•lane<par5>>_-4>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0>
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filters:
+    - int, pcb4154•piece, 1
+    - string, pcb4154•run, <string_pcb4154•run>
+    - int, pcb4154•row, <par5>
+    - int, pcb4154•slot, 4
+  - prefab: iron_floor_2x2
+    position: <add_<x>_<add_<pcb4154•lane<par5>>_4>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0>
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filters:
+    - int, pcb4154•piece, 1
+    - string, pcb4154•run, <string_pcb4154•run>
+    - int, pcb4154•row, <par5>
+    - int, pcb4154•slot, 5
+  bannedObjectsLimit: 1
+  data: int, pcb4154•stage, 3
+  injectData: true
+  bannedGlobalKeys: blockenigmapathing
+  poke:
+  - self: true
+    pars: pcb4154•full3, <string_pcb4154•world>, bench, 1, 1, <par5>, <string_pcb4154•run>, 3
+    delay: 0.01
+- prefab: Flies
+  type: poke, pcb4154•slim2 * * * * * * *
+  condition: '''<config_Enigma Development_mode>'' = ''Development'' AND ''<config_Enigma Development_disablePaths>'' = ''false'' AND <int_pcb4154•actor> = 1 AND ''world•<string_pcb4154•world>''
+    = ''world•<globalkey_enigma•world•id=unbound>'' AND ''world•<string_pcb4154•world>'' != ''world•unbound'' AND ''run•<par6>'' = ''run•<string_pcb4154•run>''
+    AND ''run•<string_pcb4154•run>'' != ''run•'' AND <par5> = <int_pcb4154•row> AND <par5> >= 1 AND <par5> <= 20 AND <int_pcb4154•stage> = 2 AND <par7>
+    = 2 AND <realtime> < <long_pcb4154•expiry>'
+  triggerRules: false
+  spawn:
+  - prefab: iron_floor_2x2
+    data: pcb4154•piece4
+    triggerRules: false
+  - prefab: iron_floor_2x2
+    data: pcb4154•piece5
+    triggerRules: false
+  bannedObjects:
+  - prefab: iron_floor_2x2
+    position: <add_<x>_<add_<pcb4154•lane<par5>>_-4>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0>
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filters:
+    - int, pcb4154•piece, 1
+    - string, pcb4154•run, <string_pcb4154•run>
+    - int, pcb4154•row, <par5>
+    - int, pcb4154•slot, 4
+  - prefab: iron_floor_2x2
+    position: <add_<x>_<add_<pcb4154•lane<par5>>_4>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0>
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filters:
+    - int, pcb4154•piece, 1
+    - string, pcb4154•run, <string_pcb4154•run>
+    - int, pcb4154•row, <par5>
+    - int, pcb4154•slot, 5
+  bannedObjectsLimit: 1
+  data: int, pcb4154•stage, 3
+  injectData: true
+  bannedGlobalKeys: blockenigmapathing
+  poke:
+  - self: true
+    pars: pcb4154•slim3, <string_pcb4154•world>, bench, 1, 1, <par5>, <string_pcb4154•run>, 3
+    delay: 0.01
+- name: pcb4154•piece6
+  persistent: false
+  position: <add_<x>_<add_<pcb4154•lane<par5>>_-5>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0.6>
+  rotation: 0,0,0
+  ints:
+  - pcb4154•piece, 1
+  - pcb4154•row, <par5>
+  - pcb4154•slot, 6
+  - WearNTear.m_noSupportWear, 1
+  - WearNTear.m_burnable, 0
+  strings:
+  - pcb4154•run, <string_pcb4154•run>
+  - pcb4154•world, <string_pcb4154•world>
+  floats:
+  - WearNTear.m_health, -1
+- name: pcb4154•piece7
+  persistent: false
+  position: <add_<x>_<add_<pcb4154•lane<par5>>_5>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0.6>
+  rotation: 0,0,0
+  ints:
+  - pcb4154•piece, 1
+  - pcb4154•row, <par5>
+  - pcb4154•slot, 7
+  - WearNTear.m_noSupportWear, 1
+  - WearNTear.m_burnable, 0
+  strings:
+  - pcb4154•run, <string_pcb4154•run>
+  - pcb4154•world, <string_pcb4154•world>
+  floats:
+  - WearNTear.m_health, -1
+- prefab: Flies
+  type: poke, pcb4154•full3 * * * * * * *
+  condition: '''<config_Enigma Development_mode>'' = ''Development'' AND ''<config_Enigma Development_disablePaths>'' = ''false'' AND <int_pcb4154•actor> = 1 AND ''world•<string_pcb4154•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND ''world•<string_pcb4154•world>'' != ''world•unbound'' AND ''run•<par6>'' = ''run•<string_pcb4154•run>'' AND ''run•<string_pcb4154•run>'' != ''run•'' AND <par5> = <int_pcb4154•row> AND <par5> >= 1 AND <par5> <= 20 AND <int_pcb4154•stage> = 3 AND <par7> = 3 AND <realtime> < <long_pcb4154•expiry> AND (<int_pcb4154•width> = 1 AND <int_pcb4154•family> = 1 AND <int_pcb4154•grade> = 0 AND <int_pcb4154•rowActor> = 1 AND <int_pcb4154•g> > 0 AND <int_pcb4154•a> > 0 AND <int_pcb4154•row> > 0 AND ''world•<par1>'' = ''world•<string_pcb4154•world>'' AND ''world•<string_pcb4154•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND ''route•<par2>'' = ''route•<string_pcb4154•route>'' AND ''route•<string_pcb4154•route>'' != ''route•'' AND <par3> = <int_pcb4154•g> AND <par4> = <int_pcb4154•a> AND <par5> = <int_pcb4154•row> AND ''token•<par6>'' = ''token•<string_pcb4154•token>'' AND ''token•<string_pcb4154•token>'' != ''token•'' AND ''grant•<load_pcb4154•grant•<string_pcb4154•world>•<string_pcb4154•route>•g<int_pcb4154•g>•a<int_pcb4154•a>>'' = ''grant•<string_pcb4154•token>@<zdo>'' AND <int_pcb4154•venue> >= 0 AND <int_pcb4154•venue> <= 1 AND <int_pcb4154•stage> = 3 AND <par7> = 3)'
+  triggerRules: false
+  spawn:
+  - prefab: ashwood_arch_big
+    data: pcb4154•piece6
+    triggerRules: false
+  - prefab: ashwood_arch_big
+    data: pcb4154•piece7
+    triggerRules: false
+  bannedObjects:
+  - prefab: ashwood_arch_big
+    position: <add_<x>_<add_<pcb4154•lane<par5>>_-5>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0.6>
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filters:
+    - int, pcb4154•piece, 1
+    - string, pcb4154•run, <string_pcb4154•run>
+    - int, pcb4154•row, <par5>
+    - int, pcb4154•slot, 6
+  - prefab: ashwood_arch_big
+    position: <add_<x>_<add_<pcb4154•lane<par5>>_5>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0.6>
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filters:
+    - int, pcb4154•piece, 1
+    - string, pcb4154•run, <string_pcb4154•run>
+    - int, pcb4154•row, <par5>
+    - int, pcb4154•slot, 7
+  bannedObjectsLimit: 1
+  data: int, pcb4154•stage, 4
+  injectData: true
+  bannedGlobalKeys: blockenigmapathing
+  poke:
+  - self: true
+    pars: pcb4154•proof, <string_pcb4154•world>, bench, 1, 1, <par5>, <string_pcb4154•run>, 4
+    delay: 0.01
+  objects:
+  - prefab: iron_floor_2x2
+    position: <add_<x>_<add_<pcb4154•lane<par5>>_-4>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0>
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filters:
+    - int, pcb4154•piece, 1
+    - string, pcb4154•run, <string_pcb4154•run>
+    - int, pcb4154•row, <par5>
+    - int, pcb4154•slot, 4
+  - prefab: iron_floor_2x2
+    position: <add_<x>_<add_<pcb4154•lane<par5>>_4>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0>
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filters:
+    - int, pcb4154•piece, 1
+    - string, pcb4154•run, <string_pcb4154•run>
+    - int, pcb4154•row, <par5>
+    - int, pcb4154•slot, 5
+- prefab: Flies
+  type: poke, pcb4154•slim3 * * * * * * *
+  condition: '''<config_Enigma Development_mode>'' = ''Development'' AND ''<config_Enigma Development_disablePaths>'' = ''false'' AND <int_pcb4154•actor> = 1 AND ''world•<string_pcb4154•world>''
+    = ''world•<globalkey_enigma•world•id=unbound>'' AND ''world•<string_pcb4154•world>'' != ''world•unbound'' AND ''run•<par6>'' = ''run•<string_pcb4154•run>''
+    AND ''run•<string_pcb4154•run>'' != ''run•'' AND <par5> = <int_pcb4154•row> AND <par5> >= 1 AND <par5> <= 20 AND <int_pcb4154•stage> = 3 AND <par7>
+    = 3 AND <realtime> < <long_pcb4154•expiry>'
+  triggerRules: false
+  spawn:
+  - prefab: ashwood_arch_big
+    data: pcb4154•piece6
+    triggerRules: false
+  - prefab: ashwood_arch_big
+    data: pcb4154•piece7
+    triggerRules: false
+  bannedObjects:
+  - prefab: ashwood_arch_big
+    position: <add_<x>_<add_<pcb4154•lane<par5>>_-5>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0.6>
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filters:
+    - int, pcb4154•piece, 1
+    - string, pcb4154•run, <string_pcb4154•run>
+    - int, pcb4154•row, <par5>
+    - int, pcb4154•slot, 6
+  - prefab: ashwood_arch_big
+    position: <add_<x>_<add_<pcb4154•lane<par5>>_5>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0.6>
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filters:
+    - int, pcb4154•piece, 1
+    - string, pcb4154•run, <string_pcb4154•run>
+    - int, pcb4154•row, <par5>
+    - int, pcb4154•slot, 7
+  bannedObjectsLimit: 1
+  data: int, pcb4154•stage, 4
+  injectData: true
+  bannedGlobalKeys: blockenigmapathing
+  poke:
+  - self: true
+    pars: pcb4154•proof, <string_pcb4154•world>, bench, 1, 1, <par5>, <string_pcb4154•run>, 4
+    delay: 0.01
+  objects:
+  - prefab: iron_floor_2x2
+    position: <add_<x>_<add_<pcb4154•lane<par5>>_-4>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0>
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filters:
+    - int, pcb4154•piece, 1
+    - string, pcb4154•run, <string_pcb4154•run>
+    - int, pcb4154•row, <par5>
+    - int, pcb4154•slot, 4
+  - prefab: iron_floor_2x2
+    position: <add_<x>_<add_<pcb4154•lane<par5>>_4>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0>
+    maxDistance: 0.05
+    maxHeight: 0.05
+    filters:
+    - int, pcb4154•piece, 1
+    - string, pcb4154•run, <string_pcb4154•run>
+    - int, pcb4154•row, <par5>
+    - int, pcb4154•slot, 5
+- prefab: Flies
+  type: poke, pcb4154•proof * * * * * * *
+  condition: '''<config_Enigma Development_mode>'' = ''Development'' AND ''<config_Enigma Development_disablePaths>'' = ''false'' AND <int_pcb4154•actor> = 1 AND ''world•<string_pcb4154•world>''
+    = ''world•<globalkey_enigma•world•id=unbound>'' AND ''world•<string_pcb4154•world>'' != ''world•unbound'' AND ''run•<par6>'' = ''run•<string_pcb4154•run>''
+    AND ''run•<string_pcb4154•run>'' != ''run•'' AND <par5> = <int_pcb4154•row> AND <par5> >= 1 AND <par5> <= 20 AND <int_pcb4154•stage> = 4 AND <par7>
+    = 4'
+  triggerRules: false
+  objects:
+  - prefab: iron_floor_2x2,ashwood_arch_big
+    position: <add_<x>_<add_<pcb4154•lane<par5>>_0>>,<add_<z>_<mul_<pcb4154•pair<par5>>_2>>,<add_<y>_0>
+    maxDistance: 5.1
+    maxHeight: 1.1
+    filters:
+    - int, pcb4154•piece, 1
+    - string, pcb4154•run, <string_pcb4154•run>
+    - int, pcb4154•row, <par5>
+  objectsLimit: 7
+  log: ENIGMA_PATH_PROBE|event=placed|run=<string_pcb4154•run>|step=<par5>|arm=<pcb4154•arm<par5>>|pair=<pcb4154•pair<par5>>|ticks=<ticks>
+  poke:
+  - self: <lt_<par5>_20>
+    pars: pcb4154•start, <string_pcb4154•run>, <addlong_<par5>_1>
+    delay: 0.04
+  - self: <eq_<par5>_20>
+    pars: pcb4154•done, <string_pcb4154•run>
+    delay: 0.001
+- prefab: Flies
+  type: poke, pcb4154•proof * * * * * * *
+  condition: '''<config_Enigma Development_mode>'' = ''Development'' AND ''<config_Enigma Development_disablePaths>'' = ''false'' AND <int_pcb4154•actor> = 1 AND ''world•<string_pcb4154•world>''
+    = ''world•<globalkey_enigma•world•id=unbound>'' AND ''world•<string_pcb4154•world>'' != ''world•unbound'' AND ''run•<par6>'' = ''run•<string_pcb4154•run>''
+    AND ''run•<string_pcb4154•run>'' != ''run•'' AND <par5> = <int_pcb4154•row> AND <par5> >= 1 AND <par5> <= 20 AND <int_pcb4154•stage> = 4 AND <par7>
+    = 4'
+  triggerRules: false
+  fallback: true
+  log: ENIGMA_PATH_PROBE|event=missing-pieces|run=<string_pcb4154•run>|step=<par5>|arm=<pcb4154•arm<par5>>|pair=<pcb4154•pair<par5>>|ticks=<ticks>
+- prefab: Flies
+  type: poke, pcb4154•done *
+  condition: '''<config_Enigma Development_mode>'' = ''Development'' AND ''<config_Enigma Development_disablePaths>'' = ''false'' AND <int_pcb4154•actor> = 1 AND ''run•<par1>''
+    = ''run•<string_pcb4154•run>'' AND ''run•<string_pcb4154•run>'' != ''run•'' AND ''world•<string_pcb4154•world>'' = ''world•<globalkey_enigma•world•id=unbound>''
+    AND ''world•<string_pcb4154•world>'' != ''world•unbound'''
+  triggerRules: false
+  log: ENIGMA_PATH_PROBE|event=done|run=<string_pcb4154•run>|rows=20|ticks=<ticks>
+- prefab: Flies
+  type: poke, pcb4154•cleanup *
+  condition: <int_pcb4154•actor> = 1 AND 'run•<par1>' = 'run•<string_pcb4154•run>' AND 'run•<string_pcb4154•run>' != 'run•' AND 'world•<string_pcb4154•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<string_pcb4154•world>' != 'world•unbound'
+  triggerRules: false
+  log: ENIGMA_PATH_PROBE|event=cleanup|run=<string_pcb4154•run>
+  remove: true
+  poke:
+  - prefab: iron_floor_2x2,ashwood_arch_big
+    maxDistance: 42
+    maxHeight: 3
+    limit: 140
+    filters:
+    - int, pcb4154•piece, 1
+    - string, pcb4154•run, <string_pcb4154•run>
+    pars: pcb4154•retire, <string_pcb4154•run>
+- prefab: iron_floor_2x2,ashwood_arch_big
+  type: poke, pcb4154•retire *
+  condition: <int_pcb4154•piece> = 1 AND 'run•<par1>' = 'run•<string_pcb4154•run>' AND 'run•<string_pcb4154•run>' != 'run•' AND 'world•<string_pcb4154•world>'
+    = 'world•<globalkey_enigma•world•id=unbound>' AND 'world•<string_pcb4154•world>' != 'world•unbound'
+  remove: true
+  triggerRules: false

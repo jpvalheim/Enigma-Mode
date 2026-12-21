@@ -206,9 +206,12 @@
   bannedFilter: playerPickedUp
   objects:
   - prefab: CastleKit_groundtorch
-    filter: int, sunkenCryptTier, 3
     maxDistance: 64
     maxHeight: 6000
+    filters:
+    - int, sunkenCryptTier, 3
+    - int, sunkenCryptTierMember, 3
+    filterLimit: 1
   remove: true
   spawn:
   - prefab: IronScrap
@@ -227,9 +230,12 @@
   bannedFilter: playerPickedUp
   objects:
   - prefab: CastleKit_groundtorch
-    filter: int, sunkenCryptTier, 3
     maxDistance: 64
     maxHeight: 6000
+    filters:
+    - int, sunkenCryptTier, 3
+    - int, sunkenCryptTierMember, 3
+    filterLimit: 1
   remove: true
   spawn:
   - prefab: IronScrap
@@ -249,9 +255,12 @@
   chance: 0.1
   objects:
   - prefab: CastleKit_groundtorch
-    filter: int, sunkenCryptTier, 3
     maxDistance: 64
     maxHeight: 6000
+    filters:
+    - int, sunkenCryptTier, 3
+    - int, sunkenCryptTierMember, 3
+    filterLimit: 1
   spawn:
   - prefab: SilverOre
     data: int, stack, 1
@@ -267,9 +276,12 @@
   chance: 0.02
   objects:
   - prefab: CastleKit_groundtorch
-    filter: int, sunkenCryptTier, 3
     maxDistance: 64
     maxHeight: 6000
+    filters:
+    - int, sunkenCryptTier, 3
+    - int, sunkenCryptTierMember, 3
+    filterLimit: 1
   spawn:
   - prefab: FlametalOreNew
     data: int, stack, 1
@@ -322,6 +334,45 @@
   spawn:
   - prefab: TreasureChest_ashland_stone
     data: enigma•sunken117•populateChest
+# Member-only recovery: existing primary-tier routes win; preserve unopened/ownership gates.
+- prefab: TreasureChest_sunkencrypt
+  bannedFilters:
+  - int, enigma•empoweredChest•owned, 1
+  - int, enigma•serpentReward•rolling, 1
+  globalKeys: allowspicers
+  type: poke, routeSunkenCryptChest
+  fallback: true
+  condition: <int_InUse> = 0 AND <int_enigma•sunken117•chestPhase> = 0
+  objects:
+  - prefab: CastleKit_groundtorch
+    filter: int, sunkenCryptTierMember, 3
+    maxDistance: 64
+    maxHeight: 6000
+  remove: true
+  spawn:
+  - prefab: TreasureChest_ashland_stone
+    data: enigma•sunken117•populateChest
+# Blue member-only recovery follows the same primary preference; retain the red fallback on mixed evidence.
+- prefab: TreasureChest_sunkencrypt
+  bannedFilters:
+  - int, enigma•empoweredChest•owned, 1
+  - int, enigma•serpentReward•rolling, 1
+  globalKeys: allowspicers
+  type: poke, routeSunkenCryptChest
+  fallback: true
+  condition: <int_InUse> = 0 AND <int_enigma•sunken117•chestPhase> = 0
+  objects:
+  - prefab: CastleKit_groundtorch_blue
+    filter: int, sunkenCryptTierMember, 2
+    maxDistance: 64
+    maxHeight: 6000
+  bannedObjects:
+  - prefab: CastleKit_groundtorch
+    filter: int, sunkenCryptTierMember, 3
+    maxDistance: 64
+    maxHeight: 6000
+  data: enigma•sunken117•populateChest
+  injectData: false
 - prefab: BlobElite
   globalKeys: allowspicers
   type: create
@@ -616,6 +667,24 @@
     pars: enigma•sunken3700•prop•proveTorch, <zdo>, <pokecount_1=0>
   - self: <eq_<pokecount_1=0>_2>
     parameter: enigma•sunken3700•prop•overlap
+  - self: <eq_<pokecount_1=0>_0>
+    parameter: enigma•sunken6316•prop•member
+- prefab: Pickable_Mushroom_yellow
+  globalKeys: allowspicers
+  type: poke, enigma•sunken6316•prop•member
+  objectsLimit: 1
+  objects:
+  - prefab: CastleKit_groundtorch
+    filter: int, sunkenCryptTierMember, 3
+    maxDistance: 64
+    maxHeight: 6000
+  - prefab: CastleKit_groundtorch_blue
+    filter: int, sunkenCryptTierMember, 2
+    maxDistance: 64
+    maxHeight: 6000
+  poke:
+  - self: true
+    parameter: runSunkenCryptSpice
 - prefab: CastleKit_groundtorch_green
   type: poke, enigma•sunken3700•prop•proveTorch * 1
   filter: int, sunkenCryptTier, 1
@@ -687,7 +756,6 @@
 - prefab: Pickable_Mushroom_yellow
   globalKeys: allowspicers
   type: poke, runSunkenCryptSpice
-  bannedObjectsLimit: 1
   bannedObjects:
   - prefab: DG_SunkenCrypt
     maxDistance: 10
@@ -789,12 +857,14 @@
   globalKeys: allowspicers
   type: poke, finishSunkenCryptSpice
   condition: (<int_ewp_enigma•sunkenCryptSpice•consumed=0> != 1)
-  objectsLimit: 1
   objects:
   - prefab: CastleKit_groundtorch
-    filter: int, sunkenCryptTier, 3
     maxDistance: 64
     maxHeight: 6000
+    filters:
+    - int, sunkenCryptTier, 3
+    - int, sunkenCryptTierMember, 3
+    filterLimit: 1
   weight: 1
   swap:
   - prefab: Pickable_Fiddlehead
@@ -941,6 +1011,31 @@
     pars: enigma•sunken3700•mud•proveTorch, <zdo>, <pokecount_1=0>
   - self: <eq_<pokecount_1=0>_2>
     parameter: enigma•sunken3700•mud•overlap
+  - self: <eq_<pokecount_1=0>_0>
+    parameter: enigma•sunken6316•mud•member
+- prefab: mudpile,mudpile2
+  globalKeys: allowspicers
+  type: poke, enigma•sunken6316•mud•member
+  objects:
+  - prefab: CastleKit_groundtorch
+    filter: int, sunkenCryptTierMember, 3
+    maxDistance: 64
+    maxHeight: 6000
+  poke:
+  - self: true
+    parameter: enigma•crypt289•redMud
+- prefab: mudpile,mudpile2
+  globalKeys: allowspicers
+  type: poke, enigma•sunken6316•mud•member
+  fallback: true
+  objects:
+  - prefab: CastleKit_groundtorch_blue
+    filter: int, sunkenCryptTierMember, 2
+    maxDistance: 64
+    maxHeight: 6000
+  poke:
+  - self: true
+    parameter: runSunkenCryptResourceSpice
 - prefab: CastleKit_groundtorch_green
   type: poke, enigma•sunken3700•mud•proveTorch * 1
   filter: int, sunkenCryptTier, 1
@@ -1099,9 +1194,12 @@
   type: poke, enigma•crypt289•charredRoots
   objects:
   - prefab: CastleKit_groundtorch
-    filter: int, sunkenCryptTier, 3
     maxDistance: 64
     maxHeight: 6000
+    filters:
+    - int, sunkenCryptTier, 3
+    - int, sunkenCryptTierMember, 3
+    filterLimit: 1
   swap:
   - prefab: AshlandsBush1
     data: enigma•crypt289•charredRoot

@@ -1270,11 +1270,20 @@
     = 2 AND <int_p10tx•stage> = 2 AND <int_p10hw•stage> = 2 AND <int_p10px•last> = <int_p10hc•cursor> AND <int_p10tx•due> = <int_p10hc•cursor>
     AND <int_p10hx•corridorGrant> = 0 AND "w•<string_p10hw•ticket>" != "w•" AND "w•<string_p10px•ticket>" = "w•<string_p10hw•ticket>"
     AND "w•<string_p10tx•ticket>" = "w•<string_p10hw•ticket>" AND "w•<par1>" = "w•<string_p10hw•ticket>" AND ("reason•<par2>" = "reason•deadline"
-    OR "reason•<par2>" = "reason•no-fit" OR "reason•<par2>" = "reason•stair-rejected" OR ("reason•<par2>" = "reason•unissued" AND <int_p10ce•issued>
+    OR "reason•<par2>" = "reason•no-fit" OR "reason•<par2>" = "reason•no-fit-before-landing" OR "reason•<par2>" = "reason•stair-rejected" OR ("reason•<par2>" = "reason•unissued" AND <int_p10ce•issued>
     = 0))'
   data: p10cg•gapPlan
   injectData: true
   exec: <save_w126•mainStart•<string_p10hc•world>•<string_p10hc•route>•g<int_p10hc•generation>_<add_<float_p10hc•plannedS>_8>>
+  # Only fill the elbow if no landing was issued. The wet and post-landing branches own their art.
+  spawn:
+  - prefab: Flies
+    data: p10cf•art
+    condition: '"reason•<par2>" = "reason•no-fit-before-landing" OR "reason•<par2>" = "reason•unissued"'
+    chance: <enigmaPublic282Bool•<le_<add_<pow_<p10cg•outX>_2>_<pow_<p10cg•outZ>_2>>_108784900>>
+    triggerRules: true
+    delay: 0.02
+    removeDelay: 1
   poke:
   - prefab: Flies
     position: <float_p10hc•seamX>,<float_p10hc•seamZ>,<float_p10hc•receiptY>

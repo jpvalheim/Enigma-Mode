@@ -1,3 +1,13 @@
+## Build 6326
+
+Changes prepared for Thunderstore 4.0.5.
+
+- Give a Thumbs Up to enter or leave your Pocket Dimension. The /say pocket command still works.
+- Only your first visit requires a second confirmation. After that, one activation is enough.
+- Allowed five more seconds for the Pocket to finish loading before the first ready message.
+- Updated Pocket instructions to make controller play easier.
+- Thumbs Up still works as before for leaving dungeons.
+
 ## Build 6325
 
 Changes prepared for Thunderstore 4.0.4.

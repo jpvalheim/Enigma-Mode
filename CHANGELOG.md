@@ -2,11 +2,12 @@
 
 Changes prepared for Thunderstore 4.0.5.
 
+### Pocket hotfixes for crossplay players
+
 - Give a Thumbs Up to enter or leave your Pocket Dimension. The /say pocket command still works.
-- Only your first visit requires a second confirmation. After that, one activation is enough.
-- Allowed five more seconds for the Pocket to finish loading before the first ready message.
-- Updated Pocket instructions to make controller play easier.
+- Only your first visit requires a second confirmation. After that, one activation triggers the teleport.
 - Thumbs Up still works as before for leaving dungeons.
+- Updated pocket instructions.
 
 ## Build 6325
 

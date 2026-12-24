@@ -123,3 +123,43 @@
   filters:
   - int, enigma•publicShipLoot6•karveSalvage, 1
   addItems: enigma•publicShipLoot6•karveSalvage
+
+# A native Upgrade World refill of a structural wreck rerolls its salvage too.
+- prefab: shipwreck_karve_chest
+  type: change, addedDefaultItems 1 0
+  filters:
+  - int, enigma•worldSerpent•shipwreckChest, 1
+  - int, enigma•publicShipLoot6•karveSalvage, 1
+  - int, enigma•publicShipLoot6•phase, 3
+  data: enigma•publicShipLoot6•new
+  injectData: true
+  poke:
+  - self: true
+    pars: enigma•publicShipLoot6•finish
+    delay: 0.05
+
+# Old wreck loot boxes had no chest marker and destroyed themselves when empty.
+# Only an old far-edge karve box beside marked floating wreckage is converted.
+# The existing nearby treasure resume is sufficient; preserve any current contents.
+- prefab: shipwreck_karve_chest
+  type: poke, enigma•wildTreasure•resume
+  minDistance: 9600
+  filter: bool, Container.m_autoDestroyEmpty, true
+  bannedFilter: int, enigma•worldSerpent•shipwreckChest, 1
+  objects:
+  - prefab: shipwreck_karve_sternpost,shipwreck_karve_stern,shipwreck_karve_dragonhead,shipwreck_karve_bow,shipwreck_karve_bottomboards
+    maxDistance: 25
+    maxHeight: 15
+    filter: int, isfloatingShipWreckage, 1
+  condition: <long_creator> = 0
+  data: enigma•serpentScene•legacyFloatingSupply
+  injectData: true
+- name: enigma•serpentScene•legacyFloatingSupply
+  ints:
+  - enigma•serpentScene•supply, 1
+  - enigma•worldSerpent•shipwreckChest, 1
+  - Container.m_autoDestroyEmpty, 0
+  - WearNTear.m_burnable, 0
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1

@@ -1,3 +1,49 @@
+## Build 6339
+
+Changes prepared for Thunderstore 4.0.6.
+
+### World Serpent rework
+
+- The World Serpent now generates villages, ruins, camps and other structures along its body and on its islands.
+- Stretches of the Serpent over the Ocean now feature Meadows, Swamp and Plains themed areas.
+- Added more islands and a greater variety of settlements, including Fuling villages and damaged Charred Fortresses.
+- Added more vegetation to the islands and floating rocks, with greater variation in tree size and shape.
+- Added forests and settlements in the Deep North.
+- Explore the Serpent to find chests full of building materials. Wood and stone are particularly abundant.
+- Scenery now prioritizes the areas you're exploring while the rest continues forming in the background.
+- Worked on keeping structures away from the Head of the World Serpent.
+
+### War on the World Serpent
+
+- Added dozens of battles between opposing factions. Large armies of weaker monsters take on smaller groups of stronger monsters.
+- Added two-star monster duels and smaller three-versus-one encounters.
+- Added areas with opposing monster spawners, including Greydwarf Nests, Body Piles, Evil Bone Piles and Surtling geysers.
+- Some battles can happen again when you return to an area.
+- One and two-star monsters can now be found throughout the Serpent and its islands.
+- Worked on monsters disappearing in areas outside their usual biomes.
+- Clear an island of monsters and build your own home on the World Serpent.
+
+### Exploration & building
+
+- Sky Paths now have rounded corners instead of sharp right-angle elbows.
+- Natural treasure chests can be destroyed again. Leave them intact if you want their contents to replenish.
+- Empty World Serpent supply chests can replenish as part of the existing treasure refill system.
+- Floating shipwreck chests remain invincible and can replenish.
+- Worked on recovering supply chests that fall into the sea.
+- Worked on clearing large floating rocks from the Pocket Dimension.
+- The Red Start Temple generates farther from the world's edge in new worlds.
+- Half-buried forest crypts generate at least 150 meters from Start Temples.
+
+### Quality of life
+
+- Added more alternatives to existing travel and help commands, including /say rise and /say center.
+- Updated World Serpent travel instructions and Coin Trader descriptions.
+- Unpaid Coin Traders are more vulnerable to monsters.
+- Retired the Serpent Waters and Bonemaw Waters alternate biomes. Both creatures can still be found in the Ocean.
+- Worked on vegetation generation and staggered structure placement.
+
+Most of the new World Serpent scenery and encounters are generated when the Serpent forms. If you haven't generated the World Serpent yet, you can experience these changes in your existing world.
+
 ## Build 6326
 
 Changes prepared for Thunderstore 4.0.5.

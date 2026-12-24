@@ -1,16 +1,12 @@
-# Keep the existing natural POI/reset chest shells for later rerolls.
-# All 26 exact prefabs have native WearNTear. Its damage path returns before
-# applying damage when the synchronized health value is <= 0. Inventory and
-# explicit reset/removal still work. Do not change generic Chest/player storage.
-# Weightless execution is additive and preserves create/resume rule selection.
-# Existing nearby recovery also covers saved chests; no new polling is added.
+# Existing natural treasure chests with the old negative health become breakable when encountered.
+# New chests keep native health; damaged positive-health chests are never healed here.
+# The floating wrecks and intentionally protected reward containers keep their own policy.
 - prefab: TreasureChest_ashland_stone,TreasureChest_blackforest,TreasureChest_charredfortress,TreasureChest_deepnorth_village,TreasureChest_dvergr_loose_stone,TreasureChest_dvergrtower,TreasureChest_dvergrtown,TreasureChest_fCrypt,TreasureChest_forestcrypt,TreasureChest_heath,TreasureChest_meadows,TreasureChest_meadows_01,TreasureChest_meadows_02,TreasureChest_meadows_buried,TreasureChest_memorial_buried,TreasureChest_morkhalla,TreasureChest_mountaincave,TreasureChest_mountains,TreasureChest_plains_stone,TreasureChest_sunkencrypt,TreasureChest_swamp,TreasureChest_trollcave,Morkhalla_ChestAncient,loot_deepNorth_Granary,loot_deepNorth_TimberHall,shipwreck_vikingship_chest
   types:
   - create
   - poke, enigma•wildTreasure•resume
-  - change, health
-  - state, repair
   bannedFilters:
+  - int, enigma•worldSerpent•shipwreckChest, 1
   - int, ewp_mork20•cache, 1
   - bool, Container.m_autoDestroyEmpty, true
   - int, isSlayerChest, 1
@@ -18,6 +14,6 @@
   - int, enigma•empoweredChest•owned, 1
   - int, enigma•serpentReward•rolling, 1
   - int, enigma•serpentReward•delivered, 1
-  condition: <long_creator> = 0 AND <float_health> != -1
-  data: float, health, -1
+  condition: <long_creator> = 0 AND <float_health> = -1
+  data: float, health, 100
   injectData: true

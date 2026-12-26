@@ -1,3 +1,32 @@
+## Build 6341
+
+Changes prepared for Thunderstore 4.0.7.
+
+### World Serpent
+
+- Worked on reducing persistent stutters after the World Serpent has finished generating.
+- Improved `/say up`, `/say rise` and `/say raise` to bring you onto the nearest section of the World Serpent.
+- Worked on recovering supply chests that fall into the sea.
+
+### Sky Paths & exploration
+
+- Improved terrain clearance around Sky Paths, staircases and ravines.
+- Terrain blocking your path? Use `/say clearpath` to clear the area around you.
+- Worked on the visual effects as Sky Paths build.
+- Improved Tribute signs and messages to distinguish outstanding payments from cooldowns.
+- Worked on path repairs near Tribute Stops.
+
+### Building
+
+- Each Builder rank now grants two additional Builder's Refuges, up to a maximum of 13.
+- Worked on returning Refuge credits when placement is cancelled.
+
+### Performance & quality of life
+
+- Reduced unnecessary checks and background activity across Sky Paths, Start Temples and Recall Points.
+- Worked on boss arena preparation and reduced unnecessary activity after arenas have formed.
+- Updated player instructions for path repairs and travel.
+
 ## Build 6339
 
 Changes prepared for Thunderstore 4.0.6.

@@ -579,11 +579,18 @@
 - prefab: Player
   type: say, startworldserpent
   cancel: true
+  condition: >-
+    '<config_Enigma Development_mode>' = 'Development' AND '<trim_<lower_<par>>>' = 'startworldserpent'
+    AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0
+  poke:
+  - self: true
+    parameter: enigma•serpent6340•request
+- prefab: Player
+  type: poke, enigma•serpent6340•request
   filter: hasPointyHat
-  condition: '''<config_Enigma Development_mode>'' = ''Development'' AND ''<cid>'' != '''' AND ''<cid>'' != ''0'' AND ''cid•<cid>'' = ''cid•<long_playerID>'' AND <owner> != 0 AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖"
-    IN "‖w•‖,‖w•unbound‖") AND ''<trim_<lower_<par>>>'' = ''startworldserpent'' AND ''<globalkey_enigma•serpent•generation=none>'' = ''none'' AND ''<load_enigma•serpent•generation•<globalkey_enigma•world•id=unbound>>''
-    = '''' AND <addlong_0_<load_enigma•worldRewards•<globalkey_enigma•world•id=unbound>•first>> = 0 AND <addlong_0_<load_enigma•serpentXXXII•dispatchUntil•<globalkey_enigma•world•id=unbound>>>
-    <= <realtime>'
+  condition: NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND '<globalkey_enigma•serpent•generation=none>' = 'none' AND '<load_enigma•serpent•generation•<globalkey_enigma•world•id=unbound>>'
+    = '' AND <addlong_0_<load_enigma•worldRewards•<globalkey_enigma•world•id=unbound>•first>> = 0 AND <addlong_0_<load_enigma•serpentXXXII•dispatchUntil•<globalkey_enigma•world•id=unbound>>>
+    <= <realtime>
   bannedGlobalKeys: hasworldserpent,worldserpentrose 1
   exec: <save_enigma•serpentXXXII•dispatchUntil•<globalkey_enigma•world•id=unbound>_<addlong_<realtime>_15>>
   spawn:
@@ -591,6 +598,41 @@
     data: bifrostStarterSkullManualCommand
     owner: server
     triggerRules: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, Center
+    2: string, World Serpent generation requested.
+    3: int, 0
+    overwrite: true
+    repeat: 12
+    repeatInterval: 0.3
+- prefab: Player
+  type: poke, enigma•serpent6340•request
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, Center
+    2: string, Equip a Pointy Hat to start the World Serpent.
+    3: int, 0
+    overwrite: true
+    repeat: 12
+    repeatInterval: 0.3
+  bannedFilters:
+  - hasPointyHat
+- prefab: Player
+  type: poke, enigma•serpent6340•request
+  fallback: true
+  filter: hasPointyHat
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, Center
+    2: string, World Serpent unavailable. Check whether it has already started.
+    3: int, 0
+    overwrite: true
+    repeat: 12
+    repeatInterval: 0.3
 - prefab: Player
   filter: hasPointyHat
   type: say, bringworldserpent

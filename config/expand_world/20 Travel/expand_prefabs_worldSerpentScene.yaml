@@ -114,6 +114,29 @@
     - string, enigma•public6•serpentWorld, <globalkey_enigma•world•id=unbound>
     - string, enigma•serpent68•generation, <globalkey_enigma•serpent•generation=none>
     pars: enigma•serpentScene•deckAfterIsland, <globalkey_enigma•world•id=unbound>, <globalkey_enigma•serpent•generation=none>, <load_<enigma•serpentScene•key>•followDispatch=0>
+# Retire dispatched scenery payloads after both queues and their group/follow work drain.
+# Keep cursors, district rolls, signed completion and all active encounter state.
+# A late island enqueue changes the total and naturally permits another one-time retirement.
+- type: realtime, minute
+  separate: true
+  condition: >-
+    '<globalkey_enigma•serpent•state=unstarted>' = 'complete' AND
+    'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND
+    'g•<globalkey_enigma•serpent•generation=none>' != 'g•none' AND 'g•<globalkey_enigma•serpent•generation=none>' != 'g•' AND
+    <addlong_<load_<enigma•serpentScene•key>•tail=0>_<load_<enigma•serpentScene•key>•islandTail=0>> >
+    <load_<enigma•serpentScene•key>•retired6341=0> AND
+    <load_<enigma•serpentScene•key>•head=0> = <load_<enigma•serpentScene•key>•tail=0> AND
+    <load_<enigma•serpentScene•key>•islandHead=0> = <load_<enigma•serpentScene•key>•islandTail=0> AND
+    <load_<enigma•serpentScene•key>•priorityIndex=0> = 0 AND <load_<enigma•serpentScene•key>•groupNext=0> = 0 AND
+    <load_<enigma•serpentScene•key>•followIndex=0> = 0 AND <realtime> > <load_<enigma•serpentScene•key>•due=0>
+  exec: >-
+    <clear_<enigma•serpentScene•key>•*•x>
+    <clear_<enigma•serpentScene•key>•*•z>
+    <clear_<enigma•serpentScene•key>•*•y>
+    <clear_<enigma•serpentScene•key>•*•index>
+    <clear_<enigma•serpentScene•key>•*•theme>
+    <clear_<enigma•serpentScene•key>•*•layout>
+    <save_<enigma•serpentScene•key>•retired6341_<addlong_<load_<enigma•serpentScene•key>•tail=0>_<load_<enigma•serpentScene•key>•islandTail=0>>>
 - prefab: cliff_ashlands4
   type: poke, enigma•serpentScene•place * * *
   filter: int, worldSerpent, 1
@@ -4872,7 +4895,7 @@
   triggerRules: false
   poke:
   - target: <par1>
-    pars: enigma•serpentScene•liftSupply6335, <add_<x>_<randi_-5_5>>, <add_<z>_<randi_-5_5>>, <add_<y>_5>
+    pars: enigma•serpentScene•liftSupply6335, <x>, <z>, <add_<y>_12>
 - prefab: Chest
   filter: int, enigma•serpentScene•supply, 1
   maxY: 29

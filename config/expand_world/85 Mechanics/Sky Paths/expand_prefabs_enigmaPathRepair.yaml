@@ -3490,9 +3490,9 @@
     filter: isEnigmaPathSpine
     limit: 6
     random: false
-    maxDistance: 8
-    maxHeight: 8
-    parameter: enigma•path•inspectTerrain <y>
+    maxDistance: 10
+    maxHeight: 12
+    parameter: enigma•pathRepair•clearLocal6342
   - self: true
     pars: enigma•pathRepair•clearNotice6341, <gt_<pokecount_1=0>_0>
 - prefab: Player
@@ -3506,5 +3506,43 @@
     overwrite: true
     repeat: 12
     repeatInterval: 0.3
-- value: enigmaClearPath6341true, Clearing terrain around the nearby Sky Path.
+- value: enigmaClearPath6341true, Clearing the nearby Sky Path.
 - value: enigmaClearPath6341false, Move closer to the Sky Path and try again.
+
+# Manual repair uses the existing path's physical position; it does not alter route state.
+- prefab: blackmarble_stair,iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+  type: poke, enigma•pathRepair•clearLocal6342
+  filter: isEnigmaPathSpine
+  bannedGlobalKeys: blockenigmapathing
+  minTerrainHeight: <add_<y>_0.3>
+  terrain:
+  - levelRadius: 3.75
+    levelOffset: -1.5
+    smoothRadius: 5
+    smoothPower: 2
+- prefab: blackmarble_stair,iron_floor_2x2,piece_dvergr_metal_wall_2x2,ashwood_deco_floor
+  type: poke, enigma•pathRepair•clearLocal6342
+  separate: true
+  filter: isEnigmaPathSpine
+  bannedGlobalKeys: blockenigmapathing
+  poke:
+  - prefab: Rock_4,Rock_3,rock2_heath,Rock_4_plains,Rock_4_deepnorth,Rock_3_deepnorth,rock3_mountain,rock1_mountain,rock2_mountain,rock3_mountain_1,HeathRockPillar,RockFinger,Rock_7_deepnorth,Rock_7_meadows,rock4_coast,cliff_mistlands1,cliff_mistlands2,cliff_ashlands3_Arch_1,ice_rock1,rock3_ice,rock4_forest,rock4_heath,rock_mistlands1,Ashlands_rock2
+    maxDistance: 3
+    maxHeight: 5
+    offset: 0,0,1.5
+    parameter: enigma•pathRepair•clearRock6342
+- prefab: Rock_4,Rock_3,rock2_heath,Rock_4_plains,Rock_4_deepnorth,Rock_3_deepnorth,rock3_mountain,rock1_mountain,rock2_mountain,rock3_mountain_1,HeathRockPillar,RockFinger,Rock_7_deepnorth,Rock_7_meadows,rock4_coast,cliff_mistlands1,cliff_mistlands2,cliff_ashlands3_Arch_1,ice_rock1,rock3_ice,rock4_forest,rock4_heath,rock_mistlands1,Ashlands_rock2
+  type: poke, enigma•pathRepair•clearRock6342
+  bannedGlobalKeys: blockenigmapathing
+  bannedFilters:
+  - int, isInvincibleVeg, 1
+  - isEnigmaPathCaveVeg
+  - isWorldSerpentSegment
+  - int, floatingIslandCapperBlocker, 1
+  - int, floatingEndPointVegetation, 1
+  - int, enigma•entranceMist•protected, 1
+  - int, enigma•startTemple•pathCleanupProtected, 1
+  - int, pe•owned, 1
+  remove: true
+  drops: false
+  triggerRules: false

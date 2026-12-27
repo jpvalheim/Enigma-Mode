@@ -33,8 +33,7 @@
 - prefab: Fish
   type: create
   biomes: Ocean
-  bannedGlobalKeys: enigma•swapTrader•active
-  chance: 0.003
+  chance: 0.006
   poke:
   - self: true
     parameter: enigma•swapTrade•afterRareRoll3
@@ -123,8 +122,7 @@
 - prefab: Fish
   type: create
   biomes: Meadows,AshLands,DeepNorth
-  bannedGlobalKeys: enigma•swapTrader•active
-  chance: 0.003
+  chance: 0.006
   maxTerrainHeight: 18
   poke:
   - self: true
@@ -229,8 +227,9 @@
     pos: 0,0,-2
 - prefab: FireFlies
   type: create
-  filter: int, swapTraderSpawnerSkull, 1
-  bannedGlobalKeys: enigma•swapTrader•active
+  filters:
+  - int, swapTraderSpawnerSkull, 1
+  - int, enigma•tradeShipRed2•crew, 1
   weight: 1
   remove: true
   removeDelay: 1
@@ -240,6 +239,29 @@
 - prefab: FireFlies
   type: create
   filter: int, swapTraderSpawnerSkull, 1
+  bannedFilter: int, enigma•tradeShipRed2•crew, 1
+  bannedGlobalKeys: enigma•swapTrader•active
+  weight: 1
+  remove: true
+  removeDelay: 1
+  poke:
+  - self: true
+    pars: enigma•dvergr•spawnWeaponSwaptrader, <dvergrFirstNamesSwaptraders>, <dvergrClanNamesSwaptraders>
+- prefab: FireFlies
+  type: create
+  filters:
+  - int, swapTraderSpawnerSkull, 1
+  - int, enigma•tradeShipRed2•crew, 1
+  weight: 1
+  remove: true
+  removeDelay: 1
+  poke:
+  - self: true
+    pars: enigma•dvergr•spawnArmorSwaptrader, <dvergrFirstNamesSwaptraders>, <dvergrClanNamesSwaptraders>
+- prefab: FireFlies
+  type: create
+  filter: int, swapTraderSpawnerSkull, 1
+  bannedFilter: int, enigma•tradeShipRed2•crew, 1
   bannedGlobalKeys: enigma•swapTrader•active
   weight: 1
   remove: true
@@ -250,6 +272,7 @@
 - prefab: FireFlies
   type: create
   filter: int, swapTraderSpawnerSkull, 1
+  bannedFilter: int, enigma•tradeShipRed2•crew, 1
   globalKeys: enigma•swapTrader•active
   weight: 1e+30
   remove: true
@@ -281,7 +304,9 @@
     pars: enigma•birthReceipt24•register, 0.05, 0, enigma•swapTrader•claimActive
   condition: "(<globalkey_enigma•pioneer•enabled> != 1 OR '<biome>' != 'DeepNorth')"
 - prefab: NpcTalk
-  bannedFilter: int, enigma•summer•ally, 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•tradeShipRed2•crew, 1
   type: state, action *
   condition: <int_isSwapTrader> = 1
   bannedGlobalKeys: enigma•swapTrader•active
@@ -292,6 +317,7 @@
 - prefab: NpcTalk
   bannedFilters:
   - int, enigma•summer•ally, 1
+  - int, enigma•tradeShipRed2•crew, 1
   type: state, action *
   condition: <int_isSwapTrader> = 1 AND <int_enigma•swapTrader•activeOwner> != 1
   globalKeys: enigma•swapTrader•active
@@ -299,8 +325,64 @@
   - self: true
     parameter: enigma•swapTrader•claimActive
     delay: 0.1
+# Migrate old ship crews out of the terrestrial singleton on their next native action.
 - prefab: NpcTalk
+  type: state, action *
+  separate: true
+  filters:
+  - int, isSwapTrader, 1
+  - int, enigma•tradeShipRed2•crew, 1
+  - int, enigma•swapTrader•activeOwner, 1
   bannedFilter: int, enigma•summer•ally, 1
+  poke:
+  - self: true
+    parameter: enigma•swapTrader•retireCrewSlot6343
+- prefab: NpcTalk
+  type: poke, enigma•swapTrader•retireCrewSlot6343
+  filters:
+  - int, isSwapTrader, 1
+  - int, enigma•tradeShipRed2•crew, 1
+  - int, enigma•swapTrader•activeOwner, 1
+  globalKeys: enigma•swapTrader•active
+  # A legacy stale flag must not clear a currently owned land slot. This is a one-time migration scan.
+  bannedObjects:
+  - prefab: NpcTalk
+    maxDistance: 1e30
+    maxHeight: 1e30
+    filters:
+    - int, isSwapTrader, 1
+    - int, enigma•swapTrader•activeOwner, 1
+    bannedFilters:
+    - int, enigma•tradeShipRed2•crew, 1
+    - int, enigma•summer•ally, 1
+  data: int, enigma•swapTrader•activeOwner, 0
+  injectData: true
+  commands:
+  - removekey enigma•swapTrader•active
+- prefab: NpcTalk
+  type: poke, enigma•swapTrader•retireCrewSlot6343
+  fallback: true
+  filters:
+  - int, isSwapTrader, 1
+  - int, enigma•tradeShipRed2•crew, 1
+  - int, enigma•swapTrader•activeOwner, 1
+  data: int, enigma•swapTrader•activeOwner, 0
+  injectData: true
+- prefab: NpcTalk
+  type: poke, enigma•swapTrader•claimActive
+  filters:
+  - int, isSwapTrader, 1
+  - int, enigma•tradeShipRed2•crew, 1
+  bannedFilter: int, enigma•summer•ally, 1
+  condition: <int_enigma•swapTrader•saleDeparting> != 1
+  poke:
+  - self: true
+    pars: enigma•hungerNext•enroll
+    delay: 0.01
+- prefab: NpcTalk
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•tradeShipRed2•crew, 1
   type: poke, enigma•swapTrader•claimActive
   filter: int, isSwapTrader, 1
   bannedGlobalKeys: enigma•swapTrader•active
@@ -319,6 +401,7 @@
   filter: int, isSwapTrader, 1
   bannedFilters:
   - int, enigma•summer•ally, 1
+  - int, enigma•tradeShipRed2•crew, 1
   - int, enigma•swapTrader•activeOwner, 1
   globalKeys: enigma•swapTrader•active
   weight: 1e+30
@@ -328,11 +411,33 @@
   - self: true
     pars: enigma•creatureBirth24•depart, 0.1, 0
 - prefab: NpcTalk
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•tradeShipRed2•crew, 1
+  type: destroy
+  filters:
+  - int, isSwapTrader, 1
+  - int, enigma•swapTrader•activeOwner, 1
+  commands:
+  - removekey enigma•swapTrader•active
+- prefab: NpcTalk
   bannedFilter: int, enigma•summer•ally, 1
   type: destroy
   filters:
   - int, isSwapTrader, 1
   - int, enigma•swapTrader•activeOwner, 1
+  - int, enigma•tradeShipRed2•crew, 1
+  globalKeys: enigma•swapTrader•active
+  bannedObjects:
+  - prefab: NpcTalk
+    maxDistance: 1e30
+    maxHeight: 1e30
+    filters:
+    - int, isSwapTrader, 1
+    - int, enigma•swapTrader•activeOwner, 1
+    bannedFilters:
+    - int, enigma•tradeShipRed2•crew, 1
+    - int, enigma•summer•ally, 1
   commands:
   - removekey enigma•swapTrader•active
 - prefab: NpcTalk
@@ -698,7 +803,9 @@
     pars: enigma•swapTrader•releaseCommittedSlot
 - prefab: NpcTalk
   type: poke, enigma•swapTrader•releaseCommittedSlot
-  bannedFilter: int, enigma•summer•ally, 1
+  bannedFilters:
+  - int, enigma•summer•ally, 1
+  - int, enigma•tradeShipRed2•crew, 1
   filters:
   - int, isSwapTrader, 1
   - int, enigma•swapTrader•activeOwner, 1
@@ -706,6 +813,18 @@
   injectData: true
   commands:
   - removekey enigma•swapTrader•active
+- prefab: NpcTalk
+  type: poke, enigma•swapTrader•releaseCommittedSlot
+  bannedFilter: int, enigma•summer•ally, 1
+  filters:
+  - int, isSwapTrader, 1
+  - int, enigma•tradeShipRed2•crew, 1
+  - int, enigma•swapTrader•activeOwner, 1
+  data: int, enigma•swapTrader•saleDeparting, 1
+  injectData: true
+  poke:
+  - self: true
+    parameter: enigma•swapTrader•retireCrewSlot6343
 - prefab: ItemDrop
   type: poke, enigma•swapTrade•retryDecision
   filters:

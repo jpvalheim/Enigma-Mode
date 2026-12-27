@@ -339,12 +339,17 @@
   filter: int, enigma•morgen•extra, 2
   bannedFilter: bool, tamed, true
   remove: true
-- prefab: MonsterAI,AnimalAI
-  type: poke, enigma•morgen•checkLayer
-  condition: <y> >= 4000
-  filter: int, enigma•morgen•extra, 2
-  bannedFilter: bool, tamed, true
+
+# Away from a cave, there is no need to repeatedly inspect its resident monsters.
+# A monster that falls to the surface is retired when it can affect a nearby player.
+- prefab: Player
+  type: poke, enigma•observation•accepted
+  separate: true
+  maxY: 3999.99
   poke:
-  - self: true
-    pars: enigma•morgen•checkLayer
-    delay: 8
+  - prefab: MonsterAI,AnimalAI
+    filter: int, enigma•morgen•extra, 2
+    bannedFilter: bool, tamed, true
+    maxDistance: 80
+    maxHeight: 100
+    parameter: enigma•morgen•checkLayer

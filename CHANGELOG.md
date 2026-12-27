@@ -1,3 +1,27 @@
+## Build 6344
+
+Changes prepared for Thunderstore 4.0.8.
+
+### Sky Paths
+
+- Worked on Sky Paths continuing after Tribute Stops, particularly when crossing water.
+- Improved `/say clearpath` to clear obstructing terrain and more types of rocks.
+- Worked on the creation of staircases when requested by players.
+- Added `/say steps` as an alternative command for creating staircases.
+
+### Exploration & combat
+
+- Voltures are now exclusive to the Ashlands. Removed their nests from other biomes.
+- Removed Volture trophy summoning.
+- Trading ships can now appear independently of other Dvergr Swap Traders.
+- Worked on encounters becoming active again when players return to an area.
+
+### Performance & quality of life
+
+- Reduced unnecessary background activity in Morgen Caves and open-world encounters.
+- Simplified several Sky Path construction systems.
+- Improved help commands and crafting station notifications at Start Temples.
+
 ## Build 6341
 
 Changes prepared for Thunderstore 4.0.7.

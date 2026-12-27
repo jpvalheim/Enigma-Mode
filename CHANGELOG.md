@@ -11,8 +11,8 @@ Changes prepared for Thunderstore 4.0.8.
 
 ### Exploration & combat
 
-- Voltures are now exclusive to the Ashlands. Removed their nests from other biomes.
-- Removed Volture trophy summoning.
+- Removed unintended Volture spawns and nests outside the Ashlands. Trophy summoning and arenas still work.
+- Worked on summoned creatures and arena enemies disappearing or changing into other creatures.
 - Trading ships can now appear independently of other Dvergr Swap Traders.
 - Worked on encounters becoming active again when players return to an area.
 

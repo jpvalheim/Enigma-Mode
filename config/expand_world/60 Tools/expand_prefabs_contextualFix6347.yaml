@@ -51,6 +51,38 @@
     maxHeight: 30
     filter: float, WearNTear.m_health, -1
     pars: enigma•fix•legacyChest6350
+  - prefab: piece_shieldgenerator,piece_banner11,ashwood_beam_1m,piece_groundtorch_mist
+    maxDistance: 80
+    maxHeight: 80
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•decoration, 1
+    filterLimit: 1
+    condition: <float_health=0> != -1 OR <float_WearNTear.m_health=0> != -1
+    pars: enigma•fix•refuge6351
+  - prefab: LocationProxy
+    maxDistance: 250
+    maxHeight: 2300
+    filters:
+    - int, floatingIslandBlueprintTriggerSkull, 1
+    - int, enigma•island•schema, 1
+    - int, enigma•island•completed, 0
+    pars: enigma•island•recover
+  - prefab: Chest,CargoCrate
+    maxDistance: 64
+    maxHeight: 32
+    filter: int, ewp_server_owned, 1
+    condition: >-
+      <int_InUse=0> = 0 AND (<int_sky188•pendingLoot3647=0> = 1 OR
+      (<int_enigma•serpentTrade•phase=0> = 2 AND '<string_enigma•serpentTrade•issueActor>' != ''
+      AND 'world•<string_enigma•serpentTrade•issueWorld>' = 'world•<globalkey_enigma•world•id=unbound>'))
+    pars: enigma•fix•releaseReward6351
+  - prefab: shipwreck_karve_chest,TreasureChest_meadows,TreasureChest_blackforest,TreasureChest_swamp,TreasureChest_mountains,TreasureChest_heath,TreasureChest_deepnorth_village,TreasureChest_ashland_stone,TreasureChest_dvergrtower
+    maxDistance: 64
+    maxHeight: 32
+    filter: int, enigma•worldSerpent•shipwreckChest, 1
+    condition: <int_enigma•publicShipLoot6•phase=0> = 1 OR <int_enigma•publicShipLoot6•phase=0> = 2
+    pars: enigma•publicShipLoot6•recover
   objectRpc:
   - name: Message
     target: owner
@@ -115,3 +147,16 @@
   triggerRules: false
 - name: enigma•fix•returnReward6350
   position: <par1>,<par2>,<add_<par3>_1>
+
+# A marked materialized reward can be released without rerolling or replacing
+# its inventory. The dormant Flies marker is not a container and is excluded.
+- prefab: Chest,CargoCrate
+  type: poke, enigma•fix•releaseReward6351
+  filter: int, ewp_server_owned, 1
+  condition: >-
+    <int_InUse=0> = 0 AND (<int_sky188•pendingLoot3647=0> = 1 OR
+    (<int_enigma•serpentTrade•phase=0> = 2 AND '<string_enigma•serpentTrade•issueActor>' != ''
+    AND 'world•<string_enigma•serpentTrade•issueWorld>' = 'world•<globalkey_enigma•world•id=unbound>'))
+  owner: 0
+  injectData: true
+  triggerRules: false

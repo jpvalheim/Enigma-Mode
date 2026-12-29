@@ -104,6 +104,7 @@
   - int, enigma•island•schema, 1
   - int, enigma•island•completed, 0
   condition: '''<string_enigma•island•builder>'' != '''' AND ''world•<string_enigma•island•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND (<par1> = <int_enigma•island•stage> AND <int_enigma•island•stage> < <int_enigma•island•pieceCount>)'
+  bannedObjectsLimit: 1;0
   bannedObjects:
   - prefab: <enigma•island•piece•<string_enigma•island•route>•<int_enigma•island•stage>•prefab>
     maxDistance: 160
@@ -111,8 +112,12 @@
     filters:
     - string, enigma•island•builder, <string_enigma•island•builder>
     - int, enigma•island•piece, <int_enigma•island•stage>
-  data: enigma•island•pieceOwner
-  injectData: true
+  - prefab: <enigma•island•piece•<string_enigma•island•route>•<int_enigma•island•stage>•prefab>
+    maxDistance: 0.15
+    maxHeight: 0.15
+    filter: int, enigma•island•piece, <int_enigma•island•stage>
+    condition: "'<string_enigma•island•builder>' = '' AND <int_enigma•island•piece=-1> != -1"
+    offset: <enigma•island•piece•<string_enigma•island•route>•<int_enigma•island•stage>•pos>
   spawn:
   - prefab: <enigma•island•piece•<string_enigma•island•route>•<int_enigma•island•stage>•prefab>
     pos: <enigma•island•piece•<string_enigma•island•route>•<int_enigma•island•stage>•pos>
@@ -130,12 +135,9 @@
   - int, enigma•island•completed, 0
   condition: '''<string_enigma•island•builder>'' != '''' AND ''world•<string_enigma•island•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND (<par1> = <int_enigma•island•stage> AND <int_enigma•island•stage> < <int_enigma•island•pieceCount>)'
   fallback: true
-  data: enigma•island•advancePiece
-  injectData: true
   poke:
   - self: true
-    parameter: enigma•island•step <add_<int_enigma•island•stage>_1>
-    delay: 0.1
+    parameter: enigma•island•verifyPiece <par1>
 - prefab: LocationProxy
   type: poke, enigma•island•verifyPiece
   filters:
@@ -178,6 +180,42 @@
     parameter: enigma•island•step <add_<int_enigma•island•stage>_1>
     delay: 0.1
   fallback: true
+- prefab: LocationProxy
+  type: poke, enigma•island•verifyPiece
+  filters:
+  - int, floatingIslandBlueprintTriggerSkull, 1
+  - int, enigma•island•schema, 1
+  - int, enigma•island•completed, 0
+  condition: '''<string_enigma•island•builder>'' != '''' AND ''world•<string_enigma•island•world>'' = ''world•<globalkey_enigma•world•id=unbound>'' AND (<par1> = <int_enigma•island•stage> AND <int_enigma•island•stage> < <int_enigma•island•pieceCount>)'
+  fallback: true
+  bannedObjects:
+  - prefab: <enigma•island•piece•<string_enigma•island•route>•<int_enigma•island•stage>•prefab>
+    maxDistance: 160
+    maxHeight: 160
+    filters:
+    - string, enigma•island•builder, <string_enigma•island•builder>
+    - int, enigma•island•piece, <int_enigma•island•stage>
+  poke:
+  - prefab: <enigma•island•piece•<string_enigma•island•route>•<int_enigma•island•stage>•prefab>
+    maxDistance: 0.15
+    maxHeight: 0.15
+    filter: int, enigma•island•piece, <int_enigma•island•stage>
+    condition: "'<string_enigma•island•builder>' = '' AND <int_enigma•island•piece=-1> != -1"
+    offset: <enigma•island•piece•<string_enigma•island•route>•<int_enigma•island•stage>•pos>
+    limit: 1
+    pars: enigma•island•claimPiece6351, <zdo>, <string_enigma•island•builder>, <par1>
+# The serialized stock already contains the piece index and native fields.
+# Stamp only that exact piece, before advancing its own builder.
+- prefab: '*'
+  type: poke, enigma•island•claimPiece6351 * * *
+  condition: "'<string_enigma•island•builder>' = '' AND <int_enigma•island•piece=-1> = <par3> AND <par3> >= 0 AND '<par2>' != ''"
+  data: string, enigma•island•builder, <par2>
+  injectData: true
+  triggerRules: false
+  poke:
+  - target: <par1>
+    pars: enigma•island•verifyPiece, <par3>
+    delay: 0.02
 - prefab: LocationProxy
   type: poke, enigma•island•stepReady
   filters:
@@ -283,9 +321,6 @@
     data: enigma•island•arrivalMarker
     owner: server
     triggerRules: false
-- name: enigma•island•pieceOwner
-  strings:
-  - enigma•island•builder, <string_enigma•island•builder>
 - name: enigma•island•advancePiece
   ints:
   - enigma•island•blueprintLaunched, 1

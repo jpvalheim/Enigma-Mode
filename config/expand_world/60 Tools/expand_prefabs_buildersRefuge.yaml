@@ -5,23 +5,46 @@
   - self: true
     pars: enigma•requestedHelp280•show, help1991•4•1, <enigmaHudIII.enigmaText.BuildersRefuge.BuilderSRefugeThreeCreditsPerSteamAccount>, <enigmaHelpPageSeconds.help339•refuge•1>
 - prefab: Player
-  type: state, join
+  types:
+  - state, join
+  - state, respawn
   poke:
   - self: true
     pars: enigma•refuge•bootstrap, <zdo>, <pid>
     delay: 1
+  # Protect older nearby fixtures before native support updates on rejoin.
+  - prefab: piece_shieldgenerator,piece_banner11,ashwood_beam_1m,piece_groundtorch_mist
+    maxDistance: 80
+    maxHeight: 80
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•decoration, 1
+    filterLimit: 1
+    condition: <float_health=0> != -1 OR <float_WearNTear.m_health=0> != -1
+    pars: enigma•fix•refuge6351
 - prefab: Player
   type: create
   poke:
   - self: true
-    pars: enigma•refuge•bootstrap, <zdo>, <pid>
+    pars: enigma•refuge•bootstrap, <zdo>, <pid>, entry
     delay: 2
+# A local host has no remote join event. Reuse its authenticated bootstrap;
+# this migration is once per entry, not a new observation loop.
 - prefab: Player
-  type: state, respawn
+  type: poke, enigma•refuge•bootstrap
+  condition: >-
+    '<par3>' = 'entry' AND '<pid>' = 'Server' AND '<par2>' = 'Server' AND '<cid>' != '' AND '<cid>' != '0' AND
+    'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND 'actor•<zdo>' = 'actor•<par1>'
   poke:
-  - self: true
-    pars: enigma•refuge•bootstrap, <zdo>, <pid>
-    delay: 1
+  - prefab: piece_shieldgenerator,piece_banner11,ashwood_beam_1m,piece_groundtorch_mist
+    maxDistance: 80
+    maxHeight: 80
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•decoration, 1
+    filterLimit: 1
+    condition: <float_health=0> != -1 OR <float_WearNTear.m_health=0> != -1
+    pars: enigma•fix•refuge6351
 - prefab: Player
   type: poke, enigma•refuge•bootstrap
   bannedObjects:
@@ -1590,8 +1613,31 @@
     pars: enigma•refuge•guardedRemoval81, <par1>
     delay: 0.2
   condition: <int_enigma•refuge•placementCancelled211> = 0 AND '<par1>' != '' AND 'generation•<par1>' = 'generation•<long_enigma•refuge•placementGeneration>'
+# Invincibility can suppress the native health-change event behind state, damage.
+# Give the owner a local alternative using the same toggle transaction.
+- prefab: Player
+  type: say, refuge toggle
+  condition: >-
+    '<trim_<lower_<par>>>' = 'refuge toggle' AND '<cid>' != '' AND '<cid>' != '0' AND
+    'cid•<cid>' = 'cid•<long_playerID>' AND '<pid>' != '' AND <owner> != 0 AND
+    ('<pid>' = 'Server' OR 'actor•<pchar>' = 'actor•<zdo>')
+  cancel: true
+  poke:
+  - prefab: piece_shieldgenerator
+    maxDistance: 8
+    maxHeight: 8
+    limit: 1
+    filters:
+    - int, enigma•refuge•generator, 1
+    - int, enigma•refuge•schema, 11
+    - int, enigma•refuge•placementCommitted, 1
+    - string, enigma•refuge•state, active
+    - string, enigma•refuge•owner, <pid>
+    pars: enigma•refuge•toggleShield6351
 - prefab: piece_shieldgenerator
-  type: state, damage
+  types:
+  - state, damage
+  - poke, enigma•refuge•toggleShield6351
   weight: 1e+30
   filterLimit: 4
   filters:
@@ -3552,3 +3598,35 @@
   ints:
   - bf132•owned, 1
   - enigma•refuge•removalPending, 0
+
+# Existing refuges acquire the same protection as new ones on their normal sweep
+# or an explicit local repair. Deliberate dismantling remains scripted.
+- prefab: piece_shieldgenerator
+  types:
+  - poke, enigma•refuge•sweep
+  - poke, enigma•fix•refuge6351
+  filters:
+  - int, enigma•refuge•generator, 1
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•placementCommitted, 1
+  - int, enigma•refuge•removalCommitted, 0
+  condition: <float_health=0> != -1 OR <float_WearNTear.m_health=0> != -1
+  data: enigma•refuge•protect6351
+  injectData: true
+  triggerRules: false
+- name: enigma•refuge•protect6351
+  ints:
+  - HasFields, 1
+  floats:
+  - WearNTear.m_health, -1
+  - health, -1
+
+- prefab: piece_banner11,ashwood_beam_1m,piece_groundtorch_mist
+  type: poke, enigma•fix•refuge6351
+  filters:
+  - int, enigma•refuge•schema, 11
+  - int, enigma•refuge•decoration, 1
+  condition: <float_health=0> != -1 OR <float_WearNTear.m_health=0> != -1
+  data: enigma•refuge•protect6351
+  injectData: true
+  triggerRules: false

@@ -1,3 +1,19 @@
+## Build 6351
+
+Changes prepared for Thunderstore 4.0.11.
+
+### Crystal Islands, Builder's Refuge & Treasure Chests
+
+- Builder's Refuge shield generators and their decorations are now invincible, allowing you to build them on elevated paths without worrying about structural support.
+- Use `/say refuge toggle` beside your shield generator to turn it on or off.
+- Worked on Crystal Islands that would get stuck forming and prevent players from teleporting up.
+- Worked on inaccessible treasure chests found on the World Serpent and Crystal Islands.
+- Improved the reliability of loot generation in floating shipwrecks.
+- Improved the reliability of procedurally generated encounters and Ocean Constellations.
+- Expanded `/say fix` to help recover incomplete Crystal Islands, inaccessible reward chests and older Builder's Refuges.
+
+**These changes are intended to work with existing worlds.**
+
 ## Build 6350
 
 Changes prepared for Thunderstore 4.0.10.

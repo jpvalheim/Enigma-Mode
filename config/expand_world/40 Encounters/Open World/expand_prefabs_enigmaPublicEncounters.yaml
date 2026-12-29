@@ -22128,6 +22128,7 @@
   - function: <save_e6•encounter•joinBatchCMXC•<globalkey_enigma•world•id=unbound>•phase_4>
   - function: <save_e6•encounter•joinBatchCMXC•<globalkey_enigma•world•id=unbound>•scan_0>
   - function: <save_e6•encounter•joinBatchCMXC•<globalkey_enigma•world•id=unbound>•hit_0>
+# First registry visit: acknowledge and stamp in one dispatch.
 - prefab: LocationProxy
   type: poke, e6•encounter•registryVisitCarrier * * * * *
   filter: int, e6•encounter•carrier, 1
@@ -22137,11 +22138,29 @@
     'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'w•<par1>' = 'w•<globalkey_enigma•world•id=unbound>' AND <load_e6•encounter•joinBatchCMXC•<globalkey_enigma•world•id=unbound>•epoch=0> > 0 AND 'e•<par2>' = 'e•<load_e6•encounter•joinBatchCMXC•<globalkey_enigma•world•id=unbound>•epoch=0>'
     AND ( <int_e6•encounter•root> = 1 OR <int_e6•encounter•token> = 1 ) AND 'a•<par5>' = 'a•<e6•encounter•registryAddressCarrier>' AND 'a•<par5>' = 'a•<load_e6•encounter•recoveryRegistry•<globalkey_enigma•world•id=unbound>•Carrier•slot•<par4>•addr=none>'
     AND 'a•<par5>' != 'a•none' AND <par4> > <load_e6•encounter•recoveryRegistry•<globalkey_enigma•world•id=unbound>•Carrier•head=0> AND <par4> <= <load_e6•encounter•recoveryRegistry•<globalkey_enigma•world•id=unbound>•Carrier•cursor=0>
+    AND <par2> > 0 AND <par3> > 0 AND <enigmaPublic282Bool•<ne_<long_ewp_e6•encounter•joinBatchCMXC•epochCarrier=0>_<par2>>> = 1
   exec:
   - function: <save_e6•encounter•recoveryRegistry•<globalkey_enigma•world•id=unbound>•Carrier•slot•<par4>•seen_<par2>>
+  - function: <save_e6•encounter•joinBatchCMXC•<globalkey_enigma•world•id=unbound>•hit_<par3>>
+  data: e6•encounter•joinBatchCMXC•visitStampCarrier
+  injectData: true
   poke:
-  - self: <ne_<long_ewp_e6•encounter•joinBatchCMXC•epochCarrier=0>_<par2>>
-    pars: e6•encounter•joinBatchCMXC•visitCarrier, <par1>, <par2>, <par3>
+  - self: true
+    pars: e6•encounter•reconcile
+    delay: 0.001
+# Already visited (or unusable visit timestamp): acknowledge the exact slot only.
+- prefab: LocationProxy
+  type: poke, e6•encounter•registryVisitCarrier * * * * *
+  filter: int, e6•encounter•carrier, 1
+  separate: true
+  triggerRules: false
+  fallback: true
+  condition: >-
+    'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'w•<par1>' = 'w•<globalkey_enigma•world•id=unbound>' AND <load_e6•encounter•joinBatchCMXC•<globalkey_enigma•world•id=unbound>•epoch=0> > 0 AND 'e•<par2>' = 'e•<load_e6•encounter•joinBatchCMXC•<globalkey_enigma•world•id=unbound>•epoch=0>'
+    AND ( <int_e6•encounter•root> = 1 OR <int_e6•encounter•token> = 1 ) AND 'a•<par5>' = 'a•<e6•encounter•registryAddressCarrier>' AND 'a•<par5>' = 'a•<load_e6•encounter•recoveryRegistry•<globalkey_enigma•world•id=unbound>•Carrier•slot•<par4>•addr=none>'
+    AND 'a•<par5>' != 'a•none' AND <par4> > <load_e6•encounter•recoveryRegistry•<globalkey_enigma•world•id=unbound>•Carrier•head=0> AND <par4> <= <load_e6•encounter•recoveryRegistry•<globalkey_enigma•world•id=unbound>•Carrier•cursor=0>
+  exec:
+  - function: <save_e6•encounter•recoveryRegistry•<globalkey_enigma•world•id=unbound>•Carrier•slot•<par4>•seen_<par2>>
 - value: e6•encounter•registryAddressConstellation, constellation•<string_e6•constellation•birth=missing>•<x>•<z>•<y>
 - prefab: LocationProxy
   types:
@@ -22324,19 +22343,38 @@
   - function: <save_e6•encounter•joinBatchCMXC•<globalkey_enigma•world•id=unbound>•phase_0>
   - function: <save_e6•encounter•joinBatchCMXC•<globalkey_enigma•world•id=unbound>•scan_0>
   - function: <save_e6•encounter•joinBatchCMXC•<globalkey_enigma•world•id=unbound>•hit_0>
+# First registry visit: acknowledge and stamp in one dispatch.
 - prefab: LocationProxy
   type: poke, e6•encounter•registryVisitConstellation * * * * *
+  filter: int, e6•constellation•token, 1
   separate: true
   triggerRules: false
   condition: >-
     'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'w•<par1>' = 'w•<globalkey_enigma•world•id=unbound>' AND <load_e6•encounter•joinBatchCMXC•<globalkey_enigma•world•id=unbound>•epoch=0> > 0 AND 'e•<par2>' = 'e•<load_e6•encounter•joinBatchCMXC•<globalkey_enigma•world•id=unbound>•epoch=0>'
     AND <int_e6•constellation•token> = 1 AND 'a•<par5>' = 'a•<e6•encounter•registryAddressConstellation>' AND 'a•<par5>' = 'a•<load_e6•encounter•recoveryRegistry•<globalkey_enigma•world•id=unbound>•Constellation•slot•<par4>•addr=none>'
     AND 'a•<par5>' != 'a•none' AND <par4> > <load_e6•encounter•recoveryRegistry•<globalkey_enigma•world•id=unbound>•Constellation•head=0> AND <par4> <= <load_e6•encounter•recoveryRegistry•<globalkey_enigma•world•id=unbound>•Constellation•cursor=0>
+    AND <par2> > 0 AND <par3> > 0 AND <enigmaPublic282Bool•<ne_<long_ewp_e6•encounter•joinBatchCMXC•epochConstellation=0>_<par2>>> = 1
   exec:
   - function: <save_e6•encounter•recoveryRegistry•<globalkey_enigma•world•id=unbound>•Constellation•slot•<par4>•seen_<par2>>
+  - function: <save_e6•encounter•joinBatchCMXC•<globalkey_enigma•world•id=unbound>•hit_<par3>>
+  data: e6•encounter•joinBatchCMXC•visitStampConstellation
+  injectData: true
   poke:
-  - self: <ne_<long_ewp_e6•encounter•joinBatchCMXC•epochConstellation=0>_<par2>>
-    pars: e6•encounter•joinBatchCMXC•visitConstellation, <par1>, <par2>, <par3>
+  - self: true
+    pars: e6•constellation•reconcile
+    delay: 0.001
+# Already visited (or unusable visit timestamp): acknowledge the exact slot only.
+- prefab: LocationProxy
+  type: poke, e6•encounter•registryVisitConstellation * * * * *
+  separate: true
+  triggerRules: false
+  fallback: true
+  condition: >-
+    'w•<globalkey_enigma•world•id=unbound>' != 'w•unbound' AND 'w•<globalkey_enigma•world•id=unbound>' != 'w•' AND 'w•<par1>' = 'w•<globalkey_enigma•world•id=unbound>' AND <load_e6•encounter•joinBatchCMXC•<globalkey_enigma•world•id=unbound>•epoch=0> > 0 AND 'e•<par2>' = 'e•<load_e6•encounter•joinBatchCMXC•<globalkey_enigma•world•id=unbound>•epoch=0>'
+    AND <int_e6•constellation•token> = 1 AND 'a•<par5>' = 'a•<e6•encounter•registryAddressConstellation>' AND 'a•<par5>' = 'a•<load_e6•encounter•recoveryRegistry•<globalkey_enigma•world•id=unbound>•Constellation•slot•<par4>•addr=none>'
+    AND 'a•<par5>' != 'a•none' AND <par4> > <load_e6•encounter•recoveryRegistry•<globalkey_enigma•world•id=unbound>•Constellation•head=0> AND <par4> <= <load_e6•encounter•recoveryRegistry•<globalkey_enigma•world•id=unbound>•Constellation•cursor=0>
+  exec:
+  - function: <save_e6•encounter•recoveryRegistry•<globalkey_enigma•world•id=unbound>•Constellation•slot•<par4>•seen_<par2>>
 - value: e6•encounter•registryEnabled•truetrue, 1
 - value: e6•encounter•registryEnabled•truefalse, -1
 - value: e6•encounter•registryEnabled•falsetrue, -1

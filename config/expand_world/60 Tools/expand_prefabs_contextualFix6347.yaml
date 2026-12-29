@@ -1,0 +1,117 @@
+- prefab: Player
+  type: say, fix
+  cancel: true
+  condition: >-
+    '<trim_<lower_<par>>>' = 'fix' AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'
+    AND <owner> != 0 AND '<pid>' != '' AND <int_dead> = 0
+    AND ('char•<pchar>' = 'char•<zdo>' OR ('peer•<pid>' = 'peer•Server' AND 'char•<pchar>' = 'char•<cid>'))
+  poke:
+  - prefab: BlackIce_Core
+    maxDistance: 300
+    maxHeight: 300
+    filter: int, enigma•blackIce•heart, 1
+    pars: enigma•fix•maliciousIce6347
+  - prefab: NpcTalk
+    maxDistance: 300
+    maxHeight: 2500
+    filter: int, enigma•worldSerpent•trader, 1
+    pars: enigma•fix•serpentTrader6347
+  - prefab: Spawner_Volture
+    maxDistance: 300
+    maxHeight: 300
+    pars: enigma•fix•legacyVolture6347
+  - prefab: LocationProxy
+    maxDistance: 205
+    maxHeight: 40
+    filters:
+    - int, pocket•terrain, 1
+    - int, pocket289•phase, 5
+    - long, pocket•owner, <cid>
+    pars: pocket•terrainReceiptVerified, <cid>
+  - prefab: sapling_flax,sapling_barley,sapling_jotunpuffs,sapling_magecap
+    maxDistance: 30
+    maxHeight: 15
+    filter: int, enigma•planting•damaged, 1
+    pars: enigma•fix•sickCrop6348
+  # Recover only deeply fallen services; no periodic scan.
+  - prefab: NpcTalk
+    maxDistance: 60
+    maxHeight: 6000
+    condition: <y> <= -50 AND (<int_CoinTrader> = 1 OR <int_isDvergrSteakchefSpecialist> = 1)
+    pars: enigma•fix•fallenService6350
+  # Exact reward families only, close to the player who requests recovery.
+  - prefab: Chest
+    maxDistance: 12
+    maxHeight: 6000
+    condition: <y> <= -50
+    filter: bool, Container.m_autoDestroyEmpty, true
+    pars: enigma•fix•fallenReward6350, <x>, <z>, <y>
+  - prefab: TreasureChest_charredfortress
+    maxDistance: 30
+    maxHeight: 30
+    filter: float, WearNTear.m_health, -1
+    pars: enigma•fix•legacyChest6350
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, Center
+    2: string, Checking nearby problems.
+    3: int, 0
+    overwrite: true
+    repeat: 12
+    repeatInterval: 0.3
+- prefab: Player
+  types:
+  - say, fix?
+  - say, help fix
+  condition: >-
+    ('<trim_<lower_<par>>>' = 'fix?' OR '<trim_<lower_<par>>>' = 'help fix') AND '<cid>' != '' AND '<cid>' != '0' AND 'cid•<cid>' = 'cid•<long_playerID>'
+  cancel: true
+  objectRpc:
+  - name: Message
+    target: owner
+    1: enum_message, Center
+    2: string, Use /say fix near a stuck mechanic. It will only repair supported problems.
+    3: int, 0
+    overwrite: true
+    repeat: 12
+    repeatInterval: 0.3
+
+# The saved native spawnpoint belongs to the same service; preserve all trade data.
+- prefab: NpcTalk
+  type: poke, enigma•fix•fallenService6350
+  maxY: -50
+  bannedFilters:
+  - int, enigma•worldSerpent•trader, 1
+  - int, enigma•summer•ally, 1
+  condition: >-
+    (<int_CoinTrader> = 1 OR <int_isDvergrSteakchefSpecialist> = 1)
+    AND <vecy_<vec_spawnpoint>> > 30 AND <vecy_<vec_spawnpoint>> < 1000
+    AND <distance_<x>,<z>,0_<vecx_<vec_spawnpoint>>,<vecz_<vec_spawnpoint>>,0> <= 60
+  data: enigma•fix•returnService6350
+  injectData: true
+  triggerRules: false
+- name: enigma•fix•returnService6350
+  position: <vec_spawnpoint>
+
+# A genuinely lost cache has no saved origin. Bring only these known reward types
+# to the nearby caller, above their standing point, without replacing the chest.
+# Do not touch shared storage, Deposit Boxes, ordinary underwater chests or paid boxes.
+- prefab: Chest
+  type: poke, enigma•fix•fallenReward6350 * * *
+  maxY: -50
+  filter: bool, Container.m_autoDestroyEmpty, true
+  bannedFilters:
+  - int, enigma•worldSerpent•shipwreckChest, 1
+  - int, enigma•serpentScene•supply, 1
+  condition: >-
+    <long_creator> = 0 AND <int_InUse> = 0
+    AND <par3> > 30 AND <par3> < 1000
+    AND <distance_<x>,<z>,0_<par1>,<par2>,0> <= 12
+    AND (<int_enigma•starLoot•cache> = 1
+    OR ('<string_Container.m_name>' = 'Chest of Copper and Tin Ore' AND <float_health> = 100000 AND <int_tfAFK•fixture> = 0))
+  data: enigma•fix•returnReward6350
+  injectData: true
+  triggerRules: false
+- name: enigma•fix•returnReward6350
+  position: <par1>,<par2>,<add_<par3>_1>

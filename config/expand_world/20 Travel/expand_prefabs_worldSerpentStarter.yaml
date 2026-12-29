@@ -1163,19 +1163,34 @@
   condition: <int_tfAFK•fixture> != 1
 - prefab: Skull1
   type: poke, checkAreaForDvergrLimit
-  weight: 1
-  removeDelay: 1
-  remove: true
+  filter: int, isDvergrSpawningTrigger, 1
+  condition: <int_enigma•privateTest•active> = 0 AND <realtime> >= <long_enigma•worldSerpent•rollAfter6347>
+  data: long, enigma•worldSerpent•rollAfter6347, <addlong_<realtime>_10>
+  injectData: true
+  triggerRules: false
+  poke:
+  - target: <string_enigma•worldSerpent•traderZdo>
+    condition: <int_enigma•worldSerpent•trader> = 1
+    pars: enigma•fix•serpentTrader6347
+  - self: true
+    pars: enigma•worldSerpent•attemptReplenish6347
+    delay: 1
+- prefab: Skull1
+  type: poke, enigma•worldSerpent•attemptReplenish6347
+  filter: int, isDvergrSpawningTrigger, 1
+  condition: <int_enigma•privateTest•active> = 0
   bannedObjectsLimit: 2;0
   bannedObjects:
   - prefab: NpcTalk
     maxDistance: 120
     maxHeight: 45
-  spawn:
-  - prefab: Skull1
-    data: int, isDvergrSpawningTrigger, 1
-    triggerRules: true
-  condition: <int_enigma•privateTest•active> = 0
+  data: enigma•worldSerpent•nodeV1
+  injectData: true
+  triggerRules: false
+  poke:
+  - self: true
+    pars: enigma•worldSerpent•rollTrader6347
+    delay: 0.05
 - prefab: Skull1
   type: poke, checkAreaForDvergrLimit
   weight: 1
@@ -1215,7 +1230,9 @@
   data: pt•serpentEnvelope
   injectData: true
 - prefab: Skull1
-  type: create
+  types:
+  - create
+  - poke, enigma•worldSerpent•rollTrader6347
   filter: int, isDvergrSpawningTrigger, 1
   weight: 0.91
   spawn:
@@ -1247,7 +1264,9 @@
   data: pt•serpentEnvelope
   injectData: true
 - prefab: Skull1
-  type: create
+  types:
+  - create
+  - poke, enigma•worldSerpent•rollTrader6347
   filter: int, isDvergrSpawningTrigger, 1
   weight: 0.02
   poke:
@@ -1292,7 +1311,9 @@
   data: pt•serpentEnvelope
   injectData: true
 - prefab: Skull1
-  type: create
+  types:
+  - create
+  - poke, enigma•worldSerpent•rollTrader6347
   filter: int, isDvergrSpawningTrigger, 1
   weight: 0.02
   poke:
@@ -1337,7 +1358,9 @@
   data: pt•serpentEnvelope
   injectData: true
 - prefab: Skull1
-  type: create
+  types:
+  - create
+  - poke, enigma•worldSerpent•rollTrader6347
   filter: int, isDvergrSpawningTrigger, 1
   weight: 0.02
   poke:
@@ -1387,7 +1410,9 @@
   data: pt•serpentEnvelope
   injectData: true
 - prefab: Skull1
-  type: create
+  types:
+  - create
+  - poke, enigma•worldSerpent•rollTrader6347
   filter: int, isDvergrSpawningTrigger, 1
   weight: 0.01
   poke:
@@ -1432,7 +1457,9 @@
   data: pt•serpentEnvelope
   injectData: true
 - prefab: Skull1
-  type: create
+  types:
+  - create
+  - poke, enigma•worldSerpent•rollTrader6347
   filter: int, isDvergrSpawningTrigger, 1
   weight: 0.01
   poke:
@@ -1477,7 +1504,9 @@
   data: pt•serpentEnvelope
   injectData: true
 - prefab: Skull1
-  type: create
+  types:
+  - create
+  - poke, enigma•worldSerpent•rollTrader6347
   filter: int, isDvergrSpawningTrigger, 1
   weight: 0.01
   poke:
@@ -1843,6 +1872,26 @@
   - self: true
     pars: enigma•serpent162•terrainChoose
     delay: 0.01
+# Keep terrain islands away from established Pocket/Meet terrain, not the Serpent body.
+- prefab: Skull2
+  type: poke, enigma•serpent162•terrainChoose
+  filter: int, enigma•serpent162•terrainProbe, 1
+  condition: <int_enigma•privateTest•active> = 0
+  weight: 1e+30
+  objects:
+  - prefab: LocationProxy
+    maxDistance: 210
+    maxHeight: 200
+    filter: int, pocket•terrain, 1
+  remove: true
+  triggerRules: false
+- prefab: Skull2
+  type: poke, enigma•serpent162•terrainChoose
+  filter: int, enigma•serpent162•terrainProbe, 1
+  condition: <int_enigma•privateTest•active> = 0 AND <add_<pow_<sub_<x>_9464>_2>_<pow_<add_<z>_3904>_2>> <= 44100
+  weight: 1e+30
+  remove: true
+  triggerRules: false
 - prefab: Skull2
   type: poke, enigma•serpent162•terrainChoose
   filter: int, enigma•serpent162•terrainProbe, 1

@@ -1,3 +1,59 @@
+## Build 6350
+
+Changes prepared for Thunderstore 4.0.10.
+
+### Jotun Fortress & Morkhalla
+
+- Reduced the number of Jotun required to summon a fortress from 100 to 40.
+- Progress is no longer lost when dying or leaving Morkhalla.
+- Jotun reinforcements arrive more frequently, both on the fortress and on the ground below.
+- Fallen Jotun no longer prevent reinforcements from spawning on the fortress.
+- Repositioned the three gate nodes in newly generated fortresses.
+- Reduced the number of Jotun required to destroy the Heart from 1,000 to 200.
+- Rebalanced the contribution of battering rams.
+- Worked on Malicious Ice not breaking when its protection reaches zero.
+
+### World Serpent
+
+- Improved the placement of new islands and structures around Pocket Dimensions and the Meeting Place.
+- Worked on Dvergr Coin Traders falling from the World Serpent.
+- Worked on the destructibility of older Charred Fortress chests.
+- Worked on returning to your Pocket Dimension after exploring the World Serpent.
+
+### Sky Paths
+
+- Worked on performance when Sky Paths cross one another.
+- Building platforms now wait for a suitable flat section of path before forming.
+- Improved `/say clearpath` to also clear obstructing natural trees.
+- Improved the readability of Tribute signs.
+- Improved feedback when using `/say up` without a nearby island entrance.
+
+### Exploration & farming
+
+- Expanded Draugr Village encounters to more village variants.
+- Removed Enigma's biome-specific planting restrictions.
+- Removed Enigma's adjustments to Volture flight behaviour.
+- Reduced the amount of naturally occurring loose wood and stone by approximately 30% and removed their clustered placement.
+
+### Quality of life
+
+- Added `/say fix` to help resolve certain stuck mechanics in existing worlds, including Malicious Ice, fallen traders, lost treasure chests and damaged crops.
+- Added `/say prices` to browse available building supplies and their prices.
+- Improved navigation between price lists.
+- Worked on preventing the Deposit Box from disappearing while transferring items.
+- Reduced unnecessary background activity across several mechanics.
+
+**No new world is required.** Changes to world generation and fortress layouts apply to newly generated areas.
+
+## Build 6345
+
+Changes released in Thunderstore 4.0.9.
+
+### Performance & quality of life
+
+- Reduced unnecessary encounter checks when players join an existing world.
+- Updated the in-game version message to display the current release.
+
 ## Build 6344
 
 Changes prepared for Thunderstore 4.0.8.

@@ -1,3 +1,20 @@
+## Build 6352
+
+Changes prepared for Thunderstore 4.0.12.
+
+### Dungeon resets & server performance
+
+- Worked on Smouldering Tombs, Howling Caverns and Winding Tunnels where parts of the previous dungeon could remain after a reset.
+- Worked on Sunken Crypt gates stacking after a reset.
+- Worked on interrupted dungeon resets so they can finish without a second offering.
+- Reset warnings now give the dungeon time to finish forming.
+- Worked on free Goblin Camp resets getting stuck or leaving old spawn points behind.
+- Reduced repeated spawn attempts in crowded Burial Chambers.
+- Reduced background activity in empty Winding Tunnels.
+- The boss countdown now tells you how to start early with the Challenge emote.
+
+**You can keep playing in your current world. This update won’t remove dungeon layouts that have already stacked.**
+
 ## Build 6351
 
 Changes prepared for Thunderstore 4.0.11.

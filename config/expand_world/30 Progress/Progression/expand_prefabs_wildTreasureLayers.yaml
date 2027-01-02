@@ -28,7 +28,7 @@
   - int, isSlayerChest, 1
   - float, WearNTear.m_health, 1200
   condition: <realtime> >= <long_enigma•wildTreasure•resumeAfter>
-  data: long, enigma•wildTreasure•resumeAfter, <addlong_<realtime>_10>
+  data: enigma•wildTreasure•resumeClock6355
   injectData: true
   poke:
   - self: <eq_<eq_<safeprefab>_TreasureChest-mountaincave>•<ne_<int_enigma•jotunStash5531•theme=0>_1>_true•true>
@@ -45,13 +45,13 @@
   - self: <ne_<int_enigma•wildTreasure•genericProcessed=0>_1>
     pars: enigma•wildTreasure•genericCount
     delay: 0.1
-  - self: <ne_<int_enigma•wildTreasure•resourceProcessed=0>_1>
+  - self: <eq_<ne_<int_enigma•wildTreasure•resourceProcessed=0>_1>•<enigma•wildTreasure•skipResource6356>_true•false>
     pars: enigma•wildTreasure•resourceGate
     delay: 0.15
   - self: <ne_<int_enigma•wildTreasure•hookProcessed=0>_1>
     pars: enigma•wildTreasure•hookGate
     delay: 0.2
-  - self: <ne_<int_enigma■wildTreasure■moldProcessed=0>_1>
+  - self: <eq_<ne_<int_enigma■wildTreasure■moldProcessed=0>_1>•<enigma•wildTreasure•skipMold6356>_true•false>
     parameter: enigma■wildTreasure■moldGate
     delay: 0.25
   - self: <ne_<int_enigma•wildTreasure•builderCoreProcessed=0>_1>
@@ -525,13 +525,13 @@
   - self: true
     pars: enigma•wildTreasure•genericCount
     delay: 0.1
-  - self: true
+  - self: <eq_<enigma•wildTreasure•skipResource6356>_false>
     pars: enigma•wildTreasure•resourceGate
     delay: 0.15
   - self: true
     pars: enigma•wildTreasure•hookGate
     delay: 0.2
-  - self: true
+  - self: <eq_<enigma•wildTreasure•skipMold6356>_false>
     parameter: enigma■wildTreasure■moldGate
     delay: 0.25
   - self: true
@@ -713,10 +713,10 @@
   - enigma•wildTreasure•complete, 0
   - enigma•chestReset•ready, 0
   - enigma•wildTreasure•genericProcessed, 0
-  - enigma•wildTreasure•resourceProcessed, 0
+  - enigma•wildTreasure•resourceProcessed, <enigma•wildTreasure•skipBit6356•<enigma•wildTreasure•skipResource6356>>
   - enigma•wildTreasure•hookProcessed, 0
   - enigma•wildTreasure•builderCoreProcessed, 0
-  - enigma■wildTreasure■moldProcessed, 0
+  - enigma■wildTreasure■moldProcessed, <enigma•wildTreasure•skipBit6356•<enigma•wildTreasure•skipMold6356>>
   - enigmaDiscoveryChestSeeded, 0
   - enigma•idol•chestRolled, 0
   - enigma•wildTreasure•nativeRefillProof, 0
@@ -1103,3 +1103,17 @@
   - Container.m_name, <color=#D4BA76>Jotun Cave Stash</color>
 - value: enigma•jotunStash5531•display•true, enigma•jotunStash5531•display
 - value: enigma•jotunStash5531•display•false, enigma•treasure133•displayFrostCave
+
+- name: enigma•wildTreasure•resumeClock6355
+  ints:
+  - enigma■wildTreasure■moldProcessed, <max_<int_enigma■wildTreasure■moldProcessed=0>_<enigma•wildTreasure•skipBit6356•<enigma•wildTreasure•skipMold6356>>>
+  - enigma•wildTreasure•resourceProcessed, <max_<int_enigma•wildTreasure•resourceProcessed=0>_<enigma•wildTreasure•skipBit6356•<enigma•wildTreasure•skipResource6356>>>
+  longs:
+  - enigma•wildTreasure•resumeAfter, <addlong_<realtime>_10>
+
+# Resolve deterministic empty layers with the existing resume/rearm receipt.
+# Mountain-cave stashes retain their special resource route, regardless of biome.
+- value: enigma•wildTreasure•skipMold6356, <eq_<eq_<biome>_AshLands>•<eq_<biome>_Plains>_false•false>
+- value: enigma•wildTreasure•skipResource6356, <eq_<ne_<eq_<biome>_DeepNorth>•<eq_<biome>_Ocean>_false•false>•<ne_<safeprefab>_TreasureChest-mountaincave>_true•true>
+- value: enigma•wildTreasure•skipBit6356•true, 1
+- value: enigma•wildTreasure•skipBit6356•false, 0

@@ -166,14 +166,18 @@
   - target: <par1>
     pars: pil188•retireDuplicate, <zdo>
 - prefab: Player
-  type: state, step
-  # Only public main-path signs can reach this reader.
+  types:
+  - poke, enigma•path•resume
+  - poke, enigma•observation•accepted
+  separate: true
+  # Reuse path contact and observation; visits count before the reward unlocks.
   maxY: 3990
   condition: <load_pil188•<globalkey_enigma•world•id=unbound>•total=0> > 0 AND (<long_playerID> != 0 AND 'cid•<cid>' = 'cid•<long_playerID>' AND <owner> != 0 AND '<pid>'
     != '' AND NOT ("‖w•<globalkey_enigma•world•id=unbound>‖" IN "‖w•‖,‖w•unbound‖") AND <float_health=<float_max_health=<float_Player.m_health=0>>> > 0 AND <int_dead> = 0 AND 'actor•<load_<cid>enigma•online•actor>'
     = 'actor•<zdo>' AND ('actor•<pchar>' = 'actor•<zdo>' OR ('<pid>' = 'Server' AND 'cid•<pchar>' = 'cid•<cid>')) AND <load_pil188•<globalkey_enigma•world•id=unbound>•<cid>•earned=0>
-    != 1 AND (<distance_<pos>_<load_pil188•<globalkey_enigma•world•id=unbound>•<cid>•lastPos=0,0,-30000>> >= 4))
-  exec: <save_pil188•<globalkey_enigma•world•id=unbound>•<cid>•lastPos_<pos>>
+    != 1 AND (<distance_<pos>_<string_ewp_pil6355•lastPos=0,0,-30000>> >= 4))
+  data: pil6355•observe
+  injectData: true
   poke:
   - prefab: sign,Flies
     maxDistance: 20
@@ -245,6 +249,7 @@
   types:
   - poke, pil188•near
   - poke, enigma•travel•arrived
+  - poke, ep214•tributePaidNotice
 
 - name: pil188•sameStopPermanent
   ints:
@@ -919,3 +924,7 @@
   strings:
   - pil188•world, <globalkey_enigma•world•id=unbound>
   - enigma•pathDesign•routeId, <string_enigma•pathDesign•routeId>
+
+- name: pil6355•observe
+  strings:
+  - ewp_pil6355•lastPos, <pos>

@@ -1,3 +1,27 @@
+## Build 6359
+
+Changes prepared for Thunderstore 4.0.13.
+
+### Performance & Path Improvements
+
+- Significant script optimizations throughout Enigma, with particular attention to performance in Deep North.
+- Reduced unnecessary background activity in existing worlds.
+- Optimized Morkhalla gate registration, Jotun Fortress activity and Morgen Cave encounters.
+- Optimized treasure generation, resource replenishment and World Serpent scenery generation.
+- Reduced the amount of temporary data stored and repeatedly saved by Enigma.
+- Worked on paths that stopped generating without reaching a Tribute Altar.
+- Added structural support to path staircases and curved corners.
+- Improved `/say fix` and `/say clearpath` to help with obstructed paths and missing structural support.
+- Worked on Builder's Bunkers forming inside terrain and existing bases.
+- Increased the likelihood of wooded islands appearing along ocean paths.
+- Improved the reliability of Pilgrimage progress and Tribute Altar recovery.
+- Reduced Bonemass's Surtling Core requirement from 80 to 40 so the offering fits inside the Boss Chest.
+- Retired Shadow Person trading, Gluttons, Moose Feeding and Charred Approach parties.
+- Removed automatic idle emotes and memorial visitor effects.
+- Numerous smaller optimizations to reduce unnecessary processing
+
+**You can continue playing in your existing world.**
+
 ## Build 6352
 
 Changes prepared for Thunderstore 4.0.12.

@@ -1,6 +1,6 @@
 #  Expand World Prefabs is developed by Jere Kuusela
 
-# Moose and Seal families settle near a Lingonberry patch.
+# Moose and Seal families use their local birth position as home.
 # Spawned family members cannot trigger another family spawn.
 # One-shot seed admission; retained families keep their original composition.
 - prefab: Moose
@@ -161,13 +161,9 @@
 - prefab: Moose,Moose_calf,Seal,Seal_Pup
   type: create
   bannedFilter: int, enigma•deepnorth•family•homeSet, 1
-  poke:
-  - prefab: LingonberryBush
-    limit: 1
-    maxDistance: 120
-    maxHeight: 120
-    parameter: enigma•deepnorth•family•returnHome <zdo>
-    delay: 1
+  data: enigma•deepnorth•family•birthHome6356
+  injectData: true
+# Compatibility for old saves with an already queued bush-addressed home assignment.
 - prefab: LingonberryBush
   type: poke, enigma•deepnorth•family•returnHome
   poke:
@@ -178,42 +174,6 @@
   bannedFilter: int, enigma•deepnorth•family•homeSet, 1
   data: enigma•deepnorth•family•home
   injectData: true
-- prefab: Softtissue
-  type: create
-  filter: int, pickedUp, 0
-  bannedFilter: int, enigma•deepnorth•mooseFeed•claimed, 1
-  poke:
-  - prefab: Moose,Moose_calf
-    bannedFilter: int, dead, 1
-    limit: 1
-    maxDistance: 12
-    maxHeight: 8
-    parameter: enigma•deepnorth•mooseFeed•consume <zdo>
-- prefab: Moose,Moose_calf
-  type: poke, enigma•deepnorth•mooseFeed•consume
-  bannedFilter: int, dead, 1
-  objectRpc:
-  - name: RPC_Heal
-    1: float, 250
-    2: bool, 1
-  spawn:
-  - prefab: sfx_eat
-    triggerRules: false
-  poke:
-  - target: <par_1>
-    parameter: enigma•deepnorth•mooseFeed•remove
-- prefab: Softtissue
-  type: poke, enigma•deepnorth•mooseFeed•remove
-  filter: int, pickedUp, 0
-  bannedFilter: int, enigma•deepnorth•mooseFeed•claimed, 1
-  remove: true
-  removeDelay: 0.05
-  triggerRules: false
-
-#  Datas
-  poke:
-  - self: true
-    pars: enigma•terminal•commit•2ff981a26528, <par1>
 - name: enigma•deepnorth•family•mooseMember
   ints:
   - enigma•deepnorth•family•joined, 1
@@ -298,13 +258,8 @@
   vecs:
   - spawnpoint, <par_1>
 
-- name: enigma•deepnorth•mooseFeed•claimedData
+- name: enigma•deepnorth•family•birthHome6356
   ints:
-  - enigma•deepnorth•mooseFeed•claimed, 1
-
-# Commit terminal guards synchronously before scheduling the original removal.
-# Parent data is retained for child-spawn inheritance; remove:true skips its write.
-- prefab: Softtissue
-  type: poke, enigma•terminal•commit•2ff981a26528
-  data: enigma•deepnorth•mooseFeed•claimedData
-  injectData: true
+  - enigma•deepnorth•family•homeSet, 1
+  vecs:
+  - spawnpoint, <pos>

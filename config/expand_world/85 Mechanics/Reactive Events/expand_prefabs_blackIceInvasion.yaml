@@ -79,6 +79,7 @@
   - self: true
     pars: enigma•birthReceipt24•register, 0.15, 0, enigma•blackIce•bindToHeart
   maxY: 1000
+  globalKeys: enigma•jotunFort•recoveryEnabled
   condition: "(<int_bf132•owned> != 1)"
 - prefab: MonsterAI
   type: poke, enigma•blackIce•invasionRoll
@@ -463,9 +464,11 @@
 - prefab: Player
   type: state, step
   maxY: 1000
+  globalKeys: enigma•jotunFort•recoveryEnabled
   biomes: DeepNorth
-  condition: "<long_playerID> != 0 AND ('actor•<load_enigma•blackIce•scan•<globalkey_enigma•world•id=unbound>•<long_playerID>•actor>' != 'actor•<zdo>' OR <divlong_<addlong_<sublong_<load_enigma•blackIce•scan•<globalkey_enigma•world•id=unbound>•<long_playerID>•until=0>_<ticks>>_49999999>_50000000> != 1)"
-  exec: <save_enigma•blackIce•scan•<globalkey_enigma•world•id=unbound>•<long_playerID>•actor_<zdo>> <save_enigma•blackIce•scan•<globalkey_enigma•world•id=unbound>•<long_playerID>•until_<addlong_<ticks>_50000000>>
+  condition: "<long_playerID> != 0 AND <divlong_<addlong_<sublong_<long_ewp_enigma•blackIce•scan6355=0>_<ticks>>_49999999>_50000000> != 1"
+  data: enigma•blackIce•scanClock6355
+  injectData: true
   poke:
   - self: true
     pars: enigma•blackIce•scan4329
@@ -599,6 +602,7 @@
 - prefab: Player
   type: poke, enigma•session3•adoptNearby
   maxY: 1000
+  globalKeys: enigma•jotunFort•recoveryEnabled
   poke:
   - prefab: MonsterAI
     filter: int, enigma•blackIce•invasion, 1
@@ -994,7 +998,7 @@
     maxDistance: 300
     maxHeight: 300
     pars: enigma•positionedChat•deliver, <x>,<z>,<add_<y>_3>, private, Defeat Jotun or use a battering ram to destroy the ice.
-  data: long, enigma•fort29•lastCoreDamage, <ticks>
+  data: enigma•fort29•lastCoreDamage•clock6355•ticks•0•now
   injectData: true
 - prefab: BlackIce_Core
   type: poke, enigma•blackIce•protectCore
@@ -1182,3 +1186,32 @@
     pars: enigma•summer•admissionSource, <string_enigma•blackIce•run>
   - target: <par1>
     pars: enigma•blackIce•invasionRoll, <string_enigma•blackIce•run>
+
+- name: enigma•blackIce•scanClock6355
+  longs:
+  - ewp_enigma•blackIce•scan6355, <addlong_<ticks>_50000000>
+
+# Existing worlds may predate the activation key. One migration on join or
+# the existing minute recovery event (also reached by the solo host).
+- prefab: Player
+  types:
+  - state, join
+  - poke, enigma•audit•minuteRecovery
+  bannedGlobalKeys: enigma•jotunFort•recoveryEnabled,enigma•jotunFort•recoveryMigrated6356
+  poke:
+  - prefab: BlackIce_Core,LocationProxy,caverock_ice_pillar_wall,Ice_floor,Ashlands_Fortress_Gate_Door,piece_Charred_Balista,sign,caverock_ice_stalagmite,JotunWarrior,JotunWarriorDualWield,Elaking,MonsterAI
+    maxDistance: 20000
+    maxHeight: 30000
+    limit: 1
+    filterLimit: 1
+    filters:
+    - int, enigma•blackIce•heart, 1
+    - int, enigma•jotunFort•owned, 1
+    - int, enigma•blackIce•invasion, 1
+    pars: enigma•jotunFort•enableRecovery6356
+  commands:
+  - setkey enigma•jotunFort•recoveryMigrated6356
+- prefab: BlackIce_Core,LocationProxy,caverock_ice_pillar_wall,Ice_floor,Ashlands_Fortress_Gate_Door,piece_Charred_Balista,sign,caverock_ice_stalagmite,JotunWarrior,JotunWarriorDualWield,Elaking,MonsterAI
+  type: poke, enigma•jotunFort•enableRecovery6356
+  commands:
+  - setkey enigma•jotunFort•recoveryEnabled
